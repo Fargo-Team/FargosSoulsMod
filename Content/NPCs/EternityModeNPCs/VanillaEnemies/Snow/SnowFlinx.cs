@@ -69,8 +69,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 // check if it is hitting a wall
                 if (npc.collideX)
                 {
-                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
-                    SoundEngine.PlaySound(SoundID.Item51, npc.Center);
+                    SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.5f }, npc.Center);
+                    SoundEngine.PlaySound(SoundID.Item51 with { Volume = 0.5f }, npc.Center);
                     if (!Main.dedServ)
                     {
                         int minDistance = 700;
@@ -89,6 +89,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     AttackTimer = 0;
                 }
                 else Collision.StepUp(ref npc.position, ref npc.velocity, npc.width, npc.height, ref npc.stepSpeed, ref npc.gfxOffY);
+                npc.velocity.X = Math.Clamp(npc.velocity.X, -8, 8);
+                npc.velocity.Y = Math.Clamp(npc.velocity.Y, -16, 16);
                 return false;
             }
 

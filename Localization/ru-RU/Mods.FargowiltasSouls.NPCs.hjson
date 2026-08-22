@@ -387,7 +387,7 @@ UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
 	UnconsciousChatButton: Проверить пульс
-	Introduction: А? В порядке ли я? Полагаю, что мой запланированный трюк с падением с неба всё же выглядел неудачно. Я {0}, твой новый (и более крутой, нежели тот) гид! Но сперва возьми это, оно тебе явно пригодится!
+	Introduction: А? В порядке ли я? Полагаю, что мой запланированный трюк с падением с неба всё же выглядел неудачно. Я Девиантт, твой новый (и более крутой, нежели тот) гид! Но сперва возьми это, оно тебе явно пригодится!
 }
 
 ReleasedMutant: {
@@ -445,4 +445,4 @@ SnowElemental.DisplayName: Снежный элементаль
 Wendidog.DisplayName: Вендипёс
 Chipmunk.DisplayName: Бурундук
 SquirrelSquire.DisplayName: Белка-оруженосец
-// Bungus.DisplayName: Bungus
+Bungus.DisplayName: Прыгрибок

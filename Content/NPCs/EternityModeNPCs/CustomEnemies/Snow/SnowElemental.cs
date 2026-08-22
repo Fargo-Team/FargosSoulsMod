@@ -397,6 +397,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     drawPos += Main.rand.NextVector2Circular(6f, 6f) * MathF.Pow(Timer / 70f, 2);
             }
 
+            if (NPC.IsABestiaryIconDummy)
+            {
+                drawPos = NPC.Center;
+                spef = SpriteEffects.FlipVertically;
+            }
+
             spriteBatch.Draw(texture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation + MathHelper.Pi, NPC.frame.Size() / 2, NPC.scale, spef, 0);
             return false;
         }

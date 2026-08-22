@@ -120,7 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.15, MidpointRounding.ToEven);
-            Main.NewText(npc.damage);
             StompTimer = -360;
             NPC = npc;
         }

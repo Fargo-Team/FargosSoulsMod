@@ -4516,3 +4516,8 @@ ProspectorEnchant: {
 		''' */
 	// WizardEffect: Capped mining speed
 }
+
+BungusBanner: {
+	// DisplayName: Bungus Banner
+	// Tooltip: ""
+}

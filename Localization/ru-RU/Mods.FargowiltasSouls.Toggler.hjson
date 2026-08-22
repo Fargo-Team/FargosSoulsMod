@@ -1,9 +1,9 @@
-Disable: Отключить
-Enable: Включить
-DisableAllAttackEffects: "{0} доп. атаки"
-DisableAllMinionEffects: "{0} миньонов"
-DisableAllExtraJumpEffects: "{0} прыжки с крыльями"
-MinionsDeactivatedEffect: "{0} миньонов"
+Disable: Выкл.
+Enable: Вкл.
+DisableAllAttackEffects: Отключить доп. атаки: {0}
+DisableAllMinionEffects: Отключить миньонов: {0}
+DisableAllExtraJumpEffects: Отключить прыжки с крыльями: {0}
+MinionsDeactivatedEffect: Превратить миньонов в урон: {0}
 OpenTabs: Открыть все вкладки
 CloseTabs: Закрыть все вкладки
 DisabledByToggle: Выключено переключателем «{0}»

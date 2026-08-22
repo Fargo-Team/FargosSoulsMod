@@ -23,6 +23,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
+
+            Projectile.light = 1;
         }
 
         public override void AI()

@@ -447,6 +447,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public bool Running;
 
+        public bool StopTreadingCache = false;
+
         #region AI
 
         public ref float State => ref NPC.ai[0];
@@ -495,6 +497,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             Player player = Main.player[NPC.target];
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
+
+            if (arms == null && Grappling)
+                Grappling = false;
 
             bool despawn = false;
             switch ((int)State)
@@ -601,12 +606,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         Vector2 target = player.Bottom - Vector2.UnitY;
                         float distance = NPC.Center.X - target.X;
                         bool passedTarget = Math.Sign(distance) == NPC.localAI[1];
-                        bool stopTreading = passedTarget && Math.Abs(distance) > 220;
+                        bool stopTreading = StopTreadingCache || passedTarget && Math.Abs(distance) > 300;
+                        if (stopTreading)
+                            StopTreadingCache = true;
                         if (LegFrameType == (int)LegAnimationType.Walking && !passedTarget && !stopTreading)
                             LegFrameType = (int)LegAnimationType.Running;
                         NPC.localAI[0] -= 1f;
-                        
-                        
+
                         if (!playedLoop)
                         {
                             playedLoop = true;
@@ -635,10 +641,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             p.Spawn();
                         }
                         
-                        if (passedTarget && Math.Abs(distance) > 220)
+                        if (stopTreading)
                         {
                             //float larp = 0;
-                            NPC.velocity *= 0f;
+                            NPC.velocity *= 0.9f;
                             if (LegFrameType == (int)LegAnimationType.Running)
                             {
                                 Running = false;
@@ -657,12 +663,15 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (NPC.localAI[0] == 0f)
                             NPC.TargetClosest(false);
                         
-                        if (WorldSavingSystem.EternityMode && head == null && NPC.localAI[0] % 9 == 0 && FargoSoulsUtil.HostCheck)
+                        if (WorldSavingSystem.EternityMode && head == null && NPC.localAI[0] % 5 == 0 && Math.Abs(NPC.velocity.X) > 1)
                         {
-                            int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Top.X, NPC.Center.Y, Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-3),
-                                Main.rand.Next(326, 329), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            if (p != Main.maxProjectiles)
-                                Main.projectile[p].timeLeft = 90;
+                            SoundEngine.PlaySound(SoundID.Item13, NPC.Top);
+                            if (FargoSoulsUtil.HostCheck)
+                            {
+                                int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Top.X, NPC.Top.Y, Main.rand.NextFloat(-3, 1) * 0.4f * NPC.direction, Main.rand.NextFloat(-8, -12),
+                                ModContent.ProjectileType<TrojanEmber>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0: 0.2f);
+                            }
+                            
                         }
                         
                         if (!NPC.HasValidTarget || NPC.Distance(player.Center) > 2400)
@@ -683,6 +692,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                             NPC.velocity.X = Utils.Clamp(NPC.velocity.X, -20, 20);
                             NPC.velocity.Y = Utils.Clamp(NPC.velocity.Y, -10, 10);
+
+                            StopTreadingCache = false;
 
                             State = (int)StateEnum.Walking;
                             NPC.localAI[0] = 0f;
@@ -1078,6 +1089,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (NPC.frame.Y >= frameHeight * 5)
                 NPC.frame.Y = 0;
 
+
             switch (LegFrameType)
             {
                 //Walk Animation
@@ -1090,6 +1102,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         increment *= Math.Sign(NPC.direction * Math.Sign(NPC.velocity.X));
 
                         LegFramecounter += increment;
+                        if (increment == 0)
+                        {
+                            LegFramecounter = 0.1f;
+                            LegFrameY = 0;
+                        }
+                            
                         if ((LegFrameAltY == (LegFrameMax - 1) || LegFrameY == (LegFrameMax - 1)) && (LegFramecounter >= 2.5f || LegFramecounter <= 0f))
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.TrojanStep with { Volume = 0.6f, Pitch = 0, PitchVariance = 1 }, NPC.Bottom);
@@ -1099,7 +1117,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             LegFramecounter = 0;
 
                             if (++LegFrameY >= LegFrameMax)
+                            {
                                 LegFrameY = 0;
+                            }
+                                
                         }
                         else if (LegFramecounter <= 0)
                         {

@@ -158,7 +158,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             start -= 30;
                         if (WorldSavingSystem.MasochistModeReal || body.dontTakeDamage)
                             start -= 30;
-                        int end = 300;
+                        int end = 270;
 
                         int teabagInterval = start / (WorldSavingSystem.MasochistModeReal ? 3 : 2);
 
@@ -219,7 +219,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, direction * 8f, ModContent.ProjectileType<TrojanHook>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai2: NPC.localAI[0] == 1 ? 1 : -1);
                         }
 
-                        if (NPC.ai[1] > (start + 60) && (NPC.ai[1] < end - 78))
+                        if (NPC.ai[1] > (start + 60) && (NPC.ai[1] < end - 48))
                             body.As<TrojanSquirrel>().Grappling = true;
                         else
                             body.As<TrojanSquirrel>().Grappling = false;

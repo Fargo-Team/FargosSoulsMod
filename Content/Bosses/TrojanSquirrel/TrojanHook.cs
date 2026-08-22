@@ -117,6 +117,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 {
                     var vel = npc.DirectionTo(Projectile.Center) * 0.1f / Projectile.MaxUpdates;
                     vel.Y *= 0.4f;
+                    if (WorldSavingSystem.MasochistModeReal && !(npc.As<TrojanSquirrelArms>().body.HasPlayerTarget && Main.player[npc.As<TrojanSquirrelArms>().body.target].Bottom.Y < npc.Center.Y))
+                        vel.Y *= 0.72f;
                     vel.X *= 1.1f;
                     npc.As<TrojanSquirrelArms>().body.velocity += vel;
                 }

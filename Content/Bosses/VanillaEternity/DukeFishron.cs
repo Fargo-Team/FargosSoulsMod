@@ -498,7 +498,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     case 7: //p2 spin & bubbles
                         npc.position -= npc.velocity * 0.25f;
 
-                        if (++GeneralTimer > 1)
+                        if (++GeneralTimer > 2)
                         {
                             GeneralTimer = 0;
                             if (FargoSoulsUtil.HostCheck)

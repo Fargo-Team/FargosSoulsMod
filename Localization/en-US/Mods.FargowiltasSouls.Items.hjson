@@ -4452,3 +4452,12 @@ PurpleHorseshoeBalloon: {
 		Increases jump height and negates fall damage
 		'''
 }
+
+Sparkthrower: {
+	DisplayName: Sparkthrower
+	Tooltip:
+		'''
+		Uses gel for ammo
+		Hold to grind the whetstone, firing flaming embers that inflict On Fire!
+		'''
+}

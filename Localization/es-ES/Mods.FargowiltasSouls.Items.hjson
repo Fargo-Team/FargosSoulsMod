@@ -1451,6 +1451,11 @@ PrecisionSeal: {
 		''' */
 }
 
+PuffInABottle: {
+	// DisplayName: Puff in a Bottle
+	// Tooltip: Allows the holder to double jump
+}
+
 PumpkingsCape: {
 	// DisplayName: Pumpking's Cape
 	/* Tooltip:

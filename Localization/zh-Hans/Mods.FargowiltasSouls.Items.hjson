@@ -1529,6 +1529,11 @@ PrecisionSeal: {
 		'''
 }
 
+PuffInABottle: {
+	// DisplayName: Puff in a Bottle
+	// Tooltip: Allows the holder to double jump
+}
+
 PumpkingsCape: {
 	DisplayName: 南瓜王的披肩
 	Tooltip:

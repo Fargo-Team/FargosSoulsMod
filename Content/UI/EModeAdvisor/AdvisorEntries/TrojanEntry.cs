@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         public override void SetupCategories()
         {
-            AddAccessoriesToCategory("Movement", [ModContent.ItemType<EurusSock>(), ModContent.ItemType<BounshroomInABottle>()]);
+            AddAccessoriesToCategory("Movement", [ModContent.ItemType<EurusSock>(), ModContent.ItemType<PuffInABottle>()]);
             AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<PalmWoodEnchant>(), ItemID.Shackle]);
             if (SoulConfig.Instance.PatreonRazor)
                 AddAccessoriesToCategory("Melee", [ModContent.ItemType<RazorContainer>()]);

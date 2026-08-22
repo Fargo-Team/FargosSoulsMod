@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
 
             player.QuickSpawnItem(null, ModContent.ItemType<EurusSock>());
-            player.QuickSpawnItem(null, ModContent.ItemType<BounshroomInABottle>());
+            player.QuickSpawnItem(null, ModContent.ItemType<PuffInABottle>());
             player.QuickSpawnItem(null, ItemID.BugNet);
             player.QuickSpawnItem(null, ItemID.Squirrel);
 

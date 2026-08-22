@@ -12,15 +12,17 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories
 {
-    [LegacyName("PuffInABottle")]
     [AutoloadEquip(EquipType.Waist)]
     public class BounshroomInABottle : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
 
         public override void SetDefaults()
-        {
-            Item.CloneDefaults(ItemID.CloudinaBottle);
+        {   
+            Item.height = 30;
+            Item.width = 22;
+            Item.accessory = true;
+            Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 1);
         }
 

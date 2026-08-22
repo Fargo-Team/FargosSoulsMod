@@ -1,5 +1,7 @@
+using Fargowiltas;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -51,7 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 tpDust();
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int guys = Main.rand.Next(2, 4);
+                    int guys = WorldSavingSystem.MasochistModeReal ? 2 : 1;
                     for (int i = 0; i < guys; i++)
                     {
                         Vector2 spot = npc.Center;
@@ -158,7 +160,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     }
                 }
                 Main.npc[Owner].ai[1] = 40;
-                modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) => hitInfo.Null();
+                modifiers.FinalDamage *= 0.1f;
             }
             base.ModifyHitByAnything(npc, player, ref modifiers);
         }

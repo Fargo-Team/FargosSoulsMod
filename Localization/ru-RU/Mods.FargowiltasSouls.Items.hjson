@@ -4451,3 +4451,8 @@ ProspectorEnchant: {
 		'''
 	WizardEffect: Повышает скорость копания до максимума
 }
+
+BungusBanner: {
+	// DisplayName: Bungus Banner
+	// Tooltip: ""
+}

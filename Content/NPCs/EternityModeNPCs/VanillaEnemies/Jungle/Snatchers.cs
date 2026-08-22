@@ -337,7 +337,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         private void Grabbing(NPC npc)
         {
             AttackTimer++;
-            npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, -2), 0.03f);
+            if (Collision.SolidCollision(npc.TopLeft - new Vector2(0, 40), 30, 48))
+                npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, 2), 0.03f);
+            else
+                npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, -2), 0.03f);
             npc.rotation = new Vector2(0, -1).ToRotation();
             if (AttackTimer < 30)
             {
@@ -447,6 +450,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         private void IdleMovement(NPC npc)
         {
             Vector2 targetpos = OriginPoint + new Vector2(0, -20 * sizeFactor);
+            
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
@@ -466,7 +470,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 //}
             }
             int attempts = 20;
-            while (Collision.SolidCollision(targetpos, 3, 3) && npc.type != NPCID.Clinger && attempts > 0)
+            while (!Collision.CanHitLine(targetpos,1,1, OriginPoint,1,1) && npc.type != NPCID.Clinger && attempts > 0)
             {
                 targetpos.Y += 16;
             }

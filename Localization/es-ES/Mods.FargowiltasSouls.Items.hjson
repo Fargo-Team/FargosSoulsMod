@@ -797,7 +797,7 @@ WoodEnchant: {
 	// WizardEffect: Bestiary and banner multiplier increased to 5
 }
 
-SquirrelCharm: {
+WoodlandCharm: {
 	// DisplayName: Woodland Charm
 	// Tooltip: <right> in inventory to cycle carving
 	// OwlName: Owl Charm

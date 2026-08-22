@@ -413,7 +413,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int WeaponUseTimer;
 
-        public int SquirrelCharmMode;
+        public int WoodlandCharmMode;
         #endregion
 
     }

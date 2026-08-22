@@ -1425,7 +1425,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             ));
             rule.OnSuccess(ItemDropRule.Common(ItemID.SquirrelHook, 3));
             rule.OnSuccess(ItemDropRule.Common(ItemID.Acorn, 1, 15, 25));
-            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SquirrelCharm>()));
+            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<WoodlandCharm>()));
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<LumberJaxe>(), 10));
 
             npcLoot.Add(rule);

@@ -805,13 +805,13 @@ WoodEnchant: {
 	WizardEffect: Множитель заполнения бестиария и убийств для знамён увеличен до 5
 }
 
-SquirrelCharm: {
-	DisplayName: Лесной тотем
-	Tooltip: Нажмите <right> по предммету в инвентаре, чтобы изменить его вид
-	OwlName: Тотем совы
-	Squirrel: Увеличивает макс. запас здоровья на 40 единиц, но не превышает 400
-	Owl: Эффект зелий спелеолога и света
-	Bunny: Увеличивает скорость передвижения на 25%
+WoodlandCharm: {
+	// DisplayName: Woodland Charm
+	// Tooltip: <right> in inventory to cycle carving
+	// OwlName: Owl Charm
+	// Squirrel: Increases max life by 40, but not to more than 400
+	// Owl: Spelunker and Shine Potion effect
+	// Bunny: +25% movement speed
 }
 
 BoxofGizmos: {

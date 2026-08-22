@@ -1,4 +1,5 @@
 using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -312,6 +313,9 @@ namespace FargowiltasSouls.Core.Systems
 
             group = new RecipeGroup(() => ItemXOrY(ItemID.MiningHelmet, ItemID.UltrabrightHelmet), ItemID.MiningHelmet, ItemID.UltrabrightHelmet);
             RecipeGroup.RegisterGroup("FargowiltasSouls:MiningOrUltrabrightHelmet", group);
+
+            group = new RecipeGroup(() => ItemXOrY(ModContent.ItemType<PurpleHorseshoeBalloon>(), ItemID.BalloonHorseshoeFart), ModContent.ItemType<PurpleHorseshoeBalloon>(), ItemID.BalloonHorseshoeFart);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:FartOrBounshroomBalloonHorseshoe", group);
 
             if (RecipeGroup.recipeGroupIDs.TryGetValue("Wood", out int index))
             {

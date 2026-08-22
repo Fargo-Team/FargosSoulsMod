@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         {
             CreateRecipe()
                 .AddIngredient(ItemID.Bottle)
-                .AddIngredient<Bounshroom>()
+                .AddIngredient<Bounshroom>(25)
                 .Register();
         }
     }
@@ -53,21 +53,22 @@ namespace FargowiltasSouls.Content.Items.Accessories
         }
 
         public override float GetDurationMultiplier(Player player) => 0.5f;
-
         public override void OnStarted(Player player, ref bool playSound)
         {
             int offsetY = player.height;
             if (player.gravDir == -1f)
                 offsetY = 0;
-
             playSound = false;
             SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, player.position);
 
             offsetY -= 8;
+            for (int i = -1; i <= 1; i++)
+            {
+                new SmokeCloudParticle(player.position + new Vector2(i * 24, offsetY), Vector2.UnitY * 2.25f, Color.Blue, 80, 0.3f, 1f).Spawn();
 
-            new SmokeCloudParticle(player.position + new Vector2(0, offsetY), Vector2.UnitY * 2.25f, Color.Blue, 80, 0.3f, 1f).Spawn();
-
-            new SmokeCloudParticle(player.position + new Vector2(0, offsetY), Vector2.UnitY * 2.25f, Color.Purple, 80, 0.15f, 1f).Spawn();
+                new SmokeCloudParticle(player.position + new Vector2(i * 24, offsetY), Vector2.UnitY * 2.25f, Color.Purple, 80, 0.15f, 1f).Spawn();
+            }
+            
 
         }
     }

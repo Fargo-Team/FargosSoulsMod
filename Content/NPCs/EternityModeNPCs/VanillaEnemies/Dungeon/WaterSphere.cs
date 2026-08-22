@@ -11,13 +11,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.WaterSphere);
         public override bool InstancePerEntity => base.InstancePerEntity;
         public int Bounces = 3;
-        public override void SetDefaults(NPC npc)
-        {
-            npc.dontTakeDamage = true;
-            base.SetDefaults(npc);
-        }
         public override void AI(NPC npc)
-        {
+        { 
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest();

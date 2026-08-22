@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (!WorldSavingSystem.EternityMode) return;
 
-            if (WorldSavingSystem.MasochistModeReal) // un-stat-bloat-ening
+            if (WorldSavingSystem.MasochistModeReal && npc.lifeMax > 1) // un-stat-bloat-ening
             {
                 npc.lifeMax = (int)(npc.lifeMax * 0.9f);
                 npc.damage = (int)(npc.damage * 0.9f);

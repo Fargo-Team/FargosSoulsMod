@@ -320,7 +320,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
             if (NPC.IsABestiaryIconDummy)
                 pos = NPC.Center;
 
-            spriteBatch.Draw(texture, pos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
+            spriteBatch.Draw(texture, pos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
             return false;
         }
 

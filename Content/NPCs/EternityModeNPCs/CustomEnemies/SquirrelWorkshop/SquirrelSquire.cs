@@ -395,6 +395,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             Texture2D texture = NPC.GetTexture();
             var spef = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 pos = NPC.GetDrawPosition();
+
             if (Animation <= 2)
             {
                 pos.X += NPC.spriteDirection * 10;
@@ -411,7 +412,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             {
                 pos.X += NPC.spriteDirection * 10;
             }
-            spriteBatch.Draw(texture, pos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
+            if (NPC.IsABestiaryIconDummy)
+            {
+                pos = NPC.Center;
+                Animation = 2;
+            }
+
+            spriteBatch.Draw(texture, pos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
             return false;
         }
 

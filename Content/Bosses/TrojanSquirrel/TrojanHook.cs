@@ -1,4 +1,6 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -112,6 +114,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 Projectile.velocity = Vector2.Zero;
                 Projectile.ai[0]++;
+
+                if (Main.rand.NextBool(6))
+                {
+                    Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1, 1), Color.WhiteSmoke, 50, 0.25f, 1f);
+                    p.Spawn();
+                }
+                
 
                 if (npc.TypeAlive<TrojanSquirrelArms>())
                 {

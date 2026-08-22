@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Terraria;

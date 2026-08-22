@@ -84,6 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
         }
         public override void FindFrame(int frameHeight)
         {
+            NPC.frame.Height = 66;
             int frame = NPC.frame.Y / NPC.frame.Height;
             if (NPC.IsABestiaryIconDummy || (Perch == 0 && !NPC.HasValidTarget))
             {

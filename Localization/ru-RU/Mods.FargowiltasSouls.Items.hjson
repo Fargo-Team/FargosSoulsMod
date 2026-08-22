@@ -1465,8 +1465,8 @@ PrecisionSeal: {
 }
 
 PuffInABottle: {
-	DisplayName: Дымок в бутылке
-	Tooltip: Позволяет владельцу совершать двойной прыжок
+	// DisplayName: Puff in a Bottle
+	// Tooltip: Allows the holder to double jump
 }
 
 PumpkingsCape: {
@@ -4452,7 +4452,30 @@ ProspectorEnchant: {
 	WizardEffect: Повышает скорость копания до максимума
 }
 
+BounshroomInABottle: {
+	// DisplayName: Bounshroom in a Bottle
+	// Tooltip: Allows the holder to double jump
+}
+
 BungusBanner: {
 	// DisplayName: Bungus Banner
 	// Tooltip: ""
+}
+
+BounshroomInABalloon: {
+	// DisplayName: Bounshroom in a Balloon
+	/* Tooltip:
+		'''
+		Allows the holder to double jump
+		Increases jump height
+		''' */
+}
+
+PurpleHorseshoeBalloon: {
+	// DisplayName: Purple Horseshoe Balloon
+	/* Tooltip:
+		'''
+		Allows the holder to double jump
+		Increases jump height and negates fall damage
+		''' */
 }

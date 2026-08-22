@@ -1464,11 +1464,6 @@ PrecisionSeal: {
 		'''
 }
 
-PuffInABottle: {
-	DisplayName: Дымок в бутылке
-	Tooltip: Позволяет владельцу совершать двойной прыжок
-}
-
 PumpkingsCape: {
 	DisplayName: Плащ тыквенного короля
 	Tooltip:
@@ -4450,4 +4445,14 @@ ProspectorEnchant: {
 		«Планета вздрагивает от каждого взмаха вашей кирки»
 		'''
 	WizardEffect: Повышает скорость копания до максимума
+}
+
+BounshroomInABottle: {
+	// DisplayName: Bouncshroom in a Bottle
+	// Tooltip: Allows the holder to double jump
+}
+
+BungusBanner: {
+	// DisplayName: Bungus Banner
+	// Tooltip: ""
 }

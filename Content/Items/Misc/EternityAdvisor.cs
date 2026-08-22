@@ -1,5 +1,6 @@
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
@@ -97,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                 summonType = ModContent.ItemType<SquirrelCoatofArms>();
                 build += GetBuildText(
                     ModContent.ItemType<EurusSock>(),
-                    ModContent.ItemType<PuffInABottle>(),
+                    ModContent.ItemType<BounshroomInABottle>(),
                     ModContent.ItemType<BorealWoodEnchant>(),
                     //ModContent.ItemType<PumpkinEnchant>(),
                     //ModContent.ItemType<PalmWoodEnchant>(),
@@ -109,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                 summonType = ItemID.SlimeCrown;
                 build += GetBuildText(
                     ModContent.ItemType<EurusSock>(),
-                    ModContent.ItemType<PuffInABottle>()
+                    ModContent.ItemType<BounshroomInABottle>()
                 ) + GetBuildTextRandom(
                     3,
                     ModContent.ItemType<EbonwoodEnchant>(),

@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
@@ -60,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
 
             player.QuickSpawnItem(null, ModContent.ItemType<EurusSock>());
-            player.QuickSpawnItem(null, ModContent.ItemType<PuffInABottle>());
+            player.QuickSpawnItem(null, ModContent.ItemType<BounshroomInABottle>());
             player.QuickSpawnItem(null, ItemID.BugNet);
             player.QuickSpawnItem(null, ItemID.Squirrel);
 

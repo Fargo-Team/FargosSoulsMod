@@ -1529,11 +1529,6 @@ PrecisionSeal: {
 		'''
 }
 
-PuffInABottle: {
-	DisplayName: 烟雾瓶
-	Tooltip: 允许玩家进行二段跳
-}
-
 PumpkingsCape: {
 	DisplayName: 南瓜王的披肩
 	Tooltip:
@@ -4560,4 +4555,14 @@ ProspectorEnchant: {
 		'The planet trembles with each swing of your pick'
 		''' */
 	// WizardEffect: Capped mining speed
+}
+
+BounshroomInABottle: {
+	// DisplayName: Bouncshroom in a Bottle
+	// Tooltip: Allows the holder to double jump
+}
+
+BungusBanner: {
+	// DisplayName: Bungus Banner
+	// Tooltip: ""
 }

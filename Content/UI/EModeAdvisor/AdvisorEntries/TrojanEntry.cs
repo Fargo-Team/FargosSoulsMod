@@ -1,5 +1,6 @@
 ﻿
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Patreon.Potato;
@@ -26,7 +27,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         public override void SetupCategories()
         {
-            AddAccessoriesToCategory("Movement", [ModContent.ItemType<EurusSock>(), ModContent.ItemType<PuffInABottle>()]);
+            AddAccessoriesToCategory("Movement", [ModContent.ItemType<EurusSock>(), ModContent.ItemType<BounshroomInABottle>()]);
             AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<PalmWoodEnchant>(), ItemID.Shackle]);
             if (SoulConfig.Instance.PatreonRazor)
                 AddAccessoriesToCategory("Melee", [ModContent.ItemType<RazorContainer>()]);

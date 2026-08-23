@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -39,11 +40,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             }
             if (Damaging)
             {
-
                 Projectile.Opacity += 0.05f;
-
+                Projectile.ai[1] += 0.03f;
+                Projectile.ai[1] = MathHelper.Clamp(Projectile.ai[1], 0, 1);
             }
             Projectile.Animate(5);
+
 
             Projectile.velocity.Y += Projectile.ai[0];
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
@@ -69,10 +71,25 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(Damaging ? 0 : texture2D13.Width / 2, y3, texture2D13.Width / 2, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
+            Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
 
             SpriteEffects effects = SpriteEffects.None;
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, position, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+
+            float lerp = MathHelper.Lerp(1, 0, Projectile.ai[1]);
+            Texture2D theForbidden = TextureAssets.Extra[ExtrasID.SharpTears].Value;
+            Rectangle sparkRect = theForbidden.Frame();
+            Vector2 sparkOrigin = sparkRect.Size() / 2f;
+
+            
+            Color sparkColor = Color.Orange with { A = 150 } * lerp;
+            float scale = 0.75f * lerp;
+            if (Damaging)
+            {
+                Main.EntitySpriteDraw(theForbidden, position, sparkRect, sparkColor * lerp, 0, sparkOrigin, scale, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(theForbidden, position, sparkRect, sparkColor * lerp, 1.6f, sparkOrigin, scale, SpriteEffects.None, 0);
+            }
             return false;
         }
 

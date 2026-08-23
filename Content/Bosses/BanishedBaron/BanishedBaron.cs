@@ -393,13 +393,18 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BaronMask>(), 7));
 
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
-            rule.OnSuccess(ItemDropRule.OneFromOptions(3, ItemID.Sextant, ItemID.WeatherRadio, ItemID.FishermansGuide));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishingBobber, 4, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishingPotion, 3, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.SonarPotion, 2, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.CratePotion, 5, 2, 5));
+            rule.OnSuccess(ItemDropRule.OneFromOptions(1, 
+                ItemID.AnglerHat,
+                ItemID.AnglerVest,
+                ItemID.AnglerPants,
+                ItemID.HighTestFishingLine,
+                ItemID.AnglerEarring,
+                ItemID.TackleBox,
+                ItemID.Sextant, 
+                ItemID.WeatherRadio, 
+                ItemID.FishermansGuide,
+                ItemID.FishingBobber));
             rule.OnSuccess(ItemDropRule.Common(ItemID.GoldenBugNet, 50, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishHook, 50, 1, 1));
             rule.OnSuccess(ItemDropRule.Common(ItemID.GoldenFishingRod, 150, 1, 1));
             npcLoot.Add(rule);
 

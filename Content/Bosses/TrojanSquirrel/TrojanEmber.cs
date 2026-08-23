@@ -43,8 +43,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Projectile.Opacity += 0.05f;
                 Projectile.ai[1] += 0.03f;
                 Projectile.ai[1] = MathHelper.Clamp(Projectile.ai[1], 0, 1);
+                Projectile.Animate(5);
             }
-            Projectile.Animate(5);
+            else
+            {   
+                if (Main.rand.NextBool(16))
+                    Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1f);
+            }
+            
 
 
             Projectile.velocity.Y += Projectile.ai[0];
@@ -66,16 +72,15 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(Damaging ? 0 : texture2D13.Width / 2, y3, texture2D13.Width / 2, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+            Rectangle rectangle = new(Damaging ? 0 : 20, Damaging? 20 * Projectile.frame : 0, 10, 20);
+            Vector2 origin = rectangle.Size() / 2f;
             Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
 
             SpriteEffects effects = SpriteEffects.None;
 
-            Main.EntitySpriteDraw(texture2D13, position, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Color colorToUse = Damaging ? Color.White : lightColor;
+            Main.EntitySpriteDraw(texture, position, rectangle, Projectile.GetAlpha(colorToUse), Projectile.rotation, origin, Projectile.scale, effects, 0);
 
             float lerp = MathHelper.Lerp(1, 0, Projectile.ai[1]);
             Texture2D theForbidden = TextureAssets.Extra[ExtrasID.SharpTears].Value;
@@ -101,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(Damaging ? Color.OrangeRed : Color.Gray, Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(Damaging ? Color.OrangeRed : Color.Transparent, Color.Transparent, completionRatio) * 0.7f;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

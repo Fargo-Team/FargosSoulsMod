@@ -220,6 +220,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             EModeGlobalNPC.eaterBoss = npc.whoAmI;
 
+            if (npc.DistanceSQ(Main.LocalPlayer.Center) < 3000 * 3000)
+                Main.LocalPlayer.ZoneCorrupt = true;
+
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
             //{
             //Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);

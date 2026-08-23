@@ -130,6 +130,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             IsVenomEnraged = false;
 
+            if (npc.DistanceSQ(Main.LocalPlayer.Center) < 3000 * 3000)
+                Main.LocalPlayer.ZoneJungle = true;
+
             if (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > 3000)
             {
                 npc.velocity.Y++;

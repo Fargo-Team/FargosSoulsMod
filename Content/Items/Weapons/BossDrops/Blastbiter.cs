@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
 
         public const int MaxCharge = 1000;
-        public int Charge = 0;
+        public int Charge = 100;
         public float OldItemRotation;
         public float RecoilTime;
         public override void SaveData(TagCompound tag)

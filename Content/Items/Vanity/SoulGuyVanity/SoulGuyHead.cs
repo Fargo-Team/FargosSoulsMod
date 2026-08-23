@@ -11,7 +11,8 @@ namespace FargowiltasSouls.Content.Items.Vanity.SoulGuyVanity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Vanity/SoulGuyVanity", Name);
         public override void SetStaticDefaults()
         {
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.ShimmerTransformToItem[ItemID.FamiliarWig] = Type;
+            ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.FamiliarWig;
             ArmorIDs.Head.Sets.DrawHead[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head)] = false;
         }
 
@@ -21,10 +22,6 @@ namespace FargowiltasSouls.Content.Items.Vanity.SoulGuyVanity
             Item.height = 18;
             Item.rare = ItemRarityID.Cyan;
             Item.vanity = true;
-        }
-        public override void AddRecipes()
-        {
-
         }
     }
 }

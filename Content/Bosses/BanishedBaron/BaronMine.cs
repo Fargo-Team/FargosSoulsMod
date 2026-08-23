@@ -101,13 +101,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Floating)
             {
-                if (++Projectile.localAI[2] < 30)
+                if (++Projectile.localAI[2] < 45)
                 {
                     Projectile.velocity *= 0;
                     Projectile.Opacity = 0;
                     Projectile.scale = 0;
                 }
-                else if (Projectile.localAI[2] > 40)
+                else if (Projectile.localAI[2] > 40 + 15)
                 {
                     Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp((Projectile.localAI[0] - 40) / 30, 0, 1));
                     if (Projectile.Opacity < 1f)
@@ -126,6 +126,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             pos.Y = Math.Min(pos.Y, FargoSoulsUtil.FindGround(pos).Y);
                             pos.Y += Main.rand.Next(-6, 6);
                             Particle p = new Bubble(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
+                            p.Spawn();
+
+                            p = new SmokeCloudParticle(pos, -Vector2.UnitY * 16, Color.WhiteSmoke, 60, 0.4f, 1f);
                             p.Spawn();
                         }
                         Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Water, 0, -24, 0, default, 1f);

@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override void Update()
         {
             Scale = Vector2.Lerp(Vector2.Zero, Vector2.One * MaxSize, LifetimeRatio);
-            Opacity = MathF.Sin(Time * MathHelper.Pi / Lifetime);
+            Opacity = MathF.Sin(Time * MathHelper.Pi / Lifetime) * 0.6f;
 
             if (Scale.X >= MaxSize)
             {
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.ShockwaveDistort");
             filter.TrySetParameter("zoom", Main.GameViewMatrix.Zoom);
             filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            filter.TrySetParameter("strength", 2);
+            filter.TrySetParameter("strength", 1);
             filter.SetTexture(RenderTarget, 1);
             filter.SetTexture(FargoAssets.TurbulentNoise, 2);
             filter.Activate();

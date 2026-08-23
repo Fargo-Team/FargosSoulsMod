@@ -1137,7 +1137,8 @@ namespace FargowiltasSouls.Core.Globals
                     npcLoot.Add(BossDrop(ModContent.ItemType<TheSmallSting>()));
                     break;
                 case NPCID.Deerclops:
-                    npcLoot.Add(BossDrop(ModContent.ItemType<Terrorclaw>()));
+                    if (FargowiltasSouls.LoadWIP)
+                        npcLoot.Add(BossDrop(ModContent.ItemType<Terrorclaw>()));
                     break;
 
                 case NPCID.SkeletronHead:

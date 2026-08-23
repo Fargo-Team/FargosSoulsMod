@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
     [AutoloadEquip(EquipType.Head)]
     public class BrambleBattlemageHat : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/BrambleBattlemage", Name);
         public override void SetStaticDefaults()
         {

@@ -33,6 +33,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             ref float timer = ref Projectile.ai[1];
             timer++;
 
+            Projectile.damage = 0;
+
             if (!Main.projectile.Any(x => x.Alive() && x.type == ModContent.ProjectileType<BetsyLightningAura>()))
             {
                 Projectile.Kill();

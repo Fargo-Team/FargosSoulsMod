@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Projectile.hide = true;
         }
-        private static int BaseMaxDistance = 1000;
+        private static int BaseMaxDistance = 880;
         public int WaterwallDistance = 0;
         public override void AI()
         {
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             float p2MaxLife = baron.lifeMax / 2;
             float modifier = 1f - ((float)baron.life / p2MaxLife);
-            float distanceDecrease = 400 * modifier;
+            float distanceDecrease = 280 * modifier;
             float MaxDistance = (float)BaseMaxDistance - distanceDecrease;
             if (WorldSavingSystem.MasochistModeReal)
             {

@@ -212,11 +212,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.Reposition:
                     {
-                        int duration = WorldSavingSystem.MasochistModeReal ? 16 : 30;
+                        int duration = WorldSavingSystem.MasochistModeReal ? 22 : 30;
                         if (EModeGlobalNPC.cultBoss.IsWithinBounds(Main.maxNPCs) && FargoSoulsUtil.NPCExists(EModeGlobalNPC.cultBoss, NPCID.CultistBoss) is NPC cultist && cultist.GetGlobalNPC<LunaticCultist>().Phase == 3)
-                            duration = WorldSavingSystem.MasochistModeReal ? 50 : 65;
+                            duration = WorldSavingSystem.MasochistModeReal ? 55 : 65;
                         if (alone)
-                            duration = WorldSavingSystem.MasochistModeReal ? 8 : 30;
+                            duration = WorldSavingSystem.MasochistModeReal ? 8 : 20;
                         animation = (int)Animation.Float;
                         Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
 
@@ -498,14 +498,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
 
-                        Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * 450;
+                        Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * 600;
                         if (timer < windup)
                         {
 
                             Movement(npc, desiredPos, 1.2f, 1.2f);
 
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                            if (npc.Distance(player.Center) < 420)
+                            if (npc.Distance(player.Center) < 550)
                             {
                                 npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.8f;
                             }

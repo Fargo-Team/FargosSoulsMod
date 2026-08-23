@@ -54,6 +54,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<SparkthrowerHoldout>()] >= 1)
                 return false;
+            if (player.wet)
+                return false;
             return base.CanUseItem(player);
         }
 
@@ -115,13 +117,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             float armRot = Projectile.rotation - (Projectile.direction == -1 ? -MathHelper.PiOver2 : MathHelper.PiOver2);
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRot);
 
-            if (player.channel)
+            if (player.channel && !player.wet)
             {
                 Projectile.localAI[0] = 0;
                 player.SetDummyItemTime(30);
             }
             
-            if (!player.channel)
+            if (!player.channel || player.wet)
             {
                 Projectile.ai[1] = 0;
                 Projectile.frame = 0;

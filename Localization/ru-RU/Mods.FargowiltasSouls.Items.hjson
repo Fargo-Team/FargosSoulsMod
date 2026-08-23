@@ -806,12 +806,12 @@ WoodEnchant: {
 }
 
 WoodlandCharm: {
-	// DisplayName: Woodland Charm
-	// Tooltip: <right> in inventory to cycle carving
-	// OwlName: Owl Charm
-	// Squirrel: Increases max life by 40, but not to more than 400
-	// Owl: Spelunker and Shine Potion effect
-	// Bunny: +25% movement speed
+	DisplayName: Лесной тотем
+	Tooltip: Нажмите <right> по предмету в инвентаре, чтобы изменить его вид
+	OwlName: Тотем совы
+	Squirrel: Увеличивает максимальный запас здоровья на 40 единиц, но не превышает 400
+	Owl: Эффект зелий спелеолога и света
+	Bunny: Увеличивает скорость передвижения на 25%
 }
 
 BoxofGizmos: {
@@ -2532,8 +2532,8 @@ ScremPainting: {
 }
 
 WalkingRick: {
-	// DisplayName: Walking Rick
-	// Tooltip: "'Kien R. Oco'"
+	DisplayName: «Идущий Рик»
+	Tooltip: «Kien R. Oco»
 }
 
 TophatSquirrelBanner: {
@@ -4481,10 +4481,10 @@ PurpleHorseshoeBalloon: {
 }
 
 Sparkthrower: {
-	// DisplayName: Sparkthrower
-	/* Tooltip:
+	DisplayName: Искромёт
+	Tooltip:
 		'''
-		Uses gel for ammo
-		Hold to grind the whetstone, firing flaming embers that inflict On Fire!
-		''' */
+		Использует гель в качестве боеприпасов
+		Удерживайте, чтобы раскрутить точильный камень, выпускающий поджигающие искры
+		'''
 }

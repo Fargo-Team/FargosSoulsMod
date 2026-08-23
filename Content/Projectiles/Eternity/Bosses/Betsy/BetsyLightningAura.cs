@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (dist > 2000)
                 return false;
 
-            if (dist > 800 || dist < 100)
+            if (dist > 800)
                 return true;
 
             if (Projectile.ai[1] == 1 && Projectile.ai[2] > 180)

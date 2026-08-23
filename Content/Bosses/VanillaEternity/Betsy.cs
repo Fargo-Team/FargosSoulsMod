@@ -291,17 +291,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         FargoSoulsUtil.ScreenshakeRumble(1.5f);
                     }
 
-                    if (Timer % 6 == 0)
-                    {
-                        RoarParticles(npc, Color.Purple);
-                        for (int i = 0; i < 10; i++)
-                        {
-                            float scale = Main.rand.NextFloat(1f, 3f);
-                            float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                            new ElectricSpark(npc.Center + 60 * Vector2.UnitX.RotatedBy(randRot), (4 - scale) * 15 * Vector2.UnitX.RotatedBy(randRot),
-                                Color.Purple, scale, 35).Spawn();
-                        }
-                    }
+                    if (Timer == 5)
+                        new ScreamParticle(npc.Center, 115, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                 }
 
@@ -513,8 +504,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SoundEngine.PlaySound(SoundID.DD2_BetsyFlyingCircleAttack, npc.Center);
                     SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item66, npc.Center);
-                    for (int i = 0; i < 15; i++)
-                        new SparkParticle(npc.Center, 3 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Black, 0.3f, 45).Spawn();
+                    new ScreamParticle(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+
                     if (FargoSoulsUtil.HostCheck)
                         heldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyWindVortex>(), 0, 0, ai0: npc.whoAmI);
                     //npc.rotation = 0;
@@ -528,15 +519,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
+                    float fullRotation = 88;
                     float maxRadius = 700;
                     float radius = MathHelper.Clamp(maxRadius * Timer / 120f, 0, maxRadius);
-                    float rot = npc.direction * MathHelper.TwoPi * Timer / 120f;
+                    float rot = npc.direction * MathHelper.TwoPi * Timer / fullRotation;
                     npc.Center = Main.projectile[heldProj].Center + radius * Vector2.UnitX.RotatedBy(rot);
                     float rotLerp = MathHelper.Clamp(0.03f + 0.95f * Timer / 90f, 0, 1);
 
                     npc.rotation = MathHelper.Lerp(npc.rotation, rot + MathHelper.PiOver2, rotLerp);
 
-                    int frequency = 25;
+                    int frequency = 12;
 
                     if (radius == 700 && Timer % frequency == 0) // start shooting after vortex is finished
                     {
@@ -544,22 +536,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash with { Volume = 2f }, npc.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            if (Timer % (2 * frequency) == 0)
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation()), ModContent.ProjectileType<FlyingDragonHostile>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f);
-                            else
-                            {
-                                for (int i = -1; i < 2; i += 2)
-                                {
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation() + MathHelper.Pi * i / 8.5f),
-                                        ModContent.ProjectileType<FlyingDragonHostile>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f);
-                                }
-                            }
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation()), ModContent.ProjectileType<FlyingDragonHostile>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f);
+
                         }
                     }
 
-                    bool endCondition = Timer > 400 && Timer % 120 == 30;
+                    bool endCondition = Timer > 400 && Timer % fullRotation == fullRotation / 4;
                     if (InPhase2)
-                        endCondition = Timer > 400 - 240 && Timer % 120 == 30;
+                        endCondition = Timer > 400 - 240 && Timer % fullRotation == fullRotation / 4;
 
                     if (endCondition) // fly up from top
                     {
@@ -746,7 +730,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (Timer == 20)
                 {
-                    RoarParticles(npc, Color.White);
+                    new ScreamParticle(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
                     SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -968,8 +952,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (Timer % 15 == 0)
                         {
                             SoundEngine.PlaySound(SoundID.Item94, npc.Center);
-                            if (Timer < 120)
-                                RoarParticles(npc, Color.Purple);
                         }
 
                         if (Timer % 2 == 0)
@@ -981,13 +963,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         if (Timer % 6 == 0)
                         {
-                            for (int i = 0; i < 10; i++)
-                            {
-                                float scale = Main.rand.NextFloat(1f, 3f);
-                                float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                                new ElectricSpark(npc.Center + 60 * Vector2.UnitX.RotatedBy(randRot), (4 - scale) * 15 * Vector2.UnitX.RotatedBy(randRot),
-                                    Color.Purple, scale, 35).Spawn();
-                            }
 
                             foreach (var n in Main.ActiveNPCs) // kill everything
                             {
@@ -998,6 +973,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                             }
                         }
+
+                        if (Timer == 5)
+                            new ScreamParticle(npc.Center, 300 - 5, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                         if (Timer > 300)
                         {
@@ -1058,8 +1036,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         // make it spawn faster
                         portal.AI();
 
-                        if (Timer % 15 == 0)
-                            RoarParticles(npc, Color.White);
+
+                        if (Timer == 5)
+                            new ScreamParticle(npc.Center, 220 - 5, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                         const float speedMult = 3f;
                         foreach (NPC n in Main.ActiveNPCs)
@@ -1120,20 +1099,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (Timer % 15 == 0)
                             {
                                 SoundEngine.PlaySound(SoundID.Item94, npc.Center);
-                                if (Timer < 120)
-                                    RoarParticles(npc, Color.Purple);
                             }
 
-                            if (Timer % 6 == 0)
-                            {
-                                for (int i = 0; i < 10; i++)
-                                {
-                                    float scale = Main.rand.NextFloat(1f, 3f);
-                                    float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                                    new ElectricSpark(npc.Center + 60 * Vector2.UnitX.RotatedBy(randRot), (4 - scale) * 15 * Vector2.UnitX.RotatedBy(randRot),
-                                        Color.Purple, scale, 35).Spawn();
-                                }
-                            }
+                            if (Timer == 5)
+                                new ScreamParticle(npc.Center, 115, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                             int range = DD2Event.ArenaHitbox.Width / 4;
                             JamAllDD2Sentries(npc, range);
@@ -1234,9 +1203,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (frameY == 3)
                 {
+                    if (Timer == 5)
+                        new ScreamParticle(npc.Center, 175, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
                     if (Timer % 60 == 20)
                     {
-                        RoarParticles(npc, Color.White);
                         SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                     }
 

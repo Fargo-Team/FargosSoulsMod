@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             Projectile.Opacity = 1f;
             Projectile.light = 0.3f;
-            Projectile.timeLeft = 300;
+            Projectile.timeLeft = 60 * 1;
 
         }
 
@@ -219,7 +219,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             Projectile.velocity.X *= 0.99f;
-            Projectile.velocity.Y += 0.12f;
+            Projectile.velocity.Y += 0.2f;
             if (++Projectile.frameCounter >= 5)
             {
                 if (++Projectile.frame >= Main.projFrames[Type])
@@ -228,6 +228,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             Projectile.ai[1] += 0.03f;
             Projectile.ai[1] = MathHelper.Clamp(Projectile.ai[1], 0, 1);
+
+            if (Projectile.timeLeft < 30)
+            {
+                Projectile.Opacity -= 1f / 30;
+                Projectile.scale -= 1f / 30;
+                if (Projectile.Opacity < 0.4f)
+                    Projectile.damage = 0;
+            }
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -275,7 +283,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             for (int i = 0; i < 5; i++)
             {
-                Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1f);
+                Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1f * Projectile.scale);
             }
         }
 

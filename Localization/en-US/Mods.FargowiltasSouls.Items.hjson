@@ -346,7 +346,6 @@ MinerEnchant: {
 	Tooltip:
 		'''
 		30% increased mining speed
-		Shows the location of enemies, traps, and treasures
 		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
 		'The children yearn for the mines'
@@ -4417,7 +4416,6 @@ ProspectorEnchant: {
 		'''
 		Digs soft tiles in a 3x3 area
 		60% increased mining speed
-		Shows the location of enemies, traps, and treasures
 		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
 		'The planet trembles with each swing of your pick'

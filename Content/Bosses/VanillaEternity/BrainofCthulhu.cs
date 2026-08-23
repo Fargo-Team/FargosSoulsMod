@@ -115,6 +115,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC.crimsonBoss = npc.whoAmI;
             EModeGlobalNPC.brainBoss = npc.whoAmI;
 
+            if (npc.DistanceSQ(Main.LocalPlayer.Center) < 3000 * 3000)
+                Main.LocalPlayer.ZoneCrimson = true;
+
             if (Main.LocalPlayer.active && Main.LocalPlayer.Eternity().ShorterDebuffsTimer < 2)
                 Main.LocalPlayer.Eternity().ShorterDebuffsTimer = 2;
 

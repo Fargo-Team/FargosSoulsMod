@@ -501,6 +501,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (arms == null && Grappling)
                 Grappling = false;
 
+            if (LegFrameType == (int)LegAnimationType.Walking && (LegFrameAltY == (LegFrameMax - 1) || LegFrameY == (LegFrameMax - 1)) && (LegFramecounter >= 2.5f || LegFramecounter <= 0f))
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.TrojanStep with { Volume = 0.6f, Pitch = 0, PitchVariance = 1 }, NPC.Bottom);
+            }
+
             bool despawn = false;
             switch ((int)State)
             {
@@ -1108,10 +1113,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             LegFrameY = 0;
                         }
                             
-                        if ((LegFrameAltY == (LegFrameMax - 1) || LegFrameY == (LegFrameMax - 1)) && (LegFramecounter >= 2.5f || LegFramecounter <= 0f))
-                        {
-                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanStep with { Volume = 0.6f, Pitch = 0, PitchVariance = 1 }, NPC.Bottom);
-                        }
                         if (LegFramecounter >= 2.5f)
                         {
                             LegFramecounter = 0;

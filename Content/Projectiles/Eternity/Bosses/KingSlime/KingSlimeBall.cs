@@ -29,6 +29,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
             Projectile.ignoreWater = true;
             Projectile.tileCollide = true;
             Projectile.timeLeft = 300;
+
+            Projectile.light = 1;
         }
 
         public override void OnSpawn(IEntitySource source)

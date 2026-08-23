@@ -607,7 +607,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     break;
 
                 case (int)StateEnum.Running:
-                    {   
+                    {
+                        Main.NewText(LegFrameType);
                         Vector2 target = player.Bottom - Vector2.UnitY;
                         float distance = NPC.Center.X - target.X;
                         bool passedTarget = Math.Sign(distance) == NPC.localAI[1];
@@ -1147,9 +1148,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         int animLength = AnimationLengthOverride;
                         int framesPerFrame = 3;
                         if (animLength > 0)
-                            framesPerFrame = (int)(animLength / 5f);
+                            framesPerFrame = (int)(animLength / 10f);
                         bool PreparingJump = State == (int)StateEnum.Jumping;
-                        bool PreparingRun = State == (int)StateEnum.Walking || (State == (int)StateEnum.TelegraphAttack && NPC.ai[3] == 0f);
+                        bool PreparingRun = State == (int)StateEnum.Running || (State == (int)StateEnum.TelegraphAttack && NPC.ai[3] == 0f);
 
                         LegFrameX = 0;
                         if (++LegFramecounter >= framesPerFrame)
@@ -1159,7 +1160,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 LegFrameY = 5;
                            
                             if (LegFrameY >= 5)
-                            {
+                            {  
                                 if (PreparingJump)
                                 {
                                     LegFrameX = 4;
@@ -1182,9 +1183,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 case (int)LegAnimationType.Running:
                     {
                         ++LegFramecounter;
+                        int animLength = AnimationLengthOverride;
+                        int framesPerFrame = 3;
+                        if (animLength > 0)
+                            framesPerFrame = (int)(animLength / 5f);
 
                         //Reverse running to move to next stage
-                        if (State == (int)StateEnum.Walking && NPC.localAI[0] <= 0)
+                        if (State == (int)StateEnum.Walking)
                         {
                             LegFrameX = 1;
                             if (LegFramecounter >= 16)
@@ -1199,7 +1204,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         }
                         else if (LegFrameX == 1) //Running
                         {
-                            if (LegFramecounter >= 12)
+                            if (LegFramecounter >= framesPerFrame)
                             {
                                 LegFramecounter = 0;
                                 if (++LegFrameY >= 2)

@@ -774,12 +774,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool CheckDead(NPC npc)
         {
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism) && Main.npc[EModeGlobalNPC.spazBoss].life > 1) //spaz still active
-            {
-                Main.npc[EModeGlobalNPC.spazBoss].StrikeInstantKill();
-                Main.npc[EModeGlobalNPC.spazBoss].netUpdate = true;
-                return false;
-            }
 
             return base.CheckDead(npc);
         }
@@ -951,10 +945,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             NPC retinazer = FargoSoulsUtil.NPCExists(EModeGlobalNPC.retiBoss, NPCID.Retinazer);
 
-            if (retinazer != null)
+            if (retinazer != null && npc.life > 500)
                 npc.realLife = retinazer.whoAmI;
             else
-                npc.StrikeInstantKill();
+                npc.realLife = -1;
 
             float modifier = (float)npc.life / npc.lifeMax;
             if (WorldSavingSystem.MasochistModeReal)
@@ -1515,12 +1509,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool CheckDead(NPC npc)
         {
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.retiBoss, NPCID.Retinazer) && Main.npc[EModeGlobalNPC.retiBoss].life > 1) //reti still active
-            {
-                Main.npc[EModeGlobalNPC.retiBoss].StrikeInstantKill();
-                Main.npc[EModeGlobalNPC.retiBoss].netUpdate = true;
-                return true;
-            }
 
             return base.CheckDead(npc);
         }

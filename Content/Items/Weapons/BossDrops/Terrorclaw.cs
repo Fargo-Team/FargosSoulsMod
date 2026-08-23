@@ -8,6 +8,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class Terrorclaw : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
 
         public override void SetDefaults()

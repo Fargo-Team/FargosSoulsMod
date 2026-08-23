@@ -109,9 +109,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         }
                         */
                     }
-
-                    if (++NPC.ai[1] % (body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 38 : 45) == 0)
+                    int atkFreq = body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 45 : 45;
+                    if (++NPC.ai[1] % atkFreq == 0)
                     {
+                        int atkC = (int)(NPC.ai[1] / atkFreq);
                         bool doAttack = true;
                         if (!WorldSavingSystem.MasochistModeReal && NPC.localAI[1] == 0)
                         {
@@ -125,20 +126,20 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                             const float gravity = 0.2f;
                             float time = 100f;
-                            if (body.dontTakeDamage || WorldSavingSystem.MasochistModeReal)
-                                time = 80f;
-                            Vector2 distance = Main.player[NPC.target].Center + Vector2.UnitX * NPC.direction * 60 - pos;// + player.velocity * 30f;
+                            int mult = WorldSavingSystem.MasochistModeReal ? 110 : 75;
+                            Vector2 distance = Main.player[NPC.target].Center + Vector2.UnitX * NPC.direction * mult * (4 - atkC) - pos;// + player.velocity * 30f;
+                            int minDist = 240;
+                            distance.X = Math.Max(Math.Abs(distance.X), minDist) * Math.Sign(distance.X);
                             distance *= 1.2f;
                             distance.X /= time;
                             distance.Y = distance.Y / time - 0.5f * gravity * time;
-                            for (int i = 0; i < 5; i++)
+                            for (int i = 1; i < 4; i++)
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon, pos);
-                                    Vector2 rand = Main.rand.NextVector2Square(-0.75f, 0.75f);
-                                    rand.Y *= 2;
-                                    rand.X *= 4;
+                                    Vector2 rand = Main.rand.NextVector2Square(-0.45f, 0.75f);
+                                    rand.X += NPC.direction * (i - 2) * 0.7f;
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance + rand,
                                         ModContent.ProjectileType<TrojanAcorn>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                                 }

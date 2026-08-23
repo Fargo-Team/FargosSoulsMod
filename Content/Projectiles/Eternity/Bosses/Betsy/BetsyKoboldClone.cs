@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -49,6 +50,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Timer++;
             if (Timer % 2 == 0)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Scale: 2f);
+
+            new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), -Projectile.velocity / 2, Color.WhiteSmoke, 60, 0.15f, 1f).Spawn();
 
             if (Timer == 1)
             {
@@ -155,6 +158,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             {
                 int goreId = Main.rand.NextFromCollection([GoreID.DD2KoboldFlyerT2_1, GoreID.DD2KoboldFlyerT2_2, GoreID.DD2KoboldFlyerT2_3, GoreID.DD2KoboldFlyerT2_4, GoreID.DD2KoboldFlyerT2_5]);
                 Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY, goreId);
+            }
+            int sparkDuration = 20;
+            float sparkVel = 200f / sparkDuration;
+            int amt = 12;
+            for (int i = 0; i < amt; i++)
+            {
+                Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                vel /= 1.2f;
+                Vector2 cloudoffset = Main.rand.NextVector2Circular(200f, 200f);
+                cloudoffset /= 30;
+                var p = new SmokeCloudParticle(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
+                p.Spawn();
             }
             if (FargoSoulsUtil.HostCheck)
                 Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BetsyFusedSigilProj>(),

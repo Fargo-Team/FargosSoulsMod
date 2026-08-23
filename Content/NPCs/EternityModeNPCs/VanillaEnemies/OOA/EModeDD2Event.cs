@@ -210,7 +210,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 case 5: // Goblins, Goblin Bombers, Wyverns, Javelinsts, and Dark Mage
                     if (GetWaveProgressPercent() > 0.5f && !NPC.AnyNPCs(DD2DarkMageT1))
                         npc = OOANPC(x, y, DD2DarkMageT1);
-                    else if (BetsyBlockSpawn && Main.rand.NextBool(2))
+                    else if (BetsyBlockSpawn && Main.rand.NextBool(3))
                         break;
                     else if (Main.rand.NextBool(12) && NPC.CountNPCS(DD2WyvernT1) < num3)
                         npc = OOANPC(x, y, DD2WyvernT1);
@@ -338,7 +338,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
                         if (GetWaveProgressPercent() > 0.5f && !NPC.AnyNPCs(DD2OgreT2))
                             num7 = OOANPC(x, y, DD2OgreT2);
-                        else if (BetsyBlockSpawn && Main.rand.NextBool(2))
+                        else if (BetsyBlockSpawn && Main.rand.NextBool(4))
                             break;
                         else if (Main.rand.NextBool(9) && NPC.CountNPCS(DD2DrakinT2) < num6)
                             num7 = OOANPC(x, y, DD2DrakinT2);

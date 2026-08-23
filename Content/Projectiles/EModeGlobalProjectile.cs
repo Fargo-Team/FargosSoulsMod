@@ -1,4 +1,5 @@
 using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
@@ -1370,6 +1371,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.PhantasmalEye:
                     if (NonSwarmFight(projectile, NPCID.MoonLordHand, NPCID.MoonLordHead, NPCID.MoonLordFreeEye))
                     {
+                        MoonLordTrail(projectile);
                         if (projectile.ai[0] == 2 && counter > 60) //diving down and homing
                             projectile.velocity.Y = 9;
                         else
@@ -1382,6 +1384,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         else if (projectile.velocity.X < -cap)
                             projectile.velocity.X = -cap;
                     }
+                    break;
+                case ProjectileID.PhantasmalBolt:
+                    MoonLordTrail(projectile);
                     break;
 
                 case ProjectileID.PhantasmalSphere:
@@ -1414,6 +1419,8 @@ namespace FargowiltasSouls.Content.Projectiles
                             {
                                 projectile.velocity = projectile.velocity.ClampLength(0, 9);
                             }
+
+                            MoonLordTrail(projectile, 50);
                         }
                     }
                     break;
@@ -1531,6 +1538,13 @@ namespace FargowiltasSouls.Content.Projectiles
                 if (!Collision.SolidCollision(nextPos, projectile.width, projectile.height))
                     projectile.position = nextPos;
             }*/
+        }
+        public static void MoonLordTrail(Projectile projectile, int width = 32)
+        {
+            var metaball = ModContent.GetInstance<MoonLordMetaball>();
+            Vector2 pos = Vector2.Lerp(Main.rand.NextVector2FromRectangle(projectile.Hitbox), projectile.Center, 0.7f);
+            pos += projectile.velocity.SafeNormalize(Vector2.Zero) * projectile.width * 0.5f;
+            metaball.CreateParticle(pos, projectile.velocity / 2 + Main.rand.NextVector2Circular(1, 1) * 0.3f, width, width);
         }
         private int FadeTimer = 0;
         public static HashSet<int> FancySwings => [
@@ -2447,10 +2461,27 @@ namespace FargowiltasSouls.Content.Projectiles
                     return false;
 
                 case ProjectileID.QueenBeeStinger:
-                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
                     {
-                        FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.Goldenrod, glowRadius: 2f);
-                        return false;
+                        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+                        {
+                            FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.Goldenrod, glowRadius: 2f);
+                            return false;
+                        }
+                    }
+
+                    break;
+
+                case ProjectileID.PhantasmalEye:
+                case ProjectileID.PhantasmalBolt:
+                case ProjectileID.PhantasmalSphere:
+                    { 
+                        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore) && Main.npc[EModeGlobalNPC.moonBoss] is NPC n && n.TryGetGlobalNPC(out MoonLordCore core) && core.RunEmodeAI ||
+                            Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu) && Main.npc[EModeGlobalNPC.eyeBoss] is NPC n2 && n2.TryGetGlobalNPC(out EyeofCthulhu eye) && eye.RunEmodeAI)
+                        {
+                            float radius = projectile.type == ProjectileID.PhantasmalSphere ? 4 : 4;
+                            FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.LimeGreen , glowRadius: radius);
+                            return false;
+                        }
                     }
                     break;
 

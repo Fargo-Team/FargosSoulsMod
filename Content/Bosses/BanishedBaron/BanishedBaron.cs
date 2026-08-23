@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
-            NPC.lifeMax = 28000;
+            NPC.lifeMax = 22000;
             NPC.defense = 15;
             NPC.damage = 56;
             NPC.knockBackResist = 0f;
@@ -393,13 +393,18 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BaronMask>(), 7));
 
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
-            rule.OnSuccess(ItemDropRule.OneFromOptions(3, ItemID.Sextant, ItemID.WeatherRadio, ItemID.FishermansGuide));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishingBobber, 4, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishingPotion, 3, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.SonarPotion, 2, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.CratePotion, 5, 2, 5));
+            rule.OnSuccess(ItemDropRule.OneFromOptions(1, 
+                ItemID.AnglerHat,
+                ItemID.AnglerVest,
+                ItemID.AnglerPants,
+                ItemID.HighTestFishingLine,
+                ItemID.AnglerEarring,
+                ItemID.TackleBox,
+                ItemID.Sextant, 
+                ItemID.WeatherRadio, 
+                ItemID.FishermansGuide,
+                ItemID.FishingBobber));
             rule.OnSuccess(ItemDropRule.Common(ItemID.GoldenBugNet, 50, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishHook, 50, 1, 1));
             rule.OnSuccess(ItemDropRule.Common(ItemID.GoldenFishingRod, 150, 1, 1));
             npcLoot.Add(rule);
 
@@ -651,12 +656,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer == 60)
             {
-                //SoundEngine.PlaySound(SoundID.Item21, NPC.Center);
-                //SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -24);
-                }
+                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronSummon"), NPC.Center);
+
+                new ScreamParticle(NPC.Center, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<MechLure>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], ref droppedSummon, WorldSavingSystem.EternityMode);
 
                 string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
@@ -680,7 +682,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
             }
-            if (Timer > (fables ? 150 : 90))
+            if (Timer > 150)
             {
                 HitPlayer = true;
                 StateReset();
@@ -1183,7 +1185,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1SeafloorMines()
         {
             int windup = 20;
-            int waitTime = 25 + (WorldSavingSystem.MasochistModeReal ? 75 : 140);
+            int waitTime = 25 + (WorldSavingSystem.MasochistModeReal ? 75 : 140) + 15;
 
             int freq = 12;
             int amt = 4;
@@ -1197,6 +1199,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 // sfx
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronRoar with { Pitch = -0.25f }, NPC.Center);
+
+                new ScreamParticle(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                 LockVector1 = player.Center;
                 ScreenShakeSystem.StartShakeAtPoint(NPC.Center, 4f);
@@ -1387,7 +1391,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 AI3 += Math.Sign(AI3);
                 float fadeTimer = Math.Abs(AI3);
                 fadeTimer = (int)fadeTimer;
-                int fadeTime = 40;
+                int fadeTime = 52;
                 if (fadeTimer < fadeTime)
                 {
                     EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
@@ -1809,7 +1813,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             HeadFrameType = (int)HeadAnimationID.LaserLoop;
 
             const int PositioningTime = 60;
-            int WindupTime = WorldSavingSystem.MasochistModeReal ? 65 : 95;
+            int WindupTime = WorldSavingSystem.MasochistModeReal ? 85 : 95;
             int AttackTime = 120;
             const int Endlag = 10;
             const float MaxRot = MathHelper.Pi / 5;
@@ -1823,8 +1827,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Vector2 center = arena.Center;
                     var whirlpool = arena.As<BaronArenaWhirlpool>();
-                    float minDistance = NPC.width * 2.25f;
-                    LockVector1.X = MathHelper.Clamp(LockVector1.X, center.X - whirlpool.WaterwallDistance + minDistance, center.X + whirlpool.WaterwallDistance - minDistance);
+                    float minDistance = NPC.width * 4f;
+                    if (center.X - whirlpool.WaterwallDistance + minDistance >= center.X + whirlpool.WaterwallDistance - minDistance)
+                        LockVector1.X = center.X;
+                    else
+                        LockVector1.X = MathHelper.Clamp(LockVector1.X, center.X - whirlpool.WaterwallDistance + minDistance, center.X + whirlpool.WaterwallDistance - minDistance);
                 }
 
             }
@@ -1847,7 +1854,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserTelegraph with { Volume = 1.25f }, NPC.Center);
                     NPC.netUpdate = true;
-
+                    new ScreamParticle(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
                     LockVector2 = player.Center;
                 }
                 AI3 = MathHelper.SmoothStep(0, 1, (Timer - PositioningTime) / WindupTime); // telegraph opacity

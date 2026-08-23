@@ -95,11 +95,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(justFiredShot);
+            writer.Write(Projectile.localAI[0]);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             justFiredShot = reader.ReadBoolean();
+            Projectile.localAI[0] = reader.ReadSingle();
         }
 
         public override bool PreAI()

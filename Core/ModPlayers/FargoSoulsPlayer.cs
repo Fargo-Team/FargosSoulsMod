@@ -213,7 +213,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             tag.Add($"{Mod.Name}.{Player.name}.ActiveSkills", activeSkills);
 
-            tag.Add("SquirrelCharmMode", SquirrelCharmMode);
+            tag.Add("SquirrelCharmMode", WoodlandCharmMode);
 
             Toggler.Save();
         }
@@ -247,7 +247,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 ActiveSkills[i] = savedSkills[i] == "Empty" ? null : AccessoryEffectLoader.AccessoryEffects.Find(x => x.Name == savedSkills[i]);
             }
 
-            SquirrelCharmMode = tag.ContainsKey("SquirrelCharmMode") ? tag.GetAsInt("SquirrelCharmMode") : 0;
+            WoodlandCharmMode = tag.ContainsKey("SquirrelCharmMode") ? tag.GetAsInt("SquirrelCharmMode") : 0;
         }
         public override void OnEnterWorld()
         {

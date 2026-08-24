@@ -1,5 +1,6 @@
 SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
+// CraftingTreeMenu: "[i:FargowiltasSouls/EternitySoul] Crafting Tree"
 
 DeviQuestBoard: {
 	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Доска с заданиями"

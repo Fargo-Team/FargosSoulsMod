@@ -106,6 +106,7 @@ TogglesEternity:
 	'''
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
+// SquirrelWorkshopGen: Constructing a squirrely hideout...
 
 EModeAdvisor: {
 	Summon: Как призвать

@@ -4,6 +4,7 @@
     <AssemblyName>FargowiltasSouls</AssemblyName>
 	  <LangVersion>preview</LangVersion>
 	  <Nullable>enable</Nullable>
+	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <AdditionalFiles Remove="compile_temp\**" />

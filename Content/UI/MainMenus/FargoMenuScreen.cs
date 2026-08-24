@@ -16,10 +16,6 @@ namespace FargowiltasSouls.Content.UI.MainMenus
 
         private Asset<Texture2D> LogoGlow => FargoAssets.UI.MainMenu.MenuLogoGlow; // forgor ? FargoAssets.UI.MainMenu.ForgorMenuLogoGlow : FargoAssets.UI.MainMenu.MenuLogoGlow;
 
-        //public override Asset<Texture2D> SunTexture => ModContent.Request<Texture2D>($"");
-
-        //public override Asset<Texture2D> MoonTexture => ModContent.Request<Texture2D>($"");
-
         public override int Music => FargowiltasSouls.MusicMod is Mod musicMod
                 ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Nein") : MusicID.MenuMusic;
 
@@ -36,16 +32,23 @@ namespace FargowiltasSouls.Content.UI.MainMenus
 
         public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
         {
-            //drawColor = Color.Cyan; // Changes the draw color of the logo
             drawColor = Color.White;
-            return true;
-        }
+            logoRotation = 0;
+            logoScale = 1;
 
-        public override void PostDrawLogo(SpriteBatch spriteBatch, Vector2 logoDrawCenter, float logoRotation, float logoScale, Color drawColor)
-        {
-            base.PostDrawLogo(spriteBatch, logoDrawCenter, logoRotation, logoScale, drawColor);
+            var scale = new Vector2(1 + float.Sin(Main.GlobalTimeWrappedHourly * 0.5f) * 0.05f, 1) * logoScale;
+            var texture = FargoAssets.UI.MainMenu.MenuLogo.Value;
+            Vector2 origin = texture.Size() * 0.5f;
 
-            spriteBatch.Draw(LogoGlow.Value, logoDrawCenter, null, Color.White, logoRotation, LogoGlow.Value.Size() / 2, logoScale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(texture, logoDrawCenter, null, drawColor, logoRotation, origin, scale, SpriteEffects.None, 0);
+
+            texture = FargoAssets.UI.MainMenu.MenuLogoBottom.Value;
+            origin = texture.Size() * 0.5f;
+            float offset = FargoAssets.UI.MainMenu.MenuLogo.Value.Height * 0.6f * logoScale + 5 * float.Sin(Main.GlobalTimeWrappedHourly * 0.5f);
+
+            spriteBatch.Draw(texture, logoDrawCenter + Vector2.UnitY * offset, null, drawColor, logoRotation, origin, scale, SpriteEffects.None, 0);
+
+            return false;
         }
     }
 }

@@ -1,0 +1,367 @@
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.Graphics.Effects;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Sky.Mutant
+{
+    public partial class MutantSky : CustomSky
+    {
+        #region Abstract override
+        public override void Activate(Vector2 position, params object[] args) => isActive = true;
+        public override void Deactivate(params object[] args) => isActive = false;
+        public override void Reset() => isActive = false;
+        public override bool IsActive() => isActive;
+        #endregion
+
+        public override void OnLoad()
+        {
+            Background = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Misc/MutantBackground");
+        }
+
+        public override float GetCloudAlpha() => 1f - opacity;
+
+        public override Color OnTileColor(Color inColor)
+        {
+            Color skyColor = Color.Lerp(Color.White, drawColor, 0.5f);
+            return Color.Lerp(skyColor, inColor, 1f - opacity);
+        }
+
+        #region Update
+        private void OnFirstTick()
+        {
+            drawColor = MainColor;
+        }
+
+        public override void Update(GameTime gameTime)
+        {
+            if (!firstTick)
+            {
+                firstTick = true;
+                OnFirstTick();
+            }
+
+            float inc = 0.01f;
+            if (ShouldBeActive)
+            {
+                opacity += inc;
+                ActiveUpdate();
+            }
+            else
+            {
+                opacity -= inc;
+
+                if (opacity <= 0)
+                    Deactivate();
+            }
+
+            ClampVariables();
+        }
+
+        private void ActiveUpdate()
+        {
+            if (MutantReal)
+            {
+                MutantUpdate();
+                return;
+            }
+
+            if (MonolithReal)
+                MonolithUpdate();
+        }
+
+        private void MutantUpdate()
+        {
+            bool noExtraElements = false;
+            bool clouds = false;
+
+            float inc = 0.01f;
+
+            if (MutantCheck(out var n))
+            {
+                bool finalPhase = n.ai[0] < 0;
+                mutantLifeIntensity = finalPhase ? 1 : 1 - n.life / (float)n.lifeMax;
+            }
+
+            switch (CurrentState)
+            {
+                case (int)MutantAttacks.FinalSpark:
+                    newColor = Color.Cyan;
+
+                    if (MutantBoss.DoingSuperFinalSpark)
+                    {
+                        noExtraElements = true;
+                        newColor = Color.Lerp(Color.Cyan, Color.Black, 0.5f);
+                    }
+                    break;
+
+                case (int)MutantAttacks.PhaseTransition:
+                    newColor = Color.Black;
+                    noExtraElements = true;
+                    break;
+
+                case (int)MutantAttacks.QueenSlimeReal:
+                    newColor = Color.Purple;
+                    break;
+
+                case (int)MutantAttacks.RayFans:
+                    newColor = Color.Red;
+                    break;
+
+                case (int)MutantAttacks.SlimeRain:
+                    newColor = Color.Navy;
+                    noExtraElements = true;
+                    clouds = true;
+                    break;
+
+                case (int)MutantAttacks.Empress:
+                    newColor = EmpressColor();
+                    break;
+
+                default: newColor = MainColor; break;
+            }
+
+            bool swap = drawColor != newColor;
+            if (swap)
+            {
+                shouldSwitchColor = true;
+                SwitchColor(newColor);
+            }
+
+            if (noExtraElements) extraElementsOpacity -= inc;
+            else if (!noExtraElements && extraElementsOpacity < 1) extraElementsOpacity += inc;
+
+            if (clouds) darkCloudsOpacity += inc;
+            else if (!clouds && darkCloudsOpacity > 0) darkCloudsOpacity -= inc;
+        }
+
+        private void MonolithUpdate()
+        {
+            float inc = 0.01f;
+            if (extraElementsOpacity < 1)
+                extraElementsOpacity += inc;
+
+            if (mutantLifeIntensity < 1)
+            {
+                mutantLifeIntensity += inc;
+                if (mutantLifeIntensity > 1)
+                    mutantLifeIntensity = 1;
+            }
+        }
+
+        private void ClampVariables()
+        {
+            opacity = float.Clamp(opacity, 0, 1);
+            extraElementsOpacity = float.Clamp(extraElementsOpacity, 0, 1);
+            darkCloudsOpacity = float.Clamp(darkCloudsOpacity, 0, 1);
+        }
+
+        private void SwitchColor(Color newColor)
+        {
+            if (!shouldSwitchColor)
+                return;
+
+            drawColor = Color.Lerp(drawColor, newColor, switchLerp * 0.1f);
+            switchLerp += 0.01f;
+
+            if (switchLerp >= 1)
+            {
+                switchLerp = 0;
+                shouldSwitchColor = false;
+                drawColor = newColor;
+            }
+        }
+
+        private Color EmpressColor()
+        {
+            if (Main.dayTime)
+                return Color.Gold;
+            else
+                return Color.DeepPink;
+
+            //Color cyan = Color.Cyan;
+            //Color yellow = Color.Yellow;
+            //Color pink = Color.DeepPink;
+            //float choice = Main.GlobalTimeWrappedHourly % 3;
+
+            //Main.NewText(choice);
+
+            //if (choice < 1) return Color.Lerp(cyan, yellow, choice);
+            //if (choice < 2) return Color.Lerp(yellow, pink, choice - 1);
+            //if (choice < 3) return Color.Lerp(pink, cyan, choice - 2);
+
+            return Color.Black;
+        }
+        #endregion
+
+        public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
+        {
+            if (maxDepth < 0 || minDepth >= 0)
+                return;
+
+            var pixel = TextureAssets.MagicPixel.Value;
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
+
+            DrawMutantSky(false, opacity, drawColor, extraElementsOpacity, mutantLifeIntensity);
+
+            if (darkCloudsOpacity > 0)
+                DrawDarkClouds(spriteBatch, pixel, fullScreen);
+        }
+
+        #region Draw Methods
+        private void DrawDarkClouds(SpriteBatch spriteBatch, Texture2D pixel, Rectangle fullScreen)
+        {
+            var shader = ShaderManager.GetShader("FargowiltasSouls.BaronSkyShader");
+            shader.SetTexture(FargoAssets.TurbulentNoise, 1);
+            shader.TrySetParameter("mainColor", (Color.Lerp(Color.Gray, Color.Blue, 0.2f)).ToVector4());
+            shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+            shader.TrySetParameter("opacity", darkCloudsOpacity * opacity);
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.Draw(pixel, fullScreen, Color.White);
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
+        }
+
+        #region Static
+        public static void DrawMutantSky(bool ui, float opacity, Color? newColor = null, float extraElements = 1, float mutantIntensity = 1)
+        {
+            Vector2 centerOffset = Vector2.UnitY * 50;
+            Vector2 screenCenter = Main.screenPosition + Main.ScreenSize.ToVector2() * 0.5f - centerOffset;
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
+
+            var spriteBatch = Main.spriteBatch;
+            Matrix transformMatrix = ui ? Main.UIScaleMatrix : FargoSoulsUtil.VanillaTransformationMatrix;
+            float yLerp = ui ? 0.7f : Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
+
+            Color color = newColor is null ? MutantSky.MutantColor : (Color)newColor;
+
+            DrawGradient();
+            DrawSky();
+
+            if (!ui) DrawTvBands();
+
+            DrawAurora();
+
+            DrawBackground();
+
+            if (!ui) DrawVignette();
+
+            #region Methods
+            void DrawGradient()
+            {
+                spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}").Value, fullScreen, color * opacity * 1.2f);
+            }
+
+            void DrawSky()
+            {
+                var space = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/deepspace");
+                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.MutantNewBackgroundShader");
+
+                shader.SetTexture(space.Value, 1);
+                shader.TrySetParameter("radius", Main.screenHeight * 1.6f);
+                shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
+                shader.TrySetParameter("anchorPoint", screenCenter - Vector2.UnitY * Main.screenHeight * 2);
+                shader.TrySetParameter("screenPosition", Main.screenPosition);
+                shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                shader.TrySetParameter("maxOpacity", opacity * 1 * 0.5f * extraElements);
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, transformMatrix);
+
+                spriteBatch.Draw(pixel, fullScreen, Color.White);
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, null, transformMatrix);
+            }
+
+            void DrawAurora()
+            {
+                var texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/Aurora").Value;
+                var mainColor = Color.Lerp(Color.White * 0.65f, Color.Blue, 0.15f).ToVector4();
+
+                var shader = ShaderManager.GetShader("FargowiltasSouls.Aurora");
+                shader.SetTexture(FargoAssets.HarshNoise, 1);
+                shader.SetTexture(texture, 2);
+                shader.SetTexture(FargoAssets.ColorNoiseMap, 3, SamplerState.LinearWrap);
+                shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+                shader.TrySetParameter("opacity", opacity * extraElements);
+                shader.TrySetParameter("mainColor", mainColor);
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, transformMatrix);
+
+                spriteBatch.Draw(pixel, fullScreen, Color.White);
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, transformMatrix);
+            }
+
+            void DrawBackground()
+            {
+                var bg = Background.Value;
+                float[] scalers = [0.1f, 0.15f, 0.2f];
+                float[] yOffset = [0f, 80f, 240f];
+                float[] colorLerps = [0.2f, 0.5f, 0.9f];
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, Main.Rasterizer, null, transformMatrix);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    Color bgColor = Color.Lerp(color, Color.Black, colorLerps[i]);
+                    Rectangle bgFrame = new(0, bg.Height / 3 * i, (int)((bg.Width * 1.5f) + Main.screenWidth), bg.Height);
+
+                    Vector2 bgPosition = new
+                    (
+                        -screenCenter.X * scalers[i] % bg.Width,
+                        MathHelper.Lerp(Main.screenHeight / 2 + yOffset[i], Main.screenHeight * (ui ? 0.5f : 0.85f) + yOffset[i] / 2, 1 - yLerp)
+                    );
+
+                    spriteBatch.Draw(bg, bgPosition, bgFrame, bgColor * opacity);
+                }
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, transformMatrix);
+            }
+
+            if (!ui) return;
+
+            void DrawVignette()
+            {
+                spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantVignette").Value, fullScreen, (FargoSoulsUtil.AprilFools ? Color.Red : Color.Blue) * 1 * 0.15f * opacity);
+            }
+
+            void DrawTvBands()
+            {
+                var risingFlame = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/MutantFlame");
+
+                ManagedShader wavyTvShader = ShaderManager.GetShader("FargowiltasSouls.MutantBackgroundShader");
+                wavyTvShader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+                wavyTvShader.TrySetParameter("screenPosition", Main.screenPosition);
+                wavyTvShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                wavyTvShader.TrySetParameter("scrollSpeed", opacity);
+                wavyTvShader.TrySetParameter("opacity", opacity * extraElements * mutantIntensity); /*shaderIntensity * lifeIntensity * extraElementsIntensity*/
+                wavyTvShader.SetTexture(risingFlame, 1);
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, wavyTvShader.WrappedEffect, transformMatrix);
+
+                spriteBatch.Draw(pixel, fullScreen, default);
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, transformMatrix);
+            }
+            #endregion
+        }
+        #endregion
+        #endregion
+    }
+}

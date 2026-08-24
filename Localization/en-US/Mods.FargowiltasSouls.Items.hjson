@@ -2589,8 +2589,8 @@ BoneZone: {
 	DisplayName: The Bone Zone
 	Tooltip:
 		'''
-		Uses bones for ammo
-		33% chance to not consume ammo
+		<right> in inventory to load a Bone for ammunition, providing 25 shots each
+		Attempting to fire also loads a Bone if necessary
 		'The shattered remains of a defeated foe...'
 		'''
 }
@@ -2928,8 +2928,6 @@ HellZone: {
 	DisplayName: Hell Zone
 	Tooltip:
 		'''
-		Uses bones for ammo
-		80% chance to not consume ammo
 		Inflicts Soul Burn
 		<right> to fire a skull that marks enemies
 		Marked enemies take 5x damage over time from Soul Burn

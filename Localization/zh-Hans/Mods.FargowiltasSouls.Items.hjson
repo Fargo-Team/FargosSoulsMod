@@ -4537,7 +4537,7 @@ PortableAntColony: {
 }
 
 CaptainEnchant: {
-	// DisplayName: Captain Enchant
+	// DisplayName: Captain Enchantment
 	/* Tooltip:
 		'''
 		You catch fish almost instantly and all fishing rods have 2 extra lures
@@ -4549,7 +4549,7 @@ CaptainEnchant: {
 }
 
 ProspectorEnchant: {
-	// DisplayName: Prospector Enchant
+	// DisplayName: Prospector Enchantment
 	/* Tooltip:
 		'''
 		Digs soft tiles in a 3x3 area

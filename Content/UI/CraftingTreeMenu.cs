@@ -335,10 +335,16 @@ namespace FargowiltasSouls.Content.UI
             {
                 Vector2 panelPosition = GetDimensions().Position();
 
+                var dir = (child - parent).SafeNormalize(Vector2.Zero);
+                var pos1 = parent;
+                var pos2 = child;
+                pos1 += dir * 16;
+                pos2 -= dir * 16;
+
                 DrawLine(
                     spriteBatch,
-                    panelPosition + parent,
-                    panelPosition + child,
+                    panelPosition + pos1,
+                    panelPosition + pos2,
                     Color.Gray * 0.5f,
                     Color.Gray * 0.5f,
                     1f

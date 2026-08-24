@@ -394,10 +394,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             var spef = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             var pos = NPC.GetDrawPosition();
             if (NPC.IsABestiaryIconDummy)
-            {
-                pos = NPC.Center;
                 Animation = 1;
-            }
             spriteBatch.Draw(texture, pos + new Vector2(0, 0), NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() / 2, new Vector2(NPC.scale * NPC.Opacity, NPC.scale), spef, 0);
             return false;
         }

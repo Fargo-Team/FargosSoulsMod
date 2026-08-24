@@ -346,7 +346,6 @@ MinerEnchant: {
 	Tooltip:
 		'''
 		30% increased mining speed
-		Shows the location of enemies, traps, and treasures
 		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
 		'The children yearn for the mines'
@@ -2590,8 +2589,8 @@ BoneZone: {
 	DisplayName: The Bone Zone
 	Tooltip:
 		'''
-		Uses bones for ammo
-		33% chance to not consume ammo
+		<right> in inventory to load a Bone for ammunition, providing 25 shots each
+		Attempting to fire also loads a Bone if necessary
 		'The shattered remains of a defeated foe...'
 		'''
 }
@@ -2929,8 +2928,6 @@ HellZone: {
 	DisplayName: Hell Zone
 	Tooltip:
 		'''
-		Uses bones for ammo
-		80% chance to not consume ammo
 		Inflicts Soul Burn
 		<right> to fire a skull that marks enemies
 		Marked enemies take 5x damage over time from Soul Burn
@@ -4400,7 +4397,7 @@ PortableAntColony: {
 }
 
 CaptainEnchant: {
-	DisplayName: Captain Enchant
+	DisplayName: Captain Enchantment
 	Tooltip:
 		'''
 		You catch fish almost instantly and all fishing rods have 2 extra lures
@@ -4412,12 +4409,11 @@ CaptainEnchant: {
 }
 
 ProspectorEnchant: {
-	DisplayName: Prospector Enchant
+	DisplayName: Prospector Enchantment
 	Tooltip:
 		'''
 		Digs soft tiles in a 3x3 area
 		60% increased mining speed
-		Shows the location of enemies, traps, and treasures
 		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
 		'The planet trembles with each swing of your pick'

@@ -37,7 +37,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.width = 54;
             Item.height = 14;
             Item.shoot = ModContent.ProjectileType<HellSkull2>();
-            Item.useAmmo = ItemID.Bone;
             Item.UseSound = badtothebone;//SoundID.Item38;//SoundID.Item34;
 
             Item.noMelee = true;
@@ -101,8 +100,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             }
             return false;
         }
-
-        public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool(5);
 
         //make them hold it different
         public override Vector2? HoldoutOffset()

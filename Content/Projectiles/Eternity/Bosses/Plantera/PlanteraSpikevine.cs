@@ -264,6 +264,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
+            /*
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
@@ -271,8 +272,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 Main.EntitySpriteDraw(spikeTexture, position + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(Color.White),
                     (-difference).ToRotation(), origin, Projectile.scale, spriteEffects, 0);
             }
+            */
 
             /*
+            
 
             for (int i = 0; i < TrailLength; i++)
             {

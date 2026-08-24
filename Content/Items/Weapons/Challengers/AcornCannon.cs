@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
 
         public const int MaxCharge = 300;
-        public static int Charge;
+        public static int Charge = 100;
         public override void SaveData(TagCompound tag)
         {
             tag.Add("AcornCharge", Charge);

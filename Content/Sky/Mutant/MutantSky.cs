@@ -230,7 +230,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
         }
 
         #region Static
-        public static void DrawMutantSky(bool ui, float opacity, Color? newColor = null, float extraElements = 1, float mutantIntensity = 1)
+        public static void DrawMutantSky(bool ui, float opacity, Color? newColor = null, float extraElements = 1, float mutantIntensity = 1, Vector2 positionOffset = default)
         {
             Vector2 centerOffset = Vector2.UnitY * 50;
             Vector2 screenCenter = Main.screenPosition + Main.ScreenSize.ToVector2() * 0.5f - centerOffset;
@@ -321,8 +321,8 @@ namespace FargowiltasSouls.Content.Sky.Mutant
 
                     Vector2 bgPosition = new
                     (
-                        -screenCenter.X * scalers[i] % bg.Width,
-                        MathHelper.Lerp(Main.screenHeight / 2 + yOffset[i], Main.screenHeight * (ui ? 0.5f : 0.85f) + yOffset[i] / 2, 1 - yLerp)
+                        -screenCenter.X * scalers[i] % bg.Width + positionOffset.X,
+                        MathHelper.Lerp(Main.screenHeight / 2 + yOffset[i], Main.screenHeight * (ui ? 0.5f : 0.85f) + yOffset[i] / 2, 1 - yLerp) + positionOffset.Y
                     );
 
                     spriteBatch.Draw(bg, bgPosition, bgFrame, bgColor * opacity);

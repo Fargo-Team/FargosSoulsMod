@@ -1,6 +1,8 @@
-﻿using FargowiltasSouls.Content.Sky.Mutant;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Sky.Mutant;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Sky
@@ -36,25 +38,32 @@ namespace FargowiltasSouls.Content.Sky
         }
 
         public int fadeIn = 0;
-        private Color ColorToUse(ref float opacity)
+        private Color ColorToUse()
         {
-            Color color = new(51, 255, 191);
-            opacity = intensity * 0.5f + lifeIntensity * 0.5f;
-            opacity *= Math.Min(fadeIn / 60f, 1);
+            //Color color = new(51, 255, 191);
+            //opacity = intensity * 0.5f + lifeIntensity * 0.5f;
+            //opacity *= Math.Min(fadeIn / 60f, 1);
 
-            if (specialColorLerp > 0 && specialColor != null)
-            {
-                color = Color.Lerp(color, (Color)specialColor, specialColorLerp);
-                if (specialColor == Color.Black)
-                    opacity = Math.Min(1f, opacity + Math.Min(intensity, lifeIntensity) * 0.5f);
-            }
+            //if (specialColorLerp > 0 && specialColor != null)
+            //{
+            //    color = Color.Lerp(color, (Color)specialColor, specialColorLerp);
+            //    if (specialColor == Color.Black)
+            //        opacity = Math.Min(1f, opacity + Math.Min(intensity, lifeIntensity) * 0.5f);
+            //}
 
-            return color;
+            //return color;
+            return Color.Lerp(Color.Black, MutantSky.MutantColor, fadeIn / 60f);
         }
 
         public override bool PreDrawCloseBackground(SpriteBatch spriteBatch)
         {
-            MutantSky.DrawMutantSky(true, intensity);
+            if (fadeIn < 60)
+                fadeIn++;
+
+            float progress = fadeIn / 60f;
+            //Vector2 offset = Vector2.UnitY * Main.screenHeight * 0.1f * (1 - progress);
+            Vector2 offset = Vector2.Lerp(Vector2.UnitY * Main.screenHeight * 0.1f, Vector2.Zero, progress);
+            MutantSky.DrawMutantSky(true, intensity, ColorToUse(), positionOffset: offset);
 
             return base.PreDrawCloseBackground(spriteBatch);
         }

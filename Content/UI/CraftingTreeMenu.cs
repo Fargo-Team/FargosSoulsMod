@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.UI
 
             Vector2 origin = new(BackWidth / 2, panel.Height.Pixels / 2);
 
-            var coreItemUI = new CraftingTreeItem(coreItem, -1, origin, 2);
+            var coreItemUI = new CraftingTreeItem(coreItem, ModContent.ItemType<EternitySoul>(), origin, 2);
             panel.Append(coreItemUI);
             List<int> currentItems = [coreItem];
             List<float> currentRotations = [0];

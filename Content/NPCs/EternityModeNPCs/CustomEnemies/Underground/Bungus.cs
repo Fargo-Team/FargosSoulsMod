@@ -317,9 +317,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
             var spef = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 pos = NPC.GetDrawPosition();
 
-            if (NPC.IsABestiaryIconDummy)
-                pos = NPC.Center;
-
             spriteBatch.Draw(texture, pos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
             return false;
         }

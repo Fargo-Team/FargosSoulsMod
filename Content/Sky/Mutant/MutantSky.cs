@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
                 shader.TrySetParameter("anchorPoint", screenCenter - Vector2.UnitY * Main.screenHeight * 2);
                 shader.TrySetParameter("screenPosition", Main.screenPosition);
                 shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                shader.TrySetParameter("maxOpacity", opacity * 1 * 0.5f * extraElements);
+                shader.TrySetParameter("maxOpacity", opacity * 1 * 0.5f * extraElements * 0.4f);
 
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, transformMatrix);
@@ -292,7 +292,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
                 shader.SetTexture(texture, 2);
                 shader.SetTexture(FargoAssets.ColorNoiseMap, 3, SamplerState.LinearWrap);
                 shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-                shader.TrySetParameter("opacity", opacity * extraElements);
+                shader.TrySetParameter("opacity", opacity * extraElements * 0.7f);
                 shader.TrySetParameter("mainColor", mainColor);
 
                 spriteBatch.End();

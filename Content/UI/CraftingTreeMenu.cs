@@ -345,8 +345,8 @@ namespace FargowiltasSouls.Content.UI
                     spriteBatch,
                     panelPosition + pos1,
                     panelPosition + pos2,
-                    Color.Gray * 0.5f,
-                    Color.Gray * 0.5f,
+                    Color.DarkSlateBlue * 0.8f,
+                    Color.DarkSlateBlue * 0.8f,
                     1f
                 );
             }

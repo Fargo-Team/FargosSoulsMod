@@ -266,10 +266,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             if (NPC.life <= 0)
             {
-                for (int i = 1; i < 4; i++)
+                int type = ModContent.Find<ModGore>(Mod.Name, "SquirrelMageGore" + (Variant + 1)).Type;
+                Gore.NewGore(NPC.GetSource_FromThis(), NPC.Top, NPC.velocity, type, NPC.scale);
+
+                for (int i = 0; i < 10; i++)
                 {
-                    int type = ModContent.Find<ModGore>(Mod.Name, "ChipmunkGore" + i).Type;
-                    Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, NPC.velocity, type, NPC.scale);
+                    new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitX.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.2f, 1f) * 4 * (Main.rand.NextBool() ? 1 : -1), Color.WhiteSmoke, 80, 0.2f, 1f).Spawn();
                 }
             }
         }

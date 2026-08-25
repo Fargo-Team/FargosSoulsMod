@@ -1,6 +1,6 @@
 SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
-CraftingTreeMenu: "[i:FargowiltasSouls/EternitySoul] Дерево создания"
+CraftingTreeMenu: "[s:FargowiltasSouls/CraftingTreeMenu] Дерево создания"
 
 DeviQuestBoard: {
 	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Доска с заданиями"
@@ -106,7 +106,7 @@ TogglesEternity:
 	'''
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
-// SquirrelWorkshopGen: Constructing a squirrely hideout...
+SquirrelWorkshopGen: Строим беличье убежище
 
 EModeAdvisor: {
 	Summon: Как призвать

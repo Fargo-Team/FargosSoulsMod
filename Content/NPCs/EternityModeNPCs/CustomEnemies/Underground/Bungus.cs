@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
         public override bool IsLoadingEnabled(Mod mod) => true;
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[Type] = 7;
+            Main.npcFrameCount[Type] = 5;
         }
         public override void SetDefaults()
         {
@@ -90,6 +90,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
             Timer = reader.ReadInt32();
             Animation = reader.ReadInt32();
         }
+        public static int TransitionTime => 30;
+        public static int StuckTime => 20;
         public override bool PreAI()
         {
             Lighting.AddLight(NPC.Center, TorchID.Mushroom);
@@ -114,6 +116,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                                     
                                     Timer = 0;
                                     State = 1;
+                                    Frame = 0;
+                                    NPC.frameCounter = 0;
                                     NPC.netUpdate = true;
                                     NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
                                     
@@ -140,6 +144,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                     return false;
                 case 1: // attack state: spin and dash in the air, bounces on blocks
                     {
+                        NPC.knockBackResist = 0f;
                         int telegraphTime = 60;
                         int dashTime = 60 * 4;
                         int speed = 9;
@@ -152,11 +157,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
                         if (Timer < telegraphTime)
                         {
-                            Animation = 1;
                             NPC.velocity *= 0.87f;
+
+                            if (Timer < telegraphTime - StuckTime)
+                            {
+                                Animation = 1;
+                            }
+                            if (Timer == telegraphTime - StuckTime)
+                            {
+                                Animation = 2;
+                                Frame = 0;
+                                NPC.frameCounter = 0;
+                            }
                         }
                         else if (Timer == telegraphTime)
                         {
+                            Animation = 2;
+
                             SoundEngine.PlaySound(SoundID.Item56, NPC.position);
                             if (NPC.HasPlayerTarget && Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Main.player[NPC.target].Center, 1, 1))
                                 NPC.velocity = NPC.DirectionTo(Main.player[NPC.target].Center) * speed;
@@ -186,7 +203,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                                 if (collide)
                                 {
                                     if (StuckTimer == 0)
-                                        StuckTimer = 10;
+                                    {
+                                        StuckTimer = StuckTime;
+                                        Frame = 0;
+                                        NPC.frameCounter = 0;
+                                    }
+                                        
                                     int minBounce = 4;
                                     if (NPC.collideX)
                                     {
@@ -201,6 +223,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                                             BounceDirection.Y = Math.Sign(BounceDirection.Y) * minBounce;
                                     }
                                     NPC.velocity *= 0;
+
+                                    
                                 }
                                 else
                                     BounceDirection = NPC.velocity;
@@ -218,18 +242,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
                             if (StuckTimer > 0)
                             {
-                                Animation = 1;
                                 NPC.velocity *= 0;
                                 StuckTimer--;
+                                Vector2 dir;
+                                if (NPC.HasPlayerTarget && Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Main.player[NPC.target].Center, 1, 1))
+                                    dir = NPC.DirectionTo(Main.player[NPC.target].Top) * speed;
+                                else
+                                {
+                                    dir = BounceDirection;
+                                }
+                                NPC.rotation = dir.ToRotation();
                                 if (StuckTimer == 0)
                                 {
                                     SoundEngine.PlaySound(SoundID.Item56, NPC.position);
-                                    if (NPC.HasPlayerTarget && Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Main.player[NPC.target].Center, 1, 1))
-                                        NPC.velocity = NPC.DirectionTo(Main.player[NPC.target].Top) * speed;
-                                    else
-                                    {
-                                        NPC.velocity = BounceDirection;
-                                    }
+                                    NPC.velocity = dir;
                                     
                                     NPC.velocity += Main.rand.NextVector2Circular(2, 2);
                                     int minBounce = 4;
@@ -243,16 +269,34 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
                             if (Timer > telegraphTime + dashTime && StuckTimer > 0)
                             {
-                                Timer = Main.rand.Next(120, 200);
-                                State = 0;
+                                Animation = 3;
+                                NPC.frameCounter = 0;
+                                Frame = 2;
+                                State = 2;
                                 StuckTimer = 0;
-                                NPC.noGravity = false;
+                                
                                 NPC.netUpdate = true;
 
                                 break;
                             }
                         }
                         Timer++;
+                    }
+                    return false;
+                case 2: // unfurl
+                    {
+                        NPC.rotation = 0;
+                        Animation = 3;
+                        NPC.velocity *= 0.94f;
+                        if (Frame == 0)
+                        {
+                            Timer = Main.rand.Next(120, 200);
+                            
+                            State = 0;
+
+                            NPC.noGravity = false;
+                            NPC.netUpdate = true;
+                        }
                     }
                     return false;
             }
@@ -267,12 +311,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
             int frameCount = Animation switch
             {
-                0 => 5,
-                _ => Main.npcFrameCount[Type]
+                1 => 3,
+                2 => 4,
+                3 => 3,
+                _ => Main.npcFrameCount[Type],
             };
             int animSpeed = AnimationSpeed;
 
-            NPC.frame.X = 0;
+            NPC.frame.X = (int)(Animation * frameWidth);
 
             if (Animation == 0)
             {
@@ -284,25 +330,39 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                     
             }
 
-            if (Animation == 1) // bounce startup
+            if (Animation == 1) // Transition to bounce
             {
-                Frame = 5;
-                NPC.frameCounter = 0;
+                animSpeed = TransitionTime / frameCount;
+                if (Frame >= frameCount - 1) // don't loop
+                    NPC.frameCounter = 0;
             }
 
             if (Animation == 2) // bounce
             {
-                Frame = 6;
-                NPC.frameCounter = 0;
+                animSpeed = StuckTime / frameCount;
+                if (Frame >= frameCount - 1) // don't loop
+                    NPC.frameCounter = 0;
+            }
+            if (Animation == 3) // Transition FROM bounce
+            {
+                NPC.frame.X = (int)(1 * frameWidth);
+
+                animSpeed = TransitionTime / frameCount;
             }
 
             if (++NPC.frameCounter > animSpeed)
             {
-                Frame++;
+                if (Animation == 3)
+                    Frame--;
+                else
+                    Frame++;
                 NPC.frameCounter = 0;
             }
 
             if (Frame > frameCount - 1)
+                Frame = 0;
+
+            if (Animation == 3 && Frame < 0)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

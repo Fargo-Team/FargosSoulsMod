@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -62,14 +63,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         }
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (spawnInfo.PlayerInTown || !spawnInfo.Player.ZonePurity)
+            if (spawnInfo.PlayerInTown)
                 return 0;
             float rate = 0;
-            List<int> walls = [WallID.LivingWoodUnsafe, WallID.LivingWood];
+            var walls = SquirrelWorkshopUnsafeWalls.Types;
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
             int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
             if (walls.Contains(playerWall) || walls.Contains(spawnWall))
-                rate = 0.6f;
+                rate = 1f;
 
             return rate;
         }

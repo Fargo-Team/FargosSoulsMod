@@ -352,7 +352,6 @@ namespace FargowiltasSouls.Core.Systems
 
                     if (!WorldGen.InWorld(roomRect.Left, roomRect.Top) || !WorldGen.InWorld(roomRect.Right - 1, roomRect.Bottom - 1))
                     {
-                        Main.NewText("outside world");
                         continue;
                     }
 
@@ -362,7 +361,6 @@ namespace FargowiltasSouls.Core.Systems
                     
                     if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect))
                     {
-                        Main.NewText("no can do at " + roomPos);
                         continue;
                     }
 

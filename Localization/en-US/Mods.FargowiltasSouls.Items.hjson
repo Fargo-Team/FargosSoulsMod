@@ -2561,8 +2561,8 @@ SigilOfChampions: {
 	DisplayName: Sigil of Champions
 	Tooltip:
 		'''
-		Summons the Champions
-		Summons vary depending on time and biome
+		Summons Eridanus if used in Space
+		Otherwise summons a lesser champion, depending on time and biome
 		Press <right> in hand to check for possible summons
 		Not consumed on use
 		'''

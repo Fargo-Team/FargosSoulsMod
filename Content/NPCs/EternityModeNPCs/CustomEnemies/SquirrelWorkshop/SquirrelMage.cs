@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             {
                                 var pos = NPC.HasPlayerTarget ? Main.player[NPC.target].Center : NPC.Center;
                                 var origin = pos;
-                                pos += Main.rand.NextVector2Unit() * Main.rand.Next(100, 500);
+                                pos += Main.rand.NextVector2Unit() * Main.rand.Next(200, 800);
                                 pos.X += Math.Sign(pos.X - origin.X) * 80;
 
                                 if (Collision.CanHitLine(pos, 0, 0, origin, 0, 0))

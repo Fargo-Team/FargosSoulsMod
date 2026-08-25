@@ -316,12 +316,6 @@ namespace FargowiltasSouls.Core.Systems
 
             group = new RecipeGroup(() => ItemXOrY(ModContent.ItemType<PurpleHorseshoeBalloon>(), ItemID.BalloonHorseshoeFart), ModContent.ItemType<PurpleHorseshoeBalloon>(), ItemID.BalloonHorseshoeFart);
             RecipeGroup.RegisterGroup("FargowiltasSouls:FartOrBounshroomBalloonHorseshoe", group);
-
-            if (RecipeGroup.recipeGroupIDs.TryGetValue("Wood", out int index))
-            {
-                group = RecipeGroup.recipeGroups[index];
-                group.ValidItems.Add(ModContent.ItemType<Planks>());
-            }
         }
 
         public override void AddRecipes()

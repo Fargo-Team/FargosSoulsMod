@@ -787,7 +787,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.frameCounter = 0;
             }
 
-            if (Frame > frameCount - 1)
+            if (Frame > frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

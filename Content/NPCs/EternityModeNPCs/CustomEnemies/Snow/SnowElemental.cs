@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 7;
+            NPCID.Sets.CantTakeLunchMoney[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -33,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             NPC.aiStyle = -1;
             NPC.hide = true;
             NPC.knockBackResist = 0.1f;
-            NPC.lifeMax = 100;
+            NPC.lifeMax = 78;
             NPC.HitSound = SoundID.NPCHit11;
             NPC.DeathSound = SoundID.NPCDeath15;
             NPC.coldDamage = true;
@@ -44,6 +45,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             Banner = Type;
             BannerItem = ModContent.ItemType<SnowElementalBanner>();
+
+            
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -370,7 +373,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                 NPC.frameCounter = 0;
             }
 
-            if (Frame >= frameCount - 1)
+            if (Frame >= frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

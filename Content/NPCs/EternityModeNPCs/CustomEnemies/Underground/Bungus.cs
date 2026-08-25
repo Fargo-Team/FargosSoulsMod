@@ -359,7 +359,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                 NPC.frameCounter = 0;
             }
 
-            if (Frame > frameCount - 1)
+            if (Frame > frameCount)
                 Frame = 0;
 
             if (Animation == 3 && Frame < 0)

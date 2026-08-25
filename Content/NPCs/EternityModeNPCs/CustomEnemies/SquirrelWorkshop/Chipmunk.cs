@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.aiStyle = NPCAIStyleID.Fighter;
 
             NPC.knockBackResist = 1f;
-            NPC.lifeMax = 42;
+            NPC.lifeMax = 38;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
 
@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
-            ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -375,7 +375,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                 NPC.frameCounter = 0;
             }
 
-            if (Frame >= frameCount - 1)
+            if (Frame >= frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

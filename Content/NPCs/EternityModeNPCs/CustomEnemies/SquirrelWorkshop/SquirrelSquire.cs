@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
-            ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -377,7 +377,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                 NPC.frameCounter = 0;
             }
 
-            if (Frame > frameCount - 1)
+            if (Frame > frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

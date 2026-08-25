@@ -81,6 +81,26 @@ namespace FargowiltasSouls.Core.Systems
                     break;
                 }
             }
+            if (!GeneratedWorkshop)
+            {
+                for (int attempt = 0; attempt < attempts; attempt++)
+                {
+                    int deadzone = 100;
+
+                    int x = GenVars.dungeonSide > 0 ? WorldGen.genRand.Next(Main.maxTilesX / 2 - deadzone * 6, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX / 2 + deadzone * 6);
+                    if (x < 200 || x > Main.maxTilesX - 200)
+                        continue;
+                    int checkHeight = 40;
+                    int y = WorldGen.genRand.Next((int)GenVars.worldSurface - checkHeight, (int)GenVars.worldSurface + checkHeight);
+
+                    Point origin = new(x, y);
+                    if (GenerateWorkshop(origin.X, origin.Y))
+                    {
+                        GeneratedWorkshop = true;
+                        break;
+                    }
+                }
+            }
         }
         public static float MaxHeight;
         public static void GenerateRoom(string path, Point16 pos, Rectangle rect)

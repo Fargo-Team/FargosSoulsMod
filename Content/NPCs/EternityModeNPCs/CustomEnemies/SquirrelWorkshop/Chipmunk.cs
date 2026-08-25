@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.DeathSound = SoundID.NPCDeath1;
 
             NPC.npcSlots = 1;
+            NPC.hide = true;
 
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
@@ -64,6 +65,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         {
             if (spawnInfo.PlayerInTown)
                 return 0;
+            if (NPC.CountNPCS(Type) > 2)
+                return 0;
             float rate = 0;
             var walls = SquirrelWorkshopUnsafeWalls.Types;
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
@@ -75,7 +78,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         }
         public override void DrawBehind(int index)
         {
-            base.DrawBehind(index);
+            if (NPC.hide)
+            {
+                if (State == 2)
+                    Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+                else
+                    Main.instance.DrawCacheNPCProjectiles.Add(index);
+            }
         }
         public int State;
         public int Timer = 90;
@@ -96,9 +105,30 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
-            if (State == 2)
-                return false;
-            return base.CanHitPlayer(target, ref cooldownSlot);
+            return false;
+        }
+        public static bool CanReach(Vector2 dest, Vector2 origin, int maxHeight)
+        {
+            float dif = dest.X - origin.X;
+            int dir = dif.NonZeroSign();
+            Point originP = origin.ToTileCoordinates();
+            Point p = FargoSoulsUtil.FindGround(originP, true);
+            for (int i = 0; i < Math.Abs(dif); i++)
+            {
+                var oldP = p;
+                p = new(originP.X + i * dir, originP.Y);
+                p = FargoSoulsUtil.FindGround(p, true);
+                if (Math.Abs(oldP.Y - p.Y) > maxHeight)
+                    return false;
+                if (i == Math.Abs(dif) - 1)
+                {
+                    var destP = dest.ToTileCoordinates();
+                    FargoSoulsUtil.FindGround(destP, true);
+                    if (Math.Abs(destP.Y - p.Y) > maxHeight)
+                        return false;
+                }
+            }
+            return true;
         }
         public override bool PreAI()
         {
@@ -251,7 +281,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
                         void Smoke()
                         {
-                            int amt = 4;
+                            int amt = 6;
                             Vector2 position = NPC.Bottom;
                             int width = NPC.width;
                             for (int i = 0; i < amt; i++)
@@ -271,7 +301,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                         new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
                                 }
 
-                                SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.25f, 0.25f);
+                                SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.4f, 0.25f);
 
                             }
                         }
@@ -292,8 +322,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             {
                                 for (int i = 0; i < 30; i++)
                                 {
-                                    NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(-220, 220), true) - Vector2.UnitY * 8;
-                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                                    NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(100, 350) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
+                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }
 
@@ -302,6 +332,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         else if (Timer < burrowTime + unburrowTime)
                         {
                             Smoke();
+
+                            if (Timer % 4 == 0)
+                            {
+                                SoundEngine.PlaySound(SoundID.Dig with { Pitch = 0.5f, Volume = 0.4f }, NPC.Center);
+                            }
                         }
                         else
                         {

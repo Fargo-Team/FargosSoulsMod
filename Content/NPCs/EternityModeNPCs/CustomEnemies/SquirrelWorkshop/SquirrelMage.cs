@@ -66,6 +66,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         {
             if (spawnInfo.PlayerInTown)
                 return 0;
+            if (NPC.CountNPCS(Type) > 2)
+                return 0;
             float rate = 0;
             var walls = SquirrelWorkshopUnsafeWalls.Types;
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
@@ -172,7 +174,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                 {
                                     NPC.Bottom = FargoSoulsUtil.FindGround(pos, true);
                                     NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(origin).NonZeroSign();
-                                    break;
+                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                                        break;
                                 }
                             }
                             SoundEngine.PlaySound(SoundID.Item8, NPC.Center);

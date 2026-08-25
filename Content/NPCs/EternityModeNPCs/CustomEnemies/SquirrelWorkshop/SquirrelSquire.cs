@@ -40,6 +40,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.DeathSound = SoundID.NPCDeath1;
             
             NPC.npcSlots = 1;
+            NPC.hide = true;
 
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
@@ -65,6 +66,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         {
             if (spawnInfo.PlayerInTown)
                 return 0;
+            if (NPC.CountNPCS(Type) > 2)
+                return 0;
             float rate = 0;
             var walls = SquirrelWorkshopUnsafeWalls.Types;
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
@@ -76,7 +79,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         }
         public override void DrawBehind(int index)
         {
-            base.DrawBehind(index);
+            if (NPC.hide)
+            {
+                if (State == 2)
+                    Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+                else
+                    Main.instance.DrawCacheNPCProjectiles.Add(index);
+            }
+
+                
         }
         public int State;
         public int Timer = 90;
@@ -98,7 +109,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
-            if (State == 2)
+            if (State != 1)
+                return false;
+            if (Math.Abs(NPC.velocity.X) < 5)
                 return false;
             return base.CanHitPlayer(target, ref cooldownSlot);
         }
@@ -111,31 +124,58 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             {
                 case 0: // if in position, attack, otherwise burrow
                     {
-                        Animation = 0;
-                        NPC.knockBackResist = 1f;
-                        Timer++;
-                        if (NPC.HasPlayerTarget && Timer > 20)
+                        Timer--;
+                        if (NPC.velocity.X == 0)
+                            Animation = 0;
+                        else
+                            Animation = 2;
+                        float jumpHeight = 8f;
+
+                        // trigger attack
+                        if (NPC.HasPlayerTarget)
                         {
-                            var player = Main.player[NPC.target];
-                            
-                            if (BurrowTimer < burrowMax && Math.Abs(player.Bottom.Y - NPC.Bottom.Y) < 200)
+                            Player target = Main.player[NPC.target];
+                            if (NPC.velocity.Y == 0 && Math.Abs(NPC.Center.X - target.Center.X) < 350 && NPC.Distance(target.Center) < 1000 && Collision.CanHitLine(NPC.Center, 1, 1, target.Center, 1, 1))
                             {
-                                Timer = 0;
-                                State = 1;
-                                NPC.netUpdate = true;
-                                Frame = 0;
-                                NPC.frameCounter = 0;
-                                return false;
+
+                                if (Timer < 0 && Main.rand.NextBool(4))
+                                {
+                                    Timer = 0;
+                                    State = 1;
+                                    NPC.netUpdate = true;
+                                    NPC.velocity.X *= 0;
+                                    Frame = 0;
+                                    NPC.frameCounter = 0;
+                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    CannotReachTimer = 0;
+                                }
+                                if (Math.Abs(NPC.Center.X - target.Center.X) < 200)
+                                {
+                                    Animation = 0;
+                                    NPC.velocity.X *= 0.8f;
+
+                                    return false;
+                                }
                             }
-                            BurrowTimer = 0;
-                            Timer = 0;
-                            State = 2;
-                            NPC.netUpdate = true;
-                            Frame = 0;
-                            NPC.frameCounter = 0;
-                            return false;
+
+                            if (SpawnBurrow || Timer < 0)
+                            {
+                                CannotReachTimer++;
+                                if ((SpawnBurrow || CannotReachTimer > 60 * 5 && Main.rand.NextBool(60)) && Collision.SolidCollision(NPC.Bottom, 1, 8))
+                                {
+                                    SpawnBurrow = false;
+                                    Timer = 0;
+                                    State = 2;
+                                    NPC.netUpdate = true;
+                                    NPC.velocity.X *= 0;
+                                    Frame = 0;
+                                    NPC.frameCounter = 0;
+                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    CannotReachTimer = 0;
+                                }
+                            }
                         }
-                        NPC.TargetClosest();
+                        FargoSoulsUtil.FighterAI(NPC, 2f, jumpHeight, 0.2f, runAwayDuringDay: false);
                     }
                     return false;
                 case 1: // attack state: charge straight forward
@@ -144,14 +184,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         Timer++;
 
                         int telegraphTime = 30;
-                        int chargeTime = 50;
+                        int chargeTime = 90;
                         int breakTime = 35;
 
                         if (Timer < telegraphTime)
                         {
-                            // put animation here
                             Animation = 1;
                             NPC.velocity *= 0.8f;
+
+                            if (Frame == 0 && NPC.frameCounter == 3)
+                            {
+                                SoundEngine.PlaySound(SoundID.Item1, NPC.Center);
+                            }
 
                             if (NPC.HasPlayerTarget)
                             {
@@ -161,14 +205,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         else if (Timer < telegraphTime + chargeTime)
                         {
                             Animation = 2;
-                            NPC.velocity.X += 0.5f * NPC.direction;
-                            int cap = 12;
+                            NPC.velocity.X += 0.2f * NPC.direction;
+                            int cap = 9;
                             if (Math.Abs(NPC.velocity.X) > cap)
                                 NPC.velocity.X = cap * NPC.direction;
 
                             if (Math.Abs(NPC.velocity.X) > 5 && Main.rand.NextBool(5))
                             {
-                                new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.WhiteSmoke, 0.5f, 20).Spawn();
+                                new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.WhiteSmoke, 0.25f, 10).Spawn();
                             }
                             // jump checks
                             if (NPC.velocity.Y == 0)
@@ -186,8 +230,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                     NPC.velocity.Y = -5;
                                 }
 
-                                Point upTile = new(nextTile.X, nextTile.Y - 1);
-                                if (NPC.collideX)
+                                Point upTile = new(nextTile.X + NPC.direction * 3, nextTile.Y - 1);
+                                if (NPC.collideX || solid(upTile))
                                 {
                                     NPC.velocity.Y = -5;
                                 }
@@ -226,13 +270,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         NPC.knockBackResist = 0f;
                         NPC.dontTakeDamage = true;
                         float burrowTime = 4 * 12;
-                        float unburrowTime = 4 * 10;
+                        float unburrowTime = 90;
 
                         Timer++;
 
                         void Smoke()
                         {
-                            int amt = 4;
+                            int amt = 6;
                             Vector2 position = NPC.Bottom;
                             int width = NPC.width;
                             for (int i = 0; i < amt; i++)
@@ -252,7 +296,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                         new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
                                 }
 
-                                SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.25f, 0.25f);
+                                SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.4f, 0.25f);
 
                             }
                         }
@@ -260,7 +304,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         if (Timer < burrowTime)
                         {
                             Animation = 4;
-                            NPC.Opacity = MathHelper.SmoothStep(1, 0, Timer / burrowTime);
+                            //NPC.Opacity = MathHelper.SmoothStep(1, 0, Timer / burrowTime);
                         }
                         else if (Timer == burrowTime)
                         {
@@ -268,8 +312,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             {
                                 for (int i = 0; i < 30; i++)
                                 {
-                                    NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(-40, 40), true) + Vector2.UnitY * 8;
-                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                                    NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(100, 350) * (Main.rand.NextBool() ? 1 : -1), true) + Vector2.UnitY * 8;
+                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && Chipmunk.CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }
                                 NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign();
@@ -278,18 +322,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         else if (Timer < burrowTime + unburrowTime * 0.7f)
                         {
                             Smoke();
+                            if (Timer % 4 == 0)
+                            {
+                                SoundEngine.PlaySound(SoundID.Dig with { Pitch = 0.5f, Volume = 0.4f }, NPC.Center);
+                            }
                             NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign();
                         }
                         else
                         {
                             Animation = 5;
-                            if (Frame >= 9)
-                                NPC.Opacity += 0.2f;
-                            if (NPC.Opacity >= 1f)
+                            if (Frame >= 9 && NPC.frameCounter > 3)
                             {
                                 NPC.Opacity = 1;
                                 Animation = 0;
-                                Timer = 50;
+                                Timer = 0;
                                 State = 0;
                                 NPC.netUpdate = true;
                                 Frame = 0;
@@ -343,6 +389,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             if (Animation == 2)
             {
+                if (State == 0)
+                    animSpeed *= 2;
                 if (NPC.velocity.Y != 0) // mid air
                 {
                     Frame = 2;
@@ -366,8 +414,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             if (Animation == 5) // don't repeat
             {
-                if (Frame >= frameCount - 1) // don't loop
-                    NPC.frameCounter = 0;
+                if (Frame >= frameCount - 1 && NPC.frameCounter >= 5) // don't loop
+                    NPC.frameCounter = 5;
                 animSpeed = 4;
             }
 
@@ -377,7 +425,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                 NPC.frameCounter = 0;
             }
 
-            if (Frame > frameCount)
+            if (Frame >= frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

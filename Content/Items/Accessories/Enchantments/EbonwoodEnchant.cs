@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!hasIncreased)
                 player.IncrementCooldownTowards<EbonwoodEffect>(-decaySpeed, 0);
 
-            float endMax = forceEffect ? 14f : 7f;
+            float endMax = forceEffect ? 18f : 10f;
             player.endurance += 0.01f * endMax * player.GetCooldown<EbonwoodEffect>() / chargeCap;
 
 

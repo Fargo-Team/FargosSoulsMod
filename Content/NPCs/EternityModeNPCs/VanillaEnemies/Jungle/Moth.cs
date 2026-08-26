@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -28,7 +29,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
             if (npc.life < npc.lifeMax)
             {
-                if (Counter++ >= 30)
+                if (Counter >= 0)
+                {
+                    npc.velocity *= 0.94f;
+                    new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), npc.velocity, Color.Purple, 40, 0.5f, 1f).Spawn();
+                }
+                if (Counter++ >= 60)
                 {
                     SoundEngine.PlaySound(SoundID.Zombie125 with { Pitch = 0.4f }, npc.Center);
                     Counter = -330;

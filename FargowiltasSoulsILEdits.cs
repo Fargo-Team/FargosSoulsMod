@@ -597,6 +597,8 @@ namespace FargowiltasSouls
     // Custom name since there's not a realistic default name for this edit
     internal sealed class WorldGen_ModifyPass_LivingTrees_ILEdit : ModSystem
     {
+        public override bool IsLoadingEnabled(Mod mod) => false; // DISABLED
+
         public override void OnModLoad() => WorldGen.ModifyPass(WorldGen.VanillaGenPasses["Living Trees"] as PassLegacy, LivingTreePity);
         public static void LivingTreePity(ILContext context)
         {

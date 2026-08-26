@@ -201,10 +201,10 @@ EbonwoodEnchant: {
 	/* Tooltip:
 		'''
 		Siphons corruption from nearby enemies
-		Corruption grants you up to 7% damage reduction and 3 flat extra damage
+		Corruption grants you up to 10% damage reduction and 3 flat extra damage
 		'Untapped potential'
 		''' */
-	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 14% respectively
+	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {
@@ -219,7 +219,7 @@ FossilEnchant: {
 		'''
 		Upon taking enough damage, bones will drop as collectibles
 		Collecting bones heals 10 health each
-		Upon reaching zero health, you will revive with 20 health and spawn several bones
+		Upon reaching zero health, you will revive with 40 health and spawn several bones
 		'Beyond a forgotten age'
 		''' */
 	// WizardEffect: Revive health increased to 200 and revive bone count doubled
@@ -358,8 +358,8 @@ MoltenEnchant: {
 	/* Tooltip:
 		'''
 		You radiate heat while in combat
-		Nearby enemies are ignited and take damage over time
-		+15% damage while any enemy is ignited
+		Nearby enemies are burnt, taking damage over time
+		+15% damage while any enemy is burnt by this
 		'They shall know the fury of hell' 
 		''' */
 	// WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%
@@ -481,12 +481,12 @@ PlatinumEnchant: {
 	// DisplayName: Platinum Enchantment
 	/* Tooltip:
 		'''
-		20% chance for non-boss enemies to drop loot 3 additional times when defeated by you
+		50% chance for non-boss enemies you kill to drop loot twice
 		This chance is affected by your luck
 		Increases luck by 20%
 		'Its value is immeasurable'
 		''' */
-	// WizardEffect: Base chance increased to 33% and doubled luck increase
+	// WizardEffect: Doubled loot is guaranteed, doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -1770,10 +1770,10 @@ DimensionSoul: {
 		Allows Supersonic running, flying, dashing, climbing, swimming, and waterwalking
 		[i:FargowiltasSouls/Devilshield] Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
 		[i:PanicNecklace] Increases movement speed and [i:FargowiltasSouls/HallowedPendant] length of invincibility after taking damage, [i:BrainOfConfusion] you have a chance to dodge attacks and [i:FargowiltasSouls/HallowedPendant] retaliate
-		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 10 extra lures
+		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining ability and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 6 extra lures
 		[i:RoyalGel] Slimes become friendly, [i:FargowiltasSouls/AeolusBoots] flowers grow on the grass you walk on, and [i:VolatileGelatin][i:SporeSac][i:BoneHelm] you release damaging fog at nearby enemies
 		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects
-		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] provides light and reveals nearby enemies, traps and treasures
+		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] and exploration potion buffs
 		'The dimensions of Terraria at your fingertips'
 		''' */
 }
@@ -1967,6 +1967,7 @@ WorldShaperSoul: {
 		[i:FargowiltasSouls/WorldShaperSoul] [c/F3C727:Grants toggleable Builder Mode:]
 		    [c/F3C727:Allows instantaneous placement of tiles and walls and massively increased placement range]
 		    [c/F3C727:Tiles and walls will not be consumed at 500 stack or above]
+		[i:FargowiltasSouls/ProspectorEnchant] Digs soft tiles and Stone in a 3x3 area
 		[i:FargowiltasSouls/MinerEnchant] Greatly increased mining and [i:HandOfCreation] placement speed and range
 		[i:FargowiltasSouls/MinerEnchant] Grants immunity to mining explosives, provides light and reveals nearby enemies, traps and treasures
 		[i:HandOfCreation] Increases pickup range for items, hold Up to reach higher
@@ -2582,8 +2583,8 @@ SigilOfChampions: {
 	// DisplayName: Sigil of Champions
 	/* Tooltip:
 		'''
-		Summons the Champions
-		Summons vary depending on time and biome
+		Summons Eridanus if used in Space
+		Otherwise summons a lesser champion, depending on time and biome
 		Press <right> in hand to check for possible summons
 		Not consumed on use
 		''' */
@@ -3071,6 +3072,7 @@ ScientificRailgun: {
 	/* Tooltip:
 		'''
 		Uses coins for ammo
+		Can use ammunition stored in portable storage
 		Higher valued coins do more damage
 		'Particular and specific'
 		''' */
@@ -4434,7 +4436,7 @@ ProspectorEnchant: {
 	// DisplayName: Prospector Enchantment
 	/* Tooltip:
 		'''
-		Digs soft tiles in a 3x3 area
+		Digs soft tiles and Stone in a 3x3 area
 		60% increased mining speed
 		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions

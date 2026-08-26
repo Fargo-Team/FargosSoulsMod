@@ -230,7 +230,7 @@ namespace FargowiltasSouls
                 #region champions
 
                 int championMusicBox = ModContent.TryFind("FargowiltasMusic", "ChampionMusicBox", out ModItem box4) ? box4.Type : ItemID.MusicBox;
-
+                /*
                 Add("MiniBoss",
                     "TimberChampion",
                     [ModContent.NPCType<TimberChampion>()],
@@ -308,7 +308,7 @@ namespace FargowiltasSouls
                     [ModContent.ItemType<SigilOfChampions>()],
                     false
                 );
-
+                */
                 Add("Boss",
                     "CosmosChampion",
                     [ModContent.NPCType<CosmosChampion>()],

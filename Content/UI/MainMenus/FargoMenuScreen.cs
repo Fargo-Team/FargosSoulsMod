@@ -30,11 +30,12 @@ namespace FargowiltasSouls.Content.UI.MainMenus
             //SoundEngine.PlaySound(SoundID.Roar);
         }
 
+
         public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
         {
             drawColor = Color.White;
             logoRotation = 0;
-            logoScale = 1;
+            logoScale = 1f;
 
             var scale = new Vector2(1 + float.Sin(Main.GlobalTimeWrappedHourly * 0.5f) * 0.05f, 1) * logoScale;
             var texture = FargoAssets.UI.MainMenu.MenuLogo.Value;
@@ -44,9 +45,9 @@ namespace FargowiltasSouls.Content.UI.MainMenus
 
             texture = FargoAssets.UI.MainMenu.MenuLogoBottom.Value;
             origin = texture.Size() * 0.5f;
-            float offset = FargoAssets.UI.MainMenu.MenuLogo.Value.Height * 0.6f * logoScale + 5 * float.Sin(Main.GlobalTimeWrappedHourly * 0.5f);
+            float offset = FargoAssets.UI.MainMenu.MenuLogo.Value.Height * 0.5f;
 
-            spriteBatch.Draw(texture, logoDrawCenter + Vector2.UnitY * offset, null, drawColor, logoRotation, origin, scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(texture, logoDrawCenter + Vector2.UnitY.RotatedBy(logoRotation) * offset, null, drawColor, logoRotation, origin, scale, SpriteEffects.None, 0);
 
             return false;
         }

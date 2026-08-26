@@ -3,8 +3,8 @@ using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
@@ -14,6 +14,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Adept;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
@@ -42,6 +43,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -985,6 +987,12 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
+            var walls = SquirrelWorkshopUnsafeWalls.Types;
+            int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
+            int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
+            if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+                pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
+
             int y = spawnInfo.SpawnTileY;
             bool day = Main.dayTime;
             bool surface = y < Main.worldSurface && !spawnInfo.Sky;
@@ -1015,7 +1023,7 @@ namespace FargowiltasSouls.Core.Globals
 
             Player closestPlayer = Main.player[Player.FindClosest(npc.position, npc.width, npc.height)];
             NPCLoot_DropItems.Invoke(npc, [closestPlayer]);
-            NPCLoot_DropMoney.Invoke(npc, [closestPlayer]);
+            //NPCLoot_DropMoney.Invoke(npc, [closestPlayer]);
             //NPCLoot_DropHeals.Invoke(npc, [closestPlayer]);
         }
         public override void OnKill(NPC npc)
@@ -1055,10 +1063,9 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     bool isForcePlatinum = player.FargoSouls().ForceEffect(player.FargoSouls().PlatinumEffect.type);
 
-                    if (player.RollLuck(isForcePlatinum ? 3 : 5) == 0 && !IllegalLootMultiplierNPCs.Contains(npc.type))
+                    if ((isForcePlatinum || player.RollLuck(2) == 0) && !IllegalLootMultiplierNPCs.Contains(npc.type))
                     {
-                        int repeats = 4;
-                        npc.extraValue /= repeats;
+                        int repeats = 2;
                         for (int i = 0; i < repeats - 1; i++)
                             DropLoot(npc);
 

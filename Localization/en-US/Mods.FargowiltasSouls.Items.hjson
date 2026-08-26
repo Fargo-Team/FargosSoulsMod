@@ -219,7 +219,7 @@ FossilEnchant: {
 		'''
 		Upon taking enough damage, bones will drop as collectibles
 		Collecting bones heals 10 health each
-		Upon reaching zero health, you will revive with 20 health and spawn several bones
+		Upon reaching zero health, you will revive with 40 health and spawn several bones
 		'Beyond a forgotten age'
 		'''
 	WizardEffect: Revive health increased to 200 and revive bone count doubled

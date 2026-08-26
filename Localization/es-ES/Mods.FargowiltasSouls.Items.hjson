@@ -3072,7 +3072,7 @@ ScientificRailgun: {
 	/* Tooltip:
 		'''
 		Uses coins for ammo
-		Can use coins from portable storage
+		Can use ammunition stored in portable storage
 		Higher valued coins do more damage
 		'Particular and specific'
 		''' */

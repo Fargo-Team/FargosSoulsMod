@@ -2,21 +2,12 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -36,8 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.rare = ItemRarityID.Blue;
             Item.damage = 12;
             Item.knockBack = 2;
-            Item.useTime = Item.useAnimation = 45;
-
+            Item.useTime = Item.useAnimation = 8;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
             Item.channel = true;
@@ -53,8 +43,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public override bool CanUseItem(Player player)
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<SparkthrowerHoldout>()] >= 1)
-                return false;
-            if (player.wet)
                 return false;
             return base.CanUseItem(player);
         }
@@ -88,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void SetDefaults()
         {
-            Projectile.width = 50;
+            Projectile.width = 30;
             Projectile.height = 30;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.tileCollide = false;
@@ -112,22 +100,21 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 Projectile.rotation -= MathHelper.Pi;
 
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
-            Projectile.Center += (Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 28 - (Vector2.UnitY * 7));
+            Projectile.Center += (Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 18 - (Vector2.UnitY * 7));
 
             float armRot = Projectile.rotation - (Projectile.direction == -1 ? -MathHelper.PiOver2 : MathHelper.PiOver2);
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRot);
 
-            if (player.channel && !player.wet)
+            if (player.channel)
             {
                 Projectile.localAI[0] = 0;
-                player.SetDummyItemTime(30);
+                player.SetDummyItemTime(8);
             }
-            
-            if (!player.channel || player.wet)
+            else
             {
                 Projectile.ai[1] = 0;
                 Projectile.frame = 0;
-                if (++Projectile.localAI[0] >= 45)
+                if (++Projectile.localAI[0] >= 25)
                     Projectile.Kill();
             }
 
@@ -179,13 +166,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override bool PreDraw(ref Color lightColor)
         {
+            Player player = Main.player[Projectile.owner];
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Texture2D glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Misc", Name + "_Glow").Value;
             Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
             Rectangle rect = new(0, 30 * Projectile.frame, 58, 30);
-            Vector2 origin = rect.Size() / 2f;
-
-            Player player = Main.player[Projectile.owner];
+            Vector2 origin = rect.Size() / 2;
             SpriteEffects effect = player.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             Main.EntitySpriteDraw(texture, position.Floor(), rect, lightColor * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale, effect, 0);
@@ -210,11 +196,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.friendly = true;
             Projectile.timeLeft = 600;
             Projectile.DamageType = DamageClass.Ranged;
-
-            Projectile.Opacity = 1f;
-            Projectile.light = 0.3f;
-            Projectile.timeLeft = 60 * 1;
-
+            Projectile.timeLeft = 60;
         }
 
         public override void AI()
@@ -222,11 +204,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             Projectile.velocity.X *= 0.99f;
             Projectile.velocity.Y += 0.2f;
-            if (++Projectile.frameCounter >= 5)
-            {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(5);
 
             Projectile.ai[1] += 0.03f;
             Projectile.ai[1] = MathHelper.Clamp(Projectile.ai[1], 0, 1);
@@ -238,6 +216,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 if (Projectile.Opacity < 0.4f)
                     Projectile.damage = 0;
             }
+
+            if (Projectile.wet)
+                Projectile.timeLeft = 0;
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -278,16 +259,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.OnFire, 90);
+            if (Main.rand.NextBool(3))
+                target.AddBuff(BuffID.OnFire, 120);
         }
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < (Projectile.wet ? 1 : 3); i++)
             {
                 Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1f * Projectile.scale);
             }
         }
-
     }
 }

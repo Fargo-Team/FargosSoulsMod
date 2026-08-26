@@ -28,9 +28,9 @@ SoulAchievement: {
 	// Description: Obtain a Soul, the culmination of a skill set for those most adept.
 }
 
-ChampionsAchievement: {
+EridanusAchievement: {
 	// FriendlyName: Underdog Upset
-	// Description: Defeat Eridanus, and the mighty champions who stand beneath him.
+	// Description: Defeat Eridanus.
 }
 
 FirstEternityBossAchievement: {

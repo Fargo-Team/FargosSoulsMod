@@ -491,7 +491,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		'Seu valor é imensurável'
 		'''
-	// WizardEffect: Base chance increased to 33% and doubled luck increase
+	// WizardEffect: Doubled loot is guaranteed, doubled luck increase
 }
 
 PumpkinEnchant: {

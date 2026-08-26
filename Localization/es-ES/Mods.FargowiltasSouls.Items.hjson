@@ -481,12 +481,12 @@ PlatinumEnchant: {
 	// DisplayName: Platinum Enchantment
 	/* Tooltip:
 		'''
-		20% chance for non-boss enemies to drop loot 3 additional times when defeated by you
+		50% chance for non-boss enemies you kill to drop loot twice
 		This chance is affected by your luck
 		Increases luck by 20%
 		'Its value is immeasurable'
 		''' */
-	// WizardEffect: Base chance increased to 33% and doubled luck increase
+	// WizardEffect: Doubled loot is guaranteed, doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -2583,8 +2583,8 @@ SigilOfChampions: {
 	// DisplayName: Sigil of Champions
 	/* Tooltip:
 		'''
-		Summons the Champions
-		Summons vary depending on time and biome
+		Summons Eridanus if used in Space
+		Otherwise summons a lesser champion, depending on time and biome
 		Press <right> in hand to check for possible summons
 		Not consumed on use
 		''' */

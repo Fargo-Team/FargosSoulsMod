@@ -1023,7 +1023,7 @@ namespace FargowiltasSouls.Core.Globals
 
             Player closestPlayer = Main.player[Player.FindClosest(npc.position, npc.width, npc.height)];
             NPCLoot_DropItems.Invoke(npc, [closestPlayer]);
-            NPCLoot_DropMoney.Invoke(npc, [closestPlayer]);
+            //NPCLoot_DropMoney.Invoke(npc, [closestPlayer]);
             //NPCLoot_DropHeals.Invoke(npc, [closestPlayer]);
         }
         public override void OnKill(NPC npc)
@@ -1063,10 +1063,9 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     bool isForcePlatinum = player.FargoSouls().ForceEffect(player.FargoSouls().PlatinumEffect.type);
 
-                    if (player.RollLuck(isForcePlatinum ? 3 : 5) == 0 && !IllegalLootMultiplierNPCs.Contains(npc.type))
+                    if ((isForcePlatinum || player.RollLuck(2) == 0) && !IllegalLootMultiplierNPCs.Contains(npc.type))
                     {
-                        int repeats = 4;
-                        npc.extraValue /= repeats;
+                        int repeats = 2;
                         for (int i = 0; i < repeats - 1; i++)
                             DropLoot(npc);
 

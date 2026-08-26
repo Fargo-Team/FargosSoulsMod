@@ -359,7 +359,7 @@ MoltenEnchant: {
 		'''
 		You radiate heat while in combat
 		Nearby enemies are ignited and take damage over time
-		+15% damage while any enemy is ignited
+		+15% damage while any enemy is ignited by this
 		'They shall know the fury of hell' 
 		'''
 	WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%

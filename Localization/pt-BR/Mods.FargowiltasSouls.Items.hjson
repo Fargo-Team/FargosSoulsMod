@@ -200,7 +200,7 @@ EbonwoodEnchant: {
 		Qualquer projétil que causaria menos que 10 de dano a você é destruído
 		'Potencial inexplorado'
 		'''
-	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 14% respectively
+	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {

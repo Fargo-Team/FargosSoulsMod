@@ -201,10 +201,10 @@ EbonwoodEnchant: {
 	/* Tooltip:
 		'''
 		Siphons corruption from nearby enemies
-		Corruption grants you up to 7% damage reduction and 3 flat extra damage
+		Corruption grants you up to 10% damage reduction and 3 flat extra damage
 		'Untapped potential'
 		''' */
-	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 14% respectively
+	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {
@@ -358,8 +358,8 @@ MoltenEnchant: {
 	/* Tooltip:
 		'''
 		You radiate heat while in combat
-		Nearby enemies are ignited and take damage over time
-		+15% damage while any enemy is ignited
+		Nearby enemies are burnt, taking damage over time
+		+15% damage while any enemy is burnt by this
 		'They shall know the fury of hell' 
 		''' */
 	// WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%
@@ -3072,6 +3072,7 @@ ScientificRailgun: {
 	/* Tooltip:
 		'''
 		Uses coins for ammo
+		Can use coins from portable storage
 		Higher valued coins do more damage
 		'Particular and specific'
 		''' */

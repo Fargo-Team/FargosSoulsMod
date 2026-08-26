@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Patreon.Duck
 {
@@ -27,7 +28,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
             //Item.UseSound = SoundID.Item33;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<RailgunBlast>();
-            Item.shootSpeed = 1000f;
+            Item.shootSpeed = 50f;
             Item.useAmmo = AmmoID.Coin;
         }
 
@@ -39,7 +40,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
 
         public override Vector2? HoldoutOffset()
         {
-            return new Vector2(-10, 0);
+            return new Vector2(-18, 0);
         }
 
         public override void AddRecipes()
@@ -54,6 +55,74 @@ namespace FargowiltasSouls.Content.Patreon.Duck
                     .AddIngredient(ItemID.MartianConduitPlating, 100)
                     .AddTile<LuminiteOmniforgeTile>()
                     .Register();
+            }
+        }
+
+        public override void Load()
+        {
+            On_Player.ChooseAmmo += RailgunChooseAmmoFromPortableSlots;
+        }
+
+        public Item RailgunChooseAmmoFromPortableSlots(On_Player.orig_ChooseAmmo orig, Player self, Item weapon)
+        {
+            Item ammoToUse = orig(self, weapon);
+            int damage = ammoToUse == null ? 0 : ammoToUse.damage; //tries to find the highest damage because foreach reads from right to left??
+            bool hasChosen = false;
+
+            if (weapon.type != this.Type || ammoToUse != null)
+                return orig(self, weapon);
+            else
+            {
+                foreach (Item ammo in self.bank.item)
+                {
+                    if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
+                    {
+                        ammoToUse = ammo;
+                        damage = ammo.damage;
+                        hasChosen = true;
+                    }
+                }
+
+                if (!hasChosen) // only moves on to safe if theres zero ammo picked instead of trying to find higher damage
+                {
+                    foreach (Item ammo in self.bank2.item)
+                    {
+                        if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
+                        {
+                            ammoToUse = ammo;
+                            damage = ammo.damage;
+                            hasChosen = true;
+                        }
+                    }
+                }
+
+                if (!hasChosen) // move on to defenders forge
+                {
+                    foreach (Item ammo in self.bank3.item)
+                    {
+                        if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
+                        {
+                            ammoToUse = ammo;
+                            damage = ammo.damage;
+                            hasChosen = true;
+                        }
+                    }
+                }
+
+                if (!hasChosen) // move on to void bag
+                {
+                    foreach (Item ammo in self.bank4.item)
+                    {
+                        if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
+                        {
+                            ammoToUse = ammo;
+                            damage = ammo.damage;
+                            hasChosen = true;
+                        }
+                    }
+                }
+
+                return ammoToUse;
             }
         }
     }

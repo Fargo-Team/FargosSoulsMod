@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Achievements.Obtainment;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
@@ -14,7 +14,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Achievements.Boss
 {
-    public class ChampionsAchievement : ModAchievement
+    public class EridanusAchievement : ModAchievement
     {
         public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
 
@@ -24,18 +24,7 @@ namespace FargowiltasSouls.Content.Achievements.Boss
         {
             Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Slayer);
 
-            AddManyNPCKilledCondition(
-                [
-                ModContent.NPCType<TimberChampionHead>(),
-                ModContent.NPCType<TerraChampion>(),
-                ModContent.NPCType<EarthChampion>(),
-                ModContent.NPCType<LifeChampion>(),
-                ModContent.NPCType<ShadowChampion>(),
-                ModContent.NPCType<WillChampion>(),
-                ModContent.NPCType<SpiritChampion>(),
-                ModContent.NPCType<NatureChampion>(),
-                ModContent.NPCType<CosmosChampion>(),
-                ]);
+            AddNPCKilledCondition(ModContent.NPCType<CosmosChampion>());
         }
 
         public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");

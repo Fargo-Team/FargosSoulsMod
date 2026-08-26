@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<SpookyEnchant>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffectEnchant<SpookyEffect>();
-        public static int BaseDamage(Player player) => (int)((player.ForceEffect<SpookyEffect>() ? 1250 : 750) * (((player.ActualClassDamage(DamageClass.Melee) + player.ActualClassDamage(DamageClass.Summon) - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
+        public static int BaseDamage(Player player) => (int)((player.ForceEffect<SpookyEffect>() ? 950 : 850) * (((player.ActualClassDamage(DamageClass.Melee) + player.ActualClassDamage(DamageClass.Summon) - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
         public override void PostUpdateEquips(Player player)
         {
             if (player.IncrementCooldownTowards<SpookyEffect>(-1, 0))

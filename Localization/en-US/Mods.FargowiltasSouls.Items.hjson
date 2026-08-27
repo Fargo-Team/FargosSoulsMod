@@ -4399,12 +4399,20 @@ OmmatophoreStaff: {
 
 SlimyBranch: {
 	DisplayName: Slimy Branch
-	Tooltip: Summons Escarghost
+	Tooltip:
+		'''
+		Summons Escarghost
+		Drops rarely from any enemy during a Blizzard
+		'''
 }
 
 PortableAntColony: {
 	DisplayName: Portable Ant Colony
-	Tooltip: Summons Tyrantlion
+	Tooltip:
+		'''
+		Summons Tyrantlion
+		Drops rarely from any enemy during a Sandstorm
+		'''
 }
 
 CaptainEnchant: {

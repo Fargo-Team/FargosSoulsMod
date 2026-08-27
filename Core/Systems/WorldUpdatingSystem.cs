@@ -428,7 +428,7 @@ namespace FargowiltasSouls.Core.Systems
                 Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
                 Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 
-                if (sandstorm && desertPlayer != null)
+                if (sandstorm && desertPlayer != null && !DownedTyrantlion)
                 {
                     SandElementalTimer++;
                     if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
@@ -465,7 +465,7 @@ namespace FargowiltasSouls.Core.Systems
                             NetMessage.SendData(MessageID.WorldData);
                     }
                 }
-                if (blizzard && snowPlayer != null)
+                if (blizzard && snowPlayer != null && !DownedEscarghost)
                 {
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)

@@ -1574,6 +1574,23 @@ namespace FargowiltasSouls //lets everything access it without using
             conditionalRule.OnSuccess(rule);
             npcLoot.Add(conditionalRule);
         }
+
+        public static void PortableAntColonyDrop(NPCLoot npcLoot, IItemDropRule rule)
+        {
+            PortableAntColonyDropCondition dropCondition = new();
+            IItemDropRule conditionalRule = new LeadingConditionRule(dropCondition);
+            conditionalRule.OnSuccess(rule);
+            npcLoot.Add(conditionalRule);
+        }
+
+        public static void SlimyBranchDrop(NPCLoot npcLoot, IItemDropRule rule)
+        {
+            SlimyBranchDropCondition dropCondition = new();
+            IItemDropRule conditionalRule = new LeadingConditionRule(dropCondition);
+            conditionalRule.OnSuccess(rule);
+            npcLoot.Add(conditionalRule);
+        }
+
         public static void DropBasedOnEmode(NPCLoot npcLoot, IItemDropRule ruleForEMode, IItemDropRule ruleForDefault)
         {
             var conditionalRule = new DropBasedOnEMode(ruleForEMode, ruleForDefault);

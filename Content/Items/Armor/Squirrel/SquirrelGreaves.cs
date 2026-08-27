@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 5;
+            Item.defense = 4;
         }
 
         public override void UpdateEquip(Player player)
@@ -28,8 +28,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<Planks>(25)
-            .AddRecipeGroup(RecipeGroupID.IronBar, 12)
+            .AddIngredient<Planks>(15)
+            .AddRecipeGroup(RecipeGroupID.IronBar, 5)
             .AddTile(TileID.Anvils)
 
             .Register();

@@ -1,6 +1,6 @@
 Squirrel:
 	'''
-	Your next jump charges up over time while grounded, lose charge while airborne
+	Gain charge over time while grounded that increases jump height, lose charge while airborne
 	Increased speed after running in the same direction for 3 seconds
 	'''
 BrambleBattlemage:

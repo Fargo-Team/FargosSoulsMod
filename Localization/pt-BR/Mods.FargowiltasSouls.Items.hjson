@@ -3495,8 +3495,17 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		Use to resummon a dormant Cursed Coffin
-		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		Can only be used if Cursed Coffin has already been defeated
+		Use to respawn the dormant Cursed Coffin
+		''' */
+}
+
+InstaCoffinChamber: {
+	// DisplayName: Instachamber
+	/* Tooltip:
+		'''
+		Instantly creates the Cursed Coffin chamber at your mouse position
+		Any old chamber is rendered invalid
 		''' */
 }
 

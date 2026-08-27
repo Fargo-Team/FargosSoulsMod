@@ -21,6 +21,8 @@ namespace FargowiltasSouls.Content.Items.Summons
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
             Item.ResearchUnlockCount = 1;
+
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<InstaCoffinChamber>();
         }
 
         public override void SetDefaults()
@@ -31,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.useTime = 30;
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.rare = ItemRarityID.Orange;
-            Item.consumable = true;
+            Item.consumable = false;
             Item.maxStack = Item.CommonMaxStack;
             Item.noUseGraphic = false;
 
@@ -50,26 +52,14 @@ namespace FargowiltasSouls.Content.Items.Summons
                 .Register();
         }
 
-        public override bool AltFunctionUse(Player player) => true;
         public override bool CanUseItem(Player player)
         {
 
             return true;
         }
-        public override bool ConsumeItem(Player player)
-        {
-            return player.altFunctionUse == 2;
-        }
 
         public override bool? UseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
-            {
-                Point topCenter = Main.MouseWorld.ToTileCoordinates();
-                CoffinArena.Place(topCenter);
-                CoffinArena.PlaceOpening(topCenter);
-                return true;
-            }
             if (!NPC.AnyNPCs(NPCType<CursedCoffinInactive>()))
             {
                 Vector2 coffinArenaCenter = CoffinArena.FightCenter;

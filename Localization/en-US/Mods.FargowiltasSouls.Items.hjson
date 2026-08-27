@@ -3402,8 +3402,17 @@ CursedArtifact: {
 	DisplayName: Cursed Artifact
 	Tooltip:
 		'''
-		Use to resummon a dormant Cursed Coffin
-		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		Use to respawn the dormant Cursed Coffin
+		Can only be used if Cursed Coffin has already been defeated
+		'''
+}
+
+InstaCoffinChamber: {
+	DisplayName: Instachamber
+	Tooltip:
+		'''
+		Instantly creates the Cursed Coffin chamber at your mouse position
+		Any old chamber is rendered invalid
 		'''
 }
 
@@ -3456,8 +3465,8 @@ CursedUrn: {
 	DisplayName: Cursed Urn
 	Tooltip:
 		'''
-		Spawns a Vagrant Soul when hit
-		Generates naturally in the underground Desert
+		Houses a Vagrant Soul
+		Generates naturally throughout the underground Desert
 		'''
 }
 

@@ -3433,6 +3433,15 @@ CursedArtifact: {
 		'''
 }
 
+InstaCoffinChamber: {
+	// DisplayName: Instachamber
+	/* Tooltip:
+		'''
+		Instantly creates the Cursed Coffin chamber at your mouse position
+		Any old chamber is rendered invalid
+		''' */
+}
+
 // Dummy Item
 TogglerIconItem: {
 	DisplayName: Toggler Icon Item

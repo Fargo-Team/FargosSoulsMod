@@ -62,20 +62,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             float jumpFrac = (float)modPlayer.SquirrelJumpTimer / maxJumpTime;
             if (player.velocity.Y == 0)
             {
-                if (player.controlUp)
-                {
-                    if (modPlayer.SquirrelJumpTimer < maxJumpTime)
-                        modPlayer.SquirrelJumpTimer++;
-                    else
-                        modPlayer.SquirrelJumpTimer = maxJumpTime;
-                }
+                if (modPlayer.SquirrelJumpTimer < maxJumpTime)
+                    modPlayer.SquirrelJumpTimer++;
                 else
-                {
-                    if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 2;
-                    else
-                        modPlayer.SquirrelJumpTimer = 0;
-                }
+                    modPlayer.SquirrelJumpTimer = maxJumpTime;
 
                 if (player.controlJump && player.releaseJump)
                 {
@@ -136,7 +126,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             }
             if (modPlayer.SquirrelRunTimer == 60 * 3)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.Fizzle, player.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.Fizzle with { Volume = 0.4f }, player.Center);
                 for (int i = 0; i < 4; i++)
                 {
                     Particle p = new SparkParticle(player.Bottom, -player.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(1f, 2f), Color.OrangeRed, 0.5f, 60);

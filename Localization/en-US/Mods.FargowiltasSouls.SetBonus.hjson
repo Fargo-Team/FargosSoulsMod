@@ -1,6 +1,6 @@
 Squirrel:
 	'''
-	Hold UP while grounded to charge up your jump
+	Your next jump charges up over time while grounded, lose charge while airborne
 	Increased speed after running in the same direction for 3 seconds
 	'''
 BrambleBattlemage:

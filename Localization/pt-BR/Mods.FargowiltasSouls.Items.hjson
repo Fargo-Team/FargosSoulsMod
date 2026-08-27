@@ -3495,8 +3495,8 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		Can only be used if Cursed Coffin has already been defeated
 		Use to respawn the dormant Cursed Coffin
+		Can only be used if Cursed Coffin has already been defeated
 		''' */
 }
 
@@ -3558,8 +3558,8 @@ CursedUrn: {
 	// DisplayName: Cursed Urn
 	/* Tooltip:
 		'''
-		Spawns a Vagrant Soul when hit
-		Generates naturally in the underground Desert
+		Houses a Vagrant Soul
+		Generates naturally throughout the underground Desert
 		''' */
 }
 

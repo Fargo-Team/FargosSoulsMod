@@ -28,9 +28,9 @@ SoulAchievement: {
 	Description: Заполучите любую душу — кульминацию мастерства самых искушённых.
 }
 
-ChampionsAchievement: {
-	FriendlyName: Потрясение проигравшего
-	Description: Победите Эридана и могучих чемпионов, уступающих ему.
+EridanusAchievement: {
+	// FriendlyName: Underdog Upset
+	// Description: Defeat Eridanus.
 }
 
 FirstEternityBossAchievement: {

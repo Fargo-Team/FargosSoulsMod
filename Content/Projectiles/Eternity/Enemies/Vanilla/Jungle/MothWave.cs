@@ -64,8 +64,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                         if (!p.HasBuff(debuff) || debuff == BuffID.Shimmer)
                         {
                             FargoSoulsUtil.AddDebuffFixedDuration(p, debuff, (int)(secs * 60));
-                            if (debuff == ModContent.BuffType<HexedBuff>())
-                                p.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+                            if (debuff == ModContent.BuffType<HexedBuff>() && Projectile.GetSourceNPC() is NPC npc && npc.Alive())
+                                p.FargoSouls().HexedInflictor = npc.whoAmI;
                         }
                     }
                 }

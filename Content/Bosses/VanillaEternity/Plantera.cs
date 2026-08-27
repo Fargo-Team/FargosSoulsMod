@@ -255,7 +255,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 foreach (var projectile in Main.ActiveProjectiles)
                 {
                     if (projectile.Alive() && projectile.type == ModContent.ProjectileType<PlanteraSpikevine>())
+                    {
                         npc.velocity *= 0f;
+                        if (npc.life < (int)(npc.lifeMax * 0.7f) && !WorldSavingSystem.MasochistModeReal) // Slightly nerfs seed fire rate during spikevines
+                            npc.localAI[1] -= 1f;
+                        break;
+                    }
        
                 }
                 if (RingTossTimer == 360 + 60)
@@ -473,14 +478,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     else // vine stab
                     {
-                        float slowdown = Math.Min(0.99f, -TentacleTimer / 60f);
-                        npc.position -= npc.velocity * slowdown;
+                        npc.velocity *= 0;
 
                         if (TentacleTimer == 0)
                         {
                             //TentacleAttackAngleOffset = Main.rand.NextFloat(MathHelper.TwoPi);
-
                             //SoundEngine.PlaySound(SoundID.Roar, npc.Center);
+
+                            int areas = 3;
+                            if (FargoSoulsUtil.HostCheck)
+                            {
+                                for (int i = 0; i < areas; i++)
+                                {
+                                    Vector2 dir = player.DirectionTo(npc.Center).RotatedBy(MathF.Tau * i / areas);
+
+                                    int j = Main.rand.NextBool() ? 1 : -1;
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 12,
+                                            ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: 2, ai2: j);
+                                }
+                            }
 
                             npc.netUpdate = true;
                             NetSync(npc);
@@ -498,22 +514,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (stabtimer % stabCycle == 0 && subtimer < totalTime - stabEndlag)
                         {
                             VineSpikes();
-
-                            if (stabtimer == 0)
-                            {
-                                int areas = 3;
-                                if (FargoSoulsUtil.HostCheck)
-                                {
-                                    for (int i = 0; i < areas; i++)
-                                    {
-                                        Vector2 dir = player.DirectionTo(npc.Center).RotatedBy(MathF.Tau * i / areas);
-
-                                        int j = Main.rand.NextBool() ? 1 : -1;
-                                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 12,
-                                                ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: 2, ai2: j);
-                                    }
-                                }
-                            }
                         }
 
                         if (subtimer >= totalTime)

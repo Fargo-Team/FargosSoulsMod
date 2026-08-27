@@ -608,7 +608,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 case (int)StateEnum.Running:
                     {
-                        Main.NewText(LegFrameType);
                         Vector2 target = player.Bottom - Vector2.UnitY;
                         float distance = NPC.Center.X - target.X;
                         bool passedTarget = Math.Sign(distance) == NPC.localAI[1];

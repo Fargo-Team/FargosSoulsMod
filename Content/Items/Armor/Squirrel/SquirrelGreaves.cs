@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 4;
+            Item.defense = 3;
         }
 
         public override void UpdateEquip(Player player)

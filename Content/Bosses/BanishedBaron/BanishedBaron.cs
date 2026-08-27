@@ -434,15 +434,23 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             if (Phase == 2)
             {
-                float targetWindSpeed = MathHelper.Lerp(128, 78, NPC.GetLifePercent() + (Main.expertMode ? 0.33f : 0.5f)) / 50f;
+                int maxSpeed = Main.IsItStorming? 128 : 78;
+                int minSpeed = Main.IsItStorming? 28 : 78;
+                float targetWindSpeed = MathHelper.Lerp(maxSpeed, minSpeed, NPC.GetLifePercent() + (Main.expertMode ? 0.33f : 0.5f)) / 50f;
                 float currentWindSpeed = Math.Abs(Main.windSpeedCurrent);
                 if (currentWindSpeed <= targetWindSpeed || currentWindSpeed >= targetWindSpeed)
                 {
                     int worldSide = (NPC.Center.X / 16f) <= Main.spawnTileX ? -1 : 1;
 
-                    //Main.windSpeedCurrent = targetWindSpeed * worldSide;
+                    // the game uses the value of Main.windSpeedTarget when trying to randomly spawn lightning bolts during thunderstorms
+                    // which means if the wind speed is too high! the game throws endless exceptions and freezes because maxValue is invalid
+                    // Yay!
+                    Main.UseStormEffects = false;
+
                     if (FargoSoulsUtil.HostCheck)
+                    {
                         Main.windSpeedTarget = targetWindSpeed * worldSide;
+                    }            
                 }
             }
 

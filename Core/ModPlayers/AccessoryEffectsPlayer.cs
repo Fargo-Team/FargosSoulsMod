@@ -35,52 +35,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 {
     public partial class FargoSoulsPlayer
     {
-
-        public void GoldKey(bool stunned)
-        {
-            if (!Player.HasBuff(ModContent.BuffType<GoldenStasisBuff>()) && !Player.HasBuff(ModContent.BuffType<GoldenStasisCDBuff>()))
-            {
-                if (stunned)
-                    return;
-                int duration = 300;
-
-                if (ForceEffect<GoldEnchant>())
-                {
-                    duration *= 2;
-                }
-
-                Player.AddBuff(ModContent.BuffType<GoldenStasisBuff>(), duration);
-                Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
-
-                goldHP = Player.statLife;
-
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/GoldEncase"), Player.Center);
-            }
-            //cancel it early
-            else
-            {
-                Player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
-            }
-        }
-
-        public void GoldUpdate()
-        {
-            Player.immune = true;
-            Player.immuneTime = 90;
-            Player.immuneNoBlink = true;
-            Player.hurtCooldowns[0] = 90;
-            Player.hurtCooldowns[1] = 90;
-            Player.stealth = 1;
-
-            //immune to DoT
-            if (Player.statLife < goldHP)
-                Player.statLife = goldHP;
-
-            Player.IncrementCooldownTowards<GoldKeyEffect>(1, 40);
-        }
-
-
         public bool JungleJumping = false;
 
 
@@ -137,24 +91,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
                     {
-                        if (GoldShell && Player.GetCooldown<GoldKeyEffect>() > 30)
-                        {
-                            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") with { Pitch = 0.4f }, Player.Center);
-
-                            for (int i = -10; i < 10; i++)
-                            {
-                                Dust d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Enchanted_Gold, Scale: 2);
-                                d.velocity.X += i;
-                                d.noGravity = true;
-
-                                if (Main.rand.NextBool(3))
-                                {
-                                    d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Teleporter);
-                                    d.velocity.X += i;
-                                    d.velocity.Y -= 2;
-                                }
-                            }
-                        }
 
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {

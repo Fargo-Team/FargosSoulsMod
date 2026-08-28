@@ -1262,6 +1262,11 @@ namespace FargowiltasSouls.Core.Globals
                 CactusEffect.CactusProc(npc, player);
             }
 
+            if (player.HasEffectEnchant<GoldExplosionEffect>())
+            {
+                GoldExplosionEffect.Proc(npc, player);
+            }
+
             return base.CheckDead(npc);
         }
         public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)

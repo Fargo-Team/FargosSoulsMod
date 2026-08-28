@@ -56,12 +56,16 @@ namespace FargowiltasSouls.Content.Items
 
         public override void GrabRange(Item item, Player player, ref int grabRange)
         {
-            if (player.whoAmI == Main.myPlayer && player.HasEffect<IronEffect>())
+            if (player.whoAmI == Main.myPlayer && player.HasEffect<IronEffect>() && !ItemID.Sets.CommonCoin[item.type])
             {
-                if (player.HasEffect<IronEquippedEffect>() || (!ItemID.Sets.CommonCoin[item.type] && !ItemID.Sets.IsAPickup[item.type] && !ItemID.Sets.IgnoresEncumberingStone[item.type] && !ItemID.Sets.ItemsThatShouldNotBeInInventory[item.type]))
+                if (player.HasEffect<IronEquippedEffect>() || (!ItemID.Sets.IsAPickup[item.type] && !ItemID.Sets.IgnoresEncumberingStone[item.type] && !ItemID.Sets.ItemsThatShouldNotBeInInventory[item.type]))
                 {
                     grabRange += IronEquippedEffect.GrabRangeBonus(player);
                 }
+            }
+            if (player.whoAmI == Main.myPlayer && player.HasEffect<GoldEffect>() && ItemID.Sets.CommonCoin[item.type])
+            {
+                grabRange += GoldEffect.GrabRangeBonus(player);
             }
         }
 
@@ -280,14 +284,6 @@ namespace FargowiltasSouls.Content.Items
             //// ??? tm
             //}
 
-            //dont use hotkeys in stasis
-            if (player.HasBuff(ModContent.BuffType<GoldenStasisBuff>()))
-            {
-                if (item.type == ItemID.RodofDiscord)
-                    player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
-                else
-                    return false;
-            }
 
             if (modPlayer.BuilderMode && (item.createTile != -1 || item.createWall != -1) && item.type != ItemID.PlatinumCoin && item.type != ItemID.GoldCoin)
             {
@@ -330,13 +326,6 @@ namespace FargowiltasSouls.Content.Items
         public override bool? UseItem(Item item, Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (item.type == ItemID.RodofDiscord)
-            {
-                player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
-
-                // if (player.FargoSouls().CrystalEnchantActive)
-                //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
-            }
             if (modPlayer.BrambleArmor)
             {
                 BrambleBattlemageHat.BrambleUseItem(player, item);

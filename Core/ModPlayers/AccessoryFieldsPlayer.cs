@@ -110,8 +110,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SnowEnchantBuildup;
         public int SnowDelay;
         public bool GoldEnchMoveCoins;
-        public bool GoldShell;
-        private int goldHP;
         public float HallowHealTotal;
         public int HuntressStage;
         public int HuntressMissCD;

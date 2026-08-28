@@ -141,7 +141,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
         public bool ImmuneToDamage =>
             BetsyDashing ||
-            GoldShell ||
             Player.GetCooldown<SpectreEffect>() > 0;
 
         public bool IsStillHoldingInSameDirectionAsMovement
@@ -385,7 +384,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             CosmosForce = false;
             FirstStrike = false;
             ShellHide = false;
-            GoldShell = false;
             LavaWet = false;
 
             WoodEnchantDiscount = false;
@@ -1108,14 +1106,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //fullBright = true;
             }
 
-            if (GoldShell && Main.rand.NextBool(30) && drawInfo.shadow == 0f)
-            {
-                int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.TintableDustLighted, 0f, 0f, 254, Color.White, 0.5f);
-                Main.dust[d].velocity *= 0.1f;
-                Main.dust[d].velocity.Y -= 0.2f;
-                drawInfo.DustCache.Add(d);
-            }
-
             if (LavaWet)
             {
                 if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
@@ -1574,8 +1564,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
-                    if (!GoldShell || (layer.FullName != "FargowiltasSouls/GoldShellDrawLayer" && Player.GetCooldown<GoldKeyEffect>() > 30))
-                        layer.Hide();
+                    layer.Hide();
                 }
             }
             else if (SpecialDash)

@@ -93,10 +93,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 RustedOxygenTank.PassiveEffect(Player);
             }
 
-            if (GoldShell)
-                GoldUpdate();
-            else Player.IncrementCooldownTowards<GoldKeyEffect>(-1, 0);
-
             //horizontal dash
             if (MonkDashing > 0)
             {
@@ -542,9 +538,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.lifeRegen < 0)
             {
                 LeadEffect.ProcessLeadEffectLifeRegen(Player);
-
-                if (GoldShell)
-                    Player.lifeRegen = 0;
             }
 
             //placed here so it runs after our modded dots

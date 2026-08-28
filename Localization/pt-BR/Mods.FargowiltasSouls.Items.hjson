@@ -263,7 +263,7 @@ GoldEnchant: {
 		Efeito do Anel da Cobiça
 		'O ouro faz o mundo girar'
 		'''
-	// WizardEffect: Increased shell duration
+	// WizardEffect: Increased coin value, damage and coin pickup range
 }
 
 HallowEnchant: {

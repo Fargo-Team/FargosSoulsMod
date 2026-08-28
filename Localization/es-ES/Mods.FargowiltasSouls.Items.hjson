@@ -252,10 +252,12 @@ GoldEnchant: {
 	// DisplayName: Gold Enchantment
 	/* Tooltip:
 		'''
-		Your attacks inflict Midas
+		Your attacks inflict Midas, increased coin grab range
+		Slain enemies have a 25% chance to explode into damaging coins
+		Coin amount scales with enemy coin value
 		'Gold makes the world go round'
 		''' */
-	// WizardEffect: Increased shell duration
+	// WizardEffect: Increased coin value, damage and coin pickup range
 }
 
 HallowEnchant: {

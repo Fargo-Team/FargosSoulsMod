@@ -229,7 +229,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (NPC.life == 1 && WorldSavingSystem.MasochistModeReal)
                 {
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
-                    Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
                 }
             }
 

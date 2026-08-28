@@ -233,7 +233,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Main.LocalPlayer.immuneTime = 0;
                 Main.LocalPlayer.hurtCooldowns[0] = 0;
                 Main.LocalPlayer.hurtCooldowns[1] = 0;
-                Main.LocalPlayer.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
             }
         }
 

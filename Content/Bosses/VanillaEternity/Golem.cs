@@ -702,6 +702,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else //detatched head
             {
+                if (golem == null) //die if golem is dead
+                {
+                    npc.life = 0;
+                    npc.HitEffect();
+                    npc.checkDead();
+                    return false;
+                }
 
                 if (DoAttack)
                 {
@@ -722,7 +729,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (IsInTemple) //nerf golem movement during deathray dash, provided we're in temple
                     {
-                        if (golem != null && golem.HasValidTarget && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
+                        if (golem.HasValidTarget && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
                         {
                             //golem.velocity.X = 0f;
 
@@ -783,14 +790,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else //deathray time
                 {
-                    if (golem == null) //die if golem is dead
-                    {
-                        npc.life = 0;
-                        npc.HitEffect();
-                        npc.checkDead();
-                        return false;
-                    }
-
                     npc.noTileCollide = true;
 
                     const int fireTime = 120;

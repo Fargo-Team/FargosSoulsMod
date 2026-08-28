@@ -530,10 +530,6 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     NPC.velocity.Y = -15f;
                     SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
 
-                    if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                    }
                     return true;
                 }
 

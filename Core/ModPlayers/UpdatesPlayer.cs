@@ -193,6 +193,30 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
                     Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
             }
+
+            UpdateStrongestDamageClass();
+        }
+
+        public void UpdateStrongestDamageClass()
+        {
+            float Base = 100f;
+            DamageClass damageClass = DamageClass.Generic;
+
+            if (Player.GetTotalDamage(DamageClass.Melee).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Melee;
+
+            if (Player.GetTotalDamage(DamageClass.Ranged).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Ranged;
+
+            if (Player.GetTotalDamage(DamageClass.Magic).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Magic;
+
+            if (Player.GetTotalDamage(DamageClass.Summon).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Summon;
+
+            // TODO do we want to check the vanilla subclasses?
+
+            StrongestClass = damageClass;
         }
 
         public override void PostUpdateBuffs()

@@ -7,6 +7,7 @@ using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
+using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -498,6 +499,26 @@ namespace FargowiltasSouls
         {
             CoffinArena.Place((Point)argsWithoutCommand[0]);
 
+            return ModCallManager.DefaultObject;
+        }
+    }
+
+    internal sealed class AddCraftingTreeTabCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "AddCraftingTreeTab";
+        }
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            yield return typeof(string);
+            yield return typeof(string);
+        }
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            Mod sourceMod = ModLoader.GetMod(argsWithoutCommand[0] as string);
+            var item = sourceMod.Find<ModItem>(argsWithoutCommand[1] as string);
+            CraftingTreeSystem.AddTab(item.Type);
             return ModCallManager.DefaultObject;
         }
     }

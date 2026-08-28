@@ -95,7 +95,15 @@ namespace FargowiltasSouls.Content.UI
             TopPanel.PaddingLeft = TopPanel.PaddingRight = TopPanel.PaddingTop = TopPanel.PaddingBottom = 0;
             TopPanel.BackgroundColor = new Color(73, 94, 171) * 0.9f;
 
-            List<int> tabs = [ModContent.ItemType<TerrariaSoul>(), ModContent.ItemType<MasochistSoul>(), ModContent.ItemType<UniverseSoul>(), ModContent.ItemType<DimensionSoul>()];
+            List<int> tabs =
+            [
+                ModContent.ItemType<TerrariaSoul>(),
+                ModContent.ItemType<MasochistSoul>(),
+                ModContent.ItemType<UniverseSoul>(),
+                ModContent.ItemType<DimensionSoul>(),
+                .. CraftingTreeSystem.AdditionalTabs
+            ];
+
             int x = 0;
             int y = 0;
             int width = TopPanelHeight;
@@ -359,6 +367,20 @@ namespace FargowiltasSouls.Content.UI
 
         public static List<int>[] CraftsFrom; // for each SoulsItem; get its material accessories
         public static bool[] CraftingTreeItem; // if item is in crafting tree
+
+        /// <summary>
+        /// Additional root items that should appear as tabs in the crafting tree menu.
+        /// </summary>
+        public static readonly List<int> AdditionalTabs = [];
+
+        /// <summary>
+        /// Adds another item as a root tab in the crafting tree menu.
+        /// </summary>
+        public static void AddTab(int itemType)
+        {
+            if (!AdditionalTabs.Contains(itemType))
+                AdditionalTabs.Add(itemType);
+        }
 
         public override void Load()
         {

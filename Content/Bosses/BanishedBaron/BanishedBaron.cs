@@ -26,6 +26,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.GameContent.UI.States;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
@@ -715,28 +716,42 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer == 1)
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
-
                 HitPlayer = false;
             }
             if (Timer == 45)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.BaronPropellerEject with { Volume = 64 }, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronPropellerEject, NPC.Center);
 
-                HeadFrameType = (int)HeadAnimationID.Inactive;
-                EngineFrameType = (int)EngineAnimationID.PhaseTransition;
+                if (!Main.dedServ)
+                {
+                    Vector2 propeller = NPC.Center + new Vector2(-44 * NPC.direction, -20);//.RotatedBy(NPC.rotation);
+                    Gore.NewGore(NPC.GetSource_FromThis(), propeller, new Vector2(-12 * NPC.direction, 0), ModContent.Find<ModGore>(Mod.Name, $"BaronPhaseTransitionGore{-4 * NPC.direction}").Type, NPC.scale);
+
+                    Vector2 fin = NPC.Center + new Vector2(-2 * NPC.direction, -40);//.RotatedBy(NPC.rotation);
+                    Gore.NewGore(NPC.GetSource_FromThis(), fin, new Vector2(0, Main.rand.NextFloat(-9, -12)), ModContent.Find<ModGore>(Mod.Name, $"BaronPhaseTransitionGore{-2 * NPC.direction}").Type, NPC.scale);
+
+                    Vector2 frontWing = NPC.Center + new Vector2(-10 * NPC.direction, -10);//.RotatedBy(NPC.rotation);
+                    Gore.NewGore(NPC.GetSource_FromThis(), frontWing, new Vector2(-1.8f * NPC.direction, 0), ModContent.Find<ModGore>(Mod.Name, $"BaronPhaseTransitionGore{-3 * NPC.direction}").Type, NPC.scale);
+
+                    Vector2 backWing = NPC.Center + new Vector2(100 * NPC.direction, -10);//.RotatedBy(NPC.rotation);
+                    Gore.NewGore(NPC.GetSource_FromThis(), backWing, new Vector2(1.3f * NPC.direction, 0), ModContent.Find<ModGore>(Mod.Name, $"BaronPhaseTransitionGore{-1 * NPC.direction}").Type, NPC.scale);
+                }
+
                 ThrusterFrameType = (int)ThrusterAnimationID.PhaseTransition;
                 WillburFrameType = (int)WillburAnimationID.PhaseTransition;
+                HeadFrameType = (int)HeadAnimationID.Inactive;
+                EngineFrameType = (int)EngineAnimationID.PhaseTransition;
                 WingFrameType = (int)WingAnimationID.PhaseTransition;
             }
             if (Timer > 45 && Timer < transTime)
             {
-                EngineInterpolant += 0.02f;
+                EngineInterpolant += 0.04f;
                 EngineInterpolant = Math.Clamp(EngineInterpolant, 0, 1);
             }
 
             if (Timer < transTime)
             {
-                if (!Main.dedServ)
+                if (!Main.dedServ && false)
                     FargoSoulsUtil.ScreenshakeRumble(6);
                 if (Main.LocalPlayer.wet)
                 {
@@ -746,7 +761,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer == transTime)
             {
-                NPC.velocity = NPC.rotation.ToRotationVector2() * 20;
+                //NPC.velocity = NPC.rotation.ToRotationVector2() * 20;
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronYell, NPC.Center);
                 Phase = 2;
                 FargoSoulsUtil.ClearHostileProjectiles(2, NPC.whoAmI);

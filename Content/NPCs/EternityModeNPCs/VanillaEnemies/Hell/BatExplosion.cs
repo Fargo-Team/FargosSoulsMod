@@ -56,6 +56,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
             Projectile.velocity = Vector2.Zero;
         }
+
+        public override bool CanHitPlayer(Player player)
+        {
+            return Collision.CanHit(Projectile.Center, 1, 1, player.Center, 1, 1);
+        }
+
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.OnFire, 300);

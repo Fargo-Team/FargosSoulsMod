@@ -67,6 +67,7 @@ using FargowiltasSouls.Content.Sky.Mutant;
 [assembly: InternalsVisibleTo("FargowiltasCrossmod")]
 [assembly: InternalsVisibleTo("FargowiltasSoulsDLC")]
 [assembly: InternalsVisibleTo("Satanist")]
+[assembly: InternalsVisibleTo("SecretsOfTheSouls")]
 namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : Mod

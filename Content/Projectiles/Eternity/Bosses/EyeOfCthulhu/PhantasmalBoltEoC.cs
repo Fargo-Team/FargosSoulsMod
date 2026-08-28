@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, glowColor: Color.White, glowRadius: 2f);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
     }

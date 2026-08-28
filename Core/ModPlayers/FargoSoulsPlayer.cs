@@ -172,6 +172,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool SummonCrits;
 
+        public DamageClass StrongestClass = DamageClass.Generic;
+        // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
+
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
         {

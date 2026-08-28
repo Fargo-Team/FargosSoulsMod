@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -15,7 +16,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 5));
             ItemID.Sets.AnimatesAsSoul[Type] = true;
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<SoulLight>();
         }
+
         public override void SetDefaults()
         {
             Item.damage = 30;

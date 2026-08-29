@@ -29,8 +29,8 @@ SoulAchievement: {
 }
 
 EridanusAchievement: {
-	// FriendlyName: Underdog Upset
-	// Description: Defeat Eridanus.
+	FriendlyName: Потрясение проигравшего
+	Description: Победите Эридана.
 }
 
 FirstEternityBossAchievement: {

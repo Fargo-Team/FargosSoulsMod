@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -47,13 +48,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
             //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            SpawnModBiomes = [ModContent.GetInstance<SquirrelWorkshopBiome>().Type]; 
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
                 new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SquirrelMage")
             });
             base.SetBestiary(database, bestiaryEntry);

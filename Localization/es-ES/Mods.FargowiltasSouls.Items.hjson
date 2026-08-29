@@ -965,8 +965,8 @@ WillForce: {
 		[i:FargowiltasSouls/RedRidingEnchant] Successive attacks gain bonus damage, increased when empowered by the banner
 		[i:FargowiltasSouls/ValhallaKnightEnchant] Increases the effectiveness of healing sources by 15%
 		[i:FargowiltasSouls/ValhallaKnightEnchant] Greatly improves mounts, mounts have a horizontal and vertical dash
-		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas
-		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop loot 3 more times
+		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas, increased coin grab range
+		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop extra loot
 		'A mind of unbreakable determination'
 		''' */
 }

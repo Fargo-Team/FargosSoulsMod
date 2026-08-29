@@ -18,6 +18,7 @@ StatSheet: {
 	SummonCritical: Шанс крит. удара: {0}%
 }
 
+// Biomes.SquirrelWorkshop: Squirrel Workshop
 Standard: Обычный режим
 Eternity: Режим Вечность
 Masochist: Режим Мазохиста

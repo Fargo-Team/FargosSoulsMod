@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
@@ -36,12 +37,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public ref float Telegraph => ref Projectile.ai[0];
         public ref float Timer => ref Projectile.ai[1];
-        public ref float NPCID => ref Projectile.ai[2];
+        public ref float whoAmI => ref Projectile.ai[2];
         public override void AI()
         {
             if (Telegraph < 0)
             {
-                int npcid = (int)NPCID;
+                int npcid = (int)whoAmI;
                 if (!npcid.IsWithinBounds(Main.maxNPCs))
                 {
                     Telegraph = 0;
@@ -139,7 +140,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Color darkColor = Color.Blue;
             Color mediumColor = Color.LightBlue;
 
-            if (Projectile.ai[2] == 1)
+            int npcid = (int)whoAmI;
+            if (!npcid.IsWithinBounds(Main.maxNPCs))
+                return false;
+            var npc = Main.npc[npcid];
+
+            if (npc.type == NPCID.WyvernHead)
             {
                 darkColor = Color.Gray;
                 mediumColor = Color.White;

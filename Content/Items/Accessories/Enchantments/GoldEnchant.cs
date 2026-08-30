@@ -1,13 +1,10 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -91,43 +88,34 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (player.GetCooldown<GoldExplosionEffect>() > 0)
                 return;
-            if (!Main.rand.NextBool(4))
-                return;
+            //if (!Main.rand.NextBool(4))
+                //return;
             if (npc.value <= 0)
                 return;
             var position = npc.Center;
 
-            int numNeedles = 10;
+            SoundEngine.PlaySound(SoundID.Coins with { Pitch = -0.5f}, position);
+            int coinCount = 10;
             if (npc.value >= 100)
-                numNeedles += 2;
+                coinCount += 2;
             if (npc.value >= 100 * 100)
-                numNeedles += 2;
+                coinCount += 2;
             if (npc.value >= 100 * 100 * 100)
-                numNeedles += 2;
+                coinCount += 2;
 
-            int range = 11;
+            int range = 8;
             float rngrot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-            float arc = MathHelper.TwoPi / numNeedles;
-            int enID = FargoSoulsUtil.FindClosestHostileNPC(position, 150, true, false, false);
-            NPC? closestEnemy = enID.IsWithinBounds(Main.maxNPCs) ? Main.npc[enID] : null;
-
+            float arc = MathHelper.TwoPi / coinCount;
             int var = player.ForceEffect<GoldExplosionEffect>() ? 1 : 0;
-            for (int i = 0; i < numNeedles; i++)
+            for (int i = 0; i < coinCount; i++)
             {
                 int variant = var;
                 if (i % 3 == 0)
                     variant++;
 
                 Vector2 vel = Vector2.UnitX.RotatedBy((arc * i) + Main.rand.NextFloat(-0.4f, 0.4f)).RotatedBy(rngrot) * (range + Main.rand.NextFloat(-0.5f, 0.5f));
-                if (closestEnemy != null)
-                {
-                    Vector2 toEnemy = position.DirectionTo(closestEnemy.Center);
-                    if (FargoSoulsUtil.RotationDifferenceAbs(vel, toEnemy) < arc / 2)
-                    {
-                        vel = toEnemy * vel.Length();
-                        closestEnemy = null; // only aim one spike
-                    }
-                }
+                vel.Y -= 5;
+                vel *= Main.rand.NextFloat(0.8f, 1.2f);
                 Projectile.NewProjectile(player.GetSource_EffectItem<GoldExplosionEffect>(), position, vel, ModContent.ProjectileType<CoinProjectile>(), BaseDamage(player), 5f, ai0: variant);
             }
 

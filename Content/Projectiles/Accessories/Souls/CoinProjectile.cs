@@ -1,14 +1,16 @@
+using System;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using static Terraria.GameContent.Animations.IL_Actions.NPCs;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -22,25 +24,24 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void SetDefaults()
         {
-            Projectile.width = 12;
-            Projectile.height = 12;
-            Projectile.aiStyle = -1;
+            Projectile.width = Projectile.height = 14;
             Projectile.friendly = true;
             Projectile.timeLeft = 40;
-
-            Projectile.Opacity = 1f;
-            Projectile.light = 1;
             Projectile.penetrate = -1;
-
             Projectile.idStaticNPCHitCooldown = 30;
             Projectile.usesIDStaticNPCImmunity = true;
-
-            Projectile.tileCollide = true;
         }
         public ref float Variant => ref Projectile.ai[0];
-        public Color ColorVariant => Variant switch { 1 => Color.Silver, 2 => Color.Gold, _ => Color.Orange };
+        public Color ColorVariant => Variant switch { 1 => Color.LightGray, 2 => Color.Goldenrod, _ => Color.SaddleBrown };
         public override void AI()
         {
+            if (Projectile.ai[2] == 0)
+            {
+                Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
+                Projectile.timeLeft += Main.rand.Next(-8, 9);
+                Projectile.ai[2] = 1;
+            }
+
             Projectile.velocity.Y += 0.6f;
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
 
@@ -49,6 +50,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (Projectile.timeLeft <= 10)
                 Projectile.Opacity -= 1f / 10;
+
+            if (Main.rand.NextBool(6) && Projectile.timeLeft > 5)
+            {
+                int type = Variant switch { 2 => DustID.GoldCoin, 1 => DustID.SilverCoin, _ => DustID.CopperCoin };
+                Dust d = Dust.NewDustDirect(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, type);
+                d.velocity *= 0.1f;
+                d.noGravity = true;
+            }
+
+            Lighting.AddLight(Projectile.Center, (ColorVariant * 0.1f).ToVector3());
 
             Projectile.Animate(4);
         }
@@ -93,13 +104,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public float WidthFunction(float completionRatio)
         {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            float baseWidth = Projectile.scale * Projectile.width * 1f;
             return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
         }
 
         public Color ColorFunction(float completionRatio)
         {
-            return Projectile.GetAlpha(Color.Lerp(ColorVariant, Color.Transparent, completionRatio) * 0.7f);
+            Color lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
+            float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+            return Projectile.GetAlpha(Color.Lerp(ColorVariant * 0.6f, Color.Transparent, completionRatio) * 0.7f * lightLevel);
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

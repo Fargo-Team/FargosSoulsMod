@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.PalladiumLeggings)
                 .AddIngredient(ItemID.BatBat)
                 .AddIngredient(ItemID.SoulDrain)
-                .AddIngredient(ItemID.UndergroundReward)
+                .AddIngredient(ItemID.LifeCrystal, 3)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

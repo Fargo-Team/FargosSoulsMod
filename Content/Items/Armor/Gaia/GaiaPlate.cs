@@ -41,8 +41,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             CreateRecipe()
             .AddIngredient(ItemID.BeetleHusk, 6)
-            .AddIngredient(ItemID.ShroomiteBar, 9)
-            .AddIngredient(ItemID.SpectreBar, 9)
+            .AddIngredient(ItemID.ShroomiteBar, 8)
+            .AddIngredient(ItemID.SpectreBar, 8)
             .AddIngredient(ItemID.SpookyWood, 150)
             .AddTile(TileID.LunarCraftingStation)
 

@@ -4330,6 +4330,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Vector2 scale = new(1);
 
             Texture2D wings = TextureAssets.Wings[26].Value;
+            Main.instance.LoadWings(26);
             Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
             Rectangle wingsRectangle = new(0, 62 * (NPC.frame.Y / 62), 86, 62);
 

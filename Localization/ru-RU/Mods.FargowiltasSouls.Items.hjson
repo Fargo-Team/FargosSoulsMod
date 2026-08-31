@@ -4506,3 +4506,13 @@ Sparkthrower: {
 		Раскручивает точильный камень, выпускающий поджигающие искры
 		'''
 }
+
+EscarghostRelic: {
+	// DisplayName: Escarghost Relic
+	// Tooltip: ""
+}
+
+EscarghostMask: {
+	// DisplayName: Escarghost Mask
+	// Tooltip: ""
+}

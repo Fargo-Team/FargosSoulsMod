@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Escarghost;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
 using FargowiltasSouls.Core.Systems;
@@ -866,15 +868,14 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            // TODO: finish loot
-            //npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<EscarghostMask>(), 7));
 
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<OmmatophoreStaff>()));
 
-            //npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
-            
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<EscarghostRelic>()));
+
         }
 
         #endregion

@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override void PostUpdateMiscEffects(Player player)
         {
-            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.4f : 0.3f;
+            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.3f : 0.2f;
         }
         public static float SizeMult(FargoSoulsPlayer player) => player.ForceEffect<TungstenEnchant>() ? 1.7f : 1.5f;
         public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer) // modplayer variable used for dlc

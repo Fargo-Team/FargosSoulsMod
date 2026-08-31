@@ -268,7 +268,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
-            if (!npc.dontTakeDamage) return false; //disable contact damage while shield is up
+            if (npc.dontTakeDamage) return false; //disable contact damage while shield is up or in death animation
             return base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
 

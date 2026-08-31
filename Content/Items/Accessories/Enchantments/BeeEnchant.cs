@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -74,18 +73,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void AddRecipes()
         {
             CreateRecipe()
-
                 .AddIngredient(ItemID.BeeHeadgear)
                 .AddIngredient(ItemID.BeeBreastplate)
                 .AddIngredient(ItemID.BeeGreaves)
                 .AddIngredient(ItemID.HiveBackpack)
-                //stinger necklace
-                .AddIngredient(ItemID.BeeGun)
-                //.AddIngredient(ItemID.WaspGun);
-                //.AddIngredient(ItemID.Beenade, 50);
-                //honey bomb
+                .AddIngredient(ItemID.Beenade, 50)
                 .AddIngredient(ItemID.Honeyfin)
-                //.AddIngredient(ItemID.Nectar);
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

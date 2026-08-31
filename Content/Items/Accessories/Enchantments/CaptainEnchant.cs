@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ModContent.ItemType<AnglerEnchant>())
                 .AddRecipeGroup("FargowiltasSouls:AnyCobaltBar", 30)
                 .AddIngredient(ItemID.LavaproofTackleBag)
-                .AddIngredient(ItemID.MasterBait)
+                .AddIngredient(ItemID.MasterBait, 10)
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }

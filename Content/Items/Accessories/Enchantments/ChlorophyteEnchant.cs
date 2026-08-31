@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ChlorophytePlateMail)
                 .AddIngredient(ItemID.ChlorophyteGreaves)
                 .AddIngredient<JungleEnchant>()
-                .AddIngredient(ItemID.ChlorophyteClaymore)
+                .AddIngredient(ItemID.ChlorophytePartisan)
                 .AddIngredient(ItemID.JungleRose) // replace later
 
                 .AddTile<EnchantedTreeSheet>()

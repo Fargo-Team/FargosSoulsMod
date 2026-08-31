@@ -4614,3 +4614,13 @@ Sparkthrower: {
 		Grinds off flaming embers
 		''' */
 }
+
+EscarghostRelic: {
+	// DisplayName: Escarghost Relic
+	// Tooltip: ""
+}
+
+EscarghostMask: {
+	// DisplayName: Escarghost Mask
+	// Tooltip: ""
+}

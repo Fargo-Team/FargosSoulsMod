@@ -4488,3 +4488,13 @@ EscarghostMask: {
 	DisplayName: Escarghost Mask
 	Tooltip: ""
 }
+
+Rocksong: {
+	DisplayName: Rocksong
+	Tooltip: 
+		'''
+		Conjure rocks and fire them at your cursor
+		Conjures twice as many rocks if near terrain
+		Hold <right> to stop up to 8 conjured rocks from being fired
+		'''
+}

@@ -657,6 +657,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         #endregion Drawing
         #region SafePreAI
+        public override void OnFirstTick(NPC npc)
+        {
+            
+        }
         public override bool SafePreAI(NPC npc)
         {
             // Optimization for global tile
@@ -1005,23 +1009,30 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 Projectile.velocity.Y = TerminalVelocity;
             }
-            Projectile.rotation += 0.3f * Projectile.velocity.LengthSquared() * Projectile.direction;
+            Projectile.rotation += 0.7f * Projectile.direction;
+            Projectile.localAI[0]++;
+            if (Projectile.localAI[0] >= 3f)
+            {
+                Projectile.localAI[0] = 0;
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+            }
         }
         public override Color? GetAlpha(Color lightColor)
         {
-            return base.GetAlpha(lightColor);
+            return Color.White;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (Projectile.velocity.X == 0f && Math.Abs(oldVelocity.X) > 1f)
+            SoundEngine.PlaySound(SoundID.Item10 with { Volume = 0.3f }, Projectile.Center);
+            if (Projectile.velocity.X == 0f && Math.Abs(oldVelocity.X) > 0.1f)
             {
-                Projectile.velocity.X = oldVelocity.X * -0.75f;
+                Projectile.velocity.X = oldVelocity.X * -0.95f;
             }
-            if (Projectile.velocity.Y == 0f && Math.Abs(oldVelocity.Y) > 1f)
+            if (Projectile.velocity.Y == 0f && Math.Abs(oldVelocity.Y) > 0.1f)
             {
-                Projectile.velocity.Y = oldVelocity.Y * -0.75f;
+                Projectile.velocity.Y = oldVelocity.Y * -0.95f;
             }
-            Projectile.timeLeft -= 3;
+            Projectile.timeLeft = Math.Max(Projectile.timeLeft - 10, 0);
             return false;
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -1030,7 +1041,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public override void OnKill(int timeLeft)
         {
-
+            SoundEngine.PlaySound(SoundID.Item10 with { Volume = 1f }, Projectile.Center);
+            for (int i = 0; i < 10; i++)
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
         }
     }
 }

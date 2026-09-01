@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 }
                 if (JumpTimer < 0)
                 {
-                    Frame = 14;
+                    Frame = 10;
                     npc.velocity = Vector2.Zero;
                     JumpTimer++;
                     return false;

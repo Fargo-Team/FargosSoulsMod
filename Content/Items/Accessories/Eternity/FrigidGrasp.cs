@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetStaticDefaults()
         {
-            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+            
         }
 
         public override void SetDefaults()

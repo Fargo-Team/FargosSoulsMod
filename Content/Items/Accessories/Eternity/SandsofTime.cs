@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 11));
             ItemID.Sets.AnimatesAsSoul[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()

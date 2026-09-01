@@ -21,6 +21,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+            NPCID.Sets.BelongsToInvasionGoblinArmy[Type] = true;
+            NPCID.Sets.InvasionSlotCount[Type] = 5;
 
             base.SetStaticDefaults();
         }
@@ -86,6 +88,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     int g = Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom - new Vector2(0, i), NPC.velocity + new Vector2(value * hit.HitDirection / ((NPC.height - i) / 20) * 0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore3").Type);
                     Main.gore[g].drawOffset = new Vector2(0, -14);
                 }
+
+                
             }
 
             if (value > NPC.ai[1])

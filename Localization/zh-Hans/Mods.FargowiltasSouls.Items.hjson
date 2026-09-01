@@ -4624,3 +4624,8 @@ EscarghostMask: {
 	// DisplayName: Escarghost Mask
 	// Tooltip: ""
 }
+
+Rocksong: {
+	// DisplayName: Rocksong
+	// Tooltip: ""
+}

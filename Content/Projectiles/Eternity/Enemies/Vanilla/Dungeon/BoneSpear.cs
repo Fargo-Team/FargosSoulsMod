@@ -20,17 +20,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
     public class BoneSpear : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name);
-        public static readonly Asset<Texture2D>[] Spear = new Asset<Texture2D>[3];
         public ref float OwnerIndex => ref Projectile.ai[0];
         public ref float AttackTimer => ref Projectile.ai[2];
 
-        public override void Load()
-        {
-            for (int i = 0; i < Spear.Length; i++)
-            {
-                Spear[i] = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name + "Variant" + i);
-            }
-        }
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 6;
@@ -51,16 +43,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 OwnerIndex = -1;
                 return false;
             }
-            Asset<Texture2D> t = Main.npc[(int)OwnerIndex].type switch
-            {   
-                NPCID.AngryBones => TextureAssets.Projectile[Type],
-                NPCID.AngryBonesBig => Spear[0],
-                NPCID.AngryBonesBigMuscle => Spear[1],
-                NPCID.AngryBonesBigHelmet => Spear[2],
-                _ => TextureAssets.Projectile[Type]
+            Asset<Texture2D> t = TextureAssets.Projectile[Type];
+            int variant = Main.npc[(int)OwnerIndex].type switch
+            {
+                NPCID.AngryBones => 0,
+                NPCID.AngryBonesBig => 1,
+                NPCID.AngryBonesBigMuscle => 2,
+                NPCID.AngryBonesBigHelmet => 3,
+                _ => 0
             };
             Asset<Texture2D> head = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", "BoneSpearHead");
-            Rectangle rect = new(0, 54 * (Main.npc[(int)OwnerIndex].spriteDirection == -1 ? 0 : 1), 54, 54);
+            Rectangle rect = new(54 * variant, 54 * (Main.npc[(int)OwnerIndex].spriteDirection == -1 ? 0 : 1), 54, 54);
             Vector2 origin = rect.Size() - new Vector2(16, 16);
             lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
             float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
@@ -133,7 +126,21 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             }
             else
             {
-                NPC owner = Main.npc[(int)OwnerIndex];
+                int index = (int)OwnerIndex;
+
+                if (!index.IsWithinBounds(Main.maxNPCs))
+                {
+                    Projectile.Kill();
+                    return;
+                }
+
+                NPC owner = Main.npc[index];
+
+                if (!owner.Alive())
+                {
+                    Projectile.Kill();
+                    return;
+                }
 
                 if (owner.TryGetGlobalNPC(out AngryBones skele))
                     AttackTimer = skele.AttackTimer;

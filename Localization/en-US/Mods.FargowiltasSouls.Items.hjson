@@ -4491,7 +4491,7 @@ EscarghostMask: {
 
 Rocksong: {
 	DisplayName: Rocksong
-	Tooltip: 
+	Tooltip:
 		'''
 		Conjure rocks and fire them at your cursor
 		Conjures twice as many rocks if near terrain

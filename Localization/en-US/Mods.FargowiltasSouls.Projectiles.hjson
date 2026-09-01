@@ -1012,3 +1012,5 @@ SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
 CoinProjectile.DisplayName: Coin
 RocksongHeld.DisplayName: Rocksong Held
 RocksongProj.DisplayName: Pebble
+RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+RockSlam.DisplayName: Rock Slam

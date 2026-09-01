@@ -377,7 +377,7 @@ namespace FargowiltasSouls.Core.Globals
                         if (cavern && normalSpawn)
                         {
                             if (noBiome && (!pool.ContainsKey(NPCID.RockGolem) || pool[NPCID.RockGolem] < 0.01f))
-                                pool[NPCID.RockGolem] = 0.01f;
+                                pool[NPCID.RockGolem] = 0.015f;
                         }
 
                         if (NPC.downedGoblins && !NPC.savedGoblin && !NPC.AnyNPCs(NPCID.BoundGoblin))

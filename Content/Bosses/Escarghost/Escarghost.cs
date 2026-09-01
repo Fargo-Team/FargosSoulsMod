@@ -283,10 +283,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     Timer++;
                     NPC.velocity.Y = -4f;
 
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                    }
+                    SlamHitbox();
                     return;
                 }
                 NPC.velocity.Y += 2f;
@@ -466,10 +463,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     Timer = 0;
                     NPC.velocity.Y = -4f;
 
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                    }
+                    SlamHitbox();
                     return;
                 }
                 if (Timer < 15)
@@ -619,11 +613,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
                     SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
 
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                        
-                    }
+                    SlamHitbox();
                     return;
                 }
 
@@ -962,7 +952,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         public void SlamHitbox()
         {
             Vector2 pos = NPC.Bottom - Vector2.UnitY * 16;
-            Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
+            if (FargoSoulsUtil.HostCheck)
+                Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
 
             if (!Main.dedServ)
             {

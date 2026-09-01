@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void SetDefaults()
         {
-            Item.damage = 14;
+            Item.damage = 15;
             Item.DamageType = DamageClass.Magic;
             Item.width = 38;
             Item.height = 46;
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
-            Item.knockBack = 2;
+            Item.knockBack = 5;
             Item.value = Item.sellPrice(0, 0, 50);
             Item.rare = ItemRarityID.Green;
             Item.mana = 10;

@@ -174,6 +174,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Vector2 origin = rect.Size() / 2;
             SpriteEffects effect = player.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
+            origin += new Vector2(-7 * player.direction, 0);
             Main.EntitySpriteDraw(texture, position.Floor(), rect, lightColor * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale, effect, 0);
             Main.EntitySpriteDraw(glowMask, position, rect, Color.White * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale, effect, 0);
             return false;
@@ -197,6 +198,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.timeLeft = 600;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 60;
+            Projectile.penetrate = 2;
         }
 
         public override void AI()

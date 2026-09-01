@@ -118,6 +118,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.DistanceSQ(Main.LocalPlayer.Center) < 3000 * 3000)
                 Main.LocalPlayer.ZoneCrimson = true;
 
+            bool underground = !Main.LocalPlayer.ZoneOverworldHeight && !Main.LocalPlayer.ZoneSkyHeight;
+
             if (Main.LocalPlayer.active && Main.LocalPlayer.Eternity().ShorterDebuffsTimer < 2)
                 Main.LocalPlayer.Eternity().ShorterDebuffsTimer = 2;
 
@@ -290,12 +292,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 dest = Player.Center - Vector2.UnitY * 280;
 
                         Vector2 extra = WorldSavingSystem.MasochistModeReal ? Vector2.UnitX * AI2 * 1f : Vector2.Zero;
+                        if (underground)
+                            extra /= 3;
 
                         Timer++;
 
                         if (Timer == 5)
                         {
                             AI2 = Main.rand.NextBool() ? 2 : -2;
+                            if (underground)
+                                AI2 /= 2;
                             NPC.netUpdate = true;
                         }
 

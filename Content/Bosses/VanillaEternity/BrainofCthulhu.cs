@@ -662,10 +662,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     dir.X += MathF.Sin(Timer * MathHelper.PiOver2 / 23f);
                                     dir.X = MathF.Sign(dir.X) * MathF.Pow(MathF.Abs(dir.X), 2f);
                                     dir.X *= max;
-                                    Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
-
+                                    int p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                    if (p.IsWithinBounds(Main.maxProjectiles))
+                                        Main.projectile[p].tileCollide = false;
                                     if (WorldSavingSystem.MasochistModeReal)
-                                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                    {
+                                        p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                        if (p.IsWithinBounds(Main.maxProjectiles))
+                                            Main.projectile[p].tileCollide = false;
+                                    }
+                                        
                                 }
                             }
                         }

@@ -142,6 +142,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     if (goblin.BuffedTime > 0 && attackTimer == 30) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + new Vector2(20 * npc.spriteDirection, 0), new Vector2(10 * npc.spriteDirection, 0), ModContent.ProjectileType<ShadowflameSlash>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
                 }
                 npc.knockBackResist = 0;
+
                 npc.velocity.X = npc.spriteDirection * speed;
                 SoundEngine.PlaySound(SoundID.DD2_JavelinThrowersAttack, npc.Center);
                 npc.netUpdate = true;
@@ -149,7 +150,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             //reset
             if (attackTimer == 60)
             {
-                npc.knockBackResist = ContentSamples.NpcsByNetId[npc.type].knockBackResist / 10;
+                npc.knockBackResist = npc.FargoSouls().defKnockBackResist / 10;
                 armRotation = MathHelper.ToRadians(70);
                 swordRotation = MathHelper.ToRadians(-30);
                 attackTimer = -180;
@@ -160,7 +161,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (attackTimer > -windupTime)
             {
                 npc.velocity.X *= 0.95f;
-                FargoSoulsUtil.FighterAI(npc, Math.Abs(npc.velocity.X), 0, 0.07f);
+                if (attackTimer < 0)
+                    FargoSoulsUtil.FighterAI(npc, Math.Abs(npc.velocity.X), 0, 0.07f);
             }
             else //walk normal
                 FargoSoulsUtil.FighterAI(npc, Goblins.WarriorSpeed, 10, 0.2f);

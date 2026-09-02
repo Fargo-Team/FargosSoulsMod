@@ -362,11 +362,37 @@ namespace FargowiltasSouls.Core.Globals
                 case var _ when MushroomEnemies.Contains(npc.type):
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.GlowingMushroom, 1, 1, 5));
                     break;
-                case NPCID.PirateShipCannon:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>(), 4));
+                case NPCID.PirateShip:
+                    int[] shipdropstoremove = [ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard, ItemID.Cutlass, ItemID.CoinGun, ItemID.PirateStaff, ItemID.PirateMinecart];
+                    npcLoot.RemoveWhere(rule => rule is CommonDrop drop && shipdropstoremove.Contains(drop.itemId));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.CoinRing, ItemID.DiscountCard));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.CoinGun, ItemID.PirateStaff));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateMinecart, 4));
+
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.LuckyCoin, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.GoldRing, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.DiscountCard, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.Cutlass, 10));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateStaff, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.CoinGun, 50));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateMinecart, 20));
                     break;
                 case NPCID.PirateCaptain:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 15));
+                    int[] captaindropstoremove = [ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard, ItemID.Cutlass, ItemID.CoinGun, ItemID.PirateStaff];
+                    npcLoot.RemoveWhere(rule => rule is CommonDrop drop && captaindropstoremove.Contains(drop.itemId));
+
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.CoinRing, ItemID.DiscountCard));
+                    
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.LuckyCoin, 500));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.GoldRing, 125));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.DiscountCard, 250));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.Cutlass, 50));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateStaff, 250));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot,  ItemDropRule.Common(ItemID.CoinGun, 1000));
+
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 5));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass)); //todo add new weapons to drop here
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>()));
                     break;
                 case NPCID.MourningWood:
                     {

@@ -947,6 +947,7 @@ BigCannonball.DisplayName: Big Cannonball
 BorealSnowball.DisplayName: Boreal Snowball
 SquirrelScratch.DisplayName: Dynamite Squirrel
 DynamiteSquirrel.DisplayName: Dynamite Squirrel
+Dynamite.DisplayName: Dynamite
 QueenSlimeFlash.DisplayName: Queen Slime Flash
 CrystallineCongregationHeld.DisplayName: Crystalline Congregation
 BloodyGore.DisplayName: Bloody Gore
@@ -1003,3 +1004,9 @@ SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
 BlenderCounterweight.DisplayName: The Blender
 BlenderCounterweightLoose.DisplayName: The Blender
 ChipmunkAcorn.DisplayName: Chipmunk Acorn
+DeckhandExplosion.DisplayName: Deckhand Explosion
+Parachute.DisplayName: Parachute
+PirateExplosion.DisplayName: Pirate Explosion
+LaunchedNPC.DisplayName: Launched N P C
+PirateDebris.DisplayName: Pirate Debris
+DutchmanAnchor.DisplayName: Dutchman Anchor

@@ -53,12 +53,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     npc.damage = (int)(npc.damage * 1.5f);
                 }
                 npc.knockBackResist *= 0.6f;
-                swordRotation = MathHelper.ToRadians(200);
+                swordRotation = MathHelper.ToRadians(165);
+                swordAngle = MathHelper.ToRadians(45);
                 armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
                 armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms");
                 swordTexture = "Terraria/Images/Item_" + ItemID.BoneSword;
                 armSource = new Rectangle(0, 10 * MeleeSkeletons.AsSpan().IndexOf(npc.type), 16, 8);
                 ShoulderOffset = new Vector2(9, 2);
+                swordOrigin = new Vector2(6, 44);
 
                 if (npc.type == NPCID.SkeletonAstonaut)
                 {
@@ -175,7 +177,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     {
                         float x = (AttackTimer - TelegraphTime) / (float)AttackTime;
                         armRotation = Utils.AngleLerp(MathHelper.PiOver2 + MathHelper.ToRadians(10), MathHelper.ToRadians(-460), 1 - MathF.Pow(1 - x, 3));
-                        swordRotation = Utils.AngleLerp(MathHelper.ToRadians(200), MathHelper.ToRadians(100), 1 - MathF.Pow(1 - x, 3));
+                        swordRotation = Utils.AngleLerp(MathHelper.ToRadians(165), MathHelper.ToRadians(245), 1 - MathF.Pow(1 - x, 3));
                         if (AttackTimer == TelegraphTime)
                             SpawnHitbox(npc, 60, AttackTime);
 
@@ -193,7 +195,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     {
                         float x = (AttackTimer - TelegraphTime - AttackTime) / (float)EndlagTime;
                         armRotation = Utils.AngleLerp(MathHelper.ToRadians(-100), MathHelper.PiOver2 + MathHelper.ToRadians(10), x * x * x * x);
-                        swordRotation = Utils.AngleLerp(MathHelper.ToRadians(100), MathHelper.ToRadians(200), x * x * x * x);
+                        swordRotation = Utils.AngleLerp(MathHelper.ToRadians(245), MathHelper.ToRadians(165), x * x * x * x);
                     }
                     else
                     {
@@ -201,7 +203,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         npc.netUpdate = true;
                         NetSync(npc);
                         armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
-                        swordRotation = MathHelper.ToRadians(200);
+                        swordRotation = MathHelper.ToRadians(165);
                         if (npc.collideY)
                             SoundEngine.PlaySound(SoundID.Dig, npc.Center);
                     }

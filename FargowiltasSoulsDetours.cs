@@ -96,7 +96,7 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
-
+            
             On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
             On_Projectile.GetLastPrismHue += GetLastPrismHue;
 

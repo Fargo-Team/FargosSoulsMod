@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 MeteorFallenStars();
             }
-
+            
             //TryBouncingBlocks();
         }
 

@@ -933,17 +933,6 @@ AcornCannonHeld.DisplayName: Желудёвая пушка
 AcornLog.DisplayName: Бревно
 MeltingSnow.DisplayName: Тающий снег
 MeltedSnowPile.DisplayName: Кучка тающего снега
-// WriggleFly.DisplayName: Wriggle Fly
-// BoneSword.DisplayName: Bone Sword
-// GelatinMinion.DisplayName: Gelatin Subject
-// GelatinCrystalProj.DisplayName: Gelatin Crystal
-// GoblinArrow.DisplayName: Wooden Arrow
-// ChaosBall.DisplayName: Chaos Ball
-// GoblinSword.DisplayName: Sword
-// ChaosBallWarlock.DisplayName: Chaos Ball
-// ShadowTentacle.DisplayName: Shadow Tentacle
-// TentaclePortal.DisplayName: Tentacle Portal
-// BigCannonball.DisplayName: Big Cannonball
 WriggleFly.DisplayName: Муха
 GelatinMinion.DisplayName: Желатиновый субъект
 GelatinCrystalProj.DisplayName: Желатиновый кристалл
@@ -954,9 +943,11 @@ GoblinSword.DisplayName: Меч
 ChaosBallWarlock.DisplayName: Шар хаоса
 ShadowTentacle.DisplayName: Теневое щупальце
 TentaclePortal.DisplayName: Теневой портал
+// BigCannonball.DisplayName: Big Cannonball
 BorealSnowball.DisplayName: Снежок
 SquirrelScratch.DisplayName: Белка с динамитом
 DynamiteSquirrel.DisplayName: Белка с динамитом
+// Dynamite.DisplayName: Dynamite
 QueenSlimeFlash.DisplayName: Вспышка
 CrystallineCongregationHeld.DisplayName: Кристаллическое скопление
 BloodyGore.DisplayName: Кровавые останки
@@ -1013,3 +1004,9 @@ SpiritShotFriendly.DisplayName: Эктоплазма омматофора
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
+// DeckhandExplosion.DisplayName: Deckhand Explosion
+// Parachute.DisplayName: Parachute
+// PirateExplosion.DisplayName: Pirate Explosion
+// LaunchedNPC.DisplayName: Launched N P C
+// PirateDebris.DisplayName: Pirate Debris
+// DutchmanAnchor.DisplayName: Dutchman Anchor

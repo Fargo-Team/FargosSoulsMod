@@ -1326,7 +1326,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 }
             }
         }
-
+        
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             // I have setup the loot placement in this way because 

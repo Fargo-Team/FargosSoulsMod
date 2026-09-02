@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             NPC.HitSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHit") with { Variants = [1, 2, 3, 4], Volume = 0.2f };
             NPC.DeathSound = SoundID.NPCDeath43;
             NPC.friendly = false;
-            NPC.scale = 1.2f;
+            NPC.scale = 1;
             base.SetDefaults();
 
         }
@@ -101,16 +101,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 if (NPC.ai[0] < 220)
                 {
                     float x = (NPC.ai[0] - 200) / 20;
-                    peonPos = Vector2.Lerp(NPC.Center, NPC.Center - new Vector2(0, 15).RotatedBy(rot + NPC.rotation), 1 - MathF.Pow(1 - x, 3));
+                    peonPos = Vector2.Lerp(NPC.Center, NPC.Center - new Vector2(0, 10).RotatedBy(rot + NPC.rotation), 1 - MathF.Pow(1 - x, 3));
                     lidRot = Utils.AngleLerp(0, MathHelper.ToRadians(-50), 1 - MathF.Pow(1 - x, 3));
                 }
                 else if (NPC.ai[0] >= 220)
                 {
-                    peonPos = Vector2.Lerp(NPC.Center - new Vector2(1, 15).RotatedBy(rot + NPC.rotation), NPC.Center - new Vector2(-1, 15).RotatedBy(rot + NPC.rotation), MathF.Sin(Main.GlobalTimeWrappedHourly * 60));
+                    peonPos = Vector2.Lerp(NPC.Center - new Vector2(1, 14).RotatedBy(rot + NPC.rotation), NPC.Center - new Vector2(-1, 14).RotatedBy(rot + NPC.rotation), MathF.Sin(Main.GlobalTimeWrappedHourly * 60));
                     lidRot = MathHelper.ToRadians(-50);
                 }
                 peonPos.X += 2;
-                spriteBatch.Draw(peon.Value, peonPos - Main.screenPosition, peonsource, drawColor, NPC.rotation + rot, peonsource.Size() / 2, 1, SpriteEffects.FlipHorizontally, 1);
+                spriteBatch.Draw(peon.Value, peonPos - Main.screenPosition, peonsource, drawColor, NPC.rotation + rot, peonsource.Size() / 2, 0.8f, SpriteEffects.FlipHorizontally, 1);
             }
             if (NPC.localAI[1] > 0)
             {
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 
                 }
             }
-            spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition - new Vector2(12.5f, 12.5f).RotatedBy(rot + NPC.rotation), lid, drawColor, NPC.rotation + rot + lidRot, new Vector2(4, 3), NPC.scale, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition - new Vector2(10.5f, 10f).RotatedBy(rot + NPC.rotation), lid, drawColor, NPC.rotation + rot + lidRot, new Vector2(4, 3), NPC.scale, SpriteEffects.None, 1);
 
             spriteBatch.Draw(t.Value, drawPos - Main.screenPosition, null, drawColor, NPC.rotation + rot, t.Size() / 2, NPC.scale, SpriteEffects.None, 1);
 

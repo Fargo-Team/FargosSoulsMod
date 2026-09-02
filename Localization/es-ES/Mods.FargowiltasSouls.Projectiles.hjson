@@ -942,9 +942,11 @@
 // ChaosBallWarlock.DisplayName: Chaos Ball
 // ShadowTentacle.DisplayName: Shadow Tentacle
 // TentaclePortal.DisplayName: Tentacle Portal
+// BigCannonball.DisplayName: Big Cannonball
 // BorealSnowball.DisplayName: Boreal Snowball
 // SquirrelScratch.DisplayName: Dynamite Squirrel
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
+// Dynamite.DisplayName: Dynamite
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation
 // BloodyGore.DisplayName: Bloody Gore
@@ -1014,5 +1016,7 @@
 // RocksongProj.DisplayName: Pebble
 // RocksongProjHostile.DisplayName: Rocksong Proj Hostile
 // RockSlam.DisplayName: Rock Slam
-// BeeField.DisplayName: Bee Field
-// BeeVisual.DisplayName: Bee Visual
+// Parachute.DisplayName: Parachute
+// PirateExplosion.DisplayName: Pirate Explosion
+// LaunchedNPC.DisplayName: Launched NPC
+// PirateDebris.DisplayName: Pirate Debris

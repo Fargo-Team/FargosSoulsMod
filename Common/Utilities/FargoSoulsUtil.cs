@@ -1591,6 +1591,13 @@ namespace FargowiltasSouls //lets everything access it without using
             npcLoot.Add(conditionalRule);
         }
 
+        public static void NotEModeDrop(NPCLoot npcLoot, IItemDropRule rule)
+        {
+            NotEModeDropCondition dropCondition = new();
+            IItemDropRule conditionalRule = new LeadingConditionRule(dropCondition);
+            conditionalRule.OnSuccess(rule);
+            npcLoot.Add(conditionalRule);
+        }
         public static void DropBasedOnEmode(NPCLoot npcLoot, IItemDropRule ruleForEMode, IItemDropRule ruleForDefault)
         {
             var conditionalRule = new DropBasedOnEMode(ruleForEMode, ruleForDefault);

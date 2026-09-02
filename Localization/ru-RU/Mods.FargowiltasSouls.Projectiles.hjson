@@ -942,9 +942,11 @@ GoblinSword.DisplayName: Меч
 ChaosBallWarlock.DisplayName: Шар хаоса
 ShadowTentacle.DisplayName: Теневое щупальце
 TentaclePortal.DisplayName: Теневой портал
+// BigCannonball.DisplayName: Big Cannonball
 BorealSnowball.DisplayName: Снежок
 SquirrelScratch.DisplayName: Белка с динамитом
 DynamiteSquirrel.DisplayName: Белка с динамитом
+// Dynamite.DisplayName: Dynamite
 QueenSlimeFlash.DisplayName: Вспышка
 CrystallineCongregationHeld.DisplayName: Кристаллическое скопление
 BloodyGore.DisplayName: Кровавые останки
@@ -1014,5 +1016,10 @@ ChipmunkAcorn.DisplayName: Жёлудь
 // RocksongProj.DisplayName: Pebble
 // RocksongProjHostile.DisplayName: Rocksong Proj Hostile
 // RockSlam.DisplayName: Rock Slam
-// BeeField.DisplayName: Bee Field
-// BeeVisual.DisplayName: Bee Visual
+// BlenderCounterweight.DisplayName: The Blender
+// BlenderCounterweightLoose.DisplayName: The Blender
+// ChipmunkAcorn.DisplayName: Chipmunk Acorn
+// Parachute.DisplayName: Parachute
+// PirateExplosion.DisplayName: Pirate Explosion
+// LaunchedNPC.DisplayName: Launched NPC
+// PirateDebris.DisplayName: Pirate Debris

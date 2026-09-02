@@ -25,11 +25,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetDefaults(NPC entity)
         {
             armRotation = MathHelper.ToRadians(70);
-            swordRotation = MathHelper.ToRadians(-30);
+            swordRotation = MathHelper.ToRadians(30);
             ShoulderOffset = new Vector2(8, 4);
             armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
             swordTexture = "Terraria/Images/Gore_410";
-            swordOriginSide = new Vector2(1, 1);
+            swordOrigin = new Vector2(12, 34);
+            swordAngle = -MathHelper.ToRadians(15);
+            //flipSword = false;
             base.SetDefaults(entity);
         }
         int attackTimer = -180;
@@ -114,7 +116,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 
                 float x = attackTimer / 30f;
                 armRotation = Utils.AngleLerp(MathHelper.ToRadians(-50), MathHelper.ToRadians(90), 1 - MathF.Pow(1 - x, 3));
-                swordRotation = MathHelper.ToRadians(60);
+                swordRotation = MathHelper.ToRadians(-60);
                 if (attackTimer == 1)
                 {
                     SpawnHitbox(npc, 40, 60, MathHelper.ToRadians(50));
@@ -126,7 +128,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 float x = (attackTimer - 30) / 30f;
                 armRotation = Utils.AngleLerp(MathHelper.ToRadians(90), MathHelper.ToRadians(-50), 1 - MathF.Pow(1 - x, 3));
-                swordRotation = MathHelper.ToRadians(100);
+                //swordRotation = MathHelper.ToRadians(100);
                 flipSword = true;
             }
             //dash
@@ -152,7 +154,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 npc.knockBackResist = npc.FargoSouls().defKnockBackResist / 10;
                 armRotation = MathHelper.ToRadians(70);
-                swordRotation = MathHelper.ToRadians(-30);
+                swordRotation = MathHelper.ToRadians(30);
                 attackTimer = -180;
                 npc.netUpdate = true;
                 flipSword = false;

@@ -2354,13 +2354,13 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.MeteorShot:
                 case ProjectileID.BulletDeadeye:
-                    if (sourceNPC is NPC && (sourceNPC.type == NPCID.PirateShipCannon || sourceNPC.type == NPCID.PirateDeadeye || sourceNPC.type == NPCID.PirateCrossbower))
-                        target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
+                    //if (sourceNPC is NPC && (sourceNPC.type == NPCID.PirateShipCannon || sourceNPC.type == NPCID.PirateDeadeye || sourceNPC.type == NPCID.PirateCrossbower))
+                    //    target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
                     break;
 
                 case ProjectileID.CannonballHostile:
-                    target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
-                    target.AddBuff(ModContent.BuffType<MidasBuff>(), 900);
+                    //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
+                    //target.AddBuff(ModContent.BuffType<MidasBuff>(), 900);
                     break;
 
                 case ProjectileID.AncientDoomProjectile:
@@ -2503,6 +2503,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
                         Main.spriteBatch.ResetToDefault();
                         Main.EntitySpriteDraw(texture, drawPos, frame, projectile.GetAlpha(Color.White), projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
+                    }
+                    return false;
+                case ProjectileID.CannonballHostile:
+                    {
+                        Texture2D texture = projectile.GetTexture();
+                        Main.EntitySpriteDraw(texture, projectile.Center - Main.screenPosition, null, lightColor, projectile.rotation, texture.Size() / 2, projectile.scale, SpriteEffects.None);
                     }
                     return false;
             }

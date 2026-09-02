@@ -740,7 +740,8 @@ namespace FargowiltasSouls
             SyncShadowChestsList,
             SendCombatText,
             SyncShadowChestSingle,
-            SyncLeaf
+            SyncLeaf,
+            SyncInvasionMaxProgress,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1316,7 +1317,12 @@ namespace FargowiltasSouls
                             }
                         }
                         break;
-
+                    case PacketID.SyncInvasionMaxProgress:
+                        {
+                            int progress = reader.Read7BitEncodedInt();
+                            Main.invasionProgressMax = progress;
+                        }
+                        break;
                     default:
                         break;
                 }

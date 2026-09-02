@@ -787,3 +787,8 @@ GuttedHeartCDBuff: {
 	DisplayName: Gutted Heart Cooldown
 	Description: Your creeper shield is reforming
 }
+
+BeeDamageBuff: {
+	DisplayName: Bee Damage Buff
+	Description: Mods.FargowiltasSouls.Buffs.BeeDamageBuff.Description
+}

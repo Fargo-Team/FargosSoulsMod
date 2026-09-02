@@ -32,8 +32,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             armSource = new Rectangle(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = new Vector2(7, 2);
             swordOrigin = new Vector2(30, 12);
-            npc.frame.Height = 60;
-            Main.npcFrameCount[npc.type] = 15;
+            //npc.frame.Height = 60;
+            //Main.npcFrameCount[npc.type] = 15;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
@@ -50,10 +50,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             if (npc.velocity.Length() <= 0.1f) npc.frame.Y = 120;
             if (!HasArrows && npc.velocity.Y == 0) npc.frame.Y = 660;
             Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Armless");
-            int frameNumber = npc.frame.Y / npc.frame.Height;
+            int frameNumber = npc.frame.Y / 60;
             Rectangle frame = new(0, armless.Height() / Main.npcFrameCount[npc.type] * frameNumber, armless.Width(), armless.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, 60 * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             int[] upframes = [3, 4, 5, 10, 11, 12];
             DrawSwordArm(npc, spriteBatch, drawColor, 0, upShoulder: upframes.Contains(frameNumber));
             
@@ -112,7 +112,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 return false;
             }
             Player target = Main.player[npc.target];
-            
+
+            bool onScreen = Math.Abs(target.Center.X - npc.Center.X) < 1920 / 2 && Math.Abs(target.Center.Y - npc.Center.Y) < 1080 / 2;
+
             if ((!Collision.CanHitLine(target.Center, 1, 1, npc.Center, 1, 1) || npc.Distance(target.Center) > 500) && HasArrows)
                 FargoSoulsUtil.FighterAI(npc, 4, 8, 0.5f);
             else
@@ -148,7 +150,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             }
             else
             {
-                if (Collision.CanHitLine(npc.Center, 1, 1, target.Center, 1, 1) || AttackTimer >= 100)
+                if ((Collision.CanHitLine(npc.Center, 1, 1, target.Center, 1, 1) && onScreen) || AttackTimer >= 100)
                 {
                     AttackTimer++;
                     if ((AttackTimer == 100 || AttackTimer == 110 || AttackTimer == 120) && FargoSoulsUtil.HostCheck)

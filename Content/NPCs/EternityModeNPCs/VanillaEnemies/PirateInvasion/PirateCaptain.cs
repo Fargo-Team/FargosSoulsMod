@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-
+            if (npc.IsABestiaryIconDummy) return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Captain_Armless");
             int frame = npc.frame.Y / npc.frame.Height;
             Rectangle source = new(0, t.Height() / 20 * frame, t.Width(), t.Height() / 20);

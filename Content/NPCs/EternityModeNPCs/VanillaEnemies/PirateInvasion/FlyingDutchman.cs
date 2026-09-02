@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            
+            if (npc.IsABestiaryIconDummy) return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             Asset<Texture2D> ship = TextureAssets.Npc[NPCID.PirateShip];
             Asset<Texture2D> flag = TextureAssets.Extra[ExtrasID.PirateShipFlag];
             Asset<Texture2D> smallsail = TextureAssets.Extra[ExtrasID.PirateShipSail2];

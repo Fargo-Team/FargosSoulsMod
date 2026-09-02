@@ -1,6 +1,6 @@
-﻿AeolusBootsAchievement: {
-	FriendlyName: Ботинки Террарии
-	Description: Заполучите ботинки Эола — апогей всей обуви.
+AeolusBootsAchievement: {
+	FriendlyName: Ботинки бесконечности +1
+	Description: Заполучите ботинки Эола — лучшую обувь, что можно найти в этом мире.
 }
 
 LifelightAchievement: {
@@ -28,9 +28,9 @@ SoulAchievement: {
 	Description: Заполучите любую душу — кульминацию мастерства самых искушённых.
 }
 
-ChampionsAchievement: {
+EridanusAchievement: {
 	FriendlyName: Потрясение проигравшего
-	Description: Победите Эридана и могучих чемпионов, уступающих ему.
+	Description: Победите Эридана.
 }
 
 FirstEternityBossAchievement: {
@@ -105,7 +105,7 @@ AbominationnAchievement: {
 
 DevianttAchievement: {
 	FriendlyName: Занавес опускается
-	Description: Победите Девиантт — младшую, самую энергичную из трёх собратьев.
+	Description: Победите Девиантт — молодую и эксцентричную исполнительницу и драматурга во время её нового грандиозного выступления.
 }
 
 MutantAchievement: {

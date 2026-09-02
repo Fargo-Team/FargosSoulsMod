@@ -62,6 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public bool ItemSource = false;
         // private int numSplits = 1;
         public float TungstenScale = 1;
+        public bool TungstenAffected = false;
         public int TikiTagged;
         public int TikiTimer;
 
@@ -599,9 +600,11 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 int splitCount = 0;
                 if (modPlayer.TrawlerSoul)
-                    splitCount = 11;
-                else if (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>())
-                    splitCount = 6;
+                    splitCount = 7;
+                else if (modPlayer.CaptainEnchant && modPlayer.ForceEffect<CaptainEnchant>())
+                    splitCount = 5;
+                else if (modPlayer.CaptainEnchant || (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>()))
+                    splitCount = 3;
                 if (player.whoAmI == Main.myPlayer && splitCount > 0)
                     SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
             }
@@ -1395,9 +1398,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (projectile.bobber && modPlayer.AnglerEnchant)
             {
+                bool supermode = modPlayer.ForceEffect<AnglerEnchant>() || modPlayer.CaptainEnchant;
                 //ai0 = in water, localai1 = counter up to catching an item
-                if (projectile.wet && projectile.ai[0] == 0 && projectile.ai[1] == 0 && projectile.localAI[1] < 655)
-                    projectile.localAI[1] = 655; //quick catch. not 660 and up, may break things
+                int max = supermode ? 655 : 655 - 85;
+                if (projectile.wet && projectile.ai[0] == 0 && projectile.ai[1] == 0 && projectile.localAI[1] < max)
+                    projectile.localAI[1] = max; //quick catch. not 660 and up, may break things
             }
 
             if (ProjectileID.Sets.IsAWhip[projectile.type]
@@ -1528,7 +1533,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.CanHitPlayer(projectile, Main.LocalPlayer) && GrazeCheck(projectile))
                         {
                             GrazeCD = 30 * projectile.MaxUpdates;
-                       
+
                             if (player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet)
                                 NekomiHood.OnGraze(player);//, projectile.damage * 4);
                             if (fargoPlayer.DeviGraze)
@@ -1599,7 +1604,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             return base.Colliding(projectile, projHitbox, targetHitbox);
         }
-       
+
         public override bool TileCollideStyle(Projectile projectile, ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             if (projectile.type == ProjectileID.SmokeBomb)
@@ -1907,7 +1912,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (MushroomBounceCap >= 4 && !Main.projPet[projectile.type])
             {
-               return base.OnTileCollide(projectile, oldVelocity);
+                return base.OnTileCollide(projectile, oldVelocity);
             }
 
             Rectangle futureHitbox = projectile.Hitbox;
@@ -1984,7 +1989,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             }
                             return false;
                         }
-                        
+
                     }
                 }
             }

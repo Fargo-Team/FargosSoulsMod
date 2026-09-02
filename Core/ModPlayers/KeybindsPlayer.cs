@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
-            bool stunned = GoldShell || Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
+            bool stunned = Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
 
             var keys = FargowiltasSouls.ActiveSkillKeys;
             for (int i = 0; i < keys.Length; i++)

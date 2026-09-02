@@ -3,7 +3,6 @@ using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
@@ -103,7 +102,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (!WorldSavingSystem.EternityMode) return;
 
-            if (WorldSavingSystem.MasochistModeReal) // un-stat-bloat-ening
+            if (WorldSavingSystem.MasochistModeReal && npc.lifeMax > 1) // un-stat-bloat-ening
             {
                 npc.lifeMax = (int)(npc.lifeMax * 0.9f);
                 npc.damage = (int)(npc.damage * 0.9f);
@@ -113,21 +112,6 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (!WorldSavingSystem.EternityMode)
                 return base.PreAI(npc);
-
-            //squirrel 
-            if (!Main.dayTime && Main.player.Any(p => p.Alive() && p.FargoSouls().SquirrelCharm != null))
-            {
-                int x = (int)npc.Center.X / 16;
-                int y = (int)npc.Center.Y / 16;
-                if (y < Main.worldSurface && y > 0 && x > 0 && x < Main.maxTilesX)
-                {
-                    Tile tile = Framing.GetTileSafely(x, y);
-                    if (tile != null && tile.WallType == WallID.None)
-                    {
-                        Lighting.AddLight(npc.Center, 0.5f, 0.5f, 0.5f);
-                    }
-                }
-            }
 
             if (!npc.dontTakeDamage)
             {
@@ -393,7 +377,7 @@ namespace FargowiltasSouls.Core.Globals
                         if (cavern && normalSpawn)
                         {
                             if (noBiome && (!pool.ContainsKey(NPCID.RockGolem) || pool[NPCID.RockGolem] < 0.01f))
-                                pool[NPCID.RockGolem] = 0.01f;
+                                pool[NPCID.RockGolem] = 0.015f;
                         }
 
                         if (NPC.downedGoblins && !NPC.savedGoblin && !NPC.AnyNPCs(NPCID.BoundGoblin))
@@ -407,10 +391,8 @@ namespace FargowiltasSouls.Core.Globals
 
                     if (mushroom && normalSpawn)
                     {
-                        pool[NPCID.MushiLadybug] = .02f;
                         pool[NPCID.ZombieMushroom] = .02f;
                         pool[NPCID.ZombieMushroomHat] = .02f;
-                        pool[NPCID.AnomuraFungus] = .02f;
                         pool[NPCID.TruffleWorm] = .005f;
                         if (wallHackerSpawn)
                             pool[NPCID.FungiBulb] = .02f;

@@ -124,6 +124,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 {
                     projectile.localNPCImmunity[npc.whoAmI] = 60;
 
+                    CombatText.NewText(proj.Hitbox, Color.White, hit.SourceDamage);
                     projectile.Kill();
                 }
             }
@@ -148,6 +149,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     SoundEngine.PlaySound(SoundID.NPCHit4, npc.Center);
                     proj.ai[1] -= player.GetWeaponDamage(player.HeldItem);
                     modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) => hitInfo.Null();
+                    modifiers.HideCombatText();
                 }
             }
         }

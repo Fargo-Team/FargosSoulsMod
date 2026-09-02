@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
             return base.Colliding(projHitbox, targetHitbox);
         }
 
-        Vector2 TipOffset => 18f * Projectile.scale * Projectile.velocity;
+        Vector2 TipOffset => 20f * Projectile.scale * Projectile.velocity;
 
         public override void AI()
         {

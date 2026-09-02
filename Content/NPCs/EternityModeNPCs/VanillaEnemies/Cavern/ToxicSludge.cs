@@ -1,9 +1,9 @@
-﻿using System.Linq;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -45,7 +45,46 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override bool CheckDead(NPC npc)
         {
-            if (Exploding && Timer >= 60) return true;
+            if (Exploding && Timer >= 60)
+            {
+                foreach (Player p in Main.player.Where(p => p.Alive() && p.Distance(npc.Center) < 180))
+                {
+                    p.AddBuff(BuffID.OgreSpit, 720);
+                }
+
+                for (int i = 0; i < 120; i++)
+                {
+                    Vector2 pos = npc.Center + Main.rand.NextVector2Circular(200, 200);
+                    Dust c = Dust.NewDustPerfect(pos, DustID.ToxicBubble, Alpha: 100, Scale: Main.rand.NextFloat(1.2f, 2f));
+                    c.velocity *= 3f;
+                    c.noGravity = true;
+                    c.fadeIn = -0.5f;
+                }
+
+                for (int i = 0; i < 30; i++)
+                {
+                    Dust g = Dust.NewDustDirect(npc.position, npc.width, npc.height, Main.rand.NextFromList(DustID.TintableDust, DustID.ToxicBubble), Alpha: 100);
+                    g.scale = 0.8f + Main.rand.NextFloat() * 0.6f;
+                    g.fadeIn = 0.5f;
+                    Dust g2 = g;
+                    g2.velocity *= 3f;
+                    g.noLight = true;
+                    if (g.velocity.Y > 0f)
+                    {
+                        g2 = g;
+                        g2.velocity *= -0.5f;
+                    }
+                    if (g.type == 4)
+                        g.color = new Color(80, 170, 40, 120);
+                }
+
+                ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.GasTrap, new ParticleOrchestraSettings
+                {
+                    PositionInWorld = npc.Center
+                });
+
+                return true;
+            }
             npc.life = 1;
             npc.active = true;
             Exploding = true;
@@ -63,45 +102,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
 
         public override bool? DrawHealthBar(NPC npc, byte hbPosition, ref float scale, ref Vector2 position) => Exploding ? false : base.DrawHealthBar(npc, hbPosition, ref scale, ref position);
-
-        public override void OnKill(NPC npc)
-        {
-            foreach (Player p in Main.player.Where(p => p.Alive() && p.Distance(npc.Center) < 180))
-            {
-                p.AddBuff(BuffID.OgreSpit, 720);
-            }
-
-            for (int i = 0; i < 120; i++)
-            {
-                Vector2 pos = npc.Center + Main.rand.NextVector2Circular(200, 200);
-                Dust c = Dust.NewDustPerfect(pos, DustID.ToxicBubble, Alpha: 100, Scale: Main.rand.NextFloat(1.2f, 2f));
-                c.velocity *= 3f;
-                c.noGravity = true;
-                c.fadeIn = -0.5f;
-            }
-            
-            for (int i = 0; i < 30; i++)
-            {
-                Dust g = Dust.NewDustDirect(npc.position, npc.width, npc.height, Main.rand.NextFromList(DustID.TintableDust, DustID.ToxicBubble), Alpha: 100);
-                g.scale = 0.8f + Main.rand.NextFloat() * 0.6f;
-                g.fadeIn = 0.5f;
-                Dust g2 = g;
-                g2.velocity *= 3f;
-                g.noLight = true;
-                if (g.velocity.Y > 0f)
-                {
-                    g2 = g;
-                    g2.velocity *= -0.5f;
-                }
-                if (g.type == 4)
-                    g.color = new Color(80, 170, 40, 120);
-            }
-
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.GasTrap, new ParticleOrchestraSettings
-            {
-                PositionInWorld = npc.Center
-            });
-        }
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

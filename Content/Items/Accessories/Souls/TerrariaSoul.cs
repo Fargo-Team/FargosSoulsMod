@@ -16,8 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class TerrariaSoul : BaseSoul
     {
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<GoldKeyEffect>(),
-             AccessoryEffectLoader.GetEffect<ParryEffect>(),
+            [AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<StardustEffect>(),
              AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
 

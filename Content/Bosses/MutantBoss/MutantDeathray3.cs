@@ -62,9 +62,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!Main.dedServ)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.TwinsDeathray with { Pitch = -0.4f, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, Projectile.Center);
-                    SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
+                    SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
                     {
-                        s.Volume = Main.gamePaused ? 0 : 0.6f;
+                        s.Volume = 0.6f;
                         s.Position = Projectile.Center;
                         if (Main.gameMenu || Projectile == null || !Projectile.Alive())
                             return false;

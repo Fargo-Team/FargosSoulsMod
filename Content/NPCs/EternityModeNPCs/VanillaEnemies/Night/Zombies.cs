@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (Death)
             {
                 npc.velocity *= 0.96f;
-
+                npc.damage = 0;
                 if (DeathTimer % 7 == 0)
                 {
                     Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * Main.rand.Next(1, 4) * (Main.rand.NextBool() ? 1 : -1) + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, 0, 0, -1);
@@ -172,6 +172,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             Death = true;
             npc.dontTakeDamage = true;
             npc.netUpdate = true;
+            npc.damage = 0;
             return false;
         }
         public override void OnKill(NPC npc)

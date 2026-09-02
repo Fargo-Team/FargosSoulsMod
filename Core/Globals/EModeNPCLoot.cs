@@ -162,15 +162,9 @@ namespace FargowiltasSouls.Core.Globals
                         emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ModContent.ItemType<MutantsCreditCard>()));
                         emodeRule.OnSuccess(ItemDropRule.OneFromOptions(1,
                             ItemID.FuzzyCarrot,
-                            ItemID.AnglerHat,
-                            ItemID.AnglerVest,
-                            ItemID.AnglerPants,
                             ItemID.GoldenFishingRod,
                             ItemID.GoldenBugNet,
                             ItemID.FishHook,
-                            ItemID.HighTestFishingLine,
-                            ItemID.AnglerEarring,
-                            ItemID.TackleBox,
                             ItemID.FishermansGuide,
                             ItemID.WeatherRadio,
                             ItemID.Sextant,
@@ -413,6 +407,8 @@ namespace FargowiltasSouls.Core.Globals
                     }
                 case NPCID.RockGolem:
                     {
+                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ModContent.ItemType<Rocksong>(), 4));
+
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.CopperOre, 3, 10, 30));
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.TinOre, 3, 10, 30));
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.IronOre, 4, 8, 25));
@@ -564,7 +560,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.IceGolem:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<FrigidGrasp>(), 3));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.SnowGlobe));
+                    //FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.SnowGlobe));
                     FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
                     break;
 
@@ -700,7 +696,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Golem:
                     {
-
+                        rules.Add(new DropLocalPerClientAndResetsNPCMoneyTo0(ItemID.Picksaw, 1, 1, 1, new FirstKillCondition()));
                     }
                     break;
 

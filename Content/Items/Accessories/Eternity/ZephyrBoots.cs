@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
                 .AddIngredient(ItemID.TerrasparkBoots)
-                .AddIngredient(ItemID.BalloonHorseshoeFart)
+                .AddRecipeGroup("FargowiltasSouls:FartOrBounshroomBalloonHorseshoe")
                 .AddIngredient<EurusSock>()
                 .AddIngredient<DeviatingEnergy>(10)
                 .AddTile(TileID.TinkerersWorkbench)

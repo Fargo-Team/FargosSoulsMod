@@ -1,9 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,6 +20,8 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         {
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 8;
+            ProjectileID.Sets.TrailingMode[Type] = 0;
+            ProjectileID.Sets.TrailCacheLength[Type] = 8;
 
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 8, 5).WithOffset(new(-10, 4));
         }
@@ -53,10 +58,10 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 pos += Main.rand.NextVector2FromRectangle(new(0, 0, Projectile.width, Projectile.height));
 
                 var metaball = ModContent.GetInstance<CoffinMetaball>();
-                metaball.CreateParticle(pos, Projectile.velocity / 2, Main.rand.NextFloat(4, 12), extraInfo0: -14, extraInfo1: -0.04f);
+                metaball.CreateParticle(pos, Projectile.velocity / 2, Main.rand.NextFloat(4, 18), extraInfo0: -14, extraInfo1: -0.1f);
             }
 
-            if (++Projectile.frameCounter > 5)
+            if (++Projectile.frameCounter > 8)
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame = ++Projectile.frame % Main.projFrames[Type];
@@ -84,6 +89,32 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             {
                 Projectile.scale = 0.85f;
                 return true;
+            }
+
+            var spriteBatch = Main.spriteBatch;
+            var texture = TextureAssets.Projectile[Type].Value;
+            Rectangle frame = texture.Frame(1, Main.projFrames[Type], frameY: Projectile.frame);
+            Vector2 origin = frame.Size() / 2;
+
+            var effects = SpriteEffects.None;
+            Color color = Projectile.GetAlpha(CursedCoffin.GlowColor);
+
+            int amount = 5;
+            for (int i = 0; i < amount; i++)
+            {
+                Vector2 offset = Vector2.One.RotatedBy(2 * MathHelper.Pi / amount * i) * 4 * MathF.Sin(Main.GlobalTimeWrappedHourly);
+                Vector2 position = Projectile.Center + offset - Vector2.UnitY * 4;
+
+                spriteBatch.Draw(texture, position - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
+            }
+
+            for (int i = Projectile.oldPos.Length - 1; i > 0; i--)
+            {
+                Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
+                float trailScale = (Projectile.oldPos.Length - i) / (float)Projectile.oldPos.Length * 1.3f;
+                float trailOpacity = (Projectile.oldPos.Length - i) / (float)Projectile.oldPos.Length * 0.65f;
+
+                spriteBatch.Draw(texture, oldPos - Main.screenPosition, frame, color * trailOpacity, Projectile.rotation, origin, trailScale, effects, 0);
             }
 
             return true;

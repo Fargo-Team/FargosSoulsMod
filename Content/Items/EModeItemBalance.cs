@@ -671,14 +671,27 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Neutral;
 
                 case ItemID.WrathPotion:
+                    if (NPC.downedBoss2)
+                        return EModeChange.None;
+                    balanceTextKeys = ["EarlyPotionsWrath"];
+                    return EModeChange.Nerf;
                 case ItemID.RagePotion:
+                    if (NPC.downedBoss2)
+                        return EModeChange.None;
+                    balanceTextKeys = ["EarlyPotionsRage"];
+                    return EModeChange.Nerf;
                 case ItemID.InfernoPotion:
-                    if (!NPC.downedBoss2)
-                    {
-                        balanceTextKeys = ["EarlyPotions"];
-                        return EModeChange.Nerf;
-                    }
-                    return EModeChange.None;
+                    if (NPC.downedBoss2)
+                        return EModeChange.None;
+                    balanceTextKeys = ["EarlyPotionsInferno"];
+                    return EModeChange.Nerf;
+
+
+                case ItemID.IronskinPotion:
+                    if (Main.hardMode)
+                        return EModeChange.None;
+                    balanceTextKeys = ["Ironskin"];
+                    return EModeChange.Nerf;
 
                 #endregion Potions
 
@@ -786,9 +799,9 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!ShouldDisplayTooltip(change))
                 return;
-            string prefix = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{change}");
-            string nerf = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{key}");
-            tooltips.Add(new TooltipLine(FargowiltasSouls.Instance, $"{change}{key}", $"{prefix}{nerf}{extra}"));
+            string hexToUse = change == EModeChange.Buff ? "b3ffb3" : change == EModeChange.Nerf ? "ffb3b3" : "ffffb3";
+            string info = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{key}") + extra;
+            tooltips.Add(new TooltipLine(FargowiltasSouls.Instance, $"{change}{key}", $"[s:FargowiltasSouls/EModeIcon] [c/{hexToUse}:{info}]"));
         }
 
         public static void BalanceTooltips(Item item, ref List<TooltipLine> tooltips)
@@ -887,9 +900,13 @@ namespace FargowiltasSouls.Content.Items
                     ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");*/
                 ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
             }
-            if (item.prefix == PrefixID.Warding && !Main.hardMode)
+            if (item.prefix is PrefixID.Warding or PrefixID.Guarding && !Main.hardMode)
             {
                 ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix");
+            }
+            if (item.prefix is PrefixID.Hard or PrefixID.Armored)
+            {
+                ItemBalance(tooltips, EModeChange.Nerf, "ArmoredPrefix");
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {

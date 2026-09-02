@@ -1,9 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Assets.Particles;
+﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             //i dont know how else to prevent one specific variant of a sound from playing so yeah
-            SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/dd2_betsy_fireball_impact_" + (Main.rand.NextBool() ? "1" : "2")) with { Volume = 0.7f, MaxInstances = 1}, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/dd2_betsy_fireball_impact_" + (Main.rand.NextBool() ? "1" : "2")) with { Volume = 0.7f, MaxInstances = 1 }, Projectile.Center);
 
             for (int j = 0; j < 3; j++)
             {

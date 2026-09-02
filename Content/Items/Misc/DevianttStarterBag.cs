@@ -1,10 +1,10 @@
 ﻿using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 
         // todo: move to ModifyItemLoot? seems like a better solution here
         public override void RightClick(Player player)
-        {   
+        {
             if (WorldGen.SavedOreTiers.Silver == TileID.Silver)
             {
                 player.QuickSpawnItem(null, ItemID.SilverPickaxe);
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             {
                 player.QuickSpawnItem(null, ModContent.ItemType<HalfInstavator>());
                 player.QuickSpawnItem(null, ModContent.ItemType<RegalStatue>());
-                player.QuickSpawnItem(null, ItemID.PlatinumCoin);
+                player.QuickSpawnItem(null, ItemID.PlatinumCoin, 20);
                 player.QuickSpawnItem(null, ItemID.GrapplingHook);
                 player.QuickSpawnItem(null, ItemID.LifeCrystal, 4);
                 player.QuickSpawnItem(null, ItemID.ManaCrystal, 2);

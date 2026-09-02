@@ -3,7 +3,6 @@ using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -17,7 +16,6 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.UI;
 using Terraria.UI;
 using Terraria.UI.Chat;
 using UISearchBar = Fargowiltas.Content.UI.UISearchBar;
@@ -118,7 +116,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             InnerPanel.Append(Scrollbar);
             InnerPanel.Append(SearchBar);
             InnerPanel.Append(HeaderList);
-            
+
 
             BackPanel.Append(InnerPanel);
             BackPanel.Append(CloseButton);
@@ -252,7 +250,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         }
 
         private void SearchBar_OnTextChange(string oldText, string currentText)
-        { 
+        {
             BuildList = true;
             ForceBuildOpen = true;
             Main.LocalPlayer.FargoSouls().Toggler_OpenAllTabs = true;
@@ -416,7 +414,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                         modPlayer.Toggler_HoveredState = TogglerSettingState.None;
                     }
                 }
-                else if (removeBuffer)   
+                else if (removeBuffer)
                 {
                     removeBuffer = false;
                 }
@@ -566,7 +564,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            int dist = ContainsPoint(new (Main.mouseX, GetDimensions().Center().Y)) ? (int)(MathF.Abs(Main.mouseY - GetDimensions().Center().Y) / 10f) : 99999999;
+            int dist = ContainsPoint(new(Main.mouseX, GetDimensions().Center().Y)) ? (int)(MathF.Abs(Main.mouseY - GetDimensions().Center().Y) / 10f) : 99999999;
             scale = IsOpened ? 1.2f : MathF.Max(1, 1 + 0.2f * (MathF.Pow(5, -0.03f * dist * dist)));
 
             HandleToggles();

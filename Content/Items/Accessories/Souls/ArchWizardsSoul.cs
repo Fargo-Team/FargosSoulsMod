@@ -93,7 +93,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddRecipeGroup("FargowiltasSouls:AnyMagicCuffs")
             .AddRecipeGroup("FargowiltasSouls:AnyManaFlower")
             .AddIngredient(ItemID.RainbowGun)
-            .AddIngredient(ItemID.FairyQueenMagicItem) // Nightglow
             .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();

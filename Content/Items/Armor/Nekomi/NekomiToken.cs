@@ -1,6 +1,4 @@
 ﻿using Daybreak.Common.Mathematics;
-using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
@@ -9,10 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Armor.Nekomi
@@ -91,7 +86,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 {
                     interpolant = 0.2f;
                     target = player.Center + (player.velocity * 4); // plus player velocity so you can't outrun it
-                    
+
                 }
             }
 
@@ -109,17 +104,17 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
                     byte color = (byte)(Main.rgbToHsl(Color.HotPink).X * 255f);
                     ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
-                        {
-                            PositionInWorld = player.Center,
-                            MovementVector = player.velocity,
+                    {
+                        PositionInWorld = player.Center,
+                        MovementVector = player.velocity,
 
-                            UniqueInfoPiece = color
-                        });
+                        UniqueInfoPiece = color
+                    });
 
                     int healAmount = NekomiHood.HealPerToken;
                     player.HealEffect(healAmount);
                     player.statLife += healAmount;
-                    Projectile.Kill();           
+                    Projectile.Kill();
                 }
             }
 

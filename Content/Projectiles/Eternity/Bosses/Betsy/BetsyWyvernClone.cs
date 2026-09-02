@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -34,8 +35,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 return;
             }
 
-            Projectile.scale = LumUtils.Saturate(MathHelper.SmoothStep(0f, 1f, Projectile.ai[1] / 60));
-            Projectile.Opacity = LumUtils.Saturate(MathHelper.Lerp(0f, 1f, Projectile.ai[1] / 60));
+            if (Projectile.Opacity > 0.9f)
+                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), -Projectile.velocity / 2, Color.WhiteSmoke, 60, 0.15f, 1f).Spawn();
+
+            Projectile.scale = MathHelper.Clamp(MathHelper.SmoothStep(0f, 1f, Projectile.ai[1] / 60), 0, 1);
+            Projectile.Opacity = MathHelper.Clamp(MathHelper.Lerp(0f, 1f, Projectile.ai[1] / 60), 0, 1);
 
             Projectile.ai[1]++;
             Projectile.ai[2] = Projectile.ai[1] < 60 ? (Projectile.ai[1] / 6) % 4 : 4;

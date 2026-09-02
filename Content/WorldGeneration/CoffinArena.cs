@@ -206,5 +206,12 @@ namespace FargowiltasSouls.Content.WorldGeneration
             Vector2 yBound = Vector2.UnitY * ((Height * 8) - entityToPadBasedOn.height * 0.6f);
             return [center - xBound - yBound, center + xBound - yBound];
         }
+        public static List<Vector2> BottomArenaCorners(Entity entityToPadBasedOn)
+        {
+            Vector2 center = FightCenter;
+            Vector2 xBound = Vector2.UnitX * ((Width * 8) - entityToPadBasedOn.width * 0.6f);
+            Vector2 yBound = Vector2.UnitY * ((Height * 8) - entityToPadBasedOn.height * 0.6f);
+            return [center - xBound + yBound, center + xBound + yBound];
+        }
     }
 }

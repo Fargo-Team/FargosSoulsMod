@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Sky
             Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
             spriteBatch.Draw(blackTile.Value, rekt, default);
             spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
         }
 
         public override float GetCloudAlpha()

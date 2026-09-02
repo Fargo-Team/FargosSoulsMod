@@ -120,7 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.15, MidpointRounding.ToEven);
-
             StompTimer = -360;
             NPC = npc;
         }
@@ -170,13 +169,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float desiredScale = 1f;
             int subjects = NPC.CountNPCS(ModContent.NPCType<GelatinSubject>());
-            float subjectScale = LumUtils.Saturate(subjects / MaxSubjects);
+            float subjectScale = MathHelper.Clamp(subjects / MaxSubjects, 0, 1);
             if (subjects > 0)
             {
                 desiredScale *= 1 - subjectScale;
             }
 
             NPC.dontTakeDamage = subjects > 0;
+            NPC.chaseable = !NPC.dontTakeDamage;
 
             float oldScale = NPC.scale;
             NPC.scale = MathHelper.Lerp(NPC.scale, desiredScale, 0.1f);
@@ -305,7 +305,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     NPC.velocity.Y += 0.25f;
                 }
-                float gravityMod = 1.75f * LumUtils.Saturate(HopGravityTimer / 220f);
+                float gravityMod = 1.75f * MathHelper.Clamp(HopGravityTimer / 220f, 0, 1);
                 NPC.velocity.Y += gravityMod;
 
                 float horDir = NPC.HorizontalDirectionTo(Target.Center);
@@ -895,7 +895,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FlightExplosions()
         {
             int startup = 42;
-            int explosions = 4;
+            int explosions = 3;
             int windup = 80;
             int endlag = 30;
             int cycleTime = windup + endlag;

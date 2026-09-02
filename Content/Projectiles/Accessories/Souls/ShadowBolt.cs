@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 BaseVelocity = Projectile.velocity;
             }
-                
+
 
             int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 1.5f);
             Main.dust[d].noGravity = true;

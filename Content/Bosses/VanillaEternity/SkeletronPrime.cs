@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -8,9 +9,11 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -78,7 +81,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax = (int)(npc.lifeMax * 1.4);
+            npc.lifeMax = (int)(npc.lifeMax * 1.3);
         }
 
         public override void OnFirstTick(NPC npc)
@@ -256,10 +259,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         npc.buffImmune[npc.buffType[0]] = true;
                         npc.DelBuff(0);
-                    }
-                    if (!Main.dayTime)
-                    {
-                        npc.rotation += MathHelper.Pi / 6;
                     }
 
                     if (!Main.dayTime)
@@ -478,7 +477,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadSpecial(recolor, ref TextureAssets.BoneEyes, ref FargowiltasSouls.TextureBuffer.BoneEyes, "Bone_Eyes");
         }
     }
-
+    public class PrimeLimbGlobal : GlobalNPC
+    {
+        public override bool AppliesToEntity(NPC entity, bool lateInstantiation) => entity.type is NPCID.PrimeCannon or NPCID.PrimeLaser or NPCID.PrimeSaw or NPCID.PrimeVice;
+        public override void SetDefaults(NPC entity)
+        {
+            NPCID.Sets.ImmuneToRegularBuffs[entity.type] = WorldSavingSystem.EternityMode && entity.TryGetGlobalNPC(out PrimeLimb limb) && limb.RunEmodeAI;
+        }
+    }
     public class PrimeLimb : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.PrimeCannon, NPCID.PrimeLaser, NPCID.PrimeSaw, NPCID.PrimeVice);
@@ -1167,7 +1173,105 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             return base.CheckDead(npc);
         }
+        public static MethodInfo DrawNPCDirect_Inner
+        {
+            get;
+            set;
+        }
+        public override void Load()
+        {
+            base.Load();
+            On_Main.DrawNPCDirect += DrawNPCDirect_Detour;
+            DrawNPCDirect_Inner = typeof(Main).GetMethod("DrawNPCDirect_Inner", FargoSoulsUtil.UniversalBindingFlags);
+        }
+        public static void DrawNPCDirect_Detour(On_Main.orig_DrawNPCDirect orig, Main self, SpriteBatch mySpriteBatch, NPC rCurrentNPC, bool behindTiles, Vector2 screenPos)
+        {
+            if (rCurrentNPC.TryGetGlobalNPC(out PrimeLimb limb) && limb.RunEmodeAI)
+            {
+                Vector2 vector7 = new Vector2(rCurrentNPC.position.X + (float)rCurrentNPC.width * 0.5f - 5f * rCurrentNPC.ai[0], rCurrentNPC.position.Y + 20f);
+                for (int k = 0; k < 2; k++)
+                {
+                    float num21 = Main.npc[(int)rCurrentNPC.ai[1]].position.X + (float)(Main.npc[(int)rCurrentNPC.ai[1]].width / 2) - vector7.X;
+                    float num22 = Main.npc[(int)rCurrentNPC.ai[1]].position.Y + (float)(Main.npc[(int)rCurrentNPC.ai[1]].height / 2) - vector7.Y;
+                    float num23 = 0f;
+                    if (k == 0)
+                    {
+                        num21 -= 200f * rCurrentNPC.ai[0];
+                        num22 += 130f;
+                        num23 = (float)Math.Sqrt(num21 * num21 + num22 * num22);
+                        num23 = 92f / num23;
+                        vector7.X += num21 * num23;
+                        vector7.Y += num22 * num23;
+                    }
+                    else
+                    {
+                        num21 -= 50f * rCurrentNPC.ai[0];
+                        num22 += 80f;
+                        num23 = (float)Math.Sqrt(num21 * num21 + num22 * num22);
+                        num23 = 60f / num23;
+                        vector7.X += num21 * num23;
+                        vector7.Y += num22 * num23;
+                    }
 
+                    float rotation7 = (float)Math.Atan2(num22, num21) - 1.57f;
+                    Microsoft.Xna.Framework.Color color7 = Lighting.GetColor((int)vector7.X / 16, (int)(vector7.Y / 16f));
+                    mySpriteBatch.Draw(TextureAssets.BoneArm2.Value, new Vector2(vector7.X - screenPos.X, vector7.Y - screenPos.Y), new Microsoft.Xna.Framework.Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height()), color7, rotation7, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
+                    if (k == 0)
+                    {
+                        vector7.X += num21 * num23 / 2f;
+                        vector7.Y += num22 * num23 / 2f;
+                    }
+                    else if (self.IsActive)
+                    {
+                        vector7.X += num21 * num23 - 16f;
+                        vector7.Y += num22 * num23 - 6f;
+                        var p = new SmokeCloudParticle(vector7 + Vector2.UnitX * Main.rand.Next(0, 30) + Vector2.UnitY * Main.rand.NextFloat(0, 10), new(num21 * 0.01f, num22 * 0.01f), Color.WhiteSmoke, 20, 0.2f, 1f);
+                        p.Spawn();
+                        //int num24 = Dust.NewDust(new Vector2(vector7.X, vector7.Y), 30, 10, 6, num21 * 0.02f, num22 * 0.02f, 0, default(Microsoft.Xna.Framework.Color), 2.5f);
+                        //Main.dust[num24].noGravity = true;
+                    }
+                }
+
+
+                Microsoft.Xna.Framework.Color npcColor = Lighting.GetColor((int)((double)rCurrentNPC.position.X + (double)rCurrentNPC.width * 0.5) / 16, (int)(((double)rCurrentNPC.position.Y + (double)rCurrentNPC.height * 0.5) / 16.0));
+                if (rCurrentNPC.IsABestiaryIconDummy)
+                    npcColor = rCurrentNPC.GetBestiaryEntryColor();
+                int type = rCurrentNPC.type;
+
+                if (behindTiles && type != 113 && type != 114)
+                {
+                    int num29 = (int)((rCurrentNPC.position.X - 8f) / 16f);
+                    int num30 = (int)((rCurrentNPC.position.X + (float)rCurrentNPC.width + 8f) / 16f);
+                    int num31 = (int)((rCurrentNPC.position.Y - 8f) / 16f);
+                    int num32 = (int)((rCurrentNPC.position.Y + (float)rCurrentNPC.height + 8f) / 16f);
+                    for (int l = num29; l <= num30; l++)
+                    {
+                        for (int m = num31; m <= num32; m++)
+                        {
+                            if (Lighting.Brightness(l, m) == 0f)
+                                npcColor = Microsoft.Xna.Framework.Color.Black;
+                        }
+                    }
+                }
+
+                NPCLoader.DrawEffects(rCurrentNPC, ref npcColor);
+
+                if (NPCLoader.PreDraw(rCurrentNPC, Main.spriteBatch, screenPos, npcColor))
+                {
+                    var args = new object[] { Main.spriteBatch, rCurrentNPC, behindTiles, screenPos, npcColor };
+                    DrawNPCDirect_Inner.Invoke(self, args);
+                    npcColor = (Color)args[4]; // replicating ref
+                }
+
+                NPCLoader.PostDraw(rCurrentNPC, Main.spriteBatch, screenPos, npcColor);
+                return;
+            }
+            orig(self, mySpriteBatch, rCurrentNPC, behindTiles, screenPos);
+        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+        }
 
         public override void LoadSprites(NPC npc, bool recolor)
         {

@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
 
         public const int MaxCharge = 1000;
-        public int Charge = 0;
+        public int Charge = 100;
         public float OldItemRotation;
         public float RecoilTime;
         public override void SaveData(TagCompound tag)

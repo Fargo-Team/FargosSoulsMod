@@ -133,15 +133,24 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 }
             }
         }
-
+        int bossCap = 0;
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (bossCap >= 7 && (target.boss || FargoSoulsUtil.NPCExists(target.realLife) != null && Main.npc[target.realLife].boss))
+            {
+                return false;
+            }
+            return base.CanHitNPC(target);
+        }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.SetCrit();
         }
-
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.Lovestruck, 300);
+            if (target.boss || FargoSoulsUtil.NPCExists(target.realLife) != null && Main.npc[target.realLife].boss)
+                bossCap++;
 
             if (FargoSoulsUtil.NPCExists(target.realLife) != null)
             {

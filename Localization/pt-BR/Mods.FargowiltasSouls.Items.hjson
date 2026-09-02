@@ -52,12 +52,12 @@ ApprenticeEnchant: {
 	// DisplayName: Apprentice Enchantment
 	/* Tooltip:
 		'''
-		While attacking, fire your next closest weapon's projectile as support
-		The support weapon will fire 1/7 as often as it would normally
+		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
+		The previously held weapon will deal 1/5th of the damage
 		Consumables are consumed, mana is spent, and ammo is selected
 		'A long way to perfection'
 		''' */
-	// WizardEffect: Secondary weapon frequency increased to 1/4
+	// WizardEffect: Secondary weapon damage increased to a third
 }
 
 AshWoodEnchant: {
@@ -184,12 +184,12 @@ DarkArtistEnchant: {
 	// DisplayName: Dark Artist Enchantment
 	/* Tooltip:
 		'''
-		While attacking, fire your next closest weapon's projectile as support
-		The support weapon will fire 1/7 as often as it would normally
-		Summons a Flameburst that will also fire homing flamebursts while you attack
+		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
+		The previously held weapon will deal 1/5th of the damage
+		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
 		'The shadows hold more than they seem'
 		''' */
-	// WizardEffect: Secondary weapon frequency increased to 1/4
+	// WizardEffect: Secondary weapon damage increased to a third
 }
 
 EbonwoodEnchant: {
@@ -200,7 +200,7 @@ EbonwoodEnchant: {
 		Qualquer projétil que causaria menos que 10 de dano a você é destruído
 		'Potencial inexplorado'
 		'''
-	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 14% respectively
+	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {
@@ -263,7 +263,7 @@ GoldEnchant: {
 		Efeito do Anel da Cobiça
 		'O ouro faz o mundo girar'
 		'''
-	// WizardEffect: Increased shell duration
+	// WizardEffect: Increased coin value, damage and coin pickup range
 }
 
 HallowEnchant: {
@@ -355,7 +355,7 @@ MinerEnchant: {
 		Efeitos das poções de Coruja da Noite, Espeleólogo, Caçador, Brilhante, e Instinto-perigo
 		'O planeta treme com cada balanço de sua picareta'
 		'''
-	// WizardEffect: Increased mining speed
+	// WizardEffect: Increased mining speed bonus to 60%
 }
 
 MoltenEnchant: {
@@ -491,7 +491,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		'Seu valor é imensurável'
 		'''
-	// WizardEffect: Base chance increased to 33% and doubled luck increase
+	// WizardEffect: Doubled loot is guaranteed, doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -510,7 +510,7 @@ RainEnchant: {
 	// DisplayName: Rain Enchantment
 	/* Tooltip:
 		'''
-		Spawns an umbrella that reflects projectiles from above and slows falling speed
+		Spawns an umbrella that reflects projectiles from above and grants a strong featherfall effect
 		It will break after blocking 200 damage
 		Grants immunity to Wet and all attacks inflict Wet
 		Grants immunity to lightning strikes in Eternity Mode (works from inventory or vanity slots)
@@ -604,7 +604,7 @@ SilverEnchant: {
 		Defenda pouco antes de ser atingido para negar o dano
 		'Reflexão'
 		'''
-	// WizardEffect: Parrying blocks up to 200 damage, Parry Boost duration tripled
+	// WizardEffect: Cooldown lowered, Parry Boost duration tripled
 }
 
 SnowEnchant: {
@@ -730,11 +730,10 @@ TungstenEnchant: {
 	/* Tooltip:
 		'''
 		Increases melee weapon size by 50% and whip range by 20%
-		Your attacks cause a shockwave with huge knockback
-		2.5 second cooldown
+		Other weapons cause a shockwave that deals 75% of the hit's damage, on a 2.5 second cooldown
 		'Become fully accustomed to the intensity of its density'
 		''' */
-	// WizardEffect: Shockwaves are 3x as large and frequent
+	// WizardEffect: Size bonus increased to 70%, whip range to 30%, and shockwaves are 3x as large and frequent
 }
 
 TurtleEnchant: {
@@ -802,22 +801,13 @@ WoodEnchant: {
 	// WizardEffect: Bestiary and banner multiplier increased to 5
 }
 
-SquirrelCharm: {
-	// DisplayName: Squirrel Charm
-	/* Tooltip:
-		'''
-		Increases max life by 40, but cannot exceed 400
-		Following effects also work passively from inventory or vanity slots:
-		    Stand still to expose nearby treasure and enemies
-		    Enemies emit light at night
-		    Grants autofire to non-weapon items
-		''' */
-	/* VanityTooltip:
-		'''
-		Stand still to expose nearby treasure and enemies
-		Enemies emit light at night
-		Grants autofire to non-weapon items
-		''' */
+WoodlandCharm: {
+	// DisplayName: Woodland Charm
+	// Tooltip: <right> in inventory to cycle carving
+	// OwlName: Owl Charm
+	// Squirrel: Increases max life by 40, but not to more than 400
+	// Owl: Spelunker and Shine Potion effect
+	// Bunny: +25% movement speed
 }
 
 BoxofGizmos: {
@@ -938,7 +928,7 @@ DeathForce: {
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
-		[i:FargowiltasSouls/DarkArtistEnchant] While attacking fire your next closest weapon's projectiles as support, if none exist instead empowers Shadow Tendrils
+		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
 }
@@ -1103,7 +1093,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1125,7 +1115,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1144,7 +1134,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1159,7 +1149,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1343,8 +1333,6 @@ RemoteControl: {
 	/* Tooltip:
 		'''
 		Grants immunity to Electrified and Lightning Rod
-		Taking damage from an electric or beam attack converts half of its damage into charge duration
-		While charged, you have increased movement and attack speed and summon 3 probes to fight for you
 		'The batteries are dead'
 		''' */
 }
@@ -1366,26 +1354,26 @@ MarkoftheMaster: {
 	/* Tooltip:
 		'''
 		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
-		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
 		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
 		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
-		'Warm, beating, and no body needed'
+		'The penultimate symbol, it strikes cold against your body'
 		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/IceQueensShield] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
 		[i:FargowiltasSouls/MutantAntibodies] Oceanic Maul, water debuffs, [i:FargowiltasSouls/PrecisionSeal] Smite, and [i:FargowiltasSouls/ChaliceofTheMoon] Curse of the Moon
-		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
 		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
 		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
-		'Warm, beating, and no body needed'
+		'The penultimate symbol, it strikes cold against your body'
 		''' */
 }
 
@@ -1525,8 +1513,8 @@ PrecisionSeal: {
 }
 
 PuffInABottle: {
-	DisplayName: Sopro na Garrafa
-	Tooltip: Permite pulos duplos
+	// DisplayName: Puff in a Bottle
+	// Tooltip: Allows the holder to double jump
 }
 
 PumpkingsCape: {
@@ -1860,10 +1848,10 @@ DimensionSoul: {
 		Allows Supersonic running, flying, dashing, climbing, swimming, and waterwalking
 		[i:FargowiltasSouls/Devilshield] Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
 		[i:PanicNecklace] Increases movement speed and [i:FargowiltasSouls/HallowedPendant] length of invincibility after taking damage, [i:BrainOfConfusion] you have a chance to dodge attacks and [i:FargowiltasSouls/HallowedPendant] retaliate
-		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 10 extra lures
+		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining ability and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 6 extra lures
 		[i:RoyalGel] Slimes become friendly, [i:FargowiltasSouls/AeolusBoots] flowers grow on the grass you walk on, and [i:VolatileGelatin][i:SporeSac][i:BoneHelm] you release damaging fog at nearby enemies
 		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects
-		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] provides light and reveals nearby enemies, traps and treasures
+		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] and exploration potion buffs
 		'The dimensions of Terraria at your fingertips'
 		''' */
 }
@@ -2405,15 +2393,6 @@ EternityAdvisor: {
 	// Summon: Summon Item: {0}
 }
 
-GalacticReformer: {
-	DisplayName: Reformador Galáctico
-	Tooltip:
-		'''
-		Destrói uma área incrivelmente enorme
-		Use por sua conta e risco
-		'''
-}
-
 MutantsFury: {
 	DisplayName: Fúria do Mutant
 	Tooltip: "'REALMENTE enfurece o Mutant... ou não'"
@@ -2424,11 +2403,6 @@ MutantsFury: {
 TopHatSquirrelCaught: {
 	DisplayName: Esquilo com Cartola
 	// Tooltip: ""
-}
-
-UniversalCollapse: {
-	DisplayName: Colapso Universal
-	Tooltip: Destrói o Universo
 }
 
 AcornConstruct: {
@@ -2660,6 +2634,11 @@ MutantStatueGift: {
 ScremPainting: {
 	DisplayName: Pintura de Screm
 	// Tooltip: "'Merry N. Tuse'"
+}
+
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
 }
 
 TophatSquirrelBanner: {
@@ -3270,12 +3249,11 @@ AnglerEnchant: {
 	// DisplayName: Angler Enchantment
 	/* Tooltip:
 		'''
-		Increases fishing power and you catch fish almost instantly
-		Fishing line will never break and decreases chance of bait consumption
-		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		You catch fish much faster
+		Increases fishing power by 10 and your bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		''' */
-	// WizardEffect: All fishing rods have 5 extra lures
+	// WizardEffect: All fishing rods have 2 extra lures
 }
 
 LifelightBag: {
@@ -3494,6 +3472,7 @@ Extra: {
 	// StarlightTungsten: Reduced size benefit from Tungsten Enchantment
 	// DefensePrefixMaxLife: +{0} max life
 	// ViolentPrefix: +{0}% attack speed
+	// ArmoredPrefix: +{0}% damage reduction
 	EternityItem: Eternidade
 	// DisabledEffects: Has effects disabled by the Effect Toggles menu
 	PatreonItem: "[i:Diamond]Item do Patreon[i:Diamond]"
@@ -3516,8 +3495,17 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		Use to resummon a dormant Cursed Coffin
-		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		Use to respawn the dormant Cursed Coffin
+		Can only be used if Cursed Coffin has already been defeated
+		''' */
+}
+
+InstaCoffinChamber: {
+	// DisplayName: Instachamber
+	/* Tooltip:
+		'''
+		Instantly creates the Cursed Coffin chamber at your mouse position
+		Any old chamber is rendered invalid
 		''' */
 }
 
@@ -3532,7 +3520,7 @@ RazorContainer: {
 	/* Tooltip:
 		'''
 		Spawns a razor blade that hovers around your cursor
-		Hit it with a melee weapon to send it flying
+		Swing at it to send it flying
 		While flying it always critically strikes and has increased armor penetration
 		'Some yellow fur is still stuck at the bottom' 
 		''' */
@@ -3570,8 +3558,8 @@ CursedUrn: {
 	// DisplayName: Cursed Urn
 	/* Tooltip:
 		'''
-		Spawns a Vagrant Soul when hit
-		Generates naturally in the underground Desert
+		Houses a Vagrant Soul
+		Generates naturally throughout the underground Desert
 		''' */
 }
 
@@ -4284,7 +4272,7 @@ TapedAcorn: {
 }
 
 MonolithofTheCosmos: {
-	// DisplayName: Monolith of The Cosmos
+	// DisplayName: Monolith of the Cosmos
 	// Tooltip: "'Harness the power of the cosmos'"
 }
 
@@ -4388,8 +4376,8 @@ Tent: {
 	// Tooltip: Needs solid tiles on both sides to be placed
 }
 
-SquirrelSkinCap: {
-	// DisplayName: Squirrel Skin Cap
+SquirrelFurCap: {
+	// DisplayName: Squirrel Fur Cap
 	// Tooltip: Increases whip range by 10%
 }
 
@@ -4500,4 +4488,104 @@ BaronMonolith: {
 OmmatophoreStaff: {
 	// DisplayName: Ommatophore Staff
 	// Tooltip: Unleashes controllable beams from its stalk
+}
+
+SlimyBranch: {
+	// DisplayName: Slimy Branch
+	/* Tooltip:
+		'''
+		Summons Escarghost
+		Drops rarely from any enemy during a Blizzard
+		''' */
+}
+
+PortableAntColony: {
+	// DisplayName: Portable Ant Colony
+	/* Tooltip:
+		'''
+		Summons Tyrantlion
+		Drops rarely from any enemy during a Sandstorm
+		''' */
+}
+
+CaptainEnchant: {
+	// DisplayName: Captain Enchantment
+	/* Tooltip:
+		'''
+		You catch fish almost instantly and all fishing rods have 2 extra lures
+		Fishing line will never break and decreases chance of bait consumption
+		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		'Look at me.. I'm the captain now.'
+		''' */
+	// WizardEffect: Extra lures increased to 4
+}
+
+ProspectorEnchant: {
+	// DisplayName: Prospector Enchantment
+	/* Tooltip:
+		'''
+		Digs soft tiles and Stone in a 3x3 area
+		60% increased mining speed
+		Grants immunity to mining explosives
+		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
+		'The planet trembles with each swing of your pick'
+		''' */
+	// WizardEffect: Capped mining speed
+}
+
+BounshroomInABottle: {
+	// DisplayName: Bounshroom in a Bottle
+	// Tooltip: Allows the holder to double jump
+}
+
+BungusBanner: {
+	// DisplayName: Bungus Banner
+	// Tooltip: ""
+}
+
+BounshroomInABalloon: {
+	// DisplayName: Bounshroom in a Balloon
+	/* Tooltip:
+		'''
+		Allows the holder to double jump
+		Increases jump height
+		''' */
+}
+
+PurpleHorseshoeBalloon: {
+	// DisplayName: Purple Horseshoe Balloon
+	/* Tooltip:
+		'''
+		Allows the holder to double jump
+		Increases jump height and negates fall damage
+		''' */
+}
+
+Sparkthrower: {
+	// DisplayName: Sparkthrower
+	/* Tooltip:
+		'''
+		Uses gel for ammo
+		Grinds off flaming embers
+		''' */
+}
+
+EscarghostRelic: {
+	// DisplayName: Escarghost Relic
+	// Tooltip: ""
+}
+
+EscarghostMask: {
+	// DisplayName: Escarghost Mask
+	// Tooltip: ""
+}
+
+Rocksong: {
+	// DisplayName: Rocksong
+	/* Tooltip:
+		'''
+		Conjure rocks and fire them at your cursor
+		Conjures twice as many rocks if near terrain
+		Hold <right> to stop up to 8 conjured rocks from being fired
+		''' */
 }

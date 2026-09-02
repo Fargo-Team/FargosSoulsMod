@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -53,7 +54,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             if (Projectile.localAI[0] == 0f)
             {
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Zombie_104"), Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathray, Projectile.Center, delegate (ActiveSound s)
+                {
+                    s.Position = Projectile.Center;
+                    return true;
+                });
             }
             float maxScale = 1f;
             if (WorldSavingSystem.MasochistModeReal)

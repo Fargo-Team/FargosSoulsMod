@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -149,7 +148,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             TileObjectData.newTile.StyleMultiplier = 2;
             TileObjectData.newTile.StyleLineSkip = 2;
             TileObjectData.newTile.DrawYOffset = -2;
-                
+
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
             TileObjectData.newAlternate.AnchorTop = new AnchorData(AnchorType.Platform | AnchorType.PlanterBox, TileObjectData.newTile.Width, 0);
             TileObjectData.newAlternate.DrawYOffset = -10;

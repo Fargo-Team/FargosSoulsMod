@@ -11,7 +11,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.UI;
 using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI.SoulToggler
@@ -195,7 +194,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             SoundEngine.PlaySound(soundID);
         }
 
-        public override string HoverText => IsActive ? Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisableAllMinionEffects", GetEnableText()) : Language.GetTextValue("Mods.FargowiltasSouls.Toggler.MinionsDeactivatedEffect", GetEnableText());
+        public override string HoverText => IsActive ? Language.GetTextValue("Mods.FargowiltasSouls.Toggler.MinionsDeactivatedEffect", GetEnableText()) : Language.GetTextValue("Mods.FargowiltasSouls.Toggler.MinionsDeactivatedEffect", GetEnableText());
 
         public override bool IsActive => Main.LocalPlayer.FargoSouls().GalacticMinionsDeactivated;
     }

@@ -1,14 +1,20 @@
 ﻿//using FargowiltasSouls.Content.Items.Accessories.Forces;
 //using FargowiltasSouls.Content.Projectiles;
+using Daybreak.Common.Features.Models;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 //using System.Linq;
 using System.Reflection;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -87,140 +93,85 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool forceEffect = modPlayer.ForceEffect<ApprenticeEnchant>();
-            //update item cd
-            player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
-            if (player.GetCooldown<ApprenticeSupport>() > 0)
-                return; // if cooldown still not up, return early
+
+            
+            //Main.NewText(player.GetCooldown<ApprenticeSupport>());
+            //Main.NewText(modPlayer.ApprenticeItemUse);
+            //if (FargoSoulsPlayer.ApprenticeSupportItem != null) Main.NewText(FargoSoulsPlayer.ApprenticeSupportItem);
+            
+            
 
             bool usedItem = false;
+            int length = 3; //seconds
 
-            if (player.controlUseItem)
+            //update item cd
+            if (modPlayer.ApprenticeItemUse > 0) modPlayer.ApprenticeItemUse--;
+            if (player.HeldItem != FargoSoulsPlayer.ApprenticeSupportItem || !player.controlUseItem)
+                player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
+            else
             {
-
-                if (player.controlUseItem)
-                {
-                    Item item = player.HeldItem;
-
-                    //non weapons and weapons with no ammo begone
-                    if (item.damage <= 0 || !player.HasAmmo(item) || (item.mana > 0 && player.statMana < item.mana)
-                        || item.createTile != -1 || item.createWall != -1 || item.ammo != AmmoID.None || item.hammer != 0 || item.pick != 0 || item.axe != 0) return;
-
-                    int startingSlot = 0;
-
-                    //first we need to find what slot the current weapon is
-                    for (int j = 0; j < 10; j++) //hotbar
-                    {
-                        Item item2 = player.inventory[j];
-
-                        if (item2.type == item.type)
-                        {
-                            startingSlot = j;
-                            break;
-                        }
-                    }
-
-                    int weaponsUsed = 0;
-
-                    //then go from there and find the next weapon to fire
-                    for (int j = startingSlot; j < 10; j++) //hotbar
-                    {
-                        Item item2 = player.inventory[j];
-
-                        if (item2 != null && item2.damage > 0 && item2.shoot > ProjectileID.None && item2.ammo <= 0 && item.type != item2.type && !item2.channel)
-                        {
-                            if (!player.HasAmmo(item2) || ContentSamples.ProjectilesByType[item2.shoot].minion || Blacklist.Contains(item2.type))
-                                continue;
-
-                            if (!PlayerLoader.CanUseItem(player, item2) || !ItemLoader.CanUseItem(item2, player))
-                                continue;
-
-                            weaponsUsed++;
-                            if (weaponsUsed > 1)
-                                break;
-                            else if (player.GetManaCost(item) is int mana && mana > 0 && !player.CheckMana(item2, mana / 2, false, true))
-                                continue;
-
-                            //Vector2 pos = new(player.Center.X + Main.rand.Next(-50, 50), player.Center.Y + Main.rand.Next(-50, 50));
-                            //Vector2 velocity = Vector2.Normalize(Main.MouseWorld - pos);
-
-                            //int projToShoot = item2.shoot;
-                            //float speed = item2.shootSpeed;
-                            int damage = player.GetWeaponDamage(item2);
-                            //float KnockBack = item2.knockBack;
-
-                            int itemtime = player.itemTime;
-                            int itemtimemax = player.itemTimeMax;
-                            FargoSoulsPlayer.ApprenticeSupportItem = item2; // capture the item being used as Apprentice Support
-                            shootMethod.Invoke(player, [player.whoAmI, item2, damage]); // all the OnSpawn stuff already runs here
-                            FargoSoulsPlayer.ApprenticeSupportItem = null; // clear just in case, as the captured item should have already marked each possible projectile as Support
-                            usedItem = true;
-
-                            player.itemTime = itemtime;
-                            player.itemTimeMax = itemtimemax;
-                            //damage = (int)(damage * 0.75f);
-
-                            //FargoSoulsGlobalProjectile.ApprenticeDamageCap = damage;
-                            //ApprenticeEnchant.ApprenticeShoot(player, player.whoAmI, item2, damage);
-                            //FargoSoulsGlobalProjectile.ApprenticeDamageCap = 0;
-
-                            int divisor = forceEffect ? 4 : 7;
-                            if (!HasEffectEnchant(player))
-                                divisor = 10;
-
-                            player.SetCooldown<ApprenticeSupport>(item2.useAnimation * divisor);
-
-                            if (player.GetManaCost(item2) is int mana2 && mana2 > 0)
-                            {
-                                if (player.CheckMana(item2, mana2 / 2, true, false))
-                                {
-                                    player.manaRegenDelay = 300;
-                                }
-                            }
-                            if (item2.consumable)
-                            {
-                                item2.stack--;
-                            }
-
-                            //modPlayer.ApprenticeItemCD = item2.useAnimation * 4;
-                            //if (projToShoot == ProjectileID.RainbowFront || projToShoot == ProjectileID.RainbowBack) // prevent fucked up op interaction
-                            //{
-                            //    foreach (Projectile rainbow in Main.projectile.Where(p => (p.TypeAlive(ProjectileID.RainbowFront) || p.TypeAlive(ProjectileID.RainbowBack)) && p.owner == player.whoAmI))
-                            //        rainbow.Kill();
-                            //}
-                            //int p = Projectile.NewProjectile(player.GetSource_ItemUse(item), pos, Vector2.Normalize(velocity) * speed, projToShoot, damage, KnockBack, player.whoAmI);
-                            //Projectile proj = Main.projectile[p];
-
-                            //proj.FargoSouls().DamageCap = (int)MathHelper.Max(proj.FargoSouls().DamageCap, damage);
-                            //proj.noDropItem = true;
-
-                            break;
-                            /*
-                            int shoot = item2.shoot;
-                            if (shoot == 10) //purification powder
-                            {
-                                float speed;
-                                int damage;
-                                float kb;
-                                int usedAmmo;
-                                
-                                ItemLoader.ModifyShootStats(item2, player, ref pos, ref velocity, ref shoot, ref damage, ref item2.knockBack);
-                            }
-                            */
-                            //proj.usesLocalNPCImmunity = true;
-                            //proj.localNPCHitCooldown = 5;
-
-                        }
-                    }
-                }
+                player.SetCooldown<ApprenticeSupport>(length * 60);
             }
 
-            if (!usedItem)
+            if (player.controlUseItem && /* item != player.HeldItem && */ player.GetCooldown<ApprenticeSupport>() == 0)
             {
-                if (player.HasEffect<ShadowForceTendrilEffect>())
+                FargoSoulsPlayer.ApprenticeSupportItem = player.HeldItem;
+                Item item = FargoSoulsPlayer.ApprenticeSupportItem;
+                //non weapons and weapons with no ammo begone
+                if (item.damage <= 0 || !player.HasAmmo(item) || (item.mana > 0 && player.statMana < item.mana)
+                    || item.createTile != -1 || item.createWall != -1 || item.ammo != AmmoID.None || item.hammer != 0 || item.pick != 0 || item.axe != 0) { FargoSoulsPlayer.ApprenticeSupportItem = null; return; }
+            }
+            else if (player.GetCooldown<ApprenticeSupport>() > 0 && player.controlUseItem && FargoSoulsPlayer.ApprenticeSupportItem != null && player.HeldItem != FargoSoulsPlayer.ApprenticeSupportItem && player.HeldItem != null) 
+            {
+
+                if (player.HasEffect<ShadowForceTendrilEffect>()) //increase shadow tendril every frame
                 {
                     player.FargoSouls().AncientShadowCounter += 3f / 60;
                 }
+
+                if (modPlayer.ApprenticeItemUse == 0) 
+                { //item use cooldown
+                    Item item2 = FargoSoulsPlayer.ApprenticeSupportItem;
+
+                    if (item2 != null && item2.damage > 0 && item2.shoot > ProjectileID.None && item2.ammo <= 0 && !item2.channel && CombinedHooks.CanShoot(player, item2) && CombinedHooks.CanUseItem(player, item2))
+                    {
+                        if (!player.HasAmmo(item2) || ContentSamples.ProjectilesByType[item2.shoot].minion || Blacklist.Contains(item2.type))
+                            return;
+
+                        if (player.GetManaCost(item2) is int mana && mana > 0 && !player.CheckMana(item2, mana / 2, false, true))
+                            return;
+
+                        int divisor = forceEffect ? 3 : 5; 
+
+                        int damage = player.GetWeaponDamage(item2) / divisor;
+
+                        int itemtime = player.itemTime;
+                        int itemtimemax = player.itemTimeMax;
+                        shootMethod.Invoke(player, [player.whoAmI, item2, damage]); // all the OnSpawn stuff already runs here
+                        SoundEngine.PlaySound(item2.UseSound, player.Center);
+                        usedItem = true;
+
+                        modPlayer.ApprenticeItemUse = item2.useAnimation;
+
+                        player.itemTime = itemtime;
+                        player.itemTimeMax = itemtimemax;
+
+                        if (player.GetManaCost(item2) is int mana2 && mana2 > 0)
+                        {
+                            if (player.CheckMana(item2, mana2 / 2, true, false))
+                            {
+                                player.manaRegenDelay = 300;
+                            }
+                        }
+                        if (item2.consumable)
+                        {
+                            item2.stack--;
+                        }
+                    }
+
+                }
             }
         }
+
     }
 }

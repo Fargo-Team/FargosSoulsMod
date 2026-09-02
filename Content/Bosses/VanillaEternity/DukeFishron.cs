@@ -498,7 +498,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     case 7: //p2 spin & bubbles
                         npc.position -= npc.velocity * 0.25f;
 
-                        if (++GeneralTimer > 1)
+                        if (++GeneralTimer > 2)
                         {
                             GeneralTimer = 0;
                             if (FargoSoulsUtil.HostCheck)
@@ -912,7 +912,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
             //target.AddBuff(BuffID.Rabies, 3600);
-            target.FargoSouls().MaxLifeReduction += 30;
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
         }
 
@@ -1069,7 +1068,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
         }
 
         public override void LoadSprites(NPC npc, bool recolor)
@@ -1116,7 +1114,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (RunEmodeAI)
             {
                 target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-                target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
             }
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)

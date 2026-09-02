@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Achievements.Boss
 
         public override IEnumerable<Position> GetModdedConstraints()
         {
-            yield return new After(ModContent.GetInstance<ChampionsAchievement>());
+            yield return new After(ModContent.GetInstance<EridanusAchievement>());
         }
     }
 }

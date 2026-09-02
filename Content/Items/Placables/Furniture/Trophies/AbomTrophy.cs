@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies

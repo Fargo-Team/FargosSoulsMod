@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.height = 120;
             NPC.damage = 105;
             NPC.defense = 100;
-            NPC.lifeMax = 200000;
+            NPC.lifeMax = 400000;
             NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             //NPC.noGravity = true;
@@ -486,7 +486,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                             };
                             if (FargoSoulsUtil.HostCheck)
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, targetHead, glowType);
-                        };
+                        }
+                        ;
 
                         NPC.ai[2] = 1;
                         NPC.netUpdate = true;

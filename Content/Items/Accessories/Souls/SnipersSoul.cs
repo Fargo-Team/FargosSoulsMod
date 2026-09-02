@@ -88,7 +88,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddRecipeGroup("FargowiltasSouls:AnySniperScope")
             .AddRecipeGroup("FargowiltasSouls:AnySharktoothNecklace")
             .AddIngredient(ItemID.PiranhaGun)
-            .AddIngredient(ItemID.Tsunami)
             .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();

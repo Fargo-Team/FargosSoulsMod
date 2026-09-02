@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Common.InverseKinematics
             // Relax penalties the further into the gradient descent iterations the process is.
             // This allows for initial angles to properly unfold initially, and once they are unfolded, a solution can be reached based on that initial configuration, rather than having
             // angle corrections get in the way of the ultimate goal of having the end effector reach a desired point.
-            float penaltyFactor = LumUtils.InverseLerp(0.4f, 0f, gradientDescentCompletion) * 1500f;
-            float penalty = LumUtils.InverseLerp(MaxAngleDifference, MathF.PI, jointDirection.AngleBetween(IdealAngle.ToRotationVector2())) * penaltyFactor;
+            float penaltyFactor = Utils.GetLerpValue(0.4f, 0f, gradientDescentCompletion, true) * 1500f;
+            float penalty = Utils.GetLerpValue(MaxAngleDifference, MathF.PI, jointDirection.AngleBetween(IdealAngle.ToRotationVector2()), true) * penaltyFactor;
 
             if (double.IsNaN(penalty))
                 return 0f;

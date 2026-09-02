@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             landedOnce = reader.ReadBoolean();
             Scale = reader.ReadVector2();
         }
-
+        public int jumpCD = 0;
         public override void AI()
         {
             ref float timer = ref NPC.ai[2];
@@ -119,10 +119,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                 landedOnce = true;
                 state = 1;
             }
+            if (jumpCD > 0)
+                jumpCD--;
 
             if (target != null)
             {
-                if (NPC.velocity.Y == 0)
+                if (NPC.velocity.Y == 0 && jumpCD <= 0)
                 {
                     if (state == 2)
                         SoundEngine.PlaySound(SoundID.Item56 with { Volume = 0.2f }, NPC.Center);
@@ -137,6 +139,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     NPC.netUpdate = true;
                     Scale.Y = 1.8f;
                     Scale.X = 0.2f;
+                    jumpCD = 10;
                 }
                 int dir = (int)NPC.HorizontalDirectionTo(target.Center);
                 if (landedOnce && (MathF.Abs(NPC.velocity.X) < 6f || dir != NPC.velocity.X.NonZeroSign()))

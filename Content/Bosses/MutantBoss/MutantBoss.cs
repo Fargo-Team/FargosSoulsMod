@@ -496,8 +496,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (Main.expertMode)
                     {
                         Main.LocalPlayer.AddBuff(ModContent.BuffType<MutantPresenceBuff>(), 2);
-                        if (Main.getGoodWorld)
-                            Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
                     }
 
                     if (WorldSavingSystem.EternityMode && AttackChoice < 0 && AttackChoice > -6)
@@ -2411,7 +2409,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                             ModContent.ProjectileType<MutantDeathray3>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer, turnRotation, NPC.whoAmI);
                         if (p != Main.maxProjectiles && Main.projectile[p].timeLeft > timeBeforeAttackEnds)
                             Main.projectile[p].timeLeft = timeBeforeAttackEnds;
-                    };
+                    }
+                    ;
 
                     SpawnRay(NPC.Center, 8 * NPC.ai[2], rotation);
                     SpawnRay(NPC.Center, -8 * NPC.ai[2] + 180, -rotation);
@@ -3001,8 +3000,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (NPC.ai[3] == 0)
             {
-                NPC.ai[3] = 1;
-                //Main.NewText(NPC.position.Y);
+                NPC.ai[3] = Main.rand.NextBool().ToDirectionInt(); // Randomly decide the attack's rotation
                 SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSlimeRain>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
@@ -3044,20 +3042,17 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 SoundEngine.PlaySound(SoundID.Item34, player.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    //int frame = Main.rand.Next(3);
-
                     void Slime(Vector2 pos, float off, Vector2 vel)
                     {
-                        const int flip = 1;
-                        Vector2 spawnPos = pos + off * Vector2.UnitY * flip;
+                        Vector2 spawnPos = pos + off * Vector2.UnitY; 
                         float ai0 = FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) == null ? 0f : NPC.Distance(Main.projectile[ritualProj].Center);
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, vel * flip, ModContent.ProjectileType<MutantSlimeSpike>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, vel, ModContent.ProjectileType<MutantSlimeSpike>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
                     }
 
                     Vector2 basePos = NPC.Center;
-                    float lerper = LumUtils.InverseLerp(masoMovingRainAttackTime + 30, endTime, NPC.ai[1]);
-                    lerper = LumUtils.Saturate(lerper);
-                    float angle = MathHelper.TwoPi * lerper * 1.12f;
+                    float lerper = Utils.GetLerpValue(masoMovingRainAttackTime + 30, endTime, NPC.ai[1], true);
+                    lerper = MathHelper.Clamp(lerper, 0, 1);
+                    float angle = MathHelper.TwoPi * lerper * 1f * NPC.ai[3]; //ai[3] is used to randomly determine rotation
                     Vector2 xDir = Vector2.UnitX.RotatedBy(angle);
                     Vector2 yDir = Vector2.UnitY.RotatedBy(angle);
                     for (float i = -1540; i <= 1540; i += spacing)
@@ -4331,6 +4326,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Vector2 scale = new(1);
 
             Texture2D wings = TextureAssets.Wings[26].Value;
+            Main.instance.LoadWings(26);
             Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
             Rectangle wingsRectangle = new(0, 62 * (NPC.frame.Y / 62), 86, 62);
 

@@ -30,6 +30,11 @@ namespace FargowiltasSouls.Assets.Textures
 
         //TODO: Change these to use Luminance's LazyAsset loading system.
 
+        #region Misc
+        public static Asset<Texture2D> BroadswordSlash => ModContent.Request<Texture2D>(Filepath + "Misc/BroadswordSlash");
+        public static Asset<Texture2D> VanillaSkySlimes => ModContent.Request<Texture2D>(Filepath + "Misc/VanillaSkySlimes");
+        #endregion
+
         #region Additive Textures
         public static Asset<Texture2D> BlobBloomTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/BlobGlow");
         public static Asset<Texture2D> BloomTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/Bloom");
@@ -177,6 +182,8 @@ namespace FargowiltasSouls.Assets.Textures
             {
                 public static Asset<Texture2D> MenuLogo => ModContent.Request<Texture2D>(Filepath + "UI/MenuLogo", AssetRequestMode.ImmediateLoad);
                 public static Asset<Texture2D> MenuLogoGlow => ModContent.Request<Texture2D>(Filepath + "UI/MenuLogo_Glow", AssetRequestMode.ImmediateLoad);
+                public static Asset<Texture2D> MenuLogoBottom => ModContent.Request<Texture2D>(Filepath + "UI/MenuLogo_Bottom");
+                public static Asset<Texture2D> MenuLogoBottomGlow => ModContent.Request<Texture2D>(Filepath + "UI/MenuLogo_Bottom_Glow");
                 //public static Asset<Texture2D> ForgorMenuLogo => ModContent.Request<Texture2D>(Filepath + "UI/ForgorMenuLogo", AssetRequestMode.ImmediateLoad);
                 //public static Asset<Texture2D> ForgorMenuLogoGlow => ModContent.Request<Texture2D>(Filepath + "UI/ForgorMenuLogo_Glow", AssetRequestMode.ImmediateLoad);
                 public static Asset<Texture2D> TitleLinkButtons => ModContent.Request<Texture2D>(Filepath + "UI/TitleLinkButtons", AssetRequestMode.ImmediateLoad);

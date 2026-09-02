@@ -1,8 +1,8 @@
-﻿using System;
-using System.IO;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
         public override bool AltFunctionUse(Player player) => true;
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => player.altFunctionUse != 2 && base.CanConsumeAmmo(ammo, player); 
+        public override bool CanConsumeAmmo(Item ammo, Player player) => player.altFunctionUse != 2 && base.CanConsumeAmmo(ammo, player);
 
         public override bool CanUseItem(Player player)
         {
@@ -95,11 +95,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(justFiredShot);
+            writer.Write(Projectile.localAI[0]);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             justFiredShot = reader.ReadBoolean();
+            Projectile.localAI[0] = reader.ReadSingle();
         }
 
         public override bool PreAI()
@@ -276,7 +278,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                 for (int i = 0; i < 8; i++)
                 {
-                    Vector2 pos = (MathHelper.PiOver2 * i).ToRotationVector2() * (i/2);
+                    Vector2 pos = (MathHelper.PiOver2 * i).ToRotationVector2() * (i / 2);
                     Dust d1 = Dust.NewDustPerfect(projectile.Center, DustID.GoldFlame, pos, Scale: 1.2f + Math.Abs(i - 8) / 8f);
                     d1.noGravity = true;
                     Dust d2 = Dust.NewDustPerfect(projectile.Center, DustID.GoldFlame, -pos, Scale: 1.2f + Math.Abs(i - 8) / 8f);

@@ -91,9 +91,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 //spawn proj
                 int rock = ModContent.ProjectileType<RockslideRock>();
-                if (!Main.projectile.Any(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI))
+                if (Main.myPlayer == owner.whoAmI && !Main.projectile.Any(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI))
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), visualCenter - Vector2.UnitY * 200, Main.rand.NextVector2CircularEdge(1, 1), rock, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), visualCenter - Vector2.UnitY * 120, Main.rand.NextVector2CircularEdge(1, 1), rock, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 }
 
                 //dust

@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     npc.netUpdate = true;
                     NetSync(npc);
                 }
-                if (Timer > 390)
+                if (Timer > 360)
                 {
                     Timer = 0;
                     if (Javelin != -1)

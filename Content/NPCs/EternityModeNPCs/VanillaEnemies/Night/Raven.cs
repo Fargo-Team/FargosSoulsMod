@@ -1,3 +1,4 @@
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -84,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     if (SwoopTimer == startupEnd + 1)
                     {
                         FargoSoulsUtil.DustRing(npc.Center, 32, DustID.InfernoFork, 10f);
-                        SoundEngine.PlaySound(SoundID.Macaw with { Pitch = -0.25f, Volume = 1.5f, MaxInstances = 2 }, npc.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.RavenSwoop, npc.Center);
                     }
                     npc.velocity *= 0.85f;
                     npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
@@ -92,10 +93,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                 }
                 if (SwoopTimer > telegraphEnd && SwoopTimer <= swoopEnd) // swoop
                 {
-                    if (SwoopTimer == telegraphEnd + 1)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.3f, PitchVariance = 0.2f }, npc.Center);
-                    }
                     if (SwoopTimer % 20 == 0)
                     {
                         SoundEngine.PlaySound(SoundID.Item32 with { Volume = 5 }, npc.Center);
@@ -103,7 +100,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     Vector2 dir = Vector2.UnitX * npc.direction;
                     dir.Normalize();
                     float angleDown = MathHelper.PiOver4 * 1.2f;
-                    float progress = LumUtils.InverseLerp(telegraphEnd, swoopEnd, SwoopTimer);
+                    float progress = Utils.GetLerpValue(telegraphEnd, swoopEnd, SwoopTimer, true);
                     // if facing left, rotate clockwise. otherwise, anti-clockwise
                     angleDown *= npc.direction;
                     dir = dir.RotatedBy(angleDown - 2 * angleDown * progress);

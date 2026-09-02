@@ -1,6 +1,3 @@
-using System;
-using System.IO;
-using System.Linq;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Textures;
@@ -26,6 +23,9 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -229,7 +229,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (NPC.life == 1 && WorldSavingSystem.MasochistModeReal)
                 {
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
-                    Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
                 }
             }
 
@@ -1651,7 +1650,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     if (ritual != null && projectile.Center.Distance(ritual.Center) >= 1400)
                         projectile.Kill();
                 }
-                else if(projectile.Distance(Main.npc[EModeGlobalNPC.abomBoss].Center) >= 2000)
+                else if (projectile.Distance(Main.npc[EModeGlobalNPC.abomBoss].Center) >= 2000)
                 {
                     projectile.Kill();
                 }

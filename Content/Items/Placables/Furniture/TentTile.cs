@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -168,11 +167,11 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
             if (PlayerLeft)
             {
-               spriteBatch.Draw(
-               ModContent.Request<Texture2D>(Texture + "_Front").Value,
-               new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76),
-               new Rectangle(0, 0, 370, 152),
-               Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+                spriteBatch.Draw(
+                ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76),
+                new Rectangle(0, 0, 370, 152),
+                Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
             }
 
             if (PlayerCenter)

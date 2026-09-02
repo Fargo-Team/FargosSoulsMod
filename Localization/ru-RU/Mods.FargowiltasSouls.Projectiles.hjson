@@ -297,7 +297,6 @@ FishronRitual2.DisplayName: Океанический ритуал
 FlamingJack.DisplayName: Пылающий джек
 FragmentRitual.DisplayName: Лунный ритуал
 FriendHeart.DisplayName: Сердце Друг
-FrostFireball.DisplayName: Морозно-огненный шар
 FrostfireballHostile.DisplayName: Морозно-огненный шар
 FuseBomb.DisplayName: Бомба на фитиле
 FusedExplosion.DisplayName: Солнечный взрыв
@@ -998,15 +997,29 @@ StyxToken.DisplayName: Жетон Стикс
 CongregatingPixie.DisplayName: Скапливающаяся фея
 MantisBladeProj.DisplayName: Клешня богомола
 SpiritShot.DisplayName: Эктоплазма эскардуха
-BlowKissHeart.DisplayName: Ложное сержце
+BlowKissHeart.DisplayName: Ложное сердце
 OmmatophoreStaffProj.DisplayName: Посох омматофора
 SpiritShotFriendly.DisplayName: Эктоплазма омматофора
+BlenderCounterweight.DisplayName: Блендер
+BlenderCounterweightLoose.DisplayName: Блендер
+ChipmunkAcorn.DisplayName: Жёлудь
+// ApprenticeApparition.DisplayName: Apprentice Apparition
+// TrojanShockwave.DisplayName: Trojan Shockwave
+// GolemShockwave.DisplayName: Golem Shockwave
+// TrojanEmber.DisplayName: Trojan Ember
+// SparkthrowerEmber.DisplayName: Sparkthrower Ember
+// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+// CoinProjectile.DisplayName: Coin
+// RocksongHeld.DisplayName: Rocksong Held
+// RocksongProj.DisplayName: Pebble
+// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RockSlam.DisplayName: Rock Slam
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
-// DeckhandExplosion.DisplayName: Deckhand Explosion
 // Parachute.DisplayName: Parachute
 // PirateExplosion.DisplayName: Pirate Explosion
-// LaunchedNPC.DisplayName: Launched N P C
+// LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
-// DutchmanAnchor.DisplayName: Dutchman Anchor

@@ -46,12 +46,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ThrowState => ref Projectile.ai[2]; // 0 : holding, 1 : flying, 2 : impaled
         public override void SendExtraAI(BinaryWriter writer)
         {
-
+            writer.Write(Projectile.hide);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-
+            Projectile.hide = reader.ReadBoolean();
         }
         public static int ExplosionDelay => 30;
         public override bool PreAI()

@@ -297,7 +297,6 @@
 // FlamingJack.DisplayName: Flaming Jack
 // FragmentRitual.DisplayName: Lunar Ritual
 // FriendHeart.DisplayName: Friend Heart
-// FrostFireball.DisplayName: Frostfireball
 // FrostfireballHostile.DisplayName: Frostfireball
 // FuseBomb.DisplayName: Fuse Bomb
 // FusedExplosion.DisplayName: Sun Blast
@@ -1004,9 +1003,20 @@
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
-// DeckhandExplosion.DisplayName: Deckhand Explosion
+// ApprenticeApparition.DisplayName: Apprentice Apparition
+// TrojanShockwave.DisplayName: Trojan Shockwave
+// GolemShockwave.DisplayName: Golem Shockwave
+// TrojanEmber.DisplayName: Trojan Ember
+// SparkthrowerEmber.DisplayName: Sparkthrower Ember
+// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+// CoinProjectile.DisplayName: Coin
+// RocksongHeld.DisplayName: Rocksong Held
+// RocksongProj.DisplayName: Pebble
+// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RockSlam.DisplayName: Rock Slam
 // Parachute.DisplayName: Parachute
 // PirateExplosion.DisplayName: Pirate Explosion
-// LaunchedNPC.DisplayName: Launched N P C
+// LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
-// DutchmanAnchor.DisplayName: Dutchman Anchor

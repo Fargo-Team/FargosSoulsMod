@@ -1,24 +1,23 @@
 Squirrel:
 	'''
-	Hold UP while grounded to charge up your jump
+	Gain charge over time while grounded that increases jump height, lose charge while airborne
 	Increased speed after running in the same direction for 3 seconds
 	'''
 BrambleBattlemage:
 	'''
+	Your attacks are accompanied by magic leaves, consuming mana and dealing magic damage, once per second
 	Gain mana when you hit enemies with a melee weapon swing
-	Your broadsword swings also fire magic leaves, consuming mana and dealing magic damage, once per second
 	Your other mana regeneration is reduced, but increases the closer you are to enemies
 	Halved mana potion effect
 	'''
 Nekomi:
 	'''
-	7% increased damage and critical strike chance for your current weapon class
 	Increase max number of minions by 1
 	Increases Sparkling Adoration graze radius
-	Graze attacks to temporarily charge energy
-	Increases life regeneration when damaged at the cost of some energy
-	Double tap {0} to release energy as life-draining hearts
-	Wield a demon axe of love and justice when fully charged, becomes stronger in hardmode
+	Graze attacks to charge Nekomi Energy
+	Increases life regeneration when damaged at the cost of some Nekomi Energy
+	Double tap {0} to expend Nekomi Energy for healing
+	Wield a demon axe of love and justice when fully charged
 	'''
 Gaia:
 	'''
@@ -49,9 +48,9 @@ EridanusOn:
 Styx:
 	'''
 	20% increased damage for your current weapon class
-	Attack enemies to charge Styx Energy
-	Taking damage consumes some Styx Energy
-	Double tap {0} to release Styx Energy as homing scythes
+	Attack enemies or graze attacks to charge Styx Energy
+	Increases damage reduction when damaged at the cost of some Styx Energy
+	Double tap {0} to expend Styx Energy for healing
 	Brandish a blade of infernal magic when fully charged
 	'''
 Mutant:

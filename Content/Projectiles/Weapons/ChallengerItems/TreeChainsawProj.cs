@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 {
                     var dir = player.MountedCenter.DirectionTo(npc.Center);
                     Extension = MathHelper.Lerp(Extension, 1f, 0.1f);
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, dir, MathHelper.Lerp(0.05f, 1f, LumUtils.Saturate(StuckTimer / 45f)));
+                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, dir, MathHelper.Lerp(0.05f, 1f, MathHelper.Clamp(StuckTimer / 45f, 0, 1)));
 
                     StuckTimer++;
 

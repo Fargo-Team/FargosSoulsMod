@@ -48,14 +48,15 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     float noiseMesh3 = tex2D(diagonalNoise, frac(noiseUV * 1.57 + vec3 * adjustedTime)).g;
     float textureMesh = noiseMesh1 * 0.3 + noiseMesh2 * 0.3 + noiseMesh3 * 0.3;
     
-    float opacity = 0.2 * opacityAmp;
-  
+    float opacity = 0.10 * opacityAmp;
+   
+    
     // Thresholds
     bool border = worldDistance > radius && opacity > 0;
     float colorMult = 1;
     if (border)
     {
-        colorMult = InverseLerp(radius * 2.5, radius, worldDistance);
+        colorMult = InverseLerp(radius * 7.5, radius, worldDistance);
     }
     else
     {

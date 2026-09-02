@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             Player target = Main.player[npc.target];
             if (Math.Abs(npc.Center.X - target.Center.X) <= 16 * 40 && Math.Abs(npc.Center.Y - target.Center.Y) <= 16 * 10)
             {
-                if (npc.HasPlayerTarget && target.Alive() && target.direction == Math.Sign(npc.Center.X - target.Center.X) && npc.spriteDirection == -target.direction && npc.Distance(target.Center) >= 16 * 3)
+                if (npc.HasPlayerTarget && target.Alive() && npc.Distance(target.Center) >= 240)
                 {
                     if (!swap)
                     {

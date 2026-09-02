@@ -80,12 +80,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                                     Main.npc[bat].scale *= 0.9f;
                                     Main.npc[bat].ShowNameOnHover = false;
                                     Main.npc[bat].GetGlobalNPC<IlluminantBat>().IsFakeBat = true;
+                                    Main.npc[bat].netUpdate = true;
                                 }
                                 else
                                 {
                                     Main.npc[bat].FargoSouls().CanHordeSplit = false;
                                     Main.npc[bat].life = npc.life;
                                     Main.npc[bat].velocity = npc.velocity;
+                                    Main.npc[bat].netUpdate = true;
                                 }
                             }
                         }
@@ -124,8 +126,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 }
                 npc.position -= npc.velocity * 0.3f;
             }
-            else if (npc.GetLifePercent() <= 0.5f && npc.FargoSouls().CanHordeSplit && NPC.CountNPCS(NPCID.IlluminantBat) < 10)
+            else if (State != 1 && npc.GetLifePercent() <= 0.5f && npc.FargoSouls().CanHordeSplit && NPC.CountNPCS(NPCID.IlluminantBat) < 10)
+            {
                 State = 1;
+                npc.netUpdate = true;
+            }
+
+            if (IsFakeBat && npc.life == 0)
+            {
+                npc.checkDead();
+            }
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
@@ -134,6 +144,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
             {
                 npc.life = 0;
                 npc.checkDead();
+                npc.netUpdate = true;
             }
         }
 

@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Achievements.Obtainment
 
         public override IEnumerable<Position> GetModdedConstraints()
         {
-            yield return new Before(ModContent.GetInstance<ChampionsAchievement>());
+            yield return new Before(ModContent.GetInstance<EridanusAchievement>());
         }
 
         public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");

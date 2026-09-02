@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 3;
+            Item.defense = 2;
         }
 
         public override void UpdateEquip(Player player)
@@ -62,20 +62,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             float jumpFrac = (float)modPlayer.SquirrelJumpTimer / maxJumpTime;
             if (player.velocity.Y == 0)
             {
-                if (player.controlUp)
-                {
-                    if (modPlayer.SquirrelJumpTimer < maxJumpTime)
-                        modPlayer.SquirrelJumpTimer++;
-                    else
-                        modPlayer.SquirrelJumpTimer = maxJumpTime;
-                }
+                if (modPlayer.SquirrelJumpTimer < maxJumpTime)
+                    modPlayer.SquirrelJumpTimer++;
                 else
-                {
-                    if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 6;
-                    else
-                        modPlayer.SquirrelJumpTimer = 0;
-                }
+                    modPlayer.SquirrelJumpTimer = maxJumpTime;
 
                 if (player.controlJump && player.releaseJump)
                 {
@@ -89,16 +79,33 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                             float speed = Main.rand.NextFloat(4, 12);
                             Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                             Vector2 pos = player.Bottom;
-                            Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                            Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 90, 0.4f, 0.98f);
                             p.Spawn();
                         }
                     }
                 }
             }
+            else
+            {
+                if (player.controlUp)
+                {
+                    if (modPlayer.SquirrelJumpTimer > 0)
+                        modPlayer.SquirrelJumpTimer -= 1;
+                    else
+                        modPlayer.SquirrelJumpTimer = 0;
+                }
+                else
+                {
+                    if (modPlayer.SquirrelJumpTimer > 0)
+                        modPlayer.SquirrelJumpTimer -= 2;
+                    else
+                        modPlayer.SquirrelJumpTimer = 0;
+                }
+            }
             // value is depleted in LandingEffects
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SquirrelJumpCharge", FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelGreaves").Value, Color.Brown,
-                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => player.velocity.Y == 0, displayAtFull: true);
+                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => true, displayAtFull: true);
 
             player.jumpSpeedBoost += jumpFrac * (!player.controlDown ? 5f : 2.5f);
 
@@ -119,7 +126,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             }
             if (modPlayer.SquirrelRunTimer == 60 * 3)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.Fizzle, player.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.Fizzle with { Volume = 0.4f }, player.Center);
                 for (int i = 0; i < 4; i++)
                 {
                     Particle p = new SparkParticle(player.Bottom, -player.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(1f, 2f), Color.OrangeRed, 0.5f, 60);
@@ -139,8 +146,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<Planks>(20)
-                .AddRecipeGroup(RecipeGroupID.IronBar, 10)
+                .AddIngredient<Planks>(10)
+                .AddRecipeGroup(RecipeGroupID.IronBar, 3)
                 .AddTile(TileID.Anvils)
 
                 .Register();

@@ -51,6 +51,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return Main.npc[npcIndex].TypeAlive<DeviBoss>();
             }
         }
+        public override bool? CanHitNPC(NPC target)
+        {
+            return false;
+        }
         public override bool CanHitPlayer(Player target)
         {
             if (Projectile.timeLeft <= ExplosionTime)

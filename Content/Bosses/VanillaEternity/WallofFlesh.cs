@@ -22,7 +22,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Color = Microsoft.Xna.Framework.Color;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -189,17 +188,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         DidGrowl = true;
                         if (!Main.dedServ)
                         {
-                            SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck,
+                            SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck with { PauseBehavior = PauseBehavior.PauseWithGame },
                                 npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
                             SetAnimationFrame(npc, (int)FrameType.ToFlesh);
                         }
                         ResistDamage = false;
                     }
 
-                    for (int i = 0; i < 2; i++)
+                    for (int i = 0; i < 6; i++)
                     {
                         int type = !UseCorruptAttack ? 75 : 170; //corruption dust, then crimson dust
-                        Color color = !UseCorruptAttack ? new(96, 248, 2) : Color.Gold;
+                        Color color = !UseCorruptAttack ? Color.GreenYellow : Color.Goldenrod;
                         int speed = !UseCorruptAttack ? 10 : 8;
                         float scale = !UseCorruptAttack ? 6f : 4f;
                         float speedModifier = !UseCorruptAttack ? 12f : 5f;
@@ -212,7 +211,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Main.dust[d].velocity *= speedModifier;
                         Main.dust[d].noGravity = true;
                         */
-                        Particle p = new ExpandingBloomParticle(npc.Center + 32f * direction + vel * 50, -vel / 2, color, startScale: Vector2.Zero, endScale: Vector2.One * scale, lifetime: 25);
+                        Particle p = new SmokeCloudParticle(npc.Center + 32f * direction + vel * 50, -vel, color, 25, 0.1f, 1.105f);
                         p.Velocity *= 2f;
                         p.Spawn();
                     }
@@ -295,7 +294,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (!Main.dedServ)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech,
+                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech with { PauseBehavior = PauseBehavior.PauseWithGame },
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
@@ -353,7 +352,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (!Main.dedServ)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech,
+                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech with { PauseBehavior = PauseBehavior.PauseWithGame },
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
@@ -383,7 +382,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (!Main.dedServ)
                     {
-                        SoundEngine.PlaySound(FargosSoundRegistry.WoFGrowl with { Volume = 1.5f },
+                        SoundEngine.PlaySound(FargosSoundRegistry.WoFGrowl with { PauseBehavior = PauseBehavior.PauseWithGame },
                             npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                         if (Main.LocalPlayer.active)
@@ -790,7 +789,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (t != -1)
                         {
                             if (npc.Distance(Main.player[t].Center) < 3000)
-                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph, Main.player[t].Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph with { Volume = 0.5f, PauseBehavior = PauseBehavior.PauseWithGame }, Main.player[t].Center);
                             ai_State = -2f;
                             npc.ai[3] = (npc.Center - Main.player[t].Center).ToRotation();
                             if (npc.realLife != -1 && Main.npc[npc.realLife].velocity.X > 0)
@@ -969,7 +968,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 desiredPos = eye.Center - dir.RotatedBy(MathHelper.PiOver2 * 0.35f * MathF.Sin(MathF.Tau * (timer + 70 * factor) / 137)) * (200 + 80 * MathF.Sin(MathF.Tau * (timer + 30 * factor) / 97));
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1f, 1f);
 
-                    float desiredai0 = LumUtils.InverseLerp(Main.wofDrawAreaTop, Main.wofDrawAreaBottom, eye.Center.Y + factor * 50);
+                    float desiredai0 = Utils.GetLerpValue(Main.wofDrawAreaTop, Main.wofDrawAreaBottom, eye.Center.Y + factor * 50, true);
                     npc.ai[0] = MathHelper.Lerp(npc.ai[0], desiredai0, 0.025f);
                 }
 

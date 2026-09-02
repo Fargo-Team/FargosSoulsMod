@@ -78,6 +78,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         public override bool SafePreAI(NPC npc)
         {
             NormalAI = false;
+            if (DD2Event.Ongoing && DD2Event.OngoingDifficulty == 1 && npc.type == NPCID.DD2DarkMageT1)
+            {
+                if (Main.player.Any(x => x.Alive() && x.Distance(npc.Center) < 4000)) // any alive players near?
+                    EModeDD2Event.BetsyBlockSpawn = true;
+                else
+                    EModeDD2Event.BetsyBlockSpawn = false;
+            }
             EModeGlobalNPC.mageBoss = npc.whoAmI;
 
             if (!npc.HasValidTarget || !npc.HasPlayerTarget)

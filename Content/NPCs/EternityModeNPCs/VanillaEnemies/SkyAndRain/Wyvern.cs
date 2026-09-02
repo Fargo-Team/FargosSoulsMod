@@ -273,7 +273,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     }
                 }
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, (npc.rotation + MathHelper.PiOver2).ToRotationVector2(), ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, Main.myPlayer, ai2: 1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, (npc.rotation + MathHelper.PiOver2).ToRotationVector2(), ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, Main.myPlayer, ai2: head.whoAmI);
             }
 
             return true;

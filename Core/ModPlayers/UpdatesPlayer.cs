@@ -12,13 +12,11 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -94,10 +92,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 RustedOxygenTank.PassiveEffect(Player);
             }
-
-            if (GoldShell)
-                GoldUpdate();
-            else Player.IncrementCooldownTowards<GoldKeyEffect>(-1, 0);
 
             //horizontal dash
             if (MonkDashing > 0)
@@ -195,6 +189,30 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
                     Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
             }
+
+            UpdateStrongestDamageClass();
+        }
+
+        public void UpdateStrongestDamageClass()
+        {
+            float Base = 100f;
+            DamageClass damageClass = DamageClass.Generic;
+
+            if (Player.GetTotalDamage(DamageClass.Melee).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Melee;
+
+            if (Player.GetTotalDamage(DamageClass.Ranged).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Ranged;
+
+            if (Player.GetTotalDamage(DamageClass.Magic).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Magic;
+
+            if (Player.GetTotalDamage(DamageClass.Summon).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Summon;
+
+            // TODO do we want to check the vanilla subclasses?
+
+            StrongestClass = damageClass;
         }
 
         public override void PostUpdateBuffs()
@@ -241,6 +259,28 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Player.GetCooldown<SpectreEffect>() > 0)
                 SpectreEffect.GhostUpdate(Player);
+
+            if (!Player.HasEffect<FossilEffect>())
+            {
+                FossilQuickswap = false;
+            }
+            if (!Player.HasEffect<SpectreEffect>())
+            {
+                SpectreQuickswap = false;
+            }
+            if (!Player.HasEffect<GoldEffect>())
+            {
+                GoldQuickswap = false;
+            }
+            if (!Player.HasEffect<StardustEffect>())
+            {
+                StardustQuickswap = false;
+            }
+            if (!Player.HasEffect<GuttedHeartEffect>())
+            {
+                GuttedQuickswap = false;
+            }
+
 
             if (DeerSinew)
             {
@@ -301,7 +341,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MutantAntibodies && Player.wet)
             {
                 Player.wingTime = Player.wingTimeMax;
-                Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
+                Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), FargoSoulsUtil.SecondsToFrames(30));
             }
 
             if (!GaiaSet)
@@ -362,7 +402,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             else
             {
-                Player.IncrementCooldownTowards<SpecialDashEffect>(1, LumUtils.SecondsToFrames(7));
+                Player.IncrementCooldownTowards<SpecialDashEffect>(1, FargoSoulsUtil.SecondsToFrames(7));
             }
             OnLandingEffects();
 
@@ -522,9 +562,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.lifeRegen < 0)
             {
                 LeadEffect.ProcessLeadEffectLifeRegen(Player);
-
-                if (GoldShell)
-                    Player.lifeRegen = 0;
             }
 
             //placed here so it runs after our modded dots
@@ -865,8 +902,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance -= 0.3f;
                 AttackSpeed -= 0.1f;
             }
-
-            ManageLifeReduction();
 
             if (Eternity)
                 Player.statManaMax2 = 999;

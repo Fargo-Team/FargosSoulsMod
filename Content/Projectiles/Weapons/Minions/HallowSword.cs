@@ -1,13 +1,12 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -46,7 +45,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public ref float ReflectingTimer => ref Projectile.ai[1];
         public ref float SlashDist => ref Projectile.ai[2];
         public float SlashPosRot = -1;
+        public float vel;
         const int reflectTime = 40;
+        public int storedTarget = -1;
 
         public float AfterimageRotStart;
         public float AfterimageRotEnd;
@@ -133,14 +134,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 ReflectingTimer--;
                 return;
             }
-            else player.IncrementCooldownTowards<AncientHallowMinion>(-1, 0);
-
-            CooldownBarManager.Activate("AncientHallowReflect", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientHallowEnchant").Value, Color.Silver, () => player.GetCooldown<AncientHallowMinion>() / cooldown, true, activeFunction: player.HasEffect<AncientHallowMinion>);
 
             //todo: add semi-line of sight checks like prisma has
-            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));
+            NPC target = storedTarget > -1 ? Main.npc[storedTarget] : FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));
             if (target != null && target.Alive()) //attacking
             {
+                storedTarget = target.whoAmI;
                 if (AttackTimer == 0 && SlashPosRot == -1)
                     SetSlashValues();
 
@@ -151,10 +150,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (AttackTimer < 90) //readying
                 {
+                    
                     //Vector2 yFloat = Vector2.UnitY * (Math.Abs(AttackTimer - 90) / 2);
                     SlashDist += MathHelper.Lerp(3, 0, AttackTimer / 90f);
-                    Movement(pos, visualCenter);
-                    Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.Center.AngleTo(target.Center) + MathHelper.PiOver2, 0.1f);
+                    float spd = 0.1f;
+                    Movement(pos, visualCenter, spd);
+                    Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.Center.AngleTo(target.Center) + MathHelper.PiOver2, spd);
                 }
                 else if (AttackTimer <= 100) //slashing
                 {
@@ -171,19 +172,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     }
 
                     //move between 2 points over 10 frames
+                    Vector2 a = Projectile.Center;
                     Projectile.Center = Vector2.SmoothStep(pos, goal, (AttackTimer - 90) / 10) - visualOffset;
+                    vel = (Projectile.Center - a).Length();
+                    Projectile.rotation = (-rot).ToRotation() + MathHelper.PiOver2;
                 }
                 else if (AttackTimer < 120) //aftermath period
                 {
-                    Projectile.velocity = Vector2.Zero;
+                    float progress = (AttackTimer - 100) / 20;
+                    Projectile.velocity = (Projectile.rotation + MathHelper.PiOver2).ToRotationVector2() * vel * 1f * MathF.Sin(MathF.PI * progress) * MathF.Pow(1f - progress, 1f);
                 }
                 else //reset
                 {
                     SetSlashValues();
+                    storedTarget = -1;
                 }
             }
             else //idle
             {
+                storedTarget = -1;
                 //todo: real idle behavior
                 Movement(player.MountedCenter - Vector2.UnitY * 100, visualCenter);
                 AttackTimer = 0;
@@ -201,7 +208,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.netUpdate = true;
         }
 
-        public void Movement(Vector2 loc, Vector2 pos)
+        public void Movement(Vector2 loc, Vector2 pos, float spd = 0.1f)
         {
             /*float speed = MathHelper.Lerp(0.5f, 2f, MathHelper.Lerp(0, 1, Math.Min(Projectile.Distance(loc), 100f) / 100f));
             float accel = 0.7f * speed;
@@ -216,7 +223,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 if (vel.Length() < 1f)
                     Projectile.velocity = vel; //snap to position
-                else Projectile.velocity = vel * 0.1f;
+                else Projectile.velocity = vel * spd;
             }
         }
 

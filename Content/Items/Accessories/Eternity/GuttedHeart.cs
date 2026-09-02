@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -27,46 +28,41 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.value = Item.sellPrice(0, 2);
         }
 
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.statLifeMax2 += player.statLifeMax / 10;
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
             player.AddEffect<GuttedHeartEffect>(Item);
+
         }
     }
     public class GuttedHeartEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<PureHeartHeader>();
         public override int ToggleItemType => ModContent.ItemType<GuttedHeart>();
-        public static bool HasBarrier(Player player) => player.HasEffect<GuttedHeartEffect>() && !player.FargoSouls().noDodge && player.FargoSouls().GuttedHeartCD <= 0;
+
+        private void ResetGutted(Player player)
+        {
+            player.FargoSouls().GuttedQuickswap = true;
+            player.AddBuff(ModContent.BuffType<GuttedHeartCDBuff>(), 10 * 60);
+        }
         public override void PostUpdateEquips(Player player)
         {
-            Player Player = player;
-            if (Player.whoAmI != Main.myPlayer)
-                return;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.noDodge)
-                return;
-            modPlayer.GuttedHeartCD--;
-
-            if (!modPlayer.SoulofTheMaster)
+            if (!player.FargoSouls().GuttedQuickswap)
             {
-                Vector2 pos = player.Center + Main.rand.NextVector2Circular(16 * 18, 16 * 18);
-                Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
-                if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
+                if (player.HasBuff<GuttedHeartCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<GuttedHeartCDBuff>())] < 10 * 60))
                 {
-                    pos = tilePos.ToWorldCoordinates();
-                    if (pos.Distance(player.Center) < 16 * 30)
-                    {
-                        modPlayer.GuttedHeartCD -= 1;
-                    }
+                    ResetGutted(player);
+                }
+                else
+                {
+                    ResetGutted(player);
                 }
             }
-
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("GuttedHeartCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "GuttedHeart").Value, Color.Red,
-                () => 1f - (float)Main.LocalPlayer.FargoSouls().GuttedHeartCD / (60 * 60f), activeFunction: player.HasEffect<GuttedHeartEffect>, displayAtFull: false);
+            base.PostUpdateEquips(player);
         }
+        public static bool HasBarrier(Player player) => player.HasEffect<GuttedHeartEffect>() && !player.FargoSouls().noDodge && !player.HasBuff(ModContent.BuffType<GuttedHeartCDBuff>());
         public override void ModifyHitByProjectile(Player player, Projectile projectile, ref Player.HurtModifiers modifiers)
         {
             var modPlayer = player.FargoSouls();
@@ -76,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 projectile.FargoSouls().canHurt = false; //so ml projs, etc. splash damage wont hurt
 
                 int cd = 60 * 60;
-                modPlayer.GuttedHeartCD = cd;
+                player.AddBuff(ModContent.BuffType<GuttedHeartCDBuff>(), cd);
                 modifiers.Null();
                 modifiers.DisableSound();
 

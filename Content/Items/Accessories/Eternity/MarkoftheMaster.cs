@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.GetDamage(DamageClass.Generic) += 0.08f;
             player.GetCritChance(DamageClass.Generic) += 8;
             fargoPlayer.HeartofTheMaster = true;
-            player.endurance += 0.04f;
+            player.endurance += 0.05f;
 
             //pumpking's cape
             player.AddEffect<PumpkingsCapeEffect>(Item);

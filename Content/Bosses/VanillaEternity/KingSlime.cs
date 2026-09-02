@@ -830,7 +830,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
-                    scale = Vector2.Lerp(explosionScale2, scale, LumUtils.Saturate(MathF.Pow((Timer - explosionTelegraphTime) / 12, 2f)));
+                    scale = Vector2.Lerp(explosionScale2, scale, MathHelper.Clamp(MathF.Pow((Timer - explosionTelegraphTime) / 12, 2f), 0, 1));
                 }
             }
             var drawData = new DrawData(ksTexture, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor /*with { A = 200 }*/, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);

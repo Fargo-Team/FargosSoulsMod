@@ -34,6 +34,7 @@ namespace FargowiltasSouls.Assets.Sounds
         // accessories
         public static readonly SoundStyle ZaWarudo = new(AccessoriesPath + "ZaWarudo");
         public static readonly SoundStyle ChargeSound = new SoundStyle(AccessoriesPath + "ChargeSound") with { Volume = 0.5f };
+        public static readonly SoundStyle SDFPunchHit = new SoundStyle(AccessoriesPath + "SDFPunchHit");
 
         // weapons
         public static readonly SoundStyle DiffractorStart = new(WeaponsPath + "DiffractorStart");
@@ -45,6 +46,10 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle GeminiReti = new(WeaponsPath + "GeminiReti");
         public static readonly SoundStyle LeashSpin = new(WeaponsPath + "LeashSpin");
         public static readonly SoundStyle LeashBreak = new(WeaponsPath + "LeashBreak");
+        public static readonly SoundStyle SlimeSlingingSlash1 = new(WeaponsPath + "SlimeSlingingSlash1");
+        public static readonly SoundStyle SlimeSlingingSlash2 = new(WeaponsPath + "SlimeSlingingSlash2");
+        public static readonly SoundStyle SlimeSlingingSlash3 = new(WeaponsPath + "SlimeSlingingSlash3");
+
 
         // Trojan
         public static readonly SoundStyle TrojanHeadDeath = new(SoundsPath + "Challengers/Trojan/TrojanHeadDeath");
@@ -146,6 +151,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle WoFScreech = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFScreech");
         public static readonly SoundStyle WoFGrowl = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFGrowl");
         public static readonly SoundStyle WoFDeathrayTelegraph = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFDeathrayTelegraph");
+        public static readonly SoundStyle WoFDeathray = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFDeathray");
 
         // Tyrantlion
         public static readonly SoundStyle TyrantPillarCrunch = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantPillarCrunch");
@@ -157,5 +163,7 @@ namespace FargowiltasSouls.Assets.Sounds
 
         // Enemies
         public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
+        public static readonly SoundStyle RavenSwoop = new SoundStyle(SoundsPath + "Enemies/RavenSwoop");
+        public static readonly SoundStyle RumbleShort = new SoundStyle(SoundsPath + "Enemies/RumbleShort");
     }
 }

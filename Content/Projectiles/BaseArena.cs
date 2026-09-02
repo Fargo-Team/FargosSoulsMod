@@ -115,8 +115,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         movement *= difference < speed ? difference : speed;
                         player.position += movement;
 
-                        if (player.FargoSouls().GoldShell)
-                            player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
 
                         if (dustType > 0)
                         {
@@ -181,13 +179,17 @@ namespace FargowiltasSouls.Content.Projectiles
             float modifier = (255f - Projectile.alpha) / 255f;
             float offset = threshold * modifier;
             int max = (int)(300 * modifier);
-            for (int i = 0; i < max; i++)
+            if (dustType > 0)
             {
-                int d = Dust.NewDust(Projectile.Center, 0, 0, dustType, Scale: 4f);
-                Main.dust[d].velocity *= 6f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].position = Projectile.Center + offset * Vector2.UnitX.RotatedByRandom(2 * Math.PI);
+                for (int i = 0; i < max; i++)
+                {
+                    int d = Dust.NewDust(Projectile.Center, 0, 0, dustType, Scale: 4f);
+                    Main.dust[d].velocity *= 6f;
+                    Main.dust[d].noGravity = true;
+                    Main.dust[d].position = Projectile.Center + offset * Vector2.UnitX.RotatedByRandom(2 * Math.PI);
+                }
             }
+            
         }
 
         public override Color? GetAlpha(Color lightColor)

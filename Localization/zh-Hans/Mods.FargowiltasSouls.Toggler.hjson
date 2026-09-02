@@ -1,8 +1,8 @@
-// Disable: Disable
-// Enable: Enable
+// Disable: Off
+// Enable: On
 DisableAllAttackEffects: 禁用所有额外攻击效果
 DisableAllMinionEffects: 禁用所有召唤物效果
-// DisableAllExtraJumpEffects: Wings {0} All Extra Jumps
+// DisableAllExtraJumpEffects: Wings Disable All Extra Jumps: {0}
 MinionsDeactivatedEffect: 禁用仆从效果来提高伤害
 // OpenTabs: Open All Tabs
 // CloseTabs: Close All Tabs
@@ -164,6 +164,7 @@ MiningHunt: 狩猎药水效果
 MiningDanger: 危险感药水效果
 MiningSpelunk: 洞穴探险药水效果
 MiningShine: 光芒药水效果
+// MiningArea: Prospector Mining Area
 BuilderEffect: 建筑师模式
 ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: 血肉指虎仇恨

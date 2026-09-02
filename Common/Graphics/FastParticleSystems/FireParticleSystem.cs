@@ -36,11 +36,11 @@ public class FireParticleSystem : FastParticleSystem
             return;
         }
 
-        float scale = LumUtils.InverseLerp(0f, 1f, particle.Time);
-        scale += LumUtils.InverseLerp(4f, 24f, particle.Time) * 0.75f;
+        float scale = Utils.GetLerpValue(0f, 1f, particle.Time, true);
+        scale += Utils.GetLerpValue(4f, 24f, particle.Time, true) * 0.75f;
 
-        float fadeIn = LumUtils.InverseLerp(0f, 5f, particle.Time);
-        float glow = 1f + LumUtils.InverseLerp(18f, 0f, particle.Time) * 0.5f;
+        float fadeIn = Utils.GetLerpValue(0f, 5f, particle.Time, true);
+        float glow = 1f + Utils.GetLerpValue(18f, 0f, particle.Time, true) * 0.5f;
         Color color = particle.Active ? particle.Color * glow * fadeIn : Color.Transparent;
         Vector2SIMD center = Unsafe.As<Vector2, Vector2SIMD>(ref particle.Position);
         Vector2SIMD size = Unsafe.As<Vector2, Vector2SIMD>(ref particle.Size) * scale;
@@ -51,7 +51,7 @@ public class FireParticleSystem : FastParticleSystem
         Vector2SIMD bottomRightPosition = center + Vector2SIMD.Transform(bottomRightOffset * size, particleRotationMatrix);
 
         int lifetimeBoost = particleIndex * 313 % 10;
-        float frameInterpolant = LumUtils.InverseLerp(0f, ParticleLifetime + lifetimeBoost, particle.Time);
+        float frameInterpolant = Utils.GetLerpValue(0f, ParticleLifetime + lifetimeBoost, particle.Time, true);
         int frameIndex = (int)MathHelper.Lerp(9f, 36f, MathF.Pow(frameInterpolant, 0.67f));
         Rectangle frameRectangle = texture.Value.Frame(6, 6, frameIndex % 6, frameIndex / 6);
         Vector2 inverseTextureArea = Vector2.One / texture.Value.Size();

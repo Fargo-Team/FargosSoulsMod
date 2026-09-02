@@ -1,3 +1,5 @@
+using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
@@ -15,6 +17,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
@@ -33,7 +36,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -142,6 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RainNimbus] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.FrostBeam] = true;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DeerclopsRangedProjectile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RockGolemRock] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.SaucerDeathray] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.SaucerLaser] = true;
@@ -470,13 +473,18 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
-                case ProjectileID.DeerclopsRangedProjectile:
+                case ProjectileID.Fireball:
                     {
-                        if (projectile.light < 1f && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deerBoss, NPCID.Deerclops))
-                            projectile.light = 1f;
+                        if (source is EntitySource_Parent fireballParent && fireballParent.Entity is NPC fireballNPC && fireballNPC.type is NPCID.Golem or NPCID.GolemHead or NPCID.GolemFistLeft or NPCID.GolemFistRight or NPCID.GolemHeadFree)
+                        {
+                            if (fireballNPC.type != NPCID.GolemHeadFree)
+                                Projectile.NewProjectile(Projectile.InheritSource(projectile), projectile.Center, projectile.velocity, ModContent.ProjectileType<GolemFireball>(), projectile.damage, projectile.knockBack, projectile.owner);
+                        }
+                            
+                        projectile.Kill();
+                        return;
                     }
                     break;
-
                 case ProjectileID.DeerclopsIceSpike: //note to future self: these are all mp compatible apparently?
                     if (sourceProj is Projectile && sourceProj.type == projectile.type == sourceProj.Eternity().altBehaviour)
                     {
@@ -973,6 +981,16 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
+                case ProjectileID.DeerclopsRangedProjectile:
+                    {
+                        if (projectile.GetSourceNPC() is NPC n && (n.type == NPCID.Deerclops || n.type == NPCID.IceGolem))
+                        {
+                            Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Frost);
+                            d.noGravity = true;
+                        }
+                    }
+                    break;
+
                 case ProjectileID.DeerclopsIceSpike:
                     if (altBehaviour)
                     {
@@ -1180,18 +1198,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         if (!firstTickAICheckDone)
                         {
-                            if (WorldSavingSystem.MasochistModeReal)
-                            {
-                                // only run alt behavior (accelerating) if too close to player
-                                if (NPC.FindFirstNPC(NPCID.GolemHeadFree) is int id && id.IsWithinBounds(Main.maxNPCs) && Main.npc[id].TypeAlive(NPCID.GolemHeadFree) && Main.npc[id].HasPlayerTarget)
-                                {
-                                    NPC golemHead = Main.npc[id];
-                                    if (golemHead.Distance(Main.player[golemHead.target].Center) > 350)
-                                        break;
-                                }
-                                else
-                                    break;
-                            }
                             altBehaviour = true;
                             projectile.velocity = projectile.velocity.SafeNormalize(Vector2.UnitY);
                             projectile.timeLeft = 180 * projectile.MaxUpdates;
@@ -1365,6 +1371,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.PhantasmalEye:
                     if (NonSwarmFight(projectile, NPCID.MoonLordHand, NPCID.MoonLordHead, NPCID.MoonLordFreeEye))
                     {
+                        MoonLordTrail(projectile);
                         if (projectile.ai[0] == 2 && counter > 60) //diving down and homing
                             projectile.velocity.Y = 9;
                         else
@@ -1377,6 +1384,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         else if (projectile.velocity.X < -cap)
                             projectile.velocity.X = -cap;
                     }
+                    break;
+                case ProjectileID.PhantasmalBolt:
+                    MoonLordTrail(projectile);
                     break;
 
                 case ProjectileID.PhantasmalSphere:
@@ -1409,6 +1419,8 @@ namespace FargowiltasSouls.Content.Projectiles
                             {
                                 projectile.velocity = projectile.velocity.ClampLength(0, 9);
                             }
+
+                            MoonLordTrail(projectile, 50);
                         }
                     }
                     break;
@@ -1526,6 +1538,13 @@ namespace FargowiltasSouls.Content.Projectiles
                 if (!Collision.SolidCollision(nextPos, projectile.width, projectile.height))
                     projectile.position = nextPos;
             }*/
+        }
+        public static void MoonLordTrail(Projectile projectile, int width = 32)
+        {
+            var metaball = ModContent.GetInstance<MoonLordMetaball>();
+            Vector2 pos = Vector2.Lerp(Main.rand.NextVector2FromRectangle(projectile.Hitbox), projectile.Center, 0.7f);
+            pos += projectile.velocity.SafeNormalize(Vector2.Zero) * projectile.width * 0.5f;
+            metaball.CreateParticle(pos, projectile.velocity / 2 + Main.rand.NextVector2Circular(1, 1) * 0.3f, width, width);
         }
         private int FadeTimer = 0;
         public static HashSet<int> FancySwings => [
@@ -2019,7 +2038,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.InsanityShadowHostile:
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
-                    target.AddBuff(BuffID.Frostburn, 150);
+                    target.AddBuff(BuffID.Frostburn, 180);
                     //target.AddBuff(BuffID.BrokenArmor, 90);
                     if (WorldSavingSystem.MasochistModeReal)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
@@ -2276,7 +2295,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.Cthulunado:
                     target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 5);
                     target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-                    target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
                     break;
 
                 case ProjectileID.FlamingScythe:
@@ -2443,10 +2461,27 @@ namespace FargowiltasSouls.Content.Projectiles
                     return false;
 
                 case ProjectileID.QueenBeeStinger:
-                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
                     {
-                        FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.Goldenrod, glowRadius: 2f);
-                        return false;
+                        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+                        {
+                            FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.Goldenrod, glowRadius: 2f);
+                            return false;
+                        }
+                    }
+
+                    break;
+
+                case ProjectileID.PhantasmalEye:
+                case ProjectileID.PhantasmalBolt:
+                case ProjectileID.PhantasmalSphere:
+                    { 
+                        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore) && Main.npc[EModeGlobalNPC.moonBoss] is NPC n && n.TryGetGlobalNPC(out MoonLordCore core) && core.RunEmodeAI ||
+                            Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu) && Main.npc[EModeGlobalNPC.eyeBoss] is NPC n2 && n2.TryGetGlobalNPC(out EyeofCthulhu eye) && eye.RunEmodeAI)
+                        {
+                            float radius = projectile.type == ProjectileID.PhantasmalSphere ? 4 : 4;
+                            FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.LimeGreen , glowRadius: radius);
+                            return false;
+                        }
                     }
                     break;
 

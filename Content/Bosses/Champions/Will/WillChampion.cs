@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -362,8 +363,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                                 SoundEngine.PlaySound(SoundID.NPCHit14, NPC.Center);
 
-                                if (WorldSavingSystem.MasochistModeReal && !LumUtils.AnyProjectiles(ModContent.ProjectileType<WillTyphoon>())) // evil
-                                {
+
+                                if (WorldSavingSystem.MasochistModeReal) // evil
+                                {   
+                                    // dont spawn javelins while typhoons are alive
+                                    foreach (var projectile in Main.ActiveProjectiles)
+                                    {
+                                        if (projectile.Alive() && projectile.type == ModContent.ProjectileType<WillTyphoon>())
+                                        {
+                                            return;
+                                        }
+                                    }
                                     SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
 
                                     if (FargoSoulsUtil.HostCheck)

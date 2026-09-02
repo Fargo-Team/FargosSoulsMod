@@ -174,7 +174,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (CanHit == 1 && damageDone > 50)
             {
-                int heal = damageDone / 40;
+                int heal = damageDone / 50;
                 if (player.HasEffect<ShadowForceEffect>())
                 {
                     heal = 20;

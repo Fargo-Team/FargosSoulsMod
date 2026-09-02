@@ -1,10 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Sky;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
@@ -34,6 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<DeviBoss>());
             if (npc != null)
             {
+                Lighting.AddLight(Projectile.Center, Color.White.ToVector3());
                 Projectile.alpha -= 2;
                 if (Projectile.alpha < 0)
                     Projectile.alpha = 0;
@@ -97,9 +100,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Vector2 drawOffset = new Vector2(threshold / (Main.getGoodWorld ? 2 : 1) * Projectile.scale / 2f, 0f).RotatedBy(Projectile.ai[0]);
                 float rotation = 2f * PI / 9f * x;
                 drawOffset = drawOffset.RotatedBy(rotation);
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, rotation + Projectile.ai[0] + (float)Math.PI / 2, origin2, Projectile.scale, SpriteEffects.None, 0);
+                //Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, rotation + Projectile.ai[0] + (float)Math.PI / 2, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
 
+            /*
             Color color = Color.White;
 
             float offset = 300;
@@ -116,7 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             topPos += offset;
             Vector2 pos = new(Projectile.Center.X, topPos);
-            //float timeLerp = LumUtils.Saturate(MathF.Pow(LumUtils.InverseLerp(MaxTime / 2, MaxTime, Projectile.timeLeft), 2));
             float arcAngle = Vector2.UnitY.ToRotation();
             float arcWidth = MathF.PI * 0.04f;
 
@@ -148,8 +151,32 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
+            */
             return false;
+        }
+
+        void DrawLightBeam(SpriteBatch spriteBatch, Vector2 position)
+        {
+            DeviSky sky = (DeviSky)SkyManager.Instance["FargowiltasSouls:DeviSky"];
+            if (!sky.IsLoaded)
+                return;
+
+            Color color = Color.White;
+
+            var texture = sky.Texture_Light.Value;
+            Vector2 origin = texture.Size() * 0.5f;
+
+            spriteBatch.Draw(texture, position, null, color, 0, origin, 1, SpriteEffects.None, 0);
+
+            texture = sky.Texture_Beam.Value;
+            origin = texture.Size() * 0.5f;
+            origin.Y += texture.Height * 0.5f;
+
+            Vector2 endPos = Main.screenPosition + Vector2.UnitX * Main.screenWidth;
+            Vector2 scale = new Vector2(10, Vector2.Distance(position, endPos)) / texture.Size() * 0.5f;
+            float rotation = endPos.DirectionFrom(position).ToRotation();
+
+            spriteBatch.Draw(texture, position, null, color, (Main.LocalPlayer.Center - position).SafeNormalize(Vector2.Zero).ToRotation() + float.Pi, origin, 1, SpriteEffects.None, 0);
         }
 
         public override Color? GetAlpha(Color lightColor)

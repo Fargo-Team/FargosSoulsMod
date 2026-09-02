@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Quests
              *   - arg0: Function which detemines completion
              *   - arg1: Localized description of task (Displayed in UI task panel)
              */
-            if (!FargowiltasSouls.LoadWIP)
+            if (!DeviQuest.ShouldLoad)
                 return;
             SortedQuests = new List<DeviQuest>
         {
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Quests
                 NewQuest("UndeadMiners", TaskSingle("Hunt", NPCID.UndeadMiner, 3), RewardSingle(ItemID.WoodenCrate, 5)),
                 NewQuest("Escarghost", TaskSingle("Collect",ItemType<FrigidGrasp>(), 1), RewardSingle(ItemID.FrozenCrate, 3)),
                 NewQuest("Tyrantlion", TaskSingle("Collect", ItemType<SandsofTime>(), 1), RewardSingle(ItemID.OasisCrate, 3)),
- 
+
                 NewQuest("Wyvern", TaskSingle("Collect", ItemType<WyvernFeather>(), 1), RewardSingle(ItemID.FloatingIslandFishingCrate, 3)),
                 NewQuest("DoctorBones", TaskSingle("Collect", ItemType<CrystalSkull>(), 1), RewardSingle(ItemID.JungleFishingCrate, 3)),
                 NewQuest("RainbowSlime", TaskSingle("Collect", ItemType<ConcentratedRainbowMatter>(), 1), RewardSingle(ItemID.HallowedFishingCrateHard, 3)),

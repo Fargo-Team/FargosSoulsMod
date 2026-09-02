@@ -180,7 +180,7 @@
             if (!ground.HasUnactuatedTile)
                 return;
 
-            float tileSlopeInterpolant = LumUtils.InverseLerp(0f, 16f, idealStepPosition.X % 16f);
+            float tileSlopeInterpolant = Utils.GetLerpValue(0f, 16f, idealStepPosition.X % 16f, true);
             if (ground.IsHalfBlock)
                 idealStepPosition.Y = groundPositionSnapped.Y - 8f;
             else if (ground.Slope == SlopeType.SlopeDownLeft)

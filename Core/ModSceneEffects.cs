@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Core
             int range = 5500;
             Rectangle value = new((int)(npc.position.X + (float)(npc.width / 2)) - range, (int)(npc.position.Y + (float)(npc.height / 2)) - range, range * 2, range * 2);
             Rectangle rectangle = new((int)Main.screenPosition.X, (int)Main.screenPosition.Y, Main.screenWidth, Main.screenHeight);
-            return rectangle.IntersectsWith(value);
+            return rectangle.Intersects(value);
         }
     }
 #pragma warning restore IDE0057

@@ -12,8 +12,6 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -41,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.timeLeft = LumUtils.SecondsToFrames(60);
+            Projectile.timeLeft = FargoSoulsUtil.SecondsToFrames(60);
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) //circular hitbox
@@ -109,6 +107,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
             }
 
+            if (Rocket)
+            {
+                var p = new SmokeCloudParticle(backPos, -Projectile.velocity / 2, Color.WhiteSmoke, 25, 0.25f, 1f);
+                p.Spawn();
+            }
 
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
 
@@ -186,12 +189,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(FargosSoundRegistry.BaronNukeExplosion, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.BaronNukeExplosion with { PauseBehavior = PauseBehavior.PauseWithGame}, Projectile.Center);
             ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
 
-            new ShockwaveParticle(Projectile.Center, 50, 30).Spawn();
+            new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
             /*
             for (int i = 0; i < 200; i++)
             {
@@ -262,11 +265,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int smokeAmt = (int)(50f * intensity);
             for (int i = 0; i < smokeAmt; i++)
             {
-                Vector2 vel = Main.rand.NextVector2Circular(smokeVel, smokeVel);
-                vel *= 4f;
+                Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                vel /= 1.2f;
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
-                offset /= 10;
-                Particle p = new SmokeParticle(center + offset, vel, Color.Gray, smokeDuration, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau));
+                offset /= 30;
+                var p = new SmokeCloudParticle(center + offset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
                 p.Spawn();
             }
         }

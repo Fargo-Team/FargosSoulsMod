@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Common.InverseKinematics
 
             Vector2 jointDirection = owner.Offset.SafeNormalize(Vector2.UnitY);
             Vector2 previousJointDirection = owner.previousJoint.Offset.SafeNormalize(Vector2.UnitY);
-            float penalty = LumUtils.InverseLerp(MaxAngleDifference, MathF.PI, jointDirection.AngleBetween(previousJointDirection)) * 9f;
+            float penalty = Utils.GetLerpValue(MaxAngleDifference, MathF.PI, jointDirection.AngleBetween(previousJointDirection), true) * 9f;
 
             if (double.IsNaN(penalty))
                 return 0f;

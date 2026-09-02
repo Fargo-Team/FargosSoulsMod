@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
         }
         public override void SetDefaults()
         {
-            Projectile.width = Projectile.height = 28;
+            Projectile.width = Projectile.height = 16;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
             Projectile.ignoreWater = true;

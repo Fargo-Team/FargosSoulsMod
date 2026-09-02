@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 1.5f;
-            Item.UseSound = SoundID.Item94 with { Volume = 0.6f, Pitch = 0.5f};
+            Item.UseSound = SoundID.Item94 with { Volume = 0.6f, Pitch = 0.5f };
             Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.autoReuse = true;

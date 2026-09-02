@@ -123,6 +123,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
             Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
+            /*
             for (int num809 = 0; num809 < 2; num809 = num3 + 1)
             {
                 float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
@@ -141,9 +142,10 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
+            */
             //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
             //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
-
+            /*
             const int increment = 100;
             for (int i = 0; i < array3[0]; i += increment)
             {
@@ -154,12 +156,15 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                     offset = 0;
                 if (offset > array3[0])
                     offset = array3[0];
+                
                 int d = Dust.NewDust(Projectile.position + Projectile.velocity * offset,
                     Projectile.width, Projectile.height, DustID.GemAmethyst, 0f, 0f, 0, default, Main.rand.NextFloat(4f, 8f));
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity += Projectile.velocity * 0.5f;
                 Main.dust[d].velocity *= Main.rand.NextFloat(12f, 24f);
+                
             }
+            */
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

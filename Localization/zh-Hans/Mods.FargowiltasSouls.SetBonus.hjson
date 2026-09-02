@@ -1,12 +1,12 @@
 /* Squirrel:
 	'''
-	Hold UP while grounded to charge up your jump
+	Gain charge over time while grounded that increases jump height, lose charge while airborne
 	Increased speed after running in the same direction for 3 seconds
 	''' */
 /* BrambleBattlemage:
 	'''
+	Your attacks are accompanied by magic leaves, consuming mana and dealing magic damage, once per second
 	Gain mana when you hit enemies with a melee weapon swing
-	Your broadsword swings also fire magic leaves, consuming mana and dealing magic damage, once per second
 	Your other mana regeneration is reduced, but increases the closer you are to enemies
 	Halved mana potion effect
 	''' */

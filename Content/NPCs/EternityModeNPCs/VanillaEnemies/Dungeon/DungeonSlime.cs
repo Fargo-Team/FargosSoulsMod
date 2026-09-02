@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             npc.lifeMax *= 3;
         }
 
-        public NPC SpikeBall;
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
             if (FargoSoulsUtil.HostCheck)
@@ -25,9 +24,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     Main.npc[spikeBall].scale = 1;
                     Main.npc[spikeBall].width = Main.npc[spikeBall].height = 22;
                     Main.npc[spikeBall].direction = npc.direction;
-                    Main.npc[spikeBall].GetGlobalNPC<SpikeBall>().DungeonSlime = npc;
+                    Main.npc[spikeBall].GetGlobalNPC<SpikeBall>().DungeonSlime = npc.whoAmI;
                     Main.npc[spikeBall].GetGlobalNPC<SpikeBall>().SpawnedByDungeonSlime = true;
-                    SpikeBall = Main.npc[spikeBall];
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, spikeBall);
                 }

@@ -23,6 +23,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
+
+            Projectile.light = 1;
         }
 
         public override void AI()
@@ -35,10 +37,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Projectile.velocity.Y += Projectile.ai[0];
 
             if (Projectile.frame == 0 || Projectile.frame == 1 || Projectile.frame == 6)
-                Projectile.rotation += 0.34f;
+                Projectile.rotation += 0.34f * Projectile.velocity.X.NonZeroSign();
 
             if (Projectile.frame >= 2 && Projectile.frame <= 5)
-                Projectile.rotation += 0.24f;
+                Projectile.rotation += 0.24f * Projectile.velocity.X.NonZeroSign();
 
             if (--Projectile.ai[1] <= 0 && !Projectile.tileCollide)
             {

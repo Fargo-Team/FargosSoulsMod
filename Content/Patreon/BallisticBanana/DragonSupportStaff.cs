@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
 
             //rare lava fishing drops are lime instead of following normal rules
             //this is pretty weird but its necessary to make it noticeable as a rare drop when using sonar potion
-            //if there are complaints of people not knowing this items tiering, feel free to change this
+            //if there are complaints of people thinking this is post plant, feel free to change this
             Item.rare = ItemRarityID.Lime;
         }
 

@@ -327,7 +327,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     if (treePerch)
                     {
                         Point tree = new((int)npc.Center.X / 16, (int)npc.Center.Y / 16 + 4);
-                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", LumUtils.UniversalBindingFlags);
+                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", FargoSoulsUtil.UniversalBindingFlags);
                         info.Invoke(null, [tree.X, tree.Y]);
                         SoundEngine.PlaySound(SoundID.Grass with { Volume = 0.8f }, npc.Center);
                     }

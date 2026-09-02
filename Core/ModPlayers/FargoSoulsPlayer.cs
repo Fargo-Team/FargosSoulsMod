@@ -23,12 +23,10 @@ using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
@@ -120,6 +118,14 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
+        public int ApprenticeItemUse;
+
+        public bool FossilQuickswap;
+        public bool SpectreQuickswap;
+        public bool GoldQuickswap;
+        public bool StardustQuickswap;
+        public bool GuttedQuickswap;
+
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 
@@ -135,7 +141,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
         public bool ImmuneToDamage =>
             BetsyDashing ||
-            GoldShell ||
             Player.GetCooldown<SpectreEffect>() > 0;
 
         public bool IsStillHoldingInSameDirectionAsMovement
@@ -166,6 +171,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MouseSyncTimer;
 
         public bool SummonCrits;
+
+        public DamageClass StrongestClass = DamageClass.Generic;
+        // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
 
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
@@ -206,6 +214,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     activeSkills.Add(slot.Name);
             }
             tag.Add($"{Mod.Name}.{Player.name}.ActiveSkills", activeSkills);
+
+            tag.Add("SquirrelCharmMode", WoodlandCharmMode);
+
             Toggler.Save();
         }
 
@@ -237,6 +248,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                     break;
                 ActiveSkills[i] = savedSkills[i] == "Empty" ? null : AccessoryEffectLoader.AccessoryEffects.Find(x => x.Name == savedSkills[i]);
             }
+
+            WoodlandCharmMode = tag.ContainsKey("SquirrelCharmMode") ? tag.GetAsInt("SquirrelCharmMode") : 0;
         }
         public override void OnEnterWorld()
         {
@@ -374,7 +387,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             CosmosForce = false;
             FirstStrike = false;
             ShellHide = false;
-            GoldShell = false;
             LavaWet = false;
 
             WoodEnchantDiscount = false;
@@ -395,7 +407,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
-
 
             //            #endregion
 
@@ -419,6 +430,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             UniverseSoulBuffer = false;
             UniverseCore = false;
             AnglerEnchant = false;
+            CaptainEnchant = false;
             TrawlerSoul = false;
             TerrariaSoul = false;
             VoidSoul = false;
@@ -550,7 +562,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             HasJungleRose = false;
             Quicksanding = false;
             HaveCheckedAttackSpeed = false;
-            SquirrelCharm = null;
             OxygenTank = false;
             //IronEnchantShield = false;
             WizardedItem = null;
@@ -679,7 +690,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             freezeLength = 0;
 
             Falling = false;
-            GuttedHeartCD = 60;
             IsDashingTimer = 0;
             GroundPound = 0;
             Player.SetCooldown<NymphPerfumeEffect>(30);
@@ -697,10 +707,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             WizardEnchantActive = false;
             MashCounter = 0;
 
-            MaxLifeReduction = 0;
-            CurrentLifeReduction = 0;
-
             The22Incident = 0;
+
+            DefenselessLostDefense = 0;
+            DefenseRecoveryTimer = 0;
         }
 
 
@@ -717,81 +727,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         internal List<int> prevDyes = null;
-
-        public void ManageLifeReduction()
-        {
-            if (MaxLifeReduction > 100)
-                MaxLifeReduction = 100;
-
-            if (OceanicMaul && LifeReductionUpdateTimer <= 0)
-                LifeReductionUpdateTimer = 1; //trigger life reduction behaviour
-
-            if (LifeReductionUpdateTimer > 0)
-            {
-                const int threshold = 30;
-                if (LifeReductionUpdateTimer++ > threshold)
-                {
-                    LifeReductionUpdateTimer = 1;
-
-                    if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
-                    {
-                        //if (MutantFang) //update faster
-                        //LifeReductionUpdateTimer = threshold - 10;
-
-                        int newLifeReduction = CurrentLifeReduction + 5;
-                        if (newLifeReduction > MaxLifeReduction)
-                            newLifeReduction = MaxLifeReduction;
-                        if (newLifeReduction > Player.statLifeMax2 - 100) //i.e. max life wont go below 100
-                            newLifeReduction = Player.statLifeMax2 - 100;
-
-                        if (CurrentLifeReduction < newLifeReduction)
-                        {
-                            CurrentLifeReduction = newLifeReduction;
-                            CombatText.NewText(Player.Hitbox, Color.DarkRed, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeDown"));
-
-                            if (!Main.dedServ)
-                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f }, Player.Center);
-                            for (int i = 0; i < 12; i++)
-                            {
-                                int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Scale: 2f);
-                                Main.dust[d].velocity *= 2f;
-                            }
-                        }
-                    }
-                    else //after maul wears off, real max life gradually recovers to normal value
-                    {
-                        CurrentLifeReduction -= 5;
-                        if (MaxLifeReduction > CurrentLifeReduction)
-                            MaxLifeReduction = CurrentLifeReduction;
-                        CombatText.NewText(Player.Hitbox, Color.DarkGreen, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeUp"));
-
-                        if (!Main.dedServ)
-                            SoundEngine.PlaySound(SoundID.NPCDeath9 with { Pitch = 0.2f, PitchVariance = 0.4f }, Player.Center);
-                        for (int i = 0; i < 12; i++)
-                        {
-                            Dust d = Dust.NewDustDirect(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Alpha: 150, Scale: 2f);
-                            d.noGravity = true;
-                            d.position += Main.rand.NextVector2Square(-40, 41);
-                            d.velocity = (Player.Center + Player.velocity - d.position) * 0.1f;
-                        }
-                    }
-                }
-            }
-
-            if (CurrentLifeReduction > 0)
-            {
-                if (CurrentLifeReduction > Player.statLifeMax2 - 100) //i.e. max life wont go below 100
-                    CurrentLifeReduction = Player.statLifeMax2 - 100;
-                Player.statLifeMax2 -= CurrentLifeReduction;
-                //if (Player.statLife > Player.statLifeMax2) Player.statLife = Player.statLifeMax2;
-            }
-            else if (!OceanicMaul) //deactivate behaviour
-            {
-                CurrentLifeReduction = 0;
-                MaxLifeReduction = 0;
-                LifeReductionUpdateTimer = 0;
-            }
-        }
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
@@ -1174,14 +1109,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //fullBright = true;
             }
 
-            if (GoldShell && Main.rand.NextBool(30) && drawInfo.shadow == 0f)
-            {
-                int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.TintableDustLighted, 0f, 0f, 254, Color.White, 0.5f);
-                Main.dust[d].velocity *= 0.1f;
-                Main.dust[d].velocity.Y -= 0.2f;
-                drawInfo.DustCache.Add(d);
-            }
-
             if (LavaWet)
             {
                 if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
@@ -1308,7 +1235,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.hurtCooldowns[1] = 180;
                     string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.Revived");
                     Main.NewText(text, Color.LimeGreen);
-                    Player.AddBuff(ModContent.BuffType<MutantRebirthBuff>(), LumUtils.SecondsToFrames(120f));
+                    Player.AddBuff(ModContent.BuffType<MutantRebirthBuff>(), FargoSoulsUtil.SecondsToFrames(120));
                     retVal = false;
                 }
 
@@ -1640,8 +1567,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
-                    if (!GoldShell || (layer.FullName != "FargowiltasSouls/GoldShellDrawLayer" && Player.GetCooldown<GoldKeyEffect>() > 30))
-                        layer.Hide();
+                    layer.Hide();
                 }
             }
             else if (SpecialDash)
@@ -1689,10 +1615,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             //        }
             //    }
             //}
-            if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem) && drawInfo.drawPlayer.ItemAnimationActive)
+            if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
             {
-
-                Terraria.DataStructures.PlayerDrawLayers.HeldItem.Hide();
+                PlayerDrawLayers.HeldItem.Hide();
             }
         }
 
@@ -1738,7 +1663,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     float mult = Player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
                     healValue = (int)(healValue * mult);
                 }
-
                 else
                     healValue = 0;
             }

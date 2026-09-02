@@ -313,7 +313,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (GetCD(entity) > 0 || (GetCap(entity)) >= 10|| (entity is Projectile falling && SoulsProjectileSets.FallingTileProjectile[falling.type])) // I'm falling
+            if (GetCD(entity) > 0 || (GetCap(entity)) >= 10 || (entity is Projectile falling && SoulsProjectileSets.FallingTileProjectile[falling.type])) // I'm falling
                 return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
 
             Tile tile = Main.tile[i, j];
@@ -359,7 +359,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     SetCD(entity, 10);
-                    IncrementCap(entity,1);
+                    IncrementCap(entity, 1);
 
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.height = 100;
             NPC.damage = 130;
             NPC.defense = 50;
-            NPC.lifeMax = 150000;
+            NPC.lifeMax = 100000;
             NPC.HitSound = SoundID.NPCHit7;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;

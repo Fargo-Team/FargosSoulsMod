@@ -297,7 +297,6 @@ FishronRitual2.DisplayName: 海洋仪式
 FlamingJack.DisplayName: 烈焰杰克南瓜
 FragmentRitual.DisplayName: 月亮仪式
 FriendHeart.DisplayName: 友善爱心
-FrostFireball.DisplayName: 霜火球
 FrostfireballHostile.DisplayName: 霜火球
 FuseBomb.DisplayName: 导火线炸弹
 FusedExplosion.DisplayName: 导火线爆炸
@@ -1004,9 +1003,20 @@ EmpressRitual.DisplayName: 女皇结界
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
-// DeckhandExplosion.DisplayName: Deckhand Explosion
+// ApprenticeApparition.DisplayName: Apprentice Apparition
+// TrojanShockwave.DisplayName: Trojan Shockwave
+// GolemShockwave.DisplayName: Golem Shockwave
+// TrojanEmber.DisplayName: Trojan Ember
+// SparkthrowerEmber.DisplayName: Sparkthrower Ember
+// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+// CoinProjectile.DisplayName: Coin
+// RocksongHeld.DisplayName: Rocksong Held
+// RocksongProj.DisplayName: Pebble
+// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RockSlam.DisplayName: Rock Slam
 // Parachute.DisplayName: Parachute
 // PirateExplosion.DisplayName: Pirate Explosion
-// LaunchedNPC.DisplayName: Launched N P C
+// LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
-// DutchmanAnchor.DisplayName: Dutchman Anchor

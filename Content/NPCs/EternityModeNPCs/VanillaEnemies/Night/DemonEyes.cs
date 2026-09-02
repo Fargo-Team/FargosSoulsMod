@@ -61,11 +61,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             base.AI(npc);
             if (npc.HasPlayerTarget)
                 AttackTimer++;
-            if (AttackTimer == 360) //warning flash
+                
+            if (AttackTimer == 8 * 60) //warning flash
             {
                 if (!Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0))
                 {
-                    AttackTimer = Main.rand.Next(0, 120);
+                    AttackTimer = Main.rand.Next(0, 3 * 60);
                 }
                 else
                 {
@@ -74,7 +75,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                 npc.netUpdate = true;
                 NetSync(npc);
             }
-            if (AttackTimer >= 420)
+            if (AttackTimer >= 8 * 60 + 30)
             {
                 npc.TargetClosest();
 
@@ -103,11 +104,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (AttackTimer >= 360 && AttackTimer <= 375)
+            if (AttackTimer >= 8 * 60 && AttackTimer <= 8 * 60 + 15)
             {
                 Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;
                 Texture2D shine = MiscTexturesRegistry.ShineFlareTexture.Value;
-                float flarescale = Math.Abs(AttackTimer - 375);
+                float flarescale = Math.Abs((AttackTimer - 485));
                 for (int i = 0; i < 1; i++)
                 {
                     Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.Lerp(Color.IndianRed, Color.Red, 0.2f) with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, flarescale / 60 + 0.05f, 0, 0f);

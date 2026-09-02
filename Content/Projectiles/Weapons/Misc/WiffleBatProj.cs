@@ -2,7 +2,6 @@
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -135,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         }
                     }
                 }
-                
+
                 SwingRotation = SmootherStep(-maxAngle, maxAngle, swingProgress);
             }
             else if (progress < pauseEnd)

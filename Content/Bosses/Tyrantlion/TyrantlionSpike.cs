@@ -3,11 +3,11 @@ using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {
@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
         public static int BaseWidth => 100;
         public static int BaseHeight => 330;
@@ -41,6 +42,17 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public ref float Owner => ref Projectile.ai[2];
 
         public ref float SpriteVariant => ref Projectile.localAI[2];
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(Timer);
+            writer.Write(SpriteVariant);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Timer = reader.ReadSingle();
+            SpriteVariant = reader.ReadSingle();
+        }
         public static Color DustColor => Color.Lerp(Color.Lerp(Color.OrangeRed, Color.Goldenrod, 0.4f), Color.DarkGray, 0.4f);
         public override void AI()
         {

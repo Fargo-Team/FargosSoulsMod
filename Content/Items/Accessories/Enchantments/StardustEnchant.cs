@@ -32,11 +32,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.rare = ItemRarityID.Purple;
             Item.value = 400000;
         }
+        private void ResetStardust(Player player)
+        {
+            player.FargoSouls().StardustQuickswap = true;
+            player.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 10 * 60);
+        }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<StardustMinionEffect>(Item);
             player.AddEffect<StardustEffect>(Item);
+            if (!player.FargoSouls().StardustQuickswap)
+            {
+                if (player.HasBuff<TimeStopCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<TimeStopCDBuff>())] < 10 * 60))
+                {
+                    ResetStardust(player);
+                }
+                else
+                {
+                    ResetStardust(player);
+                }
+            }
         }
 
         public override void AddRecipes()

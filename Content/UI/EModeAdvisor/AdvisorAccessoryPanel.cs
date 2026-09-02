@@ -13,10 +13,8 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.UI;
 using Terraria.UI;
 using static FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries.AdvisorCategoryManager;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {

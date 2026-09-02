@@ -89,7 +89,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 int attackRate = 90;
                 Projectile.ai[1] += 1f;
 
-                if (player.HeldItem.IsWeapon() && player.controlUseItem && Projectile.ai[1] >= attackRate)
+                bool swapped = (player.GetCooldown<ApprenticeSupport>() != 0 && player.GetCooldown<ApprenticeSupport>() != 180);
+
+                if (player.HeldItem.IsWeapon() && player.controlUseItem && Projectile.ai[1] >= attackRate && swapped)
                 {
                     Vector2 velocity = Vector2.Normalize(Main.MouseWorld - Projectile.Center) * 20;
 

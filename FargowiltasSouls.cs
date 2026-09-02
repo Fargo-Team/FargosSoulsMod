@@ -2,6 +2,11 @@
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
+global using Vector2 = Microsoft.Xna.Framework.Vector2;
+global using Color = Microsoft.Xna.Framework.Color;
+global using Rectangle = Microsoft.Xna.Framework.Rectangle;
+global using Point = Microsoft.Xna.Framework.Point;
+global using OpCodes = Mono.Cecil.Cil.OpCodes;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
@@ -54,6 +59,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
+using FargowiltasSouls.Content.Sky.Mutant;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -61,6 +67,7 @@ using static Terraria.GameContent.Creative.CreativePowers;
 [assembly: InternalsVisibleTo("FargowiltasCrossmod")]
 [assembly: InternalsVisibleTo("FargowiltasSoulsDLC")]
 [assembly: InternalsVisibleTo("Satanist")]
+[assembly: InternalsVisibleTo("SecretsOfTheSouls")]
 namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : Mod
@@ -275,8 +282,6 @@ namespace FargowiltasSouls
             }
 
             //            PatreonMiscMethods.Load(this);
-
-            LoadDetours();
         }
 
         public override void Unload()
@@ -348,7 +353,6 @@ namespace FargowiltasSouls
 
             Instance = null;
 
-            UnloadDetours();
         }
 
         public override object Call(params object[] args) => ModCallManager.ProcessAllModCalls(this, args); // Our mod calls can be found in ModCalls.cs.
@@ -634,15 +638,15 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode, false, 99f);
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", true, setEmode, true, 99f);
 
                 if (FargowiltasSouls.LoadWIP)
                 {
                     Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
                     BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.SquirrelWorkshop", "Mods.FargowiltasSouls.UI.TogglesSquirrelWorkshop", Color.White, FargoAssets.Filepath + "Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
                 }
-                
-                
+
+
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
             }
@@ -937,6 +941,7 @@ namespace FargowiltasSouls
                                 spirit.BiteTimer = -90; //cooldown
 
                                 // dash away otherwise it's bullshit
+                                
                                 npc.velocity = -npc.SafeDirectionTo(victim.Center) * 12;
                                 victim.immune = true;
                                 victim.immuneTime = Math.Max(victim.immuneTime, 30);

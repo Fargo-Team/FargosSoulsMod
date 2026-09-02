@@ -618,10 +618,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
                 NetSync(NPC);
             }
-            Vector2 dir = Vector2.Lerp(Forward, NPC.velocity, LumUtils.Saturate(Timer / 120));
+            Vector2 dir = Vector2.Lerp(Forward, NPC.velocity, MathHelper.Clamp(Timer / 120, 0, 1));
             DefaultRotation(dir, 0.2f);
 
-            float spd = MathHelper.Lerp(0.5f, 12f, LumUtils.Saturate(Timer / 70));
+            float spd = MathHelper.Lerp(0.5f, 12f, MathHelper.Clamp(Timer / 70, 0, 1));
             if (Timer == 70)
                 SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
             Vector2 pos = Target.Center;

@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -24,7 +25,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         {
             NPC.frame.Width = 48;
             NPC.frame.Height = 74;
-            Main.npcFrameCount[Type] = 4;
             NPC.damage = 20;
             NPC.width = 12;
             NPC.height = 64;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
             Banner = Type;
             BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            //base.SetDefaults();
+
         }
 
         public override void SetStaticDefaults()
@@ -48,13 +48,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 CustomTexturePath = "FargowiltasSouls/Content/NPCs/EternityModeNPCs/CustomEnemies/Desert/CactusMimic_Bestiary",
-                PortraitScale = 0f,
+                PortraitScale = 0.2f,
                 Scale = 0.2f,
+                Position = new(0, 20),
                 PortraitPositionYOverride = 0f,
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
             //gets set to vulnerable to all buffs when aggrod
             NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
+            Main.npcFrameCount[Type] = 4;
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
@@ -63,10 +65,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Desert,
                 new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.CactusMimic")
             });
-            base.SetBestiary(database, bestiaryEntry);
         }
         public override int SpawnNPC(int tileX, int tileY)
         {
+            
             Tile tile = Main.tile[tileX, tileY];
             int ai = 0;
             if (tile.HasTile)
@@ -96,7 +98,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override void DrawBehind(int index)
         {
             Main.instance.DrawCacheNPCsMoonMoon.Add(index);
-            base.DrawBehind(index);
         }
 
         public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
@@ -136,14 +137,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             if (NPC.ai[0] == 1)
             {
                 float rotation = 0;
-                if (NPC.localAI[0] < 20)
+                if (NPC.ai[3] < 20)
                 {
-                    float x = 1 - MathF.Pow(1 - NPC.localAI[0] / 20, 4);
+                    float x = 1 - MathF.Pow(1 - NPC.ai[3] / 20, 4);
                     rotation = Utils.AngleLerp(0, MathHelper.ToRadians(30), x);
                 }
                 else
                 {
-                    float x = 1 - MathF.Cos((NPC.localAI[0] - 20) / 10 * MathF.PI / 2);
+                    float x = 1 - MathF.Cos((NPC.ai[3] - 20) / 10 * MathF.PI / 2);
                     rotation = MathHelper.ToRadians(30).AngleLerp(0, x);
                 }
                 spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(-5, -8).RotatedBy(NPC.rotation), jaw1, drawColor, NPC.rotation - rotation, new Vector2(3, 21), NPC.scale, SpriteEffects.None, 0);
@@ -158,7 +159,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 NPC.TargetClosest();
                 if (NPC.velocity.X != 0) NPC.velocity.X *= 0.95f;
                 return;
-
             }
             Player target = Main.player[NPC.target];
             if (NPC.GetLifePercent() < 0.9f || NPC.Distance(target.Center) < 200 && !target.invis || NPC.ai[0] != 0)
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 if (Collision.SolidCollision(NPC.BottomLeft, NPC.width, 6, true))
                 {
                     NPC.velocity.X *= 0.8f;
-                    if (NPC.localAI[0] == 20)
+                    if (NPC.ai[3] == 20)
                     {
                         int dir = target.Center.X > NPC.Center.X ? 1 : -1;
                         NPC.velocity.Y = -4;
@@ -208,18 +208,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                         }
                     }
                 }
-                NPC.localAI[0]++;
-                if (NPC.localAI[0] >= 30)
+                NPC.ai[3]++;
+                if (NPC.ai[3] >= 30)
                 {
-                    NPC.localAI[0] = 0;
+                    NPC.ai[3] = 0;
                 }
             }
             else
             {
                 NPC.velocity.X *= 0.8f;
             }
-
-            base.AI();
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
@@ -242,49 +240,50 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             {
                 target.AddBuff(BuffID.Ichor, 600);
             }
-            base.OnHitPlayer(target, hurtInfo);
         }
+
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ItemID.Cactus, 1, 2, 7));
             npcLoot.Add(ItemDropRule.Common(ItemID.PinkPricklyPear, 5));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CactusStaff>(), 20));
-            base.ModifyNPCLoot(npcLoot);
         }
+
         public override void HitEffect(NPC.HitInfo hit)
         {
-            int dust = DustID.OasisCactus;
-            string gore = "";
-            if (NPC.ai[2] == 1)
+            if (Main.netMode != NetmodeID.Server)
             {
-                dust = DustID.CorruptPlants;
-                gore = "Corrupt";
-            }
-            else if (NPC.ai[2] == 2)
-            {
-                dust = DustID.HallowedPlants;
-                gore = "Hallow";
-            }
-            else if (NPC.ai[2] == 3)
-            {
-                dust = DustID.CrimsonPlants;
-                gore = "Crimson";
-            }
-            for (int i = 0; i < 5; i++)
-            {
-                Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
-            }
-            if (NPC.life <= 0)
-            {
-                Gore.NewGoreDirect(NPC.GetSource_Death(), NPC.ai[1] == 1 ? NPC.Right : NPC.Left - new Vector2(0, 8), NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CactusGore" + gore + 1).Type);
+                int dust = DustID.OasisCactus;
+                string gore = "";
+                if (NPC.ai[2] == 1)
+                {
+                    dust = DustID.CorruptPlants;
+                    gore = "Corrupt";
+                }
+                else if (NPC.ai[2] == 2)
+                {
+                    dust = DustID.HallowedPlants;
+                    gore = "Hallow";
+                }
+                else if (NPC.ai[2] == 3)
+                {
+                    dust = DustID.CrimsonPlants;
+                    gore = "Crimson";
+                }
                 for (int i = 0; i < 5; i++)
                 {
-                    Gore.NewGoreDirect(NPC.GetSource_Death(), NPC.position + new Vector2(Main.rand.NextFloat(0, NPC.width), -8), NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CactusGore" + gore + 2).Type);
+                    Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
                 }
+                if (NPC.life <= 0)
+                {
+                    Gore.NewGoreDirect(NPC.GetSource_Death(), NPC.ai[1] == 1 ? NPC.Right : NPC.Left - new Vector2(0, 8), NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CactusGore" + gore + 1).Type);
+                    for (int i = 0; i < 5; i++)
+                    {
+                        Gore.NewGoreDirect(NPC.GetSource_Death(), NPC.position + new Vector2(Main.rand.NextFloat(0, NPC.width), -8), NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CactusGore" + gore + 2).Type);
+                    }
 
+                }
             }
-            base.HitEffect(hit);
         }
-
     }
 }

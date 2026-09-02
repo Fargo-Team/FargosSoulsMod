@@ -80,15 +80,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             CactusSpray(player, npc.Center);
         }
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().ForceEffect<CactusEnchant>() ? 40 : 16);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().ForceEffect<CactusEnchant>() ? 40 : 10);
         private static void CactusSpray(Player player, Vector2 position)
         {
             int numNeedles = player.FargoSouls().ForceEffect<CactusEnchant>() ? Main.rand.Next(10, 17) : Main.rand.Next(5, 9);
             int range = player.FargoSouls().ForceEffect<CactusEnchant>() ? 8 : 4;
             float rngrot = Main.rand.NextFloat(0, MathHelper.TwoPi);
+            float arc = MathHelper.TwoPi / numNeedles;
+            int enID = FargoSoulsUtil.FindClosestHostileNPC(position, 150, true, false, false);
+            NPC? closestEnemy = enID.IsWithinBounds(Main.maxNPCs) ? Main.npc[enID] : null;
             for (int i = 0; i < numNeedles; i++)
             {
-                Vector2 vel = Vector2.UnitX.RotatedBy((MathHelper.TwoPi / numNeedles * i) + Main.rand.NextFloat(-0.1f, 0.1f)).RotatedBy(rngrot) * (range + Main.rand.NextFloat(-0.5f, 0.5f));
+                Vector2 vel = Vector2.UnitX.RotatedBy((arc * i) + Main.rand.NextFloat(-0.1f, 0.1f)).RotatedBy(rngrot) * (range + Main.rand.NextFloat(-0.5f, 0.5f));
+                if (closestEnemy != null)
+                {
+                    Vector2 toEnemy = position.DirectionTo(closestEnemy.Center);
+                    if (FargoSoulsUtil.RotationDifferenceAbs(vel, toEnemy) < arc / 2)
+                    {
+                        vel = toEnemy * vel.Length();
+                        closestEnemy = null; // only aim one spike
+                    }
+                }
                 Projectile.NewProjectile(player.GetSource_EffectItem<CactusEffect>(), position, vel, ModContent.ProjectileType<CactusNeedle>(), BaseDamage(player), 5f, ai0: 1);
             }
         }

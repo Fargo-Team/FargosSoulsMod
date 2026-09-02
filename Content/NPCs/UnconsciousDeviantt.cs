@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -28,6 +29,8 @@ namespace FargowiltasSouls.Content.NPCs
             Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.NoTownNPCHappiness[Type] = true;
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+
+            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
         }
 
         public override void SetDefaults()
@@ -71,6 +74,7 @@ namespace FargowiltasSouls.Content.NPCs
 
         public static void WakeUp(NPC npc)
         {
+            WorldSavingSystem.deviUnconscious = false;
             npc.Transform(ModContent.NPCType<Deviantt>());
             npc.velocity.Y += -3;
         }
@@ -95,6 +99,8 @@ namespace FargowiltasSouls.Content.NPCs
 
         public override void OnSpawn(IEntitySource source)
         {
+            WorldSavingSystem.deviUnconscious = true;
+
             for (int index1 = 0; index1 < 25; ++index1)
             {
                 Particle p1 = new SmallSparkle(NPC.Center, Main.rand.NextVector2Circular(8, 8), Color.Pink, 1, 50, 0, 0, false);
@@ -120,7 +126,7 @@ namespace FargowiltasSouls.Content.NPCs
             base.OnSpawn(source);
         }
 
-
+        public bool hasPlayedLoop;
         public override void AI()
         {
             //DrawOffsetY = 2;
@@ -134,15 +140,21 @@ namespace FargowiltasSouls.Content.NPCs
                 NPC.velocity.X += NPC.ai[1] * NPC.spriteDirection;
                 NPC.netUpdate = true;
 
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                if (!hasPlayedLoop)
                 {
-                    s.Volume = Main.gamePaused ? 0 : 1;
-                    s.Position = NPC.Center;
+                    hasPlayedLoop = true;
+                    SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
+                    {
+                        s.Position = NPC.Center;
 
-                    if (Main.gameMenu || !NPC.Alive() || NPC.ai[0] != 0)
-                        return false;
-                    return true;
-                });
+                        if (Main.gameMenu || !NPC.Alive() || NPC.ai[0] != 0)
+                        {
+                            hasPlayedLoop = true;
+                            return false;
+                        }
+                        return true;
+                    });
+                }
 
                 //CameraPanSystem.PanTowards(NPC.Center, ++camerapaninterpolant * 0.004f);
                 NPC.velocity.X += 0.05f * NPC.spriteDirection;

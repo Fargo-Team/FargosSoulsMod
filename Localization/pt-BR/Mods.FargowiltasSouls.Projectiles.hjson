@@ -297,7 +297,6 @@ FishronRitual2.DisplayName: Ritual Oceânico
 FlamingJack.DisplayName: Abóbora Flamejante
 FragmentRitual.DisplayName: Ritual Lunar
 FriendHeart.DisplayName: Coração Amigo
-FrostFireball.DisplayName: Bola de Fogo Congelado
 FrostfireballHostile.DisplayName: Bola de Fogo Congelado
 FuseBomb.DisplayName: Bomba com Pavio
 FusedExplosion.DisplayName: Explosão Solar
@@ -1004,9 +1003,20 @@ PlasmaProj.DisplayName: Raio de Plasma
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
-// DeckhandExplosion.DisplayName: Deckhand Explosion
+// ApprenticeApparition.DisplayName: Apprentice Apparition
+// TrojanShockwave.DisplayName: Trojan Shockwave
+// GolemShockwave.DisplayName: Golem Shockwave
+// TrojanEmber.DisplayName: Trojan Ember
+// SparkthrowerEmber.DisplayName: Sparkthrower Ember
+// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+// CoinProjectile.DisplayName: Coin
+// RocksongHeld.DisplayName: Rocksong Held
+// RocksongProj.DisplayName: Pebble
+// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RockSlam.DisplayName: Rock Slam
 // Parachute.DisplayName: Parachute
 // PirateExplosion.DisplayName: Pirate Explosion
-// LaunchedNPC.DisplayName: Launched N P C
+// LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
-// DutchmanAnchor.DisplayName: Dutchman Anchor

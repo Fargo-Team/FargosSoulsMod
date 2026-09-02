@@ -1241,7 +1241,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                             Main.dust[d].noGravity = true;
                             Main.dust[d].velocity *= 3f;
                         }
-                    };
+                    }
+                    ;
 
                     NebulaDust();
 
@@ -2065,7 +2066,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             if (timer > start && timer < end)
             {
-                float strength = LumUtils.InverseLerp(end, start, timer);
+                float strength = Utils.GetLerpValue(end, start, timer, true);
                 float easeoutTime = end - start;
 
                 EridanusSky.ScrollVector += strength * NPC.velocity * 0.035f / 30;

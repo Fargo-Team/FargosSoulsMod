@@ -8,10 +8,6 @@ using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
-using FargowiltasSouls.Content.Items.Armor.Nekomi;
-using FargowiltasSouls.Content.Items.Armor.Styx;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -532,7 +528,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (TitaniumDR && !TitaniumCD)
             {
-                Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
+                Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), FargoSoulsUtil.SecondsToFrames(15));
             }
 
             if (DeerSinewNerf && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))

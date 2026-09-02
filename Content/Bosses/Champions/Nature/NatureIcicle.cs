@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     Vector2 dir = Projectile.SafeDirectionTo(Main.player[p].Center).RotatedBy(Projectile.ai[1]);
 
                     Asset<Texture2D> line = TextureAssets.Extra[178];
-                    float opacity = LumUtils.InverseLerp(start, end, Projectile.ai[0]);
+                    float opacity = Utils.GetLerpValue(start, end, Projectile.ai[0], true);
                     Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Lerp(Color.LightBlue, Color.Blue, 0.25f) * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(2f, Projectile.scale * 4), SpriteEffects.None);
                 }
             }

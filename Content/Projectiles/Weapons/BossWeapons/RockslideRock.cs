@@ -100,7 +100,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 Projectile.rotation += 0.02f * (Strength / 2) * owner.direction;
                 Projectile.timeLeft = 2;
-                Vector2 pos = book.Center + new Vector2(-6 * book.spriteDirection, -200);
+                float yMin = 120;
+                float yMax = 240;
+                Vector2 pos = book.Center + new Vector2(-6 * book.spriteDirection, -MathHelper.Lerp(yMin, yMax, (Strength - 1) / 4f));
                 Timer += owner.FargoSouls().CachedAttackSpeed;
 
                 //we want this to be a little swingily and out of control
@@ -127,7 +129,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                     Timer = 0;
                     Strength += 1;
-                    Projectile.Resize((int)(64 + (40 * Strength)), (int)(64 + (40 * Strength)));
+                    Projectile.Resize((int)(64 + (32 * Strength)), (int)(64 + (32 * Strength)));
+                    Projectile.position.Y -= Math.Abs(MathHelper.Lerp(yMin, yMax, (Strength) / 4f) - MathHelper.Lerp(yMin, yMax, (Strength - 1) / 4f));
                     ScaleLerpTimer = 5;
                 }
 
@@ -435,8 +438,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                     Main.spriteBatch.ResetToDefault();
                 }
-                FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: pos);
 
+                FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: pos);
             }
 
             if (PostHitTimer < 50)

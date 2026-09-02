@@ -5,6 +5,7 @@ using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
@@ -62,23 +63,36 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
         public override void SaveData(TagCompound tag)
         {
-            tag[nameof(storedItems)] = storedItems.ToList();
+            for (int i = 0; i < storedItems.Length; i++)
+            {
+                if (storedItems[i] is not null && !storedItems[i].IsAir)
+                    tag.Add("item" + i, ItemIO.Save(storedItems[i]));
+            }
         }
 
         public override void LoadData(TagCompound tag)
         {
-            var items = tag.Get<List<Item>>(nameof(storedItems));
             PrepareItemArray();
-            int i = 0;
-            foreach (var item in items)
+
+            for (int i = 0; i < storedItems.Length; i++)
             {
-                if (i >= MaxItems)
-                    break;
-                storedItems[i] = item;
-                i++;
+                if (tag.TryGet("item" + i, out TagCompound itemTag))
+                    storedItems[i] = ItemIO.Load(itemTag);
+                else
+                    storedItems[i] = new Item();
             }
         }
+        public override void NetSend(BinaryWriter writer)
+        {
+            foreach (var item in storedItems)
+                ItemIO.Send(item, writer, true);
+        }
 
+        public override void NetReceive(BinaryReader reader)
+        {
+            foreach (var item in storedItems)
+                ItemIO.Receive(item, reader, true);
+        }
         public override void SetDefaults()
         {
             Item.width = 20;
@@ -259,16 +273,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                     Main.LocalPlayer.mouseInterface = true;
                     if (Main.mouseItem == null || Main.mouseItem.IsAir || BoxofGizmos.GizmoApplicable(Main.mouseItem))
                     {
-                        ItemSlot.Handle(ref _itemArray[_itemIndex], _itemSlotContext);
+                        ItemSlot.Handle(ref _itemArray[_itemIndex]);
                     }
-                    /*
-                Item inv = _itemArray[_itemIndex];
-                ItemSlot.OverrideHover(ref inv, _itemSlotContext);
-                ItemSlot.LeftClick(ref inv, _itemSlotContext);
-                ItemSlot.RightClick(ref inv, _itemSlotContext);
-                ItemSlot.MouseHover(ref inv, _itemSlotContext);
-                _itemArray[_itemIndex] = inv;
-                    */
+                    Item item = _itemArray[_itemIndex];
+                    Main.HoverItem = item.Clone();
+                    Main.hoverItemName = item.Name;
+                    Main.instance.MouseTextHackZoom(string.Empty);
                 }
             }
         }

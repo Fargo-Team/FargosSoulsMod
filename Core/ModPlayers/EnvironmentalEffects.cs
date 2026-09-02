@@ -355,8 +355,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         private void MeteorFallenStars()
         {
-            //5x star rate
-            Star.starfallBoost = 5;
 
             //manually spawn day stars during day
             if (Main.dayTime && FargoSoulsUtil.HostCheck)
@@ -367,7 +365,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     double num7 = (double)Main.maxTilesX / 4200.0;
                     num7 *= (double)Star.starfallBoost;
-                    if (!((double)Main.rand.Next(8000) < 10.0 * num7))
+                    if (!((double)Main.rand.Next(8000) < num7 * 3))
                     {
                         continue;
                     }
@@ -476,7 +474,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     LightningCounter++;
 
                 int lighntningMinSeconds = WorldSavingSystem.MasochistModeReal ? 10 : 17;
-                if (LightningCounter >= LumUtils.SecondsToFrames(lighntningMinSeconds))
+                if (LightningCounter >= FargoSoulsUtil.SecondsToFrames(lighntningMinSeconds))
                 {
                     Point tileCoordinates = Player.Top.ToTileCoordinates();
 
@@ -588,7 +586,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             LightLevelCounter++;
-            if (LightLevelCounter > LumUtils.SecondsToFrames(20) && Main.rand.NextBool(600))
+            if (LightLevelCounter > FargoSoulsUtil.SecondsToFrames(20) && Main.rand.NextBool(600))
             {
                 Vector2 pos = Player.Center + Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 270;
                 bool failed = false;
@@ -635,7 +633,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             LightLevelCounter++;
-            if (LightLevelCounter > LumUtils.SecondsToFrames(10) && Main.rand.NextBool(300))
+            if (LightLevelCounter > FargoSoulsUtil.SecondsToFrames(10) && Main.rand.NextBool(300))
             {
                 LightLevelCounter = 0;
                 Vector2 pos = Player.Center;

@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.aiStyle = -1;
             NPC.lifeMax = BaseHP;
             NPC.defense = 15;
-            NPC.damage = 31;
+            NPC.damage = 28;
             NPC.knockBackResist = 0f;
             NPC.width = 90;
             NPC.height = 150;
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.lavaImmune = true;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
-            NPC.HitSound = CoffinHitSound with { Volume = 0.4f};
+            NPC.HitSound = CoffinHitSound with { Volume = 0.15f };
             NPC.DeathSound = SoundID.NPCDeath6;
 
 
@@ -275,7 +275,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Texture2D maskGlowTexture = MaskGlowTexture.Value;
 
             Vector2 drawPos = NPC.Center - screenPos;
-            SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             Vector2 origin = NPC.frame.Size() / 2;
 
             if (NPC.IsABestiaryIconDummy)

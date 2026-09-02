@@ -100,7 +100,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (WorldSavingSystem.MasochistModeReal)
                         Main.projectile[p].timeLeft -= 30;
                 }
-            };
+            }
+            ;
 
             if (!spawned)
             {

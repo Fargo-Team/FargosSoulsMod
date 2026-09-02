@@ -15,8 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = Projectile.height = 12;
             Projectile.timeLeft = 600;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
@@ -26,6 +25,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void AI()
         {
+            if (Projectile.alpha > 0)
+            {
+                Projectile.velocity.Y += 0.45f;
+                Projectile.rotation += 0.2f * Projectile.direction;
+                Projectile.alpha += 12;
+
+                if (Projectile.alpha >= 255)
+                    Projectile.Kill();
+
+                return;
+            }
+
             if (Projectile.ai[0]++ > 20 && Projectile.velocity.Y < 16)
                 Projectile.velocity.Y += 0.2f;
 
@@ -35,9 +46,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
         }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            Projectile.penetrate++;
+            Projectile.friendly = false;
+            Projectile.tileCollide = false;
+            Projectile.velocity.X = -Projectile.velocity.X * 0.3f;
+            Projectile.velocity.Y = -Main.rand.NextFloat(4f, 6f);
+            Projectile.alpha = 1;
+            Projectile.netUpdate = true;
+
+            SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 0.6f, Volume = 0.7f }, Projectile.Center);
+        }
+
 
         public override void OnKill(int timeLeft)
         {
+            if (Projectile.alpha > 0)
+                return;
+
+            Projectile.position += Projectile.velocity;
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
             for (int i = 0; i < 4; i++)
             {

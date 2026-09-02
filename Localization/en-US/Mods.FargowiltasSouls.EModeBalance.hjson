@@ -8,7 +8,9 @@ RodofDiscord: Chaos State reduces your damage, defense and damage reduction by 4
 ChaosState: Eternity Mode: Reduced damage, defense and damage reduction by 40%
 RodOfHarmony: Can only be obtained after defeating the Mutant
 Split: Reduced split frequency
-EarlyPotions: Reduced effect until an evil boss is defeated
+EarlyPotionsWrath: Damage bonus reduced to 5% until an evil boss is defeated
+EarlyPotionsRage: Critical strike chance bonus reduced to 5% until an evil boss is defeated
+EarlyPotionsInferno: Inferno damage reduced by 60% and inflicts On Fire! instead of Hellfire debuff until an evil boss is defeated
 HolyDodge: Dodge cooldown increased to 45 seconds
 ZenithNone: No nerfs in effect
 ZenithHitRate: "Vastly reduced hit rate, improves by defeating: "
@@ -22,7 +24,9 @@ MoonsDrops: Bosses and minibosses drop no items until wave {0}
 MoonsWaves: Dying decreases wave progress
 WhipStack: Tag damage has reduced effect when stacked
 DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
+ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
+Ironskin: Defense bonus reduced to 4 before Hardmode
 ManaPots: Cannot be used during Mana Sickness, but 50% increased restoration
 MinionStack: Damage of minions diminishes when summoning over 3 copies (effect caps at 12)
 SummonMulticlass: Summon damage decreases when you attack using other classes (except in OOA)

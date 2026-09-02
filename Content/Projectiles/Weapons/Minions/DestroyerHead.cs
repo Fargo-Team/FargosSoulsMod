@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Main.gore[g].rotation = Projectile.rotation;
             }
 
-            SoundEngine.PlaySound(SoundID.NPCDeath14 with { Pitch = 0.5f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath14 with { Pitch = 0.5f }, Projectile.Center);
         }
 
         public override bool? CanHitNPC(NPC target)

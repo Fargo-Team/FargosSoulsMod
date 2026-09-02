@@ -38,9 +38,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Player player = Main.player[Projectile.owner];
             SoundEngine.PlaySound(FargosSoundRegistry.DiffractorStart with { Volume = 0.5f }, Projectile.Center);
-            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true }, player.Center, delegate (ActiveSound s)
+            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, player.Center, delegate (ActiveSound s)
             {
-                s.Volume = Main.gamePaused ? 0 : 0.6f;
+                s.Volume = 0.6f;
                 s.Position = player.Center;
                 if (Main.gameMenu || player.dead || !player.active || !Projectile.active)
                     return false;

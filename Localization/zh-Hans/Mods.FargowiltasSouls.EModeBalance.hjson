@@ -8,7 +8,9 @@ RodofDiscord: 混乱状态会降低你40%的伤害、防御和伤害减免
 ChaosState: 伤害、防御和伤害减免降低40%
 RodOfHarmony: 在打败突变体后才能获取
 Split: 降低分裂频率
-// EarlyPotions: Reduced effect until an evil boss is defeated
+// EarlyPotionsWrath: Damage bonus reduced to 5% until an evil boss is defeated
+// EarlyPotionsRage: Critical strike chance bonus reduced to 5% until an evil boss is defeated
+// EarlyPotionsInferno: Inferno damage reduced by 60% and inflicts On Fire! instead of Hellfire debuff until an evil boss is defeated
 // HolyDodge: Dodge cooldown increased to 45 seconds
 ZenithNone: 无削弱
 ZenithHitRate: 造成伤害的频率大幅降低，通过击败下列Boss可提高其输出能力：
@@ -22,7 +24,9 @@ MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品
 MoonsWaves: 死亡会降低当前波数
 WhipStack: 标记伤害堆叠时效果降低
 DefensePrefix: 词缀效果调整：+5 最大生命值，但困难模式前从词缀获得的防御-1
+// ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 ViolentPrefix: 词缀效果调整：不再增加近战攻速，但增加全职业攻速
+// Ironskin: Defense bonus reduced to 4 before Hardmode
 ManaPots: 魔力疾病期间无法使用，但是恢复速度提升50%
 MinionStack: 同时召唤超过3个相同召唤物时，它们的伤害会降低（超过12个后不再降低）
 SummonMulticlass: 当你使用其他职业的武器攻击时，召唤伤害降低（在撒旦军队中除外）

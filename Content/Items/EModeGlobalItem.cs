@@ -65,12 +65,19 @@ namespace FargowiltasSouls.Content.Items
             orig(self, item);
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (item.prefix == PrefixID.Warding)
+            if (item.prefix == PrefixID.Guarding && !Main.hardMode)
+                self.statDefense -= 1;
+            if (item.prefix == PrefixID.Warding && !Main.hardMode)
+                self.statDefense -= 2;
+            if (item.prefix == PrefixID.Hard)
             {
-                if (!Main.hardMode)
-                {
-                    self.statDefense -= 1;
-                }
+                self.statDefense -= 1;
+                self.endurance += 0.015f;
+            }
+            if (item.prefix == PrefixID.Armored)
+            {
+                self.statDefense -= 3;
+                self.endurance += 0.03f;
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {
@@ -116,18 +123,31 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
             EmodeItemBalance.BalanceTooltips(item, ref tooltips);
-            if (item.prefix == PrefixID.Warding)
+            int defenseAdjust = item.prefix switch
+            {
+                PrefixID.Warding => Main.hardMode ? 0 : 2,
+                PrefixID.Guarding => Main.hardMode ? 0 : 1,
+                PrefixID.Hard => 1,
+                PrefixID.Armored => 3,
+                _ => 0
+            };
+            if (defenseAdjust > 0)
             {
                 foreach (TooltipLine tooltip in tooltips)
                 {
                     if (tooltip.Name == "PrefixAccDefense")
                     {
-                        if (!Main.hardMode)
+                        if (item.prefix == PrefixID.Hard || item.prefix == PrefixID.Armored)
                         {
-                            List<char> text = tooltip.Text.ToList();
-                            text[1] = (char)((int)text[1] - 1);
-                            tooltip.Text = new string(text.ToArray());
+                            float damageReduction = item.prefix == PrefixID.Hard ? 1.5f : 3f;
+                            tooltip.Text = Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ArmoredPrefix", damageReduction);
+                            break;
                         }
+                        List<char> text = tooltip.Text.ToList();
+                        int newDefense = (int)text[1] - defenseAdjust;
+                        text[1] = (char)(newDefense);
+                        tooltip.Text = new string(text.ToArray());
+                        break;
                     }
                 }
             }

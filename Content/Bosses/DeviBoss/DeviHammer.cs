@@ -43,8 +43,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             Projectile.rotation += 1f * Math.Sign(Projectile.ai[0]);
 
-            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin, Projectile.velocity.X * 0.25f, Projectile.velocity.Y * 0.25f, 0, new Color());
-            Main.dust[d].noLight = true;
+            //int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin, Projectile.velocity.X * 0.25f, Projectile.velocity.Y * 0.25f, 0, new Color());
+            //Main.dust[d].noLight = true;
 
             //Main.NewText(Projectile.Center);
         }
@@ -53,6 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             for (int index1 = 0; index1 < 10; ++index1)
             {
+                /*
                 int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin, 0f, 0f, 100, new Color(), 1.5f);
                 Main.dust[index2].noGravity = true;
                 Main.dust[index2].velocity *= 3.5f;
@@ -61,6 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Main.dust[index3].velocity *= 2f;
                 Main.dust[index3].noGravity = true;
                 Main.dust[index3].noLight = true;
+                */
             }
         }
 

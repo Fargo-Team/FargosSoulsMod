@@ -37,6 +37,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetStaticDefaults()
         {
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+            NPCID.Sets.BelongsToInvasionGoblinArmy[Type] = true;
+            NPCID.Sets.InvasionSlotCount[Type] = 2;
             base.SetStaticDefaults();
         }
         public override void HitEffect(NPC.HitInfo hit)

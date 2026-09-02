@@ -155,7 +155,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool PreDraw(ref Color lightColor)
         {
             var spriteBatch = Main.spriteBatch;
-            Vector2 basePos = Projectile.Center with { Y = Main.LocalPlayer.Center.Y - Main.screenHeight * 0.5f };
+            Vector2 basePos = Projectile.Center with { Y = Main.screenPosition.Y };
             Vector2 position = basePos - Main.screenPosition;
             int tornadoWidth = 600;
 

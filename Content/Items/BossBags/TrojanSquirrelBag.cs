@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
                 ItemID.Squirrel,
                 ItemID.SquirrelRed
             ]));
-            itemLoot.Add(ItemDropRule.OneFromOptions(1,
+            itemLoot.Add(ItemDropRule.FewFromOptions(2, 1,
             [
                 ModContent.ItemType<TreeChainsaw>(),
                 ModContent.ItemType<AcornCannon>(),

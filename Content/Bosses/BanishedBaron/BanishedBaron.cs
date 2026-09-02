@@ -803,6 +803,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             HitPlayer = false;
             Main.musicFade[Main.curMusic] = (float)Utils.Lerp(1f, 0.3f, Timer / AnimTime);
             NPC.velocity *= 0.93f;
+            NPC.Opacity = 1;
 
             NPC.direction = (NPC.Center.X <= player.Center.X ? 1 : -1);
             NPC.rotation = NPC.direction == -1 ? MathHelper.Pi : 0; //(float)Utils.Lerp(NPC.rotation, 0 + NPC.direction == -1 ? 0 : 0, Timer / AnimTime);
@@ -820,9 +821,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer == 120)
             {
-                if (FargoSoulsUtil.HostCheck)
-                    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.6f }, NPC.Center);
-                ShakeDuration = 30;
+                //if (FargoSoulsUtil.HostCheck)
+                //    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.6f }, NPC.Center);
+                ShakeDuration = 3000;
                 ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
                 WingFrameType = (int)WingAnimationID.InactiveThruster;
                 EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
@@ -832,45 +833,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer == 155)
                 WillburFrameType = (int)WillburAnimationID.Stare;
 
-
-            /*
-            if (NPC.velocity.Y < 5)
-            {
-                NPC.velocity.Y += 0.6f;
-            }
-            if (Timer % 20 == 19)
-            {
-                SoundEngine.PlaySound(BaronNuke.Beep with { Pitch = Utils.Clamp(-1 + 1.25f * (Timer / AnimTime), -1, 1) }, NPC.Center);
-            }
-            int expFreq = (int)Math.Round(30 - 28 * (Timer / AnimTime));
-            if (Timer % expFreq == 0)
-            {
-                Vector2 topleft = NPC.position + NPC.Size / 3;
-                Rectangle rect = new((int)topleft.X, (int)topleft.Y, (int)(NPC.width * 1 / 3f), (int)(NPC.height * 1 / 3f));
-                Vector2 exCenter = Main.rand.NextVector2FromRectangle(rect);
-                SoundEngine.PlaySound(SoundID.Item14, exCenter);
-                Vector2 pos = exCenter; //circle with highest density in middle
-                Vector2 vel = NPC.velocity;
-                Particle p = new ExpandingBloomParticle(pos, vel, Color.Lerp(Color.Yellow, Color.Red, Main.rand.NextFloat()), startScale: Vector2.One * 3, endScale: Vector2.One * 6, lifetime: 15);
-                p.Spawn();
-
-                Vector2 dir = Main.rand.NextVector2CircularEdge(1, 1);
-                float speed = Main.rand.NextFloat(6, 15);
-                int type = Main.rand.Next(6) + 1;
-                if (!Main.dedServ)
-                    Gore.NewGore(NPC.GetSource_FromThis(), pos, dir * speed, ModContent.Find<ModGore>(Mod.Name, $"BaronScrapGore{type}").Type, NPC.scale);
-            }
-            if (Wet())
-            {
-                NPC.velocity *= 0.85f;
-                NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.rotation.ToRotationVector2() * NPC.velocity.Length(), 0.2f);
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * Math.Sign(NPC.rotation.ToRotationVector2().X), 0.25f);
-            }
-            else if (NPC.velocity.Y < 15)
-            {
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center, 1.2f);
-            }
-            */
             if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height) || Timer > AnimTime)
             {
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);

@@ -1,5 +1,9 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Core.Globals;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -32,6 +36,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void AI()
         {
+            Player player = Main.player[Projectile.owner];
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
             Projectile.scale = 2f;
 
             if (Projectile.ai[1] == 0)
@@ -50,27 +57,48 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
             }
 
-            const int aislotHomingCooldown = 0;
-            const int homingDelay = 5;
-            const float desiredFlySpeedInPixelsPerFrame = 16;
-            const float amountOfFramesToLerpBy = 20; // minimum of 1, please keep in full numbers even though it's a float!
+            // Spirit Homing
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<SpiritForce>())) {
 
-            Projectile.ai[aislotHomingCooldown]++;
-            if (Projectile.ai[aislotHomingCooldown] > homingDelay)
-            {
-                Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
+                const int aislotHomingCooldown = 0;
+                const int homingDelay = 5;
+                const float desiredFlySpeedInPixelsPerFrame = 16;
+                const float amountOfFramesToLerpBy = 20; // minimum of 1, please keep in full numbers even though it's a float!
 
-                NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 480));
-                if (n.Alive())
+                Projectile.ai[aislotHomingCooldown]++;
+                if (Projectile.ai[aislotHomingCooldown] > homingDelay)
                 {
-                    Vector2 desiredVelocity = Projectile.SafeDirectionTo(n.Center) * desiredFlySpeedInPixelsPerFrame;
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
+                    Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
+
+                    NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 480));
+                    if (n.Alive())
+                    {
+                        Vector2 desiredVelocity = Projectile.SafeDirectionTo(n.Center) * desiredFlySpeedInPixelsPerFrame;
+                        Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
+                    }
                 }
             }
         }
 
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            Player player = Main.player[Projectile.owner];
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
+            FargoSoulsGlobalNPC modNPC = target.FargoSouls();
+            if (modNPC.ApprenticeWillShred < 5 && modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<SpiritForce>()))
+            {
+                modNPC.ApprenticeWillShred++;
+            }
+
+
+            base.OnHitNPC(target, hit, damageDone);
+        }
+
         public override void OnKill(int timeleft)
         {
+            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
+            /*
             int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.InfernoFriendlyBlast, Projectile.damage, 0, Projectile.owner);
             if (p != Main.maxProjectiles)
             {
@@ -79,6 +107,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Main.projectile[p].localNPCHitCooldown = -1;
                 Main.projectile[p].FargoSouls().noInteractionWithNPCImmunityFrames = true;
             }
+            */
         }
     }
 }

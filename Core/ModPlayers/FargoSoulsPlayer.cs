@@ -118,7 +118,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
-        public int ApprenticeItemUse;
+
+        public List<int>? ApprenticeForceList = new List<int>();
 
         public bool FossilQuickswap;
         public bool SpectreQuickswap;
@@ -395,6 +396,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalEnchantActive = false;
             ChlorophyteEnchantActive = false;
 
+
+
+            ApprenticeForceList = new List<int>();
             MonkEnchantActive = false;
             ShinobiEnchantActive = false;
             PlatinumEffect = null;
@@ -566,6 +570,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             //IronEnchantShield = false;
             WizardedItem = null;
             WizardBuffItem = null;
+
+
 
             EquippedEnchants.Clear();
 

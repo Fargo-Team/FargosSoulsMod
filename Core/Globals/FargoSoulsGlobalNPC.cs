@@ -75,6 +75,9 @@ namespace FargowiltasSouls.Core.Globals
         public bool Electrified;
         public bool Slimed;
         public bool Cursed;
+
+        public float ApprenticeWillShred;
+
         public bool CurseoftheMoon;
         public int lightningRodTimer;
         public bool Sadism;
@@ -302,6 +305,12 @@ namespace FargowiltasSouls.Core.Globals
                 TimberArmorPen -= 1f / 220;
             else
                 TimberArmorPen = 0;
+
+
+            if (ApprenticeWillShred > 0)
+                ApprenticeWillShred -= 1f / 60;
+            else
+                ApprenticeWillShred = 0;
 
             if (SqueakyToyTimer > 0)
                 SqueakyToyTimer--;
@@ -1349,6 +1358,9 @@ namespace FargowiltasSouls.Core.Globals
 
             if (TimberArmorPen > 0)
                 modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
+
+            if (ApprenticeWillShred > 0)
+                modifiers.FlatBonusDamage += (int)ApprenticeWillShred;
 
             if (BrokenArmor)
                 modifiers.ArmorPenetration += 10;

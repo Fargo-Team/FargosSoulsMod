@@ -48,6 +48,14 @@ namespace FargowiltasSouls.Content.Items
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
             if (player.manaCost <= 0f) player.manaCost = 0f;
+
+            if (item.ModItem is BaseEnchant)
+            {
+                if (!player.FargoSouls().ApprenticeForceList.Contains(BaseEnchant.Force[item.ModItem.Type]))
+                {
+                    player.FargoSouls().ApprenticeForceList.Add(BaseEnchant.Force[item.ModItem.Type]);
+                }
+            }
         }
 
         public override void ModifyManaCost(Item item, Player player, ref float reduce, ref float mult)

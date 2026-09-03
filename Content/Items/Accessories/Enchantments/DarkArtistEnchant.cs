@@ -54,12 +54,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .Register();
         }
 
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 200);
+
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return DarkArtistMinion.BaseDamage(Main.LocalPlayer);
+            return BaseDamage(Main.LocalPlayer);
         }
     }
     public class DarkArtistMinion : AccessoryEffect
@@ -67,18 +69,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DarkArtistEnchant>();
         public override bool MinionEffect => true;
-        public static int BaseDamage(Player player) => (int)(72 * player.ActualClassDamage(DamageClass.Summon));
         public override void PostUpdateEquips(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<FlameburstMinion>()] == 0 && FargoSoulsPlayer.ApprenticeSupportItem != null)
-            {
-                //spawn tower boi
-                if (player.whoAmI == Main.myPlayer)
-                {
-                    Projectile proj = Projectile.NewProjectileDirect(GetSource_EffectItem(player), player.Center, Vector2.Zero, ModContent.ProjectileType<FlameburstMinion>(), 0, 0f, player.whoAmI);
-                    proj.netUpdate = true; // TODO make this proj sync meme
-                }
-            } 
         }
     }
 }

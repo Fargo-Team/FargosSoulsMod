@@ -73,7 +73,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             if (!player.HasEffect<ShadowForceEffect>())
             {
-                player.AddEffect<DarkArtistMinion>(Item);
                 player.AddEffect<NecroEffect>(Item);
                 //shadow orbs
                 player.AddEffect<AncientShadowBolt>(Item);

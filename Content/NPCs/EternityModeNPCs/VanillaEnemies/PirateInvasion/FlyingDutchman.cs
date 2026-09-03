@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             base.SetDefaults(npc);
             npc.noTileCollide = true;
-            npc.lifeMax = 16000;
+            npc.lifeMax = 14000;
             npc.HitSound = SoundID.NPCHit7;
             npc.defense = 10;
         }
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
         {
             float hpMult = Main.masterMode ? 1.5f : Main.expertMode ? 1.2f : 1f;
-            npc.lifeMax = (int)(16000 * balance * bossAdjustment * hpMult);
+            npc.lifeMax = (int)(14000 * balance * bossAdjustment * hpMult);
         }
         public override void OnKill(NPC npc)
         {

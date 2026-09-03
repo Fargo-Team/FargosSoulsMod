@@ -256,7 +256,7 @@ AncientShadowBolt: {
 	/* Tooltip:
 		'''
 		Fire a pair of shadow blasts that arc towards your cursor
-		Blasted enemies take 30% more damage from damaging debuffs for 8 seconds
+		Blasted enemies take 40% more damage from damaging debuffs for 8 seconds
 		16 second cooldown
 		''' */
 }

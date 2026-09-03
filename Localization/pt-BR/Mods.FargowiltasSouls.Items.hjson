@@ -921,8 +921,7 @@ DeathForce: {
 	// DisplayName: Force of Death
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your critical strikes fire Shadow Tendrils
-		[i:FargowiltasSouls/AncientShadowEnchant] Shadow Tendrils are empowered by repeated critical strikes
+		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your attacks fire Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit

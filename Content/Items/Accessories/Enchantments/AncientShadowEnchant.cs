@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public static int BaseDamage(Player player)
         {
-            return FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<AncientShadowBolt>() ? 200 : 60);
+            return FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<AncientShadowBolt>() ? 500 : 120);
         }
     }
 }

@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 16), true, activeFunction: player.HasEffectEnchant<AncientShadowBolt>);
+                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 12), true, activeFunction: player.HasEffectEnchant<AncientShadowBolt>);
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
 
-            player.SetCooldown<AncientShadowBolt>(60 * 16);
+            player.SetCooldown<AncientShadowBolt>(60 * 12);
 
             SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.4f }, player.Center);
             for (int i = -1; i < 2; i += 2)

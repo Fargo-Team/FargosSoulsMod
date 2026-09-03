@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (DeerSinewNerf)
             {
-                modifiers.FinalDamage *= 0.9f;
+                modifiers.FinalDamage *= 0.95f;
             }
 
             if (FirstStrike)

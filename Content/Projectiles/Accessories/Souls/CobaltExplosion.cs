@@ -70,10 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            if (Projectile.ai[1] == 1)
-                target.AddBuff(BuffID.Slimed, 600);
-            else if (Projectile.ai[1] == 2)
-                target.AddBuff(BuffID.Oiled, 600);
+
         }
         public override bool PreDraw(ref Color lightColor)
         {

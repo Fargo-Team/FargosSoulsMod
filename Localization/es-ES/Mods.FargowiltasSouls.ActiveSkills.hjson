@@ -24,7 +24,7 @@ SupremeDashEffect: {
 	/* Tooltip:
 		'''
 		[i:FargowiltasSouls/QueenStinger] Perform a short skeletal punch dash towards your cursor
-		[i:FargowiltasSouls/NecromanticBrew] Punch deals high knockback and rebounds you on hit
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Punch deals high knockback, causes a slime explosion, and rebounds you on hit
 		[i:FargowiltasSouls/AgitatingLens] Punching an enemy berserks you, temporarily increasing attack speed but making movement uncontrollable
 		''' */
 }
@@ -121,8 +121,8 @@ AgitatingLensInstall: {
 	/* Tooltip:
 		'''
 		Berserks yourself, increasing attack speed by 35% and increasing movement speed
-		While berserked, greatly reduced defenses and you cannot stop attacking or moving
-		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
+		While berserked, greatly reduced defenses and you cannot stop moving
+		Berserk state lasts for 5 seconds, 10 second cooldown
 		''' */
 }
 
@@ -148,7 +148,11 @@ RemoteLightningEffect: {
 
 FrigidGraspKeyEffect: {
 	// DisplayName: Frigid Spell
-	// Tooltip: Summons an ice block to your cursor
+	/* Tooltip:
+		'''
+		Conjures a row of temporary ice blocks in the direction of your cursor
+		20 second cooldown
+		''' */
 }
 
 IceShieldEffect: {
@@ -256,4 +260,14 @@ DCUEffect: {
 RunicCandleEffect: {
 	// DisplayName: Runic Ritual
 	// Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+}
+
+AncientShadowBolt: {
+	// DisplayName: Shadow Blast
+	/* Tooltip:
+		'''
+		Fire a pair of shadow blasts that arc towards your cursor
+		Blasted enemies take 30% more damage from damaging debuffs for 8 seconds
+		16 second cooldown
+		''' */
 }

@@ -45,7 +45,7 @@ AncientShadowEnchant: {
 		Três Esferas das Sombras orbitarão ao seu redor
 		'Arcaico, mas funcional'
 		'''
-	// WizardEffect: Increased damage and projectile speed, decreased cooldown to 1/3 second, slight homing
+	// WizardEffect: Increased damage
 }
 
 ApprenticeEnchant: {
@@ -1715,7 +1715,7 @@ SupremeDeathbringerFairy: {
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
-		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		Greatly increases [i:FargowiltasSouls/Deerclawps] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
 		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to punch and slime enemies
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'

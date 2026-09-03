@@ -220,6 +220,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SupremeDeathbringerFairy;
 
         public int IsDashingTimer;
+        public float DashSpinRotation;
         public bool DeerSinewNerf;
 
         // pure heart

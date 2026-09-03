@@ -4431,7 +4431,7 @@ SlimyBranch: {
 	DisplayName: Склизкая ветка
 	Tooltip:
 		'''
-		Призывает эксардуха
+		Призывает Эскардуха
 		Изредка выпадает из врагов во время метели
 		'''
 }
@@ -4440,7 +4440,7 @@ PortableAntColony: {
 	DisplayName: Переносной муравейник
 	Tooltip:
 		'''
-		Призывает муравьиного льва-тирана
+		Призывает Муравьиного льва-тирана
 		Изредка выпадает из врагов во время песчаной бури
 		'''
 }
@@ -4508,21 +4508,21 @@ Sparkthrower: {
 }
 
 EscarghostRelic: {
-	// DisplayName: Escarghost Relic
-	// Tooltip: ""
+	DisplayName: Реликвия Эскардуха
+	Tooltip: ""
 }
 
 EscarghostMask: {
-	// DisplayName: Escarghost Mask
-	// Tooltip: ""
+	DisplayName: Маска Эскардуха
+	Tooltip: ""
 }
 
 Rocksong: {
-	// DisplayName: Rocksong
-	/* Tooltip:
+	DisplayName: Каменная песнь
+	Tooltip:
 		'''
-		Conjure rocks and fire them at your cursor
-		Conjures twice as many rocks if near terrain
-		Hold <right> to stop up to 8 conjured rocks from being fired
-		''' */
+		Создаёт камни и выпускает их в сторону курсора
+		Создаёт в два раза больше камней, если вы не в воздухе
+		Удерживайте <right>, чтобы удержать до 8 камней рядом с вами
+		'''
 }

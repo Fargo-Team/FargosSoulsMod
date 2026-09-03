@@ -95,6 +95,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 }
                 else if (Timer < telegraphTime + dashTime)
                 {
+                    if (Timer == telegraphTime)
+                    {
+                        var dashSound = QueenBee.DashSound;
+                        dashSound.Pitch += 0.2f;
+                        SoundEngine.PlaySound(dashSound, NPC.Center);
+                    }
+                        
+
                     NPC.localAI[0] = 1;
                     NPC.velocity.X = NPC.direction * 24;
                     NPC.rotation = 0;

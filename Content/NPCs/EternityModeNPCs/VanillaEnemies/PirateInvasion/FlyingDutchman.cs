@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             base.SetDefaults(npc);
             npc.noTileCollide = true;
-            npc.lifeMax = 16000;
+            npc.lifeMax = 14000;
             npc.HitSound = SoundID.NPCHit7;
             npc.defense = 10;
         }
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
         {
             float hpMult = Main.masterMode ? 1.5f : Main.expertMode ? 1.2f : 1f;
-            npc.lifeMax = (int)(16000 * balance * bossAdjustment * hpMult);
+            npc.lifeMax = (int)(14000 * balance * bossAdjustment * hpMult);
         }
         public override void OnKill(NPC npc)
         {
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            
+            if (npc.IsABestiaryIconDummy) return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             Asset<Texture2D> ship = TextureAssets.Npc[NPCID.PirateShip];
             Asset<Texture2D> flag = TextureAssets.Extra[ExtrasID.PirateShipFlag];
             Asset<Texture2D> smallsail = TextureAssets.Extra[ExtrasID.PirateShipSail2];

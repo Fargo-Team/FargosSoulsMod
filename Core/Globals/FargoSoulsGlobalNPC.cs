@@ -97,6 +97,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public bool Smite;
         public bool MoltenAmplify;
+        public bool ShadowAmplify;
         public bool Anticoagulation;
         public bool BloodDrinker;
         public bool MagicalCurse;
@@ -170,6 +171,7 @@ namespace FargowiltasSouls.Core.Globals
             // SnowChilled = false;
             Smite = false;
             MoltenAmplify = false;
+            ShadowAmplify = false;
             Anticoagulation = false;
             BloodDrinker = false;
             FlamesoftheCosmos = false;
@@ -380,6 +382,17 @@ namespace FargowiltasSouls.Core.Globals
                     Main.dust[dust].velocity.X *= 0.3f;
                     Main.dust[dust].velocity.Y -= 0.5f;
                 }
+            }
+
+            if (ShadowAmplify)
+            {
+                if (Main.rand.NextBool(10))
+                {
+                    Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Shadowflame, Alpha: 120, Scale: 1f);
+                    dust.noGravity = true;
+                    dust.fadeIn = 1.5f;
+                }
+                drawColor = Color.Lerp(drawColor, Color.DarkMagenta, 0.6f);
             }
 
             if (OriPoison)
@@ -809,7 +822,7 @@ namespace FargowiltasSouls.Core.Globals
             {
                 if (Fargowiltas.Fargowiltas.CalamityMod == null)
                     if (npc.onFire || npc.onFire2 || npc.onFire3 || npc.onFrostBurn || npc.onFrostBurn2 || npc.shadowFlame)
-                        npc.lifeRegen -= 20;
+                        npc.lifeRegen -= 30;
             }
 
             if (CurseoftheMoon)
@@ -903,6 +916,9 @@ namespace FargowiltasSouls.Core.Globals
 
             if (player.HasEffect<OrichalcumEffect>())
                 multiplier += OrichalcumEffect.OriDotModifier(npc, player.FargoSouls()) - 1;
+
+            if (npc.FargoSouls().ShadowAmplify)
+                multiplier += 0.4f;
 
             if (npc.FargoSouls().MagicalCurse)
                 multiplier += 5;

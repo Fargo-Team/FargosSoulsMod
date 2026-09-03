@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.accessory = true;
             Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
-            Item.defense = 3;
+            Item.defense = 4;
         }
 
         /*public static void PassiveEffects(Player player, Item item)
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<FrigidGrasp>();
-        public static int BaseDamage(Player player) => (int)(14 * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => (int)(30 * player.ActualClassDamage(DamageClass.Magic));
         public override void ActiveSkillHeld(Player player, bool stunned)
         {
             if (stunned)

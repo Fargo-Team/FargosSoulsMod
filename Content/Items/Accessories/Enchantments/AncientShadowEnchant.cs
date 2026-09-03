@@ -1,10 +1,13 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -14,6 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class AncientShadowEnchant : BaseEnchant
     {
+        public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<AncientShadowBolt>()];
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -51,59 +55,51 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = AncientShadowBolt.BaseDamage(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage);
-            if (scaling < 0) scaling = 0;
             damageClass = DamageClass.Generic;
             tooltipColor = null;
-            return 75;
+            scaling = null;
+            return AncientShadowBolt.BaseDamage(player);
         }
     }
     public class AncientShadowBolt : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<AncientShadowEnchant>();
-        public override bool ExtraAttackEffect => true;
+        public override bool ActiveSkill => true;
         public override void PostUpdateMiscEffects(Player player)
         {
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
+
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
+                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 12), true, activeFunction: player.HasEffectEnchant<AncientShadowBolt>);
         }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+        public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
+            if (player.GetCooldown<AncientShadowBolt>() > 0)
+                return;
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (hitInfo.Crit && hitInfo.Damage >= 3 && player.GetCooldown<AncientShadowBolt>() <= 0)
+
+            player.SetCooldown<AncientShadowBolt>(60 * 12);
+
+            SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.4f }, player.Center);
+            for (int i = -1; i < 2; i += 2)
             {
-                // stack effect
-                bool force = player.ForceEffect<AncientShadowBolt>();
-                player.SetCooldown<AncientShadowBolt>(force ? 20 : 30);
-
-                int damage = BaseDamage(player, baseDamage);
-                int spd = 20;
-                SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.4f }, player.Center);
-                for (int i = -1; i < 2; i += 2)
-                {
-                    Vector2 aim = (target != null && target.Alive() && target.Hostile()) ? target.Center : Main.MouseWorld;
-                    Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * spd, ModContent.ProjectileType<ShadowBolt>(),
-                        damage, 0, player.whoAmI, ai0: force.ToInt(), ai1: i);
-                }
-
+                Vector2 aim = player.Center + player.DirectionTo(Main.MouseWorld) * Math.Min(player.Distance(Main.MouseWorld), 500);
+                float travelTime = 45;
+                float spd = 3f * (aim - player.Center).Length() / travelTime;
+                Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * spd, ModContent.ProjectileType<ShadowBolt>(),
+                    BaseDamage(player), 5, player.whoAmI, ai0: travelTime, ai1: i, ai2: spd);
             }
         }
-        public static int BaseDamage(Player player, int baseDamage)
+
+        public static int BaseDamage(Player player)
         {
-            float projDamage = (int)(baseDamage * 7.5f / 10f);
-            if (player.HeldItem != null && player.HeldItem.IsWeaponWithDamageClass())
-            {
-                projDamage = FargoSoulsUtil.HighestDamageTypeScaling(player, (int)projDamage) / player.ActualClassDamage(player.HeldItem.DamageType);
-                float softcap = player.ForceEffect<BorealEffect>() ? 60f : 18f;
-                if (projDamage > softcap) // diminishing returns
-                    projDamage = (float)Math.Round(((2f * softcap) + projDamage) / 3f); // (https://www.desmos.com/calculator/vyaqqoegxq)
-            }
-            return (int)projDamage;
+            return FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<AncientShadowBolt>() ? 500 : 120);
         }
     }
 }

@@ -29,6 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[BuffID.Frozen] = true;
             player.AddEffect<DeerclawpsEffect>(Item);
             player.AddEffect<DeerclawpsDashDR>(Item);
+            player.AddEffect<LensDashBoost>(Item);
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -46,8 +47,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.IsInADashState || modPlayer.SpecialDash)
+            {
                 player.endurance += 0.2f;
+                player.noKnockback = true;
+            }
+                
         }
+    }
+    public class LensDashBoost : AccessoryEffect
+    {
+        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
+        public override int ToggleItemType => ModContent.ItemType<Deerclawps>();
     }
     public class DeerclawpsEffect : AccessoryEffect
     {

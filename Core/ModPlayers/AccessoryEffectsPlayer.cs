@@ -16,6 +16,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
 using FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -95,11 +96,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {
                             SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
-                            for (int i = 0; i < 3; i++)
-                            {
-                                Vector2 dir = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
-                                Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(10f, 14f), ModContent.ProjectileType<KingSlimeBallFriendly>(), SlimyShieldEffect.BaseDamage(Player), 1f, Main.myPlayer);
-                            }
+                            Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center, Vector2.Zero, ModContent.ProjectileType<SlimyShieldExplosion>(), SlimyShieldEffect.BaseDamage(Player), 14f, Main.myPlayer);
                             Player.SetCooldown<SlimyShieldEffect>(20);
                         }
                     }
@@ -117,14 +114,20 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.GetCooldown<FrigidGraspKeyEffect>() > 0)
                 return;
 
-            if (!Player.CheckMana(6, true)) // schmoov is probably reworking this so I'm not fixing it lol
-                return;
-
-            Player.SetCooldown<FrigidGraspKeyEffect>(20);
-            Player.manaRegenDelay = Math.Max(Player.manaRegenDelay, 30);
+            Player.SetCooldown<FrigidGraspKeyEffect>(60 * 20);
 
             SoundEngine.PlaySound(SoundID.Item28, Player.Center);
-            Projectile.NewProjectile(Player.GetSource_EffectItem<FrigidGraspKeyEffect>(), Player.Center, 12f * Player.SafeDirectionTo(Main.MouseWorld), ProjectileID.IceBlock, FrigidGraspKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, Player.tileTargetX, Player.tileTargetY);
+            var dir = Player.SafeDirectionTo(Main.MouseWorld);
+            var target = Player.Center + dir * 120;
+            var perpendicular = dir.RotatedBy(MathHelper.PiOver2);
+
+            for (int i = -2; i <= 2; i++)
+            {
+                var pos = target + perpendicular * i * 16;
+                var tilePos = pos.ToTileCoordinates();
+                Projectile.NewProjectile(Player.GetSource_EffectItem<FrigidGraspKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FrigidGraspProjectile>(), FrigidGraspKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
+            }
+            
         }
 
 

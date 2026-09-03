@@ -185,7 +185,7 @@ AtrophiedBuff: {
 
 BerserkedBuff: {
 	DisplayName: Berserked
-	Description: Increased offense, decreased defense, and you cannot control yourself
+	Description: Increased attack speed, decreased defense, and you cannot control yourself
 }
 
 BloodDrinkerBuff: {
@@ -791,6 +791,11 @@ GuttedHeartCDBuff: {
 BeeDamageBuff: {
 	DisplayName: Bee Damage Buff
 	Description: Mods.FargowiltasSouls.Buffs.BeeDamageBuff.Description
+}
+
+ShadowAmplifyBuff: {
+	DisplayName: Shadow Amplify Buff
+	Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
 }
 
 HiveDamageBuff: {

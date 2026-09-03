@@ -34,7 +34,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
 
             player.AddEffect<AgitatingLensInstall>(Item);
-            player.AddEffect<LensDashBoost>(Item);
         }
     }
     public class AgitatingLensInstall : AccessoryEffect
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (!player.HasBuff(ModContent.BuffType<BerserkerInstallBuff>()) && !player.HasBuff(ModContent.BuffType<BerserkerInstallCDBuff>()))
             {
                 SoundEngine.PlaySound(SoundID.Item119, player.Center);
-                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), FargoSoulsUtil.SecondsToFrames(8));
+                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), FargoSoulsUtil.SecondsToFrames(5));
                 player.FargoSouls().BerserkedFromAgitation = true;
                 for (int i = 0; i < 60; i++)
                 {
@@ -58,10 +57,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 }
             }
         }
-    }
-    public class LensDashBoost : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
     }
 }

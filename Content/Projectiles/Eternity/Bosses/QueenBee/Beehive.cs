@@ -1,6 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -28,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         {
 
             NPC.damage = 35;
-            NPC.lifeMax = 116 / 2;
+            NPC.lifeMax = 180 / 2;
             NPC.width = 30;
             NPC.height = 30;
             NPC.aiStyle = -1;
@@ -63,6 +64,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         public override bool CanBeHitByNPC(NPC attacker) => false;
         public override void AI()
         {
+            if (EModeGlobalNPC.beeBoss < 0)
+            {
+                NPC.StrikeInstantKill();
+                return;
+            }
             if (NPC.ai[2] == 0) // thrown
             {
                 NPC.defense = 20;

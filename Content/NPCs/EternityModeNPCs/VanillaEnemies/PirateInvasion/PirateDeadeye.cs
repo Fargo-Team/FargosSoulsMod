@@ -32,8 +32,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             armSource = new Rectangle(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = new(7, 4);
             swordOrigin = new(18, 10);
-            npc.frame.Height = 60;
-            Main.npcFrameCount[npc.type] = 16;
+            //npc.frame.Height = 60;
+            //Main.npcFrameCount[npc.type] = 16;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
@@ -53,10 +53,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             int frameNumber = npc.frame.Y / npc.frame.Height;
             Rectangle frame = new(0, armless.Height() / Main.npcFrameCount[npc.type] * frameNumber, armless.Width(), armless.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, 60 * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             int[] upframes = [3, 4, 5, 10, 11, 12];
             DrawSwordArm(npc, spriteBatch, drawColor, 0, upShoulder: upframes.Contains(frameNumber));
-            
             
             return false;
         }
@@ -106,6 +105,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 npc.velocity.Y *= 0.95f;
             }
             Player target = Main.player[npc.target];
+            bool onScreen = Math.Abs(target.Center.X - npc.Center.X) < 1920 / 2 && Math.Abs(target.Center.Y - npc.Center.Y) < 1080 / 2;
 
             Rectangle targetRect = new Rectangle((int)target.position.X, (int)target.position.Y, target.width, target.height);
             if (target.Center.X < npc.Center.X) targetRect.X += 800;
@@ -180,11 +180,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                     }
                 }
             }
-            if (Collision.CanHitLine(npc.Center, 1, 1, target.Center, 1, 1)){
+            if (Collision.CanHitLine(npc.Center, 1, 1, target.Center, 1, 1) && onScreen){
                 AttackTimer++;
                 if (AttackTimer == 120 && FargoSoulsUtil.HostCheck)
                 {
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 13, ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage(80), 1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage(80), 1);
                 }
             }
             else

@@ -235,10 +235,6 @@ namespace FargowiltasSouls.Content.Items
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (modPlayer.Berserked)
-            {
-                return true;
-            }
             return base.CanAutoReuseItem(item, player);
         }
         public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)

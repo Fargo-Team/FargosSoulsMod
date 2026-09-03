@@ -18,8 +18,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         public override string Texture => FargoSoulsUtil.EmptyTexture;
         public override void SetDefaults()
         {
-            Projectile.width = 140;
-            Projectile.height = 140;
+            Projectile.width = 180;
+            Projectile.height = 180;
             Projectile.friendly = false;
             Projectile.hostile = true;
             Projectile.ignoreWater = false;

@@ -1,9 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,6 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ShadowBolt : ModProjectile, IPixelatedPrimitiveRenderer
     {
+        
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ClothiersCurse);
 
         public override void SetStaticDefaults()
@@ -27,14 +30,17 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.penetrate = 1;
+            Projectile.penetrate = 6;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = false;
             AIType = ProjectileID.Bullet;
+
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = 60;
         }
-        public ref float Force => ref Projectile.ai[0];
+        public ref float TravelTime => ref Projectile.ai[0];
         public ref float Side => ref Projectile.ai[1];
-        public ref float Timer => ref Projectile.ai[2];
+        public int Timer;
         public Vector2 BaseVelocity = Vector2.Zero;
         public override void AI()
         {
@@ -51,7 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (BaseVelocity == Vector2.Zero)
             {
-                BaseVelocity = Projectile.velocity;
+                BaseVelocity = Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.ai[2];
             }
 
 
@@ -60,21 +66,28 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.dust[d].velocity = -Projectile.velocity / 2;
             Main.dust[d].fadeIn = 0.5f;
 
-            Projectile.velocity = BaseVelocity * (1f + Force * 0.7f) + BaseVelocity.RotatedBy(MathHelper.PiOver2 * Side) * MathF.Cos(MathHelper.TwoPi * Timer / 30) * 0.4f;
-            int target = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 800, true, true);
-            if (target != -1 && Force > 0 && Timer < 60)
+            Projectile.velocity = BaseVelocity + BaseVelocity.RotatedBy(MathHelper.PiOver2 * Side) * MathF.Cos(MathHelper.Pi * Timer / TravelTime) * 0.5f;
+           
+
+            if (Timer >= TravelTime)
             {
-                NPC n = Main.npc[target];
-                BaseVelocity = BaseVelocity.RotateTowards(Projectile.SafeDirectionTo(n.Center + n.velocity).ToRotation(), 0.05f);
+                Projectile.Kill();
             }
-            if (Timer >= 30)
-                Projectile.tileCollide = true;
 
             Timer++;
         }
 
         public override void OnKill(int timeleft)
         {
+            Projectile.position = Projectile.Center;
+            Projectile.width = Projectile.height = 120;
+            Projectile.Center = Projectile.position;
+
+            if (Projectile.owner == Main.myPlayer)
+                Projectile.Damage();
+
+            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+
             for (int num468 = 0; num468 < 20; num468++)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 2f);
@@ -85,7 +98,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.ShadowFlame, 30);
+            target.AddBuff(ModContent.BuffType<ShadowAmplifyBuff>(), 60 * 8);
         }
 
         public override bool PreDraw(ref Color lightColor)

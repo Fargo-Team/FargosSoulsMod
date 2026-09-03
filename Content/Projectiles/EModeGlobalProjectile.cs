@@ -1,4 +1,5 @@
 using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
@@ -24,6 +25,7 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -2509,6 +2511,15 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         Texture2D texture = projectile.GetTexture();
                         Main.EntitySpriteDraw(texture, projectile.Center - Main.screenPosition, null, lightColor, projectile.rotation, texture.Size() / 2, projectile.scale, SpriteEffects.None);
+                    }
+                    return false;
+                case ProjectileID.BulletDeadeye:
+                    {
+                        Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Pirates", "DeadeyeBullet");
+                        Rectangle ball = new(0, 0, 6, 6);
+                        Rectangle trail = new(6, 0, 6, 24);
+                        Main.EntitySpriteDraw(t.Value, projectile.Center - Main.screenPosition, trail, Color.White, projectile.rotation, new Vector2(3, 4), projectile.scale, SpriteEffects.None);
+                        Main.EntitySpriteDraw(t.Value, projectile.Center - Main.screenPosition, ball, lightColor, MathHelper.ToRadians(projectile.timeLeft*2), ball.Size()/2, projectile.scale * 1.15f, SpriteEffects.None);
                     }
                     return false;
             }

@@ -57,7 +57,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             int[] upframes = [3, 4, 5, 10, 11, 12];
             DrawSwordArm(npc, spriteBatch, drawColor, 0, upShoulder: upframes.Contains(frameNumber));
             
-            
             return false;
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
@@ -185,7 +184,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 AttackTimer++;
                 if (AttackTimer == 120 && FargoSoulsUtil.HostCheck)
                 {
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 13, ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage(80), 1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage(80), 1);
                 }
             }
             else

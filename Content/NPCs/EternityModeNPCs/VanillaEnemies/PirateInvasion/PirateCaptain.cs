@@ -48,12 +48,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             swordRotation = MathHelper.ToRadians(-45);
             swordAngle = MathHelper.ToRadians(45);
             flipSword = true;
-            entity.lifeMax = 4000;
+            entity.lifeMax = 4800;
         }
         public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
         {
             float hpMult = Main.masterMode ? 1.5f : Main.expertMode ? 1.2f : 1f;
-            npc.lifeMax = (int)(4000 * balance * bossAdjustment * hpMult);
+            npc.lifeMax = (int)(4800 * balance * bossAdjustment * hpMult);
+        }
+        public override void SafeModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
+        {
+            if (ProjectileID.Sets.CultistIsResistantTo[projectile.type])
+            {
+                modifiers.FinalDamage *= 0.8f;
+            }
+            base.SafeModifyHitByProjectile(npc, projectile, ref modifiers);
         }
         public override void OnKill(NPC npc)
         {

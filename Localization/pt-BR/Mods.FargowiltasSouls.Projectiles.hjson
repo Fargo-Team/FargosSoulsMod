@@ -1011,6 +1011,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
 // SquirrelMageStaff.DisplayName: Squirrel Mage Staff
 // SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+// HiveHornet.DisplayName: Hive Hornet
 // CoinProjectile.DisplayName: Coin
 // RocksongHeld.DisplayName: Rocksong Held
 // RocksongProj.DisplayName: Pebble
@@ -1022,3 +1023,4 @@ PlasmaProj.DisplayName: Raio de Plasma
 // PirateExplosion.DisplayName: Pirate Explosion
 // LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
+// HiveField.DisplayName: Hive Field

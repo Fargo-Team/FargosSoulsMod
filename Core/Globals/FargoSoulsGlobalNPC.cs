@@ -58,6 +58,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public bool FirstTick;
         //        //debuffs
+        public bool HiveDamage;
         public bool OriPoison;
         public bool EarthPoison;
         public int EarthDoTValue; //value to base Earth Poison DoT on.
@@ -154,6 +155,7 @@ namespace FargowiltasSouls.Core.Globals
             SoulBurnMarked = false;
             // Corrupted = false;
             // CorruptedForce = false;
+            HiveDamage = false;
             OriPoison = false;
             EarthPoison = false;
             Electrified = false;

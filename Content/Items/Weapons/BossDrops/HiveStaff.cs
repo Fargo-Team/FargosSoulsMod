@@ -1,10 +1,13 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
@@ -38,12 +41,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            player.FindSentryRestingSpot(type, out int XPosition, out int YPosition, out int YOffset);
-            YOffset += 5;
-            position = new Vector2(XPosition, YPosition - YOffset);
-            int p = Projectile.NewProjectile(source, position, Vector2.Zero, type, damage, knockback, player.whoAmI);
-            if (p.IsWithinBounds(Main.maxProjectiles))
-                Main.projectile[p].originalDamage = Item.damage;
+            Vector2 offset = new Vector2(-4,20);
+
+            int hornet = Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<HiveHornet>(), 0, knockback, player.whoAmI);
+            int hive = Projectile.NewProjectile(source, Main.MouseWorld + offset, Vector2.UnitY, type, damage, knockback, player.whoAmI);
+            Main.projectile[hornet].ai[2] = hive;
+            Main.projectile[hive].ai[2] = hornet;
+
+            if (hive.IsWithinBounds(Main.maxProjectiles))
+                Main.projectile[hive].originalDamage = Item.damage;
+
             player.UpdateMaxTurrets();
             return false;
         }

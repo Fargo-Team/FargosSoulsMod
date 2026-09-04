@@ -56,9 +56,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             CreateRecipe()
                 .AddIngredient(ModContent.ItemType<MinerEnchant>())
-                .AddRecipeGroup("FargowiltasSouls:AnyCobaltBar", 30)
-                .AddIngredient(ItemID.RockGolemHead)
-                .AddIngredient(ItemID.MilkCarton)
+                .AddRecipeGroup("FargowiltasSouls:AnyMythrilBar", 30)
+                .AddIngredient(ItemID.RubblemakerSmall)
+                .AddIngredient(ItemID.DeadMansSweater) //preparation for it becoming an armor piece OHGOD
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }

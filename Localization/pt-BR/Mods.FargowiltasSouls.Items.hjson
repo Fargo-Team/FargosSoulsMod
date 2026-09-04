@@ -803,11 +803,14 @@ WoodEnchant: {
 
 WoodlandCharm: {
 	// DisplayName: Woodland Charm
-	// Tooltip: <right> in inventory to cycle carving
-	// OwlName: Owl Charm
-	// Squirrel: Increases max life by 40, but not to more than 400
-	// Owl: Spelunker and Shine Potion effect
-	// Bunny: +25% movement speed
+	/* Tooltip:
+		'''
+		Grants an effect based off the current carving
+		<right> in inventory to cycle carving
+		''' */
+	// Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 40, but not to more than 400"
+	// Owl: "[c/cdb997:Owl Carving:] Exposes nearby treasure and increases night vision"
+	// Bunny: "[c/cdb997:Bunny Carving:] 25% increased movement speed"
 }
 
 BoxofGizmos: {

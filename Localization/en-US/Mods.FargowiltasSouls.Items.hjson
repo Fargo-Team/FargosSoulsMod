@@ -793,7 +793,7 @@ WoodEnchant: {
 
 WoodlandCharm: {
 	DisplayName: Woodland Charm
-	Tooltip: 
+	Tooltip:
 		'''
 		Grants an effect based off the current carving
 		<right> in inventory to cycle carving

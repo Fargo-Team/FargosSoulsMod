@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.GoldGreaves)
                 .AddIngredient(ItemID.RubyStaff)
                 .AddIngredient(ItemID.GoldenDelight)
-                .AddIngredient(ItemID.GoldWatch)
+                .AddIngredient(ItemID.HoneyBucket)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

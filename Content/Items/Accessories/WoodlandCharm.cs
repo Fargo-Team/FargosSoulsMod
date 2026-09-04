@@ -61,8 +61,28 @@ namespace FargowiltasSouls.Content.Items.Accessories
                     break;
                 case 1:
                     player.nightVision = true;
-                    //player.findTreasure = true;
-                    Main.instance.SpelunkerProjectileHelper.AddSpotToCheck(player.Center);
+
+                    // ahhhh ugly ass vanilla code yes :D
+                    if (player.miscCounter % 10 == 0)
+                    {
+                        int tileRange = 20;
+                        int num798 = (int)player.Center.X / 16;
+                        int num799 = (int)player.Center.Y / 16;
+                        for (int num800 = num798 - tileRange; num800 <= num798 + tileRange; num800++)
+                        {
+                            for (int num801 = num799 - tileRange; num801 <= num799 + tileRange; num801++)
+                            {
+                                if (Main.rand.NextBool(4) && new Vector2(num798 - num800, num799 - num801).Length() < (float)tileRange && num800 > 0 && num800 < Main.maxTilesX - 1 && num801 > 0 && num801 < Main.maxTilesY - 1 && Main.tile[num800, num801] != null && Main.tile[num800, num801].HasTile && Main.IsTileSpelunkable(num800, num801))
+                                {
+                                    int num802 = Dust.NewDust(new Vector2(num800 * 16, num801 * 16), 16, 16, DustID.TreasureSparkle, 0f, 0f, 150, default, 0.3f);
+                                    Main.dust[num802].fadeIn = 0.75f;
+                                    Dust dust2 = Main.dust[num802];
+                                    dust2.velocity *= 0.1f;
+                                    Main.dust[num802].noLight = true;
+                                }
+                            }
+                        }
+                    }
                     break;
                 case 2:
                     player.moveSpeed += 0.25f;

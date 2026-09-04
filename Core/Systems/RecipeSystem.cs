@@ -43,6 +43,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltBar, ItemID.PalladiumBar), ItemID.CobaltBar, ItemID.PalladiumBar);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltBar", group);
 
+            //mythril, this group only exists in 1.4.5 :(
+            group = new RecipeGroup(() => ItemXOrY(ItemID.MythrilBar, ItemID.OrichalcumBar), ItemID.MythrilBar, ItemID.OrichalcumBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyMythrilBar", group);
+
             /*group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltRepeater, ItemID.PalladiumRepeater), ItemID.CobaltRepeater, ItemID.PalladiumRepeater);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltRepeater", group);
 

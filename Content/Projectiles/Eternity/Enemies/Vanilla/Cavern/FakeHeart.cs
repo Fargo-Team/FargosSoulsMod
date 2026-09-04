@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         {
             Projectile.width = 12;
             Projectile.height = 12;
-            Projectile.timeLeft = 600;
+            Projectile.timeLeft = 60 * 6;
             Projectile.hostile = true;
             Projectile.aiStyle = -1;
             CooldownSlot = ImmunityCooldownID.TileContactDamage;
@@ -28,6 +28,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
         public override void AI()
         {
+            if (Projectile.timeLeft >= 60 * 6 - 1)
+            {
+                Projectile.scale = 0f;
+            }
             float gravity = .1f;
             float yMax = 7f;
 
@@ -40,6 +44,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
             float rand = Main.rand.Next(90, 111) * 0.01f * (Main.essScale * 0.5f);
             Lighting.AddLight(Projectile.Center, 0.5f * rand, 0.1f * rand, 0.1f * rand);
+
+            if (Projectile.timeLeft < 30)
+            {
+                Projectile.damage = 0;
+                Projectile.scale -= 1f / 30;
+            }
+            else
+            {
+                if (Projectile.scale < 1)
+                    Projectile.scale += 1f / 10;
+            }
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -60,11 +75,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
         public override bool CanHitPlayer(Player target)
         {
-            if (Projectile.Colliding(Projectile.Hitbox, target.Hitbox))
+            if (Projectile.Colliding(Projectile.Hitbox, target.Hitbox) && target.hurtCooldowns[0] == 0)
             {
                 if (target.FargoSouls().DevianttHeartItem == null)
                 {
-                    target.hurtCooldowns[0] = 0;
                     var defense = target.statDefense;
                     float endurance = target.endurance;
                     target.statDefense.FinalMultiplier *= 0;

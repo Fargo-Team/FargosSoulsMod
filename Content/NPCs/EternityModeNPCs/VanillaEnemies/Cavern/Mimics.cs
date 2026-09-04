@@ -1,8 +1,10 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -28,6 +30,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public int InvulFrameTimer;
         public int AttackTimer = 0;
         public int Attack = 0;
+        public int SubState;
+        public int SubTimer;
         public int FlightCD = 0;
         public bool Flying = false;
 
@@ -75,6 +79,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     npc.frame.Y += frameHeight * 6;
                 }
             }
+            if (Attack == 0 && SubState is 2 or 3)
+            {
+                npc.frame.Y = 0;
+                npc.frameCounter = 0;
+                if (npc.ai[3] == 2f)
+                {
+                    npc.frame.Y += frameHeight * 6;
+                }
+            }
         }
 
         public override bool SafePreAI(NPC npc)
@@ -103,215 +116,161 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 return false;
             }
 
-            bool returnbool = base.SafePreAI(npc); //used so entire PreAI always runs
+            bool returnbool = base.SafePreAI(npc);
 
-            if (!Main.hardMode && npc.life > npc.lifeMax / 2)
+            if (!Main.hardMode && npc.life > npc.lifeMax * 0.9f)
                 return returnbool;
 
-            const int AttackCD = 180; //time between attacks where mimic does the vanilla ai
+            const int AttackCD = 240; //time between attacks where mimic does the vanilla ai
 
             if (npc.type == NPCID.Mimic || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic) //delete ice mimic and give it its own attacks later
             {
                 //Main.NewText(npc.ai[0].ToString() + " | " + npc.ai[1].ToString() + " | " + npc.ai[2].ToString() + " | " +  npc.ai[3].ToString());
                 //Main.NewText(npc.localAI[0].ToString() + " | " + npc.localAI[1].ToString() + " | " + npc.localAI[2].ToString() + " | " + npc.localAI[3].ToString());
-                void TeleportPunchAttack()
-                {
-                    int Timer = AttackTimer - AttackCD;
-                    if (Timer == 1)
-                    {
-                        LockVector = player.Center + (player.velocity * 3);
-                        npc.velocity.X = 0;
-                        SoundEngine.PlaySound(SoundID.Item6, npc.Center);
-                    }
-                    if (Timer > 1 && Timer < 60)
-                    {
-                        for (int i = 0; i < 10; i++)
-                        {
-                            Dust.NewDust(LockVector - new Vector2(npc.width / 2, npc.height / 2), npc.width, npc.height, DustID.MagicMirror);
-                        }
-                    }
-                    if (Timer == 60)
-                    {
-                        npc.position = LockVector - new Vector2(npc.width / 2, npc.height / 2);
-                        npc.netUpdate = true;
-                        NetSync(npc);
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<MimicTitanGlove>(), 0, 1f, Main.myPlayer, ai1: npc.whoAmI);
-                        }
-                    }
-                    if (Timer == 120)
-                    {
-                        npc.velocity = npc.SafeDirectionTo(player.Center) * 20;
-                        SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash, npc.Center);
-                        npc.noGravity = true;
-                        //npc.noTileCollide = true;
-                    }
-                    npc.velocity *= 0.99f;
-                    if (Timer == 140)
-                    {
-                        npc.noGravity = false;
-                        //npc.noTileCollide = false;
-                    }
 
-                    if (Timer >= 160)
-                    {
-                        AttackTimer = 0;
-                    }
-                }
-                void DaggerAttack()
-                {
-                    int Timer = AttackTimer - AttackCD;
-                    npc.velocity.X = 0;
-                    if (Timer % 20 == 0 && Timer <= 20 && FargoSoulsUtil.HostCheck)
-                    {
-                        float DaggerSpeed = 4;
-                        float rot = MathHelper.ToRadians(Main.rand.NextFloat(-6, 6));
-                        Vector2 DaggerPosition = npc.Center + new Vector2(Main.rand.Next(-10, 10), Main.rand.Next(-10, 10));
-                        Vector2 DaggerVelocity = (Vector2.Normalize(player.Center - DaggerPosition) * DaggerSpeed).RotatedBy(rot);
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), DaggerPosition, DaggerVelocity, ModContent.ProjectileType<MimicDagger>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1f, Main.myPlayer);
-                    }
-                    if (Timer >= 100)
-                    {
-                        AttackTimer = 0;
-                    }
-                }
-                void StarveilAttack()
-                {
-                    int Timer = AttackTimer - AttackCD;
-                    const int StarAmount = 3;
-                    npc.velocity.X = 0;
-
-                    if (Timer == 5 && FargoSoulsUtil.HostCheck)
-                    {
-                        for (int i = 0; i < StarAmount; i++)
-                        {
-                            float StarSpeed = 12;
-                            float randrot = MathHelper.ToRadians(1);
-                            Vector2 StarPosition = npc.Center + new Vector2(-300 + Main.rand.Next(800), -1000);
-                            Vector2 StarVelocity = (Vector2.Normalize(player.Center - StarPosition) * StarSpeed).RotatedBy(Main.rand.NextFloat(-randrot, randrot));
-                            int p = Projectile.NewProjectile(npc.GetSource_FromThis(), StarPosition, StarVelocity, ModContent.ProjectileType<MimicHallowStar>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1f, Main.myPlayer);
-                            Main.projectile[p].friendly = false;
-                            Main.projectile[p].hostile = true;
-                            Main.projectile[p].tileCollide = false;
-                        }
-                    }
-
-                    if (Timer >= 60)
-                    {
-                        AttackTimer = 0;
-                    }
-                }
-
-                void Flight()
-                {
-
-                    //if (Math.Abs(npc.velocity.ToRotation() - npc.SafeDirectionTo(player.Center).ToRotation()) > Math.PI) //if velociting in the wrong direction, change direction toward player
-                    //npc.velocity = npc.SafeDirectionTo(player.Center);
-
-                    //npc.velocity += npc.SafeDirectionTo(player.Center) * 0.5f;
-                    FlyToward(player.Center);
-                    npc.noTileCollide = true;
-                    npc.noGravity = true;
-                    if (npc.localAI[3] % 10 == 0)
-                    {
-                        SoundEngine.PlaySound(SoundID.Run, npc.Center);
-                    }
-                    Dust.NewDust(npc.Center + new Vector2(0, npc.height / 2), 0, 0, DustID.Cloud, Scale: 1.5f);
-                    npc.localAI[3]++;
-                    if (npc.Distance(player.Center) < 200 && Collision.CanHitLine(npc.position, npc.width, npc.height, player.position, player.width, player.height))
-                    {
-                        FlightCD = 60 * 15;
-                        Flying = false;
-                        npc.noGravity = false;
-                        npc.noTileCollide = false;
-                        npc.localAI[3] = 0;
-                        npc.velocity = Vector2.Zero;
-                    }
-                }
-
-                void FlyToward(Vector2 v)
-                {
-                    float inertia = 5f;
-                    float deadzone = 25f;
-                    Vector2 vectorToIdlePosition = v - npc.Center;
-                    float num = vectorToIdlePosition.Length();
-                    if (num > deadzone)
-                    {
-                        vectorToIdlePosition.Normalize();
-                        vectorToIdlePosition *= 6;
-                        npc.velocity = (npc.velocity * (inertia - 1f) + vectorToIdlePosition) / inertia;
-                    }
-                    else if (npc.velocity == Vector2.Zero)
-                    {
-                        npc.velocity.X = -0.15f;
-                        npc.velocity.Y = -0.05f;
-                    }
-                }
 
                 if (npc.life < npc.lifeMax && npc.ai[0] == 1 && player.active && !player.dead) //if mimic awake and target active
                 {
-                    if (AttackTimer < AttackCD) //only do flight when not attacking
-                    {
-                        if (FlightCD == 0 && (npc.Distance(player.Center) > 1000 || (npc.Distance(player.Center) > 200 && !Collision.CanHitLine(npc.position, npc.width, npc.height, player.position, player.width, player.height)))) //if far or collision, fly toward target
-                        {
-                            Flying = true;
-                        }
-                        if (Flying)
-                        {
-                            Flight();
-                            if (AttackTimer < AttackCD - 5)
-                            {
-                                AttackTimer++; //progress attack timer up to attack, even while flying, so you dont cheese by just letting him charge forever
-                            }
-                            return false; //no attacking or normal ai while flying
-                        }
-                    }
-                    if (FlightCD > 0)
-                    {
-                        FlightCD--;
-                    }
                     if (AttackTimer == AttackCD - 5) //get random a bit before, for net sync
                     {
+                        
+
                         Attack = Main.rand.Next(3);
-                        //Main.NewText(Attack.ToString());
+                        if (Attack == 2) // double chance for coin spit
+                            Attack = 1;
+                        if (npc.Distance(player.Center) > 500 || !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1)) // always slam if far or no LOS
+                            Attack = 0;
                         npc.netUpdate = true;
                         NetSync(npc);
                     }
                     if (AttackTimer >= AttackCD)
                     {
+                        
+                        int timer = AttackTimer - AttackCD;
                         switch (Attack)
                         {
-                            case 0:
+                            case 0: // slam
                                 {
-                                    TeleportPunchAttack();
-                                    break;
+                                    if (SubState == 0)
+                                    {
+                                        if (npc.velocity.Y == 0)
+                                        {
+                                            SubState = 1;
+                                            npc.netUpdate = true;
+                                        }
+                                    }
+                                    else if (SubState == 1)
+                                    {
+                                        
+                                        npc.noTileCollide = true;
+                                        var desiredPos = player.Center - Vector2.UnitY * 170;
+                                        if (npc.Center.Y > player.Center.Y)
+                                            desiredPos = new(MathHelper.Lerp(npc.Center.X, desiredPos.X, 0.4f), desiredPos.Y);
+
+                                        npc.noGravity = true;
+                                        Movement(npc, desiredPos, 2f, 12);
+
+                                        if (npc.Distance(desiredPos) < 40 && Math.Abs(npc.Center.X - desiredPos.X) < 15)
+                                        {
+                                            SubState = 2;
+                                            npc.netUpdate = true;
+                                        }
+                                    }
+                                    else if (SubState == 2)
+                                    {
+                                        npc.velocity *= 0;
+                                        npc.noGravity = true;
+                                        SubTimer++;
+                                        if (SubTimer >= 20)
+                                        {
+                                            SubState = 3;
+                                            npc.velocity.Y += 1;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        npc.noGravity = true;
+
+                                        if (!Collision.SolidCollision(npc.position, npc.width, npc.height))
+                                            npc.noTileCollide = false;
+
+                                        npc.velocity.X *= 0;
+                                        if (npc.velocity.Y == 0)
+                                        {
+                                            if (timer == 1)
+                                            {
+                                                SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, npc.Center);
+
+                                                for (int i = -3; i <= 3; i++)
+                                                {
+                                                    var pos = npc.Bottom + Vector2.UnitX * 16 * i;
+                                                    pos.X += Main.rand.NextFloat(-10f, 10f);
+                                                    var oldY = pos.Y;
+                                                    pos = FargoSoulsUtil.FindGround(pos, true);
+                                                    if (Math.Abs(oldY - pos.Y) < 16 * 4)
+                                                    {
+                                                        Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
+                                                        new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 40, 0.25f, 1f).Spawn();
+                                                    }
+                                                    
+                                                }
+
+                                                if (FargoSoulsUtil.HostCheck)
+                                                {
+                                                    for (int i = -1; i <= 1; i += 2)
+                                                        Projectile.NewProjectile(npc.GetSource_FromThis(), new(npc.position.X + Main.rand.Next(npc.width), npc.position.Y),
+                                                            (-Vector2.UnitY).RotatedBy(MathHelper.PiOver2 * i * Main.rand.NextFloat(0.85f, 1f)) * Main.rand.NextFloat(7, 13), ModContent.ProjectileType<FakeHeart>(), Main.hardMode ? 80 : 40, 0f, Main.myPlayer);
+                                                }
+                                            }
+                                            AttackTimer++;
+                                            if (timer >= 30)
+                                            {
+                                                npc.noGravity = false;
+                                                npc.noTileCollide = false;
+                                                AttackTimer = 0;
+                                                npc.netUpdate = true;
+                                            }
+                                            
+                                        }
+                                        if (npc.velocity.Y < 20)
+                                            npc.velocity.Y += 1f;
+                                    }
                                 }
-                            case 1:
-                                {
-                                    DaggerAttack();
-                                    break;
-                                }
-                            case 2:
-                                {
-                                    StarveilAttack();
-                                    break;
-                                }
+                                break;
                             default:
                                 {
-                                    break;
+                                    Attack = 0;
                                 }
+                                break;
                         }
                         returnbool = false; //don't run AI when attacking
                     }
+                    else
+                    {
+                        SubState = 0;
+                        SubTimer = 0;
 
-                    AttackTimer++;
+                        AttackTimer++;
+
+                        if (npc.Distance(player.Center) > 500 || !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1))
+                            AttackTimer++;
+                    }
+                    
                 }
             }
 
             return returnbool;
         }
+        public static void Movement(NPC npc, Vector2 desiredPos, float speedMod, int maxMovementSpeed)
+        {
+            float Acceleration = 0.25f;
 
+            float accel = Acceleration * speedMod;
+            float decel = Acceleration * 5 * speedMod;
+            float max = maxMovementSpeed * speedMod;
+            float resistance = npc.velocity.Length() * accel / max;
+            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, accel - resistance, decel + resistance);
+        }
         public override void AI(NPC npc)
         {
             base.AI(npc);
@@ -340,14 +299,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
-
-            if ((npc.type != NPCID.Mimic || npc.ai[3] != 3f) && FargoSoulsUtil.HostCheck)
-            {
-                int max = 5;
-                for (int i = 0; i < max; i++)
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.position.X + Main.rand.Next(npc.width), npc.position.Y + Main.rand.Next(npc.height),
-                        Main.rand.Next(-30, 31) * .1f, Main.rand.Next(-40, -15) * .1f, ModContent.ProjectileType<FakeHeart>(), 20, 0f, Main.myPlayer);
-            }
         }
     }
 }

@@ -4535,3 +4535,8 @@ CaptainsHandcannon: {
 		Hold <right> to fire only cannonballs at a higher rate
 		''' */
 }
+
+PirateCanon: {
+	// DisplayName: The Pirate Canon
+	// Tooltip: Critical hits deal more damage and inflict midas
+}

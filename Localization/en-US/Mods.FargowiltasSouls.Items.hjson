@@ -3299,7 +3299,12 @@ BaronRelic: {
 
 HiveStaff: {
 	DisplayName: Hive Staff
-	Tooltip: "'The enslaved minions of a defeated foe...'"
+	Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a hanging hive to swam your enemies
+		'If ya can't beat 'em, bee 'em!'
+		'''
 }
 
 ROBGyro: {

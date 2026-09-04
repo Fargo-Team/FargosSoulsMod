@@ -1624,20 +1624,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int GetHealMultiplier(int heal)
         {
             float multiplier = 1f;
-            bool squire = SquireEnchantItem != null;
-            bool valhalla = ValhallaEnchantActive;
-            if ((squire || valhalla))
-            {
-                bool forceEffect = SquireEnchantItem != null && SquireEnchantItem.ModItem is BaseEnchant && (ForceEffect<SquireEnchant>() || ForceEffect<ValhallaKnightEnchant>());
-                if (Eternity)
-                    multiplier = 5f;
-                else if (forceEffect && valhalla)
-                    multiplier = 1.25f;
-                else if (valhalla || (forceEffect && squire))
-                    multiplier = 1.15f;
-                else if (squire)
-                    multiplier = 1.10f;
-            }
+
+            if (Player.HasEffect<HallowHealMultiplier>())
+                multiplier *= HallowHealMultiplier.HealMultiplier(Player);
 
             if (MutantPresence)
                 multiplier *= 0.8f;
@@ -1654,18 +1643,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     healValue = 50;
 
             PatreonPlayer.Lumina_GetHealValue(Player, ref healValue);
-
-            if (Player.HasEffect<HallowEffect>())
-            {
-
-                if (FargowiltasSouls.DrawingTooltips)
-                {
-                    float mult = Player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
-                    healValue = (int)(healValue * mult);
-                }
-                else
-                    healValue = 0;
-            }
         }
 
         public override void GetHealMana(Item item, bool quickHeal, ref int healValue)

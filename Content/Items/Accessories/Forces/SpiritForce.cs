@@ -43,7 +43,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             // forbidden
             //player.AddEffect<ForbiddenEffect>(Item);
             // hallow
-            player.AddEffect<HallowEffect>(Item);
+            //player.AddEffect<HallowEffect>(Item); repel
+            player.AddEffect<HallowOverheal>(Item);
+            player.AddEffect<HallowHealMultiplier>(Item);
             // ahallow
             if (!player.HasEffect<SpiritTornadoEffect>())
                 AncientHallowEnchant.AddEffects(player, Item);

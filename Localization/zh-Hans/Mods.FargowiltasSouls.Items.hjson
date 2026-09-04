@@ -273,7 +273,6 @@ HallowEnchant: {
 		使用治疗药水时会产生冲击波，可击退附近的敌对弹幕
 		《Hit me with your best shot》
 		'''
-	OverTime: 随时间推移
 	WizardEffect: 药水治疗量加成从40%提升至70%，冲击波持续时间翻倍
 }
 
@@ -2016,7 +2015,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
 		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
-		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
+		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
@@ -4437,7 +4436,7 @@ StargazersSpectacles: {
 		Drinking healing potions generates up to 10 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
-		Stars can endure twice of the used healing potion's health in damage before shattering
+		Stars can endure twice of the used healing potion's life in damage before shattering
 		''' */
 }
 

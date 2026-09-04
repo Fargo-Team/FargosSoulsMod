@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Content.Items
                 PatreonPlayer.Lumina_ConsumePotion(player);
                 if (player.HasEffect<StargazerEffect>())
                 {
-                    int heal = (int)(item.healLife * (!player.HasEffect<HallowEffect>() ? 1f : player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f));
+                    int heal = modPlayer.GetHealMultiplier(item.healLife);
                     StargazerEffect.StargazerSpawnStars(player, heal);
                 }
 
@@ -145,20 +145,18 @@ namespace FargowiltasSouls.Content.Items
                 }
                 if (player.HasEffect<HallowEffect>())
                 {
-                    int hallowIndex = ModContent.GetInstance<HallowEffect>().Index;
-                    // Hallow needs to disabled so it doesn't set GetHealLife to 0
-                    player.AccessoryEffects().ActiveEffects[hallowIndex] = false;
-                    float mult = player.HasEffectEnchant<HallowEffect>() && player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
-                    modPlayer.HallowHealTotal = player.GetHealLife(item) * mult;
-                    player.SetCooldown<HallowEffect>(600);
-                    player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
+                }
+
+                if (player.HasEffect<HallowOverheal>())
+                {
+                    int heal = modPlayer.GetHealMultiplier(item.healLife);
+
                 }
 
                 modPlayer.StatLifePrevious += modPlayer.GetHealMultiplier(item.healLife);
             }
         }
-
         public override bool ConsumeItem(Item item, Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -532,22 +530,13 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.potion || item.healLife > 0)
             {
-                bool hallow = player.HasEffect<HallowEffect>();
                 bool shroomite = player.HasEffect<ShroomiteHealEffect>() && item.type == ItemID.Mushroom;
-                if (hallow || shroomite)
+                if (shroomite)
                 {
                     if (tooltips.TryFindTooltipLine("HealLife", out var tooltip))
                     {
-                        if (hallow)
-                        {
-                            tooltip.Text = "[i:FargowiltasSouls/HallowEnchant] " + tooltip.Text;
-                            tooltip.Text += $" {Language.GetTextValue("Mods.FargowiltasSouls.Items.HallowEnchant.OverTime")}";
-                        }
-                        if (shroomite)
-                        {
-                            tooltip.Text = "[i:FargowiltasSouls/ShroomiteEnchant] " + tooltip.Text;
-                            tooltip.Text += $" {Language.GetTextValue("Mods.FargowiltasSouls.Items.ShroomiteEnchant.AndMushroomPower")}";
-                        }
+                        tooltip.Text = "[i:FargowiltasSouls/ShroomiteEnchant] " + tooltip.Text;
+                        tooltip.Text += $" {Language.GetTextValue("Mods.FargowiltasSouls.Items.ShroomiteEnchant.AndMushroomPower")}";
                     }
                 }
             }

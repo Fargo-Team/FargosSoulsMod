@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
@@ -26,6 +27,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -317,6 +319,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         #region AI
         public override void AI()
         {
+            EModeGlobalNPC.lifeLightBoss = NPC.whoAmI;
+            CheckSky();
 
             //Defaults
             Player Player = Main.player[NPC.target];
@@ -2895,6 +2899,13 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             obj.Y = vector.Y;
             obj.Z = vector.Z;
             return obj;
+        }
+
+        private void CheckSky()
+        {
+            string name = "FargowiltasSouls:LifelightSky";
+            if (!SkyManager.Instance[name].IsActive())
+                SkyManager.Instance.Activate(name);
         }
         #endregion
     }

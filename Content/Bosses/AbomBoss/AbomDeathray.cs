@@ -15,7 +15,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
-    public class AbomDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class AbomDeathray : BaseDeathray
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
         public AbomDeathray() : base(120, drawDistance: 6000) { }
@@ -150,30 +150,33 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale;
 
-        public static Color ColorFunction(float _) => new(253, 254, 32, 100);
+        public static Color ColorFunction(float _) => AbomSword.darkColor * 2; /*new(253, 254, 32, 100);*/
 
         public override bool PreDraw(ref Color lightColor)
         {
+            //var spriteBatch = Main.spriteBatch;
+
+            //spriteBatch.UseBlendState(BlendState.Additive);
+            //List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            //ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
+            //Color mainColor = AbomSword.midColor;
+            //shader.TrySetParameter("mainColor", mainColor.ToVector4());
+            //shader.TrySetParameter("laserDirection", Projectile.velocity);
+            //shader.TrySetParameter("screenPosition", Main.screenPosition);
+            //shader.SetTexture(FargoAssets.TurbulentNoise.Value, 1, SamplerState.LinearWrap);
+            //shader.SetTexture(FargoAssets.WavyNoise.Value, 2, SamplerState.LinearClamp);
+
+            //PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Shader: shader);
+            //PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
+            //Main.spriteBatch.ResetToDefault();
 
             return false;
         }
 
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        internal void PreparePrimitiveRender()
         {
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
-            Color mainColor = AbomSword.midColor;
-            shader.TrySetParameter("mainColor", mainColor.ToVector4());
-            shader.TrySetParameter("laserDirection", Projectile.velocity);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.SetTexture(FargoAssets.TurbulentNoise.Value, 1, SamplerState.LinearWrap);
-            shader.SetTexture(FargoAssets.WavyNoise.Value, 2, SamplerState.LinearClamp);
-
-            PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader);
-            PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
-            Main.spriteBatch.ResetToDefault();
         }
     }
 }

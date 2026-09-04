@@ -4526,3 +4526,12 @@ Rocksong: {
 		Удерживайте <right>, чтобы удержать до 8 камней рядом с вами
 		'''
 }
+
+CaptainsHandcannon: {
+	// DisplayName: Captain's Handcannon
+	/* Tooltip:
+		'''
+		If you have cannonballs, occasionally fires them alongside bullets
+		Hold <right> to fire only cannonballs at a higher rate
+		''' */
+}

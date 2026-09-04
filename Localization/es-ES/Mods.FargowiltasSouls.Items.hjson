@@ -4520,3 +4520,12 @@ Rocksong: {
 		Hold <right> to stop up to 8 conjured rocks from being fired
 		''' */
 }
+
+CaptainsHandcannon: {
+	// DisplayName: Captain's Handcannon
+	/* Tooltip:
+		'''
+		If you have cannonballs, occasionally fires them alongside bullets
+		Hold <right> to fire only cannonballs at a higher rate
+		''' */
+}

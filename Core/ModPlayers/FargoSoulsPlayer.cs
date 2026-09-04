@@ -100,6 +100,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int EgyptianFlailCD = 0;
         public int SKSCancelTimer;
+        public int CaptainCannonballCounter = 0;
 
         public int The22Incident;
         public bool DevianttIntroduction = false;

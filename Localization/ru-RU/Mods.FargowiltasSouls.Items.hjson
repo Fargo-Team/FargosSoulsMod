@@ -3690,11 +3690,6 @@ Devilshield: {
 		'''
 }
 
-Devilstone: {
-	DisplayName: Демонокамень
-	Tooltip: ""
-}
-
 MainframePainting: {
 	DisplayName: «Мэйнфрейм»
 	Tooltip: «Gonk»

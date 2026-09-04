@@ -244,6 +244,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool FusedLensCursed;
         public bool FusedLensIchor;
         public bool DubiousCircuitry;
+        public bool DubiousCircuitryBuffer;
         public bool Supercharged;
         public bool TwinsInstall;
         public bool Probes;

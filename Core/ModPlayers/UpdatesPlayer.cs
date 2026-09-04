@@ -375,7 +375,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
             }*/
 
-            if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
+            if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>() && !Player.HasEffect<InstallLightningEffect>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());
 
             if (Player.HasBuff<BerserkerInstallBuff>() && !Player.HasEffect<AgitatingLensInstall>() && !Player.HasEffect<SupremeDashEffect>())

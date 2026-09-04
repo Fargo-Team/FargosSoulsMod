@@ -459,7 +459,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             FusedLensCursed = false;
             FusedLensIchor = false;
             TwinsInstall = false;
-            DubiousCircuitry = false;
+            if (!DubiousCircuitryBuffer)
+                DubiousCircuitry = false;
+            DubiousCircuitryBuffer = false;
             Supercharged = false;
             Probes = false;
             PlanterasChild = false;

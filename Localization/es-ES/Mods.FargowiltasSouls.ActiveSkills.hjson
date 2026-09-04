@@ -130,8 +130,8 @@ FusedLensInstall: {
 	// DisplayName: Infuse
 	/* Tooltip:
 		'''
-		Inflicts yourself with Cursed Inferno and Ichor
-		Use again to cleanse Cursed Inferno and Ichor
+		You lose 5 defense and slowly take damage over time
+		Use again to cleanse effect
 		''' */
 }
 
@@ -141,8 +141,19 @@ RemoteLightningEffect: {
 		'''
 		Rain lightning on the cursor, dealing massive damage to enemies and players
 		Taking damage from your lightning supercharges you for 20 seconds
-		While charged, you have increased movement and attack speed and summon 3 probes to fight for you
+		While charged, increased movement and attack speed and you summon 3 probes to fight for you
 		12 second cooldown
+		''' */
+}
+
+InstallLightningEffect: {
+	// DisplayName: Lightning Infuse
+	/* Tooltip:
+		'''
+		Rain lightning on the cursor, dealing massive damage to enemies
+		Getting hit by your lightning infuses you for 10 seconds
+		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
+		6 second cooldown
 		''' */
 }
 

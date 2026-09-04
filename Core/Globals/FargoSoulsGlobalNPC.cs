@@ -58,6 +58,8 @@ namespace FargowiltasSouls.Core.Globals
 
         public bool FirstTick;
         //        //debuffs
+
+        public bool ApprenticePoison;
         public bool OriPoison;
         public bool EarthPoison;
         public int EarthDoTValue; //value to base Earth Poison DoT on.
@@ -158,6 +160,7 @@ namespace FargowiltasSouls.Core.Globals
             // Corrupted = false;
             // CorruptedForce = false;
             OriPoison = false;
+            ApprenticePoison = false;
             EarthPoison = false;
             Electrified = false;
             Cursed = false;
@@ -386,6 +389,17 @@ namespace FargowiltasSouls.Core.Globals
                     Main.dust[dust].noGravity = !Main.rand.NextBool(4);
                     Main.dust[dust].velocity.X *= 0.3f;
                     Main.dust[dust].velocity.Y -= 0.5f;
+                }
+            }
+
+            if (ApprenticePoison)
+            {
+                if (Main.rand.NextBool(3))
+                {
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.RainbowTorch, Alpha: 120, Scale: 0.2f);
+                    d.velocity *= 0.9f;
+                    d.noGravity = true;
+                    d.fadeIn = 1f;
                 }
             }
 
@@ -785,6 +799,19 @@ namespace FargowiltasSouls.Core.Globals
                 if (damage < 2)
                     damage = 2;
             }
+
+            //12 dps?
+            if (ApprenticePoison)
+            {
+                if (npc.lifeRegen > 0)
+                    npc.lifeRegen = 0;
+
+                npc.lifeRegen -= 24;
+
+                if (damage < 2)
+                    damage = 2;
+            }
+
             if (EarthPoison)
             {
                 int EarthDamage = EarthDoTValue;

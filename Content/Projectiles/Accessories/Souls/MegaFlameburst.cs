@@ -1,4 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
@@ -39,23 +41,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            Projectile.scale = 2f;
+            float basedamage = Projectile.ai[1];
 
-            if (Projectile.ai[1] == 0)
-            {
-                Projectile.ai[1] = 1;
-
-                const int num226 = 12;
-                for (int i = 0; i < num226; i++)
-                {
-                    Vector2 vector6 = Vector2.UnitX.RotatedBy(Projectile.rotation) * 6f;
-                    vector6 = vector6.RotatedBy((i - (num226 / 2 - 1)) * 6.28318548f / num226, default) + Projectile.Center;
-                    Vector2 vector7 = vector6 - Projectile.Center;
-                    int num228 = Dust.NewDust(vector6 + vector7, 0, 0, DustID.FlameBurst, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[num228].noGravity = true;
-                    Main.dust[num228].velocity = vector7;
-                }
+            //Nature Scaling
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<NatureForce>()))
+            {   
+                if (Projectile.scale == 1f) Projectile.scale = 3f;
+                if (Projectile.scale > 2f) Projectile.scale -= 1 / 30f;
+                float modifier = Projectile.scale / 2f;
+                Projectile.damage = (int)(basedamage * modifier); 
             }
+            else
+            {
+                Projectile.scale = 2f;
+            }
+
 
             // Spirit Homing
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<SpiritForce>())) {
@@ -85,29 +85,45 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
+            
+            //Will Shred
             FargoSoulsGlobalNPC modNPC = target.FargoSouls();
-            if (modNPC.ApprenticeWillShred < 5 && modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<SpiritForce>()))
+            if (modNPC.ApprenticeWillShred < 5 && modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<WillForce>()))
             {
                 modNPC.ApprenticeWillShred++;
             }
-
+            //Earth Debuff
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<EarthForce>()))
+            {
+                target.AddBuff(ModContent.BuffType<ApprenticeEarthBuff>(), 90);
+            }
 
             base.OnHitNPC(target, hit, damageDone);
         }
 
         public override void OnKill(int timeleft)
         {
+            Player player = Main.player[Projectile.owner];
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
             SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
-            /*
-            int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.InfernoFriendlyBlast, Projectile.damage, 0, Projectile.owner);
-            if (p != Main.maxProjectiles)
+
+            const int num226 = 12;
+            for (int i = 0; i < num226; i++)
             {
-                Main.projectile[p].timeLeft = 5;
-                Main.projectile[p].usesLocalNPCImmunity = true;
-                Main.projectile[p].localNPCHitCooldown = -1;
-                Main.projectile[p].FargoSouls().noInteractionWithNPCImmunityFrames = true;
+                Vector2 vector6 = Vector2.UnitX.RotatedBy(Projectile.rotation) * 6f;
+                vector6 = vector6.RotatedBy((i - (num226 / 2 - 1)) * 6.28318548f / num226, default) + Projectile.Center;
+                Vector2 vector7 = vector6 - Projectile.Center;
+                int num228 = Dust.NewDust(vector6 + vector7, 0, 0, DustID.FlameBurst, 0f, 0f, 0, default, 1.5f);
+                Main.dust[num228].noGravity = true;
+                Main.dust[num228].velocity = vector7;
             }
-            */
+
+            //Terra Explosion
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TerraForce>()))
+            {
+                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ApprenticeExplosion>(), Projectile.damage / 2, 0, Projectile.owner);
+            }
         }
     }
 }

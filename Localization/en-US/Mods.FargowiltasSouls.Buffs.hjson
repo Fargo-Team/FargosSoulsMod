@@ -787,3 +787,8 @@ GuttedHeartCDBuff: {
 	DisplayName: Gutted Heart Cooldown
 	Description: Your creeper shield is reforming
 }
+
+ApprenticeEarthBuff: {
+	DisplayName: Apprentice Earth Buff
+	Description: Mods.FargowiltasSouls.Buffs.ApprenticeEarthBuff.Description
+}

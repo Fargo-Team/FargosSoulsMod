@@ -787,3 +787,8 @@ GuttedHeartCDBuff: {
 	DisplayName: Перезарядка выпотрошенного сердца
 	Description: Ваш щит из зрящих восстанавливается
 }
+
+ApprenticeEarthBuff: {
+	// DisplayName: Apprentice Earth Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeEarthBuff.Description
+}

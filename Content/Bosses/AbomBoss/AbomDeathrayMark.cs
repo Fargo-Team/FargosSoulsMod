@@ -123,10 +123,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
-            shader.TrySetParameter("laserDirection", Projectile.velocity);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.SetTexture(FargoAssets.WavyNoise.Value, 1, SamplerState.LinearWrap);
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
+            shader.SetTexture(FargoAssets.FadedThinGlowStreak.Value, 1);
+            shader.TrySetParameter("mainColor", Color.Orange.ToVector4());
+            shader.TrySetParameter("stretchAmount", 1);
+            shader.TrySetParameter("scrollSpeed", 1f);
+            shader.TrySetParameter("uColorFadeScaler", 1f);
+            shader.TrySetParameter("useFadeIn", false);
 
             PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader);
             PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);

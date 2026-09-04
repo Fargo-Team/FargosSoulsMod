@@ -131,7 +131,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             Projectile.Opacity += 1f / Duration;
         }
-        public static bool CombinedAura(Player player) => player.HasEffect<NatureEffect>() && player.HasEffect<MoltenEffect>() && (player.HasEffect<EbonwoodEffect>() || player.HasEffect<EbonwoodEffect>()) && player.HasEffect<TimberEffect>();
         public override bool PreDraw(ref Color lightColor)
         {
             void FadeToWhite(ref Color input)

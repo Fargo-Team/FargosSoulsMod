@@ -1,9 +1,10 @@
-﻿using Fargowiltas.Common.Systems;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using Fargowiltas.Common.Systems;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -32,10 +33,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
             Item.value = Item.sellPrice(0, 1);
         }
         public override bool ConsumeItem(Player player) => false;
-        public override bool CanRightClick()
-        {
-            return true;
-        }
+        public override bool CanRightClick() => true;
         public override void RightClick(Player player)
         {
             player.FargoSouls().WoodlandCharmMode += 1;
@@ -43,8 +41,12 @@ namespace FargowiltasSouls.Content.Items.Accessories
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
-            string line = Main.LocalPlayer.FargoSouls().WoodlandCharmMode switch { 0 => "Squirrel", 1 => "Owl", _ => "Bunny" };
-            tooltips.Add(new TooltipLine(Mod, line, Language.GetTextValue($"Mods.FargowiltasSouls.Items.WoodlandCharm.{line}")));
+            if (!Item.social)
+            {
+                int firstTooltip = tooltips.FindIndex(line => line.Name == "Tooltip1");
+                string line = Main.LocalPlayer.FargoSouls().WoodlandCharmMode switch { 0 => "Squirrel", 1 => "Owl", _ => "Bunny" };
+                tooltips.Insert(firstTooltip, new TooltipLine(Mod, line, Language.GetTextValue($"Mods.FargowiltasSouls.Items.WoodlandCharm.{line}")));
+            }
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -58,8 +60,9 @@ namespace FargowiltasSouls.Content.Items.Accessories
                     }
                     break;
                 case 1:
-                    player.AddBuff(BuffID.Spelunker, 2);
-                    player.AddBuff(BuffID.Shine, 2);
+                    player.nightVision = true;
+                    //player.findTreasure = true;
+                    Main.instance.SpelunkerProjectileHelper.AddSpotToCheck(player.Center);
                     break;
                 case 2:
                     player.moveSpeed += 0.25f;

@@ -408,7 +408,7 @@ namespace FargowiltasSouls.Core.Globals
 
                     if (normalSpawn && (!surface || Main.tile[x, y].WallType == WallID.DirtUnsafe))
                     {
-                        pool[NPCID.Mimic] = .005f;
+                        pool[NPCID.Mimic] = .01f;
                     }
                 }
                 else //all the hardmode

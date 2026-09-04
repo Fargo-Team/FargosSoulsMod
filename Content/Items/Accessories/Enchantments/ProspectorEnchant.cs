@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             CreateRecipe()
                 .AddIngredient(ModContent.ItemType<MinerEnchant>())
                 .AddRecipeGroup("FargowiltasSouls:AnyMythrilBar", 30)
-                .AddIngredient(ItemID.RubblemakerSmall)
+                .AddRecipeGroup("FargowiltasSouls:AnyRubblemaker")
                 .AddIngredient(ItemID.DeadMansSweater) //preparation for it becoming an armor piece OHGOD
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

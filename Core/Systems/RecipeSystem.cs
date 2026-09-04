@@ -35,6 +35,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.Drax, ItemID.PickaxeAxe), ItemID.Drax, ItemID.PickaxeAxe);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyDrax", group);
 
+            //rubblemaker
+            group = new RecipeGroup(() => AnyItem("Rubblemaker"), ItemID.RubblemakerSmall, ItemID.RubblemakerMedium, ItemID.RubblemakerLarge);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyRubblemaker", group);
+
             //dungeon enemies
             group = new RecipeGroup(() => AnyItem("BonesBanner"), ItemID.AngryBonesBanner, ItemID.BlueArmoredBonesBanner, ItemID.HellArmoredBonesBanner, ItemID.RustyArmoredBonesBanner);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyBonesBanner", group);

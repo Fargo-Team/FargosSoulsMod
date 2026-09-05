@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.Kill();
                 return false;
             }
-            int swingTime = Devi ? 120 : 110;
+            int swingTime = Devi ? 120 : 200;
             float progress = ItemTime / swingTime;
             progress %= 1;
 
@@ -112,14 +112,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                     else
                     {
-                        Vector2 targetPos = Main.player[npc.target].Center;
                         float swang = ItemTime / swingTime;
                         float spread = MathHelper.Lerp(0.02f, 0.65f, MathHelper.Clamp(swang / 6, 0, 1));
                         for (int i = -2; i < 2; i++)
                         {
 
                             int j = i * Projectile.direction;
-                            Vector2 vel = npc.DirectionTo(targetPos).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (12f - Math.Abs(i) * 2f * Main.rand.NextFloat(0.6f, 1.4f));
+                            Vector2 vel = Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (12f - Math.Abs(i) * 2f * Main.rand.NextFloat(0.6f, 1.4f));
                             int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
                         }
                     }
@@ -132,6 +131,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float maxAngle = MathHelper.PiOver2 * 1.5f;
             bool flip = false;
 
+            bool canRedirect = false;
+
             if (progress < prepEnd)
             {
                 SwingRotation = MathHelper.Lerp(SwingRotation, -maxAngle, 0.2f);
@@ -140,6 +141,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 float animProgress = progress / prepEnd;
                 if (animProgress < 0.2f && !FirstSwing)
                     flip = true;
+
+                canRedirect = animProgress <= 0.25f;
             }
             else if (progress < firstSwingEnd)
             {
@@ -170,6 +173,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (animProgress > 0.5f)
                     flip = true;
                 Swinging = false;
+
+                canRedirect = animProgress <= 0.25f;
             }
             else
             {
@@ -204,7 +209,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             Vector2 playerRotatedPoint = npc.Center;
-            if (Main.myPlayer == Projectile.owner)
+            if (Devi || canRedirect)
             {
                 Projectile.velocity = npc.DirectionTo(Main.player[npc.target].Center);
             }

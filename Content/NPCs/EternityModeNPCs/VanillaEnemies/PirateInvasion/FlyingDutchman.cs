@@ -248,7 +248,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             if (npc.ai[0] == 0)
             {
-                //npc.active = false;
+                npc.active = false;
                 return;
             }
             for (int i = 0; i < 4; i++)

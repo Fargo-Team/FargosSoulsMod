@@ -388,8 +388,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     Main.npc[slime].ai[0] = Math.Sign(j);
                                     Main.npc[slime].velocity.X = Main.rand.NextFloat(9, 12) * 0.4f * j;
 
-                                    //Main.npc[slime].ai[0] = -1000 * Main.rand.Next(3);
-                                    //Main.npc[slime].ai[1] = 0f;
                                     if (Main.netMode == NetmodeID.Server)
                                     {
                                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, slime);
@@ -509,8 +507,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             int explosionTime = WorldSavingSystem.MasochistModeReal ? 35 : 70;
             if (Timer == 0)
             {
-                //Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, explosionTelegraphTime, true, Color.Transparent);
-                //p.Spawn();
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/KingSlime/KSCharge"), NPC.Center);
             }
             if (Timer == explosionTelegraphTime)
@@ -833,7 +829,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     scale = Vector2.Lerp(explosionScale2, scale, MathHelper.Clamp(MathF.Pow((Timer - explosionTelegraphTime) / 12, 2f), 0, 1));
                 }
             }
-            var drawData = new DrawData(ksTexture, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor /*with { A = 200 }*/, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+            var drawData = new DrawData(ksTexture, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             if (resprite)
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].Apply(drawData);
             drawData.Draw(spriteBatch);

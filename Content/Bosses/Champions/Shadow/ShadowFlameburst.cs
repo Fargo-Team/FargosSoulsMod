@@ -14,11 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
     {
         public override string Texture => "Terraria/Images/Projectile_664";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Flameburst");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 14;

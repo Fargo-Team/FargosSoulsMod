@@ -55,15 +55,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             Projectile.rotation += Projectile.localAI[1] * MathHelper.TwoPi / 24f;
 
-            /*
-            if (++Projectile.frameCounter > 4)
-            {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-                Projectile.frameCounter = 0;
-            }
-            */
-
             if (++Projectile.localAI[0] % 2 == 1)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Projectile.velocity.X, Projectile.velocity.Y);
@@ -104,20 +95,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     p.Center = p.position;
                 }
             }
-
-            /*if (!Main.dedServ)
-            {
-                int gores = 5;
-                for (int j = 0; j < gores; j++)
-                {
-                    int i = j % 5;
-                    Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                    Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1) * Main.rand.NextFloat(4, 8);
-                    int type = i + 1;
-                    if (!Main.dedServ)
-                        Gore.NewGore(Projectile.GetSource_FromThis(), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"MeteorGore{type}").Type, Projectile.scale);
-                }
-            }*/
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {

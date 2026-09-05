@@ -421,14 +421,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             EModeGlobalNPC.baronBoss = NPC.whoAmI;
             HandleSky();
-
-            /* baron ex (fake)
-            for (int i = 0; i < 3; i++)
-            {
-                AI();
-                NPC.position += NPC.velocity;
-            }
-            */
             return base.PreAI();
         }
         public override void AI()

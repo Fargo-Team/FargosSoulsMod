@@ -49,9 +49,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 return;
             }
 
-            //float rotationModifier = (WorldSavingSystem.MasochistModeReal ? 0.026f : 0.0005f) * Flip;
-            //Projectile.velocity = Projectile.velocity.RotatedBy(MathHelper.PiOver2 * rotationModifier);
-
             if (Projectile.velocity != Vector2.Zero)
             {
                 const float maxExpectedDistance = 1200;
@@ -72,15 +69,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
                 else
                 {
-                    //debug dust to track the true position
-                    /*for (int i = 0; i < 50; i++)
-                    {
-                        int d = Dust.NewDust(Projectile.Center, 2, 2, DustID.Vortex);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity = Vector2.Zero;
-                        Main.dust[d].scale = 3f;
-                    }*/
-
                     //make the entire pattern rotate around mutant
                     Vector2 mutantOriginalPos = new Vector2(OriginX, OriginY);
                     Vector2 mutantToMe = Projectile.Center - mutantOriginalPos;

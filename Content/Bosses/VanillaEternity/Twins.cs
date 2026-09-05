@@ -330,9 +330,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     angle = num429 / angle;
                                     targetX *= angle;
                                     targetY *= angle;
-                                    // terrible vanilla random
-                                    //targetX += (float)Main.rand.Next(-40, 41) * 0.08f;
-                                    //targetY += (float)Main.rand.Next(-40, 41) * 0.08f;
 
                                     targetX *= 0.6f;
                                     targetY *= 0.6f;
@@ -344,7 +341,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         spread = 0;
                                     for (int i = -spread; i <= spread; i++)
                                     {
-                                        if (spread != 0 && i == 0) // && !WorldSavingSystem.MasochistModeReal)
+                                        if (spread != 0 && i == 0)
                                             continue;
                                         float offset = i;
                                         offset *= (int)npc.HorizontalDirectionTo(player.Center);
@@ -517,12 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         //npc.ai[0] = 4f;
                         npc.ai[0] = 604f; //initiate spin immediately
                         npc.netUpdate = true;
-                        //SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-
                         ShouldDrawAura = true;
-
-                        //if (FargoSoulsUtil.HostCheck)
-                        //    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 11, npc.whoAmI);
                     }
                 }
                 else //in phase 3
@@ -541,23 +533,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     ModContent.ProjectileType<MechElectricOrb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer, ai2: MechElectricOrb.Yellow);
                         }
                     }
-
-                    //dust code
-                    /*
-                    if (DeathrayState != 0 && DeathrayState != 3 && Main.rand.Next(4) < 3)
-                    {
-                        int dustID = DeathrayState != 0 ? DustID.GemRuby : DustID.GemAmber;
-                        int dust = Dust.NewDust(npc.position - new Vector2(2f, 2f), npc.width + 4, npc.height + 4, dustID, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, 3.5f);
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].velocity *= 1.8f;
-                        Main.dust[dust].velocity.Y -= 0.5f;
-                        if (Main.rand.NextBool(4))
-                        {
-                            Main.dust[dust].noGravity = false;
-                            Main.dust[dust].scale *= 0.5f;
-                        }
-                    }
-                    */
 
                     if (DeathrayState == 0 || DeathrayState == 3) //not doing deathray, grow arena
                     {
@@ -652,7 +627,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             npc.velocity *= 1f - (npc.ai[0] - 4f) / 120f;
                             npc.localAI[1] = 0f;
-                            //if (--npc.ai[2] > 295f) npc.ai[2] = 295f;
                             npc.ai[3] -= (npc.ai[0] - 4f) / 120f * rotationInterval * (StoredDirectionToPlayer ? 1f : -1f);
                             npc.rotation = -npc.ai[3];
 
@@ -686,7 +660,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         case 2: //spinning full speed
                             npc.velocity = Vector2.Zero;
                             npc.localAI[1] = 0f;
-                            //if (--npc.ai[2] > 295f) npc.ai[2] = 295f;
                             npc.ai[3] -= rotationInterval * (StoredDirectionToPlayer ? 1f : -1f);
                             npc.rotation = -npc.ai[3];
 
@@ -728,7 +701,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 npc.velocity *= (npc.ai[0] - 4f) / 60f;
                                 npc.localAI[1] = 0f;
-                                //if (--npc.ai[2] > 295f) npc.ai[2] = 295f;
                                 npc.ai[3] -= (1f - (npc.ai[0] - 4f) / 60f) * rotationInterval * (StoredDirectionToPlayer ? 1f : -1f);
                                 npc.rotation = -npc.ai[3];
                             }
@@ -763,19 +735,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 modifiers.FinalDamage /= 2;
 
             base.ModifyIncomingHit(npc, ref modifiers);
-        }
-
-        public override Color? GetAlpha(NPC npc, Color drawColor)
-        {
-            //if (npc.ai[0] < 4 || DeathrayState == 0f || DeathrayState == 3f)
-            return base.GetAlpha(npc, drawColor);
-            // return new Color(255, drawColor.G / 2, drawColor.B / 2);
-        }
-
-        public override bool CheckDead(NPC npc)
-        {
-
-            return base.CheckDead(npc);
         }
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -1317,24 +1276,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else //in phase 3
                 {
-                    //npc.position += npc.velocity / 10f;
-
-                    //dust code
-                    /*
-                    if (npc.ai[1] == 0f && Main.rand.Next(4) < 3)
-                    {
-                        int dust = Dust.NewDust(npc.position - new Vector2(2f, 2f), npc.width + 4, npc.height + 4, DustID.GemEmerald, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, 3.5f);
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].velocity *= 1.8f;
-                        Main.dust[dust].velocity.Y -= 0.5f;
-                        if (Main.rand.NextBool(4))
-                        {
-                            Main.dust[dust].noGravity = false;
-                            Main.dust[dust].scale *= 0.5f;
-                        }
-                    }
-                    */
-
                     if (npc.ai[1] == 0f) //not dashing
                     {
                         Resist = true;
@@ -1345,7 +1286,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             float rotationInterval = 2f * (float)Math.PI * 1.2f / 4f / 60f * 0.65f;
                             rotationInterval *= retinazer.GetGlobalNPC<Retinazer>().StoredDirectionToPlayer ? 1f : -1f;
-                            //if (WorldSavingSystem.MasochistModeReal)
                             rotationInterval *= -1f;
 
                             npc.rotation += rotationInterval * ProjectileTimer / 20f;
@@ -1391,29 +1331,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     }
                                 }
                             }
-
-                            /*if (++Counter0 > 40)
-                            {
-                                Counter0 = 0;
-                                if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget) //vanilla spaz p1 shoot fireball code
-                                {
-                                    Vector2 Speed = Main.player[npc.target].Center - npc.Center;
-                                    Speed.Normalize();
-                                    int Damage;
-                                    if (Main.expertMode)
-                                    {
-                                        Speed *= 14f;
-                                        Damage = 22;
-                                    }
-                                    else
-                                    {
-                                        Speed *= 12f;
-                                        Damage = 25;
-                                    }
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + Speed * 4f, Speed, ProjectileID.CursedFlameHostile, Damage, 0f, Main.myPlayer);
-                                }
-                            }*/
-
                             return false;
                         }
                         else // if reti dead, switch to dashing
@@ -1498,19 +1415,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.ai[0] >= 4f)
                 target.AddBuff(BuffID.CursedInferno, 240);
-        }
-
-        public override Color? GetAlpha(NPC npc, Color drawColor)
-        {
-            //if (npc.ai[0] < 4 || npc.ai[1] != 0f)
-            return base.GetAlpha(npc, drawColor);
-            //return new Color(drawColor.R / 2, 255, drawColor.B / 2);
-        }
-
-        public override bool CheckDead(NPC npc)
-        {
-
-            return base.CheckDead(npc);
         }
 
         public override void LoadSprites(NPC npc, bool recolor)

@@ -11,11 +11,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Timber Explosion");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 2;

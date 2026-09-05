@@ -14,11 +14,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         public float LaserHeight = 30;
         public float LaserLen = 5000;
         public int LaserTime = 30;
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Plasma Deathray");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子致命光");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 2;

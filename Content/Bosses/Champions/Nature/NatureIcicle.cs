@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Nature Icicle");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -108,8 +107,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Frostburn, 180);
-            //if (WorldSavingSystem.EternityMode)
-            //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -119,24 +116,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override bool PreDraw(ref Color lightColor)
         {
-            /*
-            float start = Projectile.ai[2];
-            float end = 0;
-            if (Projectile.ai[0] < start && Projectile.ai[0] > end)
-            {
-                int p = Player.FindClosest(Projectile.Center, 0, 0);
-                
-                if (p != -1)
-                {
-                    Vector2 dir = Projectile.SafeDirectionTo(Main.player[p].Center).RotatedBy(Projectile.ai[1]);
-
-                    Asset<Texture2D> line = TextureAssets.Extra[178];
-                    float opacity = Utils.GetLerpValue(start, end, Projectile.ai[0], true);
-                    Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Lerp(Color.LightBlue, Color.Blue, 0.25f) * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(2f, Projectile.scale * 4), SpriteEffects.None);
-                }
-            }
-            */
-
             Texture2D texture = Projectile.GetTexture();
             Vector2 drawPos = Projectile.GetDrawPosition();
             Rectangle frame = Projectile.GetDefaultFrame();

@@ -43,20 +43,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             float DECELERATION = WorldSavingSystem.MasochistModeReal ? 0.9716f : 0.9712f;
 
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<MutantBoss>());
-            if (npc != null)
-            {
-                //float minTime = npc.ai[3] - 60;
-                //if (npc.ai[0] == 27 && minTime > Projectile.localAI[0])
-                //{
-                //    Projectile.velocity *= (float)Math.Pow(DECELERATION, minTime - Projectile.localAI[0]);
-                //    Projectile.localAI[0] = minTime;
-                //}
-            }
-            /*else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.localAI[0] == 0f)
             {
                 if (!Main.dedServ)
@@ -79,9 +65,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
             {
-                //float angle = MathHelper.WrapAngle(Projectile.velocity.ToRotation());
-                //float compare = MathHelper.PiOver2 * Math.Sign(angle) - angle;
-                //Main.NewText(MathHelper.ToDegrees(compare));
                 Projectile.Kill();
                 return;
             }
@@ -136,10 +119,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
-
-            //if (Projectile.localAI[0] == maxTime - 1) Projectile.FargoSouls().GrazeCD = 0;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

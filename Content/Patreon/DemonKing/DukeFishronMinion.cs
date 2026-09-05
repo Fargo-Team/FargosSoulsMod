@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Duke Fishron");
             Main.projFrames[Projectile.type] = 8;
             ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

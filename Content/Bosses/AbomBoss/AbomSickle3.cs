@@ -24,16 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 SoundEngine.PlaySound(FargosSoundRegistry.AbomScytheSplit, Projectile.Center);
             }
             Projectile.rotation += 0.8f;
-            /*for (int i = 0; i < 6; i++)
-            {
-                Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
-                offset = offset.RotatedByRandom(MathHelper.Pi / 6);
-                int d = Dust.NewDust(Projectile.Center, 0, 0, 87, 0f, 0f, 150);
-                Main.dust[d].position += offset;
-                float velrando = Main.rand.Next(20, 31) / 10;
-                Main.dust[d].velocity = Projectile.velocity / velrando;
-                Main.dust[d].noGravity = true;
-            }*/
 
             if (Projectile.ai[1] == 0)
             {
@@ -47,14 +37,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         Projectile.velocity.Normalize();
                         Projectile.timeLeft = 300;
                         Projectile.netUpdate = true;
-
-                        /*foreach (Projectile p in Main.Projectile.Where(p => p.active && p.hostile && p.type == Projectile.type && p.ai[1] == 0))
-                        {
-                            p.ai[1] = 1;
-                            p.velocity.Normalize();
-                            p.timeLeft = 300;
-                            p.netUpdate = true;
-                        }*/
                     }
                 }
             }

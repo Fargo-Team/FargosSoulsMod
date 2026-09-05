@@ -38,10 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                
-            }*/
             float num801 = 0.2f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -54,11 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            float num804 = Projectile.velocity.ToRotation() - 1.57079637f; //npc.ai[3] - 1.57079637f + Projectile.ai[0];
-                                                                           //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
+            float num804 = Projectile.velocity.ToRotation() - 1.57079637f;
             Projectile.rotation = num804;
             num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
@@ -102,8 +94,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position.X = Projectile.ai[0];
             Projectile.position.X += Main.rand.NextFloat(-0.3f, 0.3f) * Main.rand.NextFloat(10 * 16) * (1f - Projectile.localAI[0] / maxTime);

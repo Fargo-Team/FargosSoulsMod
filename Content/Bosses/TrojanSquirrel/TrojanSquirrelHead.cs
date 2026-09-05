@@ -59,8 +59,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     {
                         NPC.ai[1] += WorldSavingSystem.EternityMode ? 1.5f : 1f;
 
-                        //HeadAnimationType = 1;
-
                         if (body.dontTakeDamage)
                             NPC.ai[1] += 1f;
 
@@ -98,16 +96,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         Vector2 pos = NPC.Center;
                         pos.X += 22 * NPC.direction; //FUCKING LAUGH
                         pos.Y += 22;
-
-                        /*
-                        for (int j = 0; j < 20; j++)
-                        {
-                            int d = Dust.NewDust(pos, 0, 0, DustID.GrassBlades, Scale: 3f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 4f;
-                            Main.dust[d].velocity.X += NPC.direction * Main.rand.NextFloat(6f, 18f);
-                        }
-                        */
                     }
                     int atkFreq = body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 45 : 45;
                     if (++NPC.ai[1] % atkFreq == 0)
@@ -417,8 +405,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = new Rectangle(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 4, NPC.frame.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
-            //NPC.direction = 1;
-
 
             Color color26 = drawColor;
             color26 = NPC.GetAlpha(color26);
@@ -446,7 +432,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             gravity *= origTime / time;
 
-            Vector2 distance = target - ShootCenter;// + player.velocity * 30f;
+            Vector2 distance = target - ShootCenter;
             distance.X += Main.rand.NextFloat(-40, 40);
             distance.X /= time;
             distance.Y = distance.Y / time - 0.5f * gravity * time;

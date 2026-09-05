@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Nebula Blaze");
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -66,14 +65,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Projectile.localAI[0] = -Main.rand.Next(48);
                 SoundEngine.PlaySound(SoundID.Item34, Projectile.position);
             }
-            /*else if ((double)Projectile.ai[1] == 1.0 && Projectile.owner == Main.myPlayer)
-            {
-                
-            }
-            else if ((double)Projectile.ai[1] > (double)num1)
-            {
-                
-            }*/
             if (Projectile.ai[1] >= 1.0 && Projectile.ai[1] < (double)num1)
             {
                 ++Projectile.ai[1];
@@ -127,56 +118,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void OnKill(int timeLeft) //vanilla explosion code echhhhhhhhhhh
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
-
-            /*int num1 = Utils.SelectRandom<int>(Main.rand, new int[5] { 242, 73, 72, 71, (int)byte.MaxValue });
-            int Type1 = (int)byte.MaxValue;
-            int Type2 = (int)byte.MaxValue;
-            int num2 = 50;
-            float Scale1 = 1.7f;
-            float Scale2 = 0.8f;
-            float Scale3 = 2f;
-            Vector2 vector2 = (Projectile.rotation - (float)Math.PI / 2).ToRotationVector2() * Projectile.velocity.Length() * (float)Projectile.MaxUpdates;
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
-            Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = num2;
-            Projectile.Center = Projectile.position;
-            for (int index1 = 0; index1 < 20; ++index1)
-            {
-                int Type3 = Utils.SelectRandom<int>(Main.rand, new int[5] { 242, 73, 72, 71, (int)byte.MaxValue });
-                if (Projectile.type == 635)
-                    Type3 = Utils.SelectRandom<int>(Main.rand, new int[3]
-                    {
-              242,
-              59,
-              88
-                    });
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type3, 0.0f, 0.0f, 200, new Color(), Scale1);
-                Main.dust[index2].position = Projectile.Center + Vector2.UnitY.RotatedByRandom(3.14159274101257) * (float)Main.rand.NextDouble() * (float)Projectile.width / 2f;
-                Main.dust[index2].noGravity = true;
-                Dust dust1 = Main.dust[index2];
-                dust1.velocity = dust1.velocity * 3f;
-                Dust dust2 = Main.dust[index2];
-                dust2.velocity = dust2.velocity + vector2 * Main.rand.NextFloat();
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type1, 0.0f, 0.0f, 100, new Color(), Scale2);
-                Main.dust[index3].position = Projectile.Center + Vector2.UnitY.RotatedByRandom(3.14159274101257) * (float)Main.rand.NextDouble() * (float)Projectile.width / 2f;
-                Dust dust3 = Main.dust[index3];
-                dust3.velocity = dust3.velocity * 2f;
-                Main.dust[index3].noGravity = true;
-                Main.dust[index3].fadeIn = 1f;
-                Main.dust[index3].color = Color.Crimson * 0.5f;
-                Dust dust4 = Main.dust[index3];
-                dust4.velocity = dust4.velocity + vector2 * Main.rand.NextFloat();
-            }
-            for (int index1 = 0; index1 < 10; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type2, 0.0f, 0.0f, 0, new Color(), Scale3);
-                Main.dust[index2].position = Projectile.Center + Vector2.UnitX.RotatedByRandom(3.14159274101257).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2()) * (float)Projectile.width / 3f;
-                Main.dust[index2].noGravity = true;
-                Dust dust1 = Main.dust[index2];
-                dust1.velocity = dust1.velocity * 0.5f;
-                Dust dust2 = Main.dust[index2];
-                dust2.velocity = dust2.velocity + vector2 * (float)(0.600000023841858 + 0.600000023841858 * (double)Main.rand.NextFloat());
-            }*/
         }
 
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)

@@ -38,42 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void AI(NPC npc)
         {
             base.AI(npc);
-
-            /*Counter[0]++;
-
-            short countCap = 14;
-            if (npc.life < npc.lifeMax * 3 / 4)
-                countCap--;
-            if (npc.life < npc.lifeMax / 2)
-                countCap -= 2;
-            if (npc.life < npc.lifeMax / 4)
-                countCap -= 3;
-            if (npc.life < npc.lifeMax / 10)
-                countCap -= 4;
-
-            if (Counter[0] > countCap)
-            {
-                Counter[0] = 0;
-                if (++Counter[1] > 25)
-                {
-                    Counter[1] = 0;
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        int n = NPC.NewNPC((int)npc.Center.X, (int)npc.Center.Y, NPCID.Flocko);
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                    }
-                }
-                Vector2 speed = new Vector2(Main.rand.Next(-1000, 1001), Main.rand.Next(-1000, 1001));
-                speed.Normalize();
-                speed *= 12f;
-                Vector2 spawn = npc.Center;
-                spawn.Y -= 20f;
-                spawn += speed * 4f;
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(spawn, speed, ProjectileID.FrostShard, 30, 0f, Main.myPlayer);
-            }*/
-
             if (--AttackTimer <= 0)
             {
                 AttackTimer = 120;

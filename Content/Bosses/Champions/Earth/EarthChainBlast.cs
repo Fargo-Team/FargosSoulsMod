@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Chain Blast");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.LunarFlare];
         }
 
@@ -47,11 +46,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 Projectile.Kill();
                 return;
             }
-            /*Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 0, new Color(), 1f)];
-            dust.position = Projectile.Center;
-            dust.velocity = Vector2.Zero;
-            dust.noGravity = true;
-            dust.noLight = true;*/
 
             if (++Projectile.frameCounter >= 2)
             {
@@ -65,7 +59,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 if (Projectile.frame == 3)
                     Projectile.FargoSouls().GrazeCD = 0;
             }
-            //if (++Projectile.ai[0] > Main.projFrames[Projectile.type] * 3) Projectile.Kill();
 
             if (++Projectile.localAI[1] == 8 && Projectile.ai[1] > 0 && FargoSoulsUtil.HostCheck)
             {
@@ -111,7 +104,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-                //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
             }
         }
 
@@ -119,17 +111,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
         {
             for (int i = 0; i < 2; ++i)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, new Color(), 1.5f);
-            /*for (int i = 0; i < 4; ++i)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 0, new Color(), 2.5f);
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].noLight = true;
-                d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 100, new Color(), 1.5f);
-                Main.dust[d].velocity *= 2f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].noLight = true;
-            }*/
             if (Main.rand.NextBool(8))
             {
                 int i2 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + new Vector2(Projectile.width * Main.rand.Next(100) / 100f, Projectile.height * Main.rand.Next(100) / 100f) - Vector2.One * 10f, new Vector2(), Main.rand.Next(61, 64), 1f);

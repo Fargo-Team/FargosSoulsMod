@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lost Soul");
             ProjectileID.Sets.TrailingMode[Type] = 1;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
         }
@@ -31,7 +30,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
-            //target.AddBuff(ModContent.BuffType<ReverseManaFlowBuff>(), 600);
         }
 
         public override Color? GetAlpha(Color lightColor)

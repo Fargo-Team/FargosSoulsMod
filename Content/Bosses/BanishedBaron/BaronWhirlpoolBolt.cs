@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override string Texture => "Terraria/Images/Projectile_385";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Mine Shrapnel");
             Main.projFrames[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;

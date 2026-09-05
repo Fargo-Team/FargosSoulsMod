@@ -98,12 +98,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.frame.Y == 17)
                 return true;
             return false;
-            /*
-            if (npc.alpha > 0)
-                return false;
-
-            return base.CanHitPlayer(npc, target, ref CooldownSlot);
-            */
         }
 
         public override bool SafePreAI(NPC npc)
@@ -575,16 +569,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
 
-            //FargoSoulsUtil.PrintAI(npc);
-
             if (EnteredPhase3 && !(npc.ai[0] == 0 && npc.alpha > 0))
             {
                 npc.localAI[3] += 3;
                 if (npc.localAI[3] > 30)
                     npc.localAI[3] = 30;
             }
-
-            //FargoSoulsUtil.PrintAI(npc);
 
             EModeUtils.DropSummon(npc, ItemID.DeerThing, NPC.downedDeerclops, ref DroppedSummon);
 

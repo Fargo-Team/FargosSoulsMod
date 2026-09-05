@@ -9,12 +9,8 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     public class PlasmaProj : ModProjectile
     {
-
         public override void SetStaticDefaults()
         {
-
-            // DisplayName.SetDefault("Plasma Bolt");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子束");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;

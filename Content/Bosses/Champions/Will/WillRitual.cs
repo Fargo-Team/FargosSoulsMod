@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Will Seal");
             Main.projFrames[Projectile.type] = 22;
         }
 

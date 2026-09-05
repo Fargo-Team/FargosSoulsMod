@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Friend Heart");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 

@@ -39,16 +39,6 @@ namespace FargowiltasSouls.Common.Graphics.Particles
                 CurrentFrame++;
                 CurrentFrame %= FrameCount;
             }
-            /*
-            if (LifetimeRatio > 0.6f)
-            {
-                float decay = (LifetimeRatio - 0.6f) / 0.4f;
-                Opacity = BaseOpacity * (1 - decay);
-                CurrentFrame = (int)(decay * FrameCount);
-            }
-            else
-                CurrentFrame = 0;
-            */
         }
         public override void Draw(SpriteBatch spriteBatch)
         {

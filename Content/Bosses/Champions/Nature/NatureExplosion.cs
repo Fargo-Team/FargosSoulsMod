@@ -13,11 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nature Explosion");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 800;
@@ -57,8 +52,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             target.AddBuff(BuffID.OnFire, 300);
-            //target.velocity.X = target.Center.X < Main.npc[(int)Projectile.ai[0]].Center.X ? -15f : 15f;
-            //target.velocity.Y = -10f;
         }
 
         public override void OnKill(int timeLeft)
@@ -86,69 +79,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork, Alpha: 100, Scale: 1.5f);
                 Main.dust[num618].velocity *= 3f;
             }
-
-            /*for (int num619 = 0; num619 < 3; num619++)
-            {
-                float scaleFactor9 = 0.4f;
-                if (num619 == 1) scaleFactor9 = 0.8f;
-                int num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore97 = Main.gore[num620];
-                gore97.velocity.X++;
-                Gore gore98 = Main.gore[num620];
-                gore98.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore99 = Main.gore[num620];
-                gore99.velocity.X--;
-                Gore gore100 = Main.gore[num620];
-                gore100.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore101 = Main.gore[num620];
-                gore101.velocity.X++;
-                Gore gore102 = Main.gore[num620];
-                gore102.velocity.Y--;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore103 = Main.gore[num620];
-                gore103.velocity.X--;
-                Gore gore104 = Main.gore[num620];
-                gore104.velocity.Y--;
-            }
-
-
-            for (int k = 0; k < 40; k++) //make visual dust
-            {
-                Vector2 dustPos = Projectile.position;
-                dustPos.X += Main.rand.Next(Projectile.width);
-                dustPos.Y += Main.rand.Next(Projectile.height);
-
-                for (int i = 0; i < 30; i++)
-                {
-                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                    Main.dust[dust].velocity *= 1.4f;
-                }
-
-                for (int i = 0; i < 20; i++)
-                {
-                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 7f;
-                    dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                    Main.dust[dust].velocity *= 3f;
-                }
-
-                float scaleFactor9 = 0.5f;
-                for (int j = 0; j < 4; j++)
-                {
-                    int gore = Gore.NewGore(Projectile.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                    Main.gore[gore].velocity *= scaleFactor9;
-                    Main.gore[gore].velocity.X += 1f;
-                    Main.gore[gore].velocity.Y += 1f;
-                }
-            }*/
-
 
             const int num226 = 80;
             for (int num227 = 0; num227 < num226; num227++)

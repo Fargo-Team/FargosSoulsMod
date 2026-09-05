@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Timber/TimberAcorn";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Acorn");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 16;

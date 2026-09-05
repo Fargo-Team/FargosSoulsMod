@@ -12,9 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Terra");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "泰拉英灵");
-
             NPCID.Sets.TrailCacheLength[NPC.type] = 5;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
@@ -50,7 +47,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
@@ -122,14 +118,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             }
 
             NPC.timeLeft = segment.timeLeft;
-
-            /*if (head.ai[1] == 11)
-            {
-                Vector2 pivot = head.Center;
-                pivot += Vector2.Normalize(head.velocity.RotatedBy(Math.PI / 2)) * 600;
-                if (NPC.Distance(pivot) < 600) //make sure body doesnt coil into the circling zone
-                    NPC.Center = pivot + NPC.DirectionFrom(pivot) * 600;
-            }*/
         }
 
         public override bool CheckActive()
@@ -146,15 +134,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
         {
             return false;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            /*target.AddBuff(BuffID.OnFire, 600);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
-            }*/
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

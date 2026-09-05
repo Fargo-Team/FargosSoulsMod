@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
@@ -100,6 +101,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int EgyptianFlailCD = 0;
         public int SKSCancelTimer;
+        public int CaptainCannonballCounter = 0;
+        public int CanonAnimationTimer = 0;
 
         public int The22Incident;
         public bool DevianttIntroduction = false;
@@ -625,6 +628,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             GelatinMinions = new(0);
+
+            if (CanonAnimationTimer > 0 && (Player.itemTime == 0 || Player.HeldItem.type != ModContent.ItemType<PirateCanon>()))
+            {
+                CanonAnimationTimer--;
+            }
         }
         public override void OnRespawn()
         {

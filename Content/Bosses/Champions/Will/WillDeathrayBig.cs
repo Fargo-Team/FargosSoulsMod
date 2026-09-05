@@ -24,8 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Will Deathray");
             Main.projFrames[Projectile.type] = 5;
         }
 

@@ -385,7 +385,7 @@ namespace FargowiltasSouls.Core.Globals
                     FargoSoulsUtil.NotEModeDrop(npcLoot,  ItemDropRule.Common(ItemID.CoinGun, 1000));
 
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 5));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass)); //todo add new weapons to drop here
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass, ModContent.ItemType<CaptainsHandcannon>(), ModContent.ItemType<PirateCanon>())); //todo add new weapons to drop here
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>()));
                     break;
                 case NPCID.MourningWood:

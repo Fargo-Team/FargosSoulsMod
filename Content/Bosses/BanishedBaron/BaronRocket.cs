@@ -179,7 +179,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
-            //}
         }
         Vector2 LerpWithoutClamp(Vector2 A, Vector2 B, float t)
         {
@@ -212,11 +211,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
         }
-        /*public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.Pink * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
-        }*/
-        //(public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity * 0.9f;
+
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Rocket ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronRocketTorp", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;

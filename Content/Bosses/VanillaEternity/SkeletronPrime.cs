@@ -222,7 +222,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.ai[1] == 1f && npc.ai[2] > 2f) //spinning
                 {
                     EndSpin = true;
-                    //if (npc.HasValidTarget) npc.position += npc.SafeDirectionTo(Main.player[npc.target].Center) * 5;
 
                     if (++ProjectileAttackTimer > 90) //projectile attack
                     {
@@ -230,8 +229,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         int damage = npc.defDamage / 3;
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            //SoundEngine.PlaySound(SoundID.Item105 with { Volume = 2f }, npc.Center);
-
                             float modifier = (float)npc.life / npc.lifeMax;
                             if (WorldSavingSystem.MasochistModeReal)
                                 modifier = 0;
@@ -406,11 +403,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.ai[0] != 2f) //go phase 2 instantly
             {
                 float threshold = 1f; //instant
-                if (npc.life <= npc.lifeMax * threshold /*.8*/)
+                if (npc.life <= npc.lifeMax * threshold)
                 {
                     npc.ai[0] = 2f;
-
-                    //SoundEngine.PlaySound(SoundID.Roar, npc.Center);
                     return;
                 }
             }
@@ -812,7 +807,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else if (head.ai[1] == 1 || head.ai[1] == 2) //other limbs while prime spinning
                 {
-                    //int d = Dust.NewDust(npc.position, npc.width, npc.height, 112, npc.velocity.X * .4f, npc.velocity.Y * .4f, 0, Color.White, 2); Main.dust[d].noGravity = true;
                     if (!InSpinningMode) //AND STRETCH HIS ARMS OUT JUST FOR YOU
                     {
                         NoContactDamageTimer = 2; //no damage while moving into position
@@ -1112,17 +1106,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             modifiers.FinalDamage *= 0.1f;
         }
-        public override void OnHitByAnything(NPC npc, Player player, NPC.HitInfo hit, int damageDone)
-        {
-            // share healthbar
-            /*NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronPrime);
-            if (FargoSoulsUtil.HostCheck && head != null)
-            {
-                if (npc.lifeMax < head.lifeMax)
-                    npc.life = npc.lifeMax = head.lifeMax;
-                npc.life = head.life = Math.Min(npc.life, head.life);
-            }*/
-        }
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 480);
@@ -1214,8 +1197,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
 
                     float rotation7 = (float)Math.Atan2(num22, num21) - 1.57f;
-                    Microsoft.Xna.Framework.Color color7 = Lighting.GetColor((int)vector7.X / 16, (int)(vector7.Y / 16f));
-                    mySpriteBatch.Draw(TextureAssets.BoneArm2.Value, new Vector2(vector7.X - screenPos.X, vector7.Y - screenPos.Y), new Microsoft.Xna.Framework.Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height()), color7, rotation7, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
+                    Color color7 = Lighting.GetColor((int)vector7.X / 16, (int)(vector7.Y / 16f));
+                    mySpriteBatch.Draw(TextureAssets.BoneArm2.Value, new Vector2(vector7.X - screenPos.X, vector7.Y - screenPos.Y), new Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height()), color7, rotation7, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
                     if (k == 0)
                     {
                         vector7.X += num21 * num23 / 2f;
@@ -1227,13 +1210,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         vector7.Y += num22 * num23 - 6f;
                         var p = new SmokeCloudParticle(vector7 + Vector2.UnitX * Main.rand.Next(0, 30) + Vector2.UnitY * Main.rand.NextFloat(0, 10), new(num21 * 0.01f, num22 * 0.01f), Color.WhiteSmoke, 20, 0.2f, 1f);
                         p.Spawn();
-                        //int num24 = Dust.NewDust(new Vector2(vector7.X, vector7.Y), 30, 10, 6, num21 * 0.02f, num22 * 0.02f, 0, default(Microsoft.Xna.Framework.Color), 2.5f);
-                        //Main.dust[num24].noGravity = true;
                     }
                 }
 
 
-                Microsoft.Xna.Framework.Color npcColor = Lighting.GetColor((int)((double)rCurrentNPC.position.X + (double)rCurrentNPC.width * 0.5) / 16, (int)(((double)rCurrentNPC.position.Y + (double)rCurrentNPC.height * 0.5) / 16.0));
+                Color npcColor = Lighting.GetColor((int)((double)rCurrentNPC.position.X + (double)rCurrentNPC.width * 0.5) / 16, (int)(((double)rCurrentNPC.position.Y + (double)rCurrentNPC.height * 0.5) / 16.0));
                 if (rCurrentNPC.IsABestiaryIconDummy)
                     npcColor = rCurrentNPC.GetBestiaryEntryColor();
                 int type = rCurrentNPC.type;
@@ -1249,7 +1230,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         for (int m = num31; m <= num32; m++)
                         {
                             if (Lighting.Brightness(l, m) == 0f)
-                                npcColor = Microsoft.Xna.Framework.Color.Black;
+                                npcColor = Color.Black;
                         }
                     }
                 }

@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Moon");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

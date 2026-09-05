@@ -75,9 +75,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.velocity = Vector2.Zero;
             }
 
-            //if (Projectile.whoAmI == Main.projectile.First(p => p.active && p.type == Projectile.type).whoAmI)
-            //    Main.NewText($"{Projectile.velocity.X} {TimeToTravelOut} {TimeToRetract} {RetractVelX}");
-
             Projectile.rotation = Projectile.DirectionFrom(ChainOrigin).ToRotation() + MathHelper.Pi;
         }
 
@@ -138,34 +135,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
                         Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
                     }
-
-                /*Texture2D texture = TextureAssets.Chain12.Value;
-                Vector2 connector = Projectile.Center;
-                Vector2 myOrigin = ChainOrigin;
-                float chainsPerUse = 0.05f;
-                float sag = TimeToTravelOut > 0 ? 0 : 80f * (1f - TimeToRetract / maxTimeToRetract);
-                for (float j = 0; j <= 1; j += chainsPerUse)
-                {
-                    if (j == 0)
-                        continue;
-                    Vector2 distBetween = new(X(j, myOrigin.X, (myOrigin.X + connector.X) / 2, connector.X) -
-                    X(j - chainsPerUse, myOrigin.X, (myOrigin.X + connector.X) / 2, connector.X),
-                    Y(j, myOrigin.Y, myOrigin.Y + sag, connector.Y) -
-                    Y(j - chainsPerUse, myOrigin.Y, myOrigin.Y + sag, connector.Y));
-                    float chainDist = 36;
-                    float chainUse = 0.05f;
-                    if (distBetween.Length() > chainDist && chainsPerUse > chainUse)
-                    {
-                        chainsPerUse -= chainUse;
-                        j -= chainsPerUse;
-                        continue;
-                    }
-                    float projTrueRotation = distBetween.ToRotation() - (float)Math.PI / 2;
-                    Vector2 lightPos = new(X(j, myOrigin.X, (myOrigin.X + connector.X) / 2, connector.X), Y(j, myOrigin.Y, myOrigin.Y + 50, connector.Y));
-                    Main.spriteBatch.Draw(texture, new Vector2(X(j, myOrigin.X, (myOrigin.X + connector.X) / 2, connector.X) - Main.screenPosition.X, Y(j, myOrigin.Y, myOrigin.Y + 50, connector.Y) - Main.screenPosition.Y),
-                    new Rectangle(0, 0, texture.Width, texture.Height), Projectile.GetAlpha(Lighting.GetColor((int)lightPos.X / 16, (int)lightPos.Y / 16)), projTrueRotation,
-                    new Vector2(texture.Width * 0.5f, texture.Height * 0.5f), 1f, connector.X < myOrigin.X ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-                }*/
             }
 
             if (TimeToTravelOut > 0)

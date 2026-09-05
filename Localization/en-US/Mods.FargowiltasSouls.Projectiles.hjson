@@ -1027,3 +1027,7 @@ SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
 FrigidGraspProjectile.DisplayName: Frigid Grasp Projectile
 HiveField.DisplayName: Hive Field
 EnchantedLifebladeProjectile2.DisplayName: Enchanted Lifeblade Projectile2
+Cannonball.DisplayName: Cannonball
+GoldCannonball.DisplayName: Gold Cannonball
+SilverCannonball.DisplayName: Silver Cannonball
+GhostCutlass.DisplayName: Ghost Cutlass

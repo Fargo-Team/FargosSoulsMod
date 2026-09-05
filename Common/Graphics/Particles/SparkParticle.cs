@@ -25,7 +25,18 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             BloomColor = bloomColor.Value;
             Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
         }
-
+        public SparkParticle(Vector2 worldPosition, Vector2 velocity, Color drawColor, Vector2 scale, int lifetime, bool useBloom = true, Color? bloomColor = null)
+        {
+            Position = worldPosition;
+            Velocity = velocity;
+            DrawColor = drawColor;
+            Scale = scale;
+            Lifetime = lifetime;
+            UseBloom = useBloom;
+            bloomColor ??= Color.White;
+            BloomColor = bloomColor.Value;
+            Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
+        }
         public override void Update()
         {
             // Shrink, fade, and slow over time.

@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Flower Petal");
             Main.projFrames[Projectile.type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -60,15 +59,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
             Projectile.rotation += Projectile.velocity.X * 0.01f;
             Projectile.rotation += Projectile.velocity.X.NonZeroSign() * 0.17f;
-
-            /*
-            int dust = Dust.NewDust(Projectile.Center, 0, 0, DustID.GemAmethyst);
-            Main.dust[dust].noGravity = true;
-            Main.dust[dust].scale *= 2f;
-            Main.dust[dust].velocity *= 0.1f;
-            */
-            //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst, Projectile.velocity.X, Projectile.velocity.Y);
-
         }
 
         public override void OnKill(int timeLeft)

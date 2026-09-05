@@ -4507,3 +4507,31 @@ Rocksong: {
 		Hold <right> to stop up to 8 conjured rocks from being fired
 		''' */
 }
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+CaptainsHandcannon: {
+	// DisplayName: Captain's Handcannon
+	/* Tooltip:
+		'''
+		If you have cannonballs, occasionally fires them alongside bullets
+		Hold <right> to fire only cannonballs at a higher rate
+		''' */
+}
+
+PirateCanon: {
+	// DisplayName: The Pirate Canon
+	/* Tooltip:
+		'''
+		Critical hits deal more damage and inflict midas
+		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
+		''' */
+}

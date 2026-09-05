@@ -1615,20 +1615,15 @@ namespace FargowiltasSouls //lets everything access it without using
 
         #region basedrawing
 
-
-        /*
-         * Draws the given texture using the override color.
-         * Uses a Entity for width, height, position, rotation, and sprite direction.
-         */
+        /// Draws the given texture using the override color.
+        /// Uses a Entity for width, height, position, rotation, and sprite direction.
         public static void DrawTexture(object sb, Texture2D texture, int shader, Entity codable, Color? overrideColor = null, bool drawCentered = false, Vector2 overrideOrigin = default)
         {
             DrawTexture(sb, texture, shader, codable, 1, overrideColor, drawCentered, overrideOrigin);
         }
 
-        /*
-         * Draws the given texture using the override color.
-         * Uses a Entity for width, height, position, rotation, and sprite direction.
-         */
+        /// Draws the given texture using the override color.
+        /// Uses a Entity for width, height, position, rotation, and sprite direction.
         public static void DrawTexture(object sb, Texture2D texture, int shader, Entity codable, int framecountX, Color? overrideColor = null, bool drawCentered = false, Vector2 overrideOrigin = default)
         {
             Color lightColor = overrideColor != null ? (Color)overrideColor : codable is Item item ? item.GetAlpha(GetLightColor(codable.Center)) : codable is NPC nPC6 ? GetNPCColor(nPC6, codable.Center, false) : codable is Projectile projectile ? projectile.GetAlpha(GetLightColor(codable.Center)) : GetLightColor(codable.Center);
@@ -1645,10 +1640,7 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             DrawTexture(sb, texture, shader, position, width, height, scale, rotation, direction, framecount, 1, frame, overrideColor, drawCentered, overrideOrigin);
         }
-
-        /*
-         * Draws the given texture using lighting nearby, or the overriden color given.
-         */
+        /// Draws the given texture using lighting nearby, or the overriden color given.
         public static void DrawTexture(object sb, Texture2D texture, int shader, Vector2 position, int width, int height, float scale, float rotation, int direction, int framecount, int framecountX, Rectangle frame, Color? overrideColor = null, bool drawCentered = false, Vector2 overrideOrigin = default)
         {
             Vector2 origin = overrideOrigin != default ? overrideOrigin : new Vector2(frame.Width / framecountX / 2, texture.Height / framecount / 2);
@@ -1684,25 +1676,19 @@ namespace FargowiltasSouls //lets everything access it without using
             return npc.GetAlpha(BuffEffects(npc, GetLightColor(position != null ? (Vector2)position : npc.Center), shadowOverride != 0f ? shadowOverride : 0f, effects, npc.poisoned, npc.onFire, npc.onFire2, Main.player[Main.myPlayer].detectCreature, false, false, false, npc.venom, npc.midas, npc.ichor, npc.onFrostBurn, false, false, npc.dripping, npc.drippingSlime, npc.loveStruck, npc.stinky));
         }
 
-        /*
-         * Convenience method for getting lighting color using an npc or projectile position.
-         */
+        /// Convenience method for getting lighting color using an npc or projectile position.
         public static Color GetLightColor(Vector2 position)
         {
             return Lighting.GetColor((int)(position.X / 16f), (int)(position.Y / 16f));
         }
 
-        /*
-         * Returns the draw position of a texture for npcs and projectiles.
-         */
+        /// Returns the draw position of a texture for npcs and projectiles.
         public static Vector2 GetDrawPosition(Vector2 position, Vector2 origin, int width, int height, int texWidth, int texHeight, int framecount, float scale, bool drawCentered = false)
         {
             return GetDrawPosition(position, origin, width, height, texWidth, texHeight, framecount, 1, scale, drawCentered);
         }
 
-        /*
-         * Returns the draw position of a texture for npcs and projectiles.
-         */
+        /// Returns the draw position of a texture for npcs and projectiles.
         public static Vector2 GetDrawPosition(Vector2 position, Vector2 origin, int width, int height, int texWidth, int texHeight, int framecount, int framecountX, float scale, bool drawCentered = false)
         {
             Vector2 screenPos = new((int)Main.screenPosition.X, (int)Main.screenPosition.Y);
@@ -1714,9 +1700,7 @@ namespace FargowiltasSouls //lets everything access it without using
             return position - screenPos + new Vector2(width / 2, height) - (new Vector2(texWidth / framecountX / 2, texHeight / framecount) * scale) + (origin * scale) + new Vector2(0f, 5f);
         }
 
-        /*
-         * Applies buff coloring and spawns effects based on if the effect is true or false. 
-         */
+        /// Applies buff coloring and spawns effects based on if the effect is true or false. 
         public static Color BuffEffects(Entity codable, Color lightColor, float shadow = 0f, bool effects = true, bool poisoned = false, bool onFire = false, bool onFire2 = false, bool hunter = false, bool noItems = false, bool blind = false, bool bleed = false, bool venom = false, bool midas = false, bool ichor = false, bool onFrostBurn = false, bool burned = false, bool honey = false, bool dripping = false, bool drippingSlime = false, bool loveStruck = false, bool stinky = false)
         {
             float cr = 1f; float cg = 1f; float cb = 1f; float ca = 1f;

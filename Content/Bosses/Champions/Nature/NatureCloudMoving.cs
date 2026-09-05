@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Nature Cloud");
             Main.projFrames[Projectile.type] = 4;
         }
 

@@ -527,11 +527,6 @@ SolarFlareBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
 }
 
-CorruptingBuff: {
-	DisplayName: Увядание
-	Description: Вы увядаете
-}
-
 TimeFrozenBuff: {
 	DisplayName: Время, остановись!
 	Description: Вы остановлены во времени

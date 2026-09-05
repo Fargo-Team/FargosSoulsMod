@@ -4,6 +4,7 @@ using Fargowiltas.Content.Items.Summons.VanillaCopy;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
@@ -34,6 +35,15 @@ namespace FargowiltasSouls.Content.Items
         const float newViolentBaseAttackSpeed = 0.005f;
         public const int AdamantiteBuildupMax = 60 * 5;
         public const string FavorablePrefixContext = "RollPrefixFavorably";
+        public override void SetDefaults(Item item)
+        {
+            if (item.type == ItemID.Cutlass)
+            {
+                item.shoot = ModContent.ProjectileType<GhostCutlass>();
+                item.shootSpeed = 10;
+            }
+            base.SetDefaults(item);
+        }
         public override void OnSpawn(Item item, IEntitySource source)
         {
             if (!WorldSavingSystem.EternityMode)
@@ -387,6 +397,13 @@ namespace FargowiltasSouls.Content.Items
                 return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
             switch (item.type)
             {
+                case ItemID.Cutlass:
+                    if (player.ownedProjectileCounts[item.shoot] == 0 && WorldSavingSystem.EternityMode)
+                    {
+                        Projectile.NewProjectile(source, position, velocity, type, (int)(damage*1.3f), knockback, player.whoAmI, ai2: player.FargoSouls().swingDirection * player.direction);
+                        
+                    }
+                    return false;
                 default:
                     break;
             }

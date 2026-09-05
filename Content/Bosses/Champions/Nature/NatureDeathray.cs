@@ -17,8 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Nature Deathray");
         }
 
         public override void AI()
@@ -61,10 +59,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             float num804 = Projectile.velocity.ToRotation();
             num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f + Projectile.ai[0];
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
@@ -106,8 +100,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             npc.rotation = Projectile.velocity.ToRotation();
             npc.direction = npc.spriteDirection = Projectile.velocity.X > 0 ? 1 : -1;
@@ -120,16 +112,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 npc.rotation -= (float)Math.PI * .25f;
             }
             Projectile.position += new Vector2(14 * npc.spriteDirection, 28).RotatedBy(npc.rotation);
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            /*if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Frostburn, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-                target.AddBuff(BuffID.Poisoned, 300);
-            }*/
         }
     }
 }

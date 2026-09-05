@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Invader");
             Main.projFrames[Projectile.type] = 4;
         }
 

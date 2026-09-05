@@ -49,12 +49,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Main.dust[index].velocity = Projectile.velocity;
             Main.dust[index].position -= Vector2.One * 4f;
             Main.dust[index].scale = 0.8f;
-            /*if (++Projectile.frameCounter >= 12 * 12)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= 5)
-                    Projectile.frame = 0;
-            }*/
 
             if (WorldSavingSystem.EternityMode && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()))
             {

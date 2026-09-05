@@ -11,13 +11,9 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     class NanoBlade : ModProjectile
     {
-        public override void SetStaticDefaults()           //320,47
+        public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Plasma Blade");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子能量刃");
             Main.projFrames[Projectile.type] = 4;
-            //ProjectileID.Sets.TrailCacheLength[Projectile.type] = 15;
-            //ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
         public override void SetDefaults()
         {

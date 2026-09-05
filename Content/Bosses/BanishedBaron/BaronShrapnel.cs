@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool FadingOut => Projectile.localAI[2] > 0;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Mine Shrapnel");
             ProjectileID.Sets.TrailCacheLength[Type] = 4;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }

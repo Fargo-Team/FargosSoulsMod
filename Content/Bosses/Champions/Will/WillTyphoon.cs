@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Will Typhoon");
             Main.projFrames[Projectile.type] = 22;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;

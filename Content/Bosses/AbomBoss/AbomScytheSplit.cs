@@ -34,12 +34,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void AI()
         {
-            /*if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-                SoundEngine.PlaySound(SoundID.Item71, Projectile.Center);
-            }*/
-
             Projectile.rotation += Projectile.ai[1] >= 0 ? 1f : 0.4f;
 
             if (--Projectile.ai[0] <= 0)
@@ -48,16 +42,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnKill(int timeLeft)
         {
-            /*
-            int dustMax = Projectile.ai[1] >= 0 ? 50 : 25;
-            float speed = Projectile.ai[1] >= 0 ? 15 : 6;
-            for (int i = 0; i < dustMax; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PurpleCrystalShard, Scale: 3.5f);
-                Main.dust[d].velocity *= speed;
-                Main.dust[d].noGravity = true;
-            }
-                        */
             int sparkMax = Projectile.ai[1] >= 0 ? 20 : 10;
             float speed = Projectile.ai[1] >= 0 ? 15 : 6;
             Color purpl = new(102f / 255f, 84f / 255f, 150f / 255f);

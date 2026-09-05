@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override string Texture => FargoSoulsUtil.AprilFools ?
             "FargowiltasSouls/Content/Bosses/MutantBoss/MutantTyphoon_April" :
             "Terraria/Images/Projectile_409";
-        //public Vector2 spawn = Vector2.Zero;
 
         public override void SetStaticDefaults()
         {
@@ -43,22 +42,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            //float ratio = Projectile.timeLeft / 600f;
-            //Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[0] * ratio + Projectile.ai[1] * (1 - ratio));
-            /*Projectile.localAI[0] += Projectile.ai[0] * Projectile.timeLeft / 300f;
-            Projectile.velocity.X = (float)(Math.Cos(Projectile.localAI[0] + Projectile.ai[1]) - Projectile.localAI[0] * Math.Sin(Projectile.localAI[0] + Projectile.ai[1]));
-            Projectile.velocity.Y = (float)(Math.Sin(Projectile.localAI[0] + Projectile.ai[1]) + Projectile.localAI[0] * Math.Cos(Projectile.localAI[0] + Projectile.ai[1]));*/
-            //Projectile.velocity *= (Projectile.timeLeft > 300 ? Projectile.timeLeft / 300f : 1f);
-            //Main.NewText(Projectile.velocity.Length().ToString());
-            //Projectile.velocity *= 1f + Projectile.ai[0];
-            //Projectile.velocity += Projectile.velocity.RotatedBy(Math.PI / 2) * Projectile.ai[1];
-            /*if (spawn == Vector2.Zero)
-                spawn = Projectile.position;
-            Projectile.localAI[0] += Projectile.ai[0] * (Projectile.timeLeft > 300 ? Projectile.timeLeft / 300f : 1f);
-            Vector2 vel = new Vector2(Projectile.localAI[0] * (float)Math.Cos(Projectile.localAI[0] + Projectile.ai[1]) * 120f,
-                Projectile.localAI[0] * (float)Math.Sin(Projectile.localAI[0] + Projectile.ai[1]) * 120f);
-            Projectile.position = spawn + vel;
-            vel = Projectile.position - Projectile.oldPosition;*/
             Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1] / (2 * Math.PI * Projectile.ai[0] * ++Projectile.localAI[0]));
 
             //vanilla typhoon dust (ech)

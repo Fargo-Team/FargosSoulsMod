@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
             NPC.damage = (int)(NPC.damage * 0.5f);
-            NPC.lifeMax = (int)(NPC.lifeMax /** 0.5f*/ * balance);
+            NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
         public override void SendExtraAI(BinaryWriter writer)
@@ -227,15 +227,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     RefreshAttackQueue();
                 }
             }
-            /*else if (Phase == 1)
-            {
-                Aura(2000f, ModContent.BuffType<GodEater>(), true, 86);
-            }*/
-            /*else if (Main.player[Main.myPlayer].active && NPC.Distance(Main.player[Main.myPlayer].Center) < 3000f)
-            {
-                if (WorldSavingSystem.MasochistMode)
-                    Main.player[Main.myPlayer].AddBuff(ModContent.BuffType<DeviPresence>(), 2);
-            }*/
 
             if (FargoSoulsUtil.HostCheck)
             {
@@ -315,8 +306,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             // Set this to false, it will be set to true below if needed.
             DrawRuneBorders = false;
 
-            //if (State > 0)
-            //State = (float)DevianttAttackTypes.HeartBarrages;
             switch ((DevianttAttackTypes)State)
             {
                 case DevianttAttackTypes.Die: //ACTUALLY dead
@@ -1027,15 +1016,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             ModContent.ProjectileType<DeviSparklingLoveSmall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 0.0001f * Math.Sign(player.Center.X - NPC.Center.X));
                     }
                 }
-                /*
-                if (++MothDustTimer > 20)
-                {
-                    MothDustTimer = 0;
-
-                    if (FargoSoulsUtil.HostCheck) //make moth dust trail
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextVector2Unit() * 2f, ModContent.ProjectileType<DeviDevilScythe>(), projectileDamage, 0f, Main.myPlayer);
-                }
-                */
 
                 if (Timer == 0 && WorldSavingSystem.EternityMode && ((SubTimer % 2 == 1 && Phase > 1) || WorldSavingSystem.MasochistModeReal))
                 {
@@ -1322,16 +1302,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (p != Main.maxProjectiles)
                             Main.projectile[p].timeLeft = 60;
                     }
-                    /*
-                    //warning dust
-                    for (int i = 0; i < 3; i++)
-                    {
-                        int d = Dust.NewDust(NPC.Center, 0, 0, DustID.Torch, 0f, 0f, 0, default, 3f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].velocity *= 12f;
-                    }
-                    */
                 }
                 else if (Timer == 180)
                 {
@@ -1667,37 +1637,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (WorldSavingSystem.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
-
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        //float frac = WorldSavingSystem.MasochistModeReal ? 1f : 0.8f;
-                        //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Main.player[NPC.target].Center), ModContent.ProjectileType<DeviMedusaTelegraph>(), 0, 0f, Main.myPlayer, 1200, MathF.PI * frac, 60 * 4 + 10);
-
-                    }
                 }
-                /*
-                if (PulseCounter < 4 && DeviCanPetrify(Main.LocalPlayer))
-                {
-                    //for (int i = 0; i < 10; i++)
-                    //Dust.NewDust(Main.LocalPlayer.EyePosition(), 0, 0, DustID.GoldFlame, player.direction * Main.rand.NextFloat(5f, 25f));
-
-                    Vector2 target = Main.LocalPlayer.Center - Vector2.UnitY * 12;
-                    Vector2 source = NPC.Center - Vector2.UnitY * 6;
-                    Vector2 distance = target - source;
-
-                    int length = (int)distance.Length() / 10;
-                    Vector2 offset = Vector2.Normalize(distance) * 10f;
-                    for (int i = 0; i <= length; i++) //dust indicator
-                    {
-
-                        int d = Dust.NewDust(source + offset * i, 0, 0, DustID.GoldFlame, 0f, 0f, 0, new Color());
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].scale = 1f;
-
-                    }
-                }
-                */
 
                 if (PulseCounter < 7)
                 {
@@ -1740,11 +1680,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         NPC.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center); //eoc roar
-
-                        // FargoSoulsUtil.DustRing(NPC.Center, 120, 228, 20f, default, 2f); Wow! That's Gold!
-
-                        //if (PulseCounter == 1 && FargoSoulsUtil.HostCheck)
-                            //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(0, -1), ModContent.ProjectileType<DeviMedusa>(), 0, 0, Main.myPlayer);
                     }
                     else if (PulseCounter == 4) //petrify
                     {
@@ -1809,9 +1744,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             Dust dust = Dust.NewDustPerfect(NPC.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.GemAmethyst, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
                             dust.scale = 0.9f;
                             dust.fadeIn = 1.15f + num2 * 0.3f;
-                            //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
                             dust.noGravity = true;
-                            //dust.noLight = true;
                         }
                     }
                 }
@@ -1929,9 +1862,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             {
                                 foreach (Projectile proj in Main.projectile.Where(p => (p.TypeAlive<DeviAxe>() || p.TypeAlive<DeviSparklingLove>()) && p.ai[0] == NPC.whoAmI))
                                 {
-                                    //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)), NPC.Center);
                                     proj.Kill();
-
                                 }
                                 NPC.velocity = Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center) * 12 + Vector2.UnitY * -12;
 
@@ -2010,9 +1941,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             AttackIndex = Phase > 1 ? 1 : 0;
                             RefreshAttackQueue();
                         }
-
-                        //if (Main.LocalPlayer.controlUp)
-                        //   State = (int)DevianttAttackTypes.MedusaRay;
                     }
                 }
             }
@@ -2494,14 +2422,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             for (int index1 = 0; index1 < 25; ++index1)
             {
-                /*int index2 = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.WitherLightning, 0f, 0f, 100, new Color(), 2f);
-                Main.dust[index2].noGravity = true;s
-                Main.dust[index2].velocity *= 7f;
-                Main.dust[index2].noLight = true;
-                int index3 = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.WitherLightning, 0f, 0f, 100, new Color(), 1f);
-                Main.dust[index3].velocity *= 4f;
-                Main.dust[index3].noGravity = true;
-                Main.dust[index3].noLight = true;*/
                 Particle p = new SmallSparkle(NPC.Center, Main.rand.NextVector2Circular(8, 8), Color.Pink, 1, 50, 0, 0, false);
                 Particle p2 = new HeartParticle(NPC.Center, Main.rand.NextVector2Circular(12, 12), Color.Red, 1.5f, 35, false);
                 p.Spawn();

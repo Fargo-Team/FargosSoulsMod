@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mimic");
             Main.projFrames[Projectile.type] = 8;
         }
 

@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Dev Rocket");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 24;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
@@ -24,7 +23,6 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
             Projectile.CloneDefaults(ProjectileID.VortexBeaterRocket);
             Projectile.aiStyle = -1;
             //AIType = ProjectileID.VortexBeaterRocket;
-
             Projectile.DamageType = DamageClass.Summon;
             //Projectile.MaxUpdates = 1;
             Projectile.penetrate = 1;

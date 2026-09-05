@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Patreon.Phupperbat
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Chibii Remii");
             Main.projFrames[Projectile.type] = 11;
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

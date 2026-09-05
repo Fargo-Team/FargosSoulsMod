@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberLaser : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Laser");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 6;

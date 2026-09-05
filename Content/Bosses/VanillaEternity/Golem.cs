@@ -28,7 +28,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -109,7 +108,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     fargoBuffer.Remove(type);
                 }
             }
-            //Main.NewText(WorldSavingSystem.DungeonBrickType);
         }
         public override void LoadSprites(NPC npc, bool recolor)
         {
@@ -128,8 +126,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int StompAttackCounter;
         public int SpikyBallTimer;
-        //public int AntiAirTimer;
-
         public bool DoStompBehaviour;
         public bool HaveBoostedJumpHeight;
         public bool IsInTemple;
@@ -143,7 +139,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             binaryWriter.Write(StompAttackCounter);
             binaryWriter.Write(SpikyBallTimer);
-            //binaryWriter.Write(AntiAirTimer);
             bitWriter.WriteBit(DoStompBehaviour);
             bitWriter.WriteBit(HaveBoostedJumpHeight);
             bitWriter.WriteBit(IsInTemple);
@@ -155,7 +150,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             StompAttackCounter = binaryReader.ReadInt32();
             SpikyBallTimer = binaryReader.ReadInt32();
-            //AntiAirTimer = binaryReader.ReadInt32();
             DoStompBehaviour = bitReader.ReadBit();
             HaveBoostedJumpHeight = bitReader.ReadBit();
             IsInTemple = bitReader.ReadBit();
@@ -173,21 +167,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool result = base.SafePreAI(npc);
             NPC.golemBoss = npc.whoAmI;
-
-            /*if (npc.ai[0] == 0f && npc.velocity.Y == 0f) //manipulating golem jump ai
-            {
-                if (npc.ai[1] > 0f)
-                {
-                    npc.ai[1] += 5f; //count up to initiate jump faster
-                }
-                else
-                {
-                    float threshold = -2f - (float)Math.Round(18f * npc.life / npc.lifeMax);
-
-                    if (npc.ai[1] < threshold) //jump activates at npc.ai[1] == -1
-                        npc.ai[1] = threshold;
-                }
-            }*/
 
             foreach (Player p in Main.player)
             {
@@ -387,8 +366,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else // telegraphs
                 {
-                    //var freeHead = Main.npc.FirstOrDefault(n => n.TypeAlive(NPCID.GolemHeadFree));
-                    bool cancel = false; // freeHead != null && freeHead.GetGlobalNPC<GolemHead>().AttackTimer > GolemHead.attackThreshold - 60;
+                    bool cancel = false;
                     if (!cancel && StompAttackCounter == 0) // geyser
                     {
                         for (int i = -1; i <= 1; i += 2)
@@ -443,39 +421,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            //golem's anti-air fireball spray (when player is above)
-            //if (WorldSavingSystem.MasochistModeReal && ++AntiAirTimer > 240 && npc.velocity.Y == 0)
-            //{
-            //    AntiAirTimer = 0;
-            //    if (npc.HasPlayerTarget && Main.player[npc.target].Center.Y < npc.Bottom.Y
-            //        && FargoSoulsUtil.HostCheck) //shoutouts to arterius
-            //    {
-            //        bool inTemple = CheckTempleWalls(npc.Center);
-
-            //        float gravity = -0.2f; //normally floats up
-            //        if (Main.player[npc.target].Center.Y > npc.Bottom.Y)
-            //            gravity *= -1f; //aim down if player below golem
-
-            //        const float time = 60f;
-            //        Vector2 distance = Main.player[npc.target].Center - npc.Center;
-            //        distance += Main.player[npc.target].velocity * 45f;
-            //        distance.X = distance.X / time;
-            //        distance.Y = distance.Y / time - 0.5f * gravity * time;
-
-            //        if (Math.Sign(distance.Y) != Math.Sign(gravity))
-            //            distance.Y = 0f; //cannot arc shots to hit someone on the same elevation
-
-            //        int max = inTemple ? 2 : 4;
-            //        for (int i = -max; i <= max; i++)
-            //        {
-            //            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center.X, npc.Center.Y, distance.X + i, distance.Y,
-            //                ModContent.ProjectileType<GolemFireball>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer, gravity, 0);
-            //        }
-            //    }
-            //}
-
             EModeUtils.DropSummon(npc, "LihzahrdPowerCell2", NPC.downedGolemBoss, ref DroppedSummon, NPC.downedPlantBoss);
-
             return result;
         }
 
@@ -550,8 +496,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.lifeMax *= 2;
             npc.damage = (int)(npc.damage * 1.15);
             NPCID.Sets.ImmuneToAllBuffs[npc.type] = true;
-
-            //npc.scale += 0.5f;
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
@@ -731,8 +675,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (golem.HasValidTarget && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
                         {
-                            //golem.velocity.X = 0f;
-
                             if (golem.ai[0] == 0f && golem.velocity.Y == 0f && golem.ai[1] > 1f) //if golem is standing on ground and preparing to jump, stall it
                                 golem.ai[1] = 1f;
 

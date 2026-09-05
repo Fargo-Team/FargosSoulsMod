@@ -7,10 +7,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 {
     public class VortexVortexProjectile : ModProjectile
     {
-
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Vortex");
             Main.projFrames[Projectile.type] = 9;
         }
 

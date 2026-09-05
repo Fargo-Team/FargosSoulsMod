@@ -44,15 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Main.npc[(int)Projectile.ai[1]].active && Main.npc[(int)Projectile.ai[1]].type == ModContent.NPCType<CosmosChampion>())
-            {
-                
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
+
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -80,10 +72,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             float num804 = Projectile.velocity.ToRotation();
             //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f + Projectile.ai[0];
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
@@ -125,21 +113,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
 
             if (Projectile.scale == 1f)
             {
-                /*for (int i = 0; i < 150; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position + Projectile.velocity * Main.rand.NextFloat(array3[0]),
-                        Projectile.width, Projectile.height, 229, 0f, 0f, 0, default(Color), 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 6f;
-                }*/
-
                 Projectile.FargoSouls().GrazeCD = 0;
             }
         }

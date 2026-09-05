@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bee");
             Main.projFrames[Projectile.type] = 4;
         }
 

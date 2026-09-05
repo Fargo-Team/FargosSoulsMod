@@ -32,15 +32,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Main.npc[(int)Projectile.ai[1]].active && Main.npc[(int)Projectile.ai[1]].type == ModContent.\1Type<\2>\(\))
-            {
-                Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -87,14 +78,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 }
             }
 
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f;
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
-            //Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
             Vector2 samplingPoint = Projectile.Center;
@@ -135,8 +118,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;
@@ -150,7 +131,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale;
 
-        public static Color ColorFunction(float _) => AbomSword.darkColor * 2; /*new(253, 254, 32, 100);*/
+        public static Color ColorFunction(float _) => AbomSword.darkColor * 2;
 
         public override bool PreDraw(ref Color lightColor)
         {

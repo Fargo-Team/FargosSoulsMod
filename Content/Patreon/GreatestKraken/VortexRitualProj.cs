@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Vortex Ritual");
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }

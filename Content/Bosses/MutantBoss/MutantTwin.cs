@@ -56,9 +56,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (!spawned)
             {
                 spawned = true;
-
-                //if (FargoSoulsUtil.HostCheck)
-                //    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, NPCID.Retinazer);
             }
 
             float prepTime = 40;
@@ -110,19 +107,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                     projDir = projDir.RotatedBy(MathHelper.PiOver2);
                                     Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, projDir * 0.8f * speedModifier, ModContent.ProjectileType<MechElectricOrbSpaz>(),
                                         Projectile.damage, 0f, Main.myPlayer, ai0: player.whoAmI, ai2: MechElectricOrb.Green);
-
-                                    /*if (WorldSavingSystem.MasochistModeReal)
-                                    {
-                                        speedModifier *= 0.4f; // WorldSavingSystem.MasochistModeReal ? 0.65f : 0.4f;
-
-                                        projDir = projDir.RotatedBy(MathHelper.PiOver2);
-                                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, projDir * 0.8f * speedModifier, ModContent.ProjectileType<MechElectricOrbSpaz>(),
-                                            Projectile.damage, 0f, Main.myPlayer, ai0: player.whoAmI, ai2: MechElectricOrb.Green);
-
-                                        projDir = projDir.RotatedBy(MathHelper.PiOver2);
-                                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, projDir * 1f * speedModifier, ModContent.ProjectileType<MechElectricOrbSpaz>(),
-                                            Projectile.damage, 0f, Main.myPlayer, ai0: player.whoAmI, ai2: MechElectricOrb.Yellow);
-                                    }*/
                                 }
                             }
 

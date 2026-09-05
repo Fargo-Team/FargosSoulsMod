@@ -10,10 +10,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 {
     public class LightningTelegraph : ModProjectile
     {
-
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Meteor");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

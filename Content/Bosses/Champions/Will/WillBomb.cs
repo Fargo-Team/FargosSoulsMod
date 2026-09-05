@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Will Bomb");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -135,43 +134,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 Particle p = new SmokeParticle(Projectile.Center + offset, vel, Color.Gold, smokeDuration, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau), false);
                 p.Spawn();
             }
-
-            /*for (int index1 = 0; index1 < 20; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 100, new Color(), 3f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity *= 12f;
-                Main.dust[index2].noLight = true;
-
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 100, new Color(), 2f);
-                Main.dust[index3].velocity *= 9f;
-                Main.dust[index3].noGravity = true;
-                Main.dust[index3].noLight = true;
-
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 100, default, 4.5f);
-                Main.dust[d].velocity *= Main.rand.NextFloat(9f, 12f);
-                Main.dust[d].position = Projectile.Center;
-            }
-
-            for (int i = 0; i < 50; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 4f);
-                Main.dust[dust].scale *= Main.rand.NextFloat(1, 2.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity = Main.dust[dust].velocity.RotatedByRandom(MathHelper.ToRadians(40)) * 6f;
-                Main.dust[dust].velocity *= 4f;
-
-                dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 4f);
-                Main.dust[dust].velocity *= 8f;
-            }
-
-            float scaleFactor9 = 2.5f;
-            for (int j = 0; j < 20; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + new Vector2(Main.rand.Next(Projectile.width), Main.rand.Next(Projectile.height)), Vector2.Zero, Main.rand.Next(61, 64), scaleFactor9);
-                Main.gore[gore].velocity.Y += 2f;
-                Main.gore[gore].velocity *= 6f;
-            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -193,10 +155,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

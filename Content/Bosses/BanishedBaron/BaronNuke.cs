@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public static readonly SoundStyle Beep = new("FargowiltasSouls/Assets/Sounds/Challengers/Baron/NukeBeep");
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Spicy Beeping Nuclear Torpedo of Death and Destruction");
             Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -195,26 +194,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
 
             new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
-            /*
-            for (int i = 0; i < 200; i++)
-            {
-                Vector2 pos = Projectile.Center + new Vector2(0, Main.rand.NextFloat(ExplosionDiameter * 0.8f)).RotatedBy(Main.rand.NextFloat(MathHelper.TwoPi)); //circle with highest density in middle
-                Vector2 vel = (pos - Projectile.Center) / 500;
-                Particle p = new ExpandingBloomParticle(pos, vel, Color.Lerp(Color.Yellow, Color.Red, pos.Distance(Projectile.Center) / (ExplosionDiameter / 2f)), startScale: Vector2.One * 3, endScale: Vector2.One * 0, lifetime: 60);
-                p.Velocity *= 2f;
-                p.Spawn();
-                //int d = Dust.NewDust(pos, 0, 0, DustID.Fireworks, 0f, 0f, 0, default, 1.5f);
-                //Main.dust[d].noGravity = true;
-            }
-
-            float scaleFactor9 = 2;
-            for (int j = 0; j < 20; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), scaleFactor9);
-            }
-            */
-
-
             if (WorldSavingSystem.MasochistModeReal)
             {
                 for (int i = 0; i < 24; i++)
@@ -241,8 +220,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Projectile.NewProjectile(source, center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40, ai2: intensity);
             }
-            //Particle p = new ExpandingBloomParticle(center, Vector2.Zero, Color.OrangeRed, Vector2.One * radius / 18, Vector2.One * radius / 8, 40, true, Color.Red);
-            //p.Spawn();
 
             // sparks
             int sparkDuration = 20;
@@ -273,11 +250,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 p.Spawn();
             }
         }
-        /*public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.Pink * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
-        }*/
-        //(public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity * 0.9f;
+
         private float ringScale;
         public override bool PreDraw(ref Color lightColor)
         {

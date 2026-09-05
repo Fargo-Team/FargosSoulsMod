@@ -47,15 +47,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             for (int i = 0; i < 3; i++) //make up for real spectre bolt having 3 extraUpdates
             {
                 Projectile.position += Projectile.velocity;
-
-                /*for (int j = 0; j < 5; ++j)
-                {
-                    Vector2 vel = Projectile.velocity * 0.2f * j;
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 175, 0f, 0f, 100, default, 1.3f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity = Vector2.Zero;
-                    Main.dust[d].position -= vel;
-                }*/
             }
         }
     }

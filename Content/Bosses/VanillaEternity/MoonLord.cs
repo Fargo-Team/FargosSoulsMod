@@ -623,34 +623,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            //because 1.4 is fucking stupid and time freeze prevents custom skies from working I HATE 1.4
-            /*if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
-                CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().SetPowerInfo(false);*/
-            /*
-            if (!Main.dedServ && ++SkyTimer > 30 && NPC.FindFirstNPC(npc.type) == npc.whoAmI)
-            {
-                SkyTimer = 0;
-
-                if (!SkyManager.Instance["FargowiltasSouls:MoonLordSky"].IsActive())
-                    SkyManager.Instance.Activate("FargowiltasSouls:MoonLordSky");
-
-                static void HandleScene(string name)
-                {
-                    if (!Filters.Scene[$"FargowiltasSouls:{name}"].IsActive())
-                        Filters.Scene.Activate($"FargowiltasSouls:{name}");
-                }
-
-                switch (VulnerabilityState)
-                {
-                    case ClassState.Melee: HandleScene("Solar"); break;
-                    case ClassState.Ranged: HandleScene("Vortex"); break;
-                    case ClassState.Magic: HandleScene("Nebula"); break;
-                    case ClassState.Summon: HandleScene("Stardust"); break;
-                    default: break;
-                }
-            }
-            */
-
             EModeUtils.DropSummon(npc, ItemID.CelestialSigil, NPC.downedMoonlord, ref DroppedSummon, NPC.downedAncientCultist);
 
             return result;
@@ -772,14 +744,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (core.dontTakeDamage) //behave slower until p2 proper
             {
                 slow = true;
-                /*
-                SlowMode = !SlowMode;
-                if (SlowMode)
-                {
-                    npc.position -= npc.velocity;
-                    return false;
-                }
-                */
             }
 
             Projectile ritual = FargoSoulsUtil.ProjectileExists(RitualProj, ModContent.ProjectileType<LunarRitual>());
@@ -893,22 +857,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.localAI[1] = 0.7f;
                 }
                 npc.localAI[2] = MathHelper.Lerp(npc.localAI[2], 1f, 0.2f);
-                /*
-                float num1287 = 24f;
-                Vector2 center25 = npc.Center;
-                Vector2 center26 = Main.player[npc.target].Center;
-                Vector2 vector230 = center26 - center25;
-                Vector2 vector231 = vector230 - Vector2.UnitY * 200f;
-                vector231 = Vector2.Normalize(vector231) * num1287;
-                int num1288 = 30;
-                */
+
                 float maxSpeed = 24f * increment;
                 float accel = 0.5f * increment;
                 float decel = 1f * increment;
                 float resistance = npc.velocity.Length() * accel / maxSpeed;
                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Main.player[npc.target].Center - Vector2.UnitY * 200, npc.velocity, accel - resistance, decel + resistance);
-                //npc.velocity.X = MathHelper.Lerp(npc.velocity.X, (npc.velocity.X * (float)(num1288 - 1) + vector231.X) / (float)num1288, 1f);
-                //npc.velocity.Y = MathHelper.Lerp(npc.velocity.Y, (npc.velocity.Y * (float)(num1288 - 1) + vector231.Y) / (float)num1288, 1f);
                 float num1289 = 1f;
                 for (int num1290 = 0; num1290 < 200; num1290++)
                 {

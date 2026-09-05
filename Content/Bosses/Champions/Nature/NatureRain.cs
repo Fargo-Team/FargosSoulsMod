@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
     {
         public override string Texture => "Terraria/Images/Projectile_239";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nature Rain");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.RainNimbus);
@@ -28,8 +23,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Wet, 300);
-            //if (WorldSavingSystem.EternityMode)
-            //target.AddBuff(BuffID.Frostburn, 300);
         }
     }
 }

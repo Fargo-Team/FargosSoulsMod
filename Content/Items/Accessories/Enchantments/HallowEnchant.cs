@@ -6,11 +6,13 @@ using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.ModLoader.PlayerDrawLayer;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -35,6 +37,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<HallowEffect>(Item);
+            player.AddEffect<HallowOverheal>(Item);
+            player.AddEffect<HallowHealMultiplier>(Item);
         }
 
 
@@ -51,18 +55,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
-
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Generic;
-            tooltipColor = null;
-            scaling = null;
-            return HallowEffect.BaseDamage(Main.LocalPlayer);
-        }
     }
     public class HallowEffect : AccessoryEffect
     {
-
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override int ToggleItemType => ModContent.ItemType<HallowEnchant>();
 
@@ -80,11 +75,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             p.Spawn();
 
         }
-        public static int BaseDamage(Player player)
-        {
-            int dmg = player.ForceEffect<HallowEffect>() ? 45 : 30;
-            return FargoSoulsUtil.HighestDamageTypeScaling(player, dmg);
-        }
         public override void PostUpdateEquips(Player player)
         {
             if (player.FargoSouls().HallowRepelTime > 0)
@@ -95,37 +85,29 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     projectile.velocity = Vector2.Normalize(projectile.Center - player.Center) * projectile.velocity.Length();
                     projectile.hostile = false;
                 }
-
-                int buff = BuffID.OnFire3;
-                float distance = RepelRadius;
-
-                if (player.whoAmI == Main.myPlayer)
-                {
-                    foreach (var npc in Main.ActiveNPCs)
-                    {
-                        if (npc.active && !npc.friendly && !npc.dontTakeDamage && !(npc.damage == 0 && npc.lifeMax == 5)) //critters
-                        {
-                            if (Vector2.Distance(player.Center, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, player.Center)) <= distance)
-                            {
-                                int dmgRate = 15;
-
-                                if (npc.FindBuffIndex(buff) == -1)
-                                    npc.AddBuff(buff, 120);
-
-                                if (player.FargoSouls().HallowRepelTime % dmgRate == 0)
-                                    player.ApplyDamageToNPC(npc, BaseDamage(player), 0f, 0, false);
-
-
-                                int moltenDebuff = ModContent.BuffType<SmiteBuff>();
-                                if (npc.FindBuffIndex(moltenDebuff) == -1)
-                                    npc.AddBuff(moltenDebuff, 60 * 6);
-
-
-                            }
-                        }
-                    }
-                }
             }
+        }
+    }
+    public class HallowOverheal : AccessoryEffect
+    {
+        // effects done in FargowiltasSoulsDetours
+        public override Header ToggleHeader => null;
+        public override int ToggleItemType => ModContent.ItemType<HallowEnchant>();
+        public static int MaxOverheal(Player player) => player.HasEffect<HallowOverheal>() ? player.ForceEffect<HallowOverheal>() ? 150 : 100 : 0;
+    }
+    public class HallowHealMultiplier : AccessoryEffect
+    {
+        public override Header ToggleHeader => null;
+        public override int ToggleItemType => ModContent.ItemType<HallowEnchant>();
+
+        public static float HealMultiplier(Player player)
+        {
+            bool forceEffect = player.ForceEffect<HallowHealMultiplier>();
+            if (player.FargoSouls().Eternity)
+                return 1.25f;
+            if (forceEffect)
+                return 1.15f;
+            return 1.1f;
         }
     }
 }

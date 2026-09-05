@@ -146,6 +146,17 @@ RemoteLightningEffect: {
 		'''
 }
 
+InstallLightningEffect: {
+	// DisplayName: Lightning Infuse
+	/* Tooltip:
+		'''
+		Rain lightning on the cursor, dealing massive damage to enemies
+		Getting hit by your lightning infuses you for 10 seconds
+		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
+		6 second cooldown
+		''' */
+}
+
 FrigidGraspKeyEffect: {
 	DisplayName: Морозное заклинание
 	Tooltip: Выпускает блок льда в сторону вашего курсора
@@ -256,4 +267,14 @@ DCUEffect: {
 RunicCandleEffect: {
 	DisplayName: Рунический ритуал
 	Tooltip: Собирает вашу ману и ману из ближайших врагов, чтобы усилить вашу следующую атаку
+}
+
+AncientShadowBolt: {
+	// DisplayName: Shadow Blast
+	/* Tooltip:
+		'''
+		Fire a pair of shadow blasts that arc towards your cursor
+		Blasted enemies take 40% more damage from damaging debuffs for 8 seconds
+		12 second cooldown
+		''' */
 }

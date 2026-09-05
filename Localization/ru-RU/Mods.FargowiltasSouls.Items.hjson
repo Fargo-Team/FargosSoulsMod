@@ -270,7 +270,6 @@ HallowEnchant: {
 		Ударная волна также наносит урон врагам и накладывает на них «Поражение»
 		«Ударь по мне всем, что у тебя есть»
 		'''
-	OverTime: постепенно
 	WizardEffect: Бонус исцеления зелий увеличен с 40% до 70%, длительность отталкивания волны удвоена и урон увеличен
 }
 
@@ -809,11 +808,14 @@ WoodEnchant: {
 
 WoodlandCharm: {
 	DisplayName: Лесной тотем
-	Tooltip: Нажмите <right> по предмету в инвентаре, чтобы изменить его вид
-	OwlName: Тотем совы
-	Squirrel: Увеличивает максимальный запас здоровья на 40 единиц, но не превышает 400
-	Owl: Эффект зелий спелеолога и света
-	Bunny: Увеличивает скорость передвижения на 25%
+	Tooltip:
+		'''
+		Даёт разные эффекты в зависимости от вида тотема
+		Нажмите <right> по предмету в инвентаре, чтобы изменить вид
+		'''
+	Squirrel: "[c/cdb997:Тотем белки:] Увеличивает максимальный запас здоровья на 40 единиц, но не превышает 400"
+	Owl: "[c/cdb997:Тотем совы:] Показывает сокровища поблизости и улучшает ночное зрение"
+	Bunny: "[c/cdb997:Тотем кролика:] Увеличивает скорость передвижения на 25%"
 }
 
 BoxofGizmos: {
@@ -3688,11 +3690,6 @@ Devilshield: {
 		'''
 }
 
-Devilstone: {
-	DisplayName: Демонокамень
-	Tooltip: ""
-}
-
 MainframePainting: {
 	DisplayName: «Мэйнфрейм»
 	Tooltip: «Gonk»
@@ -4525,6 +4522,16 @@ Rocksong: {
 		Создаёт в два раза больше камней, если вы не в воздухе
 		Удерживайте <right>, чтобы удержать до 8 камней рядом с вами
 		'''
+}
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 CaptainsHandcannon: {

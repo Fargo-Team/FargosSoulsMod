@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Ranged;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
             return RemoteLightningEffect.BaseDamage(Main.LocalPlayer);
@@ -118,6 +118,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (ElectricAttack(proj, player) && player.whoAmI == Main.myPlayer)
             {
                 int duration = 1200; // 20 seconds
+                if (player.FargoSouls().DubiousCircuitry)
+                {
+                    duration = 600; // 10 seconds
+                    player.AddBuff(ModContent.BuffType<TwinsInstallBuff>(), duration);
+                }
+                    
                 player.AddBuff(ModContent.BuffType<SuperchargedBuff>(), duration);
                 SoundEngine.PlaySound(SoundID.Thunder, player.Center);
                 for (int i = 0; i < duration / 80; i++)
@@ -160,7 +166,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffect<RemoteLightningEffect>();
-        public static int BaseDamage(Player player) => (int)(800 * player.ActualClassDamage(DamageClass.Ranged));
+        public static int BaseDamage(Player player) => (int)(FargoSoulsUtil.HighestDamageTypeScaling(player, 800));
         public override void PostUpdateEquips(Player player)
         {
             player.IncrementCooldownTowards<RemoteLightningEffect>(-1, 0);

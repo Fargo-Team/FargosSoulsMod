@@ -35,6 +35,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.Drax, ItemID.PickaxeAxe), ItemID.Drax, ItemID.PickaxeAxe);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyDrax", group);
 
+            //rubblemaker
+            group = new RecipeGroup(() => AnyItem("Rubblemaker"), ItemID.RubblemakerSmall, ItemID.RubblemakerMedium, ItemID.RubblemakerLarge);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyRubblemaker", group);
+
             //dungeon enemies
             group = new RecipeGroup(() => AnyItem("BonesBanner"), ItemID.AngryBonesBanner, ItemID.BlueArmoredBonesBanner, ItemID.HellArmoredBonesBanner, ItemID.RustyArmoredBonesBanner);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyBonesBanner", group);
@@ -42,6 +46,10 @@ namespace FargowiltasSouls.Core.Systems
             //cobalt
             group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltBar, ItemID.PalladiumBar), ItemID.CobaltBar, ItemID.PalladiumBar);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltBar", group);
+
+            //mythril, this group only exists in 1.4.5 :(
+            group = new RecipeGroup(() => ItemXOrY(ItemID.MythrilBar, ItemID.OrichalcumBar), ItemID.MythrilBar, ItemID.OrichalcumBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyMythrilBar", group);
 
             /*group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltRepeater, ItemID.PalladiumRepeater), ItemID.CobaltRepeater, ItemID.PalladiumRepeater);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltRepeater", group);

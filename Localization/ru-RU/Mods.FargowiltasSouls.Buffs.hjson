@@ -792,3 +792,13 @@ BeeDamageBuff: {
 	// DisplayName: Bee Damage Buff
 	// Description: Mods.FargowiltasSouls.Buffs.BeeDamageBuff.Description
 }
+
+ShadowAmplifyBuff: {
+	// DisplayName: Shadow Amplify Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	// DisplayName: Hive Damage Buff
+	// Description: Beeing buzzed by bees
+}

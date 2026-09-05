@@ -174,7 +174,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.spriteBatch.Draw(t, Projectile.Center - Main.screenPosition, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            Main.spriteBatch.Draw(t, Projectile.GetDrawPosition().Floor(), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }
@@ -247,10 +247,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                     Projectile.netUpdate = true;
                     NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.whoAmI);
                 }
-                Projectile.tileCollide = true;
             }
             else
             {
+                //only gain tile collision once it has been outside tiles
+                if (!Projectile.tileCollide && !Collision.SolidTiles(Projectile.position, Projectile.width, Projectile.height))
+                    Projectile.tileCollide = true;
+
                 int max = 24;
                 if (Projectile.velocity.LengthSquared() < max * max)
                     Projectile.velocity *= 1.2f;
@@ -263,10 +266,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             if (Main.rand.NextBool(3))
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.WhiteTorch);
-                Main.dust[d].noGravity = true;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.WhiteTorch);
+                d.noGravity = true;
+                d.noLight = true;
             }
-                
+
+            if (Projectile.tileCollide) //no pyramid cheesing lolll fuck you lollll
+                Lighting.AddLight(Projectile.Center, 0.4f, 0.4f, 0.4f);  
         }
         int counter = 0;
         public override bool? CanHitNPC(NPC target)
@@ -283,6 +289,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.position);
 
+            int dusts = 24;
+            for (int i = 0; i < dusts; i++)
+            {
+                //Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / dusts) * 7.4f * Projectile.scale;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Stone);
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
+            }
+
             const int ExplosionDiameter = 120;
 
             Projectile.position = Projectile.Center;
@@ -292,18 +308,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             if (Projectile.owner == Main.myPlayer)
                 Projectile.Damage();
 
-            int dusts = 24;
-            for (int i = 0; i < dusts; i++)
+            for (int i = 0; i < 24; i++)
             {
-                Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / dusts) * 7.4f * Projectile.scale;
-                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Stone, vel);
-                d.noGravity = true;
-            }
-
-            for (int i = 0; i < 12; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.WhiteTorch);
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PortalBoltTrail, newColor: Color.White);
                 Main.dust[d].noGravity = true;
+                Main.dust[d].velocity = Projectile.Center.DirectionTo(Main.dust[d].position) * Main.dust[d].velocity.Length();
             }
         }
 

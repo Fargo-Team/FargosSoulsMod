@@ -273,7 +273,6 @@ HallowEnchant: {
 		使用治疗药水时会产生冲击波，可击退附近的敌对弹幕
 		《Hit me with your best shot》
 		'''
-	OverTime: 随时间推移
 	WizardEffect: 药水治疗量加成从40%提升至70%，冲击波持续时间翻倍
 }
 
@@ -816,11 +815,14 @@ WoodEnchant: {
 
 WoodlandCharm: {
 	// DisplayName: Woodland Charm
-	// Tooltip: <right> in inventory to cycle carving
-	// OwlName: Owl Charm
-	// Squirrel: Increases max life by 40, but not to more than 400
-	// Owl: Spelunker and Shine Potion effect
-	// Bunny: +25% movement speed
+	/* Tooltip:
+		'''
+		Grants an effect based off the current carving
+		<right> in inventory to cycle carving
+		''' */
+	// Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 40, but not to more than 400"
+	// Owl: "[c/cdb997:Owl Carving:] Exposes nearby treasure and increases night vision"
+	// Bunny: "[c/cdb997:Bunny Carving:] 25% increased movement speed"
 }
 
 BoxofGizmos: {
@@ -934,8 +936,7 @@ DeathForce: {
 	// DisplayName: Force of Death
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your critical strikes fire Shadow Tendrils
-		[i:FargowiltasSouls/AncientShadowEnchant] Shadow Tendrils are empowered by repeated critical strikes
+		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your attacks fire Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
@@ -1269,8 +1270,6 @@ DubiousCircuitry: {
 		'''
 		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Defenseless
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
-		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
-		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
 		[i:FargowiltasSouls/ReinforcedPlating] Increases defense and damage reduction while debuffed
 		'Malware probably not included'
 		''' */
@@ -1735,7 +1734,7 @@ SupremeDeathbringerFairy: {
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
-		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		Greatly increases [i:FargowiltasSouls/Deerclawps] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
 		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to punch and slime enemies
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
@@ -2017,7 +2016,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
 		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
-		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
+		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
@@ -3796,11 +3795,6 @@ Devilshield: {
 		''' */
 }
 
-Devilstone: {
-	// DisplayName: Devilstone
-	// Tooltip: ""
-}
-
 MainframePainting: {
 	// DisplayName: Mainframe Painting
 	// Tooltip: "'Gonk'"
@@ -4438,7 +4432,7 @@ StargazersSpectacles: {
 		Drinking healing potions generates up to 10 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
-		Stars can endure twice of the used healing potion's health in damage before shattering
+		Stars can endure twice of the used healing potion's life in damage before shattering
 		''' */
 }
 
@@ -4633,6 +4627,16 @@ Rocksong: {
 		Conjures twice as many rocks if near terrain
 		Hold <right> to stop up to 8 conjured rocks from being fired
 		''' */
+}
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 CaptainsHandcannon: {

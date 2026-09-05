@@ -110,7 +110,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SnowEnchantBuildup;
         public int SnowDelay;
         public bool GoldEnchMoveCoins;
-        public float HallowHealTotal;
         public int HuntressStage;
         public int HuntressMissCD;
         public double AdamantiteSpread;
@@ -156,6 +155,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MoltenAmplified;
 
         public int HallowRepelTime;
+        public int TempHealthToGrant;
+        public int TempHealth;
         public float TurtleShellHP = TurtleEffect.TurtleShellMaxHP;
         public bool TurtleShellBroken;
         public bool ShellHide;
@@ -220,6 +221,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SupremeDeathbringerFairy;
 
         public int IsDashingTimer;
+        public float DashSpinRotation;
         public bool DeerSinewNerf;
 
         // pure heart
@@ -242,6 +244,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool FusedLensCursed;
         public bool FusedLensIchor;
         public bool DubiousCircuitry;
+        public bool DubiousCircuitryBuffer;
         public bool Supercharged;
         public bool TwinsInstall;
         public bool Probes;

@@ -61,6 +61,7 @@ namespace FargowiltasSouls.Core.Globals
         public static int spazBoss = -1;
         public static int destroyBoss = -1;
         public static int primeBoss = -1;
+        public static int lifeLightBoss = -1;
         public static int empressBoss = -1;
         public static int betsyBoss = -1;
         public static int fishBoss = -1;
@@ -408,7 +409,7 @@ namespace FargowiltasSouls.Core.Globals
 
                     if (normalSpawn && (!surface || Main.tile[x, y].WallType == WallID.DirtUnsafe))
                     {
-                        pool[NPCID.Mimic] = .002f;
+                        pool[NPCID.Mimic] = .01f;
                     }
                 }
                 else //all the hardmode

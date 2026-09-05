@@ -71,23 +71,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 DoStompAttack = true;
             }
-
-            if (!npc.dontTakeDamage && npc.ai[0] != 0)
-            {
-                AttackCycleTimer++;
-                IndividualAttackTimer++;
-
-                if (AttackCycleTimer == 240 && !CanDoAttack && FargoSoulsUtil.HostCheck) //telegraph
-                {
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer);
-                    NetSync(npc);
-                }
-            }
-            if (AttackCycleTimer > 300)
-            {
-                AttackCycleTimer = 0;
-                CanDoAttack = !CanDoAttack;
-            }
         }
     }
 
@@ -97,20 +80,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-            if (CanDoAttack && IndividualAttackTimer > 90)
-            {
-                IndividualAttackTimer = 0;
-                if (npc.HasValidTarget)
-                {
-                    float distance = 16 * Main.rand.NextFloat(5, 35);
-                    for (int i = -1; i <= 1; i += 2)
-                    {
-                        Vector2 spawnPos = Main.player[npc.target].Bottom + new Vector2(i * distance, -100 - 8);
-                        if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos, Vector2.UnitY, ModContent.ProjectileType<ClingerFlame>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer);
-                    }
-                }
-            }
 
             base.AI(npc);
         }
@@ -129,36 +98,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-            if (CanDoAttack)
-            {
-                npc.position -= npc.velocity * (npc.HasValidTarget && Main.player[npc.target].ZoneRockLayerHeight ? 0.8f : 0.5f);
-
-                if (IndividualAttackTimer > 10)
-                {
-                    IndividualAttackTimer = 0;
-                    if (npc.HasValidTarget)
-                    {
-                        for (int i = 0; i < 8; i++)
-                        {
-                            Vector2 target = Main.player[npc.target].Center;
-                            target.X += Math.Sign(npc.direction) * 600f * (AttackCycleTimer + 60) / 360f; //gradually targets further and further
-                            target.X += Main.rand.NextFloat(-100, 100);
-                            target.Y += Main.rand.NextFloat(-450, 450);
-                            const float gravity = 0.5f;
-                            float time = 60f;
-                            Vector2 distance = target - npc.Center;
-                            distance.X /= time;
-                            distance.Y = distance.Y / time - 1f * gravity * time;
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, distance, ModContent.ProjectileType<GoldenShowerWOF>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer, time, 1f, 1);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].timeLeft = Main.rand.Next(60, 75) * 3;
-                            }
-                        }
-                    }
-                }
-            }
 
             base.AI(npc);
         }
@@ -177,39 +116,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-            if (CanDoAttack && npc.HasValidTarget)
-            {
-                npc.position -= npc.velocity / 4f;
-
-                if (IndividualAttackTimer == 10)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 9f * npc.SafeDirectionTo(Main.player[npc.target].Center), ProjectileID.JestersArrow, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer);
-                }
-
-                if (IndividualAttackTimer % 10 == 0 && !Main.player[npc.target].ZoneRockLayerHeight)
-                {
-                    SoundEngine.PlaySound(SoundID.Item5, npc.Center);
-
-                    Vector2 spawn = new(npc.Center.X + Main.rand.NextFloat(-100, 100), Main.player[npc.target].Center.Y - Main.rand.Next(600, 801));
-                    Vector2 speed = 10f * Vector2.Normalize(Main.player[npc.target].Center + Main.rand.NextVector2Square(-100, 100) - spawn);
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, speed, ProjectileID.JestersArrow, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer);
-                    }
-
-                    for (int i = 0; i < 40; i++)
-                    {
-                        int type = Main.rand.Next(new int[] { 15, 57, 58 });
-                        int d = Dust.NewDust(npc.Center, 0, 0, type, speed.X / 2f, -speed.Y / 2f, 100, default, 1.2f);
-                        Main.dust[d].velocity *= 2f;
-                        Main.dust[d].noGravity = Main.rand.NextBool();
-                    }
-                }
-
-                if (IndividualAttackTimer > 30)
-                    IndividualAttackTimer = 0;
-            }
 
             base.AI(npc);
         }
@@ -271,26 +177,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 DoStompAttack = true;
             }*/
-
-            if (CanDoAttack && npc.HasValidTarget)
-            {
-                if (IndividualAttackTimer > 45)
-                {
-                    IndividualAttackTimer = 0;
-
-                    SoundEngine.PlaySound(SoundID.Grass, npc.Center);
-                    float speed = Main.player[npc.target].ZoneRockLayerHeight ? 9f : 14f;
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Vector2 vel = speed * npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedByRandom(MathHelper.ToRadians(5));
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ModContent.ProjectileType<JungleTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer, npc.whoAmI);
-                    }
-                }
-
-                //when underground, end attack faster
-                if (Main.player[npc.target].ZoneRockLayerHeight)
-                    AttackCycleTimer++;
-            }
 
             base.AI(npc);
         }

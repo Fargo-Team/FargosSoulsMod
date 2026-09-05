@@ -24,11 +24,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
              AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<DiveEffect>(),
-             AccessoryEffectLoader.GetEffect<FusedLensInstall>(),
+             AccessoryEffectLoader.GetEffect<InstallLightningEffect>(),
              AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(),
              AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
              AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
-             AccessoryEffectLoader.GetEffect<RemoteLightningEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>(),
              AccessoryEffectLoader.GetEffect<AmmoCycleEffect>()];
 
@@ -187,12 +186,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[BuffID.CursedInferno] = true;
             player.buffImmune[BuffID.Ichor] = true;
             player.buffImmune[BuffID.Electrified] = true;
-            fargoPlayer.DubiousCircuitry = true;
-            player.AddEffect<FusedLensInstall>(Item);
+            fargoPlayer.DubiousCircuitry = fargoPlayer.DubiousCircuitryBuffer = true;
+            player.AddEffect<InstallLightningEffect>(Item);
             player.AddEffect<FusedLensStats>(Item);
             player.AddEffect<RemoteControlDR>(Item);
             //player.AddEffect<ProbeMinionEffect>(Item);
-            player.AddEffect<RemoteLightningEffect>(Item);
             player.AddEffect<ReinforcedStats>(Item);
             player.noKnockback = true;
 

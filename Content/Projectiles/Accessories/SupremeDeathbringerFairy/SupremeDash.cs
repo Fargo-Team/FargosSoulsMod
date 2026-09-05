@@ -1,6 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -88,12 +89,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             {
                 player.immune = true;
                 player.immuneNoBlink = true;
-                player.immuneTime += 4;
+                player.immuneTime += 40;
                 player.velocity.X = -player.velocity.X;
                 player.velocity.Y = -player.velocity.Y * 1.2f; //higher to counteract gravity slightly
                 if (FargoSoulsUtil.HostCheck)
                     SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f }, Projectile.Center);
                 player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
+
+                Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<SlimyShieldExplosion>(), SlimyShieldEffect.BaseDamage(player), 20f, Main.myPlayer);
             }
         }
 

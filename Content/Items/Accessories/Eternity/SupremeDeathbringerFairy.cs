@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return SupremeDashEffect.BaseDamage(Main.LocalPlayer);
+            return 0;
         }
     }
     public class SupremeDashEffect : AccessoryEffect

@@ -4523,3 +4523,13 @@ Rocksong: {
 		Удерживайте <right>, чтобы удержать до 8 камней рядом с вами
 		'''
 }
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}

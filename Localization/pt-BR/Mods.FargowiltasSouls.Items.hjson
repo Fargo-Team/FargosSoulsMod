@@ -4587,3 +4587,13 @@ Rocksong: {
 		Hold <right> to stop up to 8 conjured rocks from being fired
 		''' */
 }
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}

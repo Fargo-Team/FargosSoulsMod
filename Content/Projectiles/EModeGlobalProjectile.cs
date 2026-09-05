@@ -2509,8 +2509,8 @@ namespace FargowiltasSouls.Content.Projectiles
                     return false;
                 case ProjectileID.CannonballHostile:
                     {
-                        Texture2D texture = projectile.GetTexture();
-                        Main.EntitySpriteDraw(texture, projectile.Center - Main.screenPosition, null, lightColor, projectile.rotation, texture.Size() / 2, projectile.scale, SpriteEffects.None);
+                        Asset<Texture2D> texture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons", "NormalCannonball");
+                        Main.EntitySpriteDraw(texture.Value, projectile.Center - Main.screenPosition, null, lightColor, projectile.rotation, texture.Size() / 2, projectile.scale * 0.65f, SpriteEffects.None);
                     }
                     return false;
                 case ProjectileID.BulletDeadeye:

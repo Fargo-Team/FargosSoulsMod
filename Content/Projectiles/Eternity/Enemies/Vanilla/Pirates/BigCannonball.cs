@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             Projectile.friendly = false;
             Projectile.timeLeft = 400;
             Projectile.aiStyle = -1;
-            Projectile.scale = 0.8f;
+            Projectile.scale = 0.6f;
             Projectile.tileCollide = false;
             ProjectileID.Sets.DrawScreenCheckFluff[Type] = 2000;
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             {
                 if (bgStart)
                 ballPos += FlyingDutchman.BGOffset(1, Projectile.Center);
-                ball = TextureAssets.Projectile[ProjectileID.CannonballFriendly];
+                ball = FargoAssets.GetTexture2D("Content/Projectiles/Weapons", "NormalCannonball");
             }
             float opacity = Projectile.Opacity;
             if (Projectile.ai[2] == 2) opacity = Projectile.timeLeft / 40f;
@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             if (!bgStart)
             {
                 Projectile.hide = false;
-                Projectile.scale = 2;
+                Projectile.scale = 1.6f;
             }
             Projectile.ai[1] = 0;
             Vector2 pos = new Vector2(offset, Projectile.ai[2]).ToTileCoordinates().ToWorldCoordinates();

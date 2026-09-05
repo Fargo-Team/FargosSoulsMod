@@ -4532,5 +4532,9 @@ CaptainsHandcannon: {
 
 PirateCanon: {
 	// DisplayName: The Pirate Canon
-	// Tooltip: Critical hits deal more damage and inflict midas
+	/* Tooltip:
+		'''
+		Critical hits deal more damage and inflict midas
+		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
+		''' */
 }

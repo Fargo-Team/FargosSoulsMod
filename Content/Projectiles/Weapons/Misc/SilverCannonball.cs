@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.width = Projectile.height = 26;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 200;
-            Projectile.DamageType = DamageClass.Ranged;
+            Projectile.DamageType = DamageClass.Magic;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 20;
             Projectile.friendly = true;

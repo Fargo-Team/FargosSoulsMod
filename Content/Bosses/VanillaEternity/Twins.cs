@@ -1248,7 +1248,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             ProjectileTimer = 0;
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                Vector2 position = npc.Center + Vector2.UnitX.RotatedBy(npc.rotation + MathHelper.PiOver2) * npc.width / 2;
+                                Vector2 position = npc.Center + Vector2.UnitY.RotatedBy(npc.rotation) * npc.width / 2;
                                 float speed = extension * 12.5f;
                                 float rotationVariance = 9f * extension * 0.75f;
                                 Vector2 velocity = speed * npc.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-rotationVariance, rotationVariance)));

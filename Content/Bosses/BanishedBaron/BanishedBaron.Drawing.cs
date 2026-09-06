@@ -971,7 +971,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 case (int)WillburAnimationID.Stare:
                     {
                         WillburFrameX = 7;
-                        if (WillburFrameY == 5 && WillburFrameCounter <= 0 && FargoSoulsUtil.HostCheck)
+                        if (WillburFrameY == 5 && WillburFrameCounter <= 0)
                             SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f }, NPC.Center);
                         ++WillburFrameCounter;
                         if (WillburFrameY >= 7 && blinkAmount == 1)

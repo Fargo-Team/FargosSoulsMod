@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
-            NPC.lifeMax = 22000;
+            NPC.lifeMax = 19000;
             NPC.defense = 15;
             NPC.damage = 56;
             NPC.knockBackResist = 0f;
@@ -693,17 +693,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             HitPlayer = false;
             const int transTime = 150;
-            //comedy rotation anim to look at falling propeller
+
             if (Timer < 135)
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center), 6);
             }
             else if (Timer < 150)
             {
-                Vector2 up = NPC.Center + new Vector2(3 * Math.Sign(NPC.SafeDirectionTo(player.Center).X), -5);
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, up, 15);
+                Vector2 up = NPC.Center + new Vector2(0.1f * Math.Sign(NPC.SafeDirectionTo(player.Center).X), -5);
+                if (Wet())
+                    NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, up, 15);
             }
-
+            if (!Wet())
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center), 2);
 
             if (Timer == 1)
             {
@@ -740,8 +742,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 EngineInterpolant += 0.04f;
                 EngineInterpolant = Math.Clamp(EngineInterpolant, 0, 1);
             }
-            if (Wet() && NPC.velocity.Y > -10)
-                NPC.velocity.Y -= 0.25f;
+            if (Timer >= 135 && Wet() && NPC.velocity.Y > -10)
+                NPC.velocity.Y -= 6f;
 
             if (Timer < transTime)
             {
@@ -769,10 +771,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > transTime)
             {
-                if (!Wet() || Timer > transTime + 40)
+                if (!Wet() || Timer > transTime + 90)
                 {
                     NPC.velocity *= 0.96f;
-                    if (NPC.velocity.Length() < 2f)
+                    if (NPC.velocity.Length() < 2f && Timer > transTime + 40)
                     {
                         DidWhirlpool = false; // reset this
                         HitPlayer = true;

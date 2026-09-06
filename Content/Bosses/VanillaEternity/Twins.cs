@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -19,6 +20,7 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -306,6 +308,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             // reworked p1 lasers
                             float delay = 55f; //LaserSide == 0 ? 50f : 20f;
                             ai_ShotTimer -= 0.2f;
+                            // cancels out the vanilla fire rate boosts
+                            if ((float)npc.life < (float)npc.lifeMax * 0.9f)
+                                ai_ShotTimer -= 0.3f;
+                            if ((float)npc.life < (float)npc.lifeMax * 0.8f)
+                                ai_ShotTimer -= 0.3f;
+                            if ((float)npc.life < (float)npc.lifeMax * 0.7f)
+                                ai_ShotTimer -= 0.3f;
                             if (ai_ShotTimer >= delay)
                             {
                                 LaserSide++;
@@ -336,16 +345,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     Vector2 vel = new(targetX, targetY);
                                     shootPos.X += targetX * 10f;
                                     shootPos.Y += targetY * 10f;
-                                    int spread = 1;
+                                    int spreadType = 1;
                                     if (LaserSide == 1) // every other shot is 1, every other is 2 (3 in maso)
-                                        spread = 0;
-                                    for (int i = -spread; i <= spread; i++)
+                                        spreadType = 0;
+
+                                    float laserSpread = MathHelper.Lerp(0.3f, 0.075f, (1f - (float)npc.life / (float)npc.lifeMax) * 2f); // because the transition is 66%, the lerp ends at 0.15
+                                    for (int i = -spreadType; i <= spreadType; i++)
                                     {
-                                        if (spread != 0 && i == 0)
+                                        if (spreadType != 0 && i == 0)
                                             continue;
                                         float offset = i;
                                         offset *= (int)npc.HorizontalDirectionTo(player.Center);
-                                        Vector2 vel2 = vel.RotatedBy(MathHelper.PiOver2 * 0.15f * offset);
+                                        Vector2 vel2 = vel.RotatedBy(MathHelper.PiOver2 * laserSpread * offset);
                                         //shootPos += vel2 * 6f;
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), shootPos.X, shootPos.Y, vel2.X, vel2.Y, num430, projDamage, 0f, Main.myPlayer);
                                     }
@@ -770,8 +781,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 float opacity = 0.6f * ai_ShotTimer / delay;
                 for (int i = -1; i <= 1; i += 2)
                 {
+                    float laserSpread = MathHelper.Lerp(0.3f, 0.075f, (1f - (float)npc.life / (float)npc.lifeMax) * 2f); // because the transition is 66%, the lerp ends at 0.15
                     float rot = npc.rotation + MathHelper.PiOver2;
-                    rot += MathHelper.PiOver2 * 0.15f * i;
+                    rot += MathHelper.PiOver2 * laserSpread * i;
                     Main.EntitySpriteDraw(line.Value, npc.Center + TwinsEyeFlash.Offset(npc) - Main.screenPosition + new Vector2(0f, npc.gfxOffY), null, color * opacity, rot, new Vector2(0, line.Height() * 0.5f), new Vector2(0.22f, npc.scale * 5), SpriteEffects.None);
                 }
 
@@ -1016,7 +1028,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             //Retinazer.TwinDefaultMovement(npc, desiredX, desiredY, accel, 2);
 
                             // reworked p1 fireballs
+                            // vanilla adds 0.6 when below 80%; changed to add 0.3 at 90%, 80%, and 70%
                             float delay = 58f;
+                            if ((float)npc.life < (float)npc.lifeMax * 0.9f)
+                                ai_ShotTimer += 0.3f;
+                            if ((float)npc.life < (float)npc.lifeMax * 0.8f)
+                                ai_ShotTimer -= 0.3f;
+                            if ((float)npc.life < (float)npc.lifeMax * 0.7f)
+                                ai_ShotTimer += 0.3f;
                             if (WorldSavingSystem.MasochistModeReal)
                                 ai_ShotTimer += 0.25f;
                             if (ai_ShotTimer < delay - 10)
@@ -1220,7 +1239,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     else
                     {
-                        if (npc.HasValidTarget && ++ProjectileTimer > 3) //cursed flamethrower when dashing
+                        if (npc.HasValidTarget && ++ProjectileTimer > 2) //cursed flamethrower when dashing
                         {
                             float dashTime = 50f;
                             float extension = MathF.Sin(MathF.PI * npc.ai[2] / dashTime);
@@ -1229,9 +1248,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             ProjectileTimer = 0;
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                float speed = extension * 0.55f;
+                                Vector2 position = npc.Center + Vector2.UnitX.RotatedBy(npc.rotation + MathHelper.PiOver2) * npc.width / 2;
+                                float speed = extension * 12.5f;
                                 float rotationVariance = 9f * extension * 0.75f;
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed * npc.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-rotationVariance, rotationVariance))), ProjectileID.EyeFire, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                                Vector2 velocity = speed * npc.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-rotationVariance, rotationVariance)));
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), position, velocity, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                             }
                         }
                     }
@@ -1457,6 +1478,33 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float b = ellipseDim.Y / 2f;
 
             return x * x / (a * a) + y * y / (b * b) < 1; //point collision detection
+        }
+    }
+
+    // gives twins a boss bar which does not add both eyes' health, since they share health
+    internal class EModeTwinsBossBar : ModBossBar
+    {
+        private int icon;
+
+        public override bool? ModifyInfo(ref BigProgressBarInfo info, ref float life, ref float lifeMax, ref float shield, ref float shieldMax)
+        {
+            if (info.npcIndexToAimAt < 0 || info.npcIndexToAimAt > Main.maxNPCs)
+                return false;
+            NPC n = Main.npc[info.npcIndexToAimAt];
+            if (!n.active)
+                return false;
+
+            life = n.life;
+            lifeMax = n.lifeMax;
+            shield = 0;
+            shieldMax = 0;
+            icon = n.GetBossHeadTextureIndex();
+            return true;
+        }
+
+        public override Asset<Texture2D> GetIconTexture(ref Rectangle? iconFrame)
+        {
+            return TextureAssets.NpcHeadBoss[icon];
         }
     }
 }

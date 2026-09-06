@@ -13,15 +13,23 @@ using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
+using static Daybreak.Common.Features.Hooks.ModifyItemDrawBasics;
 
 namespace FargowiltasSouls.Core.Systems
 {
     public class SquirrelWorkshopGenSystem : ModSystem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override void SetStaticDefaults()
+        {
+            AllowedTiles = (bool[])TileID.Sets.GeneralPlacementTiles.Clone();
+            AllowedTiles[TileID.Sandstone] = false;
+            AllowedTiles[TileID.HardenedSand] = false;
+        }
 
         public static bool ShouldGenerate = true;
         public static bool GeneratedWorkshop = false;
+        public static List<Rectangle> Rooms = [];
         public override void PreWorldGen()
         {
             GeneratedWorkshop = false;
@@ -32,12 +40,84 @@ namespace FargowiltasSouls.Core.Systems
 
             if (Main.mouseLeft && Main.mouseLeftRelease)
             {
-                Point p = Main.MouseWorld.ToTileCoordinates();
+                Point p = Main.MouseWorld.ToPoint();
 
-                int wallType = Main.tile[p].WallType;
-                if (wallType > 0 && SquirrelWorkshopUnsafeWalls.WallConversion.TryGetValue(wallType, out int unsafeType))
+                p = FargoSoulsUtil.FindGround(p);
+                int c = WorldGen.PlaceChest(p.X, p.Y - 1, (ushort)ModContent.TileType<PlanksChestTile>(), false);
+                if (c >= 0)
                 {
-                    WorldGen.ConvertWall(p.X, p.Y, unsafeType);
+                    var chest = Main.chest[c];
+
+                    var itemsToAdd = new List<(int type, int stack)>();
+
+                    // main item
+                    int index = 0;
+                    // surface chest loot + new loot
+                    int specialItem = index switch
+                    {
+                        0 => ItemID.Spear,
+                        1 => ItemID.Blowpipe,
+                        2 => ItemID.WandofSparking,
+                        3 => ItemID.Aglet,
+                        // acorn mallet
+                        // sparkthrower
+                        // ??
+                        // tail whip
+                        _ => 0
+                    };
+
+                    itemsToAdd.Add((specialItem, 1));
+                    int pulls = 3;
+                    var indices = Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList();
+
+                    for (int j = 0; j < indices.Count; j++)
+                    {
+                        switch (indices[j])
+                        {
+                            case 0: // random herb
+                                int herb = ItemID.HerbBag;
+                                itemsToAdd.Add((herb, Main.rand.Next(1, 4)));
+                                break;
+                            case 1: // random potion
+                                int pot = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.ShinePotion, ItemID.NightOwlPotion, ItemID.MiningPotion, ItemID.BuilderPotion]);
+                                itemsToAdd.Add((pot, Main.rand.Next(1, 3)));
+                                break;
+                            case 2: // consumables
+                                int con1 = Main.rand.NextFromCollection([ItemID.Glowstick, ItemID.ThrowingKnife, ItemID.Shuriken, ItemID.WoodenArrow]);
+                                int con2 = Main.rand.NextFromCollection([ItemID.Bomb, ItemID.Grenade, ItemID.RecallPotion]);
+                                itemsToAdd.Add((con1, Main.rand.Next(20, 61)));
+                                itemsToAdd.Add((con2, Main.rand.Next(3, 6)));
+                                break;
+                            case 3: // healing pot
+                                itemsToAdd.Add((ItemID.LesserHealingPotion, Main.rand.Next(3, 6)));
+                                break;
+                            case 4: // misc
+                                int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle, ItemID.Acorn]);
+                                itemsToAdd.Add((misc1, Main.rand.Next(10, 31)));
+                                break;
+                            case 5: // money
+                                itemsToAdd.Add((ItemID.SilverCoin, Main.rand.Next(5, 21)));
+                                break;
+                            case 6: // bars
+                                int bar = Main.rand.NextFromCollection([ItemID.CopperBar, ItemID.TinBar]);
+                                itemsToAdd.Add((bar, Main.rand.Next(3, 11)));
+                                break;
+                        }
+                    }
+
+                    int chestItemIndex = 0;
+                    foreach (var (type, stack) in itemsToAdd)
+                    {
+                        Item item = new();
+                        item.SetDefaults(type);
+                        item.stack = stack;
+                        chest.item[chestItemIndex] = item;
+                        chestItemIndex++;
+                        if (chestItemIndex >= 40)
+                            break;
+                    }
+
+                    //curChest += 1;
                 }
 
                 //Main.NewText(count);
@@ -45,7 +125,7 @@ namespace FargowiltasSouls.Core.Systems
                 //Main.NewText(count);
             }
         }
-
+        public static bool[] AllowedTiles = [];
         private int getStepIndex(List<GenPass> tasks, string name) // lazily copied from bobw
         {
             return tasks.FindIndex(genPass => genPass.Name.Equals(name));
@@ -63,7 +143,7 @@ namespace FargowiltasSouls.Core.Systems
             string path = "Content/WorldGeneration/SquirrelWorkshop/";
             Mod mod = FargowiltasSouls.Instance;
 
-            int attempts = 15000;
+            int attempts = 150000;
 
             for (int attempt = 0; attempt < attempts; attempt++)
             {
@@ -71,6 +151,11 @@ namespace FargowiltasSouls.Core.Systems
 
                 int x = GenVars.dungeonSide > 0 ? WorldGen.genRand.Next(200, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX - 200);
                 if (x < 200 || x > Main.maxTilesX - 200)
+                    continue;
+                // avoid desert
+                int desertLeft = GenVars.UndergroundDesertLocation.X;
+                int desertRight = GenVars.UndergroundDesertLocation.Right;
+                if (x > desertLeft - 120 && x < desertRight + 120)
                     continue;
                 int checkHeight = 40;
                 int y = WorldGen.genRand.Next((int)GenVars.worldSurface - checkHeight, (int)GenVars.worldSurface + checkHeight);
@@ -88,14 +173,19 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     int deadzone = 100;
 
-                    int x = GenVars.dungeonSide > 0 ? WorldGen.genRand.Next(Main.maxTilesX / 2 - deadzone * 6, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX / 2 + deadzone * 6);
+                    int x = WorldGen.genRand.NextBool() ? WorldGen.genRand.Next(Main.maxTilesX / 2 - deadzone * 10, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX / 2 + deadzone * 10);
                     if (x < 200 || x > Main.maxTilesX - 200)
                         continue;
-                    int checkHeight = 40;
+                    // avoid desert
+                    int desertLeft = GenVars.UndergroundDesertLocation.X;
+                    int desertRight = GenVars.UndergroundDesertLocation.Right;
+                    if (x > desertLeft - 120 && x < desertRight + 120)
+                        continue;
+                    int checkHeight = 100;
                     int y = WorldGen.genRand.Next((int)GenVars.worldSurface - checkHeight, (int)GenVars.worldSurface + checkHeight);
 
                     Point origin = new(x, y);
-                    if (GenerateWorkshop(origin.X, origin.Y))
+                    if (GenerateWorkshop(origin.X, origin.Y, true))
                     {
                         GeneratedWorkshop = true;
                         break;
@@ -107,6 +197,8 @@ namespace FargowiltasSouls.Core.Systems
         public static void GenerateRoom(string path, Point16 pos, Rectangle rect)
         {
             Generator.GenerateStructure(path, pos, FargowiltasSouls.Instance);
+
+            Rooms.Add(rect);
 
             if (GenVars.structures != null)
                 GenVars.structures.AddProtectedStructure(rect);
@@ -124,7 +216,7 @@ namespace FargowiltasSouls.Core.Systems
             }
 
         }
-        public static bool GenerateWorkshop(int i, int j)
+        public static bool GenerateWorkshop(int i, int j, bool lenient = false)
         {
             string path = "Content/WorldGeneration/SquirrelWorkshop/";
             Mod mod = FargowiltasSouls.Instance;
@@ -152,13 +244,25 @@ namespace FargowiltasSouls.Core.Systems
             if (!WorldGen.InWorld(left.X, left.Y, 8) || !WorldGen.InWorld(right.X, right.Y, 8))
                 return false;
 
-            if (Math.Abs(left.Y - right.Y) > 16)
+            if (Math.Abs(left.Y - right.Y) > 20)
                 return false;
 
             if (Main.tile[left.X, left.Y + 1].TileType is not TileID.Dirt or TileID.Grass || Main.tile[right.X, right.Y + 1].TileType is not TileID.Dirt or TileID.Grass)
                 return false;
 
+            // collision near top of tree? then something is wrong
+            if (Collision.SolidCollision(left.ToWorldCoordinates() - Vector2.UnitY * 16 * (sizeY + 5), sizeX * 16, 16 * 10))
+                return false;
+
             float y = MathF.Min(left.Y, right.Y);
+            for (int step = 0; step < sizeX; step++)
+            {
+                Point stepPos = left;
+                stepPos.X += step;
+                stepPos = FargoSoulsUtil.FindGround(stepPos);
+                y = MathF.Min(left.Y, stepPos.Y);
+            }
+            
 
             Point16 pos = new(i, (int)y);
 
@@ -166,11 +270,11 @@ namespace FargowiltasSouls.Core.Systems
             // normalize pos to be the center of the structure at ground level
             Point16 entrancePos = new(pos.X - size.X / 2, pos.Y - size.Y * 4 / 5);
             Rectangle rect = new(entrancePos.X, entrancePos.Y, size.X, size.Y);
-            int extendX = 20;
-            int extendY = 60;
+            int extendX = lenient ? 20 : 50;
+            int extendY = lenient ? 20 : 60;
             Rectangle rectExtended = new(entrancePos.X - extendX, entrancePos.Y, size.X + extendX * 2, size.Y + extendY);
             // other basic checks
-            if (GenVars.structures != null && !GenVars.structures.CanPlace(rectExtended, TileID.Sets.GeneralPlacementTiles, 2))
+            if (GenVars.structures != null && !GenVars.structures.CanPlace(rectExtended, AllowedTiles, 2))
                 return false;
 
             GenerateRoom(pathEntrance, entrancePos, rect);
@@ -178,7 +282,7 @@ namespace FargowiltasSouls.Core.Systems
             int chasm = WorldGen.genRand.Next(60, 80);
             int nextSwitch = WorldGen.genRand.Next(6, 10);
 
-            MaxHeight = entrancePos.Y + size.Y;
+            MaxHeight = entrancePos.Y + size.Y + 30;
 
 
             for (int chasmY = 0; chasmY < chasm; chasmY++)
@@ -233,6 +337,7 @@ namespace FargowiltasSouls.Core.Systems
             var dict = GetStructureEntrances(tempRoomPaths);
 
             // start at left entrance and go
+            Rooms = [];
             count = 0;
             roomPaths = tempRoomPaths; //[roomsDirectory + "/Squirrel_Workshop_fightLRUD", roomsDirectory + "/Squirrel_Workshop_FightLR"];
             roomEntrances = dict;
@@ -290,8 +395,7 @@ namespace FargowiltasSouls.Core.Systems
                     leftoverExits.Add(location);
             }
 
-            if (!GeneratePathToFinalRoom(pathStart.Position, pathStart.Direction, 40, 0, "", leftoverExits, deadEndExits))
-                return;
+            GeneratePathToFinalRoom(pathStart.Position, pathStart.Direction, 9, 0, "", leftoverExits, deadEndExits);
 
             List<(Point Position, EntranceDirection Direction, string PreviousRoom)> connectorExits = [.. leftoverExits];
             foreach (var location in connectorExits)
@@ -310,11 +414,113 @@ namespace FargowiltasSouls.Core.Systems
             {
                 TryGenerateDeadEnd(location.Position, location.Direction, location.PreviousRoom);
             }
+
+            var rooms = new List<Rectangle>(Rooms);
+            rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
+
+            int chests = 8;
+            int specialItems = 4;
+            var specialIndices = Enumerable.Range(0, chests + 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
+            for (int j = 0; j < specialIndices.Count; j++)
+            {
+                specialIndices[j] %= specialItems;
+            }
+
+            for (int curChest = 0; curChest < chests; curChest++)
+            {
+                for (int i = 0; i < 10000; i++)
+                {
+                    var room = WorldGen.genRand.NextFromCollection(Rooms);
+                    Point p = WorldGen.genRand.NextVector2FromRectangle(room).ToPoint();
+
+                    p = FargoSoulsUtil.FindGround(p);
+                    if (!SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[p.X, p.Y - 1].WallType))
+                        continue;
+                    int c = WorldGen.PlaceChest(p.X, p.Y - 1, (ushort)ModContent.TileType<PlanksChestTile>(), true);
+                    if (c >= 0)
+                    {
+                        var chest = Main.chest[c];
+
+                        var itemsToAdd = new List<(int type, int stack)>();
+
+                        // main item
+                        int index = specialIndices[curChest];
+                        // surface chest loot + new loot
+                        int specialItem = index switch
+                        {
+                            0 => ItemID.Spear,
+                            1 => ItemID.Blowpipe,
+                            2 => ItemID.WandofSparking,
+                            3 => ItemID.Aglet,
+                            // acorn mallet
+                            // sparkthrower
+                            // ??
+                            // tail whip
+                            // woodland charm
+                            // livingwood lure
+                            _ => 0
+                        };
+
+                        itemsToAdd.Add((specialItem, 1));
+                        int pulls = 3;
+                        var indices = Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList();
+
+                        for (int j = 0; j < indices.Count; j++)
+                        {
+                            switch (indices[j])
+                            {
+                                case 0: // random herb
+                                    int herb = Main.rand.NextFromCollection([ItemID.HerbBag, ItemID.CanOfWorms]);
+                                    itemsToAdd.Add((herb, Main.rand.Next(1, 4)));
+                                    break;
+                                case 1: // random potion
+                                    int pot = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.ShinePotion, ItemID.NightOwlPotion, ItemID.MiningPotion, ItemID.BuilderPotion]);
+                                    itemsToAdd.Add((pot, Main.rand.Next(1, 3)));
+                                    break;
+                                case 2: // consumables
+                                    int con1 = Main.rand.NextFromCollection([ItemID.Glowstick, ItemID.ThrowingKnife, ItemID.Shuriken, ItemID.WoodenArrow]);
+                                    int con2 = Main.rand.NextFromCollection([ItemID.Bomb, ItemID.Grenade, ItemID.RecallPotion]);
+                                    itemsToAdd.Add((con1, Main.rand.Next(20, 61)));
+                                    itemsToAdd.Add((con2, Main.rand.Next(3, 6)));
+                                    break;
+                                case 3: // healing pot
+                                    itemsToAdd.Add((ItemID.LesserHealingPotion, Main.rand.Next(3, 6)));
+                                    break;
+                                case 4: // misc
+                                    int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle, ItemID.Acorn]);
+                                    itemsToAdd.Add((misc1, Main.rand.Next(10, 31)));
+                                    break;
+                                case 5: // money
+                                    itemsToAdd.Add((ItemID.SilverCoin, Main.rand.Next(5, 21)));
+                                    break;
+                                case 6: // bars
+                                    int bar = Main.rand.NextFromCollection([ItemID.CopperBar, ItemID.TinBar]);
+                                    itemsToAdd.Add((bar, Main.rand.Next(3, 11)));
+                                    break;
+                            }
+                        }
+
+                        int chestItemIndex = 0;
+                        foreach (var (type, stack) in itemsToAdd)
+                        {
+                            Item item = new();
+                            item.SetDefaults(type);
+                            item.stack = stack;
+                            chest.item[chestItemIndex] = item;
+                            chestItemIndex++;
+                            if (chestItemIndex >= 40)
+                                break;
+                        }
+                        break;
+                    }
+
+                }
+            }
         }
         private static int count;
         private static string[] roomPaths;
         private static Dictionary<string, Dictionary<EntranceDirection, List<Entrance>>> roomEntrances;
-        private static int MaxSidewaysRooms(Point worldPos) => worldPos.Y < GenVars.rockLayer ? 10 : 5;
+        private static int MaxSidewaysRooms(Point worldPos) => 14;
         public static int GenerateRoomsRecursive(Point entrance, EntranceDirection direction, int maxRooms)
         {
             List<(Point Position, EntranceDirection Direction, string PreviousRoom)> leftoverExits = [];
@@ -355,7 +561,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (exit.Direction == EntranceDirection.Right && sideways >= MaxSidewaysRooms(exit.Position))
                     continue;
 
-                int weight = exit.Direction == EntranceDirection.Down && exit.Position.Y < GenVars.rockLayer ? 4 : 1;
+                int weight = exit.Direction == EntranceDirection.Down && exit.Position.Y < GenVars.rockLayer ? 3 : 2;
                 for (int i = 0; i < weight; i++)
                     weighted.Add(exit);
             }
@@ -372,8 +578,6 @@ namespace FargowiltasSouls.Core.Systems
         }
         private static bool GeneratePathToFinalRoom(Point entrance, EntranceDirection direction, int maxRooms, int sideways, string previousRoom, List<(Point Position, EntranceDirection Direction, string PreviousRoom)> leftoverExits, List<(Point Position, EntranceDirection Direction, string PreviousRoom)> deadEndExits)
         {
-            if (maxRooms <= 0)
-                return false;
 
             sideways = SidewaysOffset(sideways, direction);
             EntranceDirection opposite = Opposite(direction);
@@ -382,7 +586,7 @@ namespace FargowiltasSouls.Core.Systems
             if (finalRoom == null)
                 return false;
 
-            bool tryFinal = maxRooms <= 1 || count >= 8 && WorldGen.genRand.NextBool(2);
+            bool tryFinal = maxRooms <= 1 || (count >= 9 && WorldGen.genRand.NextBool(2) || count >= 12);
             if (tryFinal && TryGenerateSpecificRoom(entrance, direction, finalRoom, previousRoom, out Point16 finalPos, out Entrance finalEntrance))
             {
                 count++;
@@ -390,7 +594,8 @@ namespace FargowiltasSouls.Core.Systems
                 return true;
             }
 
-            List<string> candidates = roomPaths.Where(path => path != previousRoom && path != finalRoom && roomEntrances.TryGetValue(path, out var entrances) && entrances[opposite].Count > 0 && CountEntrances(entrances) > 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
+            List<string> candidates = roomPaths.Where(path => path != previousRoom && path != finalRoom && roomEntrances.TryGetValue(path, out var entrances) && entrances[opposite].Count > 0 && CountEntrances(entrances) > 1).OrderBy(path => CountEntrances(roomEntrances[path]) < 3).ThenBy(_ => WorldGen.genRand.Next()).ToList();
+            
             foreach (string roomPath in candidates)
             {
                 foreach (Entrance roomEntrance in roomEntrances[roomPath][opposite].OrderBy(_ => WorldGen.genRand.Next()))
@@ -576,7 +781,7 @@ namespace FargowiltasSouls.Core.Systems
 
             Rectangle roomRect = new(roomPos.X, roomPos.Y, size.X, size.Y);
 
-            if (!WorldGen.InWorld(roomRect.Left, roomRect.Top) || !WorldGen.InWorld(roomRect.Right - 1, roomRect.Bottom - 1))
+            if (!WorldGen.InWorld(roomRect.Left, roomRect.Top, 10) || !WorldGen.InWorld(roomRect.Right - 1, roomRect.Bottom - 1, 10))
             {
                 return false;
             }
@@ -585,7 +790,7 @@ namespace FargowiltasSouls.Core.Systems
                 return false;
 
 
-            if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect))
+            if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect, AllowedTiles))
             {
                 return false;
             }
@@ -613,6 +818,8 @@ namespace FargowiltasSouls.Core.Systems
             // origin is middle center
             // advance 2 tiles and fill in
 
+            bool open = WorldGen.genRand.NextBool(3);
+
             Point forward = direction switch
             {
                 EntranceDirection.Left => new(-1, 0),
@@ -633,7 +840,7 @@ namespace FargowiltasSouls.Core.Systems
                     Point16 pos = new(origin.X + i * forward.X + j * side.X, origin.Y + i * forward.Y + j * side.Y);
                     WorldGen.KillTile(pos.X, pos.Y, noItem: true);
                     WorldGen.KillWall(pos.X, pos.Y);
-                    if (Math.Abs(j) <= 1) // chute
+                    if (Math.Abs(j) <= 1 && open) // chute
                     {
                         WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
 
@@ -696,7 +903,7 @@ namespace FargowiltasSouls.Core.Systems
                         continue;
 
 
-                    if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect))
+                    if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect, AllowedTiles))
                     {
                         continue;
                     }

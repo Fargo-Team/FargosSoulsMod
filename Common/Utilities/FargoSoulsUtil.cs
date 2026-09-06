@@ -1142,9 +1142,39 @@ namespace FargowiltasSouls //lets everything access it without using
                 }
                 else
                 {
-                    while (!solid(new(result.X, result.Y + 1)) && result.Y < Main.maxTilesY)
+                    while (!solid(new(result.X, result.Y)) && result.Y < Main.maxTilesY)
                     {
                         result.Y++;
+                    }
+                }
+                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
+                    return result;
+            }
+            return p;
+        }
+        public static Vector2 FindGroundHorizontal(Vector2 position, int dir, bool allowPlatforms = false) => FindGroundHorizontal(position.ToTileCoordinates(), dir, allowPlatforms).ToWorldCoordinates();
+        public static Point FindGroundHorizontal(Point p, int dir, bool allowPlatforms = false)
+        {
+            bool solid(Point po)
+            {
+                Tile tile = Main.tile[po];
+                return WorldGen.SolidTile(po) || allowPlatforms && tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]);
+            }
+            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
+            {
+                Point result = p;
+                if (solid(result))
+                {
+                    while (solid(new(result.X - dir, result.Y)) && result.X >= 3)
+                    {
+                        result.X -= dir;
+                    }
+                }
+                else
+                {
+                    while (!solid(new(result.X, result.Y)) && result.Y < Main.maxTilesX - 2)
+                    {
+                        result.X += dir;
                     }
                 }
                 if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))

@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("King Slime");
             Main.projFrames[Type] = 6;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.MinionCannotBeFreed[Type] = true;

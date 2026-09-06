@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Life Seal");
             base.SetStaticDefaults();
             Main.projFrames[Projectile.type] = 4;
         }

@@ -842,6 +842,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         int Frame;
         public override void FindFrame(NPC npc, int frameHeight)
         {
+            if (NPC == null || npc.IsABestiaryIconDummy)
+                return;
             int minFrame = 0;
             int maxFrame = 0;
             switch (Animation)
@@ -1011,16 +1013,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadNPCSprite(recolor, npc.type);
             LoadBossHeadSprite(recolor, 14);
             LoadGoreRange(recolor, 303, 308);
-        }
-
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            return true;
-        }
-
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-
         }
     }
 }

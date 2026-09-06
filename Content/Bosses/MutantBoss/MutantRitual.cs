@@ -30,7 +30,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Mutant Seal");
             Main.projFrames[Projectile.type] = 2;
         }
 

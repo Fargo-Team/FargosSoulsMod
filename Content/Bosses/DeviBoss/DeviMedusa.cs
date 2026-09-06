@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
     {
         public override string Texture => "Terraria/Images/Item_3269";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Medusa Head");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.BrainOfConfusion);

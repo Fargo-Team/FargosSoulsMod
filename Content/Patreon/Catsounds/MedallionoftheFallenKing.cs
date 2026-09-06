@@ -10,10 +10,6 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Medallion of the Fallen King");
-            /* Tooltip.SetDefault(
-@"Spawns a King Slime Minion that scales with summon damage"); */
         }
 
         public override void SetDefaults()

@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Spirit Hand");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

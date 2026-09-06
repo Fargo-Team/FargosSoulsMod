@@ -805,16 +805,4 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadGoreRange(recolor, 6, 10);
         }
     }
-    /*
-    public class Servants : EModeNPCBehaviour
-    {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.ServantofCthulhu);
-
-        public override void OnSpawn(NPC npc, IEntitySource source)
-        {
-            base.OnSpawn(npc, source);
-            npc.life = npc.lifeMax = 6;
-        }
-    }
-    */
 }

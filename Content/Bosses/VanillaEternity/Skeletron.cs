@@ -167,13 +167,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.ai[2]++;
                     result = false;
                 }
-                /*
-                if (npc.ai[2] == 800 - 90)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<TargetingReticle>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
-                }
-                */
                 if (npc.ai[2] < 800 - 5)
                 {
                     ReticleTarget = npc.target;
@@ -311,7 +304,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.TargetClosest(false);
 
                     //prevent skeletron from firing his stupid tick 1 no telegraph skull right after finishing spin
-                    //if (!WorldSavingSystem.MasochistModeReal)
                     npc.ai[2] = 1;
 
                     // flip attack
@@ -373,7 +365,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (Main.IsItDay())
                 {
-                    //npc.Transform(NPCID.DungeonGuardian);
                     DGDaytime = true;
                 }
                 
@@ -636,8 +627,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
 
@@ -808,10 +797,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             newVel.Y += Math.Sign(yDiff) * 0.3f;
             newVel.Y = MathHelper.Clamp(newVel.Y, -5, 5);
             NPC.velocity = Vector2.Lerp(NPC.velocity, newVel, 0.5f);
-            /*
-            float speed = 0.4f;
-            Movement(idealPos, maxSpeed: 30, speedMultiplier: speed);
-            */
             if (P1Timer >= totalTime)
             {
                 P1Reset();
@@ -880,7 +865,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool RegrowArms()
         {
-            // 
             float slowdownTime = 40;
             float idleTime = 90;
             float endlagTime = 40;
@@ -1233,7 +1217,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         lockedRotation += rotDir * MathHelper.Pi * 2f / 16f;
                     }
 
-                    //AI_Timer = rotwaveTime - 45; //no desyncing
                     if (AttackTimer > clapTime + 55)
                         collisionCooldown = 30 + 20;
                     NetSync(npc);
@@ -1278,7 +1261,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     int desiredDistance = (int)(restDistance * 3.5f);
                     float halfRotationTime = (clapTime + 10);
 
-                    //float rot = (float)AttackTimer / (GuardianTime + 10f) * MathHelper.Pi * rotDir;
                     float moveStrength = 0.2f;
                     if (AttackTimer > clapTime)
                     {
@@ -1320,8 +1302,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 int activeHand = AI_Timer % (punchTime * 2) < punchTime ? 1 : -1;
                 bool isActive = activeHand == handSideToPlayer;
-                //if (WorldSavingSystem.MasochistModeReal) actually this is unfair
-                //    isActive = true;
                 int cycleTime = AI_Timer - 35;
 
                 int goTime = (120 / 3 - 35);
@@ -1509,15 +1489,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
-
-            //not while spinning outside maso
-            //if (!HeadSpinning(npc) || WorldSavingSystem.MasochistModeReal)
-            //{
-            //    target.AddBuff(BuffID.Dazed, 60);
-            //}
-
         }
         public static bool HeadSpinning(NPC npc)
         {

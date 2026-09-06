@@ -527,11 +527,6 @@ SolarFlareBuff: {
 	// Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
 }
 
-CorruptingBuff: {
-	// DisplayName: Withering
-	// Description: You are withering
-}
-
 TimeFrozenBuff: {
 	// DisplayName: Time Frozen
 	// Description: You are stopped in time

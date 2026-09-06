@@ -8,10 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
     public class DeviShadowbeam : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ShadowBeamHostile);
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("High Velocity Crystal Bullet");
-        }
 
         public override void SetDefaults()
         {

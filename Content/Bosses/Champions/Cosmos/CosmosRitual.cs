@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Seal");
             base.SetStaticDefaults();
             Main.projFrames[Projectile.type] = 2;
         }

@@ -42,16 +42,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public ref float Direction => ref Projectile.ai[2];
         public override void AI()
         {
-            /*for (int i = 0; i < 2; i++)
-            {
-                float num = Main.rand.NextFloat(-0.5f, 0.5f);
-                Vector2 vector2 = new Vector2(-Projectile.width * 0.65f * Projectile.scale, 0.0f).RotatedBy(num * 6.28318548202515, new Vector2()).RotatedBy(Projectile.velocity.ToRotation(), new Vector2());
-                int index2 = Dust.NewDust(Projectile.Center - Vector2.One * 5f, 10, 10, DustID.Vortex, -Projectile.velocity.X / 3f, -Projectile.velocity.Y / 3f, 150, Color.Transparent, 0.7f);
-                Main.dust[index2].velocity = Vector2.Zero;
-                Main.dust[index2].position = Projectile.Center + vector2;
-                Main.dust[index2].noGravity = true;
-            }*/
-
             Projectile.rotation += 0.12f * (Projectile.velocity.Y / 6);
 
             if (Projectile.timeLeft % Projectile.MaxUpdates == 0) //once per tick
@@ -82,7 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 }
 
                 NPC eridanus = FargoSoulsUtil.NPCExists(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>());
-                if (/*Projectile.ai[0] < 0 &&*/ Projectile.ai[1] > 0 && eridanus != null && eridanus.HasValidTarget)
+                if (Projectile.ai[1] > 0 && eridanus != null && eridanus.HasValidTarget)
                 {
                     float modifier = Projectile.ai[1] / 60f;
                     if (modifier < 0)
@@ -166,17 +156,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            /*for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = color26 * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }*/
-
-
-
             Vector2 normalizedVel = Projectile.velocity.SafeNormalize(Vector2.Zero);
             //draw projectile
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -196,7 +175,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / count).ToRotationVector2() * 4.5f;
                 afterimageOffset += normalizedVel * 3f;
 
-                //if(!(Projectile.velocity.X > 0 || Projectile.velocity.X < 0) && Projectile.velocity.Y != 0)
                 Main.EntitySpriteDraw(texture, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), glowColor, Projectile.rotation, origin2, Projectile.scale, effects, 0f);
             }
             Vector2 glowOffset = normalizedVel * 3.5f;
@@ -217,9 +195,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     Main.EntitySpriteDraw(glowTexture, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowRect, Color.CornflowerBlue with { A = 160 } * Projectile.Opacity * 0.8f, normalizedVel.ToRotation() + MathHelper.PiOver2, glowTexture.Size() / 2, glowScale, effects, 0f);
             }
             Main.spriteBatch.ResetToDefault();
-
-            //else
-            //Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             return false;
         }

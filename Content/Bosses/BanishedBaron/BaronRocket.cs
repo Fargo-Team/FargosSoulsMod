@@ -121,8 +121,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Projectile.ai[0] == 2) //accelerating rocket
             {
-                if (Projectile.velocity.Length() < 30)
+                if (Projectile.velocity.Length() < 24)
                     Projectile.velocity *= 1.05f;
+                Projectile.velocity = Projectile.velocity.ClampLength(0, 24);
             }
             if (VPattern) // funky accelerating rocket
             {
@@ -134,11 +135,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Projectile.velocity *= 0.9f;
                 }
+                Projectile.velocity = Projectile.velocity.ClampLength(0, 30);
             }
             if (Projectile.ai[0] == 4) //accelerating torpedo p1
             {
                 if (Projectile.velocity.Length() < 30)
                     Projectile.velocity *= 1.05f;
+                Projectile.velocity = Projectile.velocity.ClampLength(0, 30);
             }
             if (Projectile.ai[0] == 3 || Projectile.ai[0] == 1 || Projectile.ai[0] == 5) //homing rocket or torpedo
             {
@@ -179,7 +182,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
-            //}
         }
         Vector2 LerpWithoutClamp(Vector2 A, Vector2 B, float t)
         {
@@ -212,11 +214,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
         }
-        /*public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.Pink * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
-        }*/
-        //(public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity * 0.9f;
+
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Rocket ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronRocketTorp", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;

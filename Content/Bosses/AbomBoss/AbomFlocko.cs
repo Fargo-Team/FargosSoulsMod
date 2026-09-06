@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Super Flocko");
             Main.projFrames[Projectile.type] = 6;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -59,20 +58,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (Projectile.velocity.Length() < 12f)
                     Projectile.velocity *= 1.05f;
             }
-
-            /*Projectile.localAI[0]++;
-            if (Projectile.localAI[0] > 45)
-            {
-                Projectile.localAI[0] = 0f;
-                if (Projectile.owner == Main.myPlayer)
-                {
-                    Vector2 vel = distance;
-                    vel.Normalize();
-                    vel *= 9f;
-                    Projectile.NewProjectile(Projectile.Center, vel, ModContent.ProjectileType<FrostWave>(),
-                        Projectile.damage, Projectile.knockBack, Projectile.owner);
-                }
-            }*/
 
             if (++Projectile.localAI[0] > 90 && ++Projectile.localAI[1] > (npc.localAI[3] > 1 ? 4 : 2)) //spray shards
             {

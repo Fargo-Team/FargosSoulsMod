@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 {
     public class WillShell : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Will Shell");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 100;

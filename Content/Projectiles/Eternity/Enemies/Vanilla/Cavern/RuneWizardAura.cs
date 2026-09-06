@@ -31,11 +31,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.hostile = true;
             Projectile.penetrate = -1;
             Projectile.scale = 1f;
-            Projectile.timeLeft = 60 * 8;
+            Projectile.timeLeft = 60 * 12;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
-        public int Duration => Devi ? WorldSavingSystem.MasochistModeReal ? 95 : 110 : 60 * 8;
+        public int Duration => Devi ? WorldSavingSystem.MasochistModeReal ? 95 : 110 : 60 * 12;
         public int InnerDistance => Devi ? WorldSavingSystem.MasochistModeReal ? 220 : 140 : 80;
         public int OuterDistance => Devi ? 350 : 300;
         public int ExplosionTime => 20;

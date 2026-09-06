@@ -74,30 +74,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 NPC.netUpdate = true;
                 return;
             }
-            /*
-			Player player = Main.player[NPC.target];
-			if (player.Alive())
-			{
-				NPC.position = player.Center + new Vector2(0, -700) - NPC.Size / 2;
-				LockVector1 = player.Top - Vector2.UnitY * 50;
-				NPC.velocity = new Vector2(0, 0.25f);
-			}
-            */
         }
         public override bool? CanFallThroughPlatforms() => NPC.noTileCollide || (Player.Top.Y > NPC.Bottom.Y + 30) ? true : null;
         public override void AI()
         {
             WorldUpdatingSystem.ActiveCursedCoffin = NPC.whoAmI;
-            /*
-            var stack = StateMachine.StateStack.ToArray();
-            string states = "";
-            foreach (var state in stack)
-                states += " " + state.Identifier;
-            if (Main.netMode == NetmodeID.Server)
-                ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(states), Color.White);
-            else
-                Main.NewText(states);
-            */
             //Defaults
             Closing = false;
 
@@ -115,22 +96,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 {
                     localPlayer.velocity.X /= 2;
                     localPlayer.position.X -= Math.Sign(localPlayer.Center.X - NPC.Center.X) * 8;
-                    /*
-                    Main.LocalPlayer.position -= Main.LocalPlayer.velocity;
-                    Main.LocalPlayer.velocity = Vector2.Zero;
-					*/
                 }
                 localPlayer.velocity -= localPlayer.DirectionTo(NPC.Center);
-                /*
-				Vector2 dir = Main.LocalPlayer.DirectionTo(NPC.Center);
-				Vector2 vel = Main.LocalPlayer.velocity;
-				if (dir.Length() > 0 && vel.Length() > 0)
-				{
-                    Vector2 projection = (Vector2.Dot(vel, dir) / vel.LengthSquared()) * dir;
-                    Main.LocalPlayer.velocity -= projection;
-					Main.LocalPlayer.velocity -= dir * 0.5f;
-                }
-				*/
             }
 
             // Anti-hook technology
@@ -161,12 +128,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             float distanceX = Math.Abs(localPlayer.Center.X - arenaCenter.X);
             float threshold = CoffinArena.VectorWidth / 2f;
             threshold -= 16;
-            int DustType = DustID.Sand;
             if (localPlayer.active && !localPlayer.dead && !localPlayer.ghost) //pull into arena
             {
                 if (distanceX > threshold && distanceX < threshold * 4f)
                 {
-
                     Vector2 movement = Vector2.UnitX * (arenaCenter.X - localPlayer.Center.X);
                     float difference = movement.Length() - threshold;
                     movement.Normalize();
@@ -191,8 +156,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     float posY = arenaCenter.Y + (CoffinArena.VectorHeight / 2f) - (8f * y);
                     if (Main.rand.NextBool(3) && !Main.tile[(int)posX / 16, (int)posY / 16].HasUnactuatedTile)
                     {
-                        //int d = Dust.NewDust((posX - 4f) * Vector2.UnitX + (posY - 8f) * Vector2.UnitY, 8, 16, DustType, 0f, 0f, 0, default, 1.25f);
-                        //Main.dust[d].noGravity = true;
                         var p = new SmokeCloudParticle(new Vector2(posX - 0f, posY - 8f) + Main.rand.NextVector2Square(8, 8), Vector2.UnitY, TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
                         p.Spawn();
                     }
@@ -215,10 +178,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 velDir = dir * spriteDir;
                     velDir = velDir.RotatedByRandom(MathHelper.PiOver2) * 0.4f;
                     velDir *= Main.rand.NextFloat(3f, 7f);
-
-                    //var metaball = ModContent.GetInstance<CoffinMetaballAfterNPC>();
-                    //metaball.CreateParticle(pos, velDir, NPC.width * 0.25f, extraInfo0: -14, extraInfo1: -0.04f);
-
                     var p = new SmokeCloudParticle(pos, velDir, Color.DarkMagenta, 60, 0.5f, 1f);
                     p.Spawn();
                 }
@@ -488,8 +447,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     NPC.velocity.Y = 15;
                 ExtraTrail = true;
 
-                //NPC.noTileCollide = false;
-
                 if (NPC.Center.Y >= LockVector1.Y + 1000) //only go so far
                 {
                     NPC.velocity = Vector2.Zero;
@@ -512,12 +469,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             float dist = NPC.Distance(desiredPos);
             if (dist > 50)
                 Timer = -1;
-            /*
-			else if (dist > 0)
-				NPC.velocity = NPC.DirectionTo(desiredPos) * Math.Clamp(dist, 0, 14);
-			else
-				NPC.velocity = Vector2.Zero;
-			*/
 
             if (Timer < TelegraphTime && Timer > 0)
             {
@@ -653,14 +604,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 desiredPos = Player.Center + offset;
             desiredPos = CoffinArena.ClampWithinArena(desiredPos, NPC);
             Movement(desiredPos, 0.1f, 10, 5, 0.08f, 20);
-            /*
-			if (Timer < 40)
-			{
-				
-			}
-			else
-				NPC.velocity *= 0.97f;
-			*/
 
             if (Timer == 2)
             {

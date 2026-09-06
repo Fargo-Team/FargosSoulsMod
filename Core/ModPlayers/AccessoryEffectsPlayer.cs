@@ -358,12 +358,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!(Player.gravDir > 0 && Player.HasEffect<DiveEffect>()))
                 return;
 
-            bool keying = Player.controlDown && Player.releaseDown && Player.doubleTapCardinalTimer[0] > 0 && Player.doubleTapCardinalTimer[0] != 15;
+            bool keying = false;
 
             ModKeybind key = AccessoryEffectLoader.GetKeybind<DiveEffect>(this);
             if (key == null)
                 return;
-            if (key.GetAssignedKeys().Any())
+            if (key.GetAssignedKeys().Count != 0)
                 keying = key.JustPressed;
 
             if (fastFallCD <= 0 && !Player.mount.Active && !Player.controlJump && keying)
@@ -834,7 +834,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 wasHoldingShield = false;
                 return;
             }
-            bool holdingKey = PlayerInput.Triggers.Current.MouseRight && Player.controlUseTile && Player.releaseUseItem && !Player.tileInteractionHappened;
+            bool holdingKey = false;
             if (key.GetAssignedKeys().Count != 0)
                 holdingKey = key.Current;
             bool preventRightClick = Main.HoveringOverAnNPC || Main.SmartInteractShowingGenuine;

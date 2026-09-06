@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Projectile.Opacity = 1;
                 }
                 if (Timer == 60)
-                    SoundEngine.PlaySound(SoundID.Item63 with { Pitch = -1f, Volume = 10 }, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
                 if (Timer < 60)
                 {
                     Projectile.velocity *= 0.97f;

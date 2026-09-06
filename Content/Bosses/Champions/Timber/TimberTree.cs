@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberTree : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Tree");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 96;

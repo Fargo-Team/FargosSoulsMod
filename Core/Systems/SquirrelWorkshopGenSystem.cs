@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+using Microsoft.CodeAnalysis;
 using StructureHelper.API;
 using System;
 using System.Collections.Generic;
@@ -38,13 +39,13 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     WorldGen.ConvertWall(p.X, p.Y, unsafeType);
                 }
-                    
+
                 //Main.NewText(count);
                 //GenerateWorkshop(Main.MouseWorld.ToTileCoordinates().X, Main.MouseWorld.ToTileCoordinates().Y);
                 //Main.NewText(count);
             }
         }
-            
+
         private int getStepIndex(List<GenPass> tasks, string name) // lazily copied from bobw
         {
             return tasks.FindIndex(genPass => genPass.Name.Equals(name));
@@ -110,7 +111,7 @@ namespace FargowiltasSouls.Core.Systems
             if (GenVars.structures != null)
                 GenVars.structures.AddProtectedStructure(rect);
 
-            
+
             for (int x = 0; x < rect.Width; x++)
             {
                 for (int y = 0; y < rect.Height; y++)
@@ -121,7 +122,7 @@ namespace FargowiltasSouls.Core.Systems
                         WorldGen.ConvertWall(p.X, p.Y, unsafeType);
                 }
             }
-            
+
         }
         public static bool GenerateWorkshop(int i, int j)
         {
@@ -177,7 +178,7 @@ namespace FargowiltasSouls.Core.Systems
             int chasm = WorldGen.genRand.Next(60, 80);
             int nextSwitch = WorldGen.genRand.Next(6, 10);
 
-            MaxHeight = entrancePos.Y + size.Y + chasm / 2;
+            MaxHeight = entrancePos.Y + size.Y;
 
 
             for (int chasmY = 0; chasmY < chasm; chasmY++)
@@ -196,7 +197,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Math.Abs(chasmX) <= 1) // chute
                     {
                         WorldGen.PlaceWall(chasmPoint.X, chasmPoint.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
-                        
+
                     }
                     else // walls
                     {
@@ -245,27 +246,82 @@ namespace FargowiltasSouls.Core.Systems
             {
                 return Empty(i, j) && Empty(i, j - 1) && Empty(i, j + 1) && !Empty(i, j - 2) && !Empty(i, j + 2);
             }
+            bool HorizontalEntrance(int i, int j)
+            {
+                return Empty(i, j) && Empty(i - 1, j) && Empty(i + 1, j) && !Empty(i - 2, j) && !Empty(i + 2, j);
+            }
+
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> startLocations = [];
             for (int y = 0; y < size.Y; y++)
             {
                 Point p = new(topLeft.X, topLeft.Y + y);
                 if (VerticalEntrance(p.X, p.Y))
                 {
-                    GenerateRoomsRecursive(p, EntranceDirection.Left, 15);
+                    startLocations.Add((p, EntranceDirection.Left, ""));
                 }
-                count = 0;
                 p = new(topLeft.X + (size.X - 1), topLeft.Y + y);
                 if (VerticalEntrance(p.X, p.Y))
                 {
-                    GenerateRoomsRecursive(p, EntranceDirection.Right, 15);
+                    startLocations.Add((p, EntranceDirection.Right, ""));
                 }
+            }
+            for (int x = 0; x < size.X; x++)
+            {
+                Point p = new(topLeft.X + x, topLeft.Y);
+                p = new(topLeft.X + x, topLeft.Y + (size.Y - 1));
+                if (HorizontalEntrance(p.X, p.Y))
+                {
+                    startLocations.Add((p, EntranceDirection.Down, ""));
+                }
+            }
+
+            count = 0;
+
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> leftoverExits = [];
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> deadEndExits = [];
+
+            if (startLocations.Count <= 0)
+                return;
+
+            var pathStart = PickPathExit(startLocations, 0);
+            foreach (var location in startLocations)
+            {
+                if (location.Position != pathStart.Position || location.Direction != pathStart.Direction)
+                    leftoverExits.Add(location);
+            }
+
+            if (!GeneratePathToFinalRoom(pathStart.Position, pathStart.Direction, 40, 0, "", leftoverExits, deadEndExits))
+                return;
+
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> connectorExits = [.. leftoverExits];
+            foreach (var location in connectorExits)
+            {
+                if (TryGenerateConnectorRoom(location.Position, location.Direction, location.PreviousRoom, out string roomPath, out Point16 roomPos, out Entrance usedEntrance, 0, deadEndExits))
+                {
+                    AddUnusedExits(deadEndExits, roomPath, roomPos, Opposite(location.Direction), usedEntrance, null);
+                }
+                else
+                {
+                    deadEndExits.Add(location);
+                }
+            }
+
+            foreach (var location in deadEndExits)
+            {
+                TryGenerateDeadEnd(location.Position, location.Direction, location.PreviousRoom);
             }
         }
         private static int count;
         private static string[] roomPaths;
         private static Dictionary<string, Dictionary<EntranceDirection, List<Entrance>>> roomEntrances;
+        private static int MaxSidewaysRooms(Point worldPos) => worldPos.Y < GenVars.rockLayer ? 10 : 5;
         public static int GenerateRoomsRecursive(Point entrance, EntranceDirection direction, int maxRooms)
         {
-            return GenerateRoomsRecursive(entrance, direction, maxRooms, "", 0);
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> leftoverExits = [];
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> deadEndExits = [];
+
+            GeneratePathToFinalRoom(entrance, direction, maxRooms, 0, "", leftoverExits, deadEndExits);
+            return count;
         }
         private static int CountEntrances(Dictionary<EntranceDirection, List<Entrance>> dict)
         {
@@ -275,6 +331,271 @@ namespace FargowiltasSouls.Core.Systems
                 count += entrance.Count;
             }
             return count;
+        }
+        private static EntranceDirection Opposite(EntranceDirection direction)
+        {
+            return direction switch
+            {
+                EntranceDirection.Left => EntranceDirection.Right,
+                EntranceDirection.Right => EntranceDirection.Left,
+                EntranceDirection.Up => EntranceDirection.Down,
+                EntranceDirection.Down => EntranceDirection.Up,
+                _ => EntranceDirection.Down
+            };
+        }
+        private static (Point Position, EntranceDirection Direction, string PreviousRoom) PickPathExit(List<(Point Position, EntranceDirection Direction, string PreviousRoom)> exits, int sideways)
+        {
+            List<(Point Position, EntranceDirection Direction, string PreviousRoom)> weighted = [];
+            foreach (var exit in exits)
+            {
+                if (exit.Direction == EntranceDirection.Up && exit.Position.Y <= MaxHeight + 50)
+                    continue;
+                if (exit.Direction == EntranceDirection.Left && sideways <= -MaxSidewaysRooms(exit.Position))
+                    continue;
+                if (exit.Direction == EntranceDirection.Right && sideways >= MaxSidewaysRooms(exit.Position))
+                    continue;
+
+                int weight = exit.Direction == EntranceDirection.Down && exit.Position.Y < GenVars.rockLayer ? 4 : 1;
+                for (int i = 0; i < weight; i++)
+                    weighted.Add(exit);
+            }
+
+            return weighted[WorldGen.genRand.Next(weighted.Count)];
+        }
+        private static int SidewaysOffset(int sideways, EntranceDirection direction)
+        {
+            if (direction == EntranceDirection.Left)
+                sideways--;
+            if (direction == EntranceDirection.Right)
+                sideways++;
+            return sideways;
+        }
+        private static bool GeneratePathToFinalRoom(Point entrance, EntranceDirection direction, int maxRooms, int sideways, string previousRoom, List<(Point Position, EntranceDirection Direction, string PreviousRoom)> leftoverExits, List<(Point Position, EntranceDirection Direction, string PreviousRoom)> deadEndExits)
+        {
+            if (maxRooms <= 0)
+                return false;
+
+            sideways = SidewaysOffset(sideways, direction);
+            EntranceDirection opposite = Opposite(direction);
+
+            string finalRoom = roomPaths.FirstOrDefault(path => path.EndsWith("/FinalRoom"));
+            if (finalRoom == null)
+                return false;
+
+            bool tryFinal = maxRooms <= 1 || count >= 8 && WorldGen.genRand.NextBool(2);
+            if (tryFinal && TryGenerateSpecificRoom(entrance, direction, finalRoom, previousRoom, out Point16 finalPos, out Entrance finalEntrance))
+            {
+                count++;
+                AddUnusedExits(deadEndExits, finalRoom, finalPos, opposite, finalEntrance, null);
+                return true;
+            }
+
+            List<string> candidates = roomPaths.Where(path => path != previousRoom && path != finalRoom && roomEntrances.TryGetValue(path, out var entrances) && entrances[opposite].Count > 0 && CountEntrances(entrances) > 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
+            foreach (string roomPath in candidates)
+            {
+                foreach (Entrance roomEntrance in roomEntrances[roomPath][opposite].OrderBy(_ => WorldGen.genRand.Next()))
+                {
+                    List<(Entrance Entrance, EntranceDirection Direction)> availableExits = [];
+                    foreach (var nextDirection in Enum.GetValues<EntranceDirection>())
+                    {
+                        if (nextDirection == EntranceDirection.Up)
+                            continue;
+                        if (nextDirection == EntranceDirection.Left && sideways <= -MaxSidewaysRooms(entrance))
+                            continue;
+                        if (nextDirection == EntranceDirection.Right && sideways >= MaxSidewaysRooms(entrance))
+                            continue;
+
+                        foreach (Entrance nextEntrance in roomEntrances[roomPath][nextDirection])
+                        {
+                            if (nextDirection == opposite && nextEntrance.Position == roomEntrance.Position)
+                                continue;
+                            availableExits.Add((nextEntrance, nextDirection));
+                        }
+                    }
+
+                    if (availableExits.Count <= 0)
+                        continue;
+
+                    if (!TryGenerateSpecificRoom(entrance, direction, roomPath, previousRoom, roomEntrance, out Point16 roomPos))
+                        continue;
+
+                    count++;
+
+                    List<(Point Position, EntranceDirection Direction, string PreviousRoom)> worldExits = [];
+                    foreach (var nextExit in availableExits)
+                    {
+                        Point worldEntrance = new(roomPos.X + nextExit.Entrance.Position.X, roomPos.Y + nextExit.Entrance.Position.Y);
+                        worldExits.Add((worldEntrance, nextExit.Direction, roomPath));
+                    }
+
+                    var pathExit = PickPathExit(worldExits, sideways);
+                    
+
+                    if (GeneratePathToFinalRoom(pathExit.Position, pathExit.Direction, maxRooms - 1, sideways, roomPath, leftoverExits, deadEndExits))
+                    {
+                        AddUnusedExits(leftoverExits, roomPath, roomPos, opposite, roomEntrance, pathExit);
+                        return true;
+                    }
+                    else
+                    {
+                        foreach (var worldExit  in worldExits.Where(p => p.Position != pathExit.Position))
+                        {
+                            if (GeneratePathToFinalRoom(worldExit.Position, worldExit.Direction, maxRooms - 1, sideways, roomPath, leftoverExits, deadEndExits))
+                            {
+                                AddUnusedExits(leftoverExits, roomPath, roomPos, opposite, roomEntrance, worldExit);
+                                return true;
+                            }
+                        }
+                    }
+
+                    return false;
+                }
+            }
+
+            if (TryGenerateSpecificRoom(entrance, direction, finalRoom, previousRoom, out Point16 forcedFinalPos, out Entrance forcedFinalEntrance))
+            {
+                count++;
+                AddUnusedExits(deadEndExits, finalRoom, forcedFinalPos, opposite, forcedFinalEntrance, null);
+                return true;
+            }
+
+            return false;
+        }
+        private static void AddUnusedExits(List<(Point Position, EntranceDirection Direction, string PreviousRoom)> exits, string roomPath, Point16 roomPos, EntranceDirection usedDirection, Entrance usedEntrance, (Point Position, EntranceDirection Direction, string PreviousRoom)? chosenExit)
+        {
+            foreach (var nextDirection in Enum.GetValues<EntranceDirection>())
+            {
+                foreach (Entrance nextEntrance in roomEntrances[roomPath][nextDirection])
+                {
+                    if (nextDirection == usedDirection && nextEntrance.Position == usedEntrance.Position)
+                        continue;
+
+                    Point worldEntrance = new(roomPos.X + nextEntrance.Position.X, roomPos.Y + nextEntrance.Position.Y);
+                    if (chosenExit.HasValue && chosenExit.Value.Position == worldEntrance && chosenExit.Value.Direction == nextDirection)
+                        continue;
+
+                    exits.Add((worldEntrance, nextDirection, roomPath));
+                }
+            }
+        }
+        private static bool TryGenerateConnectorRoom(Point entrance, EntranceDirection direction, string previousRoom, out string generatedRoom, out Point16 roomPos, out Entrance usedEntrance, int depth, List<(Point Position, EntranceDirection Direction, string PreviousRoom)> exits)
+        {
+            EntranceDirection opposite = Opposite(direction);
+            string finalRoom = roomPaths.FirstOrDefault(path => path.EndsWith("/FinalRoom"));
+
+            List<string> candidates = roomPaths.Where(path => path != previousRoom && path != finalRoom && roomEntrances.TryGetValue(path, out var entrances) && entrances[opposite].Count > 0 && CountEntrances(entrances) > 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
+            foreach (string roomPath in candidates)
+            {
+                foreach (Entrance roomEntrance in roomEntrances[roomPath][opposite].OrderBy(_ => WorldGen.genRand.Next()))
+                {
+                    if (TryGenerateSpecificRoom(entrance, direction, roomPath, previousRoom, roomEntrance, out roomPos))
+                    {
+                        count++;
+                        generatedRoom = roomPath;
+                        usedEntrance = roomEntrance;
+
+                        depth++;
+                        if (WorldGen.genRand.NextBool((int)MathF.Pow(2, depth)))
+                        {
+                            foreach (var nextDirection in Enum.GetValues<EntranceDirection>())
+                            {
+                                var nextEntrances = roomEntrances[roomPath][nextDirection];
+
+                                foreach (Entrance nextEntrance in nextEntrances)
+                                {
+                                    if (nextDirection == opposite)
+                                    {
+                                        continue;
+                                    }
+
+                                    Point nextWorldEntrance = new(roomPos.X + nextEntrance.Position.X, roomPos.Y + nextEntrance.Position.Y);
+
+                                    if (TryGenerateConnectorRoom(nextWorldEntrance, nextDirection, generatedRoom, out var nextRoomPath, out var nextRoomPos, out var nextUsedEntrance, depth, exits))
+                                    {
+                                        AddUnusedExits(exits, nextRoomPath, nextRoomPos, Opposite(nextEntrance.Direction), nextUsedEntrance, null);
+                                    }
+                                }
+                            }
+                            
+                        }
+                        return true;
+                    }
+                }
+            }
+
+            generatedRoom = "";
+            roomPos = default;
+            usedEntrance = default;
+            return false;
+        }
+        private static bool TryGenerateDeadEnd(Point entrance, EntranceDirection direction, string previousRoom)
+        {
+            EntranceDirection opposite = Opposite(direction);
+            string finalRoom = roomPaths.FirstOrDefault(path => path.EndsWith("/FinalRoom"));
+
+            List<string> candidates = roomPaths.Where(path => path != previousRoom && path != finalRoom && roomEntrances.TryGetValue(path, out var entrances) && entrances[opposite].Count > 0 && CountEntrances(entrances) == 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
+            foreach (string roomPath in candidates)
+            {
+                foreach (Entrance roomEntrance in roomEntrances[roomPath][opposite].OrderBy(_ => WorldGen.genRand.Next()))
+                {
+                    if (TryGenerateSpecificRoom(entrance, direction, roomPath, previousRoom, roomEntrance, out Point16 roomPos))
+                    {
+                        count++;
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+        private static bool TryGenerateSpecificRoom(Point entrance, EntranceDirection direction, string roomPath, string previousRoom, out Point16 roomPos, out Entrance usedEntrance)
+        {
+            EntranceDirection opposite = Opposite(direction);
+            foreach (Entrance roomEntrance in roomEntrances[roomPath][opposite].OrderBy(_ => WorldGen.genRand.Next()))
+            {
+                if (TryGenerateSpecificRoom(entrance, direction, roomPath, previousRoom, roomEntrance, out roomPos))
+                {
+                    usedEntrance = roomEntrance;
+                    return true;
+                }
+            }
+
+            roomPos = default;
+            usedEntrance = default;
+            return false;
+        }
+        private static bool TryGenerateSpecificRoom(Point entrance, EntranceDirection direction, string roomPath, string previousRoom, Entrance roomEntrance, out Point16 roomPos)
+        {
+            Point16 size = StructureHelper.API.Generator.GetStructureDimensions(roomPath, FargowiltasSouls.Instance);
+
+            roomPos = GetRoomPosition(entrance, direction, roomEntrance.Position);
+
+            int amt = 2;
+            roomPos = Offset(roomPos, direction, amt);
+
+
+            Rectangle roomRect = new(roomPos.X, roomPos.Y, size.X, size.Y);
+
+            if (!WorldGen.InWorld(roomRect.Left, roomRect.Top) || !WorldGen.InWorld(roomRect.Right - 1, roomRect.Bottom - 1))
+            {
+                return false;
+            }
+
+            if (roomPos.Y < MaxHeight)
+                return false;
+
+
+            if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect))
+            {
+                return false;
+            }
+
+
+            MakeConnection(entrance, direction, amt);
+
+            GenerateRoom(roomPath, roomPos, roomRect);
+
+            return true;
         }
         public static Point16 Offset(Point16 origin, EntranceDirection direction, int amt)
         {
@@ -305,8 +626,8 @@ namespace FargowiltasSouls.Core.Systems
 
             for (int i = 1; i <= amt; i++) // forward march
             {
-                int start = WorldGen.genRand.Next(2, 4);
-                int end = WorldGen.genRand.Next(2, 4);
+                int start = WorldGen.genRand.Next(4, 7);
+                int end = WorldGen.genRand.Next(4, 7);
                 for (int j = -start; j <= end; j++) // sideways
                 {
                     Point16 pos = new(origin.X + i * forward.X + j * side.X, origin.Y + i * forward.Y + j * side.Y);
@@ -351,14 +672,10 @@ namespace FargowiltasSouls.Core.Systems
 
             foreach (string roomPath in candidates)
             {
-                if (count >= maxRooms)
-                    break;
                 var roomData = roomEntrances[roomPath][opposite];
 
                 foreach (Entrance roomEntrance in roomData.OrderBy(_ => WorldGen.genRand.Next()))
                 {
-                    if (count >= maxRooms)
-                        break;
 
                     Point16 size = StructureHelper.API.Generator.GetStructureDimensions(roomPath, FargowiltasSouls.Instance);
 
@@ -366,7 +683,7 @@ namespace FargowiltasSouls.Core.Systems
 
                     int amt = 2;
                     roomPos = Offset(roomPos, direction, amt);
-                    
+
 
                     Rectangle roomRect = new(roomPos.X, roomPos.Y, size.X, size.Y);
 
@@ -378,7 +695,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (roomPos.Y < MaxHeight)
                         continue;
 
-                    
+
                     if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect))
                     {
                         continue;
@@ -390,9 +707,6 @@ namespace FargowiltasSouls.Core.Systems
                     GenerateRoom(roomPath, roomPos, roomRect);
 
                     count++;
-
-                    if (count >= maxRooms)
-                        break;
 
                     foreach (var nextDirection in Enum.GetValues<EntranceDirection>())
                     {
@@ -410,13 +724,7 @@ namespace FargowiltasSouls.Core.Systems
                             Point nextWorldEntrance = new(roomPos.X + nextEntrance.Position.X, roomPos.Y + nextEntrance.Position.Y);
 
                             count += GenerateRoomsRecursive(nextWorldEntrance, nextDirection, maxRooms, roomPath, depth + 1);
-
-                            if (count >= maxRooms)
-                                break;
                         }
-
-                        if (count >= maxRooms)
-                            break;
                     }
 
                     // We successfully placed a room for this entrance.

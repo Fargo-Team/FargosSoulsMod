@@ -190,19 +190,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-
-            /*for (int i = 0; i < Math.Min(Trail, NPCID.Sets.TrailCacheLength[NPC.type]); i++) //math.min to safeguard against uncached trail
-            {
-                float oldrot = NPC.oldRot[i] + (NPC.direction == 1 ? 0 : MathHelper.Pi);
-                Vector2 value4 = NPC.oldPos[i];
-                int oldFrame = Frame;
-                Rectangle oldRectangle = new(0, oldFrame * bodytexture.Height / Main.npcFrameCount[NPC.type], bodytexture.Width, bodytexture.Height / Main.npcFrameCount[NPC.type]);
-                DrawData oldGlow = new(bodytexture, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(oldRectangle), NPC.GetAlpha(drawColor) * (0.5f / i), oldrot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.Blue).UseSecondaryColor(Color.Black);
-                GameShaders.Misc["LCWingShader"].Apply(oldGlow);
-                oldGlow.Draw(spriteBatch);
-            }*/
-
             Vector2 EnginePosP1 = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
             Vector2 EnginePosP2 = -(new Vector2(71, 0) * NPC.direction) - new Vector2(0, 27);
             Vector2 engineOffset = Vector2.Lerp(EnginePosP1, EnginePosP2, EngineInterpolant);

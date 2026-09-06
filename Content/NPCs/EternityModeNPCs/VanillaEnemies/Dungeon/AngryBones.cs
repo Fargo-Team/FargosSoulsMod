@@ -1,7 +1,12 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,17 +19,19 @@ using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 {
-    public class AngryBones : EModeNPCBehaviour
+    public class AngryBones : ArmedFighter
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
-            AllBones
+            AngryBone
         );
 
-        //public int BoneSprayTimer;
-        public static int[] AngryBone = [NPCID.AngryBones,
+        public static int[] AngryBone = 
+            [
+            NPCID.AngryBones,
             NPCID.AngryBonesBig,
             NPCID.AngryBonesBigHelmet,
-            NPCID.AngryBonesBigMuscle];
+            NPCID.AngryBonesBigMuscle
+            ];
         public static int[] BlueBone = [NPCID.BlueArmoredBones,
         NPCID.BlueArmoredBonesMace,
         NPCID.BlueArmoredBonesNoPants,
@@ -54,33 +61,61 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             }
             return Color.White;
         }
+        public override void SetDefaults(NPC npc)
+        {
+            base.SetDefaults(npc);
+            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Arm");
+            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Arm");
+            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"AngryBonesSpear");
+            armSource = new(0, 0, arm.Width(), arm.Height());
+            ShoulderOffset = npc.type switch
+            {
+                NPCID.AngryBones => new(5, 2),
+                NPCID.AngryBonesBig => new(7, 6),
+                NPCID.AngryBonesBigMuscle => new(7, 6),
+                NPCID.AngryBonesBigHelmet => new(6, 4),
+                _ => new(5, 2)
+            };
+            swordOrigin = new(48, 42);
+            swordAngle = MathHelper.ToRadians(-45);
+        }
+
+        enum WeaponType
+        {   
+            HeldSpear = -2,
+            Spear = 0,
+            Flail = 1,
+            Shield = 2
+        }
         public override void OnFirstTick(NPC npc)
         {
             // Main.NewText(HeldProjectile);
-            int spear = ModContent.ProjectileType<BoneSpear>();
-            List<int> weapons = [ModContent.ProjectileType<BoneSpear>(), ModContent.ProjectileType<BoneFlail>(), ModContent.ProjectileType<BoneShield>()];
             Dictionary<int, int> weightedRandom = new();
-            weightedRandom.Add(ModContent.ProjectileType<BoneSpear>(), 20);
-            weightedRandom.Add(ModContent.ProjectileType<BoneFlail>(), 5);
-            weightedRandom.Add(ModContent.ProjectileType<BoneShield>(), 15);
+            weightedRandom.Add((int)WeaponType.Spear, 20);
+            weightedRandom.Add((int)WeaponType.Flail, 5);
+            weightedRandom.Add((int)WeaponType.Shield, 15);
             //weightedRandom.Add(0, 30);
 
 
             if (FargoSoulsUtil.HostCheck && HeldProjectile == -1)
             {
                 int weapon = getRandomWeapon();
-                if (weapon != 0)
+                if (weapon >= 0)
                 {
-                    HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1, npc.whoAmI).whoAmI;
+                    int id = weapon switch
+                    {
+                        0 => (int)WeaponType.HeldSpear,
+                        1 => ModContent.ProjectileType<BoneFlail>(),
+                        2 => ModContent.ProjectileType<BoneShield>(),
+                        _ => -1
+                    };
+
+                    if (id != (int)WeaponType.HeldSpear)
+                        HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, id, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1, npc.whoAmI).whoAmI;
+                    else 
+                        HeldProjectile = id;
                     weightedRandom.Remove(weapon);
                 }
-                /*
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    int weapon2 = getRandomWeapon();
-                    MasoHeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon2, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1, npc.whoAmI).whoAmI;
-                }
-                */
             }
             int getRandomWeapon()
             {
@@ -104,19 +139,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         }
 
         public int HeldProjectile = -1;
-        public int MasoHeldProjectile = -1;
         public override void SafeOnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
         {
             //hit.SourceDamage = 0;
-            if (HeldProjectile >= 0 || MasoHeldProjectile >= 0)
+            if (HeldProjectile >= 0)
             {
-
                 Projectile proj = null;
-                if (MasoHeldProjectile >= 0 && Main.projectile[MasoHeldProjectile].type == ModContent.ProjectileType<BoneShield>())
-                {
-                    proj = Main.projectile[MasoHeldProjectile];
-                }
-                else if (HeldProjectile >= 0)
+                if (HeldProjectile >= 0)
                 {
                     proj = Main.projectile[HeldProjectile];
                 }
@@ -132,15 +161,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         }
         public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
         {
-            if (HeldProjectile >= 0 || MasoHeldProjectile >= 0)
+            if (HeldProjectile >= 0)
             {
-
                 Projectile proj = null;
-                if (MasoHeldProjectile >= 0 && Main.projectile[MasoHeldProjectile].type == ModContent.ProjectileType<BoneShield>())
-                {
-                    proj = Main.projectile[MasoHeldProjectile];
-                }
-                else if (HeldProjectile >= 0)
+                if (HeldProjectile >= 0)
                 {
                     proj = Main.projectile[HeldProjectile];
                 }
@@ -154,30 +178,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             }
         }
 
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
-        {
-            return false;
-        }
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot) => false;
         public int AttackTimer;
         public static int TelegraphTime => 55;
         public static int AttackTime => 18;
         public static int EndlagTime => 20;
-        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
-        {
-            binaryWriter.Write(AttackTimer);
-        }
-        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
-        {
-            AttackTimer = binaryReader.ReadInt32();
-        }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter) => binaryWriter.Write(AttackTimer);
+
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader) => AttackTimer = binaryReader.ReadInt32();
+        
         public override bool SafePreAI(NPC npc)
         {
-            int weaponType = HeldProjectile == -1 || !Main.projectile[HeldProjectile].Alive() ? 0 : Main.projectile[HeldProjectile].type;
-
+            int weaponType = -1;
+            if (HeldProjectile != -2)
+                weaponType = HeldProjectile == -1 || !Main.projectile[HeldProjectile].Alive() ? 0 : Main.projectile[HeldProjectile].type;
             if (weaponType == 0)
                 return base.SafePreAI(npc);
 
-            bool properAttack = weaponType == ModContent.ProjectileType<BoneShield>() || weaponType == ModContent.ProjectileType<BoneSpear>();
+            bool properAttack = weaponType == ModContent.ProjectileType<BoneShield>() || HeldProjectile == (int)WeaponType.HeldSpear;
 
             npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
 
@@ -190,7 +208,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     npc.velocity.X *= 0.95f;
                 }
             }
-
 
             if (AttackTimer < 0) // cd
                 AttackTimer++;
@@ -221,36 +238,115 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
                     if (AttackTimer < TelegraphTime)
                     {
+                        if (HeldProjectile == (int)WeaponType.HeldSpear)
+                        {
+                            float interpolant = AttackTimer % (TelegraphTime + AttackTime + EndlagTime) / (float)(TelegraphTime + AttackTime);
+                            interpolant = MathHelper.Clamp(interpolant, 0, 1);
+                            armRotation = Utils.AngleLerp(armRotation, MathHelper.ToRadians(145), interpolant);
+                            swordRotation = Utils.AngleLerp(swordRotation, MathHelper.ToRadians(85), interpolant);
+                            swordOrigin = Vector2.Lerp(swordOrigin, new Vector2(32, 22), interpolant);
+                        }
                         npc.velocity.X *= 0.96f;
+                        //armRotation = npc.AngleTo();
                     }
                     else if (AttackTimer == TelegraphTime + 3) // jump forward
                     {
                         float x = 5.75f;
-                        if (weaponType == ModContent.ProjectileType<BoneSpear>())
+                        if (HeldProjectile == (int)WeaponType.HeldSpear)
+                        {
+                            SpawnHitbox(npc, 52, AttackTime, MathHelper.ToRadians(125));
                             x = 8.5f;
-                        npc.velocity = new(npc.direction * x, -4);
+                        }
+                        npc.velocity = new(npc.direction * x, -2);
                         SoundEngine.PlaySound(SoundID.Item1, npc.Center);
                     }
                     else if (AttackTimer < TelegraphTime + AttackTime) // attacking
                     {
-
+                        if (HeldProjectile == (int)WeaponType.HeldSpear)
+                        {
+                            float thrustInterpolant = 0.55f;
+                            armRotation = Utils.AngleLerp(armRotation, MathHelper.ToRadians(25), 0.7f);
+                            swordRotation = Utils.AngleLerp(swordRotation, MathHelper.ToRadians(-15), 0.7f);
+                            swordOrigin = Vector2.Lerp(swordOrigin, new Vector2(48, 42), 0.35f);
+                        }
                     }
                     else if (AttackTimer < TelegraphTime + AttackTime + EndlagTime) // endlag
                     {
-
+                        //armRotation = MathHelper.ToRadians(75);
+                        //swordRotation = MathHelper.ToRadians(-1);
                     }
                     else
                     {
-                        AttackTimer = -90;
+                        AttackTimer = Main.rand.Next(-90, -60);
                         npc.netUpdate = true;
                         NetSync(npc);
                     }
 
                     return false;
                 }
+
             }
+            else 
+            {
+                if (HeldProjectile == (int)WeaponType.HeldSpear)
+                {
+                    float z = 0.15f;
+                    armRotation = Utils.AngleLerp(armRotation, MathHelper.ToRadians(35), z);
+                    swordRotation = Utils.AngleLerp(swordRotation, MathHelper.ToRadians(125), z);
+                    swordOrigin = Vector2.Lerp(swordOrigin, new Vector2(48, 42), z);
+                }
+            }
+            
             return base.SafePreAI(npc);
 
+        }
+
+        public float spearGlowInterpolant;
+        public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
+        {
+            if (npc.IsABestiaryIconDummy)
+                return true;
+
+            if (HeldProjectile != (int)WeaponType.HeldSpear && (HeldProjectile != -1 || HeldProjectile == -1))
+                return true;
+
+            Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Armless");
+
+            int variant = npc.type switch
+            {
+                NPCID.AngryBones => 0,
+                NPCID.AngryBonesBig => 1,
+                NPCID.AngryBonesBigMuscle => 2,
+                NPCID.AngryBonesBigHelmet => 3,
+                _ => 0
+            };
+
+            int frameNumber = npc.frame.Y / npc.frame.Height;
+
+            Rectangle spRect = new(54 * variant, 0, 54, 54);
+
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            Vector2 position = npc.Center - new Vector2(0, npc.gfxOffY + 4) - screenPos;
+            sb.Draw(armless.Value, position, npc.frame, drawColor, npc.rotation, npc.frame.Size() / 2f, npc.scale, effects, 0);
+
+            //Main.NewText(frameNumber);
+            int[] upframes = [2, 3, 4, 9, 10, 11];
+            if (HeldProjectile == (int)WeaponType.HeldSpear)
+            {
+                spearGlowInterpolant = MathHelper.Clamp(spearGlowInterpolant, 0, 1);
+                if (AttackTimer >= TelegraphTime - AttackTime && AttackTimer <= TelegraphTime)
+                {
+                    if (!Main.gamePaused)
+                        spearGlowInterpolant += 0.04f;
+                }
+                else
+                    spearGlowInterpolant -= 0.09f;
+                DrawSwordArm(npc, sb, drawColor, spearGlowInterpolant, upShoulder: upframes.Contains(frameNumber), swordRect: spRect);
+            }   
+            else
+                DrawArm(npc, sb, drawColor, upShoulder: upframes.Contains(frameNumber));
+
+            return false;
         }
     }
 }

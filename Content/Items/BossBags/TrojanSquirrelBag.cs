@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<BoxofGizmos>()));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<TrojanSquirrel>()));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<LumberJaxe>(), 5));
-            itemLoot.Add(ItemDropRule.Common(ItemID.SquirrelHook));
+            itemLoot.Add(ItemDropRule.Common(ItemID.SquirrelHook, 3));
             itemLoot.Add(ItemDropRule.Common(ItemID.Acorn, 1, 15, 25));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<WoodlandCharm>()));
             itemLoot.Add(ItemDropRule.OneFromOptions(1,

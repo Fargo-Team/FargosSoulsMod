@@ -15,7 +15,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
+            Main.projFrames[Type] = 4;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
         }
 
         public override void SetDefaults()
@@ -42,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         private NPC FindClosestOnSide(bool left)
         {
             NPC closest = null;
-            float best = 192f * 192f;
+            float best = 240f; // max dist
 
             foreach (NPC n in Main.ActiveNPCs)
             {
@@ -51,10 +52,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 bool isLeft = n.Center.X < Projectile.Center.X;
                 if (isLeft != left)
                     continue;
-                float distSq = n.DistanceSQ(Projectile.Center);
-                if (distSq < best && Collision.CanHitLine(Projectile.Center, 0, 0, n.Center, 0, 0))
+                float dist = n.Distance(Projectile.Center);
+                if (dist < best && Collision.CanHitLine(Projectile.Center, 0, 0, n.Center, 0, 0))
                 {
-                    best = distSq;
+                    best = dist;
                     closest = n;
                 }
             }
@@ -130,21 +131,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     Projectile.frameCounter = 0;
                     Projectile.frame++;
 
-                    if (Projectile.frame == 3 && target != null)
+                    if (Projectile.frame == 1 && target != null)
                     {
+                        bool targetIsLeft = target.Center.X < Projectile.Center.X;
+                        Vector2 spawnPosition = Projectile.Center + (targetIsLeft ? new Vector2(-15f, -9f) : new Vector2(13f, -10f));
+                        Vector2 destination = target.Center;
+                        Vector2 velocity = (destination - spawnPosition).SafeNormalize(Vector2.UnitY) * 4f;
                         if (Projectile.owner == Main.myPlayer)
-                        {
-                            bool targetIsLeft = target.Center.X < Projectile.Center.X;
-
-                            Vector2 spawnPosition = Projectile.Center +
-                                (targetIsLeft ? new Vector2(-13f, -9f) : new Vector2(11f, -10f));
-                            Vector2 destination = target.Center;
-                            Vector2 velocity = (destination - spawnPosition)
-                                .SafeNormalize(Vector2.UnitY) * 4f;
-
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPosition, velocity, ModContent.ProjectileType<PollenProjectile>(), Projectile.damage, 0.5f, Projectile.owner, destination.X, destination.Y);
+                        for (int i = 0; i < 6; i++)
+                        {
+                            Dust d = Dust.NewDustPerfect(spawnPosition, DustID.CorruptPlants);
+                            if (!Main.rand.NextBool(3))
+                                d.noGravity = true;
+                            else d.scale *= 0.6f;
+                            d.velocity += velocity / 3f;
                         }
-                        SoundEngine.PlaySound(SoundID.Item66 with{ Pitch = 1.5f, Volume = 0.6f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item66 with { Pitch = 1.5f, Volume = 0.6f }, Projectile.Center);
                     }
 
                     if (Projectile.frame >= 4)
@@ -168,30 +171,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             if (Vector2.Distance(owner.Center, Projectile.Center) > 2000)
                 Projectile.Kill();
+
+            float targetStretch = Projectile.ai[1] != 0 && Projectile.localAI[1] > 0 ? 0.12f : 0f;
+            Projectile.localAI[2] = MathHelper.Lerp(Projectile.localAI[2], targetStretch, 0.2f);
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             fallThrough = false;
-            return true;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D flowerTexture = TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D potTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons", Name + "Pot").Value;
 
-            int frameHeight = texture.Height / Main.projFrames[Projectile.type];
-            int frameWidth = texture.Width / 3;
+            int frameHeight = flowerTexture.Height / Main.projFrames[Projectile.type];
+            int frameWidth = flowerTexture.Width / 3;
             int column = (int)Projectile.ai[1];
 
             Rectangle rectangle = new(column * frameWidth, Projectile.frame * frameHeight, frameWidth, frameHeight);
             Vector2 origin = rectangle.Size() / 2f;
-
-            float targetStretch = column != 0 && Projectile.localAI[1] > 0 ? 0.12f : 0f;
-
-            Projectile.localAI[2] = MathHelper.Lerp(Projectile.localAI[2], targetStretch, 0.2f);
-            Vector2 scale = new(Projectile.scale, Projectile.scale);
-            scale.X += Projectile.localAI[2];
+            Vector2 scale = new(Projectile.scale + Projectile.localAI[2], Projectile.scale);
             Vector2 offset = Vector2.Zero;
 
             if (column != 0 && Projectile.localAI[1] > 0)
@@ -202,10 +204,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 if (target != null)
                 {
                     float direction = target.Center.X < Projectile.Center.X ? -1f : 1f;
-                    offset.X = direction * 2f;
+                    offset.X = direction.NonZeroSign() * (Projectile.localAI[2] * 30);
                 }
             }
-            Main.EntitySpriteDraw(texture, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, scale, SpriteEffects.None);
+            Main.EntitySpriteDraw(flowerTexture, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, scale, SpriteEffects.None);
+            Main.EntitySpriteDraw(potTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);
             return false;
         }
     }

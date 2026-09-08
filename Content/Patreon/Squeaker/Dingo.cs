@@ -209,13 +209,6 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                     }
                     break;
             }
-            /*if (++Projectile.frameCounter >= 10)
-            {
-                Projectile.frameCounter = 0;
-                // Or more compactly Projectile.frame = ++Projectile.frame % Main.projFrames[Type];
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }*/
         }
         public override bool PreDraw(ref Color lightColor)
         {

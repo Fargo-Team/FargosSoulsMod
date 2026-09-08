@@ -80,14 +80,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-
             base.AI(npc);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(BuffID.CursedInferno, 180);
         }
     }
@@ -98,7 +96,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-
             base.AI(npc);
         }
 
@@ -116,7 +113,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-
             base.AI(npc);
         }
 
@@ -134,50 +130,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void AI(NPC npc)
         {
-            /*if (DoStompAttack)
-            {
-                if (npc.velocity.Y == 0f) //landed from ANY jump
-                {
-                    //DoStompAttack = false; //this will be handled by base ai anyway
-
-                    for (int i = 0; i < 5; i++)
-                    {
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.position.X + Main.rand.Next(npc.width), npc.position.Y + Main.rand.Next(npc.height),
-                              Main.rand.Next(-30, 31) * .1f, Main.rand.Next(-40, -15) * .1f, ModContent.ProjectileType<FakeHeart>(), 20, 0f, Main.myPlayer);
-                    }
-
-                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
-
-                    for (int i = 0; i < 30; i++)
-                    {
-                        int dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                        Main.dust[dust].velocity *= 1.4f;
-                    }
-
-                    for (int i = 0; i < 20; i++)
-                    {
-                        int dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].velocity *= 7f;
-                        dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                        Main.dust[dust].velocity *= 3f;
-                    }
-
-                    float scaleFactor9 = 0.5f;
-                    for (int j = 0; j < 4; j++)
-                    {
-                        int gore = Gore.NewGore(npc.GetSource_FromThis(), npc.Center, default, Main.rand.Next(61, 64));
-                        Main.gore[gore].velocity *= scaleFactor9;
-                        Main.gore[gore].velocity.X += 1f;
-                        Main.gore[gore].velocity.Y += 1f;
-                    }
-                }
-            }
-            else if (npc.velocity.Y > 0)
-            {
-                DoStompAttack = true;
-            }*/
-
             base.AI(npc);
         }
 

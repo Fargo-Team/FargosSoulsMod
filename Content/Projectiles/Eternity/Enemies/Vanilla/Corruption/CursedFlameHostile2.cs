@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cursed Flame");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.CursedFlameHostile];
         }
 
@@ -42,13 +41,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
 
         public override void OnKill(int timeLeft)
         {
-            if (Projectile.wet)
-            {
-                //Main.NewText("hi - on kill");
-                //FargoSoulsUtil.DustRing(Projectile.Center, 2, DustID.CorruptTorch, 1f);
-                // WorldUpdatingSystem.CorruptWaterTimer = 900;
-            }
-
             SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
             for (int index1 = 0; index1 < 20; ++index1)
             {

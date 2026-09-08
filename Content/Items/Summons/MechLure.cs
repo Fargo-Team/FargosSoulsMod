@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-
             Item.ResearchUnlockCount = 5;
         }
 
@@ -57,26 +56,6 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override bool? UseItem(Player player)
         {
-            /*
-            if (player.whoAmI == Main.myPlayer)
-            {
-                // If the player using the item is the client
-                // (explicitely excluded serverside here)
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/BaronSummon"), player.Center);
-
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    // If the player is not in multiplayer, spawn directly
-                    NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<BanishedBaron>());
-                }
-                else
-                {
-                    // If the player is in multiplayer, request a spawn
-                    // This will only work if NPCID.Sets.MPAllowedEnemies[type] is true, set in NPC code
-                    NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: ModContent.NPCType<BanishedBaron>());
-                }
-            }
-            */
             return true;
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)

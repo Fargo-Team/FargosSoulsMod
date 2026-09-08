@@ -204,23 +204,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             shader.TrySetParameter("mainColor", brightColor);
             shader.TrySetParameter("fadeStart", fadeStart);
 
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
             Texture2D fademap = FargoAssets.DeviBackStreak.Value;
             FargoSoulsUtil.SetTexture1(fademap);
             for (int j = 0; j < 2; j++)
             {
                 PrimitiveSettings primSettings = new(widthFunction, ColorFunction, Shader: shader);
                 PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
-                /*
-                for (int i = 0; i < baseDrawPoints.Length / 2; i++)
-                {
-                    Vector2 temp = baseDrawPoints[i];
-                    int swap = baseDrawPoints.Length - 1 - i;
-                    baseDrawPoints[i] = baseDrawPoints[swap];
-                    baseDrawPoints[swap] = temp;
-                }
-                PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
-                */
             }
 
             Main.spriteBatch.ResetToDefault();

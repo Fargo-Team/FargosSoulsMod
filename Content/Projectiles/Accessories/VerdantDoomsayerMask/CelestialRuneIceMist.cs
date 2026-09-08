@@ -12,11 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
     {
         public override string Texture => "Terraria/Images/Projectile_464";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Ice Mist");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 60;

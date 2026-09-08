@@ -12,11 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.PumpkinM
     {
         public override string Texture => "Terraria/Images/Item_1826";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("The Horseman's Blade");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 30;

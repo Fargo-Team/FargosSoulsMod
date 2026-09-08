@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lightning Arc");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 1;
         }
@@ -141,20 +140,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 Projectile.velocity = spinningpoint.RotatedBy(Projectile.ai[0] + (float)Math.PI / 2, new Vector2()) * num1;
                 Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
             }
-
-            /*for (int index1 = 1; index1 < Projectile.oldPos.Length; index1++)
-            {
-                const int max = 5;
-                Vector2 offset = Projectile.oldPos[index1 - 1] - Projectile.oldPos[index1];
-                offset /= max;
-                for (int i = 0; i < 5; i++)
-                {
-                    Vector2 position = Projectile.oldPos[index1] + offset * i;
-                    int index2 = Dust.NewDust(position, Projectile.width, Projectile.height, 160, 0.0f, 0.0f, 0, new Color(), 1f);
-                    Main.dust[index2].scale = Main.rand.Next(70, 110) * 0.013f;
-                    Main.dust[index2].velocity *= 0.2f;
-                }
-            }*/
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -215,7 +200,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     Main.EntitySpriteDraw(texture2D13, value5 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, Projectile.rotation, origin2, scale, SpriteEffects.FlipHorizontally, 0);
                 }
             }
-            //Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
 

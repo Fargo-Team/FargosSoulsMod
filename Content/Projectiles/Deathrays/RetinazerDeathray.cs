@@ -14,14 +14,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public class RetinazerDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", Name);
-        public RetinazerDeathray() : base(240/*, sheeting: TextureSheeting.Vertical*/) { }
+        public RetinazerDeathray() : base(240) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Blazing Deathray");
-            //Main.projFrames[Projectile.type] = 4;
         }
 
         public override void SetDefaults()
@@ -74,9 +71,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Projectile.scale = maxScale;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
             float num804 = npc.rotation;
             Projectile.rotation = num804;
             num804 += 1.57079637f;
@@ -119,18 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
-
-            /*if (++Projectile.frameCounter > 2)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Projectile.type])
-                    Projectile.frame = 0;
-            }*/
         }
-
-        //public override Color? GetAlpha(Color lightColor) => new Color(255, 100, 100, 100) * 0.95f;
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
@@ -176,7 +159,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             shader.TrySetParameter("scrollSpeed", 4f);
             shader.TrySetParameter("uColorFadeScaler", 0.8f);
             shader.TrySetParameter("useFadeIn", true);
-            //shader.SetTexture(FargosTextureRegistry.Techno1Noise.Value, 1, SamplerState.LinearWrap);
 
             PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), WorldSavingSystem.MasochistModeReal ? 40 : 20);
         }

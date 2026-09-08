@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Boulder");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

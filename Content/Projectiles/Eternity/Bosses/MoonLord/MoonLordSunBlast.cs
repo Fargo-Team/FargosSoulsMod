@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Sun Blast");
         }
 
         public override void SetDefaults()
@@ -66,11 +65,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                 Projectile.Kill();
                 return;
             }
-            /*Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 0, new Color(), 1f)];
-            dust.position = Projectile.Center;
-            dust.velocity = Vector2.Zero;
-            dust.noGravity = true;
-            dust.noLight = true;*/
 
             if (++Projectile.frameCounter >= 2)
             {
@@ -84,7 +78,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                 if (Projectile.frame == 3)
                     Projectile.FargoSouls().GrazeCD = 0;
             }
-            //if (++Projectile.ai[0] > Main.projFrames[Projectile.type] * 3) Projectile.Kill();
 
             if (Projectile.localAI[1] == 0)
             {

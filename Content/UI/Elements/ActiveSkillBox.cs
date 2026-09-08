@@ -104,25 +104,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                     if (!text.Contains($"Mods.{effect.Mod.Name}"))
                     {
                         UICommon.TooltipMouseText(text);
-                        /*
-                        Item hoverItem = new(2);
-                        hoverItem.createTile = -1;
-                        hoverItem.material = false;
-                        hoverItem.consumable = false;
-                        hoverItem.SetNameOverride(text);
-                        Main.HoverItem = hoverItem;
-                        Main.instance.MouseText("", 0, 0);
-                        Main.hoverItemName = text;
-                        Main.mouseText = true;
-                        */
-                        //Main.instance.MouseText(text, 0, 0);
-                        /*
-                        Utils.DrawBorderString(
-                            spriteBatch,
-                            text,
-                            textPosition,
-                            Color.White);
-                        */
                     }
                 }
             }
@@ -179,16 +160,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
         public override void CheckSlotElegible(Player player)
         {
-            /*
-            var skill = player.FargoSouls().ActiveSkills[Slot];
-            AccessoryEffectPlayer aPlayer = player.AccessoryEffects();
-            if (skill != null && !aPlayer.Active(skill))
-            {
-                Opacity = 0.4f;
-            }
-            else
-                Opacity = 1f;
-            */
+
         }
         public override AccessoryEffect GetEffect() => Main.LocalPlayer.FargoSouls().ActiveSkills[Slot];
         public override void OnClicked()

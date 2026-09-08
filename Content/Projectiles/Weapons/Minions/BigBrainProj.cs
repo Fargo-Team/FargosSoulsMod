@@ -134,9 +134,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         int damage = Projectile.damage;
                         int type = ModContent.ProjectileType<BigBrainIllusion>();
 
-                        //Vector2 spawnpos = targetnpc.Center + Main.rand.NextVector2CircularEdge(150, 150);
-                        //Projectile.NewProjectile(spawnpos, speed * Vector2.Normalize(targetnpc.Center - spawnpos), type, damage, Projectile.knockBack, Projectile.owner, Projectile.scale);
-
                         Vector2 spawnFromMe = player.Center + (Projectile.Center - player.Center).RotatedBy(MathHelper.TwoPi / 4 * Main.rand.Next(4));
                         Vector2 vel = speed * Vector2.Normalize(targetnpc.Center + targetnpc.velocity * 15 - spawnFromMe);
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnFromMe, vel, type, damage, Projectile.knockBack, Projectile.owner, Projectile.scale);
@@ -153,11 +150,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             modifiers.SourceDamage *= Projectile.scale;
         }
-
-        /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.immune[Projectile.owner] = 6;
-        }*/
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {

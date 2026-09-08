@@ -114,29 +114,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
 
         public override bool AltFunctionUse(Player player) => true;
-        /*
-        void BoxItems(Player player)
-        {
-            foreach (Item item in player.inventory)
-            {
-                if (IsItemGizmoStorable(item))
-                {
-                    storedItems.Add(item.Clone());
-                    item.TurnToAir(true);
-                }
-            }
-        }
 
-        void UnboxItems(Player player)
-        {
-            if (storedItems.Count > 0)
-            {
-                foreach (Item item in storedItems)
-                    Item.NewItem(player.GetSource_FromThis(), player.Center, item);
-                storedItems.Clear();
-            }
-        }
-        */
         public override bool CanUseItem(Player player)
         {
             if (Main.LocalPlayer.chest != -1)
@@ -160,7 +138,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
         public override void RightClick(Player player)
         {
-            //UnboxItems(player);
             if (player.whoAmI == Main.myPlayer)
             {
                 Main.playerInventory = true;

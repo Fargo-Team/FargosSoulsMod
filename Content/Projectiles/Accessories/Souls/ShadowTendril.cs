@@ -77,10 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     {
                         n ??= nPC;
                         break;
-                        /*else if (n != null && nPC.Center.DistanceSQ(Projectile.Center) < n.Center.DistanceSQ(Projectile.Center)) // Prioritizes closer enemies if original target was gone
-                        {
-                            n = nPC;
-                        }*/
                     }
                 }
                 if (n == null)

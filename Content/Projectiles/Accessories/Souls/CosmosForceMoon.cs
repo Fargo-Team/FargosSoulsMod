@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosMoon";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Moon");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -37,8 +36,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.extraUpdates = 0;
 
             Projectile.penetrate = 1;
-            //Projectile.usesLocalNPCImmunity = true;
-            //Projectile.localNPCHitCooldown = -1;
 
             Projectile.scale = 0f;
             Projectile.Opacity = 0f;

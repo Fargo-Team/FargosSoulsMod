@@ -39,17 +39,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.rare = ModContent.RarityType<AbominableRarity>();
         }
 
-        /*public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-            damage = Item.damage; //continuous scaling requires this
-            knockback = Item.knockBack;
-        }*/
-
-        public override void HoldItem(Player player)
-        {
-
-        }
-
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -57,7 +46,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient<EnergizerPlant>()
             .AddIngredient<AbomEnergy>(10)
             .AddTile<CrucibleCosmosSheet>()
-
             .Register();
         }
     }

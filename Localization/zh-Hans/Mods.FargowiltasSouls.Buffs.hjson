@@ -685,13 +685,6 @@ QuicksandBuff: {
 	// Description: You are sinking
 }
 
-RunicRitualBuff: {
-	// DisplayName: Runic Ritual
-	// Description: You are charging mana
-	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
-	// FailureText: Not enough mana
-}
-
 DragonSupportBuff: {
 	// DisplayName: The Dragon!
 	// Description: I'm not calling you a "good dragon," that buff was [i:5395]

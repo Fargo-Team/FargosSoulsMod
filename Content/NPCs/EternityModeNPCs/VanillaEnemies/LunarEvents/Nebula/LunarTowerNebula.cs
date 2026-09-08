@@ -61,49 +61,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         break;
                 }
             }
-            /*
-            if (--AttackTimer < 0)
-            {
-                AttackTimer = 300;
-                npc.TargetClosest(false);
-                NetSync(npc);
-                for (int i = 0; i < 40; ++i)
-                {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.PinkTorch, 0.0f, 0.0f, 0, new Color(), 1f);
-                    Dust dust = Main.dust[d];
-                    dust.velocity *= 4f;
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].scale += 1.5f;
-                }
-                if (npc.HasPlayerTarget && FargoSoulsUtil.HostCheck && npc.Distance(Main.player[npc.target].Center) < 3000)
-                {
-                    int x = (int)Main.player[npc.target].Center.X / 16;
-                    int y = (int)Main.player[npc.target].Center.Y / 16;
-                    for (int i = 0; i < 100; i++)
-                    {
-                        int newX = x + Main.rand.Next(10, 31) * (Main.rand.NextBool() ? 1 : -1);
-                        int newY = y + Main.rand.Next(-15, 16);
-                        Vector2 newPos = new(newX * 16, newY * 16);
-                        if (!Collision.SolidCollision(newPos, npc.width, npc.height))
-                        {
-                            //npc.Center = newPos;
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), newPos, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 10, npc.whoAmI);
-                            break;
-                        }
-                    }
-                }
-                for (int i = 0; i < 40; ++i)
-                {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.PinkTorch, 0.0f, 0.0f, 0, new Color(), 1f);
-                    Dust dust = Main.dust[d];
-                    dust.velocity *= 4f;
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].scale += 1.5f;
-                }
-                SoundEngine.PlaySound(SoundID.Item8, npc.Center);
-                npc.netUpdate = true;
-            }
-            */
         }
         #region Attacks
         private void MirageDeathray(NPC npc, Player player)
@@ -282,22 +239,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             }
             void Attack()
             {
-                /*
-                const int AttackCD = 40;
-                
-                if (AttackTimer % AttackCD == AttackCD - 1)
-                {
-                    SoundEngine.PlaySound(SoundID.Item20, npc.Center);
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        int speed = Main.rand.Next(6, 8);
-                        Vector2 pos = npc.Center - (0.65f * npc.height * Vector2.UnitY) + Vector2.UnitX * Main.rand.NextFloat(-npc.width / 3, npc.width / 3);
-                        Vector2 vel = Vector2.Normalize(pos - npc.Center) * speed;
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), pos, vel, ModContent.ProjectileType<PillarNebulaBlaze>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 0.03f, ai2: npc.whoAmI);
-                    }
-                    
-                }
-                */
                 const int Attack1 = WindupDuration + 5;
                 const int Attack2 = WindupDuration + AttackDuration - 5;
                 if (AttackTimer == Attack1 || AttackTimer == Attack2)

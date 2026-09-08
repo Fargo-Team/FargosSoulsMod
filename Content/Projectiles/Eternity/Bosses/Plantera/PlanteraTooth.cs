@@ -37,8 +37,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
         ref float Alt => ref Projectile.ai[1];
         ref float Timer => ref Projectile.ai[2];
-        //ref float OriginalVelX => ref Projectile.ai[0];
-        //ref float OriginalVelY => ref Projectile.ai[1];
         public override void AI()
         {
 
@@ -79,21 +77,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 if (Projectile.Opacity < 0.05)
                     Projectile.Kill();
             }
-            /*
-            const int turnTime = 80;
-            if (Timer < turnTime)
-            {
-                OriginalVelX = Projectile.velocity.X;
-                OriginalVelY = Projectile.velocity.Y;
-            }
-            const int turnDuration = 20;
-            if (Timer >= turnTime && Timer <= turnTime + turnDuration)
-            {
-                
-                Projectile.velocity.X = (float)Utils.Lerp(OriginalVelX, -OriginalVelX, (Timer - turnTime) / turnDuration);
-                Projectile.velocity.Y = (float)Utils.Lerp(OriginalVelY, -OriginalVelY, (Timer - turnTime) / turnDuration);
-            }
-            */
+            
             Timer++;
         }
 

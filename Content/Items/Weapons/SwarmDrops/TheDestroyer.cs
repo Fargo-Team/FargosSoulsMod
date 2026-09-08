@@ -33,30 +33,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool MeleePrefix() => true;
 
-        /*public override bool CanUseItem(Player player)
-        {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<DestroyerHeadWhip>()] > 0)
-                return false;
-            if (Swings >= 20)
-            {
-                Item.UseSound = SoundID.Item61 with { MaxInstances = 0, Pitch = -0.5f };
-                return base.CanUseItem(player);
-            }
-            Item.UseSound = SoundID.Item152;
-            return base.CanUseItem(player);
-        }
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            if (Swings >= 20)
-            {
-                Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<DestroyerHeadWhip>(), damage * 3, knockback);
-                Swings = 0;
-                return false;
-            }
-            Swings++;
-            return base.Shoot(player, source, position, velocity, type, damage, knockback);
-        }*/
-
         public override void AddRecipes()
         {
             CreateRecipe()

@@ -66,13 +66,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             FargoSoulsUtil.HeartDust(Projectile.Center, Projectile.rotation + MathHelper.PiOver2);
             SoundEngine.PlaySound(FargosSoundRegistry.DeviHeartExplosion, Projectile.Center);
 
-            /*for (int i = 0; i < 10; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 86, 0f, 0f, 0, default(Color), 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 8f;
-            }*/
-
             if (Projectile.owner == Main.myPlayer)
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitX.RotatedBy(Projectile.rotation),

@@ -45,13 +45,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             }
             if (telegraphTimer >= TelegraphTime)
             {
-                /*
-                Vector2 spawnPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4, Projectile.height / 2);
-                spawnPos -= Main.rand.NextFloat(900f, 1800f) * Vector2.UnitY;
-                float ai1 = Projectile.Center.Y + Main.rand.NextFloat(-Projectile.height / 4, Projectile.height / 4);
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, 12f * Vector2.UnitY, ModContent.ProjectileType<RainLightning>(),
-                    Projectile.damage, Projectile.knockBack / 2, Projectile.owner, Vector2.UnitY.ToRotation(), ai1);
-                */
                 telegraphTimer = -1000;
                 Projectile.velocity = -Vector2.UnitY * 14;
                 Projectile.tileCollide = true;

@@ -15,8 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Cultist Ritual");
             Main.projFrames[Projectile.type] = 2;
         }
 

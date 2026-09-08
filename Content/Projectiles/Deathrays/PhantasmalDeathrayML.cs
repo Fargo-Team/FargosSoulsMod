@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Phantasmal Deathray II");
         }
 
         public override void AI()

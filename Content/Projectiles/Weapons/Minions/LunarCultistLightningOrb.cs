@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lightning Orb");
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
@@ -49,52 +48,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (Projectile.timeLeft % 30 == 0)
             {
-                /*const int max = 5;
-                int[] nums = new int[max];
-                float[] dist = new float[max];
-                int j = 0;
-                int farthest = 0;
-                float distance = 2000f;
-                for (int i = 0; i < 200; i++) //find the five closest npcs
-                {
-                    if (Main.npc[i].CanBeChasedBy())
-                    {
-                        float newDist = Vector2.Distance(Main.npc[i].Center, Projectile.Center);
-                        if (newDist < distance && Collision.CanHit(Projectile.Center, 1, 1, Main.npc[i].Center, 1, 1))
-                        {
-                            if (j >= max) //found an npc closer than the farthest tracked npc
-                            {
-                                nums[farthest] = i; //replace farthest with this npc
-                                dist[farthest] = newDist;
-                                for (int k = 0; k < 5; k++) //update farthest to track the actual farthest npc
-                                    if (dist[farthest] < dist[k])
-                                        farthest = k;
-                            }
-                            else //haven't filled array yet, accept anyone
-                            {
-                                nums[j] = i; //track npc's id
-                                dist[j] = newDist; //track npc's distance
-                                j++;
-                                if (j == 5) //array is full now
-                                {
-                                    for (int k = 0; k < max; k++) //keep track of npc w/ highest distance
-                                        if (dist[farthest] < dist[k])
-                                            farthest = k;
-                                    distance = dist[farthest]; //now only accepting npcs closer than the farthest tracked npc
-                                }
-                            }
-                        }
-                    }
-                }
-                for (int i = 0; i < j; i++)
-                {
-                    Vector2 dir = Main.npc[nums[i]].Center - Projectile.Center;
-                    float ai1 = Main.rand.Next(100);
-                    Vector2 vel = Vector2.Normalize(dir.RotatedByRandom(Math.PI / 4)) * 7f;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<LunarCultistLightningArc>(), Projectile.damage, Projectile.knockBack / 2, Projectile.owner, dir.ToRotation(), ai1);
-                    //Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ProjectileID.CultistBossLightningOrbArc, Projectile.damage, Projectile.knockBack / 2, Projectile.owner, dir.ToRotation(), ai1);
-                }*/
-
                 int cultistTarget = -1;
                 Projectile cultist = FargoSoulsUtil.ProjectileExists(Projectile.ai[0], ModContent.ProjectileType<LunarCultist>());
                 if (cultist != null)
@@ -180,7 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

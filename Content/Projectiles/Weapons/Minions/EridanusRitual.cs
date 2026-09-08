@@ -49,13 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.scale /= 2f;
             if (Projectile.scale < 0.1f)
                 Projectile.scale = 0.1f;
-            /*Projectile.ai[0] += rotationPerTick;
-            if (Projectile.ai[0] > PI)
-            {
-                Projectile.ai[0] -= 2f * PI;
-                Projectile.netUpdate = true;
-            }
-            Projectile.rotation = Projectile.ai[0];*/
+            
             Projectile.rotation += rotationPerTick;
             if (Projectile.rotation > PI)
                 Projectile.rotation -= 2f * PI;

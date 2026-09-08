@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Blast");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.LunarFlare];
         }
 
@@ -23,11 +22,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.width = 100;
             Projectile.height = 100;
             Projectile.aiStyle = -1;
-            //AIType = ProjectileID.LunarFlare;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.tileCollide = false;
-            //Projectile.extraUpdates = 5;
             Projectile.penetrate = -1;
             Projectile.scale = 1f;
             Projectile.alpha = 0;
@@ -42,11 +39,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
                 return;
             }
-            /*Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 0, new Color(), 1f)];
-            dust.position = Projectile.Center;
-            dust.velocity = Vector2.Zero;
-            dust.noGravity = true;
-            dust.noLight = true;*/
 
             if (++Projectile.frameCounter >= 3)
             {
@@ -57,7 +49,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     Projectile.Kill();
                 }
             }
-            //if (++Projectile.ai[0] > Main.projFrames[Projectile.type] * 3) Projectile.Kill();
 
             if (Projectile.localAI[0] == 0f)
             {
@@ -77,27 +68,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
             target.immune[Projectile.owner] = 1;
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            //for (int i = 0; i < 4; ++i)
-            //    Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 31, 0f, 0f, 100, new Color(), 1.5f);
-            /*for (int i = 0; i < 4; ++i)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 0, new Color(), 2.5f);
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].noLight = true;
-                d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 229, 0f, 0f, 100, new Color(), 1.5f);
-                Main.dust[d].velocity *= 2f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].noLight = true;
-            }*/
-            /*int i2 = Gore.NewGore(Projectile.position + new Vector2(Projectile.width * Main.rand.Next(100) / 100f, Projectile.height * Main.rand.Next(100) / 100f) - Vector2.One * 10f, new Vector2(), Main.rand.Next(61, 64), 1f);
-            Main.gore[i2].velocity *= 0.3f;
-            Main.gore[i2].velocity.X += Main.rand.Next(-10, 11) * 0.05f;
-            Main.gore[i2].velocity.Y += Main.rand.Next(-10, 11) * 0.05f;*/
         }
 
         public override Color? GetAlpha(Color lightColor)

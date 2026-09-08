@@ -11,11 +11,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
     {
         public override string Texture => "Terraria/Images/Projectile_578";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Vortex");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -92,17 +87,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
                     dust.customData = Projectile.Center;
                 }
 
-                /*Vector2 rotationVector2 = Main.npc[ai1].Center - Projectile.Center;
-                rotationVector2.Normalize(); //Projectile.ai[1].ToRotationVector2();
-                Vector2 vector2_1 = rotationVector2.RotatedBy((float)Math.PI / 2, new Vector2()) * (Main.rand.NextBool()).ToDirectionInt() * (float)Main.rand.Next(10, 21);
-                Vector2 vector2_2 = (rotationVector2 * Main.rand.Next(-80, 81) - vector2_1) / 10f;
-                int Type = Utils.SelectRandom<int>(Main.rand, new int[2] { 229, 229 });
-                Dust d = Main.dust[Dust.NewDust(Projectile.Center, 0, 0, Type, 0.0f, 0.0f, 0, new Color(), 1f)];
-                d.noGravity = true;
-                d.position = Projectile.Center + vector2_1;
-                d.velocity = vector2_2;
-                d.scale = 0.5f + Main.rand.NextFloat();
-                d.fadeIn = 0.5f;*/
                 if (Projectile.ai[0] == 90 && Projectile.ai[1] != -1 && FargoSoulsUtil.HostCheck && npc != null)
                 {
                     Vector2 rotationVector2 = npc.Center - Projectile.Center;

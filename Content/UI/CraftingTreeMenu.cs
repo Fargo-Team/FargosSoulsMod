@@ -1,24 +1,16 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
@@ -26,8 +18,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
-using static Daybreak.Common.Features.Hooks.GlobalInfoDisplayHooks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.UI
 {
@@ -67,8 +57,7 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void OnClose()
         {
-            //if (DragPanel.dragging)
-            //    DragPanel.DragEnd(Main.MouseScreen);
+
         }
 
         public override void OnInitialize()
@@ -116,14 +105,6 @@ namespace FargowiltasSouls.Content.UI
                 TopPanel.Append(tab);
             }
 
-            /*
-            DragPanel = new();
-            DragPanel.Width.Set(BackWidth, 0);
-            DragPanel.Height.Set(DragPanelHeight, 0);
-            DragPanel.Left.Set(0, 0);
-            DragPanel.Top.Set(0, 0);
-            */
-
             CloseButton = new UICloseButton();
             CloseButton.Left.Set(-30, 1f);
             CloseButton.Top.Set(8, 0);
@@ -141,7 +122,6 @@ namespace FargowiltasSouls.Content.UI
 
             Append(BackPanel);
             BackPanel.Append(TopPanel);
-            //BackPanel.Append(DragPanel);
             BackPanel.Append(CloseButton);
             BackPanel.Append(CraftingTreePanel);
 
@@ -495,7 +475,7 @@ namespace FargowiltasSouls.Content.UI
 
     public class CraftingTreeItem : UIPanel
     {
-        public static DynamicSpriteFont Font => Terraria.GameContent.FontAssets.ItemStack.Value;
+        public static DynamicSpriteFont Font => FontAssets.ItemStack.Value;
         public float Opacity = 1f;
         public int ItemType;
         public int ParentItemType;
@@ -526,7 +506,6 @@ namespace FargowiltasSouls.Content.UI
         public virtual void PreDraw(SpriteBatch spriteBatch, Vector2 position) { }
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            //base.DrawSelf(spriteBatch);
             Vector2 position = GetDimensions().Position();
             PreDraw(spriteBatch, position);
 

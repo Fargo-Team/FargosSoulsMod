@@ -44,11 +44,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            /*if (Projectile.owner == Main.myPlayer && !player.controlUseItem)
-            {
-                Projectile.Kill();
-                return;
-            }*/
 
             if (player.dead || !player.active)
             {
@@ -56,8 +51,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 return;
             }
 
-            //Vector2 ownerMountedCenter = player.RotatedRelativePoint(player.MountedCenter);
-            //Projectile.direction = player.direction;
             player.heldProj = Projectile.whoAmI;
             player.itemTime = 2;
             player.itemAnimation = 2;
@@ -85,8 +78,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 {
                     if (Projectile.owner == Main.myPlayer)
                     {
-                        //Vector2 offset = Main.projectile[i].Center - Main.player[Projectile.owner].Center;
-                        //Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<Souls.IronParry>(), 0, 0f, Main.myPlayer, offset.X, offset.Y);
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Main.projectile[i].Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer);
                     }
 

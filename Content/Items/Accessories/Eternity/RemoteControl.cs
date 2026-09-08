@@ -62,45 +62,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         private static readonly int[] ElectricAttacks =
         [
-            /*
-            ProjectileID.DeathLaser,
-            ProjectileID.EyeLaser,
-            ProjectileID.PinkLaser,
-            ProjectileID.EyeBeam,
-            ProjectileID.MartianTurretBolt,
-            ProjectileID.BrainScramblerBolt,
-            ProjectileID.GigaZapperSpear,
-            ProjectileID.RayGunnerLaser,
-            ProjectileID.SaucerLaser,
-            ProjectileID.NebulaLaser,
-            ProjectileID.VortexVortexLightning,
-            ProjectileID.DD2LightningBugZap,
-            ProjectileID.EyeBeam,
-            */
             ModContent.ProjectileType<RainExplosion>(),
             ModContent.ProjectileType<RemoteLightning>(),
             ModContent.ProjectileType<RemoteLightningExplosion>()
         ];
         public static bool ElectricAttack(Projectile projectile, Player player)
         {
-            if (player.HasBuff<SuperchargedBuff>() /*|| NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()) */)
+            if (player.HasBuff<SuperchargedBuff>())
                 return false;
-            /*
-            if (projectile.ModProjectile == null)
-            {
-                if (projectile.aiStyle == ProjAIStyleID.MartianDeathRay || projectile.aiStyle == ProjAIStyleID.ThickLaser || projectile.aiStyle == ProjAIStyleID.LightningOrb || ElectricAttacks.Contains(projectile.type))
-                    return true;
-            }
-            else if (projectile.ModProjectile is BaseDeathray || ElectricAttacks.Contains(projectile.type))
-            {
-                return true;
-            }
-            else
-            {
-                string name = projectile.ModProjectile.Name.ToLower();
-                if (name.Contains("lightning") || name.Contains("electr") || name.Contains("thunder") || name.Contains("laser") || name.Contains("zap") || name.Contains("beam"))
-                    return true;
-            } */
 
             if (ElectricAttacks.Contains(projectile.type))
                 return true;

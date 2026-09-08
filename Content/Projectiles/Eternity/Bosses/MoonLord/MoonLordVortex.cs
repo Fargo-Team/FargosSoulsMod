@@ -25,50 +25,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         {
             const int time = 1800;
             const int maxScale = 3;
-            //const float suckRange = 150;
-
-            /*void Suck()
-            {
-                foreach (Projectile p in Main.Projectile.Where(p => p.active && p.friendly && p.Distance(Projectile.Center) < suckRange && !FargoSoulsUtil.IsMinionDamage(p) && FargoSoulsUtil.CanDeleteProjectile(p) && p.type != ModContent.ProjectileType<Minions.LunarCultistLightningArc>()))
-                {
-                    //suck in nearby friendly projs
-                    p.velocity = p.SafeDirectionTo(Projectile.Center) * p.velocity.Length();
-                    p.velocity *= 1.015f;
-
-                    //kill ones that actually fall in and retaliate
-                    if (FargoSoulsUtil.HostCheck && Projectile.Colliding(Projectile.Hitbox, p.Hitbox))
-                    {
-                        Player player = Main.player[p.owner];
-                        if (player.active && !player.dead && !player.ghost && Projectile.localAI[1] <= 0)
-                        {
-                            Projectile.localAI[1] = 2;
-
-                            Vector2 dir = Projectile.SafeDirectionTo(player.Center).RotatedByRandom(MathHelper.ToRadians(10));
-                            float ai1New = (Main.rand.NextBool()) ? 1 : -1; //randomize starting direction
-                            Vector2 vel = Vector2.Normalize(dir) * 6f;
-                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel * 6, ModContent.ProjectileType<Champions.CosmosLightning>(),
-                                Projectile.damage, 0, Main.myPlayer, dir.ToRotation(), ai1New);
-                        }
-                        p.Kill();
-                    }
-                }
-            };*/
-
-            //if (Projectile.localAI[1] > 0) Projectile.localAI[1]--;
 
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], NPCID.MoonLordCore);
             if (npc != null && npc.ai[0] != 2f)
             {
-                /*Projectile.localAI[0]++;
-
-                const int orbitTime = 180;
-
-                Vector2 offset;
-                offset.X = 300f * (float)Math.Sin(Math.PI * 2 / (orbitTime * 2) * Projectile.localAI[0]);
-                offset.Y = 150f * (float)Math.Sin(Math.PI * 2 / orbitTime * Projectile.localAI[0]);
-
-                Projectile.Center = npc.Center + offset;*/
-
                 float maxAttackSpread = 30f / 2f * (1f - npc.life / npc.lifeMax);
 
                 if (Projectile.localAI[1] == 0)
@@ -116,9 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                             Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
                             dust.scale = 0.9f;
                             dust.fadeIn = 1.15f + num2 * 0.3f;
-                            //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
                             dust.noGravity = true;
-                            //dust.noLight = true;
                         }
                     }
                 }
@@ -143,22 +101,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                 Projectile.Kill();
                 return;
             }
-
-            /*for (int i = 0; i < 10; i++)
-            {
-                Vector2 offset = new Vector2();
-                double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                offset.X += (float)(Math.Sin(angle) * suckRange);
-                offset.Y += (float)(Math.Cos(angle) * suckRange);
-                Dust dust = Main.dust[Dust.NewDust(
-                    Projectile.Center + offset - new Vector2(4, 4), 0, 0,
-                    229, 0, 0, 100, Color.White, 1f
-                    )];
-                dust.velocity = npc.velocity / 3;
-                if (Main.rand.NextBool(3))
-                    dust.velocity += Vector2.Normalize(offset);
-                dust.noGravity = true;
-            }*/
 
             Projectile.localAI[1]++;
             if (Projectile.localAI[1] <= 50)
@@ -211,8 +153,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                     dust.fadeIn = 0.5f;
                     dust.customData = Projectile.Center;
                 }
-
-                //Suck();
             }
             else if (Projectile.localAI[1] <= 90 + time)
             {
@@ -243,8 +183,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                     dust.fadeIn = 0.5f;
                     dust.customData = Projectile.Center;
                 }
-
-                //Suck();
             }
             else
             {

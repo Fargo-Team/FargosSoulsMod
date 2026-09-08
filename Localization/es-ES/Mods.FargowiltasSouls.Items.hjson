@@ -3320,7 +3320,7 @@ HiveStaff: {
 	/* Tooltip:
 		'''
 		{$CommonItemTooltip.Sentry}
-		Summons a hanging hive to swam your enemies
+		Summons a hanging hive to swarm your enemies
 		'If ya can't beat 'em, bee 'em!'
 		''' */
 }
@@ -3377,11 +3377,6 @@ TheBiggestSting: {
 
 TestAccessory: {
 	// DisplayName: Test Accessory
-	// Tooltip: ""
-}
-
-PrimeSoul: {
-	// DisplayName: Prime Soul
 	// Tooltip: ""
 }
 
@@ -4533,5 +4528,15 @@ PirateCanon: {
 		'''
 		Critical hits deal more damage and inflict midas
 		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
+		''' */
+}
+
+DeathBloom: {
+	// DisplayName: Death Bloom
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a corpse flower which coughs out pollen at nearby enemies
+		'Only plastic flowers never die'
 		''' */
 }

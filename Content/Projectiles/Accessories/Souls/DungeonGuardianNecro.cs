@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Dungeon Guardian");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 

@@ -49,10 +49,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             {
                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<MermanAnchor>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 2, Main.myPlayer, npc.whoAmI);
             }
-            /*for (int i = 0; i < 9; i++)
-            {
-                FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.Zombie, velocity: Main.rand.NextVector2Circular(8, 8));
-            }*/
         }
 
         public override void SetDefaults(NPC npc)

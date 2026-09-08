@@ -4651,3 +4651,13 @@ PirateCanon: {
 		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
 		''' */
 }
+
+DeathBloom: {
+	// DisplayName: Death Bloom
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a corpse flower which coughs out pollen at nearby enemies
+		'Only plastic flowers never die'
+		''' */
+}

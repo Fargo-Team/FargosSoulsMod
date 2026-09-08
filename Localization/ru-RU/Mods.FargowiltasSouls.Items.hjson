@@ -4536,3 +4536,13 @@ PirateCanon: {
 		«Безумные заметки о приключениях капитана пиратов... в форме пушки»
 		'''
 }
+
+DeathBloom: {
+	// DisplayName: Death Bloom
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a corpse flower which coughs out pollen at nearby enemies
+		'Only plastic flowers never die'
+		''' */
+}

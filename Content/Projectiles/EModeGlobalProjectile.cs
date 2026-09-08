@@ -1816,6 +1816,32 @@ namespace FargowiltasSouls.Content.Projectiles
                             projectile.ResetLocalNPCHitImmunity();
                     }
                     break;
+
+                // Don't remove this
+                /*case ProjectileID.CoolWhip:
+                    if (PerformSafetyChecks(projectile, ItemID.CoolWhip, out Player pl5, "CoolFlakeFix"))
+                    {
+                        foreach (Projectile p in Main.ActiveProjectiles)
+                        {
+                            if (p.type == ProjectileID.CoolWhipProj && p.owner == Main.myPlayer)
+                            {
+                                if (p.ai[0] == 0f)
+                                {
+                                    Vector2 oldCenter = p.Center;
+                                    p.Center = pl5.Center;
+                                    NPC suitableTarget = p.FindTargetWithinRange(400f, false); // Check distance around the player
+                                    p.Center = oldCenter;
+                                    if (suitableTarget != null && p.localNPCImmunity[suitableTarget.whoAmI] == 0)
+                                    {
+                                        p.ai[0] = suitableTarget.whoAmI + 1;
+                                        p.netUpdate = true;
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    break;*/
                 default:
                     break;
             }

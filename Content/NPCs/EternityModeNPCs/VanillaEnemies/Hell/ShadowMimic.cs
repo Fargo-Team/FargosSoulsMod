@@ -48,6 +48,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             }
             PostShadowMasterWorld = true;
         }
+        // Don't remove this
+        /*public override void PostWorldLoad()
+        {
+            if (PreShadowMasterWorld) // Find a way to check naturally placed chests first
+            {
+                for (int i = 0; i < Main.maxChests; i++)
+                {
+                    Chest chest = Main.chest[i];
+                    if (chest == null)
+                    {
+                        continue;
+                    }
+                    Tile chestTile = Main.tile[chest.x, chest.y];
+                    if (chestTile.TileType == TileID.Containers && chestTile.TileFrameX / 36 == 4)
+                    {
+                        ShadowChests.Add(new Point16(chest.x, chest.y), false);
+                    }
+                }
+                PreShadowMasterWorld = false;
+            }
+        }*/
         public const string TagString = "FargowiltasSouls_LockedShadowChestSystem_ShadowChests";
         public override void SaveWorldData(TagCompound tag)
         {
@@ -746,6 +767,42 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         #endregion SafePreAI
         #region Attacks
+        // Don't remove this
+        /*public void GroundPound(NPC npc, Player target)
+        {
+            AttackTimer += (int)Math.Clamp(AttackTimer + AttackCooldown / 30, 1, AttackCooldown);
+            if (AttackTimer < AttackCooldown)
+                return;
+
+            npc.ai[0] = 0f;
+            npc.ai[1] = 0f;
+            npc.ai[2] = 0f;
+            if (CurrentAttack != -2)
+            {
+                CurrentAttack = -2;
+                CurrentAttackDuration = 60 * 3;
+            }
+            if (Math.Clamp(CurrentAttackDuration--, 0, 60 * 3) <= 0 || (target.position.X - npc.position.X < -40 * npc.direction && target.position.Y - npc.position.Y is > 150 and < 800))
+            {
+                CurrentAttackDuration = 0;
+                npc.velocity.X = 0f;
+                npc.velocity.Y = 16f;
+                if (npc.Bottom.Y >= target.Bottom.Y)
+                {
+                    npc.ai[0] = 1f;
+                    AttackTimer = 1;
+                    CurrentAttack = -3;
+                    SoundEngine.PlaySound(SoundID.DD2_GoblinBomb, npc.Bottom);
+                    Dust.NewDust(npc.Bottom, npc.width, npc.height, DustID.Smoke);
+                }
+            }
+            else
+            {
+                npc.damage = 0;
+                npc.noTileCollide = true;
+                npc.velocity = Vector2.Normalize(npc.Center.SafeDirectionTo(new(target.Center.X + 40f * npc.direction, target.Center.Y - 200f))) * 14f;
+            }
+        }*/
         public void FireballVomit(NPC npc, Player target, int attackDuration)
         {
             CurrentAttackDuration = Math.Clamp(--CurrentAttackDuration, 0, attackDuration);

@@ -98,17 +98,18 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
 
-            Projectile.position -= Projectile.velocity;
+                Projectile.position -= Projectile.velocity;
 
-            for (int num809 = 0; num809 < 1; num809 = num3 + 1)
-            {
-                float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-                float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-                Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(Projectile.Center, 0, 0, DustID.GemAmethyst, vector80.X, vector80.Y, 0, default, 1f);
-                Main.dust[num812].noGravity = true;
-                Main.dust[num812].scale = 1f;
-                num3 = num809;
+                for (int num809 = 0; num809 < 1; num809 = num3 + 1)
+                {
+                    float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
+                    float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
+                    Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
+                    int num812 = Dust.NewDust(Projectile.Center, 0, 0, DustID.GemAmethyst, vector80.X, vector80.Y, 0, default, 1f);
+                    Main.dust[num812].noGravity = true;
+                    Main.dust[num812].scale = 1f;
+                    num3 = num809;
+                }
             }
         }
 

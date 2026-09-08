@@ -47,8 +47,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             const int linesToShow = 7;
 
-            string description = Language.GetTextValue("Mods.FargowiltasSouls.Items.EternitySoul.Extra.Additional");
-            description += "                                                                                                                                                       "; // blankspaces for consistent box size lmao
+            string description = "";
+            description += "                                                                                                                                                                "; // blankspaces for consistent box size lmao
 
             if (Main.GameUpdateCount % 5 == 0 || EternitySoulSystem.TooltipLines == null)
             {
@@ -112,10 +112,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         void PassiveEffect(Player player)
         {
-            BionomicCluster.PassiveEffect(player, Item);
-            LithosphericCluster.PassiveEffect(player, Item);
+            BionomicCluster.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
+            LithosphericCluster.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
 
-            player.AddEffect<AmmoCycleEffect>(Item);
+            player.AddEffect<AmmoCycleEffect>(ModContent.GetInstance<MasochistSoul>().Item);
 
             player.FargoSouls().WoodEnchantDiscount = true;
 
@@ -143,7 +143,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             //auto use, debuffs, mana up
             modPlayer.Eternity = true;
-            player.AddEffect<EternityTin>(Item);
 
             //UNIVERSE
             modPlayer.UniverseSoul = modPlayer.UniverseSoulBuffer = true;
@@ -166,11 +165,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //DIMENSIONS
             player.statLifeMax2 *= 5;
             player.buffImmune[BuffID.ChaosState] = true;
-            ColossusSoul.AddEffects(player, Item, 0, 0.4f, 8);
-            SupersonicSoul.AddEffects(player, Item, hideVisual);
-            FlightMasterySoul.AddEffects(player, Item);
-            TrawlerSoul.AddEffects(player, Item, hideVisual);
-            WorldShaperSoul.AddEffects(player, Item, hideVisual);
+            ColossusSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, 0, 0.4f, 8);
+            SupersonicSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
+            FlightMasterySoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item);
+            TrawlerSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
+            WorldShaperSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
 
             //TERRARIA
             ModContent.GetInstance<TerrariaSoul>().UpdateAccessory(player, hideVisual);
@@ -230,12 +229,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             }
 
         }
-    }
-    public class EternityTin : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<EternityHeader>();
-        public override int ToggleItemType => ModContent.ItemType<EternitySoul>();
-
     }
 
 }

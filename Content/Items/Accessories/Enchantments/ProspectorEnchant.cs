@@ -44,9 +44,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.nightVision = true;
 
             player.AddEffect<MiningSpelunk>(item);
-            player.AddEffect<MiningHunt>(item);
-            player.AddEffect<MiningDanger>(item);
-            player.AddEffect<MiningShine>(item);
             player.AddEffect<MiningArea>(item);
 
             player.FargoSouls().MiningImmunity = true;

@@ -137,6 +137,7 @@ FusedLensInstall: 双子负载
 RemoteControlDR: 受击超级充能
 ProbeMinionEffect: 探测器召唤物
 // RemoteLightningEffect: Lightning Strike
+// InstallLightningEffect: Lightning Infuse
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: 迷你噬魂者
 // GuttedHeartEffect: Creeper Shield
@@ -160,10 +161,7 @@ UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"
 MeleeSpeedEffect: 近战攻速加成
 UniverseSpeedEffect: 寰宇之魂攻击速度加成
 WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-MiningHunt: 狩猎药水效果
-MiningDanger: 危险感药水效果
 MiningSpelunk: 洞穴探险药水效果
-MiningShine: 光芒药水效果
 // MiningArea: Prospector Mining Area
 BuilderEffect: 建筑师模式
 ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"

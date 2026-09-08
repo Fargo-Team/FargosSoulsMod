@@ -230,8 +230,6 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<GladiatorBanner>(true);
             player.SetToggleValue<ChalicePotionEffect>(true);
 
-            player.SetToggleValue<EternityTin>(true);
-
             player.SetToggleValue<DeerSinewEffect>(true);
             player.SetToggleValue<MasoGraze>(true);
             player.SetToggleValue<SinisterIconDropsEffect>(true);
@@ -242,12 +240,8 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<AgitatingLensInstall>(true);
             player.SetToggleValue<FusedLensInstall>(true);
 
-            player.SetToggleValue<MiningHunt>(true);
-            player.SetToggleValue<MiningDanger>(true);
             player.SetToggleValue<MiningSpelunk>(true);
-            player.SetToggleValue<MiningShine>(true);
             player.SetToggleValue<RunSpeed>(true);
-            player.SetToggleValue<SupersonicRocketBoots>(true);
             player.SetToggleValue<NoMomentum>(true);
             player.SetToggleValue<MeteorMomentumEffect>(true);
             player.SetToggleValue<FlightMasteryInsignia>(true);

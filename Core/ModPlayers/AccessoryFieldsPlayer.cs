@@ -202,7 +202,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool VoidSoul;
         public bool Eternity;
-        public float TinEternityDamage;
 
         public int MinionSlotsNonstack;
         public int SentrySlotsNonstack;

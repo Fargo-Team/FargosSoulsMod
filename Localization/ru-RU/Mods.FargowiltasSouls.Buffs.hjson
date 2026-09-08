@@ -689,13 +689,6 @@ QuicksandBuff: {
 	Description: Вы тонете
 }
 
-RunicRitualBuff: {
-	DisplayName: Рунический ритуал
-	Description: Вы заряжаете ману
-	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
-	FailureText: Недостаточно маны
-}
-
 DragonSupportBuff: {
 	DisplayName: Та самая дракониха!
 	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]

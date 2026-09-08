@@ -121,15 +121,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShadewoodEnchant").Value, Color.DarkRed,
                     () => (int)Main.LocalPlayer.GetCooldown<ShadewoodEffect>() / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
-            /*if (!MoltenAuraProj.CombinedAura(player))
-            {
-                int visualProj = ModContent.ProjectileType<ShadewoodAuraProj>();
-                if (player.ownedProjectileCounts[visualProj] <= 0)
-                {
-                    Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
-                }
-            }*/
-
         }
         public static float GetScaledDamage(Player player, float sourceDamage)
         {

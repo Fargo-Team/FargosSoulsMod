@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Small Stinger");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -33,7 +32,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.timeLeft = 120;
             Projectile.width = 10;
             Projectile.height = 18;
-            //Projectile.scale *= 1.5f;
             Projectile.height = 28;
             Projectile.width = 14;
             Projectile.hostile = false;
@@ -99,11 +97,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
         }
 
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            //modifiers.DisableCrit();
-        }
-
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             for (int i = 0; i < Main.maxProjectiles; i++)
@@ -112,8 +105,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                 if (p.active && p.type == Projectile.type && p != Projectile && Projectile.Hitbox.Intersects(p.Hitbox))
                 {
-                    //target.SimpleStrikeNPC(Projectile.damage / 2, 0, noPlayerInteraction: true);
-                    // target.StrikeNPC(damage / 2, 0, 0, true); //normal damage but looks like a crit ech
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, Vector2.Zero, ModContent.ProjectileType<SmallStingHitbox>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
                     p.Kill();
                     SoundEngine.PlaySound(SoundID.Item27 with { Pitch = -0.4f }, Projectile.Center);
@@ -133,11 +124,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             for (int i = 0; i < 15; i++)
             {
-                //int num92 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptGibs, Projectile.velocity.X, Projectile.velocity.Y, 0, default, 0.9f);
-                //Main.dust[num92].noGravity = true;
-                //Main.dust[num92].velocity *= 0.25f;
-                //Main.dust[num92].fadeIn = 1.3f;
-
                 Particle p = new RectangleParticle(Projectile.Center, Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), Color.Yellow, Main.rand.NextFloat(0.1f, 0.25f), 50, true);
                 p.Spawn();
             }
@@ -153,32 +139,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             int y3 = num156 * Projectile.frame;
             Rectangle rectangle = new(0, y3, texture2D3.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            int num157 = 7;
-            int num159 = 0;
-            float num160 = 0f;
             Color yellow = Projectile.GetAlpha(Color.Orange);
 
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
-
-            int num161 = num159;
-
-            /*for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                if (i < 4)
-                {
-                    Color color27 = color26;
-                    color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                    Main.EntitySpriteDraw(texture2D3, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27 * 0.4f, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
-                }
-            }*/
-
             Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "SmallStingerGlow").Value;
 
-            Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0.5f, Projectile.gfxOffY - 0.1f), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Orange, Projectile.rotation, origin2, Projectile.scale * 1.1f * Main.cursorScale, spriteEffects, 0);
-            Main.EntitySpriteDraw(texture2D3, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
+            Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0.5f, Projectile.gfxOffY - 0.1f), new Rectangle?(rectangle), Color.Orange, Projectile.rotation, origin2, Projectile.scale * 1.1f * Main.cursorScale, spriteEffects, 0);
+            Main.EntitySpriteDraw(texture2D3, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
 
             return false;
         }

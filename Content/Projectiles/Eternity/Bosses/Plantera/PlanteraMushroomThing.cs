@@ -47,13 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Projectile.frame = 0;
                 Projectile.frameCounter = 0;
             }
-            /*
-            if (Projectile.ai[0] >= 35f)
-            {
-                Projectile.ai[0] = 35f;
-                Projectile.velocity.Y += 0.025f;
-            }
-            */
+            
             if (Projectile.ai[0] < 20)
                 Projectile.ai[0] += 0.5f;
             float num216 = Projectile.ai[0] + 4;

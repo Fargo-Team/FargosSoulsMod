@@ -58,9 +58,6 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["Damage"];
                     balanceNumber = 1.2f;
                     return EModeChange.Buff;
-                /*case ItemID.Trimarang:
-                    balanceTextKeys = ["Trimarang"];
-                    return EModeChange.Buff;*/
 
                 case ItemID.IceBlade:
                     balanceTextKeys = ["IceBladeFrostburn"];
@@ -110,12 +107,6 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["FlameburstSentry"];
                     return EModeChange.Buff;
 
-
-                /*case ItemID.BeeGun:
-                    balanceTextKeys = ["Damage"];
-                    balanceNumber = 1.3f;
-                    return EModeChange.Buff;*/
-
                 #region Deerclops
                 case ItemID.LucyTheAxe:
                     balanceTextKeys = ["Damage"];
@@ -151,17 +142,6 @@ namespace FargowiltasSouls.Content.Items
                     balanceNumber = 0.8f;
                     return EModeChange.Nerf;
 
-                /*case ItemID.Sunfury:
-                    balanceTextKeys = ["Damage"];
-                    balanceNumber = 1.3f;
-                    return EModeChange.Buff;*/
-
-                /*case ItemID.DarkLance:
-                    balanceTextKeys = ["Damage"];
-                    balanceNumber = 1.2f;
-                    return EModeChange.Buff;*/
-
-
                 case ItemID.SpiderStaff:
                     balanceTextKeys = ["ImprovedGroundMinion"];
                     return EModeChange.Buff;
@@ -171,18 +151,9 @@ namespace FargowiltasSouls.Content.Items
                     balanceNumber = 1.15f;
                     return EModeChange.Buff;
 
-                /*case ItemID.CoolWhip:
-                    balanceTextKeys = ["CoolFlakeFix"];
-                    return EModeChange.Neutral;*/
-
                 case ItemID.MedusaHead:
                     balanceTextKeys = ["MedusaHead"];
                     return EModeChange.Buff;
-
-                /*case ItemID.FetidBaghnakhs:
-                    balanceTextKeys = ["Speed"];
-                    balanceNumber = 0.75f;
-                    return EModeChange.Nerf;*/
 
                 case ItemID.DaedalusStormbow:
                     balanceTextKeys = ["Speed"];
@@ -204,7 +175,7 @@ namespace FargowiltasSouls.Content.Items
 
 
                     case ItemID.PirateStaff:
-                        balanceTextKeys = ["ImprovedGroundMinion"/*, "CanDamageMidair"*/];
+                        balanceTextKeys = ["ImprovedGroundMinion"];
                         return EModeChange.Buff;
 
                     case ItemID.CoinGun:
@@ -220,11 +191,6 @@ namespace FargowiltasSouls.Content.Items
                         balanceTextKeys = ["Damage"];
                         balanceNumber = 1.2f;
                         return EModeChange.Buff;
-
-                    /*case ItemID.DD2SquireBetsySword:
-                        balanceTextKeys = ["Damage"];
-                        balanceNumber = 0.9f;
-                        return EModeChange.Nerf;*/
 
                     case ItemID.BookStaff: // tome of inf wisdom
                         balanceTextKeys = ["Damage"];
@@ -397,36 +363,16 @@ namespace FargowiltasSouls.Content.Items
                         balanceNumber = 0.7f;
                         return EModeChange.Nerf;
 
-                    /*case ItemID.ElfMelter:
-                        balanceTextKeys = ["Damage"];
-                        balanceNumber = 1.1f;
-                        return EModeChange.Buff;*/
-
                     case ItemID.BlizzardStaff:
                         balanceTextKeys = ["Damage", "Speed"];
                         balanceNumber = 0.7f;
                         return EModeChange.Nerf;
-
-                    /*case ItemID.SnowmanCannon:
-                        balanceTextKeys = ["Speed"];
-                        balanceNumber = 0.85f;
-                        return EModeChange.Nerf;*/
-
-                    /*case ItemID.NorthPole:
-                        balanceTextKeys = ["Damage"];
-                        balanceNumber = 1.12f;
-                        return EModeChange.Buff;*/
                     #endregion Frost Moon
 
                     #region Old One's Army Tier 3
                     case ItemID.DD2FlameburstTowerT3Popper: // Flameburst Staff
                         balanceTextKeys = ["FlameburstSentry"];
                         return EModeChange.Buff;
-
-                    /*case ItemID.MonkStaffT3: //sky dragon fury
-                        balanceTextKeys = ["Damage"];
-                        balanceNumber = 1.4f;
-                        return EModeChange.Buff;*/
 
                     case ItemID.DD2BetsyBow: //aerial bane
                         balanceTextKeys = ["AerialBane"];
@@ -436,7 +382,6 @@ namespace FargowiltasSouls.Content.Items
                         balanceTextKeys = ["BetsysCurse"];
                         return EModeChange.Nerf;
                     #endregion Old One's Army Tier 3
-
 
                     case ItemID.DayBreak:
                         balanceTextKeys = ["MeleeDamageBugFix"];
@@ -469,8 +414,6 @@ namespace FargowiltasSouls.Content.Items
                         balanceTextKeys = ["Damage"];
                         balanceNumber = 0.4f;
                         return EModeChange.Nerf;
-
-
 
                     case ItemID.Zenith:
                         if (WorldSavingSystem.DownedMutant || Fargowiltas.Fargowiltas.CalamityMod != null)
@@ -573,13 +516,6 @@ namespace FargowiltasSouls.Content.Items
                         balanceTextKeys = ["SpearRework", "TitaniumMelee"];
                         return EModeChange.Buff;
 
-                    /*case ItemID.Excalibur:
-                    case ItemID.TrueExcalibur:
-                    case ItemID.Gungnir:
-                        balanceNumber = 1.2f;
-                        balanceTextKeys = ["Speed", "Damage"];
-                        return EModeChange.Buff;*/
-
                     case ItemID.ObsidianSwordfish:
                         balanceNumber = 1;
                         balanceTextKeys = ["SpearRework"];
@@ -629,35 +565,9 @@ namespace FargowiltasSouls.Content.Items
                     #endregion Armor
 
                     #region Events
-
-                    /*case ItemID.PumpkinMoonMedallion:
-                        balanceNumber = PumpkinMoonBosses.WAVELOCK;
-                        if (WorldSavingSystem.MasochistModeReal)
-                        {
-                            balanceTextKeys = ["MoonsDrops", "MoonsWaves"];
-                            return EModeChange.ReworkNerf;
-                        }
-                        else
-                        {
-                            balanceTextKeys = ["MoonsDrops"];
-                            return EModeChange.ReworkNerf;
-                        }
-                    case ItemID.NaughtyPresent:
-                        balanceNumber = FrostMoonBosses.WAVELOCK;
-                        if (WorldSavingSystem.MasochistModeReal)
-                        {
-                            balanceTextKeys = ["MoonsDrops", "MoonsWaves"];
-                            return EModeChange.ReworkNerf;
-                        }
-                        else
-                        {
-                            balanceTextKeys = ["MoonsDrops"];
-                            return EModeChange.ReworkNerf;
-                        }*/
                     case ItemID.DD2ElderCrystal:
                         balanceTextKeys = ["OOAWaves"];
                         return EModeChange.Neutral;
-
                     #endregion Events
 
                     #region Potions
@@ -887,21 +797,12 @@ namespace FargowiltasSouls.Content.Items
                     }
                 }
             }
-            //TODO: mana pot rework
-            /*
-            if (item.healMana > 0)
-            {
-                ItemBalance(tooltips, EModeChange.Neutral, "ManaPots");
-            }
-            */
             if (SwordGlobalItem.BroadswordRework(item))
             {
                 ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
             }
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {
-                /*if (!Main.LocalPlayer.HasEffect<TikiEffect>())
-                    ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");*/
                 ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
             }
             if (item.prefix is PrefixID.Warding or PrefixID.Guarding && !Main.hardMode)

@@ -111,28 +111,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 }
 
             }
-            /*
-            if (NPC.CountNPCS(NPCID.CultistDragonHead) <= 0 && WorldSavingSystem.MasochistModeReal && DragonTimer <= 0) //spawn james in maso
-            {
-                if (FargoSoulsUtil.HostCheck)
-                {
-
-                    int n = NPC.NewNPC(npc.GetSource_FromThis(), (int)npc.Center.X, (int)(npc.Center.Y - npc.height * 0.45f), NPCID.CultistDragonHead);
-                    if (Main.npc[n].active)
-                    {
-                        Main.npc[n].GivenName = DragonName;
-
-                    }
-                }
-                SoundEngine.PlaySound(SoundID.Item119, npc.Center);
-                DragonTimer = 0;
-            }
-            DragonTimer++;
-            */
+            
             if (bigCells > 0)
             {
-                //The pillar is purposefully not immune because it's meant to bait aggro, this is a mechanic you need to deal with. Same goes for the dragon.
-                //no that sucked actually
                 npc.dontTakeDamage = true;
                 npc.life = npc.lifeMax;
                 npc.ai[3] = 1f;
@@ -145,7 +126,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 {
                     CellState((int)States.Idle);
                     npc.defense = 0;
-                    //npc.ai[3] = 1f;
                     npc.netUpdate = true;
                     npc.dontTakeDamage = false;
                     NetSync(npc);

@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Lunar Ritual");
             Main.projFrames[Projectile.type] = 2;
         }
 

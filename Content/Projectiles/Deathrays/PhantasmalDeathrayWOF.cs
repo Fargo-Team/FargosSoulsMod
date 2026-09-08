@@ -22,8 +22,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Divine Deathray");
         }
         public override void SetDefaults()
         {
@@ -79,9 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Projectile.scale = maxScale;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
 
             Projectile.velocity = (npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi)).ToRotationVector2();
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
@@ -126,15 +121,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
-
-            /*if (FargoSoulsUtil.HostCheck)
-            {
-                Vector2 offset = new Vector2(Main.rand.NextFloat(array3[0]), Main.rand.NextFloat(-22 * Projectile.scale, 22 * Projectile.scale));
-                Projectile.NewProjectile(Projectile.Center + offset, Vector2.Zero, 
-                    ModContent.ProjectileType<WOFBlast2>(), 0, 0f, Main.myPlayer, 0f, Projectile.whoAmI);
-            }*/
 
             const int increment = 100;
             for (int i = 0; i < array3[0]; i += increment)

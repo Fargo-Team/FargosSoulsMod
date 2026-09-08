@@ -32,8 +32,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
             Projectile.extraUpdates = 0;
             CooldownSlot = ImmunityCooldownID.Bosses;
-
-            //Projectile.FargoSouls().GrazeCheck = projectile => CanDamage() && Projectile.Distance(Main.LocalPlayer.Center) < Math.Min(Projectile.width, Projectile.height) / 2 + Player.defaultHeight + Main.LocalPlayer.FargoSouls().GrazeRadius && Collision.CanHit(Projectile.Center, 0, 0, Main.LocalPlayer.Center, 0, 0);
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.penetrate = -1;
 
@@ -75,10 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
         public override void AI()
         {
-            //int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 87, 0f, 0f, 0, Color.White, 6f);
-            //Main.dust[d].noGravity = true;
-            //Main.dust[d].velocity *= 4f;
-
             NPC core = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.MoonLordCore);
             NPC socket = FargoSoulsUtil.NPCExists(Projectile.ai[1], NPCID.MoonLordHand);
             if (socket == null || core == null || socket.ai[3] != core.whoAmI || core.ai[0] == 2f)
@@ -89,13 +83,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
             if (++Projectile.localAI[0] < 120) //prepare to throw down
             {
-                //if (Projectile.localAI[0] == 1) Dusts();
-
-                //use hand's x pos but core's y pos
-                /*Vector2 targetPos = new Vector2(Main.npc[ai1].Center.X, Main.npc[ai0].Center.Y - 300);
-                Projectile.velocity = (targetPos - Projectile.Center) / 30;
-                Main.npc[ai1].Center = Projectile.Center + Projectile.velocity; //glue hand to me until thrown*/
-
                 Vector2 targetPos = core.Center;
                 targetPos.X += 36 * 16 * Math.Sign(socket.Center.X - core.Center.X);
                 targetPos.Y -= 24 * 16;
@@ -116,7 +103,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                             float num2 = Main.rand.NextFloat();
                             Dust dust = Dust.NewDustPerfect(dustTarget + f.ToRotationVector2() * (110 * 4f + 110 * num2 * 8f), DustID.AmberBolt, (f - MathHelper.Pi).ToRotationVector2() * (10f * 4f + 8f * num2 * 8f));
                             dust.scale = 3.2f;
-                            //dust.fadeIn = 0.3f + num2 * 0.3f;
                             dust.noGravity = true;
                         }
                     }
@@ -165,12 +151,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
                 if (FargoSoulsUtil.HostCheck) //chain explosions
                 {
-                    //perpendicular
-                    /*Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(),
-                        Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.velocity.ToRotation() + MathHelper.PiOver2, 5);
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(),
-                        Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.velocity.ToRotation() - MathHelper.PiOver2, 5);*/
-
                     const int max = 4; //spread
                     for (int i = 0; i < max; i++)
                     {
@@ -204,15 +184,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             Vector2 origin2 = rectangle.Size() / 2f;
             Color glow = Projectile.GetAlpha(lightColor);
 
-            //for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            //{
-            //    Vector2 value4 = Projectile.oldPos[i];
-            //    float num165 = Projectile.oldRot[i];
-            //    float ratio = (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-            //    Color color = glow * ratio;
-            //    float scale = Projectile.scale * ratio;
-            //    Main.spriteBatch.Draw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, num165, origin2, scale, SpriteEffects.None, 0);
-            //}
             Main.spriteBatch.Draw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glow * Projectile.Opacity, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             Main.spriteBatch.Draw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glow * 0.35f, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;

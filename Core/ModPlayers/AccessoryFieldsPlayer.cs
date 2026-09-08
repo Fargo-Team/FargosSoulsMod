@@ -233,9 +233,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         //lithospheric lantern
         public bool LanternGuarding;
-        public int RunicRitualManaGoal;
-        public int RunicRitualManaStored;
-        public int RunicRitualTime;
         public bool CrystalSkullMinion;
         public bool CrystalSkull;
         public bool SecurityWallet;

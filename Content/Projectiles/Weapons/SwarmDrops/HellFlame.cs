@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override string Texture => "Terraria/Images/Projectile_687";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Hell Flame");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 3;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;

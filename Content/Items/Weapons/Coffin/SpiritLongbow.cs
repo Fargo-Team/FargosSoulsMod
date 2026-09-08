@@ -140,13 +140,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                     charge += player.FargoSouls().CachedAttackSpeed / 18f;
                 }
 
-                /*
-                if (charge >= chargeMax - 0.2f)
-                {
-                   float shake = 0.8f;
-                    Projectile.position += new Vector2(Main.rand.NextFloat(-shake, shake), Main.rand.NextFloat(-shake, shake));
-                }
-                */
                 if (charge < chargeMax && charge > chargeMax - 1 / 30f * 1.5f)
                 {
                     for (int i = 0; i < 5; i++)
@@ -161,7 +154,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
                 if (soundTimer-- == 0)
                 {
-                    //SoundEngine.PlaySound(SoundID.NPCDeath6 with {Pitch = 0.1f + ((charge - 1) / 3) }, player.Center);
                     soundTimer = 10;
                 }
             }

@@ -3497,11 +3497,6 @@ TestAccessory: {
 	Tooltip: ""
 }
 
-PrimeSoul: {
-	DisplayName: 原始之魂
-	Tooltip: ""
-}
-
 // Dummy Item
 OncomingMutantItem: {
 	DisplayName: 未完成的突变体图标

@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
     {
         public override string Texture => "Terraria/Images/Projectile_101";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Eye Fire");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.EyeFire);

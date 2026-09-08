@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
     {
         public override string Texture => "Terraria/Images/Projectile_496";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Shadowflame Tentacle");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 10;

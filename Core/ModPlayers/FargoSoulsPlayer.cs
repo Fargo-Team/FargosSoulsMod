@@ -350,12 +350,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             BrambleArmor = false;
             AdeptArmor = false;
             GaiaSet = false;
-            /*if (!Player.HasBuff<RunicRitualBuff>())
-            {
-                RunicRitualManaGoal = 0;
-                RunicRitualManaStored = 0;
-                RunicRitualTime = 0;
-            }*/
 
             SquirrelMinion = false;
             SoulMinion = false;
@@ -685,9 +679,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             AnabasisCellRevived = false;
 
             EridanusTimer = 0;
-            RunicRitualManaGoal = 0;
-            RunicRitualManaStored = 0;
-            RunicRitualTime = 0;
 
             //debuffs
             unstableCD = 0;

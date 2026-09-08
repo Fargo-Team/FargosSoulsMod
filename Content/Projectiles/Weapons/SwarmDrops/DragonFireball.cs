@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -30,7 +29,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.alpha = 60;
             Projectile.ignoreWater = true;
             Projectile.penetrate = 1;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         Vector2 initialvel;

@@ -171,8 +171,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             Texture2D texture2D14 = FargoAssets.GetTexture2D("Content/Projectiles/Pets", "MutantSpawn_Glow").Value;
-            /*float scale = ((Main.mouseTextColor / 200f - 0.35f) * 0.3f + 0.9f) * Projectile.scale;
-            Main.EntitySpriteDraw(texture2D14, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White * Projectile.Opacity, Projectile.rotation, origin2, scale, spriteEffects, 0);*/
             for (int i = 1; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = Color.White * Projectile.Opacity * 0.6f;

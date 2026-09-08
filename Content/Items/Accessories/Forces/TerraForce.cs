@@ -126,33 +126,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (player.GetCooldown<TerraLightningEffect>() == 0 && player.HasEffect<CopperEffect>())
             {
                 int cdLength = 300;
-
-                // cooldown scaling from 2x to 1x depending on how recently you got hurt
-                /*
-                int maxHurtTime = 60 * 30;
-                if (modPlayer.TimeSinceHurt < maxHurtTime)
-                {
-                    float multiplier = 2f - (modPlayer.TimeSinceHurt / maxHurtTime) * 1f;
-                    cdLength = (int)(cdLength * multiplier);
-                }
-                */
-
                 Vector2 ai = target.Center - player.Center;
                 Vector2 velocity = Vector2.Normalize(ai) * 20;
 
                 FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_EffectItem<TerraLightningEffect>(), player.Center, velocity, ModContent.ProjectileType<TerraLightning>(), (int)(BaseDamage(player) * damageMultiplier), 0f, modPlayer.Player.whoAmI, ai.ToRotation(), ai2: 8);
                 float modifier = 1f;
-                /*if (player.HasEffect<TinEffect>() && !modPlayer.Eternity)
-                {
-                    modPlayer.TinCrit += 5;
-                    if (modPlayer.TinCrit > modPlayer.TinCritMax)
-                        modPlayer.TinCrit = modPlayer.TinCritMax;
-                    else
-                        CombatText.NewText(modPlayer.Player.Hitbox, Color.Yellow, Language.GetTextValue("Mods.FargowiltasSouls.Items.TinEnchant.CritUp", 5));
-
-                    if (modPlayer.TinCrit >= 25)
-                        modifier -= 0.4f;
-                }*/
                 player.SetCooldown<TerraLightningEffect>((int)(cdLength * modifier));
             }
         }

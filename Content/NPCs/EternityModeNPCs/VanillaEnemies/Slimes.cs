@@ -84,13 +84,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
                     }
-                    /*else if (Main.rand.NextBool(50))
-                    {
-                        npc.SetDefaults(NPCID.Pinky);
-
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
-                    }*/
                 }
             }
         }
@@ -149,7 +142,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
                     case NPCID.Pinky:
                         SplitIntoSlimes(NPCID.YellowSlime);
-                        //SplitIntoSlimes(NPCID.MotherSlime);
                         break;
 
                     default:

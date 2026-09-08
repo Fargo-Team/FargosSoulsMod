@@ -20,8 +20,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bee Hive");
-
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 

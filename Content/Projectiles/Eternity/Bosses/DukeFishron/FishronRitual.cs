@@ -21,12 +21,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
         {
             Projectile.width = 320;
             Projectile.height = 320;
-            //Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.timeLeft = 300;
             Projectile.alpha = 255;
-            if (WorldSavingSystem.MasochistModeReal) //Fargowiltas.Instance.MasomodeEXLoaded)
+            if (WorldSavingSystem.MasochistModeReal)
                 Projectile.extraUpdates = 1;
         }
 
@@ -103,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
             }
 
             //while fishron is first spawning, has made the noise, and every 6 ticks
-            if (fishron.ai[0] < 4f && Projectile.timeLeft <= 240 && Projectile.timeLeft >= 180)// && Projectile.timeLeft % 6 == 0)
+            if (fishron.ai[0] < 4f && Projectile.timeLeft <= 240 && Projectile.timeLeft >= 180)
             {
                 fishron.FargoSouls().LifePrevious = int.MaxValue;
                 while (fishron.buffType[0] != 0)
@@ -116,7 +115,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
                     fishron.lifeMax = (int)Projectile.ai[0] * 5000; //10;
                 if (fishron.lifeMax <= 0)
                     fishron.lifeMax = int.MaxValue;
-                int heal = /*9*/ /*49*/ /*499999*/ (int)(fishron.lifeMax / 30 /*10*/ * Main.rand.NextFloat(1f, 1.1f));
+                int heal = (int)(fishron.lifeMax / 30 * Main.rand.NextFloat(1f, 1.1f));
                 fishron.life += heal;
                 if (fishron.life > fishron.lifeMax)
                     fishron.life = fishron.lifeMax;

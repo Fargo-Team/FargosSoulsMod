@@ -9,11 +9,6 @@
 //        private int[] dusts = new int[] { 130, 55, 133, 131, 132 };
 //        private int currentDust = 0;
 
-//        public override void SetStaticDefaults()
-//        {
-//            DisplayName.SetDefault("Fargo Dart");
-//        }
-
 //        public override void SetDefaults()
 //        {
 //            Projectile.width = 14;

@@ -18,11 +18,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-            
-        }
-
         public override void SetDefaults()
         {
             Item.width = 20;
@@ -32,10 +27,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.value = Item.sellPrice(0, 4);
             Item.defense = 4;
         }
-
-        /*public static void PassiveEffects(Player player, Item item)
-        {
-        }*/
         public static void ActiveEffects(Player player, Item item)
         {
             player.AddEffect<FrigidGraspKeyEffect>(item);
@@ -54,68 +45,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             scaling = null;
             return FrigidGraspKeyEffect.BaseDamage(Main.LocalPlayer);
         }
-
-        //public override void UpdateInventory(Player player) => PassiveEffects(player, Item);
-        /*
-        public override bool AltFunctionUse(Player player)
-        {
-            SoundEngine.PlaySound(SoundID.Grab);
-            //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
-            return false;
-        }
-        */
-
-        //public override void UpdateVanity(Player player) => PassiveEffects(player, Item);
-        //public override bool CanRightClick() => true;
-        //public override void RightClick(Player player)
-        //{
-        //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
-        //}
     }
-    /*
-    public class FrigidGemstoneInactive : SoulsItem
-    {
-        public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            
-        }
-
-        public override void SetDefaults()
-        {
-            Item.width = 20;
-            Item.height = 20;
-            Item.accessory = true;
-            Item.rare = ItemRarityID.Pink;
-            Item.value = Item.sellPrice(0, 4); 
-        }
-
-        void Effects(Player player)
-        {
-            player.buffImmune[BuffID.Frostburn] = true;
-            player.buffImmune[BuffID.Chilled] = true;
-            player.AddEffect<FrigidGraspKeyEffect>(Item);
-        }
-
-        public override void UpdateAccessory(Player player, bool hideVisual) => Effects(player);
-
-        //public override void UpdateInventory(Player player) => Effects(player);
-        public override bool AltFunctionUse(Player player) 
-        {
-            SoundEngine.PlaySound(SoundID.Grab);
-            player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstone>());
-            return false;
-        }
-
-        public override void UpdateVanity(Player player) => Effects(player);
-        public override bool CanRightClick() => true;
-        public override void RightClick(Player player)
-        {
-            player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstone>());
-        }
-    }
-    */
     public class FrigidGraspKeyEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;

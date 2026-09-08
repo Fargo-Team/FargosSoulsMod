@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bone");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -32,11 +31,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             Projectile.scale = 1.5f;
             Projectile.timeLeft = 240;
             Projectile.tileCollide = false;
-            /*if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian)
-                || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead) && Main.npc[EModeGlobalNPC.skeleBoss].ai[1] == 2f)
-            {
-                CooldownSlot = ImmunityCooldownID.Bosses;
-            }*/
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -51,11 +45,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
             {
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
-                /*target.AddBuff(ModContent.BuffType<GodEater>(), 420);
-                target.AddBuff(ModContent.BuffType<FlamesoftheUniverse>(), 420);
-                target.immune = false;
-                target.immuneTime = 0;
-                target.hurtCooldowns[1] = 0;*/
             }
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }

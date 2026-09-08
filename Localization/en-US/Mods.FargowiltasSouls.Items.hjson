@@ -3358,11 +3358,6 @@ TestAccessory: {
 	Tooltip: ""
 }
 
-PrimeSoul: {
-	DisplayName: Prime Soul
-	Tooltip: ""
-}
-
 // Dummy Item
 OncomingMutantItem: {
 	DisplayName: Oncoming Mutant Icon

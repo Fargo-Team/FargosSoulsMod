@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Probe");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 

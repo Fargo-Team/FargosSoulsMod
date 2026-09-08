@@ -22,7 +22,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public Vector2 mousePos = Vector2.Zero;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Retiglaive");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

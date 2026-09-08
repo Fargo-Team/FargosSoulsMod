@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
     {
         public override string Texture => "Terraria/Images/Projectile_75";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Clown Bomb");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.HappyBomb);
@@ -21,7 +16,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
 
             Projectile.timeLeft = 300;
             Projectile.tileCollide = true;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override Color? GetAlpha(Color lightColor)

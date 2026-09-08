@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
     {
         public override string Texture => "Terraria/Images/Projectile_472";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Venom Spit");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 8;

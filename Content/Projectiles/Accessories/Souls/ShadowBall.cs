@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Shadow Ball");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
@@ -22,7 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.height = 16;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
-            //Projectile.minion = true;
             Projectile.DamageType = DamageClass.Magic;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 300;

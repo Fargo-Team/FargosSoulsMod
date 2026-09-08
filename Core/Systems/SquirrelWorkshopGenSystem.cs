@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Core.Systems
         public override void PostUpdateEverything()
         {
             base.PostUpdateEverything();
-
+            /*
             if (Main.mouseLeft && Main.mouseLeftRelease)
             {
                 Point p = Main.MouseWorld.ToPoint();
@@ -124,6 +124,7 @@ namespace FargowiltasSouls.Core.Systems
                 //GenerateWorkshop(Main.MouseWorld.ToTileCoordinates().X, Main.MouseWorld.ToTileCoordinates().Y);
                 //Main.NewText(count);
             }
+            */
         }
         public static bool[] AllowedTiles = [];
         private int getStepIndex(List<GenPass> tasks, string name) // lazily copied from bobw

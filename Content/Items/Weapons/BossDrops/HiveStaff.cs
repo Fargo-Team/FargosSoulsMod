@@ -41,17 +41,25 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            Vector2 offset = new Vector2(-4,20);
+            Vector2 offset = new Vector2(-4,55);
+            Tile tile = Main.tile[Main.MouseWorld.ToTileCoordinates()];
+            if (tile.HasTile)
+            {
+                return false;
+            }
+            else
+            {
+                int hornet = Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<HiveHornet>(), 0, knockback, player.whoAmI);
+                int hive = Projectile.NewProjectile(source, Main.MouseWorld + offset, Vector2.Zero, type, damage, knockback, player.whoAmI);
+                Main.projectile[hornet].ai[2] = hive;
+                Main.projectile[hive].ai[2] = hornet;
 
-            int hornet = Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<HiveHornet>(), 0, knockback, player.whoAmI);
-            int hive = Projectile.NewProjectile(source, Main.MouseWorld + offset, Vector2.UnitY, type, damage, knockback, player.whoAmI);
-            Main.projectile[hornet].ai[2] = hive;
-            Main.projectile[hive].ai[2] = hornet;
+                if (hive.IsWithinBounds(Main.maxProjectiles))
+                    Main.projectile[hive].originalDamage = Item.damage;
 
-            if (hive.IsWithinBounds(Main.maxProjectiles))
-                Main.projectile[hive].originalDamage = Item.damage;
+                player.UpdateMaxTurrets();
+            }
 
-            player.UpdateMaxTurrets();
             return false;
         }
     }

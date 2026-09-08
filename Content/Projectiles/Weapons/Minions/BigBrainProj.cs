@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public const int MaxMinionSlots = 16;
-        public int MotherIdentity => Main.projectile.First(p => p.active && p.type == Type && p.owner == Projectile.owner).identity;
+        public int MotherIdentity => Main.projectile.FirstOrDefault(p => p?.active == true && p.type == Type && p.owner == Projectile.owner, null)?.identity ?? Projectile.identity;
 
         public override void SetStaticDefaults()
         {

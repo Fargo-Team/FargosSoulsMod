@@ -165,16 +165,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             //velocity increase, cant just multiply shoot speed since most bullet ais cap speed
             projectile.position += projectile.velocity / 2;
 
-            if (VisualsTimer == 0)
-            {
-                /*for (int i = -2; i <= 2; i++)
-                {
-                    Particle p = new SmallSparkle(projectile.Center + projectile.velocity * 4 + Main.player[projectile.owner].velocity, projectile.velocity.RotatedBy(0.5f * i) / 4, Color.Lerp(Color.Goldenrod, Color.LightYellow, Main.rand.NextFloat()), 1, 20);
-                    p.RotationSpeed = Main.rand.NextFloat(-0.2f, 0.2f);
-                    p.Spawn();
-                }*/
-            }
-
             if (VisualsTimer++ >= 3)
             {
                 for (int i = 0; i < 10; i++)

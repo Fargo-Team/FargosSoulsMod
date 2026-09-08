@@ -37,7 +37,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 180;
-            //Projectile.alpha = 100;
             Projectile.FargoSouls().CanSplit = false;
         }
 
@@ -53,19 +52,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = Projectile.ai[1] + 1;
-
-                //SoundEngine.PlaySound(SoundID.Zombie20, Projectile.Center);
-                //SoundEngine.PlaySound(SoundID.ForceRoarPitched, Projectile.Center);
-
-                /*switch ((int)Projectile.ai[1])
-                {
-                    case 1: Projectile.DamageType = DamageClass.Melee; break;
-                    case 2: Projectile.DamageType = DamageClass.Ranged; break;
-                    case 3: Projectile.DamageType = DamageClass.Magic; break;
-                    case 4: Projectile.DamageType = DamageClass.Summon; break;
-                    case 5: Projectile.DamageType = DamageClass.Throwing; break;
-                    default: break;
-                }*/
                 Projectile.ai[1] = 0f;
                 Projectile.netUpdate = true;
             }
@@ -78,10 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
 
             if (Projectile.ai[1] % 2 == 1) //dash
             {
-                //Projectile.rotation = Projectile.velocity.ToRotation();
                 Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X > 0 ? 1 : -1;
-                /*Projectile.frameCounter = 5;
-                Projectile.frame = 6;*/
 
                 int num22 = 7;
                 for (int index1 = 0; index1 < num22; ++index1)
@@ -107,22 +90,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
                         Projectile.velocity = Main.npc[ai0].Center - Projectile.Center;
                         Projectile.velocity.Normalize();
                         Projectile.velocity *= 27f;
-                        //Projectile.rotation = Projectile.velocity.ToRotation();
                         Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X > 0 ? 1 : -1;
-                        /*Projectile.frameCounter = 5;
-                        Projectile.frame = 6;*/
                     }
                     else //no target
                     {
                         Projectile.localAI[0] = -1f;
                         Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1000);
                         Projectile.netUpdate = true;
-                        /*if (++Projectile.frameCounter > 5)
-                        {
-                            Projectile.frameCounter = 0;
-                            if (++Projectile.frame > 5)
-                                Projectile.frame = 0;
-                        }*/
                     }
                 }
                 else //regular movement
@@ -130,7 +104,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
                     if (Projectile.ai[0] >= 0 && Main.npc[ai0].CanBeChasedBy()) //has target
                     {
                         Vector2 vel = Main.npc[ai0].Center - Projectile.Center;
-                        //Projectile.rotation = vel.ToRotation();
                         if (vel.X > 0) //projectile is on left side of target
                         {
                             vel.X -= 300;
@@ -182,12 +155,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
                         Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1000);
                         Projectile.netUpdate = true;
                     }
-                    /*if (++Projectile.frameCounter > 5)
-                    {
-                        Projectile.frameCounter = 0;
-                        if (++Projectile.frame > 5)
-                            Projectile.frame = 0;
-                    }*/
                 }
             }
             Projectile.position += Projectile.velocity / 4f;
@@ -213,7 +180,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
             for (int i = 0; i < 20; i++)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.YellowTorch, Scale: Main.rand.NextFloat(1, 2));
         }
-
 
         public override bool PreDraw(ref Color lightColor)
         {

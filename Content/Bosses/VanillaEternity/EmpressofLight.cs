@@ -329,13 +329,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.player[npc.target].Distance(targetPos) > radius)
                 targetPos = Main.player[npc.target].Center + Main.player[npc.target].SafeDirectionTo(targetPos) * radius;
 
-            /*
-            if (AttackTimer < startDelay + 30)
-            {
-                PullNonTargets(npc, targetPos, radius);
-            }
-            */
-
             if (AttackTimer % 90 == 30) //rapid fire sound effect
                 SoundEngine.PlaySound(SoundID.Item164, Main.player[npc.target].Center);
 
@@ -361,18 +354,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 appearVel = -vel;
                         appearVel *= WorldSavingSystem.MasochistModeReal ? 7.5f : 2.5f;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos - appearVel * 60, appearVel, ProjectileID.FairyQueenLance, FargoSoulsUtil.ScaledProjectileDamage(BaseProjDmg(npc), 1.5f), 0f, Main.myPlayer, vel.ToRotation(), ai1);
-
-                        /*
-                        float angleOffset = MathHelper.ToRadians(45);
-                        for (int j = -1; j <= 1; j++)
-                        {
-                            float length = 128f * (j + 2) + radius;
-                            Vector2 newPos = targetPos + length * offsetDirection.RotatedBy(MathHelper.Pi / max / 3 * (2 - j) - increment * 2);
-                            Vector2 newBaseVel = Vector2.Normalize(targetPos - newPos);
-                            Vector2 fancyVel = 2.5f * (j + 2) * newBaseVel.RotatedBy(MathHelper.PiOver2 * j);
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), newPos - fancyVel * 60f, fancyVel, ProjectileID.FairyQueenLance, FargoSoulsUtil.ScaledProjectileDamage(BaseProjDmg(npc), 1.5f), 0f, Main.myPlayer, newBaseVel.ToRotation() + MathHelper.Pi + angleOffset * j, ai1);
-                        }
-                        */
                     }
                 }
             }
@@ -477,7 +458,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 startRotation = Main.rand.NextFloat(MathHelper.TwoPi);
             }
 
-            int waveDelay = /*WorldSavingSystem.MasochistModeReal ? 20 :*/ 30;
+            int waveDelay = 30;
             const int spaceCovered = 800;
             if (++AttackTimer > 0)
             {
@@ -506,7 +487,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SoundEngine.PlaySound(SoundID.Item163, Main.player[npc.target].Center);
                 }
 
-                if (AttackTimer % /*(WorldSavingSystem.MasochistModeReal ? 2 : 3)*/ 3 == 0)
+                if (AttackTimer % 3 == 0)
                 {
                     float ai1 = (float)(AttackTimer % waveDelay) / waveDelay;
                     Vector2 spawnPos = targetPos;

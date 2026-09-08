@@ -87,9 +87,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -16 + scaleCounter);
-
-
-
                     }
                 }
 
@@ -104,16 +101,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             if (Projectile.timeLeft == 2)
             {
-                //SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
-
                 if (FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -14);
 
                 if (!Main.dedServ && Main.LocalPlayer.active)
                     ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-
-
-
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -192,12 +184,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 dustPoint.X -= 23;
                 dustPoint.Y -= 23;
 
-                /*for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(dustPoint, 46, 46, 86, 0f, 0f, 0, new Color(), scaleModifier * 2f);
-                    Main.dust[dust].velocity *= 1.4f * scaleModifier;
-                }*/
-
                 for (int index1 = 0; index1 < 15; ++index1)
                 {
                     int index2 = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), scaleModifier * 2.5f);
@@ -215,13 +201,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
             }
         }
-
-        /*public override void OnHitPlayer(Player target, int damage, bool crit)
-        {
-            target.velocity.X = target.Center.X < Main.npc[(int)Projectile.ai[0]].Center.X ? -15f : 15f;
-            target.velocity.Y = -10f;
-            target.AddBuff(ModContent.BuffType<Lovestruck>(), 120);
-        }*/
 
         public override bool PreDraw(ref Color lightColor)
         {

@@ -359,7 +359,7 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.PirateShip:
                     int[] shipdropstoremove = [ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard, ItemID.Cutlass, ItemID.CoinGun, ItemID.PirateStaff, ItemID.PirateMinecart];
                     npcLoot.RemoveWhere(rule => rule is CommonDrop drop && shipdropstoremove.Contains(drop.itemId));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.CoinRing, ItemID.DiscountCard));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.CoinGun, ItemID.PirateStaff));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateMinecart, 4));
 
@@ -375,7 +375,7 @@ namespace FargowiltasSouls.Core.Globals
                     int[] captaindropstoremove = [ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard, ItemID.Cutlass, ItemID.CoinGun, ItemID.PirateStaff];
                     npcLoot.RemoveWhere(rule => rule is CommonDrop drop && captaindropstoremove.Contains(drop.itemId));
 
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.CoinRing, ItemID.DiscountCard));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard));
                     
                     FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.LuckyCoin, 500));
                     FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.GoldRing, 125));
@@ -385,7 +385,7 @@ namespace FargowiltasSouls.Core.Globals
                     FargoSoulsUtil.NotEModeDrop(npcLoot,  ItemDropRule.Common(ItemID.CoinGun, 1000));
 
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 5));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass)); //todo add new weapons to drop here
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass, ModContent.ItemType<CaptainsHandcannon>(), ModContent.ItemType<PirateCanon>())); //todo add new weapons to drop here
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>()));
                     break;
                 case NPCID.MourningWood:

@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Crystal Spike");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.QueenSlimeMinionBlueSpike];
         }
 

@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Sky Dragon's Fury");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.MonkStaffT3_AltShot];
         }
 

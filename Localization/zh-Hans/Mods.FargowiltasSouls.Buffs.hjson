@@ -523,11 +523,6 @@ SolarFlareBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
 }
 
-CorruptingBuff: {
-	DisplayName: 凋零
-	Description: 你正在凋零
-}
-
 TimeFrozenBuff: {
 	DisplayName: 时间冻结
 	Description: 你停止了时间
@@ -688,13 +683,6 @@ ExpixiveBuff: {
 QuicksandBuff: {
 	// DisplayName: Quicksand
 	// Description: You are sinking
-}
-
-RunicRitualBuff: {
-	// DisplayName: Runic Ritual
-	// Description: You are charging mana
-	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
-	// FailureText: Not enough mana
 }
 
 DragonSupportBuff: {

@@ -48,9 +48,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             }
             PostShadowMasterWorld = true;
         }
-        public override void PostWorldLoad()
+        // Don't remove this
+        /*public override void PostWorldLoad()
         {
-            /*if (PreShadowMasterWorld) // Find a way to check naturally placed chests first
+            if (PreShadowMasterWorld) // Find a way to check naturally placed chests first
             {
                 for (int i = 0; i < Main.maxChests; i++)
                 {
@@ -66,8 +67,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     }
                 }
                 PreShadowMasterWorld = false;
-            }*/
-        }
+            }
+        }*/
         public const string TagString = "FargowiltasSouls_LockedShadowChestSystem_ShadowChests";
         public override void SaveWorldData(TagCompound tag)
         {
@@ -628,18 +629,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                     }
                 }
-                /*if (CurrentAttack == -2)
-                {
-                    npc.frameCounter = 0;
-                    if (CurrentAttackDuration > 0)
-                    {
-                        npc.frame.Y = frameHeight * 17;
-                    }
-                    else
-                    {
-                        npc.frame.Y = frameHeight * 12;
-                    }
-                }*/
                 if (CurrentAttack == ItemID.FlowerofFire)
                 {
                     npc.frameCounter = 0;
@@ -778,6 +767,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         #endregion SafePreAI
         #region Attacks
+        // Don't remove this
         /*public void GroundPound(NPC npc, Player target)
         {
             AttackTimer += (int)Math.Clamp(AttackTimer + AttackCooldown / 30, 1, AttackCooldown);

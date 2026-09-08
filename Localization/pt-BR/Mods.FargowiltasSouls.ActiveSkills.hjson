@@ -35,7 +35,6 @@ DiveEffect: {
 		'''
 		Activate in the air to fastfall
 		Fastfalling onto ground creates a massive flaming eruption
-		Defaults to Double Tap DOWN if no key is bound to skill slot
 		''' */
 }
 
@@ -57,7 +56,6 @@ ParryEffect: {
 		Hold to guard, increasing defense by 20
 		Guard shortly before being hit to parry, nullifying damage taken
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		''' */
 	/* PumpkingCape:
 		'''
@@ -65,14 +63,12 @@ ParryEffect: {
 		Guard shortly before being hit to parry, nullifying damage taken
 		Steals life based on the blocked damage
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		''' */
 	/* SilverDread:
 		'''
 		Hold to guard
 		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		''' */
 	// silver + pumpking is just pumpking
 	/* DreadPumpking:
@@ -81,7 +77,6 @@ ParryEffect: {
 		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
 		Steals life based on the blocked damage
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		''' */
 }
 
@@ -92,7 +87,6 @@ DreadShellEffect: {
 		Hold to prepare the shield, decreasing defense by 20
 		Prepare before being hit to cause a massive counterattack, nullifying damage taken
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		''' */
 }
 
@@ -130,8 +124,8 @@ FusedLensInstall: {
 	// DisplayName: Infuse
 	/* Tooltip:
 		'''
-		Inflicts yourself with Cursed Inferno and Ichor
-		Use again to cleanse Cursed Inferno and Ichor
+		You lose 5 defense and slowly take damage over time
+		Use again to cleanse effect
 		''' */
 }
 
@@ -141,8 +135,19 @@ RemoteLightningEffect: {
 		'''
 		Rain lightning on the cursor, dealing massive damage to enemies and players
 		Taking damage from your lightning supercharges you for 20 seconds
-		While charged, you have increased movement and attack speed and summon 3 probes to fight for you
+		While charged, increased movement and attack speed and you summon 3 probes to fight for you
 		12 second cooldown
+		''' */
+}
+
+InstallLightningEffect: {
+	// DisplayName: Lightning Infuse
+	/* Tooltip:
+		'''
+		Rain lightning on the cursor, dealing massive damage to enemies
+		Getting hit by your lightning infuses you for 10 seconds
+		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
+		6 second cooldown
 		''' */
 }
 

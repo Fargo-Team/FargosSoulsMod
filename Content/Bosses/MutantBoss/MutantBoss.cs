@@ -125,11 +125,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             NPC.width = 120;//34;
             NPC.height = 120;//50;
-            /*if (Main.getGoodWorld)
-            {
-                NPC.width = Player.defaultWidth;
-                NPC.height = Player.defaultHeight;
-            }*/
             NPC.damage = 400;
             NPC.defense = 200;
             NPC.value = Item.buyPrice(15);
@@ -151,7 +146,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.defense *= 10;
             }
 
-
             if (FargoSoulsUtil.AprilFools)
                 NPC.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.MutantBoss_April.DisplayName");
         }
@@ -160,19 +154,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             NPC.damage = (int)Math.Round(NPC.damage * 0.5);
             NPC.lifeMax = (int)Math.Round(NPC.lifeMax * 0.5 * balance);
-        }
-        public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers)
-        {
-            //modifiers.FinalDamage *= 0.65f;
-        }
-        public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
-        {
-            //modifiers.FinalDamage *= 0.65f;
-        }
-        public override void UpdateLifeRegen(ref int damage)
-        {
-            //damage /= 3;
-            base.UpdateLifeRegen(ref damage);
         }
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
@@ -566,8 +547,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (useRandomizer)
                         NPC.ai[2] = Main.rand.Next(args);
 
-                    //Main.NewText(useRandomizer ? "(Starting with random)" : "(Starting with regular next attack)");
-
                     while (recentAttacks.Count > 0)
                     {
                         bool foundAttackToUse = false;
@@ -590,11 +569,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                         //Main.NewText("REDUCE");
                     }
-
-                    /*text = "";
-                    foreach (float f in recentAttacks)
-                        text += f.ToString() + " ";
-                    Main.NewText($"recent: {text}");*/
                 }
             }
 
@@ -616,11 +590,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             endTimeVariance = WorldSavingSystem.MasochistModeReal ? Main.rand.NextFloat(-0.5f, 1f) : 0;
-
-            /*text = "";
-            foreach (float f in attackHistory)
-                text += f.ToString() + " ";
-            Main.NewText($"after: {text}");*/
 
             //NPC.ai[2] = 32; // debug. set this to force an attack to repeat.
         }
@@ -665,14 +634,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (FargoSoulsUtil.HostCheck) //only run for host in mp, will sync to others
                 {
                     var attacks = GetAttacks();
-
-                    /*
-                    string text = "";
-                    foreach (var attack in attacks)
-                        text += attack + " ";
-                    Main.NewText(text);
-                    */
-
                     AttackChoice = (int)Main.rand.NextFromCollection(attacks);
                     P1AvailableAttacks.Remove((P1Attacks)AttackChoice);
                     NPC.localAI[2] = 0f;
@@ -896,12 +857,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Color color = Color.Cyan;
                 FargoSoulsUtil.PrintText(text, color);
                 CombatText.NewText(NPC.Hitbox, color, text, true);
-                /*
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                    Main.NewText(text, Color.LimeGreen);
-                else if (Main.netMode == NetmodeID.Server)
-                    ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(text), Color.LimeGreen);
-                */
             }
         }
         const int ObnoxiousQuoteCount = 71;
@@ -1656,66 +1611,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.localAI[0] = 0;
                 NPC.localAI[1] = 0;
                 NPC.localAI[2] = 0;
-                //NPC.TargetClosest();
                 NPC.netUpdate = true;
 
                 attackHistory.Enqueue(AttackChoice);
             }
         }
-
-        /*
-        void ApproachForNextAttackP2()
-        {
-            if (!AliveCheck(player))
-                return;
-            Vector2 targetPos = player.Center + player.SafeDirectionTo(NPC.Center) * 300;
-            if (NPC.Distance(targetPos) > 50 && ++NPC.ai[2] < 180)
-            {
-                Movement(targetPos, 0.8f);
-            }
-            else
-            {
-                NPC.netUpdate = true;
-                AttackChoice++;
-                NPC.ai[1] = 0;
-                NPC.ai[2] = player.SafeDirectionTo(NPC.Center).ToRotation();
-                NPC.ai[3] = (float)Math.PI / 10f;
-                NPC.localAI[0] = 0;
-                SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-                if (player.Center.X < NPC.Center.X)
-                    NPC.ai[3] *= -1;
-            }
-        }
-        */
-        /*
-        void VoidRaysP2()
-        {
-            NPC.velocity = Vector2.Zero;
-            if (--NPC.ai[1] < 0)
-            {
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(2, 0).RotatedBy(NPC.ai[2]), ModContent.ProjectileType<MutantMark1>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                NPC.ai[1] = 3;
-                NPC.ai[2] += NPC.ai[3];
-
-                if (NPC.localAI[0]++ == 20 || NPC.localAI[0] == 40)
-                {
-                    NPC.netUpdate = true;
-                    NPC.ai[2] -= NPC.ai[3] / (WorldSavingSystem.MasochistModeReal ? 3 : 2);
-
-                    if (NPC.localAI[0] == 21 && endTimeVariance > 0.33f //sometimes skip to end
-                    || NPC.localAI[0] == 41 && endTimeVariance < -0.33f)
-                        NPC.localAI[0] = 60;
-
-                    EdgyBossText(GFBQuote(6));
-                }
-                else if (NPC.localAI[0] >= 60)
-                {
-                    ChooseNextAttack(13, 19, 21, 24, 39, 41, 42, 16);
-                }
-            }
-        }
-        */
 
         void PrepareSpearDashPredictiveP2()
         {
@@ -1724,7 +1624,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!AliveCheck(player))
                     return;
                 NPC.ai[3] = 1;
-                //NPC.velocity = NPC.DirectionFrom(player.Center) * NPC.velocity.Length();
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearSpin>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 180); // + 60);
@@ -1742,7 +1641,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 AttackChoice++;
                 NPC.ai[1] = 0;
                 NPC.ai[3] = 0;
-                //NPC.TargetClosest();
             }
 
             Vector2 targetPos = player.Center;
@@ -2056,53 +1954,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 EdgyBossText(GFBQuote(13));
             }
 
-            /*if (NPC.Distance(player.Center) < 200)
-            {
-                Movement(NPC.Center + 200 * NPC.DirectionFrom(player.Center), 0.9f);
-            }
-            else
-            {*/
             Vector2 targetPos = new(NPC.ai[2], NPC.ai[3]);
             targetPos += NPC.DirectionFrom(targetPos).RotatedBy(MathHelper.ToRadians(-5)) * 450f;
             if (NPC.Distance(targetPos) > 50)
                 Movement(targetPos, 0.25f);
-            //}
 
             if (++NPC.ai[1] > 450)
             {
                 ChooseNextAttack(11, 13, 16, 21, 26, 28, 29, 33, 35, 37, 41, 44, 45);
             }
-
-            /*if (Math.Abs(targetPos.X - player.Center.X) < 150) //avoid crossing up player
-            {
-                targetPos.X = player.Center.X + 150 * Math.Sign(targetPos.X - player.Center.X);
-                Movement(targetPos, 0.3f);
-            }
-            if (NPC.Distance(targetPos) > 50)
-            {
-                Movement(targetPos, 0.5f);
-            }
-
-            if (--NPC.ai[1] < 0)
-            {
-                NPC.ai[1] = 60;
-                if (++NPC.ai[2] > (WorldSavingSystem.MasochistMode ? 3 : 1))
-                {
-                    //float[] options = { 13, 19, 21, 24, 26, 33, 40 }; AttackChoice = options[Main.rand.Next(options.Length)];
-                    AttackChoice++;
-                    NPC.ai[2] = 0;
-                    NPC.TargetClosest();
-                }
-                else
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        for (int i = 0; i < 8; i++)
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.UnitX.RotatedBy(Math.PI / 4 * i) * 10f, ModContent.ProjectileType<MutantScythe1>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer, NPC.whoAmI);
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
-                }
-                NPC.netUpdate = true;
-                break;
-            }*/
         }
 
         void PrepareSpearDashDirectP2()
@@ -2132,7 +1992,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 AttackChoice++;
                 NPC.ai[1] = 0;
                 NPC.ai[3] = 0;
-                //NPC.TargetClosest();
             }
 
             Vector2 targetPos = player.Center;
@@ -2674,84 +2533,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (!AliveCheck(player))
                 return;
             ChooseNextAttack(13, 19, 21, 24, 33, 33, 33, 39, 41, 44);
-            /*
-            Vector2 targetPos = player.Center;
-            targetPos.X += 400 * (NPC.Center.X < targetPos.X ? -1 : 1);
-            targetPos.Y += 400;
-            Movement(targetPos, 1.2f);
-
-            //dive here
-            if (++NPC.ai[1] > 60)
-            {
-                NPC.velocity.X = 30f * (NPC.position.X < player.position.X ? 1 : -1);
-                if (NPC.velocity.Y > 0)
-                    NPC.velocity.Y *= -1;
-                NPC.velocity.Y *= 0.3f;
-                AttackChoice++;
-                NPC.ai[1] = 0;
-                NPC.netUpdate = true;
-            }
-            */
         }
         void TrueEyeDive()
         {
             ChooseNextAttack(13, 19, 21, 24, 33, 33, 33, 39, 41, 44);
-            /*
-            if (NPC.ai[3] == 0)
-                NPC.ai[3] = Math.Sign(NPC.Center.X - player.Center.X);
-
-            if (NPC.ai[2] > 3)
-            {
-                Vector2 targetPos = player.Center;
-                targetPos.X += NPC.Center.X < player.Center.X ? -500 : 500;
-                if (NPC.Distance(targetPos) > 50)
-                    Movement(targetPos, 0.3f);
-            }
-            else
-            {
-                NPC.velocity *= 0.99f;
-            }
-
-            if (--NPC.ai[1] < 0)
-            {
-                NPC.ai[1] = 15;
-                int maxEyeThreshold = WorldSavingSystem.MasochistModeReal ? 6 : 3;
-                int endlag = WorldSavingSystem.MasochistModeReal ? 3 : 5;
-                if (++NPC.ai[2] > maxEyeThreshold + endlag)
-                {
-                    ChooseNextAttack(13, 19, 21, 24, 33, 33, 33, 39, 41, 44);
-                }
-                else if (NPC.ai[2] <= maxEyeThreshold)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        int type;
-                        float ratio = NPC.ai[2] / maxEyeThreshold * 3;
-                        if (ratio <= 1f)
-                            type = ModContent.ProjectileType<MutantTrueEyeL>();
-                        else if (ratio <= 2f)
-                            type = ModContent.ProjectileType<MutantTrueEyeS>();
-                        else
-                            type = ModContent.ProjectileType<MutantTrueEyeR>();
-
-                        int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, type, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer, NPC.target);
-                        if (p != Main.maxProjectiles) //inform them which side attack began on
-                        {
-                            Main.projectile[p].localAI[1] = NPC.ai[3]; //this is ok, they sync this
-                            Main.projectile[p].netUpdate = true;
-                        }
-                    }
-                    SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
-                    for (int i = 0; i < 30; i++)
-                    {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.IceTorch, 0f, 0f, 0, default, 3f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].velocity *= 12f;
-                    }
-                }
-            }
-            */
         }
         void PrepareNuke()
         {
@@ -3070,20 +2855,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                             Slime(pos, 0f, yDir * 20f);
                         }
                     }
-
-                    /*
-                     *                     basePos -= xDir * 1200;
-                    float yOffset = -1300;
-                    for (int i = 0; i < 2400; i += spacing)
-                    {
-                        float rightOffset = NPC.localAI[0] + safeRange + i;
-                        if (basePos.X + rightOffset < NPC.Center.X + 1200)
-                            
-                        float leftOffset = NPC.localAI[0] - safeRange - i;
-                        if (basePos.X + leftOffset > NPC.Center.X - 1200)
-                            Slime(basePos + xDir * leftOffset, yOffset, yDir * 20f);
-                    }
-                    */
                 }
             }
 
@@ -3647,15 +3418,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > maxFailSafeWaitTime || (NPC.Distance(targetPos) < 200 && NPC.ai[1] > timeToWait))
             {
-                /*EModeGlobalNPC.PrintAI(npc);
-                string output = "";
-                foreach (float attack in attackHistory)
-                    output += attack.ToString() + " ";
-                Main.NewText(output);*/
-
                 NPC.velocity *= WorldSavingSystem.MasochistModeReal ? 0.25f : 0.75f;
 
-                //NPC.TargetClosest();
                 AttackChoice = NPC.ai[2];
                 NPC.ai[1] = 0;
                 NPC.ai[2] = 0;
@@ -3927,16 +3691,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 EdgyBossText(GFBQuote(31));
             }
 
-            /*
-            //if targets are all dead, will despawn much more aggressively to reduce respawn cheese
-            if (NPC.localAI[2] > 30)
-            {
-                NPC.localAI[2] += 1; //after 30 ticks of no target, despawn can't be stopped
-                if (NPC.localAI[2] > 120)
-                    AliveCheck(player, true);
-                return;
-            }
-            */
             if (!AliveCheck(player))
                 return;
 
@@ -4116,10 +3870,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.netUpdate = true;
                 if (FargoSoulsUtil.HostCheck) //shoot death anim mega ray
                 {
-                    int damage = WorldSavingSystem.MasochistModeReal ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.5f) : 0;
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.UnitY * -1,
                         ModContent.ProjectileType<MutantGiantDeathray2>(),
-                        damage, 0f, Main.myPlayer, 1, NPC.whoAmI);
+                        0, 0f, Main.myPlayer, 1, NPC.whoAmI);
                 }
                 EdgyBossText(GFBQuote(32));
             }
@@ -4139,12 +3892,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void DyingAnimationAndHandling()
         {
-            /*if (WorldSavingSystem.MasochistModeReal)
-            {
-                if (!AliveCheck(player))
-                    return;
-                i'm not THAT fucked up
-            }*/
             NPC.velocity = Vector2.Zero;
             MutantDust.ExplosionDust(10, NPC.position, NPC.width, NPC.height, 2.5f);
 
@@ -4421,11 +4168,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 sb.Draw(star, drawPos, new Rectangle?(rect), color * opacity, rotation, origin, glareScale, SpriteEffects.None, 0);
                 sb.Draw(star, drawPos, new Rectangle?(rect), Color.White * opacity * 0.75f, rotation, origin, glareScale, SpriteEffects.None, 0);
-                /*DrawData starDraw = new DrawData(star, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rect), Color.White * opacity, rotation, origin, sansScale, SpriteEffects.None, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.LimeGreen * opacity).UseSecondaryColor(color * opacity);
-                GameShaders.Misc["LCWingShader"].Apply(starDraw);
-                starDraw.Draw(spriteBatch);*/
-
                 sb.ResetToDefault();
             }
             #endregion
@@ -4472,8 +4214,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-            //spriteBatch.Draw(FargosTextureRegistry.SoftEdgeRing.Value, position, null, outerColor * 0.7f, 0f, FargosTextureRegistry.SoftEdgeRing.Value.Size() * 0.5f, 9.2f * auraScale, SpriteEffects.None, 0f);
         }
         public static void ArenaAura(Vector2 center, float distance, bool reverse = false, int dustid = -1, Color color = default, params int[] buffs)
         {

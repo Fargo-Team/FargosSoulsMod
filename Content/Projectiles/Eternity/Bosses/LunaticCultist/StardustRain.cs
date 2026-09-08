@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Invader");
             Main.projFrames[Projectile.type] = 4;
         }
 

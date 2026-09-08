@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Spike Ball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

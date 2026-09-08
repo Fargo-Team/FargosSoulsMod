@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
@@ -26,6 +27,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -176,13 +178,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 return attacks;
             }
         }
-        /*
-        public List<States> ChargeAttacks =>
-        [
-            States.Charge,
-            States.PixieCharge
-        ];
-        */
         public List<States> ChargeAttacks
         {
             get
@@ -207,7 +202,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         #region Standard
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lifelight");
             Main.npcFrameCount[NPC.type] = 6;
             NPCID.Sets.TrailCacheLength[NPC.type] = 40;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
@@ -317,6 +311,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         #region AI
         public override void AI()
         {
+            EModeGlobalNPC.lifeLightBoss = NPC.whoAmI;
+            CheckSky();
 
             //Defaults
             Player Player = Main.player[NPC.target];
@@ -1059,16 +1055,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 }
                 float expandlerp = AI_Timer / ExpandTime;
                 RuneDistance = MathHelper.SmoothStep(DefaultRuneDistance, 1000, MathF.Pow(expandlerp, 2));
-                /*
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    RuneDistance = Math.Min((float)(100 + Math.Pow(AI_Timer / 5, 2)), 1200);
-                }
-                else
-                {
-                    RuneDistance = (float)(100 + Math.Pow(AI_Timer / 5, 2));
-                }
-                */
                 RPS += 0.0005f;
             }
             if (!PhaseOne) // p2 shots
@@ -1114,16 +1100,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 HitPlayer = false; //stop dealing contact damage (anti-cheese)
                 RuneDistance = MathHelper.SmoothStep(1000, DefaultRuneDistance, (AI_Timer - ExpandTime - AttackDuration) / ExpandTime);
-                /*
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    RuneDistance = Math.Min((float)(DefaultRuneDistance + Math.Pow((ExpandTime - (AI_Timer - ExpandTime - AttackDuration)) / 5, 2)), 1200);
-                }
-                else
-                {
-                    RuneDistance = (float)(DefaultRuneDistance + Math.Pow((ExpandTime - (AI_Timer - ExpandTime - AttackDuration)) / 5, 2));
-                }
-                */
                 RPS -= 0.0005f;
             }
             if (AI_Timer >= ExpandTime + AttackDuration + ExpandTime)
@@ -1262,12 +1238,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), runePos, Vector2.Zero, ModContent.ProjectileType<LifeRuneExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, NPC.whoAmI, i, ai2: explosionTime);
                 }
             }
-            /*
-            if (AI_Timer == startup + explosionTime) // explosion
-            {
-
-            }
-            */
             if (AI_Timer >= startup + explosionTime)
                 DrawRunes = true;
             if (AI_Timer > startup + explosionTime + 10)
@@ -1321,13 +1291,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -offset1, ModContent.ProjectileType<LifelightLifeblade>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 0, ai1: NPC.target);
                 }
-                /*
-                if (WorldSavingSystem.EternityMode && !PhaseOne && AI_Timer >= 70 * 4) // chance to interrupt in emode
-                {
-                    if (Main.rand.NextBool(4))
-                        AI_Timer = endTime + 1;
-                }
-                */
             }
             float extraTime = PhaseOne || !WorldSavingSystem.EternityMode ? 100 : -20;
             if (AI_Timer > endTime + extraTime)
@@ -1793,16 +1756,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
 
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), TpPos, Vector2.Zero, ModContent.ProjectileType<LifeTpTelegraph>(), 0, 0f, Main.myPlayer, -tpTelegraph, NPC.whoAmI);
-                /*
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    //below wall telegraph
-                    for (int i = 0; i < 60; i++)
-                    {
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), new Vector2(LockVector2.X - 1500, LockVector2.Y + 400 + 500 + 60 * i), Vector2.Zero, ModContent.ProjectileType<BloomLine>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0, 0);
-                    }
-                }
-                */
             }
             if (AI_Timer < StartTime - 15 && PlungeCount <= 0)
                 NPC.velocity *= 0.95f;
@@ -1828,23 +1781,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 NPC.velocity.Y = chargeSpeed2;
                 NPC.netUpdate = true;
                 //below wall
-                /*
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        for (int i = 0; i < 120; i++)
-                        {
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), new Vector2(LockVector2.X - 1200, LockVector2.Y + 600 + 500 + 30 * i), new Vector2(60, 0), ModContent.ProjectileType<LifeProjLarge>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
-                        }
-                        for (int i = 0; i < 120; i++)
-                        {
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), new Vector2(LockVector2.X + 1200, LockVector2.Y + 600 + 500 + 30 * i), new Vector2(-60, 0), ModContent.ProjectileType<LifeProjLarge>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
-                        }
-                    }
-                }
-                */
-
                 if (FargoSoulsUtil.HostCheck && WorldSavingSystem.EternityMode)
                 {
                     Vector2 shootdown = new(0f, 10f);
@@ -2221,24 +2157,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             }
             int endTime = 430;
 
-            /*
-            if (AI_Timer > 300f && AI_Timer < endTime)
-            {
-                if (BurpTimer > 15f)
-                {
-                    SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact, NPC.Center);
-                    BurpTimer = 0f;
-                }
-                BurpTimer += 1f;
-            }
-
-            if (!WorldSavingSystem.MasochistModeReal && AI_Timer < 120)
-            {
-                SlurpTimer -= 0.5f;
-                BurpTimer -= 0.5f;
-            }
-            */
-
             if (AI_Timer >= endTime)
             {
                 StateReset();
@@ -2479,14 +2397,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                                         float totalLength = LifeRunespearHitbox.Length;
                                         float spearRunes = RuneCount;// - 2;
                                         Vector2 spearPos = spearHilt + spearDirection * (totalLength / spearRunes) * i;
-                                        /*
-                                        if (i < 2)
-                                        {
-                                            float dir = i == 0 ? 1 : -1;
-                                            spearPos = spearHilt + spearDirection * (totalLength / spearRunes) * (spearRunes + 0.2f) + spearDirection.RotatedBy(MathHelper.PiOver2 * dir) * 14;
-                                        }
-                                        */
-
                                         return spearPos;
                                     }
                                 default:
@@ -2895,6 +2805,13 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             obj.Y = vector.Y;
             obj.Z = vector.Z;
             return obj;
+        }
+
+        private void CheckSky()
+        {
+            string name = "FargowiltasSouls:LifelightSky";
+            if (!SkyManager.Instance[name].IsActive())
+                SkyManager.Instance.Activate(name);
         }
         #endregion
     }

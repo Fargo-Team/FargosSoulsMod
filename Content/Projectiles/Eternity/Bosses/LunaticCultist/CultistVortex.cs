@@ -16,11 +16,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         int p;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Vortex");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;

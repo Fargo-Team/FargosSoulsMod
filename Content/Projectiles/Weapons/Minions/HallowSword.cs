@@ -210,12 +210,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public void Movement(Vector2 loc, Vector2 pos, float spd = 0.1f)
         {
-            /*float speed = MathHelper.Lerp(0.5f, 2f, MathHelper.Lerp(0, 1, Math.Min(Projectile.Distance(loc), 100f) / 100f));
-            float accel = 0.7f * speed;
-            float decel = 1.2f * speed;
-            float resistance = Projectile.velocity.Length() * accel / (20f * speed);
-            Projectile.velocity = FargoSoulsUtil.SmartAccel(pos, loc, Projectile.velocity, accel - resistance, decel + resistance);*/
-
             Vector2 vel = loc - pos;
             if (Vector2.Distance(loc, pos) < 1f)
                 Projectile.velocity *= 0.25f;

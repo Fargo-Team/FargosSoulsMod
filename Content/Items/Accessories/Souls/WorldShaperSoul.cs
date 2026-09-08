@@ -107,12 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.JimsDroneVisor)
             .AddRecipeGroup("FargowiltasSouls:AnyDrax")
             .AddIngredient(ItemID.DrillContainmentUnit)
-            //.AddRecipeGroup("FargowiltasSouls:AnyShellphone")
-            //.AddIngredient(ItemID.ShroomiteDiggingClaw)
-
             .AddTile<LuminiteOmniforgeTile>()
-
-
             .Register();
         }
     }
@@ -125,12 +120,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             if (player.whoAmI != Main.myPlayer)
                 return;
             player.FargoSouls().BuilderMode = true;
-            //if (Main.netMode == NetmodeID.MultiplayerClient) NetMessage.SendData(MessageID.SyncPlayer, number: Player.whoAmI);
-
-            /*for (int i = 0; i < TileLoader.TileCount; i++)
-            {
-                player.adjTile[i] = true;
-            }*/
 
             //toolbox
             if (player.HeldItem.createWall == 0) //tiles

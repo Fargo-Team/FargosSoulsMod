@@ -715,28 +715,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 return false;
 
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = drawColor;
             color26 = NPC.IsABestiaryIconDummy ? Color.White : NPC.GetAlpha(color26);
 
-            SpriteEffects effects = SpriteEffects.None; /*NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            for (int i = 0; i < NPCID.Sets.TrailCacheLength[NPC.type]; i++)
-            {
-                Color color27 = color26 * 0.5f;
-                color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
-                Vector2 value4 = NPC.oldPos[i];
-                float num165 = NPC.rotation; //NPC.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
-            }*/
-
+            SpriteEffects effects = SpriteEffects.None;
             Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
-
-            //spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
 
             int currentFrame = NPC.frame.Y / (texture2D13.Height / Main.npcFrameCount[NPC.type]);
             Texture2D wing = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Life/LifeChampion_Wings", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;

@@ -165,8 +165,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             void Vineburst()
             {
-                SoundEngine.PlaySound(VineGrowth with { Volume = 3 }, npc.Center);
-                int areas = WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                SoundEngine.PlaySound(SoundID.Item5, npc.Center);
+                int areas = WorldSavingSystem.MasochistModeReal ? 4 : 3;
                 if (FargoSoulsUtil.HostCheck)
                 {
                     for (int i = 0; i < areas; i++)
@@ -486,6 +486,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             //SoundEngine.PlaySound(SoundID.Roar, npc.Center);
 
                             int areas = 3;
+                            SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 for (int i = 0; i < areas; i++)

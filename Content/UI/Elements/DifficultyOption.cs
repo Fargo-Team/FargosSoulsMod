@@ -49,7 +49,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                 scale = 1.2f;
 
             PreDraw(spriteBatch, position, scale);
-            //base.DrawSelf(spriteBatch);
             PostDraw(spriteBatch, position, scale);
 
 
@@ -70,14 +69,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                     text += "\n" + TooltipText();
 
                     UICommon.TooltipMouseText(text);
-                    //Main.instance.MouseText(text, 0, 0);
-                    /*
-                    Utils.DrawBorderString(
-                        spriteBatch,
-                        text,
-                        textPosition,
-                        Color.White);
-                    */
                 }
             }
 

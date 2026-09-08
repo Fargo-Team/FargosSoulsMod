@@ -11,15 +11,12 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
-
     public class LifeRuneRetractHitbox : ModProjectile, IPixelatedPrimitiveRenderer
     {
-
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Life Rune");
             ProjectileID.Sets.TrailingMode[Type] = 1;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
         }
@@ -55,17 +52,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             int i = (int)Projectile.ai[1];
             if (i % 3 == 0) //cyan
             {
-                //Dust.NewDust(Projectile.Center, 0, 0, DustID.UltraBrightTorch);
                 return Color.Cyan;
             }
             else if (i % 3 == 1) //yellow
             {
-                //Dust.NewDust(Projectile.Center, 0, 0, DustID.YellowTorch);
                 return Color.Goldenrod;
             }
             else //pink
             {
-                //Dust.NewDust(Projectile.Center, 0, 0, DustID.PinkTorch);
                 return Color.DeepPink;
             }
         }
@@ -84,7 +78,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             int i = (int)Projectile.ai[1];
 
             float runeRot = (float)(BodyRotation + Math.PI * 2 / RuneCount * i);
-            //Vector2 runePos = lifelight.Center + runeRot.ToRotationVector2() * RuneDistance;
             Projectile.rotation = runeRot + MathHelper.PiOver2;
             Projectile.Center = lifelight.As<Lifelight>().CustomRunePositions[i];
 
@@ -100,29 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         const string PartsPath = "FargowiltasSouls/Assets/ExtraTextures/LifelightParts/";
         public override bool PreDraw(ref Color lightColor)
         {
-            /*
-            int i = (int)Projectile.ai[1];
-            Texture2D RuneTexture = ModContent.Request<Texture2D>(PartsPath + $"Rune{i + 1}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-
-            //rune glow
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 1f;
-                Color glowColor;
-
-                if (i % 3 == 0) //cyan
-                    glowColor = new Color(0f, 1f, 1f, 0f) * 0.7f;
-                else if (i % 3 == 1) //yellow
-                    glowColor = new Color(1f, 1f, 0f, 0f) * 0.7f;
-                else //pink
-                    glowColor = new Color(1, 192 / 255f, 203 / 255f, 0f) * 0.7f;
-
-                Main.EntitySpriteDraw(RuneTexture, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, RuneTexture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0f);
-            }
-            Main.EntitySpriteDraw(origin: new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), texture: RuneTexture, position: Projectile.Center - Main.screenPosition, sourceRectangle: null, color: Color.White, rotation: Projectile.rotation, scale: Projectile.scale, effects: SpriteEffects.None);
-            */
             return false;
-
         }
 
         public float WidthFunction(float completionRatio)

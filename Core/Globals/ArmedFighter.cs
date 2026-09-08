@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Core.Globals
         /// <param name="upShoulder"></param> whether this enemy is currently on a frame where it's arms are displaced 2 pixels higher
         /// <param name="swordColor"></param>
         /// <param name="telegraphColor"></param>
-        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null)
+        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null, Rectangle? swordRect = null)
         {
             swordColor ??= drawColor;
             telegraphColor ??= Color.White;
@@ -149,7 +149,10 @@ namespace FargowiltasSouls.Core.Globals
             if (flipSword) swordRot += swordAngle * 2;
             if (npc.spriteDirection == 1) swordRot = MirrorAngle(swordRot);
             bool flipOrig = npc.spriteDirection == -1 == flipSword;
+            Rectangle? swRect = (swordRect != null ? swordRect : null);
             Vector2 sworigin = new Vector2(flipOrig ? sword.Size().X - swordOrigin.X : swordOrigin.X, swordOrigin.Y);
+            if (swRect != null)
+                sworigin = new Vector2(flipOrig ? (int)swordRect?.Size().X - swordOrigin.X : swordOrigin.X, swordOrigin.Y);
 
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             SpriteEffects swordEffects = effects;
@@ -157,13 +160,13 @@ namespace FargowiltasSouls.Core.Globals
             else if (flipSword) swordEffects = SpriteEffects.None;
             //if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
 
-            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, swordColor.Value, npc.rotation + armrot + swordRot , sworigin, npc.scale, swordEffects, 1);
+            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, swordColor.Value, npc.rotation + armrot + swordRot , sworigin, npc.scale, swordEffects, 1);
             if (whiteTelegraph > 0)
             {
                 spriteBatch.PrepareForShaders();
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
                 shader.Apply();
-                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
+                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
                 spriteBatch.ResetToDefault();
             }
 
@@ -226,7 +229,7 @@ namespace FargowiltasSouls.Core.Globals
             Vector2 neworigin = origin;
             if (source != null && effects == SpriteEffects.FlipHorizontally) neworigin.X = source.Value.Width - origin.X;
             else if (effects == SpriteEffects.FlipHorizontally) neworigin.X = texture.Width() - origin.X;
-            spriteBatch.Draw(texture.Value, armPos - Main.screenPosition, source, drawColor, npc.rotation + armrot, neworigin, scale, effects, 1);
+            spriteBatch.Draw(texture.Value, armPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, source, drawColor, npc.rotation + armrot, neworigin, scale, effects, 1);
         }
         /// <summary>
         /// spawns a SwordHitbox projectile to deal damage for this npc swinging its sword

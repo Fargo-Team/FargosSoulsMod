@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fish Nuke");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 30;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -75,22 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (++Projectile.localAI[0] >= 24f)
             {
                 Projectile.localAI[0] = 0f;
-                /*for (int index1 = 0; index1 < 36; ++index1)
-                {
-                    Vector2 vector2 = (Vector2.UnitX * -8f + -Vector2.UnitY.RotatedBy(index1 * 3.14159274101257 / 36 * 2, new Vector2()) * new Vector2(2f, 4f)).RotatedBy(Projectile.rotation - (float)Math.PI / 2, new Vector2());
-                    int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.IceTorch, 0.0f, 0.0f, 0, new Color(), 1f);
-                    Main.dust[index2].scale = 2f;
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].position = Projectile.Center + vector2 * 6f;
-                    Main.dust[index2].velocity = Projectile.velocity * 0.0f
-                }*/
             }
-
-            /*Vector2 vector21 = Vector2.UnitY.RotatedBy(Projectile.rotation, new Vector2()) * 8f * 2;
-            int index21 = Dust.NewDust(Projectile.Center, 0, 0, DustID.Torch, 0.0f, 0.0f, 0, new Color(), 1f);
-            Main.dust[index21].position = Projectile.Center + vector21;
-            Main.dust[index21].scale = 1.5f;
-            Main.dust[index21].noGravity = true;*/
         }
 
         public override void OnKill(int timeLeft)
@@ -145,16 +129,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            /*for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 5)
-            {
-                Color color27 = Color.Cyan;
-                color27.A = 0;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
-            }*/
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;

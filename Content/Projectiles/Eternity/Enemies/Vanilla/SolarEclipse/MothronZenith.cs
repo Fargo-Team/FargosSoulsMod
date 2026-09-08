@@ -33,8 +33,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEcl
             Projectile.scale = 1f;
 
             Projectile.hide = true;
-
-            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()
@@ -174,13 +172,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEcl
 
         private void MakeDust(Vector2 vel)
         {
-            /*for (int i = 0; i < 10; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemDiamond, 0f, 0f, 0, SwordColor, 2.5f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity -= vel;
-            }*/
-
             for (int i = 0; i < Main.rand.Next(1, 4); i++)
             {
                 Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.FireworksRGB, null, 100, Color.Lerp(SwordColor, Color.White, Main.rand.NextFloat() * 0.3f));
@@ -213,7 +204,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEcl
                 Color color27 = color26 * 0.5f;
                 float fade = (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
                 color27 *= fade * fade;
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
+                int max0 = (int)i - 1;
                 if (max0 < 0)
                     continue;
                 float num165 = Projectile.oldRot[max0] + rotationOffset;
@@ -222,7 +213,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEcl
                 Main.EntitySpriteDraw(texture2D13, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            //float scale = Projectile.scale * (Main.mouseTextColor / 200f - 0.35f) * 0.3f + 1f;
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation + rotationOffset, origin2, Projectile.scale * 1.2f, effects, 0);
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation + rotationOffset, origin2, Projectile.scale, effects, 0);

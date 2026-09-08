@@ -73,26 +73,5 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
             return false;
         }
-        /*public override void PostDraw(Color lightColor)
-        {
-            if (Projectile.frame != 2) //hide during the frame when it's behind the sprite
-            {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-                Texture2D star = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Effects/LifeStar", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Rectangle rect = new Rectangle(0, 0, star.Width, star.Height);
-                float scale = 0.25f * Main.rand.NextFloat(0.5f, 1.25f);
-                Vector2 origin = new Vector2((star.Width / 2) + scale, (star.Height / 2) + scale);
-
-                Main.spriteBatch.Draw(star, Projectile.Center - Main.screenPosition, new Rectangle?(rect), Color.HotPink, 0, origin, scale, SpriteEffects.None, 0);
-                DrawData starDraw = new DrawData(star, Projectile.Center - Main.screenPosition, new Rectangle?(rect), Color.HotPink, 0, origin, scale, SpriteEffects.None, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.HotPink).UseSecondaryColor(Color.HotPink);
-                GameShaders.Misc["LCWingShader"].Apply(new DrawData?());
-                starDraw.Draw(Main.spriteBatch);
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            }
-
-        }*/
     }
 }

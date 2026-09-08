@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 
@@ -57,7 +56,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             if (Projectile.localAI[0] == 0f)
             {
-                //SoundEngine.PlaySound(new SoundStyle("Terraria/Assets/Sounds/Zombie_104") with { Volume = 0.75f, Pitch = 0 }, Projectile.Center);
                 SoundEngine.PlaySound(SoundID.Item157, Projectile.Center);
             }
             float num801 = 0.2f;
@@ -101,29 +99,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Vector2 vector80 = new((float)Math.Cos(num810) * num811, (float)Math.Sin(num810) * num811);
                 int num812 = Dust.NewDust(vector79, 0, 0, DustID.Vortex, vector80.X, vector80.Y);
                 Main.dust[num812].noGravity = true;
-                //Main.dust[num812].scale = 1.7f;
                 num3 = num809;
             }
-            /*if (Main.rand.NextBool(5))
-            {
-                Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.Vortex, 0f, 0f, 100, default, 1.5f);
-                Dust dust = Main.dust[num813];
-                dust.velocity *= 0.5f;
-                Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
-            }*/
+            
             DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
             Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], Projectile.width * Projectile.scale, DelegateMethods.CastLight);
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            //target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
-        }
-
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            //modifiers.SetCrit();
         }
     }
 }

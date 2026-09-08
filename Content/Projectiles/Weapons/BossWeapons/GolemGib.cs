@@ -103,11 +103,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
         }
 
-        /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.immune[Projectile.owner] = 6;
-        }*/
-
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             width = 16;

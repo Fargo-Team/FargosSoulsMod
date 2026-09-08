@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Dungeon Guardian Prime");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.SkeletronPrime];
         }
 

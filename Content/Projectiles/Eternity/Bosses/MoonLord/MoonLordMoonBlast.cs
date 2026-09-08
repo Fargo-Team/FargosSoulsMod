@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Moon Blast");
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 11));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-
         }
 
         public override void SetDefaults()
@@ -47,8 +46,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             }
 
             fargoPlayer.DevianttHeartItem = Item;
-            //player.AddEffect<DevianttHearts>(Item);
-
             player.AddEffect<MasoGrazeRing>(Item);
             if (fargoPlayer.Graze && player.whoAmI == Main.myPlayer && player.HasEffect<MasoGrazeRing>() && player.ownedProjectileCounts[ModContent.ProjectileType<GrazeRing>()] < 1)
                 Projectile.NewProjectile(player.GetSource_Accessory(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<GrazeRing>(), 0, 0f, Main.myPlayer);
@@ -97,12 +94,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             }
         }
     }
-    /*public class DevianttHearts : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<SparklingAdoration>();
-        public override bool ExtraAttackEffect => true;
-    }*/
+
     public class MasoGraze : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();

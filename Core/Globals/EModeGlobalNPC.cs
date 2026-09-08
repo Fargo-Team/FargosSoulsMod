@@ -3,6 +3,7 @@ using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
@@ -61,6 +62,7 @@ namespace FargowiltasSouls.Core.Globals
         public static int spazBoss = -1;
         public static int destroyBoss = -1;
         public static int primeBoss = -1;
+        public static int lifeLightBoss = -1;
         public static int empressBoss = -1;
         public static int betsyBoss = -1;
         public static int fishBoss = -1;
@@ -97,6 +99,9 @@ namespace FargowiltasSouls.Core.Globals
             if (!WorldSavingSystem.EternityMode) return;
 
             npc.value = (int)(npc.value * 1.3);
+            // gives twins a boss bar which does not add both eyes' health, since they share health
+            if (npc.type == NPCID.Retinazer || npc.type == NPCID.Spazmatism)
+                npc.BossBar = ModContent.GetInstance<EModeTwinsBossBar>();
         }
         public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
         {

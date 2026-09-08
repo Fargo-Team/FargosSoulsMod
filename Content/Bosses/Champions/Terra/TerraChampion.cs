@@ -329,24 +329,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                     goto case 0;
 
                 case 4: //reposition for sine
-                    /*if (NPC.Distance(player.Center) < 1200)
-                    {
-                        targetPos = player.Center + NPC.DirectionFrom(player.Center) * 1200;
-                        Movement(targetPos, 0.6f, 36f);
-                    }
-                    else //circle at distance to pull segments away
-                    {
-                        NPC.velocity = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI / 2) * 36;
-                    }
-
-                    if (++NPC.localAI[0] > 180)
-                    {
-                        NPC.ai[1]++;
-                        NPC.localAI[0] = 0;
-                    }
-
-                    NPC.rotation = NPC.velocity.ToRotation();
-                    break;*/
                     goto case 1;
 
                 case 5: //sine wave dash
@@ -729,17 +711,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            //if (NPC.ai[3] == 1) modifiers.FinalDamage /= 10;
             if (NPC.life < NPC.lifeMax / 10) modifiers.FinalDamage /= 3;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            /*target.AddBuff(BuffID.OnFire, 600);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
-            }*/
         }
 
         public override void HitEffect(NPC.HitInfo hit)

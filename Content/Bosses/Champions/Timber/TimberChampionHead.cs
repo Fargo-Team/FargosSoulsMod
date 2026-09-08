@@ -312,63 +312,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     NPC.ai[1] = 0;
                     NPC.ai[2] = 0;
                     NPC.ai[3] = 0;
-                    /*
-                    targetPos = player.Center + NPC.DirectionFrom(player.Center) * 300;
-                    if (targetPos.Y > player.position.Y - 100)
-                        targetPos.Y = player.position.Y - 100;
-                    if (NPC.Distance(targetPos) > 50)
-                        Movement(targetPos, 0.1f, 12f);
-
-                    if (--NPC.ai[2] < 0)
-                    {
-                        NPC.ai[2] = 70;
-
-                        if (NPC.ai[1] < 300)
-                        {
-                            for (int i = 0; i < 5; i++) //spawn trees
-                            {
-                                Vector2 spawnPos = player.Center;
-                                spawnPos.X += Main.rand.NextFloat(-1500, 1500) + player.velocity.X * 75;
-                                spawnPos.Y -= Main.rand.NextFloat(300);
-                                for (int j = 0; j < 100; j++) //go down until solid tile found
-                                {
-                                    Tile tile = Main.tile[(int)spawnPos.X / 16, (int)spawnPos.Y / 16];
-                                    if (tile == null)
-                                        tile = new Tile();
-                                    if (tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]))
-                                        break;
-                                    spawnPos.Y += 16;
-                                }
-                                for (int j = 0; j < 50; j++) //go up until non-solid tile found
-                                {
-                                    Tile tile = Main.tile[(int)spawnPos.X / 16, (int)spawnPos.Y / 16];
-                                    if (tile == null)
-                                        tile = new Tile();
-                                    if (!(tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType])))
-                                        break;
-                                    spawnPos.Y -= 16;
-                                }
-
-                                const float gravity = 0.2f;
-                                float time = 90f;
-                                Vector2 distance = spawnPos - NPC.Center;
-                                distance.X /= time;
-                                distance.Y = distance.Y / time - 0.5f * gravity * time;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, distance, ModContent.ProjectileType<TimberTreeAcorn>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 390)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    */
                     break;
 
                 case 6:
@@ -694,9 +637,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Texture2D texture2D15 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Timber/TimberChampionHead_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
@@ -709,17 +650,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 Color color27 = color26 * 0.4f;
                 float fade = (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
                 color27 *= fade * fade;
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
+                int max0 = (int)i - 1;
                 if (max0 < 0)
                     continue;
                 float num165 = NPC.rotation;
                 Vector2 center = Vector2.Lerp(NPC.oldPos[(int)i], NPC.oldPos[max0], 1 - i % 1);
                 center += NPC.Size / 2;
-                Main.EntitySpriteDraw(texture2D13, center - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, center - screenPos + new Vector2(0, NPC.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-            Main.EntitySpriteDraw(texture2D15, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D15, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
             return false;
         }
     }

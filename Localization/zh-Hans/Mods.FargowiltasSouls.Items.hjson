@@ -273,7 +273,6 @@ HallowEnchant: {
 		使用治疗药水时会产生冲击波，可击退附近的敌对弹幕
 		《Hit me with your best shot》
 		'''
-	OverTime: 随时间推移
 	WizardEffect: 药水治疗量加成从40%提升至70%，冲击波持续时间翻倍
 }
 
@@ -1271,8 +1270,6 @@ DubiousCircuitry: {
 		'''
 		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Defenseless
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
-		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
-		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
 		[i:FargowiltasSouls/ReinforcedPlating] Increases defense and damage reduction while debuffed
 		'Malware probably not included'
 		''' */
@@ -2019,7 +2016,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
 		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
-		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
+		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
@@ -3500,11 +3497,6 @@ TestAccessory: {
 	Tooltip: ""
 }
 
-PrimeSoul: {
-	DisplayName: 原始之魂
-	Tooltip: ""
-}
-
 // Dummy Item
 OncomingMutantItem: {
 	DisplayName: 未完成的突变体图标
@@ -3796,11 +3788,6 @@ Devilshield: {
 		Absorbs 25% of damage done to players on your team when above 25% life
 		Enemies are more likely to target you
 		''' */
-}
-
-Devilstone: {
-	// DisplayName: Devilstone
-	// Tooltip: ""
 }
 
 MainframePainting: {
@@ -4440,7 +4427,7 @@ StargazersSpectacles: {
 		Drinking healing potions generates up to 10 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
-		Stars can endure twice of the used healing potion's health in damage before shattering
+		Stars can endure twice of the used healing potion's life in damage before shattering
 		''' */
 }
 
@@ -4634,5 +4621,43 @@ Rocksong: {
 		Conjure rocks and fire them at your cursor
 		Conjures twice as many rocks if near terrain
 		Hold <right> to stop up to 8 conjured rocks from being fired
+		''' */
+}
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+CaptainsHandcannon: {
+	// DisplayName: Captain's Handcannon
+	/* Tooltip:
+		'''
+		If you have cannonballs, occasionally fires them alongside bullets
+		Hold <right> to fire only cannonballs at a higher rate
+		''' */
+}
+
+PirateCanon: {
+	// DisplayName: The Pirate Canon
+	/* Tooltip:
+		'''
+		Critical hits deal more damage and inflict midas
+		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
+		''' */
+}
+
+DeathBloom: {
+	// DisplayName: Death Bloom
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a corpse flower which coughs out pollen at nearby enemies
+		'Only plastic flowers never die'
 		''' */
 }

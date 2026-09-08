@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mutant Sickle");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 3;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -63,11 +62,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            /*if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-                SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
-            }*/
             if (Projectile.rotation == 0)
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
@@ -77,7 +71,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (modifier > 1)
                 modifier = 1;
             Projectile.rotation += 0.1f + 0.7f * modifier;
-            //Projectile.alpha = (int)(127f * (1f - modifier));
 
             if (Projectile.timeLeft < 180) //240)
             {
@@ -88,24 +81,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
                 Projectile.velocity *= 1f + Projectile.ai[0];
             }
-            /*for (int i = 0; i < 6; i++)
-            {
-                Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
-                offset = offset.RotatedByRandom(MathHelper.Pi / 6);
-                int d = Dust.NewDust(Projectile.Center, 0, 0, 229, 0f, 0f, 150);
-                Main.dust[d].position += offset;
-                float velrando = Main.rand.Next(20, 31) / 10;
-                Main.dust[d].velocity = Projectile.velocity / velrando;
-                Main.dust[d].noGravity = true;
-            }*/
-        }
-
-        public override void PostAI()
-        {
-            /*if (Projectile.FargoSouls().GrazeCD == 6)
-                Projectile.FargoSouls().GrazeCD = 60;
-            else if (Projectile.FargoSouls().GrazeCD == 7)
-                Projectile.FargoSouls().GrazeCD = 5;*/
         }
 
         public override Color? GetAlpha(Color lightColor)

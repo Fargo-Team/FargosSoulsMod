@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Vortex Ritual");
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
@@ -101,21 +99,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
             Projectile.knockBack = player.GetWeaponKnockback(player.HeldItem, player.HeldItem.knockBack);
 
-            //drain mana 3 times per second
-            /*if (++Projectile.ai[0] >= 20)
-            {
-                if (player.CheckMana(10))
-                {
-                    player.statMana -= player.HeldItem.mana;
-                    player.manaRegenDelay = 300;
-                    Projectile.ai[0] = 0;
-                }
-                else
-                {
-                    Projectile.Kill();
-                }
-            }*/
-
             Projectile.alpha -= 10;
             if (Projectile.alpha < 0)
                 Projectile.alpha = 0;
@@ -131,7 +114,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
                 mousePos = Main.MouseWorld;
             }
 
-            //if (Projectile.Distance(mousePos) < Math.Sqrt(2 * Projectile.width * Projectile.width) / 2)
             if (Projectile.scale < 5f) //grow
                 Projectile.scale *= 1.007f;
             else
@@ -172,40 +154,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
                     }
                 }
             }
-
-            /*int dustMax = 5 + 5 * (int)Projectile.scale;
-            for (int i = 0; i < dustMax; i++)
-            {
-                Vector2 offset = new();
-                double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                offset.X += (float)(Math.Sin(angle) * maxDistance);
-                offset.Y += (float)(Math.Cos(angle) * maxDistance);
-                Dust dust = Main.dust[Dust.NewDust(
-                    Projectile.Center + offset, 0, 0,
-                    DustID.Electric, 0, 0, 100, Color.White, Projectile.scale / 5f
-                    )];
-                dust.velocity = Projectile.velocity;
-                if (Main.rand.NextBool(3))
-                {
-                    dust.velocity += Vector2.Normalize(offset) * -Main.rand.NextFloat(5f);
-                    dust.position += dust.velocity * 10f;
-                }
-                dust.noGravity = true;
-            }*/
-
-            /*Projectile.velocity = (mousePos - Projectile.Center) / 20;
-            const float speed = 4f;
-            if (Projectile.velocity.Length() < speed)
-            {
-                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitX);
-                Projectile.velocity *= speed;
-            }
-            if (Projectile.Distance(mousePos) <= speed)
-            {
-                Projectile.Center = mousePos;
-                Projectile.velocity = Vector2.Zero;
-            }*/
-            //Projectile.velocity = Vector2.Zero;
 
             const float speed = 2f;
             if (Projectile.Distance(mousePos) <= speed)
@@ -322,7 +270,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
                     if (Main.rand.NextBool(3))
                         Main.dust[d].noGravity = true;
                     Main.dust[d].velocity *= Main.rand.NextFloat(9f, 12f);
-                    //Main.dust[d].position = Main.player[Projectile.owner].Center;
                 }
             }
         }
@@ -341,7 +288,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
         {
             modifiers.FinalDamage.Base = GetDamage((int)modifiers.FinalDamage.Base);
         }
-
 
         public override Color? GetAlpha(Color lightColor)
         {

@@ -144,14 +144,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             ProjectileID.HallowJoustingLance,
             ProjectileID.ShadowJoustingLance,
             ModContent.ProjectileType<PrismaRegaliaProj>(),
-            //ModContent.ProjectileType<BaronTuskShrapnel>(),
             ModContent.ProjectileType<UmbraRegaliaProj>(),
             ModContent.ProjectileType<SlimeKingSlasherProj>(),
             ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
             ProjectileID.TerraBlade2,
-            //ProjectileID.TerraBlade2Shot,
             ProjectileID.NightsEdge
-            //ProjectileID.TrueNightsEdge
         ];
         public static List<int> TungstenAlwaysAffectProjStyle =
         [
@@ -197,16 +194,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             bool canAffect = false;
             if (TungstenAlwaysAffectProj(projectile) || projectile.FargoSouls().IsAHeldProj)
                 canAffect = true;
-            /*else if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false))
-            {
-                if (source != null && source is EntitySource_Parent parent && parent.Entity is Projectile sourceProj)
-                {
-                    if (sourceProj.GetGlobalProjectile<FargoSoulsGlobalProjectile>().TungstenScale != 1)
-                        canAffect = true;
-                }
-            }*/
-
-            //Main.NewText(projectile.Name + " " + canAffect + " " + FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source) + modPlayer.TungstenCD);
             if (canAffect)
             {
                 float scaleIncrease = SizeMult(modPlayer) - 1;

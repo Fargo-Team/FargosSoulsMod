@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            SpriteEffects spriteEffects = /*Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally :*/ SpriteEffects.None;
+            SpriteEffects spriteEffects = SpriteEffects.None;
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
 

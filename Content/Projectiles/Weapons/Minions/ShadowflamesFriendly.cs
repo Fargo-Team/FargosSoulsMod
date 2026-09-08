@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Shadowflames");
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
@@ -25,11 +24,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.DamageType = DamageClass.Generic;
             Projectile.timeLeft = 180 * (Projectile.extraUpdates + 1);
             Projectile.tileCollide = true;
-
-            Projectile.penetrate = 1;
-            //Projectile.usesIDStaticNPCImmunity = true;
-            //Projectile.idStaticNPCHitCooldown = 10;
-            //Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
         }
 
         public override void AI()

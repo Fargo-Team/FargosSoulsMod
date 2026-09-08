@@ -527,11 +527,6 @@ SolarFlareBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
 }
 
-CorruptingBuff: {
-	DisplayName: Withering
-	Description: You are withering
-}
-
 TimeFrozenBuff: {
 	DisplayName: Time Frozen
 	Description: You are stopped in time
@@ -692,13 +687,6 @@ ExpixiveBuff: {
 QuicksandBuff: {
 	DisplayName: Quicksand
 	Description: You are sinking
-}
-
-RunicRitualBuff: {
-	DisplayName: Runic Ritual
-	Description: You are charging mana
-	ProgressiveDescription: Your next weapon hit will deal {0}x damage
-	FailureText: Not enough mana
 }
 
 DragonSupportBuff: {

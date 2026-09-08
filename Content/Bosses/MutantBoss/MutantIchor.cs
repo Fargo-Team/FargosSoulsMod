@@ -37,11 +37,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
-        /*public override bool? CanDamage()
-        {
-            return Projectile.velocity.Y >= 0;
-        }*/
-
         ref float Gravity => ref Projectile.ai[0];
         ref float TimeToFinishArc => ref Projectile.ai[1];
 

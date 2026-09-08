@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
@@ -100,6 +101,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int EgyptianFlailCD = 0;
         public int SKSCancelTimer;
+        public int CaptainCannonballCounter = 0;
+        public int CanonAnimationTimer = 0;
 
         public int The22Incident;
         public bool DevianttIntroduction = false;
@@ -347,12 +350,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             BrambleArmor = false;
             AdeptArmor = false;
             GaiaSet = false;
-            /*if (!Player.HasBuff<RunicRitualBuff>())
-            {
-                RunicRitualManaGoal = 0;
-                RunicRitualManaStored = 0;
-                RunicRitualTime = 0;
-            }*/
 
             SquirrelMinion = false;
             SoulMinion = false;
@@ -459,7 +456,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             FusedLensCursed = false;
             FusedLensIchor = false;
             TwinsInstall = false;
-            DubiousCircuitry = false;
+            if (!DubiousCircuitryBuffer)
+                DubiousCircuitry = false;
+            DubiousCircuitryBuffer = false;
             Supercharged = false;
             Probes = false;
             PlanterasChild = false;
@@ -623,6 +622,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             GelatinMinions = new(0);
+
+            if (CanonAnimationTimer > 0 && (Player.itemTime == 0 || Player.HeldItem.type != ModContent.ItemType<PirateCanon>()))
+            {
+                CanonAnimationTimer--;
+            }
         }
         public override void OnRespawn()
         {
@@ -675,9 +679,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             AnabasisCellRevived = false;
 
             EridanusTimer = 0;
-            RunicRitualManaGoal = 0;
-            RunicRitualManaStored = 0;
-            RunicRitualTime = 0;
 
             //debuffs
             unstableCD = 0;
@@ -1624,20 +1625,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int GetHealMultiplier(int heal)
         {
             float multiplier = 1f;
-            bool squire = SquireEnchantItem != null;
-            bool valhalla = ValhallaEnchantActive;
-            if ((squire || valhalla))
-            {
-                bool forceEffect = SquireEnchantItem != null && SquireEnchantItem.ModItem is BaseEnchant && (ForceEffect<SquireEnchant>() || ForceEffect<ValhallaKnightEnchant>());
-                if (Eternity)
-                    multiplier = 5f;
-                else if (forceEffect && valhalla)
-                    multiplier = 1.25f;
-                else if (valhalla || (forceEffect && squire))
-                    multiplier = 1.15f;
-                else if (squire)
-                    multiplier = 1.10f;
-            }
+
+            if (Player.HasEffect<HallowHealMultiplier>())
+                multiplier *= HallowHealMultiplier.HealMultiplier(Player);
 
             if (MutantPresence)
                 multiplier *= 0.8f;
@@ -1654,18 +1644,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     healValue = 50;
 
             PatreonPlayer.Lumina_GetHealValue(Player, ref healValue);
-
-            if (Player.HasEffect<HallowEffect>())
-            {
-
-                if (FargowiltasSouls.DrawingTooltips)
-                {
-                    float mult = Player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
-                    healValue = (int)(healValue * mult);
-                }
-                else
-                    healValue = 0;
-            }
         }
 
         public override void GetHealMana(Item item, bool quickHeal, ref int healValue)

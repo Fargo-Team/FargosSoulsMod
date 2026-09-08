@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             base.SetDefaults(npc);
 
             npc.lavaImmune = true;
-            npc.lifeMax *= 8;
+            npc.lifeMax *= 4;
             npc.damage /= 2;
         }
 
@@ -116,6 +116,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         }
 
                     }
+
                     if (AttackTimer > startup && proj == null)
                         AttackTimer++;
                     if (AttackTimer >= startup + (WorldSavingSystem.MasochistModeReal ? 120 : 180))
@@ -127,7 +128,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     break;
                 case 1: // swing blasts
                     npc.knockBackResist = 0.2f;
-                    int duration = 60 * 6;
+                    int duration = 60 * 12;
                     if (AttackTimer == 0)
                     {
                         if (FargoSoulsUtil.HostCheck)

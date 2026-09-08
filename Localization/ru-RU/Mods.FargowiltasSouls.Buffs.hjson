@@ -185,7 +185,7 @@ AtrophiedBuff: {
 
 BerserkedBuff: {
 	DisplayName: Свирепость
-	Description: Урон и скорость атаки увеличены, защита снижена, вы не можете себя контролировать
+	Description: Скорость атаки увеличена, защита снижена, вы не можете себя контролировать
 }
 
 BloodDrinkerBuff: {
@@ -527,11 +527,6 @@ SolarFlareBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
 }
 
-CorruptingBuff: {
-	DisplayName: Увядание
-	Description: Вы увядаете
-}
-
 TimeFrozenBuff: {
 	DisplayName: Время, остановись!
 	Description: Вы остановлены во времени
@@ -694,13 +689,6 @@ QuicksandBuff: {
 	Description: Вы тонете
 }
 
-RunicRitualBuff: {
-	DisplayName: Рунический ритуал
-	Description: Вы заряжаете ману
-	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
-	FailureText: Недостаточно маны
-}
-
 DragonSupportBuff: {
 	DisplayName: Та самая дракониха!
 	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
@@ -789,8 +777,8 @@ GuttedHeartCDBuff: {
 }
 
 BeeDamageBuff: {
-	// DisplayName: Bee Damage Buff
-	// Description: Mods.FargowiltasSouls.Buffs.BeeDamageBuff.Description
+	DisplayName: Жалящие пчёлы
+	Description: Это какие-то неправильные пчёлы
 }
 
 ShadowAmplifyBuff: {
@@ -799,6 +787,6 @@ ShadowAmplifyBuff: {
 }
 
 HiveDamageBuff: {
-	// DisplayName: Hive Damage Buff
-	// Description: Beeing buzzed by bees
+	DisplayName: Пчёлы из улья
+	Description: Жалят и не жалеют
 }

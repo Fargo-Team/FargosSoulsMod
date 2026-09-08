@@ -7,8 +7,6 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Duke Fishron");
-            // Description.SetDefault("Duke Fishron will fight for you");
             Main.buffNoSave[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;
         }

@@ -110,7 +110,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 npc.velocity = new Vector2(0, 10);
 
                 npc.position.X = (int)(npc.position.X / 16) * 16;
-                //npc.position.Y = (int)(npc.position.Y / 16) * 16;
                 npc.dontTakeDamage = true;
 
                 return false;
@@ -125,10 +124,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
             if (npc.type == NPCID.Mimic || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic) //delete ice mimic and give it its own attacks later
             {
-                //Main.NewText(npc.ai[0].ToString() + " | " + npc.ai[1].ToString() + " | " + npc.ai[2].ToString() + " | " +  npc.ai[3].ToString());
-                //Main.NewText(npc.localAI[0].ToString() + " | " + npc.localAI[1].ToString() + " | " + npc.localAI[2].ToString() + " | " + npc.localAI[3].ToString());
-
-
                 if (npc.life < npc.lifeMax && npc.ai[0] == 1 && player.active && !player.dead) //if mimic awake and target active
                 {
                     if (AttackTimer == AttackCD - 5) //get random a bit before, for net sync
@@ -278,13 +273,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             if ((npc.type == NPCID.Mimic && npc.ai[3] != 3f) || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic)
             {
                 npc.dontTakeDamage = false;
-                /*if (npc.justHit && Main.hardMode)
-                    InvulFrameTimer = 15;
-                if (InvulFrameTimer > 0)
-                {
-                    InvulFrameTimer--;
-                    npc.dontTakeDamage = true;
-                }*/
             }
         }
 

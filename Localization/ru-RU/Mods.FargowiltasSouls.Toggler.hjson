@@ -88,7 +88,7 @@ ShadowForceTendrilEffect: Теневые усики
 ShadowForceDashEffect: Теневой рывок
 // SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Кости при ударе
-HallowEffect: Постепенное лечение
+HallowEffect: Отражение зелий
 AncientHallowMinion: Отражающий меч
 SpectreOnHitEffect: Духи при уроне
 ForbiddenEffect: Запретный шторм

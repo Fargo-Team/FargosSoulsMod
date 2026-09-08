@@ -166,7 +166,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 Projectile.velocity = Vector2.Zero;
                 float downAngle = 20 * owner.spriteDirection;
                 float upAngle = -15 * owner.spriteDirection;
-                if (owner.frame.Y >= 5 * owner.frame.Height && owner.frame.Y <= 7 * owner.frame.Height || owner.frame.Y >= 12 * owner.frame.Height && owner.frame.Y <= 14 * owner.frame.Height)
+                int frame = owner.frame.Y / owner.frame.Height;
+                if (frame >= 5 && frame <= 7 || frame >= 12 && frame <= 14)
                 {
                     Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(downAngle), 0.04f);
                 }

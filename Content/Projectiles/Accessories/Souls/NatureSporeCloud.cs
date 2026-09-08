@@ -197,23 +197,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     target.AddBuff(moltenDebuff, 20);
             }
 
-            if (player.HasEffect<CrimsonEffect>())
+            if (player.HasEffect<CrimsonEffect>() && !player.HasBuff(BuffID.PotionSickness))
             {
-                int time = player.FargoSouls().TimeSinceHurt;
-                float minTime = 60 * 4;
-                if (time > minTime)
-                {
-                    float maxBonus = 4; // at 16s
-                    float bonus = MathHelper.Clamp(time / (60 * 4), 1, maxBonus);
-                    int naturedmg = (int)(50 * bonus);
-
-                    int heal = naturedmg / 100;
-                    if (heal > 0)
-                    {
-                        player.FargoSouls().HealPlayer(heal);
-                        HealCooldown = 20;
-                    }
-                }
+                int heal = 3;
+                player.FargoSouls().HealPlayer(heal);
+                HealCooldown = 20;
             }
 
             if (player.HasEffect<RainUmbrellaEffect>())

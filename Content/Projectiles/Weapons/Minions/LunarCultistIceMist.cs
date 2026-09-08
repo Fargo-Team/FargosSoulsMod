@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Ice Mist");
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 

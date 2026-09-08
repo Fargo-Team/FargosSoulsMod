@@ -79,25 +79,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.scale = MathHelper.Lerp(0f, 1.25f, Projectile.timeLeft / 20f);
         }
 
-        public override void OnKill(int timeLeft)
-        {
-            /*var type = (int)Projectile.ai[0] switch
-            {
-                0 => 242,
-                1 => 127,
-                2 => 229,
-                _ => 135,
-            };
-            for (int i = 0; i < 20; i++)
-            {
-                Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, 0f, 0f, 0, new Color(), 1f)];
-                dust.velocity *= 6f;
-                dust.fadeIn = 1f;
-                dust.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                dust.noGravity = true;
-            }*/
-        }
-
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);

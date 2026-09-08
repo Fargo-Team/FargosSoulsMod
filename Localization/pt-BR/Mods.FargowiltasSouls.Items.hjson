@@ -223,7 +223,7 @@ FossilEnchant: {
 		Colete os ossos para ser curado em 15 PV cada
 		'Além de uma era esquecida'
 		'''
-	// WizardEffect: Revive health increased to 200 and revive bone count doubled
+	// WizardEffect: Revive heal increased to 200 and revive bone count doubled
 }
 
 FrostEnchant: {
@@ -270,13 +270,13 @@ HallowEnchant: {
 	// DisplayName: Hallowed Enchantment
 	/* Tooltip:
 		'''
-		Healing potions restore 40% more, but take effect over time
+		Increases the effectiveness of healing sources by 10%
 		Using a healing potion creates a shockwave that repels nearby enemy projectiles
-		The shockwave also damages enemies and inflicts Smite
+		Your healing potions can overheal up to 100 above max life
+		Overhealed health degrades over time
 		'Hit me with your best shot'
 		''' */
-	// OverTime: over time
-	// WizardEffect: Increased potion heal bonus from 40% to 70%, doubled repel duration, increased damage
+	// WizardEffect: Increased healing bonus to 15% and maximum overheal to 150, increased repel duration
 }
 
 HuntressEnchant: {
@@ -638,7 +638,7 @@ SpectreEnchant: {
 		Se você atingir criticamente, você pode também conseguir uma esfera de cura
 		'Sua força vital será sua ruína'
 		'''
-	// WizardEffect: Revive health increased to 200, revive spirit count doubled, spirit damage doubled
+	// WizardEffect: Revive heal increased to 200, revive spirit count doubled, spirit damage doubled
 }
 
 SpiderEnchant: {
@@ -669,7 +669,6 @@ SquireEnchant: {
 		Increases mount acceleration, speed, and jump height by 1.25x
 		While mounted, grants a double jump and fall damage immunity
 		Allows the usage of hooks without dismounting
-		Increases the effectiveness of healing sources by 10%
 		'Squire, will you hurry?'
 		''' */
 	// WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
@@ -758,7 +757,6 @@ ValhallaKnightEnchant: {
 		Increases mount acceleration, speed, and jump height by 1.5x
 		While mounted grants a horizontal and vertical dash, double jump, and fall damage immunity
 		Allows the usage of hooks without dismounting
-		Increases the effectiveness of healing sources by 15%
 		'Valhalla calls'
 		''' */
 	// WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
@@ -1257,8 +1255,6 @@ DubiousCircuitry: {
 		'''
 		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Defenseless
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
-		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
-		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
 		[i:FargowiltasSouls/ReinforcedPlating] Increases defense and damage reduction while debuffed
 		'Malware probably not included'
 		''' */
@@ -2003,7 +1999,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
 		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
-		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
+		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
@@ -3404,7 +3400,7 @@ HiveStaff: {
 	/* Tooltip:
 		'''
 		{$CommonItemTooltip.Sentry}
-		Summons a hanging hive to swam your enemies
+		Summons a hanging hive to swarm your enemies
 		'If ya can't beat 'em, bee 'em!'
 		''' */
 }
@@ -3461,11 +3457,6 @@ TheBiggestSting: {
 
 TestAccessory: {
 	// DisplayName: Test Accessory
-	// Tooltip: ""
-}
-
-PrimeSoul: {
-	// DisplayName: Prime Soul
 	// Tooltip: ""
 }
 
@@ -3589,7 +3580,7 @@ SisypheanFist: {
 	/* Tooltip:
 		'''
 		Allows you to pick up giant boulders while grounded and hurl them towards your cursor
-		Boulder damage scales with its speed, and pierces through enemies with low health
+		Boulder damage scales with its speed, and pierces through enemies with low life
 		''' */
 }
 
@@ -3756,11 +3747,6 @@ Devilshield: {
 		Absorbs 25% of damage done to players on your team when above 25% life
 		Enemies are more likely to target you
 		''' */
-}
-
-Devilstone: {
-	// DisplayName: Devilstone
-	// Tooltip: ""
 }
 
 MainframePainting: {
@@ -4400,7 +4386,7 @@ StargazersSpectacles: {
 		Drinking healing potions generates up to 10 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
-		Stars can endure twice of the used healing potion's health in damage before shattering
+		Stars can endure twice of the used healing potion's life in damage before shattering
 		''' */
 }
 
@@ -4594,5 +4580,43 @@ Rocksong: {
 		Conjure rocks and fire them at your cursor
 		Conjures twice as many rocks if near terrain
 		Hold <right> to stop up to 8 conjured rocks from being fired
+		''' */
+}
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+CaptainsHandcannon: {
+	// DisplayName: Captain's Handcannon
+	/* Tooltip:
+		'''
+		If you have cannonballs, occasionally fires them alongside bullets
+		Hold <right> to fire only cannonballs at a higher rate
+		''' */
+}
+
+PirateCanon: {
+	// DisplayName: The Pirate Canon
+	/* Tooltip:
+		'''
+		Critical hits deal more damage and inflict midas
+		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
+		''' */
+}
+
+DeathBloom: {
+	// DisplayName: Death Bloom
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a corpse flower which coughs out pollen at nearby enemies
+		'Only plastic flowers never die'
 		''' */
 }

@@ -26,7 +26,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.penetrate = -1;
-            //Projectile.timeLeft = 600;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.extraUpdates = 2;
@@ -101,28 +100,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, vel, ModContent.ProjectileType<SparklingLoveHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner, -1, 45);
                 FargoSoulsUtil.HeartDust(spawnPos, vel.ToRotation(), vel);
             }
-
-            /*for (int index1 = 0; index1 < 20; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 272, 0f, 0f, 100, new Color(), 2f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity *= 7f * Projectile.scale;
-                Main.dust[index2].noLight = true;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 272, 0f, 0f, 100, new Color(), 1f);
-                Main.dust[index3].velocity *= 4f * Projectile.scale;
-                Main.dust[index3].noGravity = true;
-                Main.dust[index3].noLight = true;
-            }
-
-            for (int i = 0; i < 60; i++) //warning dust ring
-            {
-                Vector2 vector6 = Vector2.UnitY * 5f * Projectile.scale;
-                vector6 = vector6.RotatedBy((i - (60 / 2 - 1)) * 6.28318548f / 60) + spawnPos;
-                Vector2 vector7 = vector6 - spawnPos;
-                int d = Dust.NewDust(vector6 + vector7, 0, 0, 86, 0f, 0f, 0, default(Color), 2.5f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity = vector7;
-            }*/
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

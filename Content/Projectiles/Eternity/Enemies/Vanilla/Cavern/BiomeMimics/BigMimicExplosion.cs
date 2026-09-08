@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.B
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Explosion");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.DD2ExplosiveTrapT3Explosion];
         }
 

@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }

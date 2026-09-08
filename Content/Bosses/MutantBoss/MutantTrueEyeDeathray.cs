@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantTrueEyeDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", FargoSoulsUtil.AprilFools ? "PhantasmalDeathray" : "PhantasmalDeathrayML");
         public MutantTrueEyeDeathray() : base(90) { }
         public override bool CanHitPlayer(Player target)
@@ -32,16 +31,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*int ai1 = (int)Projectile.ai[1];
-            if (Main.projectile[ai1].active && Main.projectile[ai1].type == ModContent.ProjectileType<MutantTrueEyeL>())
-            {
-                Projectile.Center = Main.projectile[ai1].Center - Vector2.UnitY * 6f;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -121,7 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public static Color ColorFunction(float trailInterpolant)
         {
-            Color color = FargoSoulsUtil.AprilFools ? Color.Red : Color.Cyan;//Color.Lerp(new(31, 187, 192), new(51, 255, 191), trailInterpolant) * Projectile.Opacity;
+            Color color = FargoSoulsUtil.AprilFools ? Color.Red : Color.Cyan;
             color.A = 100;
             return color;
         }

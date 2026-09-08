@@ -78,3 +78,4 @@ MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
 // AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
 // ImprovedGroundMinion: Improved minion targetting behaviour
 // ManaRegenPotion: Part of effect is now granted by default
+// Cutlass: Swings launch a ghostly cutlass

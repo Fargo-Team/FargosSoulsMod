@@ -130,14 +130,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             Vector2 pos = new(Projectile.Center.X, Projectile.Center.Y + (2 * Projectile.scale));
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: pos);
-            /*Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value,
-                pos - Main.screenPosition,
-                null,
-                lightColor,
-                Projectile.rotation,
-                TextureAssets.Projectile[Type].Size() / 2, // this is the only reason why
-                Projectile.scale,
-                SpriteEffects.None);*/
             return false;
         }
 

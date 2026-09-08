@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.PumpkinM
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Flaming Jack");
             Main.projFrames[Projectile.type] = 3;
         }
 

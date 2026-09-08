@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Blast");
             Main.projFrames[Projectile.type] = 16;
         }
 
@@ -27,10 +26,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.width = 470 / 2;
             Projectile.height = 624 / 2;
             Projectile.aiStyle = -1;
-            //AIType = ProjectileID.LunarFlare;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
-            //Projectile.extraUpdates = 5;
             Projectile.penetrate = -1;
             Projectile.scale = 1.5f;
             Projectile.alpha = 0;

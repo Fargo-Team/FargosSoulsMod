@@ -141,11 +141,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             type, damage, Projectile.knockBack, Projectile.owner);
                     }
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Weapons/DiffractorOrb" + Main.rand.Next(1, 3)) with { Volume = 0.6f }, Projectile.Center); // not sound registeried because idk how to randomize using that.
-                    /*int p = Projectile.NewProjectile(Projectile.Center + HoldOffset * 2, Projectile.velocity * 22, type, Projectile.damage, Projectile.knockBack, player.whoAmI);
-					if (p < 1000)
-					{
-						SplitProj(Main.Projectile[p], 21);
-					}*/
                     timer = 0;
                 }
                 Projectile.timeLeft++;

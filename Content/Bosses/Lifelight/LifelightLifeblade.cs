@@ -13,10 +13,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
-
     public class LifelightLifeblade : ModProjectile
     {
-
         private float rotspeed = 0;
 
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", "EnchantedLifebladeProjectile");
@@ -133,16 +131,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Projectile.rotation += rotspeed;
 
                 Vector2 dir = LockedRotation.ToRotationVector2();
-                /*
-                List<Projectile> swords = Main.projectile.Where(p => p.TypeAlive(Projectile.type)).ToList();
-                int i = swords.IndexOf(Projectile);
-                if (swords.Count > 0)
-                {
-                    i -= swords.Count / 2;
-                    i /= swords.Count / 2;
-                }
-                dir = dir.RotatedBy(MathHelper.PiOver2 * 0.6f * i);
-                */
                 Vector2 desiredPos = target.Center + dir * 270f;
                 Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, desiredPos, Projectile.velocity, 1.4f, 1.4f);
             }
@@ -161,10 +149,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     modifier = 1 - modifier;
                     Projectile.velocity -= Projectile.DirectionTo(target.Center) * 1.2f * modifier;
                 }
-
-
-                //Vector2 desiredPos = target.Center + target.DirectionTo(Projectile.Center) * 300f;
-                //Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, desiredPos, Projectile.velocity, 2f, 2f);
             }
             if (Timer >= CycleTime) // dash
             {

@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Bolt");
             Main.projFrames[Projectile.type] = 5;
         }
 
@@ -39,14 +38,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
         public override void AI()
         {
-            /*
-            int index = Dust.NewDust(Projectile.Center, 0, 0, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1f);
-            Main.dust[index].noLight = true;
-            Main.dust[index].noGravity = true;
-            Main.dust[index].velocity = Projectile.velocity;
-            Main.dust[index].position -= Vector2.One * 4f;
-            Main.dust[index].scale = 0.8f;
-            */
             if (++Projectile.frameCounter >= 6 * 4) //projectile extra updates + 1
             {
                 Projectile.frameCounter = 0;

@@ -308,6 +308,29 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.runSlowdown += 0.2f;
             }
 
+            if (TempHealthToGrant > 0)
+            {
+                TempHealth += TempHealthToGrant;
+                Player.statLifeMax2 += TempHealth;
+
+                Player.statLife += TempHealthToGrant;
+
+                if (Player.statLife > Player.statLifeMax2)
+                    Player.statLife = Player.statLifeMax2;
+
+                TempHealthToGrant = 0;
+            }
+            else
+            {
+                if (Player.miscCounter % 10 == 0 && TempHealth > 0)
+                {
+                    TempHealth -= 1;
+                }
+                if (TempHealth < 0 || !Player.HasEffect<HallowOverheal>())
+                    TempHealth = 0;
+                Player.statLifeMax2 += TempHealth;
+            }
+
             if (Player.HasBuff<GladiatorBuff>())
             {
                 float stats = 0.08f;
@@ -352,7 +375,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
             }*/
 
-            if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
+            if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>() && !Player.HasEffect<InstallLightningEffect>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());
 
             if (Player.HasBuff<BerserkerInstallBuff>() && !Player.HasEffect<AgitatingLensInstall>() && !Player.HasEffect<SupremeDashEffect>())
@@ -791,15 +814,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance -= 0.15f;
             }
 
-            if (Player.IncrementCooldownTowards<HallowEffect>(-1, 0))
-            {
-                const int healDelay = 60;
-                if (Player.HasEffect<HallowEffect>() && Player.GetCooldown<HallowEffect>() % healDelay == 0)
-                {
-                    int heal = (int)Math.Round(HallowHealTotal / 10);
-                    Player.Heal(heal);
-                }
-            }
             if (++frameCounter >= 60)
                 frameCounter = 0;
 

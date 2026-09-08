@@ -115,7 +115,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
-                //BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.any,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             });
 
@@ -188,15 +187,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             return new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height / 3);
         }
-
-        /*
-        public Rectangle MaskHitbox()
-        {
-            Vector2 maskCenter = MaskCenter();
-            int maskRadius = 24;
-            return new((int)(maskCenter.X - maskRadius * NPC.scale), (int)(maskCenter.Y - maskRadius * NPC.scale), maskRadius * 2, maskRadius * 2);
-        }
-        */
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
             NPC.lifeMax = (int)(NPC.lifeMax * balance);

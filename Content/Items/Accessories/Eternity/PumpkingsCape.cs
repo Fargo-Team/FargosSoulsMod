@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class PumpkingsCapeEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<HeartHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<PumpkingsCape>();
     }
 }

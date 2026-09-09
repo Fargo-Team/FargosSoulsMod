@@ -61,12 +61,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                 return;
             }
 
-            if (npc.type == NPCID.JungleSlime && Main.rand.NextBool(5))
-                npc.Transform(NPCID.SpikedJungleSlime);
-
-            if (npc.type == NPCID.IceSlime && Main.rand.NextBool(5))
-                npc.Transform(NPCID.SpikedIceSlime);
-
             if (npc.type == NPCID.BlueSlime)
             {
                 if (Main.slimeRain)

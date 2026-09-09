@@ -32,14 +32,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             ParticleTimer = binaryReader.ReadInt32();
         }
 
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-
-            if (NPC.downedGolemBoss && Main.rand.NextBool(4))
-                npc.Transform(NPCID.SolarCorite);
-        }
-
         public override void AI(NPC npc)
         {
             base.AI(npc);

@@ -18,44 +18,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
         public override void OnFirstTick(NPC npc)
         {
-            base.OnFirstTick(npc);
-
-            //switch (npc.type)
-            //{
-            //    case NPCID.DiabolistRed:
-            //        if (Main.rand.NextBool(4))
-            //            npc.Transform(Main.rand.NextBool() ? NPCID.Necromancer : NPCID.RaggedCaster);
-            //        break;
-
-            //    case NPCID.DiabolistWhite:
-            //        if (Main.rand.NextBool(4))
-            //            npc.Transform(Main.rand.NextBool() ? NPCID.NecromancerArmored : NPCID.RaggedCasterOpenCoat);
-            //        break;
-
-            //    case NPCID.Necromancer:
-            //        if (Main.rand.NextBool(4))
-            //            npc.Transform(Main.rand.NextBool() ? NPCID.DiabolistRed : NPCID.RaggedCaster);
-            //        break;
-
-            //    case NPCID.NecromancerArmored:
-            //        if (Main.rand.NextBool(4))
-            //            npc.Transform(Main.rand.NextBool() ? NPCID.DiabolistWhite : NPCID.RaggedCasterOpenCoat);
-            //        break;
-
-            //    case NPCID.RaggedCaster:
-            //        if (Main.rand.NextBool(4))
-            //            npc.Transform(Main.rand.NextBool() ? NPCID.DiabolistRed : NPCID.Necromancer);
-            //        break;
-
-            //    case NPCID.RaggedCasterOpenCoat:
-            //        if (Main.rand.NextBool(4))
-            //            npc.Transform(Main.rand.NextBool() ? NPCID.DiabolistWhite : NPCID.NecromancerArmored);
-            //        break;
-
-            //    default:
-            //        break;
-            //}
-
             DoTeleport = true;
             TeleportTimer = TeleportThreshold - 6;
         }

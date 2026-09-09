@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class RemoteControlDR : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         private static readonly int[] ElectricAttacks =
         [
@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class RemoteLightningEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffect<RemoteLightningEffect>();
         public static int BaseDamage(Player player) => (int)(FargoSoulsUtil.HighestDamageTypeScaling(player, 800));

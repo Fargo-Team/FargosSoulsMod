@@ -165,5 +165,13 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
         public static readonly SoundStyle RavenSwoop = new SoundStyle(SoundsPath + "Enemies/RavenSwoop");
         public static readonly SoundStyle RumbleShort = new SoundStyle(SoundsPath + "Enemies/RumbleShort");
+
+
+        // squirrel workshop
+
+        public const string SquirrelWorkshopPath = SoundsPath + "Enemies/SquirrelWorkshop/";
+
+        public static readonly SoundStyle SquirrelUnburrow = new SoundStyle(SquirrelWorkshopPath + "SquirrelUnburrow");
+        public static readonly SoundStyle SquirrelCharge = new SoundStyle(SquirrelWorkshopPath + "SquirrelCharge");
     }
 }

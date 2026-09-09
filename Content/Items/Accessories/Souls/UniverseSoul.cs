@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
     public class UniverseSpeedEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<UniverseHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<UniverseSoul>();
         public override void PostUpdateEquips(Player player)
         {

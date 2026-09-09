@@ -13,13 +13,5 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             NPCID.DesertGhoulCrimson,
             NPCID.DesertGhoulHallow
         );
-
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-
-            //if (Main.rand.NextBool(4))
-            //npc.Transform(Main.rand.Next(NPCID.DesertGhoulCorruption, NPCID.DesertGhoulHallow + 1));
-        }
     }
 }

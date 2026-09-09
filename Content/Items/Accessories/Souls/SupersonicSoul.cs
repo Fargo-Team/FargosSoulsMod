@@ -116,8 +116,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             player.AddEffect<SupersonicDodge>(item);
 
-            if (player.AddEffect<SupersonicPanic>(item))
-                player.panic = true;
 
             // hallowed pendant
             HallowedPendant.ActiveEffects(player, item);
@@ -159,7 +157,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     }
     public class SupersonicRocketBoots : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ItemID.RocketBoots;
 
     }
@@ -252,12 +250,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
 
         public override int ToggleItemType => ItemID.TigerClimbingGear;
-    }
-    public class SupersonicPanic : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
-
-        public override int ToggleItemType => ItemID.PanicNecklace;
     }
 
 

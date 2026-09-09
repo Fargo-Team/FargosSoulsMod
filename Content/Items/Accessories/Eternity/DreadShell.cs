@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class DreadShellEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<LithosphericHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<DreadShell>();
         public static int BaseDamage(Player player) => (int)(300 * player.ActualClassDamage(DamageClass.Melee));
     }

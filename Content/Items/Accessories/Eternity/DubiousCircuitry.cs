@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class InstallLightningEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffect<InstallLightningEffect>();
         public static int BaseDamage(Player player) => (int)(FargoSoulsUtil.HighestDamageTypeScaling(player, 400));

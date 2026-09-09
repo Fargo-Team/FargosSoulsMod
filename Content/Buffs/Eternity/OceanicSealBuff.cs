@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         public override void Update(Player player, ref int buffIndex)
         {
             player.FargoSouls().OceanicMaul = true;
-            player.FargoSouls().TinEternityDamage = 0; //fuck it
 
             player.FargoSouls().MutantPresence = true; //LUL
 

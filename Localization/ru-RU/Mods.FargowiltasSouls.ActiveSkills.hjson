@@ -24,7 +24,7 @@ SupremeDashEffect: {
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/QueenStinger] Короткий рывок на кулаке скелета в сторону вашего курсора
-		[i:FargowiltasSouls/NecromanticBrew] Удары кулаком отбрасывают врагов и вас
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Удары кулаком вызывают слизневый взрыв и отбрасывают врагов и вас
 		[i:FargowiltasSouls/AgitatingLens] Попадания кулаком вводят вас в свирепость, что ненадолго увеличивает вашу скорость атаки, но заставляет вас неконтролируемо двигаться
 		'''
 }
@@ -115,8 +115,8 @@ AgitatingLensInstall: {
 	Tooltip:
 		'''
 		Вводит вас в состояние свирепости, увеличивая вашу скорость атаки на 35% и скорость передвижения
-		Взамен ослабляет вашу защиту, а также вы не можете перестать атаковать и двигаться 
-		Это состояние длится 8 секунд и по его окончании вы будете оглушены на 2 секунды
+		Взамен ослабляет вашу защиту, а также вы не можете перестать двигаться 
+		Это состояние длится 5 секунд и перезаряжается 10
 		'''
 }
 
@@ -153,7 +153,11 @@ InstallLightningEffect: {
 
 FrigidGraspKeyEffect: {
 	DisplayName: Морозное заклинание
-	Tooltip: Выпускает блок льда в сторону вашего курсора
+	Tooltip:
+		'''
+		Выпускает ряд ледяных блоков в сторону вашего курсора
+		Перезарядка 20 секунд
+		'''
 }
 
 IceShieldEffect: {
@@ -264,11 +268,11 @@ RunicCandleEffect: {
 }
 
 AncientShadowBolt: {
-	// DisplayName: Shadow Blast
-	/* Tooltip:
+	DisplayName: Теневой выстрел
+	Tooltip:
 		'''
-		Fire a pair of shadow blasts that arc towards your cursor
-		Blasted enemies take 40% more damage from damaging debuffs for 8 seconds
-		12 second cooldown
-		''' */
+		Выпускает пару теневых выстрелов, идущих дугой к вашему курсору
+		Поражённые тенью враги получают на 40% больше постепенного урона от ослабений 8 секунд
+		Перезарядка 12 секунд
+		'''
 }

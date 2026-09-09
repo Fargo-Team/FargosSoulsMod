@@ -29,7 +29,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.accessory = true;
             Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 7);
-            //Item.defense = 8;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -37,13 +36,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             //magical bulb
             MagicalBulb.AddEffects(player, Item);
-            //player.AddEffect<IvyVenomEffect>(Item);
 
             //lihzahrd treasure
             player.buffImmune[ModContent.BuffType<DaybrokenBuff>()] = true;
             player.buffImmune[ModContent.BuffType<FusedBuff>()] = true;
             player.noKnockback = true;
-            //player.buffImmune[ModContent.BuffType<LowGroundBuff>()] = true;
             fargoPlayer.LihzahrdTreasureBoxItem = Item;
             player.AddEffect<LihzahrdGroundPound>(Item);
             player.AddEffect<DiveEffect>(Item);
@@ -52,14 +49,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //celestial rune
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
             player.AddEffect<CelestialRuneAttacks>(Item);
-            //player.AddEffect<CelestialRuneOnhit>(Item);
 
             //chalice
             player.buffImmune[ModContent.BuffType<AtrophiedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<ReverseManaFlowBuff>()] = true;
             player.buffImmune[ModContent.BuffType<AntisocialBuff>()] = true;
-            //player.AddEffect<CultistMinionEffect>(Item);
 
         }
         public override void AddRecipes()
@@ -74,9 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             .AddIngredient(ItemID.FragmentNebula, 1)
             .AddIngredient(ItemID.FragmentStardust, 1)
             .AddIngredient<DeviatingEnergy>(10)
-
             .AddTile(TileID.LunarCraftingStation)
-
             .Register();
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
@@ -97,17 +90,4 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             return damage;
         }
     }
-    /*
-    public class CultistMinionEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<ChaliceHeader>();
-        public override int ToggleItemType => ModContent.ItemType<ChaliceoftheMoon>();
-        public override bool MinionEffect => true;
-        public override void PostUpdateEquips(Player player)
-        {
-            if (!player.HasBuff<SouloftheMasochistBuff>())
-                player.AddBuff(ModContent.BuffType<LunarCultistBuff>(), 2);
-        }
-    } 
-    */
 }

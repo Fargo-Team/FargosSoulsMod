@@ -12,8 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Brain of Cthulhu");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "克苏鲁之脑");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.BrainofCthulhu];
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -92,21 +90,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                     Projectile.Kill();
                 }
             }
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            /*if (Projectile.ai[1] == 2f)
-            {
-                SoundEngine.PlaySound(SoundID.NPCDeath1);
-
-                for (int i = 0; i < 25; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 5);
-                    Main.dust[d].velocity *= 3f;
-                    Main.dust[d].scale += 2f;
-                }
-            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)

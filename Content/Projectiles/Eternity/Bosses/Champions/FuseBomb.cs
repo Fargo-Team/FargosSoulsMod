@@ -12,11 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Fuse Bomb");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 300;

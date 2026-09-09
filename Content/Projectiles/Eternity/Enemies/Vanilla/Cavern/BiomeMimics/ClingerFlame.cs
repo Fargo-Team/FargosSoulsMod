@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.B
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cursed Flames");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.ClingerStaff];
         }
 
@@ -62,20 +61,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.B
                     Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                     Particle p = new ExpandingBloomParticle(pos, new(Main.rand.NextFloat(-2, 2), Main.rand.NextFloat(-6, 6)), new(96, 248, 2), Vector2.One * 0.5f, Vector2.Zero, 10);
                     p.Spawn();
-                    /*
-                    p.Velocity *= 0.5f;
-                    p.Velocity.Y -= 0.5f;
-                    p.Position.X += 6f;
-                    */
-                    /*
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CursedTorch, 0.0f, 0.0f, 100, default, 1f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.5f;
-                    Main.dust[d].velocity.Y -= 0.5f;
-                    Main.dust[d].scale = 1.4f;
-                    Main.dust[d].position.X += 6f;
-                    Main.dust[d].position.Y -= 2f;
-                    */
                 }
             }
         }

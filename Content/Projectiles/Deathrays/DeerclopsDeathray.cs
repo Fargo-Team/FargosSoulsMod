@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Ice Beam");
         }
 
         public override void SetDefaults()

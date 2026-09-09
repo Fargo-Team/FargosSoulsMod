@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Prisma Regalia");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

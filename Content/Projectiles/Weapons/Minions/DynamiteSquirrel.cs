@@ -286,7 +286,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool? CanHitNPC(NPC target)
         {
-            return (target.CanBeChasedBy(Projectile) /*&& (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)*/) || CanExplode ? base.CanHitNPC(target) : false;
+            return target.CanBeChasedBy(Projectile) || CanExplode ? base.CanHitNPC(target) : false;
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -385,7 +385,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.stopsDealingDamageAfterPenetrateHits = true;
             Projectile.timeLeft = 1;
             Projectile.friendly = true;
-            //Projectile.ArmorPenetration = 5; 1.4.5 reforges likely makes this overkill
         }
     }
 }

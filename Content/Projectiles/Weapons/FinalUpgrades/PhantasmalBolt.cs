@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Bolt");
             Main.projFrames[Projectile.type] = 5;
         }
 
@@ -31,8 +30,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.DamageType = DamageClass.Melee;
             Projectile.extraUpdates = 4;
             Projectile.timeLeft = 300;
-
-            //Projectile.usesLocalNPCImmunity = true; Projectile.localNPCHitCooldown = 30;
         }
 
         public override void AI()

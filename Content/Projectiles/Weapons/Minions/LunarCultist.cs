@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 9;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            //ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
         }
 
         public override void SetDefaults()
@@ -207,31 +206,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                                 target.Y -= npc.height + 100;
                             }
                             break;
-
-                        /*case 8: goto case 0;
-                        case 9: //ancient light
-                            Projectile.velocity = Vector2.Zero;
-                            if (Projectile.localAI[0] == 30f)
-                            {
-                                Vector2 spawn = Projectile.Center;
-                                spawn.X -= 30 * Projectile.spriteDirection;
-                                spawn.Y += 12f;
-                                Vector2 vel = npc.Center - spawn;
-                                vel.Normalize();
-                                vel *= 9f;
-                                for (int i = -2; i <= 2; i++)
-                                {
-                                    if (Projectile.owner == Main.myPlayer)
-                                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawn, vel.RotatedBy(Math.PI / 7 * i), ModContent.ProjectileType<LunarCultistLight>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, (Main.rand.NextFloat() - 0.5f) * 0.3f * 6.28318548202515f / 60f);
-                                }
-                            }
-                            if (Projectile.localAI[0] > 60f)
-                            {
-                                Projectile.ai[1]++;
-                                target = npc.Center;
-                                target.Y -= npc.height + 100;
-                            }
-                            break;*/
 
                         default:
                             Projectile.ai[1] = 0f;

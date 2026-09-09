@@ -28,8 +28,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
         {
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.TheHungry];
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
-            /*ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;*/
         }
 
         public override void SetDefaults()
@@ -41,7 +39,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
             Projectile.timeLeft = 900;
             Projectile.tileCollide = false;
             Projectile.hostile = true;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.extraUpdates = 2;
             Projectile.hide = true;
@@ -81,7 +78,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
             {
                 Projectile.localAI[0] = 1;
                 OriginPosition = Projectile.Center;
-                //Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value = Main.npcTexture[NPCID.TheHungry];
             }
 
             Timer++;
@@ -171,21 +167,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                 BittenPlayer = target.whoAmI;
                 Projectile.netUpdate = true;
             }
-            /*
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld) //if (Fargowiltas.Instance.MasomodeEXLoaded)
-            {
-                if (!target.tongued)
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, target.Center);
-                target.AddBuff(BuffID.TheTongue, 10);
-            }
-            */
+
             target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            //spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-
             if (!TextureAssets.Chain12.IsLoaded)
                 return false;
 
@@ -235,26 +222,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
 
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            /*for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 2)
-            {
-                Color color27 = color26 * Projectile.Opacity * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }*/
-
-            /*
-            if (Telegraphing)
-            {
-                Color color = Color.DeepPink;
-                Asset<Texture2D> line = TextureAssets.Extra[178];
-                float opacity = 0.9f;
-                float rot = Projectile.rotation;
-                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, color * opacity, rot, new Vector2(0, line.Height() * 0.5f), new Vector2(0.47f, Projectile.scale * 7), SpriteEffects.None);
-            }
-            */
-
             var drawColor = lightColor;
 
             if (CanDamage() != false)
@@ -273,8 +240,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                 drawColor *= 0.6f;
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(drawColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-
-            //spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             return false;
         }
 

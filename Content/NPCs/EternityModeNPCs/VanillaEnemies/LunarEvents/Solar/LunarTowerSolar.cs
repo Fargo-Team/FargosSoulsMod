@@ -266,34 +266,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                     speed *= 5f;
                     for (int i = -2; i <= 2; i++)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed.RotatedBy(i * rotate), ProjectileID.CultistBossFireBall, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.5f), 0f, Main.myPlayer);
-
-                    /*
-                    if (NPC.CountNPCS(NPCID.SolarCrawltipedeHead) <= 0 && WorldSavingSystem.MasochistModeReal) //spawn john
-                    {
-                        int n = NPC.NewNPC(npc.GetSource_FromThis(), (int)npc.Center.X, (int)(npc.Center.Y - npc.height * 0.45f), NPCID.SolarCrawltipedeHead);
-                        if (Main.npc[n].active)
-                        {
-                            Main.npc[n].GivenName = "John Crawltipede";
-                            Main.npc[n].life *= 6;
-
-                        }
-                    }
-                    */
                 }
 
             }
             if (AttackTimer > IdleTime)
             {
-                /*
-                for (int i = 0; i < Main.maxNPCs; i++)
-                {
-                    
-                    if (Main.npc[i].active && (Main.npc[i].type == NPCID.SolarCrawltipedeBody || Main.npc[i].type == NPCID.SolarCrawltipedeTail))
-                    {
-                        Main.npc[i].GivenName = "John Crawltipede";
-                    }
-                }
-                */
                 RandomAttack(npc);
             }
         }

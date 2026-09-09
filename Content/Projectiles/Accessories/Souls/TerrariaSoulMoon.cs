@@ -71,11 +71,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.velocity.X = -0.15f;
                 Projectile.velocity.Y = -0.05f;
             }
-            /*
-            Projectile.velocity *= 1.06f;
-            Projectile.velocity = Projectile.velocity.ClampLength(0, 20f);
-            */
-
             Projectile.rotation += 0.04f;
         }
     }

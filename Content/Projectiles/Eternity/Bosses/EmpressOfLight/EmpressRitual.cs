@@ -52,38 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             float maxTime = Projectile.ai[2];
             float endTime = 30f;
             Projectile.scale = 1f;
-            //NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], npcType);
-            /*
-            if (npc.TypeAlive(NPCID.HallowBoss))
-            {
-                if (npc.GetGlobalNPC<EmpressofLight>().Ritual)
-                {
-                    Timer = 0;
-                }
-                else
-                {
-                    if (Timer < maxTime - endTime)
-                        Timer = (int)(maxTime - endTime);
-                }
-            }
-            else
-            {
-                Projectile.Kill();
-            }
-            */
             Projectile.rotation += 1f;
-
-            /*
-            Player player = Main.LocalPlayer;
-            if (player.active && !player.dead && !player.ghost)
-            {
-                float distance = player.Distance(Projectile.Center);
-                if (distance > threshold && distance < threshold * 4f)
-                {
-                    
-                }
-            }
-            */
             if (Projectile.Opacity >= 1f)
             {
                 foreach (Projectile p in Main.ActiveProjectiles)
@@ -163,10 +132,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
                 Main.EntitySpriteDraw(texture2D13, starPos + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, finalRot, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
             Main.spriteBatch.ResetToDefault();
-
-
-            // base.PreDraw(ref lightColor);
-
 
             var target = Main.LocalPlayer;
 

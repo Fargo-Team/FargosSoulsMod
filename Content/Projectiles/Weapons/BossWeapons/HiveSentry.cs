@@ -1,13 +1,19 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Verlet;
+using FargowiltasSouls.Content.Buffs;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json.Linq;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Map;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
@@ -20,7 +26,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public List<VerletSegment> VerletChain;
         public int ChainLength = 6;
         public float Tension = 0;
-
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -65,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             Tension = (Projectile.Distance(hornet.Bottom + offset) * 0.004f);
 
-            Projectile.velocity = Projectile.velocity + gravityacc;
+            Projectile.velocity = (Projectile.velocity + gravityacc).RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
             Projectile.rotation = Projectile.position.AngleTo(hornet.position) + MathHelper.PiOver2;
 
             if (Math.Abs(Main.windSpeedCurrent) > 0)
@@ -74,8 +79,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (Projectile.Distance(hornet.Bottom + offset) > 45)
             {
                 Projectile.velocity = Projectile.velocity.MoveTowards(towardshornet * 16, (float)Math.Round(Tension, 3));
-                if (Projectile.velocity == Vector2.UnitY * Projectile.velocity || Projectile.velocity == Vector2.UnitX * Projectile.velocity)
-                    Projectile.velocity = Vector2.Zero;
+                Projectile.velocity = Projectile.velocity.RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
+
+            }
+            if (Projectile.Distance(hornet.Bottom + offset) > 100)
+            {
+                Projectile.velocity = Projectile.velocity.MoveTowards(towardshornet * 16, (float)Math.Round(Tension, 3)) * 0.95f;
+                Projectile.velocity = Projectile.velocity.RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
             }
 
             if (Projectile.velocity.Y > 16f)
@@ -89,49 +99,74 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             if (BeeTimer > 0)
                 BeeTimer -= 1;
-            // collision checks
 
+            // collision checks
+            bool speed = Math.Abs(Projectile.velocity.Y) > 10 || Math.Abs(Projectile.velocity.X) > 10;
             foreach (var p in Main.ActiveProjectiles) // other projectiles
             {
-                if (Projectile.Colliding(Projectile.Hitbox, p.Hitbox) && !(Projectile.Distance(hornet.Bottom + offset) > 200) && p.velocity != Vector2.Zero 
-                    && p.type != Projectile.type &&  p.type != ModContent.ProjectileType<BeeVisual>() && p.type != ModContent.ProjectileType<HiveField>())
+                bool collide = p.Colliding(p.Hitbox, Projectile.Hitbox);
+                bool exclude = p.type != Projectile.type 
+                    && p.type != ModContent.ProjectileType<BeeVisual>() 
+                    && p.type != ModContent.ProjectileType<HiveHornet>()
+                    && !(Main.projPet[p.type] && p.minion != true);
+                if (collide && exclude)
                 {
-                    Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitY) * 0.5f;
-                    Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitX) * 0.5f;
-                }
-                if (Projectile.Colliding(Projectile.Hitbox, p.Hitbox) && BeeTimer == 0
-                    && p.type != Projectile.type && p.type != ModContent.ProjectileType<BeeVisual>() && p.type != ModContent.ProjectileType<HiveField>() && p.type != ModContent.ProjectileType<HiveHornet>())
-                {
-                    BeeTimer = 20;
-                    HiveField.BeeZone(Projectile.Center, 100, 1, Projectile.InheritSource(Projectile));
+                    if (BeeTimer == 0)
+                    {
+                        BeeTimer = 20;
+                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile));
+                    }
+                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && p.velocity != Vector2.Zero && speed)
+                    {
+
+                        Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitY);
+                        Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitX);
+                    }
                 }
             }
 
             foreach (var npc in Main.ActiveNPCs) // npcs
             {
-                if (Projectile.Colliding(Projectile.Hitbox, npc.Hitbox) && !(Projectile.Distance(hornet.Bottom + offset) > 200) && npc.velocity != Vector2.Zero)
+                bool collide = Projectile.Colliding(Projectile.Hitbox, npc.Hitbox);
+                bool exclude = npc.friendly != true;
+                if (collide && exclude)
                 {
-                    Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitY) * 0.5f;
-                    Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitX) * 0.5f;
-                }
-                if (Projectile.Colliding(Projectile.Hitbox, npc.Hitbox) && BeeTimer == 0 && npc.friendly != true)
-                {
-                    BeeTimer = 20;
-                    HiveField.BeeZone(Projectile.Center, 100, 1, Projectile.InheritSource(Projectile));
+                    if (BeeTimer == 0)
+                    {
+                        BeeTimer = 20;
+                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile));
+                    }
+                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && npc.velocity != Vector2.Zero && speed)
+                    {
+                        Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitY);
+                        Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitX);
+                    }
                 }
             }
 
             foreach (var player in Main.ActivePlayers) // players
             {
-                if (Projectile.Colliding(Projectile.Hitbox, player.Hitbox) && !(Projectile.Distance(hornet.Bottom + offset) > 200) && player.velocity != Vector2.Zero)
+                bool collide = Projectile.Colliding(Projectile.Hitbox, player.Hitbox);
+
+                if (collide)
                 {
-                    Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitY) * 0.5f;
-                    Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitX) * 0.5f;
-                }
-                if (Projectile.Colliding(Projectile.Hitbox, player.Hitbox)&& BeeTimer == 0)
-                {
-                    BeeTimer = 20;
-                    HiveField.BeeZone(Projectile.Center, 100, 1, Projectile.InheritSource(Projectile));
+                    if (BeeTimer == 0)
+                    {
+                        BeeTimer = 40;
+                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile));
+                    }
+                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && player.velocity != Vector2.Zero)
+                    {
+                        if (player.controlDown && player.controlJump)
+                        {
+                            Projectile.velocity.X += player.velocity.X * 0.3f;
+                        }
+                        else 
+                        {
+                            Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitY);
+                            Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitX);
+                        }
+                    }
                 }
             }
 
@@ -143,15 +178,45 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
             }
         }
+        public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source)
+        {
+            for (int i = 0; i < 10; i++)
+                new SmokeCloudParticle(pos + Main.rand.NextVector2Circular(range, range), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 60, 0.5f, 1f).Spawn();
+
+            if (timer % 1 == 0 && FargoSoulsUtil.HostCheck)
+            {
+                for (int i = 0; i < 2; i++)
+                    Projectile.NewProjectile(source, pos + Main.rand.NextVector2Circular(range, range) * 0.9f, Main.rand.NextVector2Circular(2, 2), ModContent.ProjectileType<BeeVisual>(), 0, 0, Main.myPlayer, 40);
+            }
+
+            foreach (var player in Main.ActivePlayers)
+            {
+                if (!player.dead && player.Distance(pos) < range)
+                {
+                    if (player.hostile)
+                        player.AddBuff(ModContent.BuffType<BeeDamageBuff>(), (int)(timer * 60));
+                    else
+                        player.AddBuff(BuffID.Honey, 60 * 2);
+                }
+            }
+            foreach (var npc in Main.ActiveNPCs)
+            {
+                if (npc.friendly != true)
+                {
+                    if (npc.Center.Distance(pos) < range)
+                    {
+                        npc.AddBuff(ModContent.BuffType<HiveDamageBuff>(), (int)(timer * 60));
+                    }
+                }
+            }
+        }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
             if (projHitbox.Intersects(targetHitbox))
             {
                 return true;
             }
-            Vector2 objectPosition = targetHitbox.TopLeft();
-            Vector2 objectDimensions = targetHitbox.Size();
-            return (Collision.CheckAABBvLineCollision(objectPosition, objectDimensions, Projectile.Top, Projectile.Bottom));
+            return false;
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {

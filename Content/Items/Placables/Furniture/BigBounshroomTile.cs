@@ -178,8 +178,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             short tileFrameX = tile.TileFrameX;
             short tileFrameY = tile.TileFrameY;
             var DividedY = tileFrameY / FrameYSize;// divide frameY by 54
-            /* each tile is 54, we know which orientation is which depending on if when you divide it, 
-            it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
+            // each tile is 54, we know which orientation is which depending on if when you divide it, 
+            // it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 
             if (!TileDrawing.IsVisible(tile))

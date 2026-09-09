@@ -61,15 +61,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.StardustHelmet)
             .AddIngredient(ItemID.StardustBreastplate)
             .AddIngredient(ItemID.StardustLeggings)
-            //stardust wings
-            //.AddIngredient(ItemID.StardustPickaxe);
-            .AddIngredient(ItemID.StardustCellStaff) //estee pet
+            .AddIngredient(ItemID.StardustCellStaff)
             .AddIngredient(ItemID.StardustDragonStaff)
             .AddIngredient(ItemID.RainbowCrystalStaff)
-            //MoonlordTurretStaff
-
-
-                .AddTile<EnchantedTreeSheet>()
+            .AddTile<EnchantedTreeSheet>()
             .Register();
         }
     }
@@ -115,15 +110,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         Main.WaveQuality = 1;
                 }
 
-                /*for (int i = 0; i < Main.maxPlayers; i++)
-                {
-                    Player p = Main.player[i];
-                    if (p.active && !p.dead && !p.ghost && !p.HasEffect<StardustEffect>())
-                    {
-                        p.AddBuff(ModContent.BuffType<TimeFrozenBuff>(), modPlayer.freezeLength);
-                    }
-                }*/
-
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
                     NPC npc = Main.npc[i];
@@ -137,16 +123,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     if (p.active && !(p.minion && !ProjectileID.Sets.MinionShot[p.type]) && !p.FargoSouls().TimeFreezeImmune && p.FargoSouls().TimeFrozen == 0)
                     {
                         p.FargoSouls().TimeFrozen = modPlayer.freezeLength;
-
-                        /*if (p.owner == Player.whoAmI && p.friendly && !p.hostile)
-                        {
-                            //p.maxPenetrate = 1;
-                            if (!p.usesLocalNPCImmunity && !p.usesIDStaticNPCImmunity)
-                            {
-                                p.usesLocalNPCImmunity = true;
-                                p.localNPCHitCooldown = 1;
-                            }
-                        }*/
                     }
                 }
 

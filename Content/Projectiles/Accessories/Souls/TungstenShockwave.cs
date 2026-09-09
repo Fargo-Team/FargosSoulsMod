@@ -30,7 +30,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.tileCollide = false;
             Projectile.light = 0.75f;
             Projectile.ignoreWater = true;
-            //Projectile.extraUpdates = 1;
             AIType = ProjectileID.Bullet;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
@@ -43,7 +42,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public override void OnSpawn(IEntitySource source)
         {
             SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost with { Pitch = 0.3f }, Projectile.Center);
-            //Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
             => Projectile.Distance(FargoSoulsUtil.ClosestPointInHitbox(targetHitbox, Projectile.Center)) < projHitbox.Width / 2;
@@ -113,27 +111,5 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             modifiers.Knockback *= 3;
             hits += 1;
         }
-        /*
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            for (int i = 0; i < 50; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-            for (int i = 0; i < 30; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
-            }
-        }
-        */
     }
 }

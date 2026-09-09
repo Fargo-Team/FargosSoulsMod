@@ -268,10 +268,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 UpdatePupil();
             }
-            /*Main.NewText("local0 " + localAI0.ToString()
-                + " local1 " + localAI1.ToString()
-                + " ai0 " + Projectile.ai[0].ToString()
-                + " ai1 " + Projectile.ai[1].ToString());*/
         }
 
         private void UpdatePupil()
@@ -343,13 +339,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
 
             Texture2D pupil = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "TrueEyePupil").Value;
             Vector2 pupilOffset = new Vector2(localAI1 / 2f, 0f).RotatedBy(localAI0);
             pupilOffset += new Vector2(0f, -6f).RotatedBy(Projectile.rotation);
             Vector2 pupilOrigin = pupil.Size() / 2f;
-            Main.EntitySpriteDraw(pupil, pupilOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(pupil.Bounds), Projectile.GetAlpha(lightColor), 0f, pupilOrigin, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(pupil, pupilOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(pupil.Bounds), Projectile.GetAlpha(lightColor), 0f, pupilOrigin, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

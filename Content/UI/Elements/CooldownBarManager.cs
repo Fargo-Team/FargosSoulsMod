@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.UI.Elements
         public override string InterfaceLayerName => "Fargos: Cooldown Bars";
         public static List<UICooldownBar> uiCooldownBars = [];
         public static CooldownBarManager Instance;
-        //public static List<UICooldownBar> CooldownBars;
         public const int BarWidth = 130;
         public const int BarHeight = 58;
         public const int SpaceBetweenBars = 10;
@@ -56,10 +55,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             else
             {
                 UICooldownBar newBar = new(nameKey, FargoAssets.UI.CooldownBarTexture.Value, FargoAssets.UI.CooldownBarFillTexture.Value, FargoAssets.UI.CooldownBarTicksTexture.Value, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
-                //int nX = i / 3;
-                //int nY = i % 3;
                 int nY = i;
-                //newBar.Left.Set(x + nX * (SpaceBetweenBars + BarWidth), 0);
                 newBar.Left.Set(x, 0);
                 newBar.Top.Set(y + nY * (SpaceBetweenBars + BarHeight), 0);
                 Instance.Append(newBar);
@@ -79,11 +75,6 @@ namespace FargowiltasSouls.Content.UI.Elements
             if (!ClientConfig.Instance.CooldownBars)
                 return;
             base.Draw(spriteBatch);
-            /*
-            foreach (UICooldownBar cooldownBar in CooldownBars)
-            {
-                cooldownBar.Draw(spriteBatch);
-            }*/
         }
     }
 }

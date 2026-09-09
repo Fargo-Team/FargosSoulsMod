@@ -275,14 +275,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Texture2D text = TextureAssets.Projectile[Type].Value;
             int height = text.Height / Main.projFrames[Type];
             Rectangle frame = new(0, Projectile.frame * height, text.Width, height);
-
-            //float count = 10;
-            //for (int i = 0; i < count; i++)
-            //{
-            //    float scale = (1 - (i / count));
-            //    Color c = Color.SkyBlue * opac * (i/count);
-            //    Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor, 0, frame.Size() / 2, Projectile.scale * scale, SpriteEffects.None);
-            //}
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor * opac);
             return false;
         }

@@ -58,49 +58,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class RemoteControlDR : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         private static readonly int[] ElectricAttacks =
         [
-            /*
-            ProjectileID.DeathLaser,
-            ProjectileID.EyeLaser,
-            ProjectileID.PinkLaser,
-            ProjectileID.EyeBeam,
-            ProjectileID.MartianTurretBolt,
-            ProjectileID.BrainScramblerBolt,
-            ProjectileID.GigaZapperSpear,
-            ProjectileID.RayGunnerLaser,
-            ProjectileID.SaucerLaser,
-            ProjectileID.NebulaLaser,
-            ProjectileID.VortexVortexLightning,
-            ProjectileID.DD2LightningBugZap,
-            ProjectileID.EyeBeam,
-            */
             ModContent.ProjectileType<RainExplosion>(),
             ModContent.ProjectileType<RemoteLightning>(),
             ModContent.ProjectileType<RemoteLightningExplosion>()
         ];
         public static bool ElectricAttack(Projectile projectile, Player player)
         {
-            if (player.HasBuff<SuperchargedBuff>() /*|| NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()) */)
+            if (player.HasBuff<SuperchargedBuff>())
                 return false;
-            /*
-            if (projectile.ModProjectile == null)
-            {
-                if (projectile.aiStyle == ProjAIStyleID.MartianDeathRay || projectile.aiStyle == ProjAIStyleID.ThickLaser || projectile.aiStyle == ProjAIStyleID.LightningOrb || ElectricAttacks.Contains(projectile.type))
-                    return true;
-            }
-            else if (projectile.ModProjectile is BaseDeathray || ElectricAttacks.Contains(projectile.type))
-            {
-                return true;
-            }
-            else
-            {
-                string name = projectile.ModProjectile.Name.ToLower();
-                if (name.Contains("lightning") || name.Contains("electr") || name.Contains("thunder") || name.Contains("laser") || name.Contains("zap") || name.Contains("beam"))
-                    return true;
-            } */
 
             if (ElectricAttacks.Contains(projectile.type))
                 return true;
@@ -163,7 +132,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class RemoteLightningEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffect<RemoteLightningEffect>();
         public static int BaseDamage(Player player) => (int)(FargoSoulsUtil.HighestDamageTypeScaling(player, 800));

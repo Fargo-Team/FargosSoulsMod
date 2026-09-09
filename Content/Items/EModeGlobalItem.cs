@@ -194,11 +194,6 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-            //ammo nerf
-            //if (ammo.ammo == AmmoID.Arrow || ammo.ammo == AmmoID.Bullet || ammo.ammo == AmmoID.Dart)
-            //{
-            //    damage -= (int)Math.Round(ammo.damage * player.GetDamage(DamageClass.Ranged).Additive * 0.5, MidpointRounding.AwayFromZero); //always round up
-            //}
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
@@ -258,40 +253,8 @@ namespace FargowiltasSouls.Content.Items
 
             if (item == player.HeldItem)
                 ePlayer.WeaponHitCounter = 0;
-
-            /*
-            if (item.type == ItemID.RodOfHarmony && FargoUtils.AnyBossAlive())
-            {
-                player.hurtCooldowns[0] = 0;
-                var defense = player.statDefense;
-                float endurance = player.endurance;
-                player.statDefense.FinalMultiplier *= 0;
-                player.endurance = 0;
-                player.Hurt(PlayerDeathReason.ByCustomReason(Language.GetTextValue("Mods.FargowiltasSouls.DeathMessage.RodOfHarmony", player.name)), player.statLifeMax2 / 7, 0, false, false, 0, false);
-                player.statDefense = defense;
-                player.endurance = endurance;
-            }
-            */
-            //TODO: mana pot rework
-            /*
-            if (item.healMana > 0)
-            {
-                return !player.HasBuff(BuffID.ManaSickness);
-            }
-            */
             return base.CanUseItem(item, player);
         }
-        //TODO: mana pot rework
-        /*
-        public override void GetHealMana(Item item, Player player, bool quickHeal, ref int healValue)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                healValue = (int)(healValue * 1.5f);
-            }
-            base.GetHealMana(item, player, quickHeal, ref healValue);
-        }
-        */
 
         public static void SetupBossConsumables()
         {

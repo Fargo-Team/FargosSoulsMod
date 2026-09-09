@@ -13,11 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRa
     {
         public override string Texture => "Terraria/Images/Projectile_605";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Rainbow Slime Spike");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 6;

@@ -52,10 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
-            }*/
+            
             float num801 = 0.4f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -63,13 +60,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.Kill();
                 return;
             }
-            Projectile.scale = num801; /*(float)Math.Sin(Projectile.localAI[0] * 3.14159274f / maxTime) * 10f * num801;
-            if (Projectile.scale > num801)
-            {
-                Projectile.scale = num801;
-            }*/
+            Projectile.scale = num801;
             float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
@@ -112,8 +104,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
         }
@@ -132,8 +122,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.Electrified, 360);
-            //target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 30);
-            //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 30);
         }
     }
 }

@@ -44,14 +44,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.VortexHelmet)
             .AddIngredient(ItemID.VortexBreastplate)
             .AddIngredient(ItemID.VortexLeggings)
-            //vortex wings
             .AddIngredient(ItemID.VortexBeater)
             .AddIngredient(ItemID.Phantasm)
-            //chain gun
-            //electrosphere launcher
             .AddIngredient(ItemID.SDMG)
-
-                .AddTile<EnchantedTreeSheet>()
+            .AddTile<EnchantedTreeSheet>()
             .Register();
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
@@ -72,8 +68,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 foreach (Projectile fromProj in Main.projectile.Where(p => p != null && p.active && p.friendly && p.whoAmI != toProj.whoAmI && p.owner == player.whoAmI && !TungstenEffect.TungstenAlwaysAffectProj(p) && p.FargoSouls().CanSplit && FargoSoulsUtil.CanDeleteProjectile(p, 0)))
                 {
-                    // if (fromProj.aiStyle != 1)
-                    //    continue;
                     Vector2 dif = toProj.Center - fromProj.Center;
                     int distSq = (int)dif.LengthSquared();
                     if (distSq < 1 || float.IsNaN(distSq))
@@ -82,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     rSquared += 100;
                     Vector2 force = Utils.SafeNormalize(dif, Vector2.UnitY);
                     const float gravityConstant = 9000f; // tweak
-                    force *= gravityConstant /* (toProj.Size.Length() * fromProj.Size.Length())*/ / rSquared;
+                    force *= gravityConstant / rSquared;
                     fromProj.velocity += force;
                 }
             }

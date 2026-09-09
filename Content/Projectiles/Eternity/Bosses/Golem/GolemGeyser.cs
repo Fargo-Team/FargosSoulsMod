@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Geyser");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 2;

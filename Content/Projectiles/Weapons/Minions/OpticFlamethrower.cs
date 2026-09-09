@@ -95,8 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Vector2 previousPosOffset = Projectile.oldPos[2] - Projectile.position;
             float prevPosRotation = Projectile.oldRot[2] + Main.GlobalTimeWrappedHourly * 1.2f;
-            /*Main.EntitySpriteDraw(texture2D13, previousPosOffset + value4 - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
-                color, prevPosRotation, origin2, scale, effects, 0);*/
+
             Main.EntitySpriteDraw(texture2D13, previousPosOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
                 color, prevPosRotation, origin2, scale, effects, 0);
 

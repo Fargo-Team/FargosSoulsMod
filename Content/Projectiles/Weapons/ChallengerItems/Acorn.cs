@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Timber/TimberAcorn";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Acorn");
-        }
-
         public override void SetDefaults()
         {
             base.SetDefaults();

@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override string VineTexture => "Terraria/Images/Chain4";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Planty Tentacle");
             Main.projFrames[Type] = Main.npcFrameCount[NPCID.ManEater];
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
@@ -26,7 +25,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override string VineTexture => "Terraria/Images/Chain5";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Planty Tentacle");
             Main.projFrames[Type] = Main.npcFrameCount[NPCID.ManEater];
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
@@ -38,7 +36,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override string VineTexture => "Terraria/Images/Chains_1";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Planty Tentacle");
             Main.projFrames[Type] = Main.npcFrameCount[NPCID.ManEater];
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
@@ -56,7 +53,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.hostile = true;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.extraUpdates = 0;
             Projectile.timeLeft = 60 * 60 * 60;
@@ -85,13 +81,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             if (Projectile.velocity == Vector2.Zero)
             {
                 Projectile.frame = 0;
-                //Projectile.timeLeft--;
             }
             else
             {
-                //if (counter == 0)
-                //    SoundEngine.PlaySound(SoundID.Item5, Projectile.Center);
-
                 if (true)
                 {
                     Projectile.position += npc.velocity;
@@ -124,39 +116,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                 }
             }
         }
-        /*
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.Item5, Projectile.Center);
-            
-            if (Projectile.localAI[0] != 0 && Projectile.localAI[1] != 0 && counter <= attackTime)
-            {
-                Vector2 originPos = Vector2.UnitX * Projectile.localAI[0] + Vector2.UnitY * Projectile.localAI[1];
-
-                int length = (int)Projectile.Distance(originPos);
-                const int increment = 512;
-                for (int i = 0; i < length; i += increment)
-                {
-                    if (!Main.dedServ)
-                        Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.SafeDirectionTo(originPos) * (i + Main.rand.NextFloat(increment)), Vector2.Zero,
-                        ModContent.Find<ModGore>(Mod.Name, Main.rand.NextBool() ? "Gore_386" : "Gore_387").Type, Projectile.scale);
-                }
-            }
-            
-            //Gore.NewGore(Projectile.Center, Vector2.Zero, mod.GetGoreSlot("Assets/Gores/Plantera/Gore_" + (Main.rand.NextBool() ? "388" : "389")), Projectile.scale);
-        }
-        */
+        
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
         }
-        /*
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-        {
-            return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(),
-                    new Vector2(Projectile.localAI[0], Projectile.localAI[1]), Projectile.Center);
-        }
-        */
+
         public override bool PreDraw(ref Color lightColor)
         {
             if (Projectile.localAI[0] != 0 && Projectile.localAI[1] != 0)

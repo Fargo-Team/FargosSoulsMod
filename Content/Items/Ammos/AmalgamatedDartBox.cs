@@ -14,9 +14,7 @@
 
 //        public override void SetStaticDefaults()
 //        {
-//            DisplayName.SetDefault("Amalgamated Dart Box");
 //            Tooltip.SetDefault("");
-//            
 //        }
 
 //        public override void SetDefaults()

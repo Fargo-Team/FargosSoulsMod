@@ -61,10 +61,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             player.controlUseItem = false;
             player.controlUseTile = false;
             player.controlHook = false;
-            //player.controlMount = false;
-
-            //if (player.mount.Active)
-            //player.mount.Dismount(player);
 
             if (Projectile.velocity != Vector2.Zero)
                 Projectile.rotation = Projectile.velocity.ToRotation();
@@ -73,12 +69,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             {
                 Projectile.localAI[0] = 1;
                 SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing, Projectile.Center);
-                /*for (int i = 0; i < 30; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, 0, 0, 0, default, 2.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
-                }*/
             }
         }
 

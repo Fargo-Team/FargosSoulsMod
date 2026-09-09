@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Javelin");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;

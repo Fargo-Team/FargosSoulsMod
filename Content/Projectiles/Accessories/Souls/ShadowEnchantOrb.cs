@@ -12,11 +12,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class ShadowEnchantOrb : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_18";
-        //readonly int invisTimer = 0;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Shadow Orb");
             ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
 

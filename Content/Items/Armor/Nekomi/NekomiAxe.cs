@@ -110,12 +110,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 dustPoint.X -= 23;
                 dustPoint.Y -= 23;
 
-                /*for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(dustPoint, 46, 46, 86, 0f, 0f, 0, new Color(), scaleModifier * 2f);
-                    Main.dust[dust].velocity *= 1.4f * scaleModifier;
-                }*/
-
                 for (int index1 = 0; index1 < 15; ++index1)
                 {
                     int index2 = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), scaleModifier * 2.5f);

@@ -53,38 +53,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Lighting.AddLight(Projectile.Center, 0.3f, 0.45f, 0.5f);
             if (Projectile.velocity == Vector2.Zero)
             {
-                /*if (Projectile.frameCounter >= Projectile.extraUpdates * 2)
-                {
-                    Projectile.frameCounter = 0;
-                    bool flag = true;
-                    for (int index = 1; index < Projectile.oldPos.Length; ++index)
-                    {
-                        if (Projectile.oldPos[index] != Projectile.oldPos[0])
-                            flag = false;
-                    }
-                    if (flag)
-                    {
-                        Projectile.Kill();
-                        return;
-                    }
-                }
-                if (Main.rand.Next(Projectile.extraUpdates) != 0)
-                    return;
-                for (int index1 = 0; index1 < 2; ++index1)
-                {
-                    float num1 = Projectile.rotation + (float)((Main.rand.Next(2) == 1 ? -1.0 : 1.0) * (float)Math.PI / 2);
-                    float num2 = (float)(Main.rand.NextDouble() * 0.800000011920929 + 1.0);
-                    Vector2 vector2 = new Vector2((float)Math.Cos((double)num1) * num2, (float)Math.Sin((double)num1) * num2);
-                    int index2 = Dust.NewDust(Projectile.Center, 0, 0, 226, vector2.X, vector2.Y, 0, new Color(), 1f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].scale = 1.2f;
-                }
-                if (Main.rand.Next(5) != 0)
-                    return;
-                int index3 = Dust.NewDust(Projectile.Center + Projectile.velocity.RotatedBy((float)Math.PI / 2, new Vector2()) * ((float)Main.rand.NextDouble() - 0.5f) * (float)Projectile.width - Vector2.One * 4f, 8, 8, 31, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Dust dust = Main.dust[index3];
-                dust.velocity = dust.velocity * 0.5f;
-                Main.dust[index3].velocity.Y = -Math.Abs(Main.dust[index3].velocity.Y);*/
             }
             else
             {
@@ -136,20 +104,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.velocity = spinningpoint.RotatedBy(Projectile.ai[0] + (float)Math.PI / 2, new Vector2()) * num1;
                 Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
             }
-
-            /*for (int index1 = 1; index1 < Projectile.oldPos.Length; index1++)
-            {
-                const int max = 5;
-                Vector2 offset = Projectile.oldPos[index1 - 1] - Projectile.oldPos[index1];
-                offset /= max;
-                for (int i = 0; i < 5; i++)
-                {
-                    Vector2 position = Projectile.oldPos[index1] + offset * i;
-                    int index2 = Dust.NewDust(position, Projectile.width, Projectile.height, 160, 0.0f, 0.0f, 0, new Color(), 1f);
-                    Main.dust[index2].scale = Main.rand.Next(70, 110) * 0.013f;
-                    Main.dust[index2].velocity *= 0.2f;
-                }
-            }*/
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -209,7 +163,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     Main.EntitySpriteDraw(texture2D13, value5 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.FlipHorizontally, 0);
                 }
             }
-            //Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

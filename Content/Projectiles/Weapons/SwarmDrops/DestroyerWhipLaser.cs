@@ -38,11 +38,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float duration = 20f;
             Timer++;
             Projectile.alpha = (int)MathHelper.Lerp(0f, 255f, Timer / duration);
-            //Projectile minionAnchor = Main.projectile[(int)Projectile.ai[1]];
             NPC targetAnchor = Main.npc[(int)Projectile.ai[2]];
 
-            if (Timer >= duration)//|| minionAnchor == null || !minionAnchor.Alive() || !minionAnchor.IsMinionOrSentryRelated
-                                  //|| targetAnchor == null || !targetAnchor.Alive())
+            if (Timer >= duration)
             {
                 Projectile.Kill();
                 return;
@@ -54,11 +52,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             d.velocity *= 0;
             d.scale *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f);
 
-            //if (Timer == 1)
             Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.SafeDirectionTo(targetAnchor.Center).ToRotation(), 10);
             Projectile.position -= Projectile.velocity;
-            //Projectile.position += minionAnchor.position - minionAnchor.oldPosition;
-            //Projectile.Center = minionAnchor.Center - Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
         }
 
@@ -82,12 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Rectangle rect = t.Frame(2);
             Main.EntitySpriteDraw(t, pos, t.Frame(2), new Color(255, 189, 163, 127), Projectile.rotation, rect.Bottom(), scale, 0);
             Main.EntitySpriteDraw(t, pos, t.Frame(2, 1, 1), new Color(255, 21, 21, 127), Projectile.rotation, rect.Bottom(), scale, 0);
-
-            //glow circle
-            /*Texture2D c = TextureAssets.Extra[60].Value;
-            Vector2 gscale = new(0.25f, 1);
-            gscale *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f);
-            Main.EntitySpriteDraw(c, pos, null, new Color(255, 21, 21, 0), Projectile.rotation, c.Size() / 2, gscale, SpriteEffects.FlipVertically);*/
 
             return false;
         }

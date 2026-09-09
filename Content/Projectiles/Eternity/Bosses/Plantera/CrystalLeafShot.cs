@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Projectile.hostile = true;
             Projectile.tileCollide = false;
             Projectile.timeLeft = 900;
-            Projectile.aiStyle = -1;//ProjAIStyleID.CrystalLeafShot;
+            Projectile.aiStyle = -1;
             AIType = ProjectileID.CrystalLeafShot;
             Projectile.penetrate = -1;
         }
@@ -105,13 +105,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                         //change rotation towards target
                         Projectile.velocity = Projectile.velocity.RotatedBy(Math.Sign(anglediff) * Math.Min(Math.Abs(anglediff), MathHelper.Pi / redirectTime));
                         Projectile.rotation = Projectile.velocity.ToRotation();
-
-                        /*
-                        float angledif = FargoSoulsUtil.RotationDifference(Projectile.rotation.ToRotationVector2(), Projectile.SafeDirectionTo(player.Center));
-                        float amt = MathHelper.Min(Math.Abs(angledif), MathHelper.Pi / redirectTime);
-                        Projectile.rotation += amt * Math.Sign(angledif);
-                        Projectile.velocity = Projectile.rotation.ToRotationVector2() * Projectile.velocity
-                        */
                     }
 
                 }
@@ -183,18 +176,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             color26 = Projectile.GetAlpha(Color.White);
 
             float scale = Projectile.scale;
-
-            /*
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * scale;
-                Color glowColor = hasRedirect ? Color.HotPink : Color.WhiteSmoke;
-
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + afterimageOffset, rectangle, Projectile.GetAlpha(glowColor), rotation, rectangle.Size() / 2, scale, spriteEffects);
-            }
-            Main.spriteBatch.ResetToDefault();
-            */
             float redirStrength = hasRedirect ? 1 : Projectile.ai[1] / 70f;
             if (Projectile.ai[1] > 0 || hasRedirect)
             {

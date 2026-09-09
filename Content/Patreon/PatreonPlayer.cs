@@ -296,10 +296,6 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.Teleport(pointPoisition, 1);
                     NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, pointPoisition.X, pointPoisition.Y, 1);
 
-                    //draw dust from start to end pos
-
-
-
                     int index = Main.rand.Next(FargowiltasSouls.DebuffIDs.Count);
                     Player.AddBuff(FargowiltasSouls.DebuffIDs[index], 600);
                 }
@@ -461,17 +457,6 @@ namespace FargowiltasSouls.Content.Patreon
 
                 if (Player.manaSick)
                     modifiers.FinalDamage *= 1f - Player.manaSickReduction;
-
-                /*for (int num468 = 0; num468 < 20; num468++)
-                {
-                    int num469 = Dust.NewDust(new Vector2(target.position.X, target.position.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100, default, 2f);
-                    Main.dust[num469].noGravity = true;
-                    Main.dust[num469].velocity *= 2f;
-                    num469 = Dust.NewDust(new Vector2(target.Center.X, target.Center.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100);
-                    Main.dust[num469].velocity *= 2f;
-                }*/
             }
         }
 
@@ -483,17 +468,6 @@ namespace FargowiltasSouls.Content.Patreon
 
                 if (Player.manaSick)
                     modifiers.FinalDamage *= 1f - Player.manaSickReduction;
-
-                /*for (int num468 = 0; num468 < 20; num468++)
-                {
-                    int num469 = Dust.NewDust(new Vector2(target.position.X, target.position.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100, default, 2f);
-                    Main.dust[num469].noGravity = true;
-                    Main.dust[num469].velocity *= 2f;
-                    num469 = Dust.NewDust(new Vector2(target.Center.X, target.Center.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100);
-                    Main.dust[num469].velocity *= 2f;
-                }*/
             }
         }
 
@@ -548,31 +522,6 @@ namespace FargowiltasSouls.Content.Patreon
 
             if (WolfDashing) //dont draw player during dash
                 drawInfo.DrawDataCache.Clear();
-            //HashSet<int> layersToRemove = new HashSet<int>();
-            //for (int i = 0; i < drawInfo.DrawDataCache.Count; i++)
-            //{
-            //    if (JojoTheGamer && drawInfo.DrawDataCache[i] == PlayerLayer.Skin)
-            //    {
-            //        layersToRemove.Add(i);
-            //    }
-            //}
-            //foreach (int i in layersToRemove)
-            //{
-            //    drawInfo.DrawDataCache.RemoveAt(i);
-            //}
-
-            //alternative for jojo changes? idk
-            //Terraria.DataStructures.PlayerDrawLayers.Skin.Hide();
-        }
-
-        public override void FrameEffects()
-        {
-            //if (JojoTheGamer)
-            //{
-            //    Player.legs = Mod.GetEquipSlot("BetaLeg", EquipType.Legs);
-            //    Player.body = Mod.GetEquipSlot("BetaBody", EquipType.Body);
-            //    Player.head = Mod.GetEquipSlot("BetaHead", EquipType.Head);
-            //}
         }
 
         public override void MeleeEffects(Item item, Rectangle hitbox)
@@ -611,18 +560,7 @@ namespace FargowiltasSouls.Content.Patreon
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
             Player drawPlayer = drawInfo.drawPlayer;
-
-            if (Exertype)
-            {
-                //for (int num9 = 0; num9 < 3; num9++)
-                //{
-                //    Main.PlayerRenderer.DrawPlayer(Main.Camera, drawPlayer, drawPlayer.shadowPos[num9], drawPlayer.shadowRotation[num9], drawPlayer.shadowOrigin[num9], 0.5f + 0.2f * (float)num9);
-                //}
-            }
-
         }
-
-
 
         //AFTER IMAGE HELL
         private static bool drawingAfterimage = false;

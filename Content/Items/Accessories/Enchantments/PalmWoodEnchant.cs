@@ -65,26 +65,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<PalmWoodEnchant>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffectEnchant<PalmwoodEffect>();
         public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<PalmWoodEnchant>() ? 140 : 18;
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            /*if (player.HasEffect<TimberEffect>() && player.HasEffect<BorealEffect>())
-            {
-                if (player.Distance(target.Center) > ShadewoodEffect.Range(player, true))
-                    return;
-                if (player.FargoSouls().PalmWoodForceCD <= 0 && Collision.CanHit(player.Center, 0, 0, target.Center, 0, 0))
-                {
-                    Vector2 velocity = Vector2.Normalize(target.Center - player.Center) * 18;
-
-                    int damage = 1000;
-                    //int damage = hitInfo.SourceDamage;
-                    //damage = (int)MathHelper.Clamp(damage, 0, 8000);
-
-                    Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), damage, 2, player.whoAmI);
-
-                    player.FargoSouls().PalmWoodForceCD = 90;
-                }
-            }*/
-        }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
             if (!stunned && player.whoAmI == Main.myPlayer)

@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Creeper");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 60;

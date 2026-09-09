@@ -23,20 +23,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void AI()
         {
-            //dust!
-            /*int dustId = Dust.NewDust(Projectile.position, Projectile.width / 2, Projectile.height + 5, 56, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default(Color), .5f);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(Projectile.position, Projectile.width / 2, Projectile.height + 5, 56, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default(Color), .5f);
-            Main.dust[dustId3].noGravity = true;*/
-
             Projectile.hide = false;
 
             if (++Projectile.localAI[0] == 20)
             {
-                //Projectile.localAI[0] = 0;
-
                 NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1500));
                 if (n == null)
                 {

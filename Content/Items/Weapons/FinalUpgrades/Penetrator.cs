@@ -39,7 +39,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.knockBack = 7f;
             Item.width = 72;
             Item.height = 72;
-            //Item.scale = 1.3f;
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.Penetrator>();
@@ -81,11 +80,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 }
                 else if (player.controlUp && !player.controlDown)
                 {
-                    /*Item.shoot = ModContent.ProjectileType<PenetratorSpinThrown>();
-                    Item.shootSpeed = 6f;
-                    Item.useAnimation = 16;
-                    Item.useTime = 16;*/
-
                     Item.shoot = ModContent.ProjectileType<PenetratorSpinBoundary>();
                     Item.shootSpeed = 1f;
                     Item.useAnimation = 16;
@@ -172,18 +166,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                     if (player.controlDown) // Giga-beam
                         return player.ownedProjectileCounts[Item.shoot] < 1;
 
-                    /*if (player.ownedProjectileCounts[Item.shoot] < 1) // Remember to transfer any changes here to Penetratorspinthrown!
-                    {
-                        Vector2 speed = Main.MouseWorld - player.MountedCenter;
-
-                        if (speed.Length() < 360)
-                            speed = Vector2.Normalize(speed) * 360;
-
-                        Projectile.NewProjectile(source, position, Vector2.Normalize(speed), Item.shoot, damage, knockback, player.whoAmI, speed.X, speed.Y);
-                    }*/
-
                     Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ai2: 1);
-
                     return false;
                 }
 
@@ -247,7 +230,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void AddRecipes()
         {
             CreateRecipe()
-                //.AddIngredient<EnergizerMoon>()
                 .AddIngredient<EternalEnergy>(30)
                 .AddIngredient<AbomEnergy>(30)
                 .AddIngredient<DeviatingEnergy>(30)

@@ -21,8 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Love Ray");
         }
         const int MaxLength = 2000;
         int Length = 10;

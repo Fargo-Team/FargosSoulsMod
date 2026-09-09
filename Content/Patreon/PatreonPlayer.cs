@@ -39,6 +39,9 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Closet;
         public bool RunkeyMonkeyy;
         public bool Lumina;
+
+        public bool xolr;
+
         public int LuminaPotionStacks;
         #endregion
 
@@ -120,6 +123,7 @@ namespace FargowiltasSouls.Content.Patreon
             Closet = false;
             RunkeyMonkeyy = false;
             Lumina = false;
+            xolr = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -127,7 +131,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -244,6 +248,9 @@ namespace FargowiltasSouls.Content.Patreon
                 case "Lumina":
                     Lumina = true;
                     break;
+                case "xolr":
+                    xolr = true;
+                    break;
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -344,6 +351,30 @@ namespace FargowiltasSouls.Content.Patreon
             modPlayer.FargoDash = DashManager.DashType.Crystal;
             modPlayer.CrystalAssassinDiagonal = true;
             modPlayer.HasDash = true;
+        }
+
+        public static void Xolr_CheckBaseDash(Player player)
+        {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
+            bool justDashed = modPlayer.XolrDashActive && player.dashType == 1 && modPlayer.xolrDashDelay == 0 && player.dashDelay == -1;
+            modPlayer.xolrDashDelay = player.dashDelay;
+
+            if (!justDashed)
+                return;
+
+            if (Main.rand.NextFloat() < 0.01f)
+            {
+                for (int i = 0; i < 30; i++)
+                    Dust.NewDust(player.position, player.width, player.height, DustID.Confetti, player.velocity.X * 0.3f, player.velocity.Y * 0.3f);
+
+                FargoSoulsPlayer.Squeak(player.Center, 1f); 
+
+                LocalizedText deathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.XolrInstakill");
+                player.KillMe(PlayerDeathReason.ByCustomReason(deathText.ToNetworkText(player.name)), 10000, player.direction);
+
+            }
+
         }
 
         public static void Lumina_ConsumePotion(Player player)

@@ -16,6 +16,7 @@ using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -449,6 +450,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             DashManager.AddDashes(Player);
             DashManager.ManageDashes(Player);
+            PatreonPlayer.Xolr_CheckBaseDash(Player);
 
             if (LihzahrdTreasureBoxItem != null)
                 TryFastfallUpdate();

@@ -4657,7 +4657,7 @@ DeathBloom: {
 	/* Tooltip:
 		'''
 		{$CommonItemTooltip.Sentry}
-		Summons a corpse flower which coughs out pollen at nearby enemies
+		Summons a corpse flower to cough out pollen at nearby enemies
 		'Only plastic flowers never die'
 		''' */
 }

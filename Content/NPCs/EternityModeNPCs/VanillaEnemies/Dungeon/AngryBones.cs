@@ -206,7 +206,34 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 {
                     npc.knockBackResist = 0f;
                     npc.velocity.X *= 0.95f;
+                    npc.direction = npc.oldDirection;
                 }
+
+                if (weapon.ai[1] >= BoneFlail.SwingTime || weapon.ai[2] > 0)
+                {
+                    // Main.NewText("hii");
+                    armRotation = npc.AngleTo(weapon.Center); //MathHelper.Lerp(armRotation, npc.AngleTo(weapon.Center), 0.2f);
+                }
+                else
+                {
+                    float sizeInterpolant = (float)Math.Sin(weapon.rotation) + 1;
+                    sizeInterpolant /= 2f;
+
+                    //float rot = MathHelper.Lerp(-35, -125, sizeInterpolant);
+                    armRotation = MirrorAngle(-npc.AngleTo(weapon.Center));
+                }
+
+                Vector2 armrotvec = armRotation.ToRotationVector2();
+                armrotvec.Y *= npc.spriteDirection;
+                float armrot = armrotvec.ToRotation();
+
+                int frame = npc.frame.Y / npc.frame.Height;
+                int[] upframes = [2, 3, 4, 9, 10, 11];
+                Rectangle armRect = (Rectangle)armSource;
+                Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upframes.Contains(frame) ? 2 : 0)).RotatedBy(npc.rotation);
+                Vector2 handPos = armPos + (armrot + npc.rotation + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * armRect.Height * 0.8f * npc.scale;
+                weapon.localAI[1] = handPos.X;
+                weapon.localAI[2] = handPos.Y;
             }
 
             if (AttackTimer < 0) // cd
@@ -264,7 +291,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     {
                         if (HeldProjectile == (int)WeaponType.HeldSpear)
                         {
-                            float thrustInterpolant = 0.55f;
                             armRotation = Utils.AngleLerp(armRotation, MathHelper.ToRadians(25), 0.7f);
                             swordRotation = Utils.AngleLerp(swordRotation, MathHelper.ToRadians(-15), 0.7f);
                             swordOrigin = Vector2.Lerp(swordOrigin, new Vector2(48, 42), 0.35f);
@@ -307,8 +333,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (npc.IsABestiaryIconDummy)
                 return true;
 
-            if (HeldProjectile != (int)WeaponType.HeldSpear && (HeldProjectile != -1 || HeldProjectile == -1))
+            if (HeldProjectile == -1)
                 return true;
+
+            if (HeldProjectile != (int)WeaponType.HeldSpear && HeldProjectile != -1)
+            {
+                Projectile projectile = Main.projectile[HeldProjectile];
+
+
+                if (!projectile.Alive())
+                    return true;
+
+                if (projectile.Alive() && projectile.type != ModContent.ProjectileType<BoneFlail>())
+                    return true;
+            }
+
+            Main.NewText(HeldProjectile);
 
             Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Armless");
 

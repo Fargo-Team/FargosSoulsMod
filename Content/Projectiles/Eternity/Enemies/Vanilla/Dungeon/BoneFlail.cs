@@ -30,7 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         }
 
         public ref float TypeCache => ref Projectile.localAI[0];
-        public ref float FlailType => ref Projectile.localAI[1];
+        //public ref float FlailType => ref Projectile.localAI[1];
+        public int FlailType;
         public ref float OwnerIndex => ref Projectile.ai[0];
         public ref float AttackTimer => ref Projectile.ai[1];
 
@@ -48,6 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             Projectile.friendly = false;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
             Projectile.aiStyle = -1;
+            //Projectile.hide = true;
 
             Projectile.penetrate = -1;
         }
@@ -55,11 +57,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         {
             writer.Write(Projectile.localAI[0]);
             writer.Write(Projectile.localAI[1]);
+            writer.Write(Projectile.localAI[2]);
+            writer.Write(FlailType);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Projectile.localAI[0] = reader.ReadSingle();
             Projectile.localAI[1] = reader.ReadSingle();
+            Projectile.localAI[2] = reader.ReadSingle();
+            FlailType = reader.ReadInt32();
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -80,6 +86,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             bool attacking = AttackState > 0 || OwnerIndex < 0;
             float progress = attacking ? 1 : 0;
             SpriteEffects effects = SpriteEffects.FlipHorizontally;
+
+            float sizeInterpolant = (float)Math.Sin(Projectile.rotation) + 1;
+            sizeInterpolant /= 2f;
+            //Main.NewText(sizeInterpolant);
+            if (AttackState != 0 || OwnerIndex <= -1)
+                sizeInterpolant = 0;
+            float scale = MathHelper.Lerp(Projectile.scale, Projectile.scale * 0.65f, sizeInterpolant);
             if (progress == 0)
             {
                 progress = Utils.GetLerpValue(SwingTime - AngryBones.TelegraphTime, SwingTime, AttackTimer, true);
@@ -96,18 +109,30 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 }
             }
 
+            Vector2 internalPosition = new Vector2(Projectile.localAI[1], Projectile.localAI[2]);
+            Vector2 handPosition = internalPosition - new Vector2(6, 0).RotatedBy(Projectile.AngleTo(internalPosition));
+            Color color = Projectile.GetAlpha(Color.Lerp(Color.Black * 0.8f, lightColor, scale));
             if (OwnerIndex > -1)
             {
-                float scale = Projectile.scale * 0.7f;
-                NPC owner = Main.npc[(int)OwnerIndex];
-                for (int i = 0; i < Projectile.Distance(owner.Center); i += (int)(chain.Width() * scale))
+                float chainScale = Projectile.scale * 0.7f;
+                for (int i = 0; i < Projectile.Distance(handPosition); i += (int)(chain.Width() * chainScale))
                 {
-                    //Main.NewText(i);
                     Texture2D textureToUse = chain.Value;
-                    Main.EntitySpriteDraw(textureToUse, Projectile.Center + new Vector2(i, 0).RotatedBy(Projectile.AngleTo(owner.Center)) - Main.screenPosition, null, lightColor, Projectile.rotation, textureToUse.Size() / 2, scale, SpriteEffects.None);
+                    Main.EntitySpriteDraw(textureToUse, handPosition - new Vector2(i, 0).RotatedBy(Projectile.AngleTo(handPosition)) - Main.screenPosition, null, color, Projectile.AngleTo(handPosition), textureToUse.Size() / 2, chainScale, SpriteEffects.None);
                 }
+                //Main.EntitySpriteDraw(handle.Value, handPosition - Main.screenPosition, null, lightColor, Projectile.AngleTo(handPosition), handle.Size() / 2, chainScale, SpriteEffects.None);
             }
-            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, rect, lightColor, Projectile.rotation, origin, 1, effects);
+            float rot = 5 * scale;
+
+            if (AttackState != 0)
+            {
+                rot = Projectile.AngleTo(handPosition);
+            }
+
+            if (OwnerIndex <= -1)
+                rot = Projectile.rotation;
+
+            Main.EntitySpriteDraw(t.Value, Projectile.Center - new Vector2() - Main.screenPosition, rect, color, rot, origin, scale, effects);
             //Projectile.hide = true;
             return false;
         }
@@ -199,13 +224,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 {
                     owner.knockBackResist = 0.3f;
                     Projectile.tileCollide = false;
-                    Projectile.rotation += MathHelper.ToRadians(15);
+                    Projectile.rotation += MathHelper.ToRadians(15) * owner.direction;
                     Projectile.timeLeft = 200;
 
-                    Vector2 displacement = Projectile.rotation.ToRotationVector2() * 30;
+                    Vector2 displacement = Projectile.rotation.ToRotationVector2() * 40;
                     if (displacement.Y > 0) displacement.Y *= 0.3f;
-                    displacement.X *= 0.8f;
-                    Projectile.Center = owner.Center + displacement;
+                    displacement.X *= 0.85f;
+                    Projectile.Center = owner.Center + new Vector2((-4 * owner.direction) + displacement.X, -40);
                     Projectile.velocity = Vector2.Zero;
 
                     Player target = Main.player[owner.target];

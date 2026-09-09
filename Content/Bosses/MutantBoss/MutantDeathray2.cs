@@ -14,7 +14,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-    public class MutantDeathray2 : MutantSpecialDeathray, IPixelatedPrimitiveRenderer
+    public class MutantDeathray2 : MutantSpecialDeathray
     {
         public MutantDeathray2() : base(180) { }
         public override bool? CanDamage()
@@ -107,50 +107,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-        }
-
-        public override bool PreDraw(ref Color lightColor) => false;
-
-        public float WidthFunction(float trailInterpolant) => Projectile.width * Projectile.scale * 1.3f;
-
-        public static Color ColorFunction(float trailInterpolant)
-        {
-            Color color = FargoSoulsUtil.AprilFools ? Color.Red : Color.Cyan;
-            color.A = 100;
-            return color;
-        }
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.hide)
-                return;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance * 1.1f;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 85f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters. This one takes a fademap and a color.
-
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
-            FargoSoulsUtil.SetTexture1(FargoAssets.MutantStreak.Value);
-            shader.TrySetParameter("mainColor", FargoSoulsUtil.AprilFools ? new Color(255, 255, 183, 100) : new Color(183, 252, 253, 100));
-            shader.TrySetParameter("stretchAmount", 3);
-            shader.TrySetParameter("scrollSpeed", 2f);
-            shader.TrySetParameter("uColorFadeScaler", 1f);
-            shader.TrySetParameter("useFadeIn", true);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 20);
-
         }
     }
 }

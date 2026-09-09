@@ -10,7 +10,7 @@ using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
-    public class DeviLightBeam : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class DeviLightBeam : BaseDeathray
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
 
@@ -78,25 +78,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
 
             Projectile.position -= Projectile.velocity;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-
-        }
-
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 1.2f;
-
-        public static Color ColorFunction(float _) => new(232, 216, 77, 100);
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            return base.PreDraw(ref lightColor);
-        }
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-
         }
     }
 }

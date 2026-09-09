@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
-    public class DeviDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class DeviDeathray : BaseDeathray
     {
         const int MaxLength = 3000;
         int Length = 10;
@@ -117,44 +117,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
-        }
-
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 1.2f;
-
-        public static Color ColorFunction(float _)
-        {
-            Color color = Color.HotPink; //new(232, 140, 240);
-            color.A = 0;
-            return color;
-        }
-
-        public override bool PreDraw(ref Color lightColor) => false;
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.hide)
-                return;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1] * 1.1f;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-            Vector2 initialDrawPoint = Projectile.Center;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters.
-            shader.TrySetParameter("mainColor", new Color(240, 220, 240, 0));
-            FargoSoulsUtil.SetTexture1(FargoAssets.GenericStreak.Value);
-            shader.TrySetParameter("stretchAmount", 3);
-            shader.TrySetParameter("scrollSpeed", 1f);
-            shader.TrySetParameter("uColorFadeScaler", 0.8f);
-            shader.TrySetParameter("useFadeIn", false);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 10);
         }
     }
 }

@@ -13,7 +13,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
-    public class RetiDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class RetiDeathray : BaseDeathray
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathray");
         public RetiDeathray() : base(30) { }
@@ -113,54 +113,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.OnFire, 600);
-        }
-
-        //public override Color? GetAlpha(Color lightColor) => new Color(255, 0, 0) * 0.80f;
-
-        public float WidthFunction(float x)
-        {
-            float modifier = 1.8f;
-            if (x > 0.95f)
-                modifier = MathHelper.Lerp(modifier, 0f, (x - 0.95f) / 0.05f);
-            return Projectile.width * Projectile.scale * modifier;
-        }
-
-        public static Color ColorFunction(float _)
-        {
-            Color color = Color.DarkRed;
-            color.A = 0;
-            return color;
-        }
-        public override bool PreDraw(ref Color lightColor)
-        {
-            return false;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.hide)
-                return;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.RetinazerDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1];
-
-            // Create 8 points that span across the draw distance from the projectile center.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 20f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters.
-            shader.TrySetParameter("mainColor", Color.DarkRed);
-            FargoAssets.DeviInnerStreak.Value.SetTexture1();
-            shader.TrySetParameter("stretchAmount", 0.5);
-            shader.TrySetParameter("scrollSpeed", 4f);
-            shader.TrySetParameter("uColorFadeScaler", 0.8f);
-            shader.TrySetParameter("useFadeIn", true);
-            //shader.SetTexture(FargosTextureRegistry.Techno1Noise.Value, 1, SamplerState.LinearWrap);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), WorldSavingSystem.MasochistModeReal ? 40 : 20);
         }
     }
 }

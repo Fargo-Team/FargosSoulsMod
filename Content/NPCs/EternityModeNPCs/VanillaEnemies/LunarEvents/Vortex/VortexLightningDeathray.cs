@@ -109,40 +109,5 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             }
             target.AddBuff(BuffID.Electrified, 300);
         }
-
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale;
-
-        public static Color ColorFunction(float _) => Color.Cyan with { A = 100 };
-        public override bool PreDraw(ref Color lightColor)
-        {
-            // This should never happen, but just in case.
-            if (Projectile.velocity == Vector2.Zero)
-                return false;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.WillDeathray");
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 150f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters. This one takes a fademap and a color.
-
-            // The laser should fade to this in the middle.
-            Color brightColor = Color.White with { A = 100 };
-            shader.TrySetParameter("mainColor", brightColor);
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
-            Texture2D fademap = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Trails/WillStreak").Value;
-            FargoSoulsUtil.SetTexture1(fademap);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Shader: shader), 30);
-            return false;
-        }
     }
 }

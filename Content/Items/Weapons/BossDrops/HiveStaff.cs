@@ -51,8 +51,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             {
                 int hornet = Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<HiveHornet>(), 0, knockback, player.whoAmI);
                 int hive = Projectile.NewProjectile(source, Main.MouseWorld + offset, Vector2.Zero, type, damage, knockback, player.whoAmI);
-                Main.projectile[hornet].ai[2] = hive;
-                Main.projectile[hive].ai[2] = hornet;
+                Main.projectile[hornet].ai[2] = Main.projectile[hive].identity;
+                Main.projectile[hive].ai[2] = Main.projectile[hornet].identity;
 
                 if (hive.IsWithinBounds(Main.maxProjectiles))
                     Main.projectile[hive].originalDamage = Item.damage;

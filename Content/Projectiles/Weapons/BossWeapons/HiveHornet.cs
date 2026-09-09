@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -24,6 +25,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Main.projFrames[Type] = 4;
         }
 
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(Variant);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Variant = reader.ReadInt32();
+        }
         public override void SetDefaults()
         {
             Projectile.width = 39;

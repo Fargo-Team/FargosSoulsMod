@@ -10,11 +10,13 @@ using Newtonsoft.Json.Linq;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Map;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.IL_Actions.NPCs;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
@@ -39,14 +41,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.timeLeft = Projectile.SentryLifeTime;
             Projectile.DamageType = DamageClass.Summon;
         }
-
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
-            Projectile hornet = Main.projectile[(int)HornetLocation];
             Vector2 offset = new Vector2(-4, 0);
             Vector2 offset2 = new Vector2(0, 10);
             Vector2 gravityacc = new Vector2(0, 0.2f);
+            Projectile hornet = Main.projectile[(int)HornetLocation];
 
             if (VerletChain == null || VerletChain.Count < ChainLength)
             {
@@ -74,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.rotation = Projectile.position.AngleTo(hornet.position) + MathHelper.PiOver2;
 
             if (Math.Abs(Main.windSpeedCurrent) > 0)
-                Projectile.velocity.X += Main.windSpeedCurrent *  0.2f;
+                Projectile.velocity.X += Main.windSpeedCurrent * 0.2f;
 
             if (Projectile.Distance(hornet.Bottom + offset) > 45)
             {
@@ -105,8 +106,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             foreach (var p in Main.ActiveProjectiles) // other projectiles
             {
                 bool collide = p.Colliding(p.Hitbox, Projectile.Hitbox);
-                bool exclude = p.type != Projectile.type 
-                    && p.type != ModContent.ProjectileType<BeeVisual>() 
+                bool exclude = p.type != Projectile.type
+                    && p.type != ModContent.ProjectileType<BeeVisual>()
                     && p.type != ModContent.ProjectileType<HiveHornet>()
                     && !(Main.projPet[p.type] && p.minion != true);
                 if (collide && exclude)
@@ -161,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         {
                             Projectile.velocity.X += player.velocity.X * 0.3f;
                         }
-                        else 
+                        else
                         {
                             Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitY);
                             Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitX);
@@ -171,6 +172,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
 
             float distance = Vector2.Distance(owner.Center, Projectile.Center);
+
+            if (!hornet.active)
+                Projectile.Kill();
 
             //kill if too far away
             if (distance > 4000)

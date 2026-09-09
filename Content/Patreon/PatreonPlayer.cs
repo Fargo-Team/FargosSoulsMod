@@ -39,8 +39,8 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Closet;
         public bool RunkeyMonkeyy;
         public bool Lumina;
-
         public bool xolr;
+        public bool Caradon;
 
         public int LuminaPotionStacks;
         #endregion
@@ -124,6 +124,7 @@ namespace FargowiltasSouls.Content.Patreon
             RunkeyMonkeyy = false;
             Lumina = false;
             xolr = false;
+            Caradon = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -131,7 +132,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -250,6 +251,23 @@ namespace FargowiltasSouls.Content.Patreon
                     break;
                 case "xolr":
                     xolr = true;
+                    break;
+                case "Caradon":
+                    Caradon = true;
+
+                    Player.GetDamage(DamageClass.Generic) += 0.15f;
+                    Player.GetCritChance(DamageClass.Generic) += 0.15f;
+                    Player.endurance += 0.15f;
+                    Player.GetArmorPenetration(DamageClass.Generic) += 10f;
+                    Player.fishingSkill += 20;
+                    Player.GetAttackSpeed(DamageClass.Melee) += 0.2f;
+                    Player.maxMinions += 1;
+                    Player.maxTurrets += 1;
+                    Player.whipRangeMultiplier += 0.15f;
+                    Player.longInvince = true;
+                    Player.pStone = true;
+                    Player.shinyStone = true;
+                    Player.ammoCost80 = true;
                     break;
             }
 
@@ -586,6 +604,18 @@ namespace FargowiltasSouls.Content.Patreon
                 damage *= 1.1f;
             }
 
+        }
+
+        public override void ModifyLuck(ref float luck)
+        {
+            if (Caradon)
+                luck += 0.2f;
+        }
+
+        public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
+        {
+            if (Caradon)
+                mult *= 0.7f;
         }
 
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)

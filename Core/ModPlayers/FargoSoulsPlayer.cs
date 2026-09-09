@@ -88,12 +88,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int ArmorTailFrameCounter;
         public int ArmorTailFrame;
-
-        public int SquirrelRunTimer;
-        public int SquirrelJumpTimer;
         public bool BrambleArmor;
         public int BrambleCooldown;
-        public int OldRunDirection;
 
         public bool AdeptArmor;
 

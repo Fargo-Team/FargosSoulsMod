@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
@@ -221,8 +222,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             NPC.velocity *= 0.8f;
 
                             if (Frame == 0 && NPC.frameCounter == 3)
-                            {
-                                SoundEngine.PlaySound(SoundID.Item1, NPC.Center);
+                            {   
+                                if (FargoSoulsUtil.HostCheck)
+                                    SoundEngine.PlaySound(FargosSoundRegistry.SquirrelCharge, NPC.Center);
 
                                 NPC.velocity.X -= 6 * NPC.direction;
                                 NPC.velocity.Y -= 6;

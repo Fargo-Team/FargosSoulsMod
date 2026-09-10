@@ -34,6 +34,15 @@ namespace FargowiltasSouls.Core.Systems
             // Vanilla dashes are processed before this method
             // Other mods depends on their ordering
 
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            modPlayer.XolrDashActive = false;
+
+            if (player.name == "xolr" && player.dashType == 0)
+            {
+                player.dashType = 1;
+                modPlayer.XolrDashActive = true;
+            }
+
             if (player.name == "Eight3One")
             {
                 PatreonPlayer.AddDash_Eight3One(player);

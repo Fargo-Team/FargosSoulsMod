@@ -453,6 +453,8 @@ MutantMark1.DisplayName: Phantasmal Sphere
 MutantMark2.DisplayName: Crystal Leaf
 MutantNuke.DisplayName: Fish Nuke
 MutantPillar.DisplayName: Celestial Pillar
+MutantQueenGel.DisplayName: Gel Projectile
+MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Mutant Reticle
 MutantReticle2.DisplayName: Mutant Reticle
 MutantRetirang.DisplayName: Retirang
@@ -668,7 +670,7 @@ ObsidianExplosion.DisplayName: Obsidian Explosion
 DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 MagmawJaw.DisplayName: Magmaw Jaw
 MagmawHand.DisplayName: Magmaw Hand
-PungentEyeballMinion.DisplayName: Glooming Lantern
+LithosphericLanternMinion.DisplayName: Glooming Lantern
 RainLightning.DisplayName: Rain Lightning
 PlanteraTooth.DisplayName: Plantera Tooth
 PlanteraRitual.DisplayName: Plantera Ritual
@@ -1031,3 +1033,4 @@ SilverCannonball.DisplayName: Silver Cannonball
 GhostCutlass.DisplayName: Ghost Cutlass
 CorpseFlower.DisplayName: Corpse Flower
 PollenProjectile.DisplayName: Pollen Cloud
+SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower

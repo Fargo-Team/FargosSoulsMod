@@ -17,6 +17,7 @@ using System.IO;
 using System.Numerics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -52,6 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int AttackCycle;
         public bool SpawnCheck;
+        public bool Dashing;
 
         public int LastNormalState;
         public int LastSetupState;
@@ -110,7 +112,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LockVector1 = binaryReader.ReadVector2();
             InPhase2 = bitReader.ReadBit();
         }
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
 
+            if (NPCID.Sets.TrailingMode[NPCID.QueenBee] < 0)
+                NPCID.Sets.TrailingMode[NPCID.QueenBee] = 3;
+        }
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
@@ -139,7 +147,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool SafePreAI(NPC npc)
         {
             NPC = npc;
-            //FargoSoulsUtil.PrintAI(npc);
 
             EModeGlobalNPC.beeBoss = npc.whoAmI;
             Main.LocalPlayer.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
@@ -188,6 +195,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             Player player = Main.player[npc.target];
             Animation = 0;
+            Dashing = false;
 
             Lighting.AddLight(npc.Center, TorchID.Yellow);
 
@@ -213,11 +221,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else
                         {
-                            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 25 : 30;
+                            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 40 : 45;
                             int dashTime = AI2 > 0 ? 17 : 14;
                             int endTime = AI2 > 1 ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 15;
 
-                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.5f * healthScaler);
                             if (AI2 > 1)
                                 endTime = (int)(endTime - endTime * 0.25f * healthScaler);
 
@@ -242,7 +250,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             else if (Timer < telegraphTime + dashTime)
                             {
                                 if (Timer == telegraphTime)
+                                {
                                     SoundEngine.PlaySound(DashSound, NPC.Center);
+                                    for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
+                                        npc.oldPos[i] = npc.position;
+                                }
+                                    
                                 if (AI2 == 0)
                                 {
                                     Animation = 1;
@@ -263,9 +276,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
                                         new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
                                 }
+                                Dashing = true;
                             }
                             else
                             {
+                                Dashing = true;
                                 npc.velocity *= 0.9f;
                                 if (Timer == telegraphTime + dashTime)
                                     npc.rotation = MathHelper.PiOver2 * npc.direction;
@@ -320,12 +335,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         else
                         {
                             int dashes = 2;
-                            int telegraphTime = (WorldSavingSystem.MasochistModeReal ? 20 : 25);
+                            int telegraphTime = (WorldSavingSystem.MasochistModeReal ? 35 : 40);
                             int dashTime = 20;
                             int endTime = AI2 > dashes ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 7;
                             Timer++;
 
-                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.5f * healthScaler);
                             if (AI2 > dashes)
                                 endTime = (int)(endTime - endTime * 0.25f * healthScaler);
 
@@ -333,7 +348,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             if (Timer < telegraphTime)
                             {
-                                float factor = AI2 > 0 ? 2 : 1;
+                                float factor = 0.7f;
                                 Movement(npc, desiredPos, factor, 15);
                                 dashDir.Normalize();
                                 float rot = MathHelper.PiOver2 * 0.22f;
@@ -352,9 +367,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
                                     new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+
+                                Dashing = true;
                             }
                             else
                             {
+                                Dashing = true;
+
                                 npc.velocity *= 0.8f;
                                 if (Timer == telegraphTime + dashTime)
                                     npc.rotation = MathHelper.PiOver2 * npc.direction;
@@ -382,7 +401,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 400 - Vector2.UnitY * 400;
+                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 400 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 400;
                             Movement(npc, desiredPos, 1, 15);
 
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
@@ -421,6 +440,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.rotation = 0;
                                 npc.velocity.Y = 0;
 
+                                Dashing = true;
+
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(4))
                                     new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
 
@@ -431,7 +452,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     SoundEngine.PlaySound(SoundID.Item17, pos);
                                     if (FargoSoulsUtil.HostCheck)
                                     {
-                                        int n = FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, NPCID.Bee, velocity: Vector2.UnitY * 4 + Vector2.UnitX * Main.rand.NextFloat(-3, 3));
+                                        int n = FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, NPCID.Bee, velocity: Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * -4 + Vector2.UnitX * Main.rand.NextFloat(-3, 3));
                                         if (n.IsWithinBounds(Main.maxNPCs))
                                         {
                                             Main.npc[n].noTileCollide = true;
@@ -443,6 +464,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             else
                             {
+                                Dashing = true;
+
                                 npc.velocity *= 0.9f;
                                 if (Timer == telegraphTime + dashTime)
                                     npc.rotation = MathHelper.PiOver2 * npc.direction;
@@ -584,11 +607,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.rotation = 0;
                                 npc.velocity.Y = 0;
 
+                                Dashing = true;
+
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
                                     new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
                             }
                             else
                             {
+                                Dashing = true;
+
                                 npc.velocity *= 0.9f;
                                 if (Timer == telegraphTime + dashTime)
                                     npc.rotation = MathHelper.PiOver2 * npc.direction;
@@ -653,6 +680,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.rotation = 0;
                                 npc.velocity.Y = 0;
 
+                                Dashing = true;
+
                                 int freq = InPhase3 ? 4 : 6;
                                 if (InPhase2 && Timer % freq == 0 && FargoSoulsUtil.HostCheck)
                                 {
@@ -665,6 +694,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             else
                             {
+                                Dashing = true;
+
                                 npc.velocity *= 0.9f;
                                 if (Timer == telegraphTime + dashTime)
                                     npc.rotation = MathHelper.PiOver2 * npc.direction;
@@ -771,6 +802,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.velocity = LockVector1 * (InPhase3 ? 26 * 1.5f : 26);
                                 npc.rotation = dashDir.ToRotation();
 
+                                Dashing = true;
+
                                 int freq = InPhase3 ? 4 : 6;
                                 if (InPhase2 && Timer % freq == 0 && FargoSoulsUtil.HostCheck)
                                 {
@@ -783,6 +816,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             else
                             {
+                                Dashing = true;
+
                                 npc.velocity *= 0.9f;
                                 if (Timer == telegraphTime + dashTime)
                                     npc.rotation = MathHelper.PiOver2 * npc.direction;
@@ -872,6 +907,26 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Frame = minFrame;
 
             NPC.frame.Y = frameHeight * Frame;
+        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            var tex = TextureAssets.Npc[npc.type].Value;
+            if (Dashing)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
+                {
+                    Color color27 = Color.Goldenrod * 1f;
+                    color27 *= (float)(NPCID.Sets.TrailCacheLength[npc.type] - i) / NPCID.Sets.TrailCacheLength[npc.type];
+                    Vector2 value4 = npc.oldPos[i];
+                    float num165 = npc.oldRot[i];
+                    spriteBatch.Draw(tex, value4 + npc.Size / 2f - screenPos + new Vector2(0, npc.gfxOffY), npc.frame, color27, num165, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                }
+                Main.spriteBatch.ResetToDefault();
+            }
+
+            spriteBatch.Draw(tex, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+            return false;
         }
         void StateReset(bool randomizeState = true)
         {

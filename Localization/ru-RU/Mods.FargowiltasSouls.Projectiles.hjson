@@ -453,6 +453,8 @@ MutantMark1.DisplayName: Призрачная сфера
 MutantMark2.DisplayName: Кристальный лист
 MutantNuke.DisplayName: Ядерыбная ракета
 MutantPillar.DisplayName: Небесная башня
+// MutantQueenGel.DisplayName: Gel Projectile
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Прицел Мутанта
 MutantReticle2.DisplayName: Прицел Мутанта
 MutantRetirang.DisplayName: Ретиранг
@@ -668,7 +670,7 @@ ObsidianExplosion.DisplayName: Обсидиановый взрыв
 DeviGuardianHarmless.DisplayName: Страж Деви безобидный
 MagmawJaw.DisplayName: Челюсть Магможора
 MagmawHand.DisplayName: Рука Магможора
-PungentEyeballMinion.DisplayName: Мрачный фонарь
+// LithosphericLanternMinion.DisplayName: Glooming Lantern
 RainLightning.DisplayName: Дождевая молния
 PlanteraTooth.DisplayName: Зуб Плантеры
 PlanteraRitual.DisplayName: Ритуал Плантеры
@@ -1031,3 +1033,4 @@ ChipmunkAcorn.DisplayName: Жёлудь
 // GhostCutlass.DisplayName: Ghost Cutlass
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
+// SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower

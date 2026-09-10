@@ -453,6 +453,8 @@ MutantMark1.DisplayName: 幻影球
 MutantMark2.DisplayName: 叶绿水晶
 MutantNuke.DisplayName: 猪鲨核弹
 MutantPillar.DisplayName: 天界柱
+// MutantQueenGel.DisplayName: Gel Projectile
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: 突变瞄准点
 MutantReticle2.DisplayName: 突变瞄准点
 MutantRetirang.DisplayName: 激光回旋镖
@@ -668,7 +670,7 @@ ObsidianExplosion.DisplayName: 黑曜石爆炸
 DeviGuardianHarmless.DisplayName: 宝宝守卫者
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-PungentEyeballMinion.DisplayName: 尖刻眼球
+// LithosphericLanternMinion.DisplayName: Glooming Lantern
 RainLightning.DisplayName: 闪电弧
 PlanteraTooth.DisplayName: 世纪之花牙齿
 PlanteraRitual.DisplayName: 世纪之花结界
@@ -1031,3 +1033,4 @@ EmpressRitual.DisplayName: 女皇结界
 // GhostCutlass.DisplayName: Ghost Cutlass
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
+// SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower

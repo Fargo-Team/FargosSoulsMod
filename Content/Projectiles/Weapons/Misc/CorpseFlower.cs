@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 bool useRight = Projectile.ai[0] == 1;
                 Projectile.ai[0] = useRight ? 2 : 1;
                 target = useRight ? right : left;
-                return useRight ? 1 : 2;
+                return useRight ? 2 : 1;
             }
             if (left != null)
             {

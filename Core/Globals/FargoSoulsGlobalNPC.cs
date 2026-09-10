@@ -1005,11 +1005,14 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            var walls = SquirrelWorkshopUnsafeWalls.Types;
-            int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
-            int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
-            if (walls.Contains(playerWall) || walls.Contains(spawnWall))
-                pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
+            if (FargowiltasSouls.LoadWIP)
+            {
+                var walls = SquirrelWorkshopUnsafeWalls.Types;
+                int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
+                int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
+                if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+                    pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
+            }
 
             int y = spawnInfo.SpawnTileY;
             bool day = Main.dayTime;

@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
-    public class PungentEyeballMinion : ModProjectile
+    public class LithosphericLanternMinion : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public override void SetStaticDefaults()
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     Projectile.localAI[0] += 1f * player.FargoSouls().CachedAttackSpeed;
                     if (player.whoAmI == Main.myPlayer && !player.FargoSouls().SoulofTheMaster)
-                        CooldownBarManager.Activate("FleshLumpMinionCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "LithosphericCluster").Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
+                        CooldownBarManager.Activate("LithosphericMinionCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "LithosphericCluster").Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
                 }
                 if (Projectile.localAI[0] == chargeTime)
                 {
@@ -201,7 +201,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * chargescale * Projectile.scale;
                 Color glowColor = Color.DarkMagenta;
-                Main.EntitySpriteDraw(FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "PungentEyeballMinion_mono").Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + afterimageOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(glowColor), rotation, origin2, Projectile.scale, spriteEffects);
+                Main.EntitySpriteDraw(FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "LithosphericLanternMinion_mono").Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + afterimageOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(glowColor), rotation, origin2, Projectile.scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
 
@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void PostDraw(Color lightColor)
         {
-            Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "PungentEyeballMinion_glow").Value;
+            Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "LithosphericLanternMinion_glow").Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

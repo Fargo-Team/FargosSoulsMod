@@ -408,6 +408,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
+        public bool XolrDashActive;
+
+        public int xolrDashDelay;
+
         public int WeaponUseTimer;
 
         public int WoodlandCharmMode;

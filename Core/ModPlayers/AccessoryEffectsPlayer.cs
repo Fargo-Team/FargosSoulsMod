@@ -579,7 +579,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Vector2 spawnpos = Player.Center;
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if (p.type == ModContent.ProjectileType<PungentEyeballMinion>() && p.owner == Player.whoAmI)
+                if (p.type == ModContent.ProjectileType<LithosphericLanternMinion>() && p.owner == Player.whoAmI)
                 {
                     spawnpos = p.Center;
                     p.localAI[2] = 30;

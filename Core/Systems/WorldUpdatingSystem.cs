@@ -222,7 +222,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate"), Main.LocalPlayer.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.3f}, Main.LocalPlayer.Center);
                 }
                 else if (!EternityMode && FargoSoulsUtil.WorldIsExpertOrHarder() && !FargoUtils.AnyBossAlive())
                 {
@@ -233,7 +233,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyEmode") with { Volume = 0.5f }, Main.LocalPlayer.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyEmode") with { Volume = 0.3f }, Main.LocalPlayer.Center);
                 }
             }
             else if (EternityMode)
@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.netMode == NetmodeID.Server)
                     NetMessage.SendData(MessageID.WorldData);
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate"), Main.LocalPlayer.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.5f}, Main.LocalPlayer.Center);
             }
 
             if (EternityMode)
@@ -269,7 +269,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyMaso") with { Volume = 0.5f }, Main.LocalPlayer.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyMaso") with { Volume = 0.3f }, Main.LocalPlayer.Center);
                 }
             }
 
@@ -280,7 +280,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.netMode == NetmodeID.Server)
                     NetMessage.SendData(MessageID.WorldData);
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate"), Main.LocalPlayer.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.5f}, Main.LocalPlayer.Center);
             }
 
             if (EternityMode)

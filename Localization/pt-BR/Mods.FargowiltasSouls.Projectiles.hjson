@@ -453,6 +453,8 @@ MutantMark1.DisplayName: Esfera Fantasmagórica
 MutantMark2.DisplayName: Esfera Fantasmagórica
 MutantNuke.DisplayName: Peixe Nuclear
 MutantPillar.DisplayName: Coluna Celestial
+// MutantQueenGel.DisplayName: Gel Projectile
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Retículo do Mutant
 MutantReticle2.DisplayName: Retículo do Mutant
 MutantRetirang.DisplayName: Retirangue
@@ -668,7 +670,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-// PungentEyeballMinion.DisplayName: Glooming Lantern
+// LithosphericLanternMinion.DisplayName: Glooming Lantern
 // RainLightning.DisplayName: Rain Lightning
 // PlanteraTooth.DisplayName: Plantera Tooth
 // PlanteraRitual.DisplayName: Plantera Ritual
@@ -1031,3 +1033,4 @@ PlasmaProj.DisplayName: Raio de Plasma
 // GhostCutlass.DisplayName: Ghost Cutlass
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
+// SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower

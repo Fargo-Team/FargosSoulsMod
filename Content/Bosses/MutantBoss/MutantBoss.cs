@@ -29,6 +29,7 @@ using ReLogic.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -513,6 +514,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void ChooseNextAttack(params int[] args)
         {
+            var atks = args.ToList();
+            if (!FargowiltasSouls.LoadWIP)
+            {
+                atks.Remove(35); // qs
+                atks.Remove(28); // wof
+            }
             float buffer = AttackChoice + 1;
             AttackChoice = 52;
             NPC.ai[1] = 0;
@@ -545,7 +552,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     //if randomizer, start with a random attack, else use the previous state + 1 as starting attempt BUT DO SOMETHING ELSE IF IT'S ALREADY USED
                     if (useRandomizer)
-                        NPC.ai[2] = Main.rand.Next(args);
+                        NPC.ai[2] = Main.rand.Next(atks);
 
                     while (recentAttacks.Count > 0)
                     {
@@ -558,7 +565,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 foundAttackToUse = true;
                                 break;
                             }
-                            NPC.ai[2] = Main.rand.Next(args);
+                            NPC.ai[2] = Main.rand.Next(atks);
                         }
 
                         if (foundAttackToUse)
@@ -2783,7 +2790,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void QueenSlimeRain()
         {
-            if (NPC.ai[3] == 0)
+                
+            /*if (NPC.ai[3] == 0)
             {
                 NPC.ai[3] = Main.rand.NextBool().ToDirectionInt(); // Randomly decide the attack's rotation
                 SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
@@ -2791,7 +2799,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSlimeRain>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
             }
 
-            float safeRange = /*WorldSavingSystem.MasochistModeReal ? 192.5f :*/ 220;
+            float safeRange = 220;
             float spacing = safeRange;
 
             if (NPC.ai[1] == 0) //telegraphs for where slime will fall
@@ -2888,10 +2896,86 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 //move the safespot
                 NPC.localAI[0] += safespotMoveSpeed * NPC.localAI[1];
+            }*/
+
+            if (NPC.ai[3] == 0)
+            {
+                NPC.ai[3] = 1;
+                SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantQueenSlime>(), 0, 0, Main.myPlayer, NPC.whoAmI);
             }
 
+            int startup = 60;
+            int flyOverTime = 310;
+            int burstWindup = 90;
+            int endLag = 180;
 
-            if (++NPC.ai[1] > endTime)
+            if (NPC.ai[1] < startup)
+                NPC.velocity = Vector2.Zero;
+            // fly over player, spawning gel projectile bursts
+            else if (NPC.ai[1] < startup + flyOverTime)
+            {
+                // movement code shamelessly snatched from emode Queen Slime AI
+                float desiredX = player.Center.X;
+                float desiredY = player.Center.Y - 400;
+                float xAccel = WorldSavingSystem.MasochistModeReal ? 0.8f : 0.6f;
+                int xMax = 24;
+                NPC.velocity.X += Math.Sign(desiredX - NPC.Center.X) * xAccel;
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -xMax, xMax);
+                NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, (desiredY - NPC.Center.Y) * 0.1f, 0.05f);
+
+                if (NPC.ai[1] % 59 == 0)
+                {
+                    SoundEngine.PlaySound(SoundID.Item155, NPC.Center);
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Vector2 aimedVelocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * 11f;
+                        Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, aimedVelocity, ModContent.ProjectileType<MutantQueenGel>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+
+                        int numGel = WorldSavingSystem.MasochistModeReal ? 12 : 10;
+                        for (int i = 0; i < numGel; i++)
+                        {
+                            float rotation = MathHelper.TwoPi / numGel * i;
+                            Vector2 velocity = Vector2.UnitY.RotatedBy(rotation) * 11f;
+                            Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, velocity, ModContent.ProjectileType<MutantQueenGel>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                        }
+                    }
+                }
+
+            }
+            // move to spot in bottom center of the arena, prepare to burst into spikes
+            else if (NPC.ai[1] < startup + flyOverTime + burstWindup)
+            {
+                Vector2 burstDestination = Main.projectile[ritualProj].Center + Vector2.UnitY * 400f;
+                if (NPC.Distance(burstDestination) < 80f)
+                    NPC.velocity *= 0.75f;
+                else
+                    Movement(burstDestination, 1f, false);
+            }
+            // burst into slime spikes
+            else
+            {
+                if (NPC.ai[1] == startup + flyOverTime + burstWindup)
+                {
+                    FargoSoulsUtil.ScreenshakeRumble(7f);
+                    NPC.velocity.Y = -15f;
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        for (int i = 0; i < (WorldSavingSystem.MasochistModeReal ? 100 : 80); i++)
+                        {
+                            Vector2 spawnPos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
+                            Vector2 vel = -Vector2.UnitY.RotatedByRandom(MathHelper.Pi * 0.155f) * Main.rand.NextFloat(32f, 45f);
+                            Projectile.NewProjectile(NPC.GetSource_FromAI(), spawnPos, vel, ModContent.ProjectileType<MutantSlimeSpike>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                        }
+                    }
+                }
+                NPC.velocity *= 0.95f;
+            }
+
+            if (++NPC.ai[1] > startup + flyOverTime + burstWindup + endLag)
             {
                 ChooseNextAttack(16, 19, 20, 28, 29, 31, 33, 37, 39, 41, 42, 45);
             }
@@ -4117,8 +4201,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             #region eye glare
             bool eyeGlare =
-                    NPC.ai[0] == 10 && NPC.ai[1] > 150
-                    || NPC.ai[0] == -5 && NPC.ai[2] > 420 - 90 && NPC.ai[2] < 420;
+                    (NPC.ai[0] == 10 && NPC.ai[1] > 150)
+                    || (NPC.ai[0] == 12 && NPC.ai[1] > 370 && NPC.ai[1] < 460)
+                    || (NPC.ai[0] == -5 && NPC.ai[2] > 420 - 90 && NPC.ai[2] < 420);
 
             bool forcedMasoEye = WorldSavingSystem.MasochistModeReal;
 
@@ -4169,6 +4254,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 sb.Draw(star, drawPos, new Rectangle?(rect), color * opacity, rotation, origin, glareScale, SpriteEffects.None, 0);
                 sb.Draw(star, drawPos, new Rectangle?(rect), Color.White * opacity * 0.75f, rotation, origin, glareScale, SpriteEffects.None, 0);
                 sb.ResetToDefault();
+            }
+            else
+            {
+                effectiveTime = 0;
+                rotationLerp = 0;
             }
             #endregion
 

@@ -71,32 +71,5 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.position -= Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;
         }
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 1.2f;
-
-        public static Color ColorFunction(float _) => new(232, 140, 240, 100);
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-            Vector2 initialDrawPoint = Projectile.Center;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters.
-            shader.TrySetParameter("mainColor", new Color(240, 220, 240, 100));
-            FargoSoulsUtil.SetTexture1(FargoAssets.MutantStreak.Value);
-            shader.TrySetParameter("stretchAmount", 3);
-            shader.TrySetParameter("scrollSpeed", 1f);
-            shader.TrySetParameter("uColorFadeScaler", 0.8f);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Shader: shader), 10);
-            return false;
-        }
     }
 }

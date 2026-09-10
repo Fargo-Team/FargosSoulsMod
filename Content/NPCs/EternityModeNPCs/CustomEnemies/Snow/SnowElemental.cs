@@ -112,16 +112,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         }
         public override void AI()
         {
-            Main.NewText("a");
-            if (!NPC.HasValidTarget)
-            {
+            if (!NPC.HasPlayerTarget)
                 NPC.TargetClosest();
-                NPC.velocity *= 0.95f;
-                return;
-
-            }
-            Player target = Main.player[NPC.target];
-
             if (NPC.Opacity < 1)
                 NPC.Opacity += 0.05f;
 
@@ -148,7 +140,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                         {
                             Animation = 3;
 
-                            if (target.Distance(NPC.Center) < 100)
+                            if (NPC.HasPlayerTarget && Main.player[NPC.target].Distance(NPC.Center) < 100)
                             {
                                 Timer = 1;
                                 NPC.netUpdate = true;
@@ -179,7 +171,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                                 Animation = 0;
 
-                                if (NPC.DirectionTo(target.Center).X > 0)
+                                if (NPC.HasPlayerTarget && NPC.DirectionTo(Main.player[NPC.target].Center).X > 0)
                                 {
                                     var rot = NPC.rotation.ToRotationVector2();
                                     rot.X *= -1;
@@ -203,7 +195,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                         Animation = 0;
 
-                        dir = NPC.DirectionTo(target.Center).X > 0 ? 1 : -1;
+                        dir = NPC.HasPlayerTarget && NPC.DirectionTo(Main.player[NPC.target].Center).X > 0 ? 1 : -1;
 
                         float desiredRot = dir > 0 ? 0 : MathHelper.Pi;
 
@@ -216,7 +208,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                         NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), desiredRot.ToRotationVector2(), 0.1f).ToRotation();
 
-                        Vector2 dest = target.Center - Vector2.UnitY * 150 + Vector2.UnitX * target.HorizontalDirectionTo(NPC.Center) * 50;
+                        Vector2 dest;
+                        if (NPC.HasPlayerTarget)
+                            dest = Main.player[NPC.target].Center - Vector2.UnitY * 150 + Vector2.UnitX * Main.player[NPC.target].HorizontalDirectionTo(NPC.Center) * 50;
+                        else
+                            dest = NPC.Center + Vector2.UnitX * NPC.direction;
                         NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, dest, NPC.velocity, 0.2f, 0.04f);
 
                         int maxSpd = 5;
@@ -225,7 +221,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                         Timer++;
 
-                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.Distance(dest) < 100 || Timer > 60 * 4)
+                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.HasPlayerTarget && NPC.Distance(dest) < 100 || Timer > 60 * 4)
                         {
                             State = (int)States.Charge;
                             Timer = 0;
@@ -256,9 +252,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                             NPC.velocity *= 0.95f;
                             NPC.velocity.Y -= 0.2f;
 
-                            Vector2 rotDir = NPC.DirectionTo(target.Center);
+                            if (NPC.HasPlayerTarget)
+                            {
+                                Vector2 rotDir = NPC.DirectionTo(Main.player[NPC.target].Center);
 
-                            NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), rotDir, 0.08f).ToRotation();
+                                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), rotDir, 0.08f).ToRotation();
+                            }
+                            
                         }
                         else
                         {
@@ -270,10 +270,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                             if (NPC.velocity.Length() > maxSpd)
                                 NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * maxSpd;
 
-                            Vector2 rotDir = NPC.DirectionTo(target.Center);
+                            if (NPC.HasPlayerTarget)
+                            {
+                                Vector2 rotDir = NPC.DirectionTo(Main.player[NPC.target].Center);
 
-                            if (Timer < teleTime + 30)
-                                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), rotDir, 0.05f).ToRotation();
+                                if (Timer < teleTime + 30)
+                                    NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), rotDir, 0.05f).ToRotation();
+                            }
+
 
                             NPC.velocity = NPC.rotation.ToRotationVector2() * NPC.velocity.Length();
 
@@ -303,6 +307,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                             if (Timer > teleTime + chargeTime)
                             {
+                                NPC.TargetClosest();
+
                                 State = (int)States.Hover;
                                 Timer = 0;
                                 NPC.netUpdate = true;
@@ -332,6 +338,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                         }
                         if (Timer > 90)
                         {
+                            NPC.TargetClosest();
                             State = (int)States.Hover;
                             Timer = 0;
                             NPC.noTileCollide = false;

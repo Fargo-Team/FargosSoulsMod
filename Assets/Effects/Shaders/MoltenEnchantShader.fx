@@ -17,6 +17,7 @@ float InverseLerp(float a, float b, float t)
 
 float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) : COLOR0
 {
+    
     // pixelate
     float pixelationLevel = screenSize * 0.5;
     uv = floor(uv * pixelationLevel) / pixelationLevel;

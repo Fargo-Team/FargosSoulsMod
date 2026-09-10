@@ -7,6 +7,7 @@ global using Color = Microsoft.Xna.Framework.Color;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using Point = Microsoft.Xna.Framework.Point;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
+global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;

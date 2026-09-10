@@ -453,6 +453,8 @@ MutantMark1.DisplayName: Призрачная сфера
 MutantMark2.DisplayName: Кристальный лист
 MutantNuke.DisplayName: Ядерыбная ракета
 MutantPillar.DisplayName: Небесная башня
+// MutantQueenGel.DisplayName: Gel Projectile
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Прицел Мутанта
 MutantReticle2.DisplayName: Прицел Мутанта
 MutantRetirang.DisplayName: Ретиранг

@@ -453,6 +453,8 @@ MutantMark1.DisplayName: Esfera Fantasmagórica
 MutantMark2.DisplayName: Esfera Fantasmagórica
 MutantNuke.DisplayName: Peixe Nuclear
 MutantPillar.DisplayName: Coluna Celestial
+// MutantQueenGel.DisplayName: Gel Projectile
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Retículo do Mutant
 MutantReticle2.DisplayName: Retículo do Mutant
 MutantRetirang.DisplayName: Retirangue

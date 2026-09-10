@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             float targetRotation;
             //if (unmovingArenaStates.Contains((int)npc.ai[0])) //be stationary
-            if (npc.ai[0] == 19) //pillars
+            if (npc.ai[0] == 12 || npc.ai[0] == 19) //queen slime or pillars
             {
                 Projectile.velocity = Vector2.Zero;
 

@@ -514,7 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             bool SlamHandling()
             {
                 ref float substate = ref AI3;
-                if (NPC.Bottom.Y >= player.Top.Y)
+                if (NPC.Bottom.Y >= player.Top.Y && NPC.velocity.Y >= 0)
                     NPC.noTileCollide = false;
                 else
                     NPC.noTileCollide = true;
@@ -686,7 +686,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                         dirX *= NPC.direction;
                         Vector2 vel = dirX * Vector2.UnitX * 2;
                         var pos = player.Center + Vector2.UnitX * (150 * dirX + Main.rand.NextFloat(-50, 50));
-                        pos = FargoSoulsUtil.FindGround(pos) + Vector2.UnitY * 8;
+                        pos = FargoSoulsUtil.FindGround(pos) - Vector2.UnitY * 8;
                         FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, ModContent.NPCType<SnowElemental>());
                     }
                 }
@@ -775,7 +775,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.frameCounter = 0;
             }
 
-            if (Frame > frameCount)
+            if (Frame >= frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;

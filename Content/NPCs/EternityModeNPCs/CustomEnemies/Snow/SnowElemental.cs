@@ -112,6 +112,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         }
         public override void AI()
         {
+            Main.NewText("a");
             if (!NPC.HasValidTarget)
             {
                 NPC.TargetClosest();

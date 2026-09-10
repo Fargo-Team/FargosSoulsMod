@@ -42,6 +42,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         float JawOpenness;
         int AttackTimer;
         Vector2 OriginPoint;
+        int Side = 1;
 
         float sizeFactor = 10;
         public AttackStates AttackState = 0;
@@ -117,10 +118,31 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-            npc.Center += new Vector2(0, 8);
-            if (npc.type == NPCID.GiantFungiBulb) npc.Center += new Vector2(0, 6);
-            if (npc.type == NPCID.Clinger) npc.Center -= new Vector2(0, 8);
-
+            
+            if (Main.netMode != NetmodeID.MultiplayerClient && Main.rand.NextBool(3))
+            {
+                Vector2 pos = npc.Center;
+                for (int i = 0; i < 40; i++)
+                {
+                    if (!WorldGen.SolidTile(pos.ToTileCoordinates()))
+                    {
+                        pos.Y -= 16;
+                    }
+                    else
+                    {
+                        //pos.Y += 16;
+                        npc.Center = pos;
+                        Side = -1;
+                        //if (npc.type == NPCID.FungiBulb) pos.Y -= 8;
+                        //if (npc.type == NPCID.GiantFungiBulb) pos.Y -= 8+16;
+                        break;
+                    }
+                }
+                NetSync(npc);
+            }
+            
+            npc.Center = npc.Center.ToTileCoordinates().ToWorldCoordinates() + new Vector2(0, 2*Side + 16);
+            if (npc.type == NPCID.Clinger) npc.Center += new Vector2(0, -8 * Side);
             OriginPoint = npc.Center;
             if (npc.type == NPCID.Snatcher || npc.type == NPCID.FungiBulb) sizeFactor = 8;
             if (npc.type == NPCID.AngryTrapper || npc.type == NPCID.Clinger || npc.type == NPCID.GiantFungiBulb) sizeFactor = 15;
@@ -188,7 +210,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             {
                 npc.TargetClosest(false);
             }
-            Vector2 grav = new Vector2(-0.5f, -0.25f);
+            Vector2 grav = new Vector2(-0.5f, -0.25f*Side);
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
@@ -317,7 +339,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 AttackState = AttackStates.Idle;
                 return;
             }
-            Vector2 targetpos = OriginPoint + new Vector2(0, -20 * sizeFactor);
+            Vector2 targetpos = OriginPoint + new Vector2(0, -20 * sizeFactor * Side);
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
@@ -326,10 +348,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 npc.rotation = Utils.AngleLerp(npc.rotation, npc.AngleTo(target.Center), AttackTimer > 70 ? 0.02f : 0.08f);
 
                 Vector2 newtargetpos = target.Center + target.DirectionTo(targetpos) * 200;
-                if (newtargetpos.Distance(OriginPoint) > 20 * sizeFactor)
-                {
-                    newtargetpos = targetpos + targetpos.DirectionTo(newtargetpos) * 20 * sizeFactor;
-                }
+                //if (newtargetpos.Distance(OriginPoint) > 20 * sizeFactor)
+                //{
+                //    newtargetpos = targetpos + targetpos.DirectionTo(newtargetpos) * 20 * sizeFactor;
+                //}
                 targetpos = newtargetpos;
             }
             npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetpos) * npc.Distance(targetpos) / 20, 0.01f);
@@ -337,7 +359,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         private void Grabbing(NPC npc)
         {
             AttackTimer++;
-            npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, -2), 0.03f);
+            npc.noTileCollide = false;
+            if (Collision.SolidCollision(npc.TopLeft - new Vector2(0, 40), 30, 48))
+                npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, 2), 0.03f);
+            else
+                npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, -2), 0.03f);
             npc.rotation = new Vector2(0, -1).ToRotation();
             if (AttackTimer < 30)
             {
@@ -365,7 +391,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 && victim.FargoSouls().MashCounter < 20)
             {
                 victim.AddBuff(ModContent.BuffType<GrabbedBuff>(), 2);
-                victim.velocity = Vector2.Zero;
+                victim.velocity = new Vector2(0, 0.01f);
                 victim.Center = npc.Center - new Vector2(0, 20);
             }
             else
@@ -377,6 +403,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             {
                 AttackTimer = 0;
                 AttackState = AttackStates.Idle;
+                npc.noTileCollide = true;
                 NetSync(npc);
             }
 
@@ -446,7 +473,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         }
         private void IdleMovement(NPC npc)
         {
-            Vector2 targetpos = OriginPoint + new Vector2(0, -20 * sizeFactor);
+            Vector2 targetpos = OriginPoint + new Vector2(0, -20 * sizeFactor*Side);
+            
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
@@ -466,9 +494,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 //}
             }
             int attempts = 20;
-            while (Collision.SolidCollision(targetpos, 3, 3) && npc.type != NPCID.Clinger && attempts > 0)
+            while (WorldGen.SolidOrSlopedTile(Main.tile[targetpos.ToTileCoordinates()]) && npc.type != NPCID.Clinger && attempts > 0)
             {
-                targetpos.Y += 16;
+                attempts--;
+                targetpos.Y += 16*Side;
             }
             npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetpos) * npc.Distance(targetpos) / 20, 0.05f);
         }
@@ -492,7 +521,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         {
             npc.velocity = Vector2.Zero;
             JawOpenness = 0.8f;
-            npc.rotation = -MathHelper.PiOver2;
+            npc.rotation = Side == 1 ? -MathHelper.PiOver2 : MathHelper.PiOver2;
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
@@ -509,7 +538,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             AttackTimer++;
             JawOpenness = MathHelper.Lerp(1, 0, AttackTimer / 10f);
             if (AttackTimer == 1)
-                npc.velocity = new Vector2(0, -12);
+                npc.velocity = new Vector2(0, -12 * Side);
             else
             {
                 npc.velocity *= 0.9f;
@@ -774,7 +803,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
 
             Color bushLight = Lighting.GetColor(OriginPoint.ToTileCoordinates());
-            spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, bushLight, 0, bush.Size() / 2, 1, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, bushLight, 0, bush.Size() / 2, 1, Side == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 1);
             if (EatingState != EatingStates.None)
             {
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
@@ -844,12 +873,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                     netMessage.Send();
                 }
                 NetSync(npc);
-            }
-
-            LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.Snatchers");
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && npc.type == NPCID.ManEater && target.Male)
-            {
-                target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
             }
         }
 

@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.TheDestroyer);
 
-        public static readonly SoundStyle ScanSound = FargosSoundRegistry.DestroyerScan with { Volume = 5 };
+        public static readonly SoundStyle ScanSound = FargosSoundRegistry.DestroyerScan with { PauseBehavior = PauseBehavior.PauseWithGame };
 
         public int AttackModeTimer;
         public int CoilRadius;
@@ -515,7 +515,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     int maxStarsInOneWave = (int)(maxStarModifier * (8.0 - 7.0 * npc.life / npc.lifeMax));
                     if (maxStarsInOneWave > 6)
                         maxStarsInOneWave = 6;
-                    //Main.NewText($"{Counter3} {maxStarModifier} {maxStarsInOneWave} {maxMechElectricOrbIntervals}");
                     SoundEngine.PlaySound(MechElectricOrb.ShotSound with { Volume = 0.5f, MaxInstances = 4 }, Main.player[npc.target].position);
                     for (int i = -maxStarsInOneWave; i <= maxStarsInOneWave; i++)
                     {
@@ -526,11 +525,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 vel = (individualTarget - segment.Center) / travelTime;
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), segment.Center, vel * 2, ModContent.ProjectileType<MechElectricOrbDestroyer>(), ProjectileDamage(npc), 0f, Main.myPlayer, accelerationAngle, -travelTime, ai2: MechElectricOrb.Blue);
-                        //Main.NewText($"{segment.Center} to {individualTarget}, dist {segment.Distance(individualTarget)}");
-                        //Main.NewText($"vel: {vel * 2} for {travelTime} ticks");
-                        //Main.NewText($"sanity: {targetPos}");
                     }
-                    //Main.NewText($"targetpos dist to player: {Main.player[npc.target].Distance(targetPos)}");
                 }
             }
             int telegraphTime = 120;
@@ -545,8 +540,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DestroyerScanTelegraph>(), 0, 0f, Main.myPlayer, 500, angle, 0);
                     if (p != Main.maxProjectiles)
                         Main.projectile[p].timeLeft = telegraphTime;
-                    //Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 9, npc.whoAmI);
-                    //Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 9, npc.whoAmI);
                 }
             }
             if (AttackModeTimer.IsWithinBounds(laserThreshold - telegraphTime, laserThreshold) && npc.HasPlayerTarget) // while telegraphing light show
@@ -569,7 +562,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (npc.Distance(target) < 400)
                     {
                         SecondaryAttackTimer = 1;
-                        npc.velocity = 20f * npc.SafeDirectionTo(target);//.RotatedBy(MathHelper.ToRadians(30) * (Main.rand.NextBool() ? -1 : 1));
+                        npc.velocity = 20f * npc.SafeDirectionTo(target);
 
                         if (!WorldSavingSystem.MasochistModeReal) //deflect away at the last second
                         {
@@ -826,7 +819,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnHitPlayer(npc, target, hurtInfo);
 
             target.AddBuff(BuffID.Electrified, 60);
-            //target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
         }
 
 
@@ -914,9 +906,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.alpha < 0)
                     npc.alpha = 0;
             }
-
-            //if (npc.whoAmI == NPC.FindFirstNPC(npc.type))
-            //Main.NewText($"{IntangibleTimer} {npc.alpha}");
 
             NPC destroyer = FargoSoulsUtil.NPCExists(npc.realLife, NPCID.TheDestroyer);
 
@@ -1277,14 +1266,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
 
                     }
-
-
-                    /*
-                    int dustID = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors ? DustID.GemSapphire : DustID.GemRuby;
-                    float dustScale = 0.5f + 2.5f * AttackTimer / attackTime;
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, dustID, 2f * towardsPlayer.X, 2f * towardsPlayer.Y, 0, default, dustScale);
-                    Main.dust[d].noGravity = true;
-                    */
 
                     if (++AttackTimer > attackTime)
                     {

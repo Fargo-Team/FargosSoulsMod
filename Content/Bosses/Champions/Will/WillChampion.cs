@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -78,7 +79,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
@@ -233,90 +233,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                             NPC.localAI[1] = 0;
                             NPC.netUpdate = true;
                         }
-
-                        /*const int delay = 7;
-                        const int gap = 150;
-
-                        int threshold = delay * 2 * 1600 / gap; //rate of spawn * cover length twice * length / gap
-                        if (++NPC.ai[2] % delay == 0 && NPC.ai[2] < threshold * 2)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
-
-                            Vector2 targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                            Vector2 speed = new Vector2(Main.rand.NextFloat(-20f, 20f), Main.rand.NextFloat(-20f, 20f));
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<WillJavelin2>(), NPC.defDamage / 4, 0f, Main.myPlayer, targetPos.X, targetPos.Y);
-                            }
-                            if (NPC.ai[2] < threshold)
-                                NPC.localAI[0] += gap;
-                            else
-                                NPC.localAI[0] -= gap;
-                        }
-
-                        if (NPC.ai[2] == threshold)
-                        {
-                            NPC.localAI[0] += gap / 2; //offset halfway
-                        }
-                        else if (NPC.ai[2] == threshold * 2 + 30) //final wave
-                        {
-                            NPC.localAI[0] -= gap / 2; //revert offset
-
-                            for (int i = 0; i < 1600 / gap * 2; i++)
-                            {
-                                Vector2 targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                                Vector2 speed = new Vector2(Main.rand.NextFloat(-20f, 20f), Main.rand.NextFloat(-20f, 20f));
-                                if (FargoSoulsUtil.HostCheck)
-                                {
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<WillJavelin2>(), NPC.defDamage / 4, 0f, Main.myPlayer, targetPos.X, targetPos.Y);
-                                }
-                                NPC.localAI[0] += gap;
-                            }
-                        }
-
-                        if (++NPC.ai[1] == 1)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item4, NPC.Center);
-
-                            for (int i = 0; i < Main.maxProjectiles; i++) //purge leftover bombs
-                            {
-                                if (Main.projectile[i].active && Main.projectile[i].hostile && Main.projectile[i].type == ModContent.ProjectileType<WillBomb>())
-                                    Main.projectile[i].Kill();
-                            }
-
-                            NPC.localAI[0] = NPC.Center.X - 1600;
-                            NPC.localAI[1] = NPC.Center.Y - 200;
-                            if (NPC.position.Y < 2400)
-                                NPC.localAI[1] += 1200;
-                            else
-                                NPC.localAI[1] -= 1200;
-
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<WillShell>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.UnitY * -12f, ModContent.ProjectileType<WillBomb>(), NPC.defDamage / 4, 0f, Main.myPlayer, 0f, NPC.whoAmI);
-                            }
-
-                            const int num226 = 80;
-                            for (int num227 = 0; num227 < num226; num227++)
-                            {
-                                Vector2 vector6 = Vector2.UnitX * 40f;
-                                vector6 = vector6.RotatedBy(((num227 - (num226 / 2 - 1)) * 6.28318548f / num226), default(Vector2)) + NPC.Center;
-                                Vector2 vector7 = vector6 - NPC.Center;
-                                int num228 = Dust.NewDust(vector6 + vector7, 0, 0, 174, 0f, 0f, 0, default(Color), 3f);
-                                Main.dust[num228].noGravity = true;
-                                Main.dust[num228].velocity = vector7;
-                            }
-                        }
-                        else if (NPC.ai[1] > threshold * 2 + 270)
-                        {
-                            NPC.ai[0]++;
-                            NPC.ai[1] = 0;
-                            NPC.ai[2] = 0;
-                            NPC.localAI[0] = 0;
-                            NPC.localAI[1] = 0;
-                            NPC.netUpdate = true;
-                        }*/
                     }
                     break;
 
@@ -362,8 +278,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                                 SoundEngine.PlaySound(SoundID.NPCHit14, NPC.Center);
 
-                                if (WorldSavingSystem.MasochistModeReal && !LumUtils.AnyProjectiles(ModContent.ProjectileType<WillTyphoon>())) // evil
-                                {
+
+                                if (WorldSavingSystem.MasochistModeReal) // evil
+                                {   
+                                    // dont spawn javelins while typhoons are alive
+                                    foreach (var projectile in Main.ActiveProjectiles)
+                                    {
+                                        if (projectile.Alive() && projectile.type == ModContent.ProjectileType<WillTyphoon>())
+                                        {
+                                            return;
+                                        }
+                                    }
                                     SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
 
                                     if (FargoSoulsUtil.HostCheck)
@@ -433,20 +358,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 case 1: //dashing
                     NPC.rotation = NPC.velocity.ToRotation();
                     NPC.direction = NPC.spriteDirection = NPC.velocity.X > 0 ? 1 : -1;
-
-                    /*
-                    int num22 = 7;
-                    for (int index1 = 0; index1 < num22; ++index1)
-                    {
-                        Vector2 vector2_1 = (Vector2.Normalize(NPC.velocity) * new Vector2((NPC.width + 50) / 2f, NPC.height) * 0.75f).RotatedBy((index1 - (num22 / 2 - 1)) * Math.PI / num22, new Vector2()) + NPC.Center;
-                        Vector2 vector2_2 = ((float)(Main.rand.NextDouble() * 3.14159274101257) - (float)Math.PI / 2).ToRotationVector2() * Main.rand.Next(3, 8);
-                        Vector2 vector2_3 = vector2_2;
-                        int index2 = Dust.NewDust(vector2_1 + vector2_3, 0, 0, DustID.GemTopaz, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
-                        Main.dust[index2].noGravity = true;
-                        Main.dust[index2].velocity /= 4f;
-                        Main.dust[index2].velocity -= NPC.velocity;
-                    }
-                    */
 
                     if (--NPC.localAI[0] < 0)
                     {
@@ -757,7 +668,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
                 target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
             }
-            //target.AddBuff(BuffID.Bleeding, 300);
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -801,24 +711,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Texture2D glowmask = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/Champions/Will/{Name}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Texture2D glowmask2 = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/Champions/Will/{Name}_Glow2", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            /*for (int i = 0; i < NPCID.Sets.TrailCacheLength[NPC.type]; i++)
-            {
-                Color color27 = color26 * 0.2f;
-                color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
-                Vector2 value4 = NPC.oldPos[i];
-                float num165 = NPC.rotation; //NPC.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
-            }*/
-
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-            Main.EntitySpriteDraw(glowmask, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(glowmask, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
 
             if (!NPC.IsABestiaryIconDummy)
             {
@@ -835,17 +734,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 Color color27 = glowColor * 0.25f;
                 color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
                 float scale = NPC.scale;
-                //scale *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
+                int max0 = (int)i - 1;
                 if (max0 < 0)
                     continue;
                 Vector2 value4 = NPC.oldPos[max0];
-                float num165 = NPC.rotation; //NPC.oldRot[max0];
+                float num165 = NPC.rotation;
                 Vector2 center = Vector2.Lerp(NPC.oldPos[(int)i], NPC.oldPos[max0], 1 - i % 1);
                 center += NPC.Size / 2;
-                Main.EntitySpriteDraw(glowmask2, center - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
+                Main.EntitySpriteDraw(glowmask2, center - screenPos + new Vector2(0, NPC.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
-            Main.EntitySpriteDraw(glowmask2, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glowColor, NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(glowmask2, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), glowColor, NPC.rotation, origin2, NPC.scale, effects, 0);
 
             if (!NPC.IsABestiaryIconDummy)
             {

@@ -50,12 +50,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (timer <= 60)
             {
                 Projectile.scale = MathHelper.SmoothStep(0f, 1f, timer / 60f);
-                Projectile.Opacity = LumUtils.Saturate(MathHelper.Lerp(0f, 1f, timer / 30f));
+                Projectile.Opacity = MathHelper.Clamp(MathHelper.Lerp(0f, 1f, timer / 30f), 0, 1);
             }
             else
             {
                 Projectile.scale = MathHelper.SmoothStep(1f, 0f, (timer - 60f) / 90f);
-                Projectile.Opacity = LumUtils.Saturate(MathHelper.Lerp(1f, 0f, (timer - 60f) / 90f));
+                Projectile.Opacity = MathHelper.Clamp(MathHelper.Lerp(1f, 0f, (timer - 60f) / 90f), 0, 1);
             }
 
 

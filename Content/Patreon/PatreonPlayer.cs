@@ -39,6 +39,9 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Closet;
         public bool RunkeyMonkeyy;
         public bool Lumina;
+        public bool xolr;
+        public bool Caradon;
+
         public int LuminaPotionStacks;
         #endregion
 
@@ -120,6 +123,8 @@ namespace FargowiltasSouls.Content.Patreon
             Closet = false;
             RunkeyMonkeyy = false;
             Lumina = false;
+            xolr = false;
+            Caradon = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -127,7 +132,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -244,6 +249,26 @@ namespace FargowiltasSouls.Content.Patreon
                 case "Lumina":
                     Lumina = true;
                     break;
+                case "xolr":
+                    xolr = true;
+                    break;
+                case "Caradon":
+                    Caradon = true;
+
+                    Player.GetDamage(DamageClass.Generic) += 0.15f;
+                    Player.GetCritChance(DamageClass.Generic) += 0.15f;
+                    Player.endurance += 0.15f;
+                    Player.GetArmorPenetration(DamageClass.Generic) += 10f;
+                    Player.fishingSkill += 20;
+                    Player.GetAttackSpeed(DamageClass.Melee) += 0.2f;
+                    Player.maxMinions += 1;
+                    Player.maxTurrets += 1;
+                    Player.whipRangeMultiplier += 0.15f;
+                    Player.longInvince = true;
+                    Player.pStone = true;
+                    Player.shinyStone = true;
+                    Player.ammoCost80 = true;
+                    break;
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -296,10 +321,6 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.Teleport(pointPoisition, 1);
                     NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, pointPoisition.X, pointPoisition.Y, 1);
 
-                    //draw dust from start to end pos
-
-
-
                     int index = Main.rand.Next(FargowiltasSouls.DebuffIDs.Count);
                     Player.AddBuff(FargowiltasSouls.DebuffIDs[index], 600);
                 }
@@ -348,6 +369,30 @@ namespace FargowiltasSouls.Content.Patreon
             modPlayer.FargoDash = DashManager.DashType.Crystal;
             modPlayer.CrystalAssassinDiagonal = true;
             modPlayer.HasDash = true;
+        }
+
+        public static void Xolr_CheckBaseDash(Player player)
+        {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
+            bool justDashed = modPlayer.XolrDashActive && player.dashType == 1 && modPlayer.xolrDashDelay == 0 && player.dashDelay == -1;
+            modPlayer.xolrDashDelay = player.dashDelay;
+
+            if (!justDashed)
+                return;
+
+            if (Main.rand.NextFloat() < 0.01f)
+            {
+                for (int i = 0; i < 30; i++)
+                    Dust.NewDust(player.position, player.width, player.height, DustID.Confetti, player.velocity.X * 0.3f, player.velocity.Y * 0.3f);
+
+                FargoSoulsPlayer.Squeak(player.Center, 1f); 
+
+                LocalizedText deathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.XolrInstakill");
+                player.KillMe(PlayerDeathReason.ByCustomReason(deathText.ToNetworkText(player.name)), 10000, player.direction);
+
+            }
+
         }
 
         public static void Lumina_ConsumePotion(Player player)
@@ -461,17 +506,6 @@ namespace FargowiltasSouls.Content.Patreon
 
                 if (Player.manaSick)
                     modifiers.FinalDamage *= 1f - Player.manaSickReduction;
-
-                /*for (int num468 = 0; num468 < 20; num468++)
-                {
-                    int num469 = Dust.NewDust(new Vector2(target.position.X, target.position.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100, default, 2f);
-                    Main.dust[num469].noGravity = true;
-                    Main.dust[num469].velocity *= 2f;
-                    num469 = Dust.NewDust(new Vector2(target.Center.X, target.Center.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100);
-                    Main.dust[num469].velocity *= 2f;
-                }*/
             }
         }
 
@@ -483,17 +517,6 @@ namespace FargowiltasSouls.Content.Patreon
 
                 if (Player.manaSick)
                     modifiers.FinalDamage *= 1f - Player.manaSickReduction;
-
-                /*for (int num468 = 0; num468 < 20; num468++)
-                {
-                    int num469 = Dust.NewDust(new Vector2(target.position.X, target.position.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100, default, 2f);
-                    Main.dust[num469].noGravity = true;
-                    Main.dust[num469].velocity *= 2f;
-                    num469 = Dust.NewDust(new Vector2(target.Center.X, target.Center.Y), target.width, target.height, DustID.MagicMirror, -target.velocity.X * 0.2f,
-                        -target.velocity.Y * 0.2f, 100);
-                    Main.dust[num469].velocity *= 2f;
-                }*/
             }
         }
 
@@ -548,31 +571,6 @@ namespace FargowiltasSouls.Content.Patreon
 
             if (WolfDashing) //dont draw player during dash
                 drawInfo.DrawDataCache.Clear();
-            //HashSet<int> layersToRemove = new HashSet<int>();
-            //for (int i = 0; i < drawInfo.DrawDataCache.Count; i++)
-            //{
-            //    if (JojoTheGamer && drawInfo.DrawDataCache[i] == PlayerLayer.Skin)
-            //    {
-            //        layersToRemove.Add(i);
-            //    }
-            //}
-            //foreach (int i in layersToRemove)
-            //{
-            //    drawInfo.DrawDataCache.RemoveAt(i);
-            //}
-
-            //alternative for jojo changes? idk
-            //Terraria.DataStructures.PlayerDrawLayers.Skin.Hide();
-        }
-
-        public override void FrameEffects()
-        {
-            //if (JojoTheGamer)
-            //{
-            //    Player.legs = Mod.GetEquipSlot("BetaLeg", EquipType.Legs);
-            //    Player.body = Mod.GetEquipSlot("BetaBody", EquipType.Body);
-            //    Player.head = Mod.GetEquipSlot("BetaHead", EquipType.Head);
-            //}
         }
 
         public override void MeleeEffects(Item item, Rectangle hitbox)
@@ -608,21 +606,22 @@ namespace FargowiltasSouls.Content.Patreon
 
         }
 
+        public override void ModifyLuck(ref float luck)
+        {
+            if (Caradon)
+                luck += 0.2f;
+        }
+
+        public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
+        {
+            if (Caradon)
+                mult *= 0.7f;
+        }
+
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
             Player drawPlayer = drawInfo.drawPlayer;
-
-            if (Exertype)
-            {
-                //for (int num9 = 0; num9 < 3; num9++)
-                //{
-                //    Main.PlayerRenderer.DrawPlayer(Main.Camera, drawPlayer, drawPlayer.shadowPos[num9], drawPlayer.shadowRotation[num9], drawPlayer.shadowOrigin[num9], 0.5f + 0.2f * (float)num9);
-                //}
-            }
-
         }
-
-
 
         //AFTER IMAGE HELL
         private static bool drawingAfterimage = false;

@@ -329,7 +329,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		// SpawnInfo: Defeat 2 Vagrant Souls, spawned from urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
+		// SpawnInfo: Defeat 2 Vagrant Souls, spawned from [i:FargowiltasSouls/CursedUrn] Urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
 		// DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }
@@ -387,7 +387,7 @@ UnconsciousDeviantt: {
 	// DisplayName: ???
 	// Unconscious: ...
 	// UnconsciousChatButton: Check for a pulse
-	// Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm {0}, your new (and way cooler than the other) guide! Take this before you head off, I'm sure it'll be useful to you!
+	// Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm Deviantt, your new (and way cooler than the other) guide! Take this before you head off, I'm sure it'll be useful to you!
 }
 
 ReleasedMutant: {
@@ -399,7 +399,7 @@ ReleasedMutant: {
 
 ReleasedAbom: {
 	// DisplayName: ???
-	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
+	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it.
 	// TalkToHim: Who are you?
 	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
@@ -409,7 +409,7 @@ Tyrantlion: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony]
 		// DespawnMessage: Tyrantlion burrows back into the sand...
 		// KilledAllMessage: Tyrantlion has protected its colony.
 	}
@@ -432,7 +432,7 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch]
 		// DespawnMessage: Escarghost vanishes between the mist..
 		// KilledAllMessage: Escarghost has led all to be lost in the mist.
 	}
@@ -444,3 +444,7 @@ Escarghost: {
 // SnowElemental.DisplayName: Snow Elemental
 // Wendidog.DisplayName: Wendidog
 // Chipmunk.DisplayName: Chipmunk
+// SquirrelSquire.DisplayName: Squirrel Squire
+// Bungus.DisplayName: Bungus
+// SquirrelMage.DisplayName: Squirrel Mage
+// Beehive.DisplayName: Beehive

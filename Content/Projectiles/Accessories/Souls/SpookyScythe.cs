@@ -59,15 +59,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Main.dust[num490].velocity *= 1.5f;
                 Main.dust[num490].scale *= 0.9f;
             }
-
-            /*for (int i = 0; i < 3; i++)
-            {
-                float x = -Projectile.velocity.X * Main.rand.Next(40, 70) * 0.01f + Main.rand.Next(-20, 21) * 0.4f;
-                float y = -Projectile.velocity.Y * Main.rand.Next(40, 70) * 0.01f + Main.rand.Next(-20, 21) * 0.4f;
-                int p = Projectile.NewProjectile(Projectile.position.X + x, Projectile.position.Y + y, x, y, 45, (int) (Projectile.damage * 0.5), 0f, Projectile.owner);
-
-                Main.projectile[p].FargoSouls().CanSplit = false;
-            } */
         }
 
         public override bool PreDraw(ref Color lightColor)

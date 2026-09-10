@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,11 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
     public class EyeBeam2 : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_259";
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Eye Beam");
-        }
 
         public override void SetDefaults()
         {
@@ -58,6 +54,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         public override Color? GetAlpha(Color lightColor)
         {
             return Color.White * Projectile.Opacity;
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            var tex = TextureAssets.Projectile[ProjectileID.EyeBeam];
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, tex.Value);
+            return false;
         }
     }
 }

@@ -16,6 +16,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
 using FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -35,52 +36,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 {
     public partial class FargoSoulsPlayer
     {
-
-        public void GoldKey(bool stunned)
-        {
-            if (!Player.HasBuff(ModContent.BuffType<GoldenStasisBuff>()) && !Player.HasBuff(ModContent.BuffType<GoldenStasisCDBuff>()))
-            {
-                if (stunned)
-                    return;
-                int duration = 300;
-
-                if (ForceEffect<GoldEnchant>())
-                {
-                    duration *= 2;
-                }
-
-                Player.AddBuff(ModContent.BuffType<GoldenStasisBuff>(), duration);
-                Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
-
-                goldHP = Player.statLife;
-
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/GoldEncase"), Player.Center);
-            }
-            //cancel it early
-            else
-            {
-                Player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
-            }
-        }
-
-        public void GoldUpdate()
-        {
-            Player.immune = true;
-            Player.immuneTime = 90;
-            Player.immuneNoBlink = true;
-            Player.hurtCooldowns[0] = 90;
-            Player.hurtCooldowns[1] = 90;
-            Player.stealth = 1;
-
-            //immune to DoT
-            if (Player.statLife < goldHP)
-                Player.statLife = goldHP;
-
-            Player.IncrementCooldownTowards<GoldKeyEffect>(1, 40);
-        }
-
-
         public bool JungleJumping = false;
 
 
@@ -134,37 +89,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.velocity.Y == 0f)
                 {
                     Falling = false;
-                    SquirrelJumpTimer = 0;
 
                     if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
                     {
-                        if (GoldShell && Player.GetCooldown<GoldKeyEffect>() > 30)
-                        {
-                            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") with { Pitch = 0.4f }, Player.Center);
-
-                            for (int i = -10; i < 10; i++)
-                            {
-                                Dust d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Enchanted_Gold, Scale: 2);
-                                d.velocity.X += i;
-                                d.noGravity = true;
-
-                                if (Main.rand.NextBool(3))
-                                {
-                                    d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Teleporter);
-                                    d.velocity.X += i;
-                                    d.velocity.Y -= 2;
-                                }
-                            }
-                        }
 
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {
                             SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
-                            for (int i = 0; i < 3; i++)
-                            {
-                                Vector2 dir = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
-                                Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(10f, 14f), ModContent.ProjectileType<KingSlimeBallFriendly>(), SlimyShieldEffect.BaseDamage(Player), 1f, Main.myPlayer);
-                            }
+                            Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center, Vector2.Zero, ModContent.ProjectileType<SlimyShieldExplosion>(), SlimyShieldEffect.BaseDamage(Player), 14f, Main.myPlayer);
                             Player.SetCooldown<SlimyShieldEffect>(20);
                         }
                     }
@@ -182,14 +114,20 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.GetCooldown<FrigidGraspKeyEffect>() > 0)
                 return;
 
-            if (!Player.CheckMana(6, true)) // schmoov is probably reworking this so I'm not fixing it lol
-                return;
-
-            Player.SetCooldown<FrigidGraspKeyEffect>(20);
-            Player.manaRegenDelay = Math.Max(Player.manaRegenDelay, 30);
+            Player.SetCooldown<FrigidGraspKeyEffect>(60 * 20);
 
             SoundEngine.PlaySound(SoundID.Item28, Player.Center);
-            Projectile.NewProjectile(Player.GetSource_EffectItem<FrigidGraspKeyEffect>(), Player.Center, 12f * Player.SafeDirectionTo(Main.MouseWorld), ProjectileID.IceBlock, FrigidGraspKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, Player.tileTargetX, Player.tileTargetY);
+            var dir = Player.SafeDirectionTo(Main.MouseWorld);
+            var target = Player.Center + dir * 120;
+            var perpendicular = dir.RotatedBy(MathHelper.PiOver2);
+
+            for (int i = -2; i <= 2; i++)
+            {
+                var pos = target + perpendicular * i * 16;
+                var tilePos = pos.ToTileCoordinates();
+                Projectile.NewProjectile(Player.GetSource_EffectItem<FrigidGraspKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FrigidGraspProjectile>(), FrigidGraspKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
+            }
+            
         }
 
 
@@ -198,7 +136,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Player player = Main.player[Main.myPlayer];
             if (Player.GetCooldown<SpecialDashEffect>() <= 0)
             {
-                Player.SetCooldown<SpecialDashEffect>(LumUtils.SecondsToFrames(5));
+                Player.SetCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(5));
 
                 if (Player.whoAmI == Main.myPlayer)
                 {
@@ -228,27 +166,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Player.hurtCooldowns[1] = Math.Max(Player.hurtCooldowns[1], 2);
 
                         CooldownBarManager.Activate("SpecialDashCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "BetsysHeart").Value, Color.OrangeRed,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / LumUtils.SecondsToFrames(5), activeFunction: () => BetsysHeartItem != null);
+                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(5), activeFunction: () => BetsysHeartItem != null);
                     }
                     else if (player.HasEffect<SupremeDashEffect>() && type == 1)
                     {
-                        Player.IncrementCooldown<SpecialDashEffect>(LumUtils.SecondsToFrames(1));
+                        Player.IncrementCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(1));
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 25;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<SupremeDash>(), SupremeDashEffect.BaseDamage(player) * 3, 6f, Player.whoAmI);
 
                         CooldownBarManager.Activate("SpecialDashCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SupremeDeathbringerFairy").Value, Color.LightGray,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / LumUtils.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
+                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
                     else if (player.HasEffect<SpecialDashEffect>() && type == 0)
                     {
-                        Player.IncrementCooldown<SpecialDashEffect>(LumUtils.SecondsToFrames(1));
+                        Player.IncrementCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(1));
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 20;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<BeeDash>(), (int)(44 * Player.ActualClassDamage(DamageClass.Melee)), 6f, Player.whoAmI);
 
                         CooldownBarManager.Activate("SpecialDashCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "QueenStinger").Value, Color.Yellow,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / LumUtils.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
+                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
                     Player.AddBuff(ModContent.BuffType<BetsyDashBuff>(), 20);
                 }
@@ -300,7 +238,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     if (Main.npc[i].Distance(Player.Center) < 2500 && Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].lifeMax > 5 && !Main.npc[i].dontTakeDamage)
                     {
-                        Main.npc[i].AddBuff(ModContent.BuffType<MagicalCurseBuff>(), LumUtils.SecondsToFrames(5));
+                        Main.npc[i].AddBuff(ModContent.BuffType<MagicalCurseBuff>(), FargoSoulsUtil.SecondsToFrames(5));
                         float speed = Main.npc[i].scale * 10;
                         for (int p = 0; p < 10; p++)
                         {
@@ -314,7 +252,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                Player.AddBuff(ModContent.BuffType<MagicalCleanseCDBuff>(), LumUtils.SecondsToFrames(cdInSec));
+                Player.AddBuff(ModContent.BuffType<MagicalCleanseCDBuff>(), FargoSoulsUtil.SecondsToFrames(cdInSec));
 
                 SoundEngine.PlaySound(SoundID.Item4, Player.Center);
 
@@ -420,12 +358,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!(Player.gravDir > 0 && Player.HasEffect<DiveEffect>()))
                 return;
 
-            bool keying = Player.controlDown && Player.releaseDown && Player.doubleTapCardinalTimer[0] > 0 && Player.doubleTapCardinalTimer[0] != 15;
+            bool keying = false;
 
             ModKeybind key = AccessoryEffectLoader.GetKeybind<DiveEffect>(this);
             if (key == null)
                 return;
-            if (key.GetAssignedKeys().Any())
+            if (key.GetAssignedKeys().Count != 0)
                 keying = key.JustPressed;
 
             if (fastFallCD <= 0 && !Player.mount.Active && !Player.controlJump && keying)
@@ -641,7 +579,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Vector2 spawnpos = Player.Center;
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if (p.type == ModContent.ProjectileType<PungentEyeballMinion>() && p.owner == Player.whoAmI)
+                if (p.type == ModContent.ProjectileType<LithosphericLanternMinion>() && p.owner == Player.whoAmI)
                 {
                     spawnpos = p.Center;
                     p.localAI[2] = 30;
@@ -716,11 +654,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                 bool dreadEffect = Player.HasEffect<DreadShellEffect>();
                 bool lithoEffect = Player.HasEffect<LithosphericEffect>();
                 bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
+                int parries = silverEffect.ToInt() + dreadEffect.ToInt() + pumpkingEffect.ToInt();
                 int invul = Player.longInvince ? 90 : 60;
                 int extrashieldCD = 40;
 
                 int damageBlockCap = 100;
                 const int higherCap = 200;
+                const int highererCap = 250;
 
                 if (dreadEffect || pumpkingEffect)
                 {
@@ -766,7 +706,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                         }
                     }
                     if (ForceEffect<SilverEnchant>())
-                        damageBlockCap = higherCap;
+                        damageBlockCap = damageBlockCap == higherCap ? highererCap : higherCap;
+                    
                     int sheet = perfectParry ? 1 : 0; // which parry vfx sprite sheet to use
                     Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer, sheet);
                 }
@@ -793,6 +734,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 Player.SetImmuneTimeForAllTypes(invul);
                 shieldCD = invul + extrashieldCD;
+                if (parries > 1)
+                {
+                    shieldCD -= (int)(shieldCD * 0.2f * (parries - 1));
+                }
                 ShieldCooldownMax = shieldCD;
 
                 if (pumpkingEffect)
@@ -889,7 +834,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 wasHoldingShield = false;
                 return;
             }
-            bool holdingKey = PlayerInput.Triggers.Current.MouseRight && Player.controlUseTile && Player.releaseUseItem && !Player.tileInteractionHappened;
+            bool holdingKey = false;
             if (key.GetAssignedKeys().Count != 0)
                 holdingKey = key.Current;
             bool preventRightClick = Main.HoveringOverAnNPC || Main.SmartInteractShowingGenuine;

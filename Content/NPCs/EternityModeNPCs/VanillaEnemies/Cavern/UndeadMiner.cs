@@ -44,9 +44,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 Counter = 0;
                 NetSync(npc);
 
-                if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && npc.Distance(Main.player[npc.target].Center) < 800 && Collision.CanHitLine(npc.Center, 1, 1, Main.player[npc.target].Center, 1, 1))
+                Player player = Main.player[npc.target];
+                if (FargoSoulsUtil.HostCheck && player.Alive() && npc.HasPlayerTarget && npc.Distance(player.Center) < 800 && Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1))
                 {
-                    Vector2 speed = Main.player[npc.target].Center - npc.Center;
+                    Vector2 speed = player.Center - npc.Center;
                     speed.Normalize();
                     speed *= 12f;
                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<UndeadMinerBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage, 1.25f), 0f, Main.myPlayer);

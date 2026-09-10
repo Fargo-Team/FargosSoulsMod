@@ -93,10 +93,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             float ratio = Math.Max((float)modPlayer.AdamantiteSpread / SpreadCap, 0);
             modPlayer.AttackSpeed += maxSpeed * ratio;
 
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("AdamantiteEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AdamantiteEnchant").Value, new(221, 85, 125),
-                () => (float)Main.LocalPlayer.FargoSouls().AdamantiteSpread / SpreadCap, activeFunction: player.HasEffectEnchant<AdamantiteEffect>, displayAtFull: true);
-
         }
         public override void PostUpdate(Player player)
         {
@@ -118,9 +114,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             const float incSeconds = 10;
             const float decSeconds = 1.5f;
             if (modPlayer.WeaponUseTimer > 0)
-                modPlayer.AdamantiteSpread += player.FargoSouls().CachedAttackSpeed * (adaCap / 60f) / incSeconds; //ada spread change per frame, based on total amount of seconds to reach cap
+                modPlayer.AdamantiteSpread = adaCap; //ada spread change per frame, based on total amount of seconds to reach cap
             else
-                modPlayer.AdamantiteSpread -= (adaCap / 60f) / decSeconds;
+                modPlayer.AdamantiteSpread = 0;
 
             if (modPlayer.AdamantiteSpread < 0)
                 modPlayer.AdamantiteSpread = 0;

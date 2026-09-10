@@ -2,16 +2,12 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Achievements.Gameplay;
-using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories;
-using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -35,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             Item.height = 18;
             Item.rare = ItemRarityID.LightRed;
             Item.value = Item.sellPrice(0, 1, 50);
-            Item.defense = 6;
+            Item.defense = 5;
         }
 
         public override void UpdateEquip(Player player)
@@ -89,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                         Projectile p = Main.projectile[i];
                         if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
                             p.ai[2] = 1;
-                       
+
                     }
 
                     if (Main.myPlayer == player.whoAmI)
@@ -102,10 +98,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                     int hearts = (int)((double)np.NekomiMeter / maxMeter * maxTokens);
 
                     for (int i = 0; i < Main.maxProjectiles; i++)
-                    {   
+                    {
                         Projectile p = Main.projectile[i];
                         if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
-                            p.ai[1] = 1; 
+                            p.ai[1] = 1;
                     }
 
                     if (hearts > 0)
@@ -115,8 +111,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         }
         public static void NekomiSetBonus(Player player, Item item)
         {
-            player.GetDamage(DamageClass.Generic) += 0.07f;
-            player.GetCritChance(DamageClass.Generic) += 7;
             player.maxMinions += 1;
 
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
@@ -153,7 +147,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         {
             player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
             if (np.NekomiSet)
-                np.NekomiTimer = Math.Clamp(np.NekomiTimer + 60, 0, 420);        
+                np.NekomiTimer = Math.Clamp(np.NekomiTimer + 60, 0, 420);
 
             if (!Main.dedServ)
             {
@@ -248,7 +242,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 int heartsToConsume = NekomiMeter / NekomiHood.meterThreshold;
                 if (heartsToConsume > 1)
                     heartsToConsume = 1;
-                Player.AddBuff(BuffID.RapidHealing, LumUtils.SecondsToFrames(heartsToConsume) * 4);
+                Player.AddBuff(BuffID.RapidHealing, FargoSoulsUtil.SecondsToFrames(heartsToConsume) * 4);
 
                 NekomiMeter -= meterLost;
                 if (NekomiMeter < 0)

@@ -4,8 +4,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -14,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = 4;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }

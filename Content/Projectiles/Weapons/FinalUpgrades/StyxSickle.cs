@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -55,17 +55,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
             }
             Projectile.rotation += 0.8f / Projectile.MaxUpdates;
-
-            /*for (int i = 0; i < 6; i++)
-            {
-                Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
-                offset = offset.RotatedByRandom(MathHelper.Pi / 6);
-                int d = Dust.NewDust(Projectile.Center, 0, 0, 87, 0f, 0f, 150);
-                Main.dust[d].position += offset;
-                float velrando = Main.rand.Next(20, 31) / 10;
-                Main.dust[d].velocity = Projectile.velocity / velrando;
-                Main.dust[d].noGravity = true;
-            }*/
 
             if (++Projectile.localAI[1] == 30 * Projectile.MaxUpdates)
             {

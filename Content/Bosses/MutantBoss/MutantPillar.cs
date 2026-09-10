@@ -76,7 +76,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (target != -1)
                     {
                         SoundEngine.PlaySound(FargosSoundRegistry.ThrowShort with { Pitch = -0.5f }, Projectile.Center);
-                        //SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
                         Projectile.velocity = Main.player[target].Center - Projectile.Center;
                         float distance = Projectile.velocity.Length();
                         Projectile.velocity.Normalize();
@@ -142,26 +141,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
-            /*var type = (int)Projectile.ai[0] switch
-            {
-                0 => 242,
-                1 => 127,
-                2 => 229,
-                _ => 135,
-            };
-            for (int index = 0; index < 80; ++index)
-            {
-                Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, 0.0f, 0.0f, 0, new Color(), 1f)];
-                dust.velocity *= 10f;
-                dust.fadeIn = 1f;
-                dust.scale = 1 + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                if (!Main.rand.NextBool(3))
-                {
-                    dust.noGravity = true;
-                    dust.velocity *= 3f;
-                    dust.scale *= 2f;
-                }
-            }*/
             if (FargoSoulsUtil.HostCheck)
             {
                 int fragmentDuration = 240;

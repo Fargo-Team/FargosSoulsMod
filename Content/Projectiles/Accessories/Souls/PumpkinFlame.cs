@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Flame");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.MolotovFire);

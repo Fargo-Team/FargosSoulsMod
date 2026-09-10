@@ -22,6 +22,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Projectile.timeLeft = 600;
 
             Projectile.coldDamage = true;
+
+            Projectile.light = 1;
         }
 
         public override void AI()

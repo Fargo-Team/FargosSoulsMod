@@ -81,8 +81,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
             if (RegularZombies.Contains(npc.type) && Main.raining && Main.LocalPlayer.ZoneOverworldHeight)
                 npc.Transform(NPCID.ZombieRaincoat);
-            //if (npc.type != NPCID.ZombieEskimo && Main.LocalPlayer.ZoneSnow && Main.rand.NextBool())
-            //npc.Transform(NPCID.ZombieEskimo);
         }
 
         public override void AI(NPC npc)
@@ -120,7 +118,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (Death)
             {
                 npc.velocity *= 0.96f;
-
+                npc.damage = 0;
                 if (DeathTimer % 7 == 0)
                 {
                     Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * Main.rand.Next(1, 4) * (Main.rand.NextBool() ? 1 : -1) + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, 0, 0, -1);
@@ -172,6 +170,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             Death = true;
             npc.dontTakeDamage = true;
             npc.netUpdate = true;
+            npc.damage = 0;
             return false;
         }
         public override void OnKill(NPC npc)

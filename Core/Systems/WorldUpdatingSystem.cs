@@ -7,6 +7,7 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
+using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
@@ -176,7 +177,7 @@ namespace FargowiltasSouls.Core.Systems
                             {
                                 NPC.NewNPC(NPC.GetSource_NaturalSpawn(), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
                             }
-                                
+
                             if (!ShiftingSandEvent && player.Center.Y < coffinArenaCenter.Y && xDif < CoffinArena.VectorWidth / 2)
                             {
                                 ShiftingSandEvent = true;
@@ -207,6 +208,11 @@ namespace FargowiltasSouls.Core.Systems
                 }
             }
 
+            if (deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()))
+            {
+                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, Main.spawnTileY * 16, ModContent.NPCType<UnconsciousDeviantt>());
+            }
+
             if (ShouldBeEternityMode)
             {
                 if (EternityMode && !FargoSoulsUtil.WorldIsExpertOrHarder())
@@ -216,7 +222,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate"), Main.LocalPlayer.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.3f}, Main.LocalPlayer.Center);
                 }
                 else if (!EternityMode && FargoSoulsUtil.WorldIsExpertOrHarder() && !FargoUtils.AnyBossAlive())
                 {
@@ -227,7 +233,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyEmode") with { Volume = 0.5f }, Main.LocalPlayer.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyEmode") with { Volume = 0.3f }, Main.LocalPlayer.Center);
                 }
             }
             else if (EternityMode)
@@ -237,7 +243,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.netMode == NetmodeID.Server)
                     NetMessage.SendData(MessageID.WorldData);
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate"), Main.LocalPlayer.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.5f}, Main.LocalPlayer.Center);
             }
 
             if (EternityMode)
@@ -263,7 +269,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyMaso") with { Volume = 0.5f }, Main.LocalPlayer.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyMaso") with { Volume = 0.3f }, Main.LocalPlayer.Center);
                 }
             }
 
@@ -274,7 +280,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.netMode == NetmodeID.Server)
                     NetMessage.SendData(MessageID.WorldData);
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate"), Main.LocalPlayer.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.5f}, Main.LocalPlayer.Center);
             }
 
             if (EternityMode)
@@ -402,16 +408,16 @@ namespace FargowiltasSouls.Core.Systems
             // ice golem, sand elemental and wyvern early spawn
             if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
             {
-                int baseCooldown = LumUtils.SecondsToFrames(40);
-                int postSpawnCooldown = LumUtils.MinutesToFrames(5);
+                int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
+                int postSpawnCooldown = FargoSoulsUtil.SecondsToFrames(60 * 5);
 
-                int hellBaseCooldown = NPC.downedBoss2 ? LumUtils.MinutesToFrames(5) : LumUtils.MinutesToFrames(2);
+                int hellBaseCooldown = NPC.downedBoss2 ? FargoSoulsUtil.SecondsToFrames(60 * 5) : FargoSoulsUtil.SecondsToFrames(60 * 2);
                 int hellPostSpawnCooldown = hellBaseCooldown * 2;
 
                 int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
                 int blizzardNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Escarghost>() : NPCID.IceGolem;
 
-                int messageDelay = LumUtils.SecondsToFrames(10);
+                int messageDelay = FargoSoulsUtil.SecondsToFrames(10);
 
 
                 bool sandstorm = Sandstorm.Happening;
@@ -422,7 +428,7 @@ namespace FargowiltasSouls.Core.Systems
                 Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
                 Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 
-                if (sandstorm && desertPlayer != null)
+                if (sandstorm && desertPlayer != null && !DownedTyrantlion)
                 {
                     SandElementalTimer++;
                     if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
@@ -459,7 +465,7 @@ namespace FargowiltasSouls.Core.Systems
                             NetMessage.SendData(MessageID.WorldData);
                     }
                 }
-                if (blizzard && snowPlayer != null)
+                if (blizzard && snowPlayer != null && !DownedEscarghost)
                 {
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
@@ -597,7 +603,7 @@ namespace FargowiltasSouls.Core.Systems
                 Player? surfacePlayer = Main.player.FirstOrDefault(x => x.active && (x.ZoneOverworldHeight || (Main.remixWorld && x.ZoneUnderworldHeight)));
                 if (surfacePlayer != null && !NPC.AnyNPCs(ModContent.NPCType<TavernkeepPortal>()))
                 {
-                    int portalCD = LumUtils.MinutesToFrames(1.5f);
+                    int portalCD = FargoSoulsUtil.SecondsToFrames(90);
 
                     TavernkeepPortalTimer++;
                     if (TavernkeepPortalTimer >= portalCD && !NPC.AnyNPCs(NPCID.BartenderUnconscious))

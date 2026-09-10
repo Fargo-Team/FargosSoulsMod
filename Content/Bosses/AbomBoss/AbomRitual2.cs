@@ -1,6 +1,6 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -13,12 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 57f;
         private const float threshold = 150;
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            // DisplayName.SetDefault("Abominationn Seal");
-        }
 
         public override void SetDefaults()
         {

@@ -1,9 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -21,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     return;
 
                 NPC npc = Main.npc[baron];
-                
+
                 var instance = npc.ModNPC as BanishedBaron;
                 if (instance != null && instance.Phase == 2)
                 {
@@ -35,9 +31,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             displayValue += Language.GetTextValue("GameUI.WestWind", windSpeed);
                     }
                 }
-                
+
             }
-                
+
         }
     }
 }

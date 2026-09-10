@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fake Heart");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -50,8 +49,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             else
             {
-                //Projectile.tileCollide = true;
-
                 if (++Projectile.ai[0] < 61)
                 {
                     Projectile.velocity *= WorldSavingSystem.MasochistModeReal ? 1.06f : 1.05f;
@@ -71,24 +68,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             return Color.White * Projectile.Opacity;
         }
 
-        /*public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough)
-        {
-            int ai1 = (int)Projectile.ai[1];
-            if (Projectile.ai[1] >= 0f && Projectile.ai[1] < 200f &&
-                Main.npc[ai1].active && Main.npc[ai1].type == ModContent.NPCType<DeviBoss>())
-            {
-                fallThrough = Projectile.Center.Y < Main.player[Main.npc[ai1].target].Center.Y + 160;
-            }
-
-            return base.TileCollideStyle(ref width, ref height, ref fallThrough);
-        }*/
-
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-
-            //FargoSoulsUtil.HeartDust(Projectile.Center);
-
             for (int i = 0; i < 10; i++)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst, 0f, 0f, 0, default, 2.5f);

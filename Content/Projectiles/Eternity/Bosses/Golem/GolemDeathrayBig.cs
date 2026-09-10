@@ -1,14 +1,13 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.FastParticleSystems;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -85,10 +84,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         {
             SoundEngine.PlaySound(SoundID.Item20, Projectile.Center);
 
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+
             int amount = 32;
             for (int i = 0; i < amount; i++)
             {
-                var d = Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Scale: Main.rand.NextFloat(2, 3));
+                var d = Dust.NewDustPerfect(Projectile.Center, recolor ? 180 : DustID.Torch, Scale: Main.rand.NextFloat(2, 3));
                 d.velocity = Main.rand.NextVector2CircularEdge(12, 12);
                 d.noGravity = true;
             }
@@ -119,7 +120,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             origin.X += texture.Width / 2;
 
             SpriteEffects effects = SpriteEffects.FlipVertically;
-            Color color = Color.OrangeRed * 1.25f;
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            Color color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed) * 1.25f;
 
             Vector2 scale = new Vector2(1, 0.35f) * Projectile.scale * Direction;
             scale = new Vector2(2 * Progress(2f), 0.35f) * Direction;

@@ -14,6 +14,7 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -22,7 +23,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Color = Microsoft.Xna.Framework.Color;
+using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -61,6 +62,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public int frameCounter;
         public int frameY;
+
+        public int HungryTimer;
+
+        public static int HungryFrequency(NPC npc) => (int)MathHelper.Lerp(60, 120, npc.GetLifePercent());
         public override void FindFrame(NPC npc, int frameHeight)
         {
             if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
@@ -153,6 +158,31 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             EModeGlobalNPC.wallBoss = npc.whoAmI;
 
+            HungryTimer++;
+            if (HungryTimer >= HungryFrequency(npc))
+            {
+                var hungries = Main.npc.Where(n => n.TypeAlive(NPCID.TheHungry));
+                if (hungries.Count() < 4)
+                {
+                    float num389 = npc.Center.Y;
+                    SoundEngine.PlaySound(SoundID.NPCDeath13, npc.Center);
+                    if (FargoSoulsUtil.HostCheck)
+                        NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)num389, NPCID.TheHungry, npc.whoAmI, (float)Main.rand.Next(11) * 0.1f - 0.05f);
+                }
+                else
+                {
+                    // find oldest and kill it
+                    var hungry = hungries.OrderByDescending(n => (n.TryGetGlobalNPC(out Hungry h) ? h.timer : 0)).First();
+                    if (hungry != null && hungry.TypeAlive(NPCID.TheHungry))
+                    {
+                        hungry.StrikeInstantKill();
+                    }
+                }
+                HungryTimer = 0;
+            }
+
+            npc.ai[1] = 1; // no leeches
+
             if (!MadeEyeInvul && npc.ai[3] == 0f) //when spawned in, make one eye invul
             {
                 for (int i = 0; i < Main.maxNPCs; i++) //not in on-spawn because need vanilla ai to spawn eyes first
@@ -189,30 +219,24 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         DidGrowl = true;
                         if (!Main.dedServ)
                         {
-                            SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck,
+                            SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck with { PauseBehavior = PauseBehavior.PauseWithGame },
                                 npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
                             SetAnimationFrame(npc, (int)FrameType.ToFlesh);
                         }
                         ResistDamage = false;
                     }
 
-                    for (int i = 0; i < 2; i++)
+                    for (int i = 0; i < 6; i++)
                     {
                         int type = !UseCorruptAttack ? 75 : 170; //corruption dust, then crimson dust
-                        Color color = !UseCorruptAttack ? new(96, 248, 2) : Color.Gold;
+                        Color color = !UseCorruptAttack ? Color.GreenYellow : Color.Goldenrod;
                         int speed = !UseCorruptAttack ? 10 : 8;
                         float scale = !UseCorruptAttack ? 6f : 4f;
                         float speedModifier = !UseCorruptAttack ? 12f : 5f;
 
                         Vector2 direction = npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedByRandom(MathHelper.Pi / 10);
                         Vector2 vel = speed * direction * Main.rand.NextFloat(0.4f, 0.8f);
-
-                        /*
-                        int d = Dust.NewDust(npc.Center + 32f * direction, 0, 0, type, vel.X, vel.Y, 100, Color.White, scale);
-                        Main.dust[d].velocity *= speedModifier;
-                        Main.dust[d].noGravity = true;
-                        */
-                        Particle p = new ExpandingBloomParticle(npc.Center + 32f * direction + vel * 50, -vel / 2, color, startScale: Vector2.Zero, endScale: Vector2.One * scale, lifetime: 25);
+                        Particle p = new SmokeCloudParticle(npc.Center + 32f * direction + vel * 50, -vel, color, 25, 0.1f, 1.105f);
                         p.Velocity *= 2f;
                         p.Spawn();
                     }
@@ -295,7 +319,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (!Main.dedServ)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech,
+                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech with { PauseBehavior = PauseBehavior.PauseWithGame },
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
@@ -307,8 +331,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (InDesperationPhase)
                 {
-                    //ChainBarrageTimer -= 0.5f; //increment faster
-
                     if (WorldEvilAttackCycleTimer % 4 == 1) //always make sure its even in here
                         WorldEvilAttackCycleTimer--;
                 }
@@ -353,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (!Main.dedServ)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech,
+                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech with { PauseBehavior = PauseBehavior.PauseWithGame },
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
@@ -383,7 +405,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (!Main.dedServ)
                     {
-                        SoundEngine.PlaySound(FargosSoundRegistry.WoFGrowl with { Volume = 1.5f },
+                        SoundEngine.PlaySound(FargosSoundRegistry.WoFGrowl with { PauseBehavior = PauseBehavior.PauseWithGame },
                             npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                         if (Main.LocalPlayer.active)
@@ -396,14 +418,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.HasPlayerTarget && (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000))
             {
                 npc.TargetClosest(true);
-                //if (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000)
-                //{
-                //    npc.position.X += 60 * Math.Sign(npc.velocity.X); //move faster to despawn
-                //}
-                //else if (Math.Abs(npc.velocity.X) > maxSpeed)
-                //{
-                //    npc.position.X -= (Math.Abs(npc.velocity.X) - maxSpeed) * Math.Sign(npc.velocity.X);
-                //}
             }
             else if (Math.Abs(npc.velocity.X) > maxSpeed)
             {
@@ -417,19 +431,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     velX = maxSpeed;
                 else if (velX < -maxSpeed)
                     velX = -maxSpeed;
-
-
-                /*for (int i = 0; i < 10; i++) //dust
-                {
-                    Vector2 dustPos = new Vector2(2000 * npc.direction, 0f).RotatedBy(Math.PI / 3 * (-0.5 + Main.rand.NextDouble()));
-                    int d = Dust.NewDust(npc.Center + dustPos, 0, 0, DustID.Torch);
-                    Main.dust[d].scale += 1f;
-                    Main.dust[d].velocity.X = velX;
-                    Main.dust[d].velocity.Y = npc.velocity.Y;
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].noLight = true;
-                }
-                */
 
                 if (++TongueTimer > 15)
                 {
@@ -566,9 +567,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool TelegraphingLasers;
         public int TelegraphTimer;
 
-        //public static int realLife = -1;
-
-        //public static bool? realImmune = null;
+        public int HungryDelay;
+        public int HungryState;
 
         public int frameCounter;
         public int frameY;
@@ -577,7 +577,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
                 return;
-            //npc.frame = new Rectangle(0, npc.frame.Y, 130, 106);
             if (++frameCounter >= 5)
             {
                 frameCounter = 0;
@@ -635,6 +634,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (PreventAttacks > 0)
                 PreventAttacks--;
 
+            if (HungryDelay > 0)
+            {
+                HungryDelay--;
+                if (HungryDelay == 0)
+                    HungryState *= -1;
+            }
+
+            npc.localAI[1] = -1f; //no more regular lasers
+            npc.localAI[2] = 0f;
+
 
             float maxTime = 540f;
 
@@ -665,7 +674,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     float progress = totalProgress / (2 * TelegraphFraction);
                     Color color = new Color(255, 0, 255, 100) * ((1f - progress) / 4 + 0.75f);
-                    //float alpha = (int)(255f * progress);
                     int frequency = 2 + (int)Math.Ceiling(progress * 6);
                     if (frequency <= 0)
                         frequency = 1;
@@ -694,12 +702,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (ai_Timer < maxTime - 180) //dont lower this if it's already telegraphing laser
                     maxTime = 240f;
-
-                if (!WorldSavingSystem.MasochistModeReal)
-                {
-                    npc.localAI[1] = -1f; //no more regular lasers
-                    npc.localAI[2] = 0f;
-                }
             }
 
             if (++ai_Timer >= maxTime)
@@ -711,19 +713,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 else
                     ai_State *= -1f;
 
+                HungryDelay = 90;
+
                 if (ai_State > 0) //FIRE LASER
                 {
+                    
                     Vector2 speed = Vector2.UnitX.RotatedBy(npc.ai[3]);
                     if (FargoSoulsUtil.HostCheck && PreventAttacks <= 0)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<PhantasmalDeathrayWOF>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 0, npc.whoAmI);
                 }
-                /*
-                else //ring dust to denote i am vulnerable now
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
-                }
-                */
 
                 npc.netUpdate = true;
                 NetSync(npc);
@@ -731,9 +729,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (ai_State >= 0f)
             {
-                //npc.alpha = (int)MathHelper.Lerp(npc.alpha, 175, 0.1f);
-                //npc.dontTakeDamage = true;
-
                 if (ai_Timer <= 90) //still firing laser rn
                 {
                     frameX = 1;
@@ -755,9 +750,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                //npc.alpha = (int)MathHelper.Lerp(npc.alpha, 0, 0.1f);
-                //npc.dontTakeDamage = false;
-
                 if (ai_Timer == maxTime - 3 * 5 && FargoSoulsUtil.HostCheck)
                 {
                     if (FargoSoulsUtil.HostCheck && PreventAttacks <= 0)
@@ -769,20 +761,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (ai_Timer > maxTime - 180f)
                 {
-                    /*
-                    if (Main.rand.Next(4) < 3) //dust telegraphs switch
-                    {
-                        int dust = Dust.NewDust(npc.position - new Vector2(2f, 2f), npc.width + 4, npc.height + 4, DustID.GemSapphire, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 114, default, 3.5f);
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].velocity *= 1.8f;
-                        Main.dust[dust].velocity.Y -= 0.5f;
-                        if (Main.rand.NextBool(4))
-                        {
-                            Main.dust[dust].noGravity = false;
-                            Main.dust[dust].scale *= 0.5f;
-                        }
-                    }
-                    */
                     float stopTime = maxTime - 90f;
                     if (ai_Timer == stopTime) //shoot warning dust in phase 2
                     {
@@ -790,7 +768,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (t != -1)
                         {
                             if (npc.Distance(Main.player[t].Center) < 3000)
-                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph, Main.player[t].Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph with { Volume = 0.5f, PauseBehavior = PauseBehavior.PauseWithGame }, Main.player[t].Center);
                             ai_State = -2f;
                             npc.ai[3] = (npc.Center - Main.player[t].Center).ToRotation();
                             if (npc.realLife != -1 && Main.npc[npc.realLife].velocity.X > 0)
@@ -821,6 +799,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
+            if (HungryState == 0)
+                HungryState = (int)ai_State;
+
             //dont fire during mouth's special attacks (this is at bottom to override others)
             if ((mouth.GetGlobalNPC<WallofFlesh>().InPhase2 && mouth.GetGlobalNPC<WallofFlesh>().WorldEvilAttackCycleTimer < 240 || mouth.GetGlobalNPC<WallofFlesh>().InDesperationPhase) && !WorldSavingSystem.MasochistModeReal)
             {
@@ -838,13 +819,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 HasTelegraphedNormalLasers = true;
                 TelegraphingLasers = true;
-                //if (FargoSoulsUtil.HostCheck)
-                //Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, -22);
-                //Projectile.scale = 18f * progress;
-
             }
-
-            //if (NPC.FindFirstNPC(npc.type) == npc.whoAmI) FargoSoulsUtil.PrintAI(npc);
 
             return true;
         }
@@ -870,31 +845,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return false;
         }
 
-        /*public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
-        {
-            if (npc.realLife > -1 && realLife == -1 && realImmune == null)
-            {
-                NPC mouth = Main.npc[npc.realLife];
-                if (mouth.active && mouth.type == NPCID.WallofFlesh && mouth.dontTakeDamage)
-                {
-                    realImmune = true;
-                    mouth.dontTakeDamage = false;
-                    realLife = npc.realLife;
-                }
-            }
-        }*/
-
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            /*
-            if (npc.dontTakeDamage && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            }
-            */
-        }
-
         public override void LoadSprites(NPC npc, bool recolor)
         {
             base.LoadSprites(npc, recolor);
@@ -906,6 +856,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     public class Hungry : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.TheHungry, NPCID.TheHungryII);
+        public override void SetStaticDefaults()
+        {
+            if (NPCID.Sets.TrailingMode[NPCID.TheHungryII] < 0)
+                NPCID.Sets.TrailingMode[NPCID.TheHungryII] = 3;
+            if (NPCID.Sets.TrailCacheLength[NPCID.TheHungryII] < 6)
+                NPCID.Sets.TrailCacheLength[NPCID.TheHungryII] = 6;
+        }
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
@@ -914,6 +871,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public int timer = 0;
         public int attachEye = -1;
+        public bool directed = false;
+        public int dirTimer = 0;
         public override bool SafePreAI(NPC npc)
         {
             if (npc.type == NPCID.TheHungryII) // detatched
@@ -921,27 +880,43 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.dontTakeDamage = true;
                 npc.knockBackResist = 0f;
                 npc.noTileCollide = true;
-                NPC mouth = Main.npc.FirstOrDefault(n => n.TypeAlive(NPCID.WallofFlesh));
-                if (mouth != null)
-                {
-                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, mouth.Center, npc.velocity, 1f, 1f);
-                    if (npc.Distance(mouth.Center) < mouth.width / 2)
-                    {
-                        npc.active = false;
-                        return false;
-                    }
 
-                }
-                else
+                if (!directed && npc.HasPlayerTarget)
                 {
-                    npc.active = false;
+                    npc.velocity = npc.DirectionTo(Main.player[npc.target].Center) * 0.6f;
+                    directed = true;
+                }
+                if (directed)
+                {
+                    dirTimer++;
+
+                    if (dirTimer < 80)
+                    {
+                        npc.velocity = npc.velocity.RotateTowards(npc.DirectionTo(Main.player[npc.target].Center).ToRotation(), 0.01f);
+                    }
+                    if (dirTimer > 40)
+                    {
+                        npc.dontTakeDamage = false;
+                        npc.chaseable = false;
+                    }
+                        
+                    if (dirTimer > 60 * 6)
+                    {
+                        npc.StrikeInstantKill();
+                    }
+                    int maxSpd = 20;
+                    if (npc.velocity.Length() < maxSpd)
+                        npc.velocity *= 1.04f;
+                    else
+                        npc.velocity = npc.velocity.ClampLength(0, maxSpd);
                     return false;
                 }
+                
             }
             else // attached
             {
                 timer++;
-                NPC eye = Main.npc.FirstOrDefault(n => n.TypeAlive(NPCID.WallofFleshEye) && n.ai[2] == -1); //Main.npc[attachEye];
+                NPC? eye = Main.npc.FirstOrDefault(n => n.TypeAlive(NPCID.WallofFleshEye) && n.GetGlobalNPC<WallofFleshEye>().HungryState > 0); //Main.npc[attachEye];
                 if (eye == null)
                 {
                     if (attachEye.IsWithinBounds(Main.maxNPCs) && Main.npc[attachEye].TypeAlive(NPCID.WallofFleshEye))
@@ -969,37 +944,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 desiredPos = eye.Center - dir.RotatedBy(MathHelper.PiOver2 * 0.35f * MathF.Sin(MathF.Tau * (timer + 70 * factor) / 137)) * (200 + 80 * MathF.Sin(MathF.Tau * (timer + 30 * factor) / 97));
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1f, 1f);
 
-                    float desiredai0 = LumUtils.InverseLerp(Main.wofDrawAreaTop, Main.wofDrawAreaBottom, eye.Center.Y + factor * 50);
+                    float desiredai0 = Utils.GetLerpValue(Main.wofDrawAreaTop, Main.wofDrawAreaBottom, eye.Center.Y + factor * 50, true);
                     npc.ai[0] = MathHelper.Lerp(npc.ai[0], desiredai0, 0.025f);
                 }
-
-                /*
-                if (attachEye == -1)
-                {
-                    //NPC eye = Main.npc.FirstOrDefault(n => n.TypeAlive(NPCID.WallofFleshEye) && n.ai[2] == -1);
-                    //if (eye != null)
-                    //    attachEye = eye.whoAmI;
-                }
-                else
-                {
-
-                    //if (!eye.TypeAlive(NPCID.WallofFleshEye) || eye.ai[2] != -1)
-                    //{
-                    //    npc.StrikeInstantKill();
-                    //    return false;
-                    //}
-                    
-                }
-                */
             }
             return base.SafePreAI(npc);
         }
         public override void AI(NPC npc)
         {
             base.AI(npc);
-
-
-
 
             NPC wall = FargoSoulsUtil.NPCExists(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh);
             if (npc.HasValidTarget && npc.Distance(Main.player[npc.target].Center) < 200 && wall != null
@@ -1027,6 +980,32 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.LoadSprites(npc, recolor);
 
             LoadNPCSprite(recolor, npc.type);
+        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (npc.type == NPCID.TheHungryII)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                var tex = TextureAssets.Npc[npc.type].Value;
+                for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
+                {
+                    Color color27 = Color.Red * 0.8f;
+                    color27 *= (float)(NPCID.Sets.TrailCacheLength[npc.type] - i) / NPCID.Sets.TrailCacheLength[npc.type];
+                    Vector2 value4 = npc.oldPos[i];
+                    float num165 = npc.oldRot[i];
+                    spriteBatch.Draw(tex, value4 + npc.Size / 2f - screenPos + new Vector2(0, npc.gfxOffY), npc.frame, color27, num165, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                }
+                
+                for (int j = 0; j < 12; j++)
+                {
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 3f;
+                    spriteBatch.Draw(tex, npc.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                }
+                Main.spriteBatch.ResetToDefault();
+                spriteBatch.Draw(tex, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                return false;
+            }
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
 

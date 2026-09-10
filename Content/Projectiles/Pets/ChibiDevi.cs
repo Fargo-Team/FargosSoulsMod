@@ -2,7 +2,6 @@
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -26,7 +25,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Chibi Devi");
             Main.projFrames[Projectile.type] = 6;
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.LightPet[Projectile.type] = true;
@@ -220,7 +218,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             bool bossAlive = FargoUtils.AnyBossAlive();
             //only do idle talk when awake, not a boss fight, and not in danger
             if (TalkCDs[(int)TalkType.Idle] < 60 && (bossAlive || asleep || player.statLife < player.statLifeMax2 / 2))
-                TalkCDs[(int)TalkType.Idle] = Math.Max(TalkCDs[(int)TalkType.Idle], LumUtils.SecondsToFrames(12));
+                TalkCDs[(int)TalkType.Idle] = Math.Max(TalkCDs[(int)TalkType.Idle], FargoSoulsUtil.SecondsToFrames(12));
 
             if (bossAlive)
             {

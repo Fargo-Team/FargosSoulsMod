@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.hide = true;
             Projectile.timeLeft = 20; //allow afterimage to fade
 
-            SoundEngine.PlaySound(SoundID.Item9 with { Pitch = 0.5f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item9 with { Pitch = 0.5f }, Projectile.Center);
             for (int i = 0; i < 10; i++)
             {
                 new SmallSparkle(Projectile.Center, Main.rand.NextFloat(0f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Silver, Main.rand.NextFloat(1f, 1.6f), 18).Spawn();

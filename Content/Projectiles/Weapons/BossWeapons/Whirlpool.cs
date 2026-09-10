@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Whirlpool");
             Main.projFrames[Projectile.type] = 6;
         }
 

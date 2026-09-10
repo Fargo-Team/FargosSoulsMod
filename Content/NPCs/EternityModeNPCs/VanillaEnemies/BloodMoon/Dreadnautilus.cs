@@ -271,6 +271,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                                     Main.projectile[p].ai[0] = -30; //grav takes longer to kick in
                                     Main.projectile[p].extraUpdates = 2;
                                     Main.projectile[p].timeLeft = Main.rand.Next(120, 181); //bc this has no tile collision and lasts too long
+                                    Main.projectile[p].netUpdate = true;
                                 }
                             }
                         }
@@ -318,7 +319,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             Vector2 pos = npc.Center - 200 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 3 * npc.ai[1] / 10f);
                             int p = Projectile.NewProjectile(npc.GetSource_FromThis(), pos, Vector2.Zero, ProjectileID.BloodNautilusTears, 0, 0f, Main.myPlayer);
                             if (p.IsWithinBounds(Main.maxProjectiles))
+                            {
                                 Main.projectile[p].extraUpdates = 1;
+                                Main.projectile[p].netUpdate = true;
+                            }
                         }
 
                         //freeze while squids are doing they thing
@@ -391,18 +395,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             HoverXrng = Main.rand.NextFloat(-200, 200);
             SpeedRng = Main.rand.NextFloat(0.8f, 1.3f);
             npc.noTileCollide = true;
+            npc.netUpdate = true;
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(Timer);
             binaryWriter.Write(Sweeping);
             binaryWriter.Write(SweepedOnce);
+            binaryWriter.Write(HoverXrng);
+            binaryWriter.Write(HoverYrng);
+            binaryWriter.Write(SpeedRng);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             Timer = binaryReader.ReadInt32();
             Sweeping = binaryReader.ReadBoolean();
             SweepedOnce = binaryReader.ReadBoolean();
+            HoverXrng = binaryReader.ReadSingle();
+            HoverYrng = binaryReader.ReadSingle();
+            SpeedRng = binaryReader.ReadSingle();
         }
 
         public override bool SafePreAI(NPC npc)
@@ -521,7 +532,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             Vector2 vel = new(Main.rand.NextFloat(-1f, 1f) + npc.velocity.X / 6, Main.rand.NextFloat(8, 10));
                             int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + npc.velocity, vel, ProjectileID.BloodShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                             if (p.IsWithinBounds(Main.maxProjectiles))
+                            {
                                 Main.projectile[p].tileCollide = true;
+                                Main.projectile[p].netUpdate = true;
+                            }
                         }
                     }
                     if (Timer >= 180)

@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.BossBars
             //drawParams.BarColor = drawParams.IconColor *= interpolant;
             (Texture2D barTexture, Vector2 barCenter, _, _, Color iconColor, float life, float lifeMax, float shield, float shieldMax, float iconScale, bool showText, Vector2 textOffset) = drawParams;
 
-            float lifeRatio = LumUtils.Saturate(life / lifeMax);
+            float lifeRatio = MathHelper.Clamp(life / lifeMax, 0, 1);
 
             int headTextureIndex = NPCID.Sets.BossHeadTextures[npc.type];
             if (headTextureIndex == -1)
@@ -70,8 +70,6 @@ namespace FargowiltasSouls.Content.BossBars
             barTipFrame.Y += topLeftOffset.Y;
             barTipFrame.Width = 2;
             barTipFrame.Height = barSize.Y;
-
-
 
             int shieldScale = (int)(barSize.X * ((life * 0.6666667) / (lifeMax * 0.6666667)));
             shieldScale -= shieldScale % 2;
@@ -157,17 +155,20 @@ namespace FargowiltasSouls.Content.BossBars
             //reduce bar opacity during phase transition
             interpolant = Math.Clamp(interpolant, 0, 1);
             textInterpolant = Math.Clamp(textInterpolant, 0, 1);
-            if (npc.ai[0] == 10 || npc.ai[0] <= -6)
+            if (!Main.gamePaused)
             {
-                //drawParams.ShowText = false;
-                interpolant -= 0.04f;
-                textInterpolant -= 0.04f;
-            }
-            else
-            {
-                // undo the opacity change
-                interpolant += 0.04f;
-                textInterpolant += desperation ? -0.04f : 0.04f;
+                if (npc.ai[0] == 10 || npc.ai[0] <= -6)
+                {
+                    //drawParams.ShowText = false;
+                    interpolant -= 0.04f;
+                    textInterpolant -= 0.04f;
+                }
+                else
+                {
+                    // undo the opacity change
+                    interpolant += 0.04f;
+                    textInterpolant += desperation ? -0.04f : 0.04f;
+                }
             }
 
             return false;

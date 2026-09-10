@@ -15,8 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
 
         public float targetRotation;
-        /*public int targetID = -1;
-        public int searchTimer = 30;*/
 
         public override void SetStaticDefaults()
         {
@@ -52,18 +50,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.localAI[0] = 1f;
                 Projectile.localAI[1] = 50;
                 targetRotation = Projectile.velocity.ToRotation();
-
-                /*SoundEngine.PlaySound(SoundID.Item8, Projectile.position);
-                for (int i = 0; i < 3; ++i)
-                {
-                    int index2 = Dust.NewDust(Projectile.position, (int)(Projectile.width * Projectile.scale), (int)(Projectile.height * Projectile.scale),
-                        DustID.DungeonSpirit, Projectile.velocity.X, Projectile.velocity.Y, 0, default, 2f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].velocity = Projectile.SafeDirectionTo(Main.dust[index2].position);
-                    Main.dust[index2].velocity *= -5f;
-                    Main.dust[index2].velocity += Projectile.velocity / 2f;
-                    Main.dust[index2].noLight = true;
-                }*/
             }
 
             float speed = Projectile.velocity.Length();
@@ -87,56 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.rotation = Projectile.velocity.ToRotation();
             if (Projectile.direction < 0)
                 Projectile.rotation += (float)Math.PI;
-
-            /*if (targetID == -1) //no target atm
-            {
-                if (searchTimer <= 0)
-                {
-                    searchTimer = 30;
-
-                    int possibleTarget = -1;
-                    float closestDistance = 1000f;
-
-                    for (int i = 0; i < Main.maxNPCs; i++)
-                    {
-                        NPC npc = Main.npc[i];
-
-                        if (npc.CanBeChasedBy())
-                        {
-                            float distance = Vector2.Distance(Projectile.Center, npc.Center);
-
-                            if (closestDistance > distance)
-                            {
-                                closestDistance = distance;
-                                possibleTarget = i;
-                            }
-                        }
-                    }
-
-                    if (possibleTarget != -1)
-                    {
-                        targetID = possibleTarget;
-                        Projectile.netUpdate = true;
-                    }
-                }
-                searchTimer--;
-            }
-            else //currently have target
-            {
-                NPC npc = Main.npc[targetID];
-
-                if (npc.CanBeChasedBy()) //target is still valid
-                {
-                    if (Projectile.Distance(npc.Center) > npc.width + npc.height)
-                        targetRotation = (npc.Center - Projectile.Center).ToRotation();
-                }
-                else //target lost, reset
-                {
-                    targetID = -1;
-                    searchTimer = 0;
-                    Projectile.netUpdate = true;
-                }
-            }*/
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -147,24 +83,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath52 with { Volume = 0.5f, Pitch = 0.2f }, Projectile.Center);
-
-            /*for (int i = 0; i < 15; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 10; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Shadowflame, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Shadowflame, 0f, 0f, 100, default, 1f);
-                Main.dust[dust].velocity *= 3f;
-            }*/
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -190,11 +108,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 scale *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle),
                     color27, num165, origin2, scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), (Color)GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), (Color)GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

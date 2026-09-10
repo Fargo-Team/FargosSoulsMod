@@ -1,9 +1,7 @@
-﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -40,7 +38,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             NPC.Opacity = 0;
 
-            
+
         }
 
         public ref float Side => ref NPC.ai[0];

@@ -91,9 +91,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 //spawn proj
                 int rock = ModContent.ProjectileType<RockslideRock>();
-                if (!Main.projectile.Any(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI))
+                if (Main.myPlayer == owner.whoAmI && !Main.projectile.Any(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI))
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), visualCenter - Vector2.UnitY * 200, Main.rand.NextVector2CircularEdge(1, 1), rock, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), visualCenter - Vector2.UnitY * 120, Main.rand.NextVector2CircularEdge(1, 1), rock, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 }
 
                 //dust
@@ -136,15 +136,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             //incorrect sheeting whateverrrr ignore it
             Vector2 offset = FrameX == 1 ? new(-8 * Projectile.spriteDirection, 0) : Vector2.Zero;
-
-            //why do you make my arm glow :(
-            /*Main.spriteBatch.UseBlendState(BlendState.Additive);
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2;
-                Main.EntitySpriteDraw(t, Projectile.Center + offset + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Color.Goldenrod, Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
-            }
-            Main.spriteBatch.ResetToDefault();*/
 
             Main.spriteBatch.Draw(t, Projectile.Center + offset - Main.screenPosition, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;

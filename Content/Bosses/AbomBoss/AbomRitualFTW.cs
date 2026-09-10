@@ -21,12 +21,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public AbomRitualFTW() : base(realRotation, 900f, ModContent.NPCType<AbomBoss>(), -1) { }
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            // DisplayName.SetDefault("Abominationn Seal");
-        }
-
         public override void SetDefaults()
         {
             base.SetDefaults();

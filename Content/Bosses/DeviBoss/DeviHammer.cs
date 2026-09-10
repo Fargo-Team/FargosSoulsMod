@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Paladin's Hammer");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -42,32 +41,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.velocity = Vector2.Normalize(Projectile.velocity) * Projectile.localAI[1] + acceleration;
 
             Projectile.rotation += 1f * Math.Sign(Projectile.ai[0]);
-
-            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin, Projectile.velocity.X * 0.25f, Projectile.velocity.Y * 0.25f, 0, new Color());
-            Main.dust[d].noLight = true;
-
-            //Main.NewText(Projectile.Center);
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            for (int index1 = 0; index1 < 10; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin, 0f, 0f, 100, new Color(), 1.5f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity *= 3.5f;
-                Main.dust[index2].noLight = true;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin, 0f, 0f, 100, new Color(), 1f);
-                Main.dust[index3].velocity *= 2f;
-                Main.dust[index3].noGravity = true;
-                Main.dust[index3].noLight = true;
-            }
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            //if (!target.HasBuff(ModContent.BuffType<StunnedBuff>()))
-            //    target.AddBuff(ModContent.BuffType<StunnedBuff>(), 60);
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -58,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             player.FargoSouls().WorldShaperSoul = true;
             //mining speed, spelunker, dangersense, light, hunter
-            MinerEnchant.AddEffects(player, .75f, item);
+            ProspectorEnchant.AddEffects(player, .100f, item);
             //hand of creation
             player.autoPaint = true;
             player.equippedAnyWallSpeedAcc = true;
@@ -99,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient<MinerEnchant>()
+            .AddIngredient<ProspectorEnchant>()
             .AddIngredient(ItemID.HandOfCreation)
             .AddIngredient(ItemID.Toolbelt)
             .AddIngredient(ItemID.Toolbox)
@@ -108,12 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.JimsDroneVisor)
             .AddRecipeGroup("FargowiltasSouls:AnyDrax")
             .AddIngredient(ItemID.DrillContainmentUnit)
-            //.AddRecipeGroup("FargowiltasSouls:AnyShellphone")
-            //.AddIngredient(ItemID.ShroomiteDiggingClaw)
-
             .AddTile<LuminiteOmniforgeTile>()
-
-
             .Register();
         }
     }
@@ -126,12 +120,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             if (player.whoAmI != Main.myPlayer)
                 return;
             player.FargoSouls().BuilderMode = true;
-            //if (Main.netMode == NetmodeID.MultiplayerClient) NetMessage.SendData(MessageID.SyncPlayer, number: Player.whoAmI);
-
-            /*for (int i = 0; i < TileLoader.TileCount; i++)
-            {
-                player.adjTile[i] = true;
-            }*/
 
             //toolbox
             if (player.HeldItem.createWall == 0) //tiles

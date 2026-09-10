@@ -297,7 +297,6 @@ FishronRitual2.DisplayName: 海洋仪式
 FlamingJack.DisplayName: 烈焰杰克南瓜
 FragmentRitual.DisplayName: 月亮仪式
 FriendHeart.DisplayName: 友善爱心
-FrostFireball.DisplayName: 霜火球
 FrostfireballHostile.DisplayName: 霜火球
 FuseBomb.DisplayName: 导火线炸弹
 FusedExplosion.DisplayName: 导火线爆炸
@@ -454,6 +453,8 @@ MutantMark1.DisplayName: 幻影球
 MutantMark2.DisplayName: 叶绿水晶
 MutantNuke.DisplayName: 猪鲨核弹
 MutantPillar.DisplayName: 天界柱
+// MutantQueenGel.DisplayName: Gel Projectile
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: 突变瞄准点
 MutantReticle2.DisplayName: 突变瞄准点
 MutantRetirang.DisplayName: 激光回旋镖
@@ -669,8 +670,7 @@ ObsidianExplosion.DisplayName: 黑曜石爆炸
 DeviGuardianHarmless.DisplayName: 宝宝守卫者
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-PungentEyeballMinion.DisplayName: 尖刻眼球
-// MinosPrime.DisplayName: Minos Prime
+// LithosphericLanternMinion.DisplayName: Glooming Lantern
 RainLightning.DisplayName: 闪电弧
 PlanteraTooth.DisplayName: 世纪之花牙齿
 PlanteraRitual.DisplayName: 世纪之花结界
@@ -943,9 +943,11 @@ EmpressRitual.DisplayName: 女皇结界
 // ChaosBallWarlock.DisplayName: Chaos Ball
 // ShadowTentacle.DisplayName: Shadow Tentacle
 // TentaclePortal.DisplayName: Tentacle Portal
+// BigCannonball.DisplayName: Big Cannonball
 // BorealSnowball.DisplayName: Boreal Snowball
 // SquirrelScratch.DisplayName: Dynamite Squirrel
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
+// Dynamite.DisplayName: Dynamite
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation
 // BloodyGore.DisplayName: Bloody Gore
@@ -1002,3 +1004,33 @@ EmpressRitual.DisplayName: 女皇结界
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
+// ApprenticeApparition.DisplayName: Apprentice Apparition
+// TrojanShockwave.DisplayName: Trojan Shockwave
+// GolemShockwave.DisplayName: Golem Shockwave
+// TrojanEmber.DisplayName: Trojan Ember
+// SparkthrowerEmber.DisplayName: Sparkthrower Ember
+// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+// HiveHornet.DisplayName: Hive Hornet
+// CoinProjectile.DisplayName: Coin
+// RocksongHeld.DisplayName: Rocksong Held
+// RocksongProj.DisplayName: Pebble
+// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RockSlam.DisplayName: Rock Slam
+// BeeField.DisplayName: Bee Field
+// BeeVisual.DisplayName: Bee Visual
+// Parachute.DisplayName: Parachute
+// PirateExplosion.DisplayName: Pirate Explosion
+// LaunchedNPC.DisplayName: Launched NPC
+// PirateDebris.DisplayName: Pirate Debris
+// SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
+// FrigidGraspProjectile.DisplayName: Frigid Grasp Projectile
+// HiveField.DisplayName: Hive Field
+// Cannonball.DisplayName: Cannonball
+// GoldCannonball.DisplayName: Gold Cannonball
+// SilverCannonball.DisplayName: Silver Cannonball
+// GhostCutlass.DisplayName: Ghost Cutlass
+// CorpseFlower.DisplayName: Corpse Flower
+// PollenProjectile.DisplayName: Pollen Cloud
+// SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower

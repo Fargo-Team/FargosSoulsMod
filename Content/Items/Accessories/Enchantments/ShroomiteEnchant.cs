@@ -1,10 +1,9 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -74,11 +73,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
         public override int ToggleItemType => ModContent.ItemType<ShroomiteEnchant>();
-        public override void PostUpdateEquips(Player player)
-        {
-            //if (!player.FargoSouls().TerrariaSoul)
-            //    player.shroomiteStealth = true;
-        }
     }
     public class ShroomiteMushroomPriority : AccessoryEffect
     {
@@ -96,7 +90,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (!HasEffectEnchant(player))
                 return;
 

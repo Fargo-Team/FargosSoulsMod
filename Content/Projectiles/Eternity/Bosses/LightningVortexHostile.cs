@@ -18,11 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses", Name);
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Vortex");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -61,24 +56,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
             Player player = FargoSoulsUtil.PlayerExists(Projectile.localAI[1]);
             if (player == null && Projectile.ai[0] == 0)
                 TargetEnemies();
-            /*
-            if (Projectile.localAI[0] < 90)
-            {
-                if (Projectile.ai[0] != 0)
-                {
-                    Vector2 rotationVector2 = Projectile.ai[1].ToRotationVector2();
-                    rotationVector2.Normalize(); //Projectile.ai[1].ToRotationVector2();
-                    Vector2 vector2_1 = rotationVector2.RotatedBy((float)Math.PI / 2, new Vector2()) * Main.rand.NextBool().ToDirectionInt() * Main.rand.Next(10, 21);
-                    Vector2 vector2_2 = (rotationVector2 * Main.rand.Next(-80, 81) - vector2_1) / 10f;
-                    int Type = 229;
-                    Dust d = Main.dust[Dust.NewDust(Projectile.Center, 0, 0, Type, 0.0f, 0.0f, 0, new Color(), 1f)];
-                    d.noGravity = true;
-                    d.position = Projectile.Center + rotationVector2 * vector2_1.Length();
-                    d.velocity = rotationVector2 * vector2_2.Length() * 3f;
-                    d.scale = 1.5f;
-                }
-            }
-            */
 
             Projectile.localAI[0]++;
             if (Projectile.localAI[0] <= 50)
@@ -251,8 +228,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
                 Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, DrawColor * opacity, Projectile.ai[1], new Vector2(0, line.Height() * 0.5f), new Vector2(0.66f, 6), SpriteEffects.None);
             }
 
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
+            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;

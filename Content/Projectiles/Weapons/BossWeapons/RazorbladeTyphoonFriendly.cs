@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Razorblade Typhoon");
             Main.projFrames[Projectile.type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -49,39 +48,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = Projectile.timeLeft;
-                /*switch ((int)Projectile.ai[1])
-                {
-                    case 1: Projectile.DamageType = DamageClass.Melee; break;
-                    case 2: Projectile.DamageType = DamageClass.Ranged; break;
-                    case 3: Projectile.DamageType = DamageClass.Magic; break;
-                    case 4: Projectile.minion = true; break;
-                    case 5: Projectile.thrown = true; break;
-                    case 6: Projectile.DamageType = DamageClass.Ranged; Projectile.timeLeft -= 420; break;
-                    default: break;
-                }*/
                 Projectile.ai[1] = Projectile.velocity.Length();
                 Projectile.netUpdate = true;
             }
             Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1] / (2 * Math.PI * Projectile.ai[0] * ++Projectile.localAI[0]));
-
-            //if (Main.rand.NextBool(10))
-            //{
-            //    //vanilla typhoon dust (ech)
-            //    Vector2 vector2_1 = Projectile.velocity;
-            //    vector2_1.Normalize();
-            //    vector2_1.X *= Projectile.width;
-            //    vector2_1.Y *= Projectile.height;
-            //    vector2_1 /= 2;
-            //    vector2_1 = vector2_1.RotatedBy(-1 * Math.PI / 6);
-            //    vector2_1 += Projectile.Center;
-            //    Vector2 vector2_2 = (Main.rand.NextFloat() * (float)Math.PI - (float)Math.PI / 2f).ToRotationVector2();
-            //    vector2_2 *= Main.rand.Next(3, 8);
-            //    int index2 = Dust.NewDust(vector2_1 + vector2_2, 0, 0, 172, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
-            //    Main.dust[index2].noGravity = true;
-            //    Main.dust[index2].noLight = true;
-            //    Main.dust[index2].velocity /= 4f;
-            //    Main.dust[index2].velocity -= Projectile.velocity;
-            //}
 
             Projectile.rotation += 0.2f;// * (Projectile.velocity.X > 0f ? 1f : -1f);
             Projectile.frame++;
@@ -93,24 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            //target.immune[Projectile.owner] = 1;
-            /*target.AddBuff(ModContent.BuffType<OceanicMaul>(), 900);
-            target.AddBuff(ModContent.BuffType<CurseoftheMoon>(), 900);*/
             target.AddBuff(BuffID.Frostburn, 300);
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            /*int num1 = 36;
-            for (int index1 = 0; index1 < num1; ++index1)
-            {
-                Vector2 vector2_1 = (Vector2.Normalize(Projectile.velocity) * new Vector2((float)Projectile.width / 2f, (float)Projectile.height) * 0.75f).RotatedBy((double)(index1 - (num1 / 2 - 1)) * 6.28318548202515 / (double)num1, new Vector2()) + Projectile.Center;
-                Vector2 vector2_2 = vector2_1 - Projectile.Center;
-                int index2 = Dust.NewDust(vector2_1 + vector2_2, 0, 0, 172, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].noLight = true;
-                Main.dust[index2].velocity = vector2_2;
-            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)

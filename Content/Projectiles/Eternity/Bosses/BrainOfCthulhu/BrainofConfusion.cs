@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Brain of Confusion");
             Main.projFrames[Projectile.type] = 4;
         }
 

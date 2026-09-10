@@ -1,4 +1,7 @@
+using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items;
@@ -6,6 +9,7 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -15,7 +19,9 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -102,7 +108,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     fargoBuffer.Remove(type);
                 }
             }
-            //Main.NewText(WorldSavingSystem.DungeonBrickType);
         }
         public override void LoadSprites(NPC npc, bool recolor)
         {
@@ -121,8 +126,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int StompAttackCounter;
         public int SpikyBallTimer;
-        //public int AntiAirTimer;
-
         public bool DoStompBehaviour;
         public bool HaveBoostedJumpHeight;
         public bool IsInTemple;
@@ -136,7 +139,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             binaryWriter.Write(StompAttackCounter);
             binaryWriter.Write(SpikyBallTimer);
-            //binaryWriter.Write(AntiAirTimer);
             bitWriter.WriteBit(DoStompBehaviour);
             bitWriter.WriteBit(HaveBoostedJumpHeight);
             bitWriter.WriteBit(IsInTemple);
@@ -148,7 +150,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             StompAttackCounter = binaryReader.ReadInt32();
             SpikyBallTimer = binaryReader.ReadInt32();
-            //AntiAirTimer = binaryReader.ReadInt32();
             DoStompBehaviour = bitReader.ReadBit();
             HaveBoostedJumpHeight = bitReader.ReadBit();
             IsInTemple = bitReader.ReadBit();
@@ -166,21 +167,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool result = base.SafePreAI(npc);
             NPC.golemBoss = npc.whoAmI;
-
-            /*if (npc.ai[0] == 0f && npc.velocity.Y == 0f) //manipulating golem jump ai
-            {
-                if (npc.ai[1] > 0f)
-                {
-                    npc.ai[1] += 5f; //count up to initiate jump faster
-                }
-                else
-                {
-                    float threshold = -2f - (float)Math.Round(18f * npc.life / npc.lifeMax);
-
-                    if (npc.ai[1] < threshold) //jump activates at npc.ai[1] == -1
-                        npc.ai[1] = threshold;
-                }
-            }*/
 
             foreach (Player p in Main.player)
             {
@@ -256,6 +242,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (FargoSoulsUtil.HostCheck)
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), tilePosX * 16 + 8, tilePosY * 16 + 8, 0f, 0f, ModContent.ProjectileType<GolemGeyser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI);
                             }
+
+                            for (int i = -25; i <= 25; i += 1)
+                            {
+                                if (i == 0)
+                                    continue;
+                                Vector2 pos = npc.Bottom + new Vector2(Math.Sign(i) * npc.width * 0.42f, -npc.height * 0.08f);
+                                pos.X += Main.rand.NextFloat(-50, 50);
+                                Vector2 velocity = Main.rand.NextVector2Circular(2, 10);
+                                velocity.Y = Math.Abs(velocity.Y) * -1;
+                                ModContent.GetInstance<FlameMetaball>().CreateParticle(pos, velocity, Main.rand.Next(25, 50));
+                            }
                         }
                         else if (StompAttackCounter == 2) //empty jump
                         {
@@ -272,7 +269,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 20);
 
                                 if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileID.DD2OgreSmash, 0, 0, Main.myPlayer);
+                                {
+                                    Vector2 pos = npc.Bottom - Vector2.UnitY * 16;
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<GolemShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 3f, Main.myPlayer);
+                                }
 
                                 for (int i = -2; i <= 2; i++)
                                 {
@@ -364,6 +364,31 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
                 }
+                else // telegraphs
+                {
+                    bool cancel = false;
+                    if (!cancel && StompAttackCounter == 0) // geyser
+                    {
+                        for (int i = -1; i <= 1; i += 2)
+                        {
+                            Vector2 pos = npc.Bottom + new Vector2(i * npc.width * 0.42f, -npc.height * 0.08f);
+                            pos.X += Main.rand.NextFloat(-30, 30);
+                            Vector2 velocity = Main.rand.NextVector2Circular(2, 1);
+                            ModContent.GetInstance<FlameMetaball>().CreateParticle(pos, velocity, Main.rand.Next(12, 25));
+                        }
+                    }
+                    else if (!cancel && StompAttackCounter == 2) // rocks
+                    {
+                        for (int i = -1; i <= 1; i += 2)
+                        {
+                            Vector2 pos = npc.Bottom + new Vector2(i * npc.width * 0.42f, -npc.height * 0.08f);
+                            pos.X += Main.rand.NextFloat(-30, 30);
+                            Vector2 velocity = Main.rand.NextVector2Circular(2, 1);
+                            var p = new SmokeCloudParticle(pos, velocity, Color.WhiteSmoke, 40, 0.25f, 1f);
+                            p.Spawn();
+                        }
+                    }
+                }
             }
             else if (npc.velocity.Y > 0)
             {
@@ -396,39 +421,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            //golem's anti-air fireball spray (when player is above)
-            //if (WorldSavingSystem.MasochistModeReal && ++AntiAirTimer > 240 && npc.velocity.Y == 0)
-            //{
-            //    AntiAirTimer = 0;
-            //    if (npc.HasPlayerTarget && Main.player[npc.target].Center.Y < npc.Bottom.Y
-            //        && FargoSoulsUtil.HostCheck) //shoutouts to arterius
-            //    {
-            //        bool inTemple = CheckTempleWalls(npc.Center);
-
-            //        float gravity = -0.2f; //normally floats up
-            //        if (Main.player[npc.target].Center.Y > npc.Bottom.Y)
-            //            gravity *= -1f; //aim down if player below golem
-
-            //        const float time = 60f;
-            //        Vector2 distance = Main.player[npc.target].Center - npc.Center;
-            //        distance += Main.player[npc.target].velocity * 45f;
-            //        distance.X = distance.X / time;
-            //        distance.Y = distance.Y / time - 0.5f * gravity * time;
-
-            //        if (Math.Sign(distance.Y) != Math.Sign(gravity))
-            //            distance.Y = 0f; //cannot arc shots to hit someone on the same elevation
-
-            //        int max = inTemple ? 2 : 4;
-            //        for (int i = -max; i <= max; i++)
-            //        {
-            //            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center.X, npc.Center.Y, distance.X + i, distance.Y,
-            //                ModContent.ProjectileType<GolemFireball>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer, gravity, 0);
-            //        }
-            //    }
-            //}
-
             EModeUtils.DropSummon(npc, "LihzahrdPowerCell2", NPC.downedGolemBoss, ref DroppedSummon, NPC.downedPlantBoss);
-
             return result;
         }
 
@@ -449,6 +442,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             for (int j = 360; j <= 370; j++)
                 LoadGolemSpriteBuffered(recolor, j, TextureAssets.Gore, FargowiltasSouls.TextureBuffer.Gore, "Gores/Gore_");
             LoadExtra(recolor, 107);
+            LoadExtra(recolor, 106);
+            LoadProjectile(recolor, 259);
             LoadGolemSpriteBuffered(recolor, 5, TextureAssets.NpcHeadBoss, FargowiltasSouls.TextureBuffer.NPCHeadBoss, "NPC_Head_Boss_");
         }
 
@@ -501,8 +496,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.lifeMax *= 2;
             npc.damage = (int)(npc.damage * 1.15);
             NPCID.Sets.ImmuneToAllBuffs[npc.type] = true;
-
-            //npc.scale += 0.5f;
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
@@ -593,11 +586,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool DoAttack;
         public bool DoDeathray;
-        public bool SecondDeathray = false;
         public bool SweepToLeft;
         public bool IsInTemple;
 
-
+        public const int attackThreshold = 540;
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -609,7 +601,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             binaryWriter.Write(SuppressedAi2);
             bitWriter.WriteBit(DoAttack);
             bitWriter.WriteBit(DoDeathray);
-            bitWriter.WriteBit(SecondDeathray);
             bitWriter.WriteBit(SweepToLeft);
             bitWriter.WriteBit(IsInTemple);
         }
@@ -624,7 +615,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             SuppressedAi2 = binaryReader.ReadSingle();
             DoAttack = bitReader.ReadBit();
             DoDeathray = bitReader.ReadBit();
-            SecondDeathray = bitReader.ReadBit();
             SweepToLeft = bitReader.ReadBit();
             IsInTemple = bitReader.ReadBit();
         }
@@ -656,9 +646,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else //detatched head
             {
-                const int attackThreshold = 540;
+                if (golem == null) //die if golem is dead
+                {
+                    npc.life = 0;
+                    npc.HitEffect();
+                    npc.checkDead();
+                    return false;
+                }
 
-                if (DoAttack || (WorldSavingSystem.MasochistModeReal && SecondDeathray))
+                if (DoAttack)
                 {
                     const float geyserTiming = 100;
                     if (AttackTimer % geyserTiming == geyserTiming - 5)
@@ -677,10 +673,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (IsInTemple) //nerf golem movement during deathray dash, provided we're in temple
                     {
-                        if (golem != null && golem.HasValidTarget && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
+                        if (golem.HasValidTarget && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
                         {
-                            //golem.velocity.X = 0f;
-
                             if (golem.ai[0] == 0f && golem.velocity.Y == 0f && golem.ai[1] > 1f) //if golem is standing on ground and preparing to jump, stall it
                                 golem.ai[1] = 1f;
 
@@ -724,7 +718,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
 
-                    if (++AttackTimer > attackThreshold)
+                    if (++AttackTimer > attackThreshold && golem.velocity.Y == 0)
                     {
                         AttackTimer = 0;
 
@@ -738,14 +732,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else //deathray time
                 {
-                    if (golem == null) //die if golem is dead
-                    {
-                        npc.life = 0;
-                        npc.HitEffect();
-                        npc.checkDead();
-                        return false;
-                    }
-
                     npc.noTileCollide = true;
 
                     const int fireTime = 120;
@@ -756,8 +742,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (WorldSavingSystem.MasochistModeReal || !IsInTemple)
                     {
                         DoDeathray = true;
-                        if (!SecondDeathray)
-                            doSpikeBalls = true;
+                        doSpikeBalls = true;
                     }
 
                     if (++AttackTimer < fireTime) //move to above golem
@@ -768,7 +753,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             //telegraph
                             if (DoDeathray && FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, NPCID.QueenBee);
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, NPCID.Golem);
                         }
 
                         Vector2 target = golem.Center;
@@ -829,15 +814,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             AttackTimer = 0;
                             DeathraySweepTargetHeight = 0;
                             DoAttack = false;
-
-                            if (WorldSavingSystem.MasochistModeReal && !SecondDeathray)
-                            {
-                                SecondDeathray = true;
-                                AttackTimer = attackThreshold - 1;
-                                IsInTemple = Golem.CheckTempleWalls(npc.Center);
-                            }
-                            else
-                                SecondDeathray = false;
                         }
                     }
                     else
@@ -847,15 +823,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         AttackTimer = 0;
                         DeathraySweepTargetHeight = 0;
                         DoAttack = false;
-
-                        if (WorldSavingSystem.MasochistModeReal && !SecondDeathray)
-                        {
-                            SecondDeathray = true;
-                            AttackTimer = attackThreshold - 1;
-                            IsInTemple = Golem.CheckTempleWalls(npc.Center);
-                        }
-                        else
-                            SecondDeathray = false;
                     }
 
                     if (!DoAttack) //spray lasers after dash
@@ -890,5 +857,37 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             return result;
         }
+
+        // Dust override system
+        static bool ShouldOverrideDust = false;
+        public override void Load()
+        {
+            base.Load();
+            On_NPC.VanillaAI_Inner += VanillaAI_Inner_Detour;
+            On_Dust.NewDust += NewDust_Detour;
+        }
+        private static void VanillaAI_Inner_Detour(On_NPC.orig_VanillaAI_Inner orig, NPC self)
+        {
+            if (self.type is NPCID.Golem or NPCID.GolemHead or NPCID.GolemFistLeft or NPCID.GolemFistRight or NPCID.GolemHeadFree && SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode)
+            {
+                ShouldOverrideDust = true;
+            }
+            orig(self);
+            ShouldOverrideDust = false;
+        }
+        private static int NewDust_Detour(On_Dust.orig_NewDust orig, Vector2 Position, int Width, int Height, int Type, float SpeedX, float SpeedY, int Alpha, Color newColor, float Scale)
+        {
+            if (ShouldOverrideDust && Type is DustID.GoldFlame)
+                Type = 180;
+            if (ShouldOverrideDust && Type is DustID.SparkForLightDisc)
+            {
+                Type = DustID.IceTorch;
+                Position = -Position; // fuck off
+            }
+                
+            int ret = orig(Position,  Width, Height, Type, SpeedX, SpeedY, Alpha, newColor, Scale);
+            return ret;
+        }
     }
+
 }

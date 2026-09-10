@@ -1,12 +1,13 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -16,7 +17,6 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
     [AutoloadEquip(EquipType.Head)]
     public class BrambleBattlemageHat : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/BrambleBattlemage", Name);
         public override void SetStaticDefaults()
         {
@@ -58,17 +58,6 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
         {
             var modPlayer = player.FargoSouls();
             modPlayer.BrambleArmor = true;
-
-            // use something like this for sword mana
-            /*
-            if (item2.mana > 0)
-            {
-                if (player.CheckMana(item2.mana / 2, true, false))
-                {
-                    player.manaRegenDelay = 300;
-                }
-            }
-             */
         }
 
         public static float BrambleManaRegen(Player player)
@@ -89,17 +78,18 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
 
         public static void BrambleSwordSwing(Player player, Item item)
         {
-            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing && player.FargoSouls().BrambleCooldown <= 0)
+            if (item.IsWeapon(false) && player.FargoSouls().BrambleCooldown <= 0)
             {
                 int manaCost = 20;
                 if (player.CheckMana(item, manaCost, true, false))
                 {
+                    SoundEngine.PlaySound(SoundID.Grass, player.Center);
                     if (player.whoAmI == Main.myPlayer)
                     {
-                        for (int i = 0; i < 3; i++)
+                        for (int i = 0; i < 2; i++)
                         {
                             Vector2 dir = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.3f);
-                            float damage = 20;
+                            float damage = 13;
                             damage *= player.ActualClassDamage(DamageClass.Magic);
                             Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
                         }
@@ -111,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
         }
         public static void BrambleUseItem(Player player, Item item)
         {
-            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
+            if (item.IsWeapon(false) && !item.CountsAsClass(DamageClass.Magic))
             {
                 if (player.itemAnimation > 0)
                     player.manaRegenDelay = player.maxRegenDelay;
@@ -179,7 +169,6 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
                 .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 10)
                 .AddIngredient(ItemID.Silk, 10)
                 .AddTile(TileID.Anvils)
-
                 .Register();
         }
     }

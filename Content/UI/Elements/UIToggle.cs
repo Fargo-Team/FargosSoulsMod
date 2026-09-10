@@ -14,7 +14,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
-using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.UI.Elements
 {

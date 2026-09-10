@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Spirit");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 15;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -62,15 +61,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             for (int i = 0; i < 3; i++) //make up for real spectre bolt having 3 extraUpdates
             {
                 Projectile.position += Projectile.velocity;
-
-                /*for (int j = 0; j < 5; ++j)
-                {
-                    Vector2 vel = Projectile.velocity * 0.2f * j;
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 175, 0f, 0f, 100, default, 1.3f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity = Vector2.Zero;
-                    Main.dust[d].position -= vel;
-                }*/
             }
         }
 
@@ -98,12 +88,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.2f)
             {
                 Player player = Main.player[Projectile.owner];
-                Texture2D glow = texture2D13; //ModContent.Request<Texture2D>("FargowiltasSouls/Content/Projectiles/BossWeapons/PenetratorSpinGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Color color27 = color26; //Color.Lerp(new Color(255, 255, 0, 210), Color.Transparent, 0.4f);
+                Texture2D glow = texture2D13;
+                Color color27 = color26;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 float scale = Projectile.scale;
                 scale *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
+                int max0 = (int)i - 1;
                 if (max0 < 0)
                     continue;
                 Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);

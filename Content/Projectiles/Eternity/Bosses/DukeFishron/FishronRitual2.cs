@@ -15,8 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Oceanic Ritual");
             Main.projFrames[Projectile.type] = 3;
             CooldownSlot = ImmunityCooldownID.TileContactDamage;
         }
@@ -45,7 +43,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
         {
             base.OnHitPlayer(target, info);
 
-            target.FargoSouls().MaxLifeReduction += 30;
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
         }
 

@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             Main.projFrames[Projectile.type] = 1;
         }
         public const int Width = 92;

@@ -1,6 +1,9 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Drawing;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -14,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Spiky Ball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -91,7 +93,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(255, 255, 255, Projectile.alpha == 0 ? 0 : 255) * Projectile.Opacity;
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            var color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : new Color(255, 255, 255, Projectile.alpha == 0 ? 0 : 255));
+            return color * Projectile.Opacity;
         }
 
         public override bool PreDraw(ref Color lightColor)

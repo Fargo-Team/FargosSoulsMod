@@ -1,4 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +18,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override Color EdgeColor => Color.Transparent;
 
-        public override Func<Texture2D>[] LayerTextures => [() => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/FlamePixel").Value ];
+        public override Func<Texture2D>[] LayerTextures => [() => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/FlamePixel").Value];
 
         public override bool LayerIsFixedToScreen(int layerIndex) => false;
 
@@ -35,11 +37,12 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override void PrepareShaderForTarget(int layerIndex)
         {
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
             var shader = ShaderManager.GetShader("FargowiltasSouls.FlameMetaballShader");
 
             var texture = FargoAssets.HarshNoise;
             shader.SetTexture(texture, 1);
-            shader.TrySetParameter("mainColor", Color.OrangeRed);
+            shader.TrySetParameter("mainColor", recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed);
 
             Vector2 screenSize = Main.ScreenSize.ToVector2();
             Vector2 parallaxOffset = Main.screenPosition / screenSize;

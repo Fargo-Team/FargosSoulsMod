@@ -8,17 +8,21 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
+using Ionic.Zlib;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.RuntimeDetour;
 using ReLogic.Content;
 using ReLogic.Graphics;
 using System;
@@ -32,6 +36,7 @@ using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.Events;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -43,7 +48,7 @@ using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls
 {
-    public partial class FargowiltasSouls : ICustomDetourProvider
+    public class FargowiltasSoulsDetours : ModSystem
     {
         private static readonly MethodInfo? CombinedHooks_ModifyHitNPCWithProj_Method = typeof(CombinedHooks).GetMethod("ModifyHitNPCWithProj", FargoSoulsUtil.UniversalBindingFlags);
 
@@ -59,7 +64,7 @@ namespace FargowiltasSouls
 
         public delegate void Orig_PickPowerCheck(Tile target, int pickPower, ref int damage);
 
-        public void LoadDetours()
+        public override void Load()
         {
             On_Item.AffixName += AffixName;
             On_Item.CanFillEmptyAmmoSlot += SpecialAmmosDontDropIntoAmmoSlot;
@@ -91,12 +96,14 @@ namespace FargowiltasSouls
             On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float += IgnorePlayerImmunityCooldowns;
             On_Player.PutHallowedArmorSetBonusOnCooldown += ShadowDodgeNerf;
             On_Player.QuickGrapple += DontDismountOnGrappleShoot;
+            On_Player.ApplyLifeAndOrMana += ApplyLifeAndOrMana;
+            On_Player.QuickHeal += QuickHeal;
             On_Player.QuickHeal_GetItemToUse += QuickHeal_GetItemToUse;
             On_Player.GrappleMovement += DontDismountOnGrappleLand;
             On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
-
+            
             On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
             On_Projectile.GetLastPrismHue += GetLastPrismHue;
 
@@ -115,65 +122,35 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
             On_WorldGen.MakeDungeon += CheckBricks;
-        }
+            On_CommonCode.ModifyItemDropFromNPC += ItemColorChanger;
 
-        public void UnloadDetours()
+            Hook ModifyHitNPCWithProjHook = new(CombinedHooks_ModifyHitNPCWithProj_Method, CombinedHooks_ModifyHitNPCWithProj);
+            ModifyHitNPCWithProjHook.Apply();
+
+            Hook PickAmmoHook = new(On_Player_PickAmmo_Method, NerfCoinGun);
+            PickAmmoHook.Apply();
+
+            Hook PickPowerCheckHook = new(On_TileLoader_PickPowerCheck_Method, MakeCommonTilesEasierToBreak);
+            PickPowerCheckHook.Apply();
+        }
+        private static void ItemColorChanger(On_CommonCode.orig_ModifyItemDropFromNPC orig, NPC npc, int itemIndex)
         {
-            On_Item.AffixName -= AffixName;
-            On_Item.CanFillEmptyAmmoSlot -= SpecialAmmosDontDropIntoAmmoSlot;
+            orig(npc, itemIndex);
 
-            On_ItemSlot.PickItemMovementAction -= AllowSouls;
+            Item item = Main.item[itemIndex];
+            int itemID = item.type;
+            bool colorWasChanged = false;
 
-            On_Main.DrawInterface_35_YouDied -= DrawInterface_35_YouDied;
-            On_Main.DrawMenu -= DrawMenu;
-            On_Main.DrawWalls -= DrawWithWalls;
-            //On_Main.HoverOverNPCs -= HoverOverNPCs;
-            On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
+            if (itemID == ItemID.Feather && npc.type == ModContent.NPCType<Harpoyle>())
+            {
+                item.color = Color.Lime;
+                colorWasChanged = true;
+            }
 
-            On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
-            On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
-            On_NPC.ApplyTileCollision -= TileCollisionNPC;
-
-            On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
-
-            On_Player.AddBuff -= AddBuff;
-            On_Player.ApplyItemTime -= MinerEnchBuffMoreToolSpeed;
-            On_Player.ApplyTouchDamage -= ApplyTouchDamage;
-            On_Player.CheckDrowning -= PreventGillsDrowning;
-            On_Player.CheckSpawn_Internal -= LifeRevitalizer_CheckSpawn_Internal;
-            On_Player.ItemCheck_Shoot -= InterruptShoot;
-            On_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool -= GetTileType;
-            On_Player.ItemCheck_UseMiningTools_TryHittingWall -= MinerEnchWallHammerSpeed;
-            //On_Player.HorsemansBlade_SpawnPumpkin -= HorsemansBlade_SpawnPumpkin;
-            On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float -= IgnorePlayerImmunityCooldowns;
-            On_Player.PutHallowedArmorSetBonusOnCooldown -= ShadowDodgeNerf;
-            On_Player.QuickGrapple -= DontDismountOnGrappleShoot;
-            On_Player.QuickHeal_GetItemToUse -= QuickHeal_GetItemToUse;
-            On_Player.GrappleMovement -= DontDismountOnGrappleLand;
-            On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
-            On_Player.SpawnFastRunParticles -= HermesBootVisuals;
-            On_Player.RocketBootVisuals -= RocketBootVisuals;
-
-            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
-            On_Projectile.GetLastPrismHue -= GetLastPrismHue;
-
-            On_ScreenObstruction.Draw -= BloodthirstyDraw;
-            On_ScreenObstruction.Update -= BloodthirstyUpdate;
-
-            On_UnlockableNPCEntryIcon.Update -= CheckPortrait;
-
-            On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
-            On_Projectile.AI_130_FlameBurstTower_FindTarget -= AI_130_FlameBurstTower_FindTarget;
-            //On_Projectile.Damage -= PhantasmArrowRainFix;
-            //On_Projectile.IsDamageDodgable -= IsDamageDodgable;
-            On_Projectile.StatusPlayer -= StatusPlayer;
-
-            On_ShimmerTransforms.IsItemTransformLocked -= IsItemTransformLocked;
-
-            On_WorldGen.KillTile_GetItemDrops -= JungleHerbDrop;
-            On_WorldGen.MakeDungeon -= CheckBricks;
+            // Sync the color changes.
+            if (colorWasChanged)
+                NetMessage.SendData(MessageID.ItemTweaker, -1, -1, null, itemIndex, 1f);
         }
-
         private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)
         {
             int offScreenRange = Main.offScreenRange;
@@ -332,13 +309,6 @@ namespace FargowiltasSouls
             orig(x, y, tileCache, out dropItem, out dropItemStack, out secondaryItem, out secondaryItemStack, includeLargeObjectDrops);
         }
 
-        void ICustomDetourProvider.ModifyMethods()
-        {
-            HookHelper.ModifyMethodWithDetour(CombinedHooks_ModifyHitNPCWithProj_Method, CombinedHooks_ModifyHitNPCWithProj);
-            HookHelper.ModifyMethodWithDetour(On_Player_PickAmmo_Method, NerfCoinGun);
-            HookHelper.ModifyMethodWithDetour(On_TileLoader_PickPowerCheck_Method, MakeCommonTilesEasierToBreak);
-        }
-
         private static bool LifeRevitalizer_CheckSpawn_Internal(
     On_Player.orig_CheckSpawn_Internal orig,
     int x, int y)
@@ -389,9 +359,57 @@ namespace FargowiltasSouls
             orig(self, type, timeToAdd, quiet, foodHack);
         }
 
+        public static void ApplyLifeAndOrMana(On_Player.orig_ApplyLifeAndOrMana orig, Player self, Item item)
+        {
+            int heal = self.GetHealLife(item, true);
+            int oldHealth = self.statLife;
+
+            orig(self, item);
+
+            if (self.HasEffect<HallowOverheal>() && self.statLife == self.statLifeMax2)
+            {
+                int overheal = heal - (self.statLifeMax2 - oldHealth);
+                if (overheal > 0)
+                {
+                    int cap = HallowOverheal.MaxOverheal(self);
+                    overheal = Math.Min(overheal, cap);
+                    self.FargoSouls().TempHealthToGrant += overheal;
+                }
+            }
+        }
+
+        private void QuickHeal(On_Player.orig_QuickHeal orig, Player self)
+        {
+            int overheal = 1;
+            if (overheal > 0) // bypass conditions being unusable at max hp
+            {
+                self.statLifeMax2 += overheal;
+            }
+
+            orig(self);
+
+            if (overheal > 0)
+            {
+                self.statLifeMax2 -= overheal;
+            }
+            
+        }
+
         private Item QuickHeal_GetItemToUse(On_Player.orig_QuickHeal_GetItemToUse orig, Player self)
         {
+            int overheal = HallowOverheal.MaxOverheal(self);
+            if (overheal > 0) // bypass conditions being unusable at max hp
+            {
+                self.statLifeMax2 += overheal;
+            }
+                
             Item value = orig(self);
+
+            if (overheal > 0)
+            {
+                self.statLifeMax2 -= overheal;
+            }
+
 
             int num3 = 58;
             if (self.useVoidBag())
@@ -462,9 +480,9 @@ namespace FargowiltasSouls
         }
         public static void MouseText_DrawItemTooltip_GetLinesInfo(On_Main.orig_MouseText_DrawItemTooltip_GetLinesInfo orig, Item item, ref int yoyoLogo, ref int researchLine, float oldKB, ref int numLines, string[] toolTipLine, bool[] preFixLine, bool[] badPreFixLine, string[] toolTipNames, out int prefixlineIndex)
         {
-            DrawingTooltips = true;
+            FargowiltasSouls.DrawingTooltips = true;
             orig(item, ref yoyoLogo, ref researchLine, oldKB, ref numLines, toolTipLine, preFixLine, badPreFixLine, toolTipNames, out prefixlineIndex);
-            DrawingTooltips = false;
+            FargowiltasSouls.DrawingTooltips = false;
         }
         /*public static void HorsemansBlade_SpawnPumpkin(On_Player.orig_HorsemansBlade_SpawnPumpkin orig, Player self, int npcIndex, int dmg, float kb)
         {
@@ -476,12 +494,9 @@ namespace FargowiltasSouls
 
         private void InterruptShoot(On_Player.orig_ItemCheck_Shoot orig, Player self, int i, Item sItem, int weaponDamage)
         {
-
-            if (SwordGlobalItem.BroadswordRework(sItem) && sItem.TryGetGlobalItem(out SwordGlobalItem sword) && !sword.VanillaShoot)
+            if (SwordGlobalItem.BroadswordRework(sItem, self) && sItem.TryGetGlobalItem(out SwordGlobalItem sword) && !sword.VanillaShoot)
             {
-                FargoSoulsPlayer mplayer = self.FargoSouls();
-
-                mplayer.shouldShoot = true;
+                self.FargoSouls().shouldShoot = true;
                 return;
             }
             orig(self, i, sItem, weaponDamage);
@@ -525,7 +540,7 @@ namespace FargowiltasSouls
             Vector2 anchorPosition = new Vector2(18f, (float)(Main.screenHeight - 116 - 22) - upBump);
             Color color = new Microsoft.Xna.Framework.Color(b, b, b, 255);
             upBump += 32f;
-            if (MenuLoader.CurrentMenu is FargoMenuScreen)
+            if (MenuLoader.CurrentMenu is FargoMenuScreen /*or BaronMenuScreen*/)
             {
                 if (!WorldGen.drunkWorldGen && Main.menuMode == 0)
                 {
@@ -897,7 +912,7 @@ namespace FargowiltasSouls
             if (!Main.gameMenu && Main.LocalPlayer.FargoSouls().BloodthirstyObstruction != 0f)
             {
                 Color color = Color.Lerp(Color.Black, Color.Red, 0.2f) * Main.LocalPlayer.FargoSouls().BloodthirstyObstruction;
-                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
+                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
                 int num = orb.Width;
                 int num2 = 10;
                 Rectangle rect = Main.LocalPlayer.getRect();

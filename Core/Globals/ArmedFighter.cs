@@ -1,6 +1,9 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
+﻿using Daybreak.Common.Features.Hooks;
+using Daybreak.Core.SourceGen;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Graphics.Shaders;
@@ -16,10 +19,10 @@ namespace FargowiltasSouls.Core.Globals
         /// </summary>
         public Vector2 ShoulderOffset;
         /// <summary>
-        /// numbers should be -1 or 1, x = -1 means left, x = 1 means right
-        /// for getting which corner the origin of the sword sprite should be
+        /// the origin of the sword sprite
+        /// should be where the npcs hand holds it from
         /// </summary>
-        public Vector2 swordOriginSide = new Vector2(-1, 1);
+        public Vector2 swordOrigin = new(0,0);
         public string armTexture = "";
         public Rectangle? armSource = null;
         public string swordTexture = "";
@@ -33,9 +36,16 @@ namespace FargowiltasSouls.Core.Globals
         /// </summary>
         public bool flipSword = false;
         /// <summary>
-        /// how far in the spot it tries to center on the hand is
+        /// The angle the sprite of the sword is at
+        /// used to correcly align the sword for use with flipSword
         /// </summary>
-        public int swordHandleIndent = 4;
+        public float swordAngle;
+        /// <summary>
+        /// allows you to get the position of the sword if you need to in enemy ai.
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="upShoulder"></param>
+        /// <returns></returns>
         public Vector2 swordPos(NPC npc, bool upShoulder = false)
         {
             //vanilla does frames by the actual y pos on the texture (this assumes vanilla frame finding)
@@ -49,27 +59,62 @@ namespace FargowiltasSouls.Core.Globals
             float armrot = armrotvec.ToRotation();
 
             //getting positions
-            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0));
-            return armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
+            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0)).RotatedBy(npc.rotation);
+            return armPos + (armrot +npc.rotation+ (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
         }
+        /// <summary>
+        /// aims the enemy's arm at the position, taking sprite direction into account
+        /// and turning the enemy around if needed
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="position"></param>
+        public void AimAt(NPC npc,Vector2 position)
+        {
+            armRotation = npc.Center.AngleTo(position);
+            if (position.X > npc.Center.X) npc.direction = npc.spriteDirection = 1;
+            else npc.direction = npc.spriteDirection = -1;
+            if (npc.spriteDirection == -1)
+            {
+                armRotation = -npc.Center.AngleTo(position) + MathHelper.ToRadians(180);
+            }
+        }
+        public static float MirrorAngle(float angle)
+        {
+            Vector2 vec = angle.ToRotationVector2();
+            vec.Y *= -1;
+            return vec.ToRotation();
+        }
+        /// <summary>
+        /// draws a backglow around the sword
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="spritebatch"></param>
+        /// <param name="glowColor"></param>
+        /// <param name="upShoulder"></param>
         public void DrawSwordGlow(NPC npc, SpriteBatch spritebatch, Color glowColor, bool upShoulder = false)
         {
             Vector2 swordPos = this.swordPos(npc, upShoulder);
             Vector2 armrotvec = armRotation.ToRotationVector2();
             armrotvec.Y *= npc.spriteDirection;
             float armrot = armrotvec.ToRotation();
+
+            float swordRot = swordRotation;
+            if (flipSword) swordRot += swordAngle * 2;
+            if (npc.spriteDirection == 1) swordRot = MirrorAngle(swordRot);
+
             Asset<Texture2D> sword = ModContent.Request<Texture2D>(swordTexture);
-            Vector2 swordOrigin = new Vector2(swordOriginSide.X == -1 ? swordHandleIndent : sword.Size().X - swordHandleIndent, swordOriginSide.Y == -1 ? swordHandleIndent : sword.Size().Y - swordHandleIndent);
+            bool flipOrig = npc.spriteDirection == -1 == flipSword;
+            Vector2 origin = new Vector2(flipOrig ? sword.Size().X - swordOrigin.X : swordOrigin.X, swordOrigin.Y);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             SpriteEffects swordEffects = effects;
             if (flipSword && effects == SpriteEffects.None) swordEffects = SpriteEffects.FlipHorizontally;
             else if (flipSword) swordEffects = SpriteEffects.None;
-            if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
+            //if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
 
-            FargoSoulsUtil.DrawGlow(sword, swordPos, npc.rotation + armrot + swordRotation * npc.spriteDirection, 1, glowColor, 4, origin: swordOrigin, spriteDir: swordEffects == SpriteEffects.FlipHorizontally ? -1 : 1);
+            FargoSoulsUtil.DrawGlow(sword, swordPos, npc.rotation + armrot + swordRot, 1, glowColor, 4, origin: origin, spriteDir: swordEffects == SpriteEffects.FlipHorizontally ? -1 : 1);
         }
         /// <summary>
-        /// draw the stuff
+        /// draw arm and sword
         /// </summary>
         /// <param name="npc"></param>
         /// <param name="spriteBatch"></param>
@@ -78,7 +123,7 @@ namespace FargowiltasSouls.Core.Globals
         /// <param name="upShoulder"></param> whether this enemy is currently on a frame where it's arms are displaced 2 pixels higher
         /// <param name="swordColor"></param>
         /// <param name="telegraphColor"></param>
-        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null)
+        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null, Rectangle? swordRect = null)
         {
             swordColor ??= drawColor;
             telegraphColor ??= Color.White;
@@ -86,7 +131,7 @@ namespace FargowiltasSouls.Core.Globals
             Asset<Texture2D> arm = ModContent.Request<Texture2D>(armTexture);
             Asset<Texture2D> sword = ModContent.Request<Texture2D>(swordTexture);
             //vanilla does frames by the actual y pos on the texture (this assumes vanilla frame finding)
-            int frameNumber = (npc.frame.Y / npc.frame.Height);
+            //int frameNumber = (npc.frame.Y / npc.frame.Height);
 
             Rectangle source = new Rectangle(0, 0, arm.Width(), arm.Height());
             if (armSource != null) source = (Rectangle)armSource;
@@ -97,28 +142,94 @@ namespace FargowiltasSouls.Core.Globals
             float armrot = armrotvec.ToRotation();
 
             //getting positions
-            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0));
-            Vector2 handPos = armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
+            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0)).RotatedBy(npc.rotation);
+            Vector2 handPos = armPos + (armrot+npc.rotation + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
 
-            Vector2 swordOrigin = new Vector2(swordOriginSide.X == -1 ? swordHandleIndent : sword.Size().X - swordHandleIndent, swordOriginSide.Y == -1 ? swordHandleIndent : sword.Size().Y - swordHandleIndent);
+            float swordRot = swordRotation;
+            if (flipSword) swordRot += swordAngle * 2;
+            if (npc.spriteDirection == 1) swordRot = MirrorAngle(swordRot);
+            bool flipOrig = npc.spriteDirection == -1 == flipSword;
+            Rectangle? swRect = (swordRect != null ? swordRect : null);
+            Vector2 sworigin = new Vector2(flipOrig ? sword.Size().X - swordOrigin.X : swordOrigin.X, swordOrigin.Y);
+            if (swRect != null)
+                sworigin = new Vector2(flipOrig ? (int)swordRect?.Size().X - swordOrigin.X : swordOrigin.X, swordOrigin.Y);
+
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             SpriteEffects swordEffects = effects;
             if (flipSword && effects == SpriteEffects.None) swordEffects = SpriteEffects.FlipHorizontally;
             else if (flipSword) swordEffects = SpriteEffects.None;
-            if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
+            //if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
 
-            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, swordColor.Value, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
+            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, swordColor.Value, npc.rotation + armrot + swordRot , sworigin, npc.scale, swordEffects, 1);
             if (whiteTelegraph > 0)
             {
                 spriteBatch.PrepareForShaders();
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
                 shader.Apply();
-                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
+                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
                 spriteBatch.ResetToDefault();
             }
 
-            spriteBatch.Draw(arm.Value, armPos - Main.screenPosition, source, drawColor, npc.rotation + armrot, new Vector2(npc.spriteDirection == -1 ? source.Width - 2 : 2, source.Height / 2), npc.scale, effects, 1);
+            DrawArm(npc, spriteBatch, drawColor, upShoulder);
 
+        }
+        //public void DrawSword(NPC npc, SpriteBatch spriteBatch, Color drawColor, bool upShoulder = false)
+        //{
+        //    Asset<Texture2D> sword = ModContent.Request<Texture2D>(swordTexture);
+
+        //    Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0)).RotatedBy(npc.rotation);
+        //    Vector2 handPos = armPos + (armrot + npc.rotation + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
+
+        //    spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, swordColor.Value, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
+        //    if (whiteTelegraph > 0)
+        //    {
+        //        spriteBatch.PrepareForShaders();
+        //        ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
+        //        shader.Apply();
+        //        spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
+        //        spriteBatch.ResetToDefault();
+        //    }
+        //}
+        /// <summary>
+        /// draws only the arm
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="spriteBatch"></param>
+        /// <param name="drawColor"></param>
+        /// <param name="upShoulder"></param>
+        public void DrawArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, bool upShoulder = false)
+        {
+            Asset<Texture2D> arm = ModContent.Request<Texture2D>(armTexture);
+            Rectangle source = new Rectangle(0, 0, arm.Width(), arm.Height());
+            if (armSource != null) source = (Rectangle)armSource;
+            DrawArm(npc, spriteBatch, arm, source, drawColor, armRotation, npc.scale, new Vector2(source.Width - 2 , source.Height / 2), upShoulder);
+        }
+        /// <summary>
+        /// draws only the arm, with custom settings
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="spriteBatch"></param>
+        /// <param name="texture"></param>
+        /// <param name="source"></param>
+        /// <param name="drawColor"></param>
+        /// <param name="rotation"></param>
+        /// <param name="scale"></param>
+        /// <param name="origin"></param>
+        /// <param name="upShoulder"></param>
+        /// <param name="shoulderOffset"></param>
+        public void DrawArm(NPC npc, SpriteBatch spriteBatch, Asset<Texture2D> texture, Rectangle? source, Color drawColor, float rotation, float scale, Vector2 origin, bool upShoulder = false, Vector2? shoulderOffset = null)
+        {
+            Vector2 off = ShoulderOffset;
+            if (shoulderOffset != null) off = shoulderOffset.Value;
+            Vector2 armrotvec = rotation.ToRotationVector2();
+            armrotvec.Y *= npc.spriteDirection;
+            float armrot = armrotvec.ToRotation();
+            Vector2 armPos = npc.Center - new Vector2(off.X * npc.scale * npc.spriteDirection, off.Y * npc.scale + (upShoulder ? 2 : 0)).RotatedBy(npc.rotation);
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            Vector2 neworigin = origin;
+            if (source != null && effects == SpriteEffects.FlipHorizontally) neworigin.X = source.Value.Width - origin.X;
+            else if (effects == SpriteEffects.FlipHorizontally) neworigin.X = texture.Width() - origin.X;
+            spriteBatch.Draw(texture.Value, armPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, source, drawColor, npc.rotation + armrot, neworigin, scale, effects, 1);
         }
         /// <summary>
         /// spawns a SwordHitbox projectile to deal damage for this npc swinging its sword

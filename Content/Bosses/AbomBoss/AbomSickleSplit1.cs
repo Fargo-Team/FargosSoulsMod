@@ -25,16 +25,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
             }
             Projectile.rotation += 0.8f;
-            /*for (int i = 0; i < 6; i++)
-            {
-                Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
-                offset = offset.RotatedByRandom(MathHelper.Pi / 6);
-                int d = Dust.NewDust(Projectile.Center, 0, 0, 87, 0f, 0f, 150);
-                Main.dust[d].position += offset;
-                float velrando = Main.rand.Next(20, 31) / 10;
-                Main.dust[d].velocity = Projectile.velocity / velrando;
-                Main.dust[d].noGravity = true;
-            }*/
         }
 
         public override void OnKill(int timeLeft)

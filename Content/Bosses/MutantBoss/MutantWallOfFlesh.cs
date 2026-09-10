@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 if (MyPriority == 0 && FargoSoulsUtil.HostCheck)
                 {
-                    Vector2 spawnPos = Projectile.Center;// Projectile.direction < 0 ? Projectile.Left : Projectile.Right;
+                    Vector2 spawnPos = Projectile.Center;
                     spawnPos.X += Projectile.width * 0.2f * Projectile.direction;
                     float mouthType = Projectile.direction < 0 ? 0 : 2;
                     NPC mutant = FargoSoulsUtil.NPCExists(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>());
@@ -91,13 +91,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (!Main.dedServ && MyPriority == 0 && Math.Abs(Projectile.Center.Y - Main.LocalPlayer.Center.Y) < Projectile.height / 2)
             {
-                // eyes use 137, 139
-                // mouth uses 137, 138
-                /*Gore.NewGore(new Vector2(position.X, position.Y), velocity, 137, scale);
-                Gore.NewGore(new Vector2(position.X, position.Y + (float)(height / 2)), velocity, 138, scale);
-                Gore.NewGore(new Vector2(position.X + (float)(width / 2), position.Y), velocity, 138, scale);
-                Gore.NewGore(new Vector2(position.X + (float)(width / 2), position.Y + (float)(height / 2)), velocity, 137, scale);*/
-
                 //ripped code for vanilla wof death
                 int screenPosY = (int)Main.screenPosition.Y;
                 int bottomOfScreen = screenPosY + Main.screenHeight;

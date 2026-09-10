@@ -102,48 +102,6 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override bool ActiveSkill => true;
         public static bool InSpawnNPC;
         public static int CurrentPlayerLanternID;
-        public override void Load()
-        {
-            //On_NPC.SpawnNPC += SpawnNPCDetour;
-            //On_NPC.NewNPC += NewNPCDetour;
-        }
-        public override void Unload()
-        {
-            //On_NPC.SpawnNPC -= SpawnNPCDetour;
-            //On_NPC.NewNPC -= NewNPCDetour;
-        }
-        private static void SpawnNPCDetour(On_NPC.orig_SpawnNPC orig)
-        {
-            CurrentPlayerLanternID = 0;
-            InSpawnNPC = true;
-            orig();
-            CurrentPlayerLanternID = 0;
-            InSpawnNPC = false;
-        }
-        private static int NewNPCDetour(On_NPC.orig_NewNPC orig, IEntitySource source, int X, int Y, int Type, int Start = 0, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, float ai3 = 0f, int Target = 255)
-        {
-
-            if (InSpawnNPC && CurrentPlayerLanternID > 0 && CurrentPlayerLanternID != Type && !Main.rand.NextBool(4))
-            {
-                return Main.maxNPCs;
-            }
-            return orig(source, X, Y, Type, Start, ai0, ai1, ai2, ai3, Target);
-        }
-        public override void PostUpdateEquips(Player player)
-        {
-            /*
-            if (EffectItem(player).ModItem is SoulLantern soulLantern && soulLantern.SoulLanternID is int id)
-            {
-                if (id > 0)
-                {
-                    NPCTypeToSpawn = id;
-                    for (int i = 0; i < 3; i++)
-                        NPC.SpawnNPC();
-                    NPCTypeToSpawn = -1;
-                }
-            }
-            */
-        }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
             if (player.whoAmI == Main.myPlayer && !stunned && EffectItem(player).ModItem is SoulLantern soulLantern)

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
@@ -9,6 +6,9 @@ using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -405,17 +405,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override void HitEffect(NPC.HitInfo hit)
         {
             //TODO: gore
-            /*
-            if (NPC.life <= 0)
-            {
-                for (int i = 1; i <= 4; i++)
-                {
-                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
-                }
-            }
-            */
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

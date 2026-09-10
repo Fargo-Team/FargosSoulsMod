@@ -13,6 +13,7 @@ using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -75,6 +76,8 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override bool? UseItem(Player player)
         {
+            if (player.altFunctionUse != 2)
+                SoundEngine.PlaySound(SoundID.Roar, player.Center);
             if (player.ZoneUndergroundDesert)
             {
                 if (player.altFunctionUse == 2)

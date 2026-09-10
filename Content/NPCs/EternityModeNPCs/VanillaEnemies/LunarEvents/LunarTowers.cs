@@ -236,17 +236,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 }
                 if (anyPlayersClose)
                 {
-                    /*
-                    //when shields down, if life is lower than threshhold, put shields back up, go to next non-attacking phase, and ignore rest of AI.
-                    if ((float)npc.life / npc.lifeMax < PhaseHealthRatio && Phase >= 0)
-                    {
-                        Phase = -(Phase + 1);
-                        AttackTimer = 0;
-                        SoundEngine.PlaySound(SoundID.NPCDeath58, npc.Center);
-                        ShieldStrength = NPC.LunarShieldPowerMax;
-                        return;
-                    }
-                    */
                     ShieldsDownAI(npc);
                 }
                 else
@@ -268,7 +257,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
-            if (!npc.dontTakeDamage) return false; //disable contact damage while shield is up
+            if (npc.dontTakeDamage) return false; //disable contact damage while shield is up or in death animation
             return base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
 

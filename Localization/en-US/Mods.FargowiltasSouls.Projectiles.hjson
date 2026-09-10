@@ -297,7 +297,6 @@ FishronRitual2.DisplayName: Oceanic Ritual
 FlamingJack.DisplayName: Flaming Jack
 FragmentRitual.DisplayName: Lunar Ritual
 FriendHeart.DisplayName: Friend Heart
-FrostFireball.DisplayName: Frostfireball
 FrostfireballHostile.DisplayName: Frostfireball
 FuseBomb.DisplayName: Fuse Bomb
 FusedExplosion.DisplayName: Sun Blast
@@ -454,6 +453,8 @@ MutantMark1.DisplayName: Phantasmal Sphere
 MutantMark2.DisplayName: Crystal Leaf
 MutantNuke.DisplayName: Fish Nuke
 MutantPillar.DisplayName: Celestial Pillar
+MutantQueenGel.DisplayName: Gel Projectile
+MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Mutant Reticle
 MutantReticle2.DisplayName: Mutant Reticle
 MutantRetirang.DisplayName: Retirang
@@ -669,8 +670,7 @@ ObsidianExplosion.DisplayName: Obsidian Explosion
 DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 MagmawJaw.DisplayName: Magmaw Jaw
 MagmawHand.DisplayName: Magmaw Hand
-PungentEyeballMinion.DisplayName: Glooming Lantern
-MinosPrime.DisplayName: Minos Prime
+LithosphericLanternMinion.DisplayName: Glooming Lantern
 RainLightning.DisplayName: Rain Lightning
 PlanteraTooth.DisplayName: Plantera Tooth
 PlanteraRitual.DisplayName: Plantera Ritual
@@ -943,9 +943,11 @@ GoblinSword.DisplayName: Sword
 ChaosBallWarlock.DisplayName: Chaos Ball
 ShadowTentacle.DisplayName: Shadow Tentacle
 TentaclePortal.DisplayName: Tentacle Portal
+BigCannonball.DisplayName: Big Cannonball
 BorealSnowball.DisplayName: Boreal Snowball
 SquirrelScratch.DisplayName: Dynamite Squirrel
 DynamiteSquirrel.DisplayName: Dynamite Squirrel
+Dynamite.DisplayName: Dynamite
 QueenSlimeFlash.DisplayName: Queen Slime Flash
 CrystallineCongregationHeld.DisplayName: Crystalline Congregation
 BloodyGore.DisplayName: Bloody Gore
@@ -1002,3 +1004,33 @@ SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
 BlenderCounterweight.DisplayName: The Blender
 BlenderCounterweightLoose.DisplayName: The Blender
 ChipmunkAcorn.DisplayName: Chipmunk Acorn
+ApprenticeApparition.DisplayName: Apprentice Apparition
+TrojanShockwave.DisplayName: Trojan Shockwave
+GolemShockwave.DisplayName: Golem Shockwave
+TrojanEmber.DisplayName: Trojan Ember
+SparkthrowerEmber.DisplayName: Sparkthrower Ember
+SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
+HiveHornet.DisplayName: Hive Hornet
+CoinProjectile.DisplayName: Coin
+RocksongHeld.DisplayName: Rocksong Held
+RocksongProj.DisplayName: Pebble
+RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+RockSlam.DisplayName: Rock Slam
+BeeField.DisplayName: Bee Field
+BeeVisual.DisplayName: Bee Visual
+Parachute.DisplayName: Parachute
+PirateExplosion.DisplayName: Pirate Explosion
+LaunchedNPC.DisplayName: Launched NPC
+PirateDebris.DisplayName: Pirate Debris
+SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
+FrigidGraspProjectile.DisplayName: Frigid Grasp Projectile
+HiveField.DisplayName: Hive Field
+Cannonball.DisplayName: Cannonball
+GoldCannonball.DisplayName: Gold Cannonball
+SilverCannonball.DisplayName: Silver Cannonball
+GhostCutlass.DisplayName: Ghost Cutlass
+CorpseFlower.DisplayName: Corpse Flower
+PollenProjectile.DisplayName: Pollen Cloud
+SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower

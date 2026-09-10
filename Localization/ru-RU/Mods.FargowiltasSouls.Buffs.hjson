@@ -185,7 +185,7 @@ AtrophiedBuff: {
 
 BerserkedBuff: {
 	DisplayName: Свирепость
-	Description: Урон и скорость атаки увеличены, защита снижена, вы не можете себя контролировать
+	Description: Скорость атаки увеличена, защита снижена, вы не можете себя контролировать
 }
 
 BloodDrinkerBuff: {
@@ -205,7 +205,7 @@ ClippedWingsBuff: {
 
 CurseoftheMoonBuff: {
 	DisplayName: Проклятие Луны
-	Description: Гнев Луны поглощает вас
+	Description: Гнев Луны поглощает вас, уменьшает защиту, сопротивление урону, урон и шанс крит. атаки
 }
 
 DefenselessBuff: {
@@ -244,7 +244,7 @@ GodEaterBuff: {
 
 HexedBuff: {
 	DisplayName: Сглаз
-	Description: Ваши атаки лечат врагов
+	Description: Ваши атаки лечат сглазившего вас врага
 }
 
 IvyVenomBuff: {
@@ -260,7 +260,7 @@ JammedBuff: {
 
 BoneFractureBuff: {
 	DisplayName: Перелом
-	Description: Ваши руки стали вялыми
+	Description: Скорость использования предмета замедлена
 }
 
 LightningRodBuff: {
@@ -276,7 +276,7 @@ LihzahrdBlessingBuff: {
 
 LowGroundBuff: {
 	DisplayName: Заземление
-	Description: Вы не можете пользоваться крюком, стоять на платформах или жидкостях
+	Description: Вы не можете пользоваться крюками или летающими средствами перемещания, стоять на платформах или жидкостях
 }
 
 LowGroundEridanusBuff: {
@@ -286,7 +286,7 @@ LowGroundEridanusBuff: {
 
 MarkedforDeathBuff: {
 	DisplayName: Метка смерти
-	Description: Просто не получайте урона
+	Description: Получаемый урон увеличен
 }
 
 MidasBuff: {
@@ -316,7 +316,7 @@ PoweroftheCosmosBuff: {
 
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
-	Description: Ваши защитные характеристики и максимальное здоровье обрезаны
+	Description: Ваши защитные характеристики обрезаны, вы теряете кровь
 	LifeUp: +5 к макс. запасу здоровья
 	LifeDown: -5 к макс. запасу здоровья
 }
@@ -369,12 +369,12 @@ ShadowflameBuff: {
 
 SmiteBuff: {
 	DisplayName: Поражение
-	Description: Вы получаете на 20% больше урона, увороты не действуют
+	Description: Вы получаете больше урона, уклонения не действуют
 }
 
 SqueakyToyBuff: {
 	DisplayName: Игрушка-пищалка
-	Description: Ваше оружие стало вести себя словно игрушка-пищалка!
+	Description: Ваше оружие не наносит урона!
 }
 
 StunnedBuff: {
@@ -385,11 +385,6 @@ StunnedBuff: {
 SwarmingBuff: {
 	DisplayName: Рой
 	Description: Шершни атакуют со всех сторон!
-}
-
-ThiefCDBuff: {
-	DisplayName: Перезарядка воровства
-	Description: Ваши вещи пока не могут быть украдены
 }
 
 UnluckyBuff: {
@@ -437,14 +432,9 @@ PlanterasChildBuff: {
 	Description: Дитя Плантеры защищает вас
 }
 
-PungentEyeballBuff: {
-	DisplayName: Мрачный фонарь
-	Description: Мрачный фонарь защищает вас
-}
-
-RainbowSlimeBuff: {
-	DisplayName: Радужный слизень
-	Description: Радужный слизень защищает вас
+LithosphericLanternBuff: {
+	// DisplayName: Glooming Lantern
+	// Description: The Glooming Lantern will protect you
 }
 
 SaucerMinionBuff: {
@@ -512,11 +502,6 @@ GoldenStasisCDBuff: {
 	Description: Вы пока не можете воспользоваться золотым панцирем
 }
 
-HallowCooldownBuff: {
-	DisplayName: Перезарядка освящённого меча
-	Description: Ваш меч пока не может отражать выстрелы
-}
-
 LeadPoisonBuff: {
 	DisplayName: Свинцовое отравление
 	Description: Mods.FargowiltasSouls.BuffDescription.LeadPoisonBuff
@@ -540,11 +525,6 @@ OriPoisonBuff: {
 SolarFlareBuff: {
 	DisplayName: Солнечная вспышка
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-CorruptingBuff: {
-	DisplayName: Увядание
-	Description: Вы увядаете
 }
 
 TimeFrozenBuff: {
@@ -575,21 +555,6 @@ MoonBowBuff: {
 TwinsInstallBuff: {
 	DisplayName: Установка близнецов
 	Description: Эффекты проклятья ада и ихора
-}
-
-WretchedHexBuff: {
-	DisplayName: Скверное заклинание
-	Description: Щупальца теневого пламени и значительно увеличенный урон, но значительно сниженная скорость и защита
-}
-
-CorruptedBuff: {
-	DisplayName: Увядание
-	Description: Вы увяли
-}
-
-CorruptedBuffForce: {
-	DisplayName: Увядание (Артефакт)
-	Description: Вы увяли
 }
 
 JungleMimicSummonBuff: {
@@ -724,13 +689,6 @@ QuicksandBuff: {
 	Description: Вы тонете
 }
 
-RunicRitualBuff: {
-	DisplayName: Рунический ритуал
-	Description: Вы заряжаете ману
-	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
-	FailureText: Недостаточно маны
-}
-
 DragonSupportBuff: {
 	DisplayName: Та самая дракониха!
 	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
@@ -811,4 +769,24 @@ DestroyerWhipDebuff: {
 SoulMinionBuff: {
 	DisplayName: Дрейфующий дух
 	Description: Дрейфующий дух сражается за вас
+}
+
+GuttedHeartCDBuff: {
+	DisplayName: Перезарядка выпотрошенного сердца
+	Description: Ваш щит из зрящих восстанавливается
+}
+
+BeeDamageBuff: {
+	DisplayName: Жалящие пчёлы
+	Description: Это какие-то неправильные пчёлы
+}
+
+ShadowAmplifyBuff: {
+	// DisplayName: Shadow Amplify Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	DisplayName: Пчёлы из улья
+	Description: Жалят и не жалеют
 }

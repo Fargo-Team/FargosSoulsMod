@@ -76,7 +76,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (n.Alive())
                 {
                     Projectile.velocity += n.velocity;
-                    //Projectile.Center = n.Center;
                 }
 
                 if (Projectile.timeLeft <= 10)
@@ -84,24 +83,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     Projectile.ai[0] = 1;
                 }
             }
-
-            //explosion code
-            /*for (int i = 0; i < Main.maxProjectiles; i++)
-            {
-                Projectile projectile = Main.projectile[i];
-                if (projectile.type == ModContent.ProjectileType<Retirang>() && projectile.active && projectile.Distance(Projectile.Center) <= 75 && Projectile.ai[0] != 2 && projectile.ai[0] != 0)
-                {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), projectile.Center, Vector2.Zero,
-                    ModContent.ProjectileType<CobaltExplosion>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner, -10f);
-                    Projectile.Kill();
-                    projectile.Kill();
-                    Gore.NewGore(Projectile.GetSource_Death(), projectile.TopLeft, Projectile.velocity * 0.8f, ModContent.Find<ModGore>(Mod.Name, "Spazgore1").Type, 0.9f);
-                    Gore.NewGore(Projectile.GetSource_Death(), projectile.BottomRight, Projectile.velocity * -0.8f, ModContent.Find<ModGore>(Mod.Name, "Spazgore2").Type, 0.9f);
-                    Gore.NewGore(projectile.GetSource_Death(), projectile.TopRight, projectile.velocity * 0.8f, ModContent.Find<ModGore>(Mod.Name, "Retigore1").Type, 0.9f);
-                    Gore.NewGore(projectile.GetSource_Death(), projectile.BottomLeft, projectile.velocity * -0.8f, ModContent.Find<ModGore>(Mod.Name, "Retigore2").Type, 0.9f);
-                    Gore.goreTime = 5;
-                }
-            }*/
 
             if (Projectile.ai[0] != 2)
                 Projectile.rotation += 0.42f;
@@ -148,7 +129,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             Projectile.tileCollide = false;
-            //Projectile.ai[0] = 1;
             return false;
         }
 
@@ -193,16 +173,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
-
-
-            /*if (Projectile.ai[0] == 2)
-            {
-                Main.EntitySpriteDraw(SpazmaSaw, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor), -Projectile.rotation, origin22, Projectile.scale * 1.3f, SpriteEffects.None, 0);
-            }
-            if (Projectile.ai[1] >= 35 || Projectile.ai[0] == 1)
-            {
-                Main.spriteBatch.Draw(SpazmaSaw, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor), Projectile.rotation, origin22, scale, SpriteEffects.None, 0);
-            }*/
 
             return false;
         }

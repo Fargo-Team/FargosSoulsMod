@@ -78,31 +78,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
-
-        /*public override bool CanHitPlayer(Player target, ref int CooldownSlot)
-        {
-            CooldownSlot = ImmunityCooldownID.Bosses;
-            return true;
-        }*/
-
-        /*public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(NPC.localAI[0]);
-            writer.Write(NPC.localAI[1]);
-            writer.Write(NPC.localAI[2]);
-            writer.Write(NPC.localAI[3]);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            NPC.localAI[0] = reader.ReadSingle();
-            NPC.localAI[1] = reader.ReadSingle();
-            NPC.localAI[2] = reader.ReadSingle();
-            NPC.localAI[3] = reader.ReadSingle();
-        }*/
 
         public override void AI()
         {
@@ -529,7 +506,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Texture2D texture2D14 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Shadow/ShadowChampion_Trail", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = NPC.GetAlpha(drawColor);
@@ -537,7 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             if (!NPC.IsABestiaryIconDummy)
             {
                 Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp/*.PointWrap*/, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
             }
 
             ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.VoidDye);

@@ -113,7 +113,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                         if (Main.rand.NextBool())
                             ai1 *= -1f;
                         int p = Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, speed, ModContent.ProjectileType<ShadowflameTentacle>(), dam, 4f, player.whoAmI, ai0, ai1);
-                    };
+                    }
+                    ;
 
                     int max = (int)(charge * 16);
                     for (int i = 0; i < max; i++) //shoot everywhere

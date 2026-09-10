@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 

@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Sky Dragon's Fury");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.Electrosphere];
         }
 

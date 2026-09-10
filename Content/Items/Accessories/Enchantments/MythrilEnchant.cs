@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (modPlayer.WeaponUseTimer > 0)
             {
                 modPlayer.MythrilTimer--;
-                modPlayer.MythrilDelay = 20;
+                modPlayer.MythrilDelay = 15;
             }
             else
             {
@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     modPlayer.MythrilDelay--;
                 else
                 {
-                    modPlayer.MythrilTimer += 1.125f;
+                    modPlayer.MythrilTimer += 1.135f;
                     float diff = modPlayer.MythrilMaxTime - modPlayer.MythrilTimer;
                     if (diff > 0 && diff < 2 && player.whoAmI == Main.myPlayer && modPlayer.MythrilSoundCooldown <= 0)
                     {

@@ -13,7 +13,6 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
-
     public class LifeRuneExplosion : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
@@ -39,17 +38,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             int i = (int)Projectile.ai[1];
             if (i % 3 == 0) //cyan
             {
-                //Dust.NewDust(Projectile.Center, 0, 0, DustID.UltraBrightTorch);
                 return Color.Cyan;
             }
             else if (i % 3 == 1) //yellow
             {
-                //Dust.NewDust(Projectile.Center, 0, 0, DustID.YellowTorch);
                 return Color.Goldenrod;
             }
             else //pink
             {
-                //Dust.NewDust(Projectile.Center, 0, 0, DustID.PinkTorch);
                 return Color.DeepPink;
             }
         }
@@ -101,7 +97,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
 
-
         public float WidthFunction(float progress) => Projectile.scale * 2 * ExplosionSize;
 
         public Color ColorFunction(float progress)
@@ -117,10 +112,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override bool PreDraw(ref Color lightColor)
         {
-
             if (Timer >= Projectile.ai[2])
                 return false;
-
 
             //draw glow ring
             Color RingColor = ColorFunction(1);
@@ -137,34 +130,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             ringorigin = ringrect.Size() / 2f;
             Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
             return false;
-
-            /*
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.Vertex_CircleTelegraph");
-
-            FargoSoulsUtil.SetTexture1(ModContent.Request<Texture2D>("Terraria/Images/Extra_193").Value);
-            Color color = GetColor();
-            shader.TrySetParameter("mainColor", color);
-            shader.TrySetParameter("uWorldViewProjection", GetWorldViewProjectionMatrix());
-            shader.Apply();
-
-            VertexStrip vertexStrip = new();
-            List<Vector2> positions = [];
-            List<float> rotations = [];
-            float initialRotation = Projectile.rotation - MathHelper.Pi * 0.5f;
-            for (float i = 0; i < 1; i += 0.005f)
-            {
-                float rotation = initialRotation + MathHelper.TwoPi * i;
-                positions.Add(rotation.ToRotationVector2() * Projectile.scale * 2 * ExplosionSize + Projectile.Center);
-                rotations.Add(rotation + MathHelper.PiOver2);
-            }
-            vertexStrip.PrepareStrip(positions.ToArray(), rotations.ToArray(), ColorFunction, WidthFunction, -Main.screenPosition, includeBacksides: true);
-            vertexStrip.DrawTrail();
-            Main.spriteBatch.EnterDefaultRegion();
-            return false;
-            */
         }
     }
 }

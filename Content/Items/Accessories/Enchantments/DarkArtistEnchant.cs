@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player) => (int)(72 * player.ActualClassDamage(DamageClass.Summon));
         public override void PostUpdateEquips(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<FlameburstMinion>()] == 0)
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<FlameburstMinion>()] == 0 && FargoSoulsPlayer.ApprenticeSupportItem != null)
             {
                 //spawn tower boi
                 if (player.whoAmI == Main.myPlayer)
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Projectile proj = Projectile.NewProjectileDirect(GetSource_EffectItem(player), player.Center, Vector2.Zero, ModContent.ProjectileType<FlameburstMinion>(), 0, 0f, player.whoAmI);
                     proj.netUpdate = true; // TODO make this proj sync meme
                 }
-            }
+            } 
         }
     }
 }

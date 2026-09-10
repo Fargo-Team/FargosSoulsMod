@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                                     Point point = chest.ToTileCoordinates() + new Point(t, z);
                                     Tile tile = Main.tile[point];
                                     // is a tree top or is a tree tile with empty tiles above and below (meaning is probably a branch)
-                                    if (tile.TileType == TileID.Trees && (WorldGen.IsTileALeafyTreeTop(point.X, point.Y) /*|| (!Main.tile[point.X, point.Y+1].HasTile && !Main.tile[point.X, point.Y - 1].HasTile)*/))
+                                    if (tile.TileType == TileID.Trees && WorldGen.IsTileALeafyTreeTop(point.X, point.Y))
                                     {
                                         treeSpots.Add(point.ToWorldCoordinates());
                                     }
@@ -327,7 +327,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     if (treePerch)
                     {
                         Point tree = new((int)npc.Center.X / 16, (int)npc.Center.Y / 16 + 4);
-                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", LumUtils.UniversalBindingFlags);
+                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", FargoSoulsUtil.UniversalBindingFlags);
                         info.Invoke(null, [tree.X, tree.Y]);
                         SoundEngine.PlaySound(SoundID.Grass with { Volume = 0.8f }, npc.Center);
                     }
@@ -409,7 +409,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
         public override bool? CanFallThroughPlatforms(NPC npc)
         {
             return !perched;
-            return base.CanFallThroughPlatforms(npc);
         }
     }
 }

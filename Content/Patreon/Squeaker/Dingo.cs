@@ -1,8 +1,7 @@
-using System;
-using System.IO;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -210,13 +209,6 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                     }
                     break;
             }
-            /*if (++Projectile.frameCounter >= 10)
-            {
-                Projectile.frameCounter = 0;
-                // Or more compactly Projectile.frame = ++Projectile.frame % Main.projFrames[Type];
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }*/
         }
         public override bool PreDraw(ref Color lightColor)
         {

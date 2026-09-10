@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     {
                         FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * (8f + 15f * ChargeLevel);
-                        Projectile.damage = (int)(Projectile.damage * (1f + LumUtils.InverseLerp(25f / MaxCharge, 1f, ChargeLevel))); //modify this to change damage charge
+                        Projectile.damage = (int)(Projectile.damage * (1f + Utils.GetLerpValue(25f / MaxCharge, 1f, ChargeLevel, true))); //modify this to change damage charge
                         ThrowState = 1;
                         Projectile.tileCollide = true;
                         Projectile.netUpdate = true;
@@ -214,7 +214,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             return false;
         }
-
+        public int PullTimer;
         private void ImpaledLogic(Player player, int impaledState, int pullState, int collisionCheckOffset = 0)
         {
             Projectile.velocity = Vector2.Zero;
@@ -252,6 +252,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             else // pulling
             {
+                if (++PullTimer > 60)
+                {
+                    Projectile.Kill();
+                    return;
+                }
                 player.velocity += player.DirectionTo(Projectile.Center) * 8;
                 player.FargoSouls().FallthroughTimer = 2; // clip through platforms
                 player.velocity = player.velocity.ClampLength(0f, 18f);
@@ -296,7 +301,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         }
                         player.velocity.X = -num3 * 9;
                         player.velocity.Y = -4f;
-                        player.GiveImmuneTimeForCollisionAttack(4);
+                        player.GiveImmuneTimeForCollisionAttack(6);
 
                         Projectile.Kill();
                         return;
@@ -341,7 +346,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
 
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                float opacity = LumUtils.Saturate(ChargeLevel * 5);
+                float opacity = MathHelper.Clamp(ChargeLevel * 5, 0, 1);
                 float lineLength = 0.16f * ChargeLevel;
                 Color color = Color.Lerp(Color.White, Color.Blue, 0.4f);
                 if (ChargeLevel >= 1)

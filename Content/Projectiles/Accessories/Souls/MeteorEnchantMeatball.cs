@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 60;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-            //Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
@@ -31,9 +30,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.width = 80;
             Projectile.height = 80;
             Projectile.penetrate = 1;
-            //Projectile.usesIDStaticNPCImmunity = true;
-            //Projectile.idStaticNPCHitCooldown = 120;
-            //Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.extraUpdates = 2;
 
@@ -61,37 +57,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             Projectile.rotation += Projectile.localAI[1] * MathHelper.TwoPi / 24f;
 
-            /*
-            if (++Projectile.frameCounter > 4)
-            {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-                Projectile.frameCounter = 0;
-            }
-            */
-
             if (++Projectile.localAI[0] % 2 == 1)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Projectile.velocity.X, Projectile.velocity.Y);
                 Main.dust[d].noGravity = true;
-
-                //int d2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, Projectile.velocity.X, Projectile.velocity.Y);
-                //Main.dust[d2].noGravity = true;
             }
 
             if (Main.rand.NextBool(2))
             {
                 Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.Gray, 72, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau));
                 p.Spawn();
-
-                /*
-                float scaleFactor9 = 0.4f;
-                int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + Main.rand.NextVector2FromRectangle(new(0, 0, Projectile.width, Projectile.height)) * 0.75f, default, Main.rand.Next(61, 64));
-                Gore gore = Main.gore[i];
-                gore.position -= Projectile.velocity * 4;
-                gore.velocity *= scaleFactor9;
-                gore.velocity = -Projectile.velocity * Main.rand.NextFloat(0.5f, 0.9f);
-                */
             }
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -177,8 +152,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            //Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Height - Projectile.height) / 2;
-
             Color drawColor = Projectile.GetAlpha(lightColor);
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;

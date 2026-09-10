@@ -172,7 +172,7 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static Texture2D GetTexture(this NPC npc) => TextureAssets.Npc[npc.type].Value;
         public static Texture2D GetTexture(this Projectile projectile) => TextureAssets.Projectile[projectile.type].Value;
-        public static Vector2 GetDrawPosition(this NPC npc) => npc.Center - Main.screenPosition + Vector2.UnitY * npc.gfxOffY;
+        public static Vector2 GetDrawPosition(this NPC npc) => npc.Center - (npc.IsABestiaryIconDummy? Vector2.Zero : Main.screenPosition) + Vector2.UnitY * npc.gfxOffY;
         public static Vector2 GetDrawPosition(this Projectile projectile) => projectile.Center - Main.screenPosition + Vector2.UnitY * projectile.gfxOffY;
         public static Rectangle GetDefaultFrame(this Projectile projectile)
         {

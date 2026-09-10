@@ -120,7 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.15, MidpointRounding.ToEven);
-
             StompTimer = -360;
             NPC = npc;
         }
@@ -170,13 +169,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float desiredScale = 1f;
             int subjects = NPC.CountNPCS(ModContent.NPCType<GelatinSubject>());
-            float subjectScale = LumUtils.Saturate(subjects / MaxSubjects);
+            float subjectScale = MathHelper.Clamp(subjects / MaxSubjects, 0, 1);
             if (subjects > 0)
             {
                 desiredScale *= 1 - subjectScale;
             }
 
             NPC.dontTakeDamage = subjects > 0;
+            NPC.chaseable = !NPC.dontTakeDamage;
 
             float oldScale = NPC.scale;
             NPC.scale = MathHelper.Lerp(NPC.scale, desiredScale, 0.1f);
@@ -305,7 +305,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     NPC.velocity.Y += 0.25f;
                 }
-                float gravityMod = 1.75f * LumUtils.Saturate(HopGravityTimer / 220f);
+                float gravityMod = 1.75f * MathHelper.Clamp(HopGravityTimer / 220f, 0, 1);
                 NPC.velocity.Y += gravityMod;
 
                 float horDir = NPC.HorizontalDirectionTo(Target.Center);
@@ -513,9 +513,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             else
             {
                 ResetToNeutral();
-                //int hopTimer = (int)Timer - (slamPrepTime + endTime);
-                //int hops = 2;
-                //HopMovement(hopTimer, hops, ResetToNeutral);
             }
         }
         private void QuickHops()
@@ -709,7 +706,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else
                         {
-                            StompTimer = /*NPC.AnyNPCs(ModContent.NPCType<GelatinSlime>()) ? 1 :*/ 15;
+                            StompTimer = 15;
                         }
 
                         if (npc.DeathSound != null)
@@ -895,7 +892,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FlightExplosions()
         {
             int startup = 42;
-            int explosions = 4;
+            int explosions = 3;
             int windup = 80;
             int endlag = 30;
             int cycleTime = windup + endlag;
@@ -965,22 +962,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             else
             {
                 NPC.ai[1] = 0; // reset animation timer
-                /*
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    if (cycleTimer % 15 == 0)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item155, NPC.Center);
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Vector2 dir = -NPC.DirectionTo(Target.Center).RotatedByRandom(MathHelper.PiOver2 * 0.6f);
-                            Vector2 vel = 20f * dir;
-                            FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromAI(), NPC.Center, ModContent.NPCType<GelatinFlyer>(), NPC.whoAmI, target: NPC.target,
-                                    velocity: vel, ai0: 0, ai2: 1);
-                        }
-                    }
-                }
-                */
             }
             if (Timer > startup + cycleTime * explosions)
             {
@@ -1310,7 +1291,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
             Texture2D value11 = TextureAssets.Extra[ExtrasID.QueenSlimeCrystalCore].Value; // gem?
-            Microsoft.Xna.Framework.Rectangle rectangle4 = value11.Frame();
+            Rectangle rectangle4 = value11.Frame();
             Vector2 origin5 = rectangle4.Size() * new Vector2(0.5f, 0.5f);
             Vector2 vector16 = new Vector2(npc.Center.X, npc.Center.Y);
             float num55 = 0f;
@@ -1475,10 +1456,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             spriteBatch.Draw(value13, position7, rectangle3, originColor, npc.rotation, origin4, npc.scale, spriteEffects ^ SpriteEffects.FlipHorizontally, 0f);
             return;
         }
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-
-        }
 
         public override void FindFrame(NPC npc, int frameHeight)
         {
@@ -1499,115 +1476,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.frame.Y = num9 * frameHeight;
                 }
             }
-
-            /*
-            if ((flag && noGravity) || velocity.Y < 0f)
-            {
-                if (num9 < 20 || num9 > 23)
-                {
-                    if (num9 < 4 || num9 > 7)
-                    {
-                        num9 = 4;
-                        frameCounter = -1.0;
-                    }
-                    if ((frameCounter += 1.0) >= 4.0)
-                    {
-                        frameCounter = 0.0;
-                        num9++;
-                        if (num9 >= 7)
-                        {
-                            num9 = ((!flag) ? 7 : 22);
-                        }
-                    }
-                }
-                else if ((frameCounter += 1.0) >= 5.0)
-                {
-                    frameCounter = 0.0;
-                    num9++;
-                    if (num9 >= 24)
-                    {
-                        num9 = 20;
-                    }
-                }
-                frame.Y = num9 * num;
-            }
-            else if (velocity.Y > 0f)
-            {
-                if (num9 < 8 || num9 > 10)
-                {
-                    num9 = 8;
-                    frameCounter = -1.0;
-                }
-                if ((frameCounter += 1.0) >= 8.0)
-                {
-                    frameCounter = 0.0;
-                    num9++;
-                    if (num9 >= 10)
-                    {
-                        num9 = 10;
-                    }
-                }
-                frame.Y = num9 * num;
-            }
-            else
-            {
-                if (velocity.Y != 0f)
-                {
-                    break;
-                }
-                if (ai[0] == 5f)
-                {
-                    frameCounter = 0.0;
-                    num9 = ((int)ai[1] / 3 % 3) switch
-                    {
-                        1 => 14,
-                        2 => 15,
-                        _ => 13,
-                    };
-                }
-                else if (ai[0] == 4f)
-                {
-                    frameCounter = 0.0;
-                    switch ((int)ai[1] / 15)
-                    {
-                        default:
-                            num9 = 12;
-                            break;
-                        case 1:
-                            num9 = 11;
-                            break;
-                        case 2:
-                        case 3:
-                            num9 = 10;
-                            break;
-                    }
-                }
-                else
-                {
-                    bool flag2 = num9 >= 10 && num9 <= 12;
-                    int num10 = 10;
-                    if (flag2)
-                    {
-                        num10 = 6;
-                    }
-                    if (!flag2 && num9 >= 4)
-                    {
-                        num9 = 0;
-                        frameCounter = -1.0;
-                    }
-                    if ((frameCounter += 1.0) >= (double)num10)
-                    {
-                        frameCounter = 0.0;
-                        num9++;
-                        if ((!flag2 || num9 == 13) && num9 >= 4)
-                        {
-                            num9 = 0;
-                        }
-                    }
-                }
-                frame.Y = num9 * num;
-            }
-            */
         }
     }
 
@@ -1727,9 +1595,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
             }
-
-            //if (npc.velocity.Y != 0)
-            //    npc.localAI[0] = 25f;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

@@ -1,11 +1,8 @@
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.IO;
 using System.Linq;
@@ -131,7 +128,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         int spread = 35;
                         Vector2 pos = player.FargoSouls().GetLocalMousePosition() + new Vector2(Main.rand.Next(-spread, spread), Main.rand.Next(-spread, spread));
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<CrystallineCongregationProj>(), Projectile.damage, Projectile.knockBack, player.whoAmI);
-                        SoundEngine.PlaySound(SoundID.NPCHit5 with { Pitch = 0.4f}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.NPCHit5 with { Pitch = 0.4f }, Projectile.Center);
                         Timer = 0;
                     }
                 }
@@ -233,7 +230,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             }
             Lighting.AddLight(Projectile.Center, torchID: TorchID.Pink);
             Projectile.alpha -= 17;
-            Projectile.rotation = frameX == 1? 0 : Projectile.velocity.ToRotation();
+            Projectile.rotation = frameX == 1 ? 0 : Projectile.velocity.ToRotation();
             if (Main.rand.NextBool(20))
             {
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BlueFairy, Alpha: 255);

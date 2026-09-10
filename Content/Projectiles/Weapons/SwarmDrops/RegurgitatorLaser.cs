@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 for (int i = 1; i <= (int)Projectile.localAI[0]; i = previousindex + 1)
                 {
                     Vector2 pos = Vector2.Normalize(Projectile.velocity) * i * scaleFactor;
-                    Color color = Projectile.GetAlpha(Color.DarkRed);
+                    Color color = Projectile.GetAlpha(Color.Lerp(Color.Red, Color.White, 0.2f));
                     color *= (colorMult - i) / colorMult;
                     color.A = 0;
                     Vector2 drawpos = traildist - pos;

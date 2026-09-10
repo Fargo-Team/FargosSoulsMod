@@ -1,8 +1,8 @@
-﻿using System;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Level < 3)
                     Buildup += 12;
 
-                SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.5f}, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.5f }, Projectile.Center);
 
                 if (Buildup >= 60 && Level < 3) //level up
                 {

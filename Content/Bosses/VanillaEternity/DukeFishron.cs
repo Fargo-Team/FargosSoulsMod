@@ -245,7 +245,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 GeneralTimer = 0;
                                 int heal = (int)(npc.lifeMax * Main.rand.NextFloat(0.1f, 0.12f));
                                 npc.life += heal;
-                                int max = npc.ai[0] == 9 /*&& !Fargowiltas.Instance.MasomodeEXLoaded*/ ? npc.lifeMax / 2 : npc.lifeMax;
+                                int max = npc.ai[0] == 9 ? npc.lifeMax / 2 : npc.lifeMax;
                                 if (npc.life > max)
                                     npc.life = max;
                                 CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
@@ -311,14 +311,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     case 10: //phase 3
                         TakeNoDamageOnHit = false;
-                        //if (Timer >= 60 + (int)(540.0 * npc.life / npc.lifeMax)) //yes that needs to be a double
-                        /*Counter2++;
-                        if (Counter2 >= 900)
-                        {
-                            Counter2 = 0;
-                            if (FargoSoulsUtil.HostCheck) //spawn cthulhunado
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileID.SharknadoBolt, 0, 0f, Main.myPlayer, 1f, npc.target + 1);
-                        }*/
                         break;
 
                     case 11: //p3 dash
@@ -404,13 +396,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 switch ((int)npc.ai[0])
                 {
                     case -1: //just spawned
-                        /*if (npc.ai[2] == 1 && FargoSoulsUtil.HostCheck) //create spell circle
-                        {
-                            int p2 = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero,
-                                ModContent.ProjectileType<FishronRitual2>(), 0, 0f, Main.myPlayer, 0f, npc.whoAmI);
-                            if (p2 == 1000) //failed to spawn projectile, abort spawn
-                                npc.active = false;
-                        }*/
                         if (!IsEX)
                             npc.dontTakeDamage = true;
                         break;
@@ -423,18 +408,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         break;
 
                     case 1: //p1 dash
-                        /*
-                        if (++GeneralTimer > 5)
-                        {
-                            GeneralTimer = 0;
-
-                            if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
-                            {
-                                Vector2 spawnPos = new(npc.position.X + Main.rand.Next(npc.width), npc.position.Y + Main.rand.Next(npc.height));
-                                FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), spawnPos, NPCID.DetonatingBubble);
-                            }
-                        }
-                        */
                         break;
 
                     case 2: //p1 bubbles
@@ -450,18 +423,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<FishronFishron>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, offset.X, offset.Y);
                                 }
                             }
-
-                            /*
-                            bool random = Main.rand.NextBool(); //fan above or to sides
-                            for (int j = -1; j <= 1; j++) //to both sides of player
-                            {
-                                if (j == 0)
-                                    continue;
-
-                                Vector2 offset = random ? Vector2.UnitY * -450f * j : Vector2.UnitX * 600f * j;
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<FishronFishron>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, offset.X, offset.Y);
-                            }
-                            */
                         }
                         break;
 
@@ -498,7 +459,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     case 7: //p2 spin & bubbles
                         npc.position -= npc.velocity * 0.25f;
 
-                        if (++GeneralTimer > 1)
+                        if (++GeneralTimer > 2)
                         {
                             GeneralTimer = 0;
                             if (FargoSoulsUtil.HostCheck)
@@ -510,13 +471,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 0.014035f * Vector2.Normalize(npc.velocity).RotatedBy(-Math.PI / 2),
                                     ModContent.ProjectileType<RazorbladeTyphoon2>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, .08f);
-
-                                //if (/*Fargowiltas.Instance.MasomodeEXLoaded ||*/ WorldSavingSystem.MasochistModeReal) //lol
-                                //{
-                                //    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), npc.Center,
-                                //        ModContent.NPCType<NPCs.EternityMode.DetonatingBubble>(),
-                                //        velocity: Vector2.Normalize(npc.velocity.RotatedBy(Math.PI / 2)) * -npc.spriteDirection);
-                                //}
                             }
                         }
                         break;
@@ -553,24 +507,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                             }
 
-                            /*
-                            if (npc.ai[2] >= delayForTornadoSpawn && npc.ai[2] % spectralFishronDelay == 0 && npc.ai[2] <= spectralFishronDelay * 2 + delayForTornadoSpawn)
-                            {
-                                for (int j = -1; j <= 1; j += 2) //to both sides of player
-                                {
-                                    int max = (int)(npc.ai[2] - delayForTornadoSpawn) / spectralFishronDelay;
-                                    for (int i = -max; i <= max; i++) //fan of fishron
-                                    {
-                                        if (Math.Abs(i) != max) //only spawn the outmost ones
-                                            continue;
-                                        Vector2 offset = SpectralFishronRandom ? Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 3 / 3 * i) * -500f * j : Vector2.UnitX.RotatedBy(MathHelper.PiOver2 / 3 / 3 * i) * 500f * j;
-                                        if (FargoSoulsUtil.HostCheck)
-                                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<FishronFishron>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, offset.X, offset.Y);
-                                    }
-                                }
-                            }
-                            */
-
                             if (npc.ai[2] == delayForTornadoSpawn && FargoSoulsUtil.HostCheck)
                             {
                                 if (WorldSavingSystem.MasochistModeReal)
@@ -593,8 +529,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (IsEX)
                             break;
                         npc.dontTakeDamage = true;
-                        //npc.defDefense = 0;
-                        //npc.defense = 0;
                         RemovedInvincibility = false;
 
                         if (npc.ai[2] == 90) //first purge the bolts
@@ -657,11 +591,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (P3Timer == 0)
                             {
                                 SpectralFishronRandom = Main.rand.NextBool();
-
-                                //if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
-                                //    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileID.SharknadoBolt, 0, 0f, Main.myPlayer, 1f, npc.target + 1);
                             }
-
 
                             if (++P3Timer < 150)
                             {
@@ -693,25 +623,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.velocity *= 0.5f;
                             EnrageDust();
                         }
-
-                        /*if (npc.ai[0] == 10)
-                        {
-                            if (++Counter1 == 15)
-                            {
-                                if (FargoSoulsUtil.HostCheck)
-                                {
-                                    const float delay = 15;
-                                    Vector2 baseVel = 100f / delay * npc.SafeDirectionTo(Main.player[npc.target].Center);
-
-                                        const int max = 10;
-                                        for (int i = 0; i < max; i++)
-                                        {
-                                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, baseVel.RotatedBy(2 * Math.PI / max * i),
-                                                ModContent.ProjectileType<FishronBubble>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer, delay);
-                                        }
-                                    }
-                                }
-                            }*/
                         break;
 
                     case 11: //p3 dash
@@ -909,10 +820,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
-            //target.AddBuff(BuffID.Rabies, 3600);
-            target.FargoSouls().MaxLifeReduction += 30;
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
         }
 
@@ -991,18 +898,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                if (EModeGlobalNPC.fishBossEX == npc.whoAmI) //drop loot here (avoids the vanilla "fishron defeated" message)
+                if (EModeGlobalNPC.fishBossEX == npc.whoAmI)
                 {
                     WorldSavingSystem.DownedFishronEX = true;
-                    //FargoSoulsUtil.PrintText("Duke Fishron EX has been defeated!", new Color(50, 100, 255));
-
-                    //SoundEngine.PlaySound(npc.DeathSound, npc.Center);
-                    //npc.DropBossBags();
-                    //npc.DropItemInstanced(npc.position, npc.Size, ModContent.ItemType<AbominableWand>());
-
-                    //for (int i = 0; i < 5; i++)
-                    //    Item.NewItem(npc.Hitbox, ItemID.Heart);
-                    //return false;
                 }
             }
 
@@ -1066,10 +964,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
         }
 
         public override void LoadSprites(NPC npc, bool recolor)
@@ -1116,7 +1011,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (RunEmodeAI)
             {
                 target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-                target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
             }
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)

@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -351,32 +350,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Projectile.scale = Math.Min(1f, Projectile.ai[0] / 20) * maxScale;
             Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
             Projectile.rotation = Projectile.rotation - 0.1570796f;
-
-            /*if (Main.rand.NextBool())
-            {
-                Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
-                dust.noGravity = true;
-                dust.position = Projectile.Center - spinningpoint * Main.rand.Next(10, 21);
-                dust.velocity = spinningpoint.RotatedBy((float)Math.PI / 2, new Vector2()) * 6f;
-                dust.scale = Main.rand.NextFloat();
-                dust.fadeIn = 0.5f;
-                dust.customData = Projectile.Center;
-                dust.velocity += player.velocity;
-            }
-
-            if (Main.rand.NextBool())
-            {
-                Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Granite, 0.0f, 0.0f, 0, new Color(), 1f)];
-                dust.noGravity = true;
-                dust.position = Projectile.Center - spinningpoint * 30f;
-                dust.velocity = spinningpoint.RotatedBy(-(float)Math.PI / 2, new Vector2()) * 3f;
-                dust.scale = Main.rand.NextFloat();
-                dust.fadeIn = 0.5f;
-                dust.customData = Projectile.Center;
-                dust.velocity += player.velocity;
-            }*/
         }
 
         public override void OnKill(int timeLeft)
@@ -412,9 +385,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     public class MoonBowGlobalProjectile : GlobalProjectile
     {
         public override bool InstancePerEntity => true;
-
-        //public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => entity.arrow;
-
         bool isMoonBowArrow;
         bool noGravArrow;
         bool spawned;

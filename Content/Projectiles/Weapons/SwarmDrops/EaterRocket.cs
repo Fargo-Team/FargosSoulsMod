@@ -1,9 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Assets.Particles;
+﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -74,19 +74,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
             }
 
-            /*Projectile.ai[1]++;
-            int width = 3;
-            Vector2 dustCenter = Projectile.Center - Vector2.UnitX * width;
-            Vector2 dustSpinny = Projectile.velocity;
-            dustSpinny.Normalize();
-            dustCenter -= dustSpinny * Projectile.width / 2;
-            dustSpinny *= Projectile.width / 2;
-            dustSpinny = dustSpinny.RotatedBy(Projectile.ai[1] * MathF.Tau / 23f);
-            dustCenter += dustSpinny;
-            int dustId = Dust.NewDust(dustCenter, width * 2, width * 2, DustID.CursedTorch, 0f, 0f, 100, default, 1.5f);
-            Main.dust[dustId].noGravity = true;
-            Main.dust[dustId].velocity *= 0;*/
-
             if (Projectile.Opacity > 0.3f)
             {
                 float max = 3;
@@ -124,7 +111,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             //i dont know how else to prevent one specific variant of a sound from playing so yeah
-            SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/dd2_betsy_fireball_impact_" + (Main.rand.NextBool() ? "1" : "2")) with { Volume = 0.7f, MaxInstances = 1}, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/dd2_betsy_fireball_impact_" + (Main.rand.NextBool() ? "1" : "2")) with { Volume = 0.7f, MaxInstances = 1 }, Projectile.Center);
 
             for (int j = 0; j < 3; j++)
             {
@@ -150,11 +137,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-            Main.EntitySpriteDraw(glowTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(glowTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

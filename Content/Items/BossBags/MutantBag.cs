@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;

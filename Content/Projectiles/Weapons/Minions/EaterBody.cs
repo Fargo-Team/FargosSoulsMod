@@ -89,19 +89,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (modPlayer.EaterMinion) Projectile.timeLeft = 2;
             num1038 = 30;
 
-            //D U S T
-            /*if (Main.rand.NextBool(30))
-            {
-                int num1039 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 135, 0f, 0f, 0, default(Color), 2f);
-                Main.dust[num1039].noGravity = true;
-                Main.dust[num1039].fadeIn = 2f;
-                Point point4 = Main.dust[num1039].position.ToTileCoordinates();
-                if (WorldGen.InWorld(point4.X, point4.Y, 5) && WorldGen.SolidTile(point4.X, point4.Y))
-                {
-                    Main.dust[num1039].noLight = true;
-                }
-            }*/
-
             bool flag67 = false;
             Vector2 value67 = Vector2.Zero;
             Vector2 arg_2D865_0 = Vector2.Zero;

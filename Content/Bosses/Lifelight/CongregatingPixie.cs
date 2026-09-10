@@ -1,8 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
-using JetBrains.Annotations;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -94,7 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 float speed = 8f;
                 float inertia = 5f;
                 if (Projectile.ai[1] <= 1000f)
-                {   
+                {
                     vectorToIdlePosition = lifelight.Center - Projectile.Center;
                     float maxSpeed = 10f;
                     speed = ((Projectile.ai[0] - 30) / 15) * maxSpeed;
@@ -174,7 +172,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Rectangle rectangle = new(68 * frameX, 50 * Projectile.frame, 68, 50);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            Color color26 = lightColor;         
+            Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
             SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;

@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
         public override int ToggleItemType => ModContent.ItemType<NecromanticBrew>();
         public override bool MinionEffect => true;
-        public static int BaseDamage(Player player) => 30;
+        public static int BaseDamage(Player player) => 45;
         public override void PostUpdateEquips(Player player)
         {
             if (!player.HasBuff<SouloftheMasochistBuff>())

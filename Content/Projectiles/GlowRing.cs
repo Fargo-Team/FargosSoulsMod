@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Glow Ring");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
 
@@ -35,7 +34,6 @@ namespace FargowiltasSouls.Content.Projectiles
             Projectile.penetrate = -1;
             Projectile.hostile = true;
             Projectile.alpha = 0;
-            //Projectile.timeLeft = 1200;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
@@ -54,6 +52,8 @@ namespace FargowiltasSouls.Content.Projectiles
             float scale = 12f;
             int maxTime = 30;
             bool customScaleAlpha = false;
+
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
 
             switch ((int)Projectile.ai[1])
             {
@@ -276,6 +276,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case NPCID.QueenBee:
                     color = new Color(255, 255, 100, 0);
+                    maxTime = 45;
+                    break;
+
+                case NPCID.Golem:
+                    color = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : new Color(255, 255, 100, 0);
                     maxTime = 45;
                     break;
 

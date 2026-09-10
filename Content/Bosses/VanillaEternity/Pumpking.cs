@@ -55,18 +55,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
             }
-            /*if (++Counter[2] >= 12)
-            {
-                Counter[2] = 0;
-                int t = npc.HasPlayerTarget ? npc.target : npc.FindClosestPlayer();
-                if (t != -1)
-                {
-                    Player player = Main.player[t];
-                    Vector2 distance = player.Center - npc.Center;
-                    if (Math.Abs(distance.X) < npc.width && FargoSoulsUtil.HostCheck) //flame rain if player roughly below me
-                        Projectile.NewProjectile(npc.Center.X, npc.position.Y, Main.rand.Next(-3, 4), Main.rand.Next(-4, 0), Main.rand.Next(326, 329), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer);
-                }
-            }*/
         }
     }
 

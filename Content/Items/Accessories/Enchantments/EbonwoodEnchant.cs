@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!hasIncreased)
                 player.IncrementCooldownTowards<EbonwoodEffect>(-decaySpeed, 0);
 
-            float endMax = forceEffect ? 14f : 7f;
+            float endMax = forceEffect ? 18f : 10f;
             player.endurance += 0.01f * endMax * player.GetCooldown<EbonwoodEffect>() / chargeCap;
 
 
@@ -129,15 +129,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Main.dust[d].velocity.Y -= 5;
                 }
             }
-
-            /*if (!MoltenAuraProj.CombinedAura(player))
-            {
-                int visualProj = ModContent.ProjectileType<EbonwoodAuraProj>();
-                if (player.ownedProjectileCounts[visualProj] <= 0)
-                {
-                    Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
-                }
-            }*/
         }
     }
 }

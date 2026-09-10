@@ -110,12 +110,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 dustPoint.X -= 23;
                 dustPoint.Y -= 23;
 
-                /*for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(dustPoint, 46, 46, 86, 0f, 0f, 0, new Color(), scaleModifier * 2f);
-                    Main.dust[dust].velocity *= 1.4f * scaleModifier;
-                }*/
-
                 for (int index1 = 0; index1 < 15; ++index1)
                 {
                     int index2 = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), scaleModifier * 2.5f);
@@ -133,15 +127,24 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 }
             }
         }
-
+        int bossCap = 0;
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (bossCap >= 7 && (target.boss || FargoSoulsUtil.NPCExists(target.realLife) != null && Main.npc[target.realLife].boss))
+            {
+                return false;
+            }
+            return base.CanHitNPC(target);
+        }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.SetCrit();
         }
-
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.Lovestruck, 300);
+            if (target.boss || FargoSoulsUtil.NPCExists(target.realLife) != null && Main.npc[target.realLife].boss)
+                bossCap++;
 
             if (FargoSoulsUtil.NPCExists(target.realLife) != null)
             {

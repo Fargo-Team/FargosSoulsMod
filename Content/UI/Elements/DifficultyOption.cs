@@ -49,7 +49,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                 scale = 1.2f;
 
             PreDraw(spriteBatch, position, scale);
-            //base.DrawSelf(spriteBatch);
             PostDraw(spriteBatch, position, scale);
 
 
@@ -70,14 +69,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                     text += "\n" + TooltipText();
 
                     UICommon.TooltipMouseText(text);
-                    //Main.instance.MouseText(text, 0, 0);
-                    /*
-                    Utils.DrawBorderString(
-                        spriteBatch,
-                        text,
-                        textPosition,
-                        Color.White);
-                    */
                 }
             }
 
@@ -97,7 +88,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             else
             {
                 if (WorldSavingSystem.ShouldBeEternityMode)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Deactivate") with { Volume = 0.5f });
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Deactivate") with { Volume = 0.2f });
 
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
@@ -151,7 +142,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             else
             {
                 if (Main.GameMode != GameModeID.Expert || !WorldSavingSystem.ShouldBeEternityMode)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Emode") with { Volume = 1f });
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Emode") with { Volume = 0.3f });
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
@@ -216,7 +207,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             else
             {
                 if (Main.GameMode != GameModeID.Master || !WorldSavingSystem.ShouldBeEternityMode)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Maso") with { Volume = 1f });
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Maso") with { Volume = 0.3f });
 
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);

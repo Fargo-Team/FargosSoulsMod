@@ -17,11 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public int stopped;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nature Bullet");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.ExplosiveBullet);
@@ -55,7 +50,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             {
                 Projectile.velocity = Vector2.Zero;
                 Projectile.Opacity = 0f;
-                //Projectile.hide = true;
 
                 if (Main.rand.NextBool())
                 {
@@ -86,8 +80,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Frostburn, 180);
-            //if (WorldSavingSystem.EternityMode)
-            //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override void OnKill(int timeLeft)
@@ -101,17 +93,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 Main.dust[index2].velocity *= 1.5f;
                 Main.dust[index2].scale *= 0.9f;
             }
-
-            /*if (FargoSoulsUtil.HostCheck)
-            {
-                for (int index = 0; index < 6; ++index)
-                {
-                    float SpeedX = -Projectile.velocity.X * Main.rand.Next(30, 60) * 0.01f + Main.rand.Next(-20, 21) * 0.4f;
-                    float SpeedY = -Projectile.velocity.Y * Main.rand.Next(30, 60) * 0.01f + Main.rand.Next(-20, 21) * 0.4f;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, SpeedX, SpeedY,
-                        ModContent.ProjectileType<SniperBulletShard>(), 0, 0f, Projectile.owner);
-                }
-            }*/
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -125,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             if (--Projectile.ai[0] < 0 && Projectile.ai[0] > -40 * Projectile.MaxUpdates && p != -1)
             {
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                float opacity = LumUtils.InverseLerp(0, -40 * Projectile.MaxUpdates, Projectile.ai[0]);
+                float opacity = Utils.GetLerpValue(0, -40 * Projectile.MaxUpdates, Projectile.ai[0], true);
                 Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Cyan * opacity, Projectile.DirectionTo(Main.player[p].Center).ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1f, 2), SpriteEffects.None);
             }
 

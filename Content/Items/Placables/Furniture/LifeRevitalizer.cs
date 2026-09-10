@@ -57,7 +57,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             TileObjectData.addTile(Type);
 
             LocalizedText name = CreateMapEntryName();
-            // name.SetDefault("Life Revitalizer");
             AddMapEntry(Color.Pink, name);
 
             DustType = DustID.Enchanted_Gold;
@@ -81,8 +80,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             i += 1;
             j += 3;
 
-            //Main.NewText($"{i} {j}");
-
             player.FindSpawn();
             if (player.SpawnX == i && player.SpawnY == j)
             {
@@ -105,12 +102,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             player.cursorItemIconEnabled = true;
             player.cursorItemIconID = ModContent.ItemType<LifeRevitalizer>();
         }
-        /*
-        public override void KillMultiTile(int i, int j, int frameX, int frameY)
-        {
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 48, 32, ModContent.ItemType<LifeRevitalizer>());
-        }
-        */
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
             r = 1f;
@@ -126,28 +117,5 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                 frame = ++frame % 3;
             }
         }
-
-        public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
-        {
-            //drawcode method for star
-            /*if (Main.tile[i - 1, j - 1].TileType == ModContent.TileType<LifeRevitalizerPlaced>() && Main.tile[i + 1, j - 1].TileType == ModContent.TileType<LifeRevitalizerPlaced>())
-            {
-                spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-                Texture2D star = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Effects/LifeStar", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Rectangle rect = new Rectangle(0, 0, star.Width, star.Height);
-                float scale = 0.175f * Main.rand.NextFloat(1f, 1.5f);
-                Vector2 origin = new Vector2((star.Width / 2) + scale, (star.Height / 2) + scale);
-                Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
-                Vector2 pos = new Vector2(i * 16 - (int)Main.screenPosition.X + 6, j * 16 - (int)Main.screenPosition.Y - 8) + zero;
-                spriteBatch.Draw(star, pos, new Rectangle?(rect), Color.HotPink, 0, origin, scale, SpriteEffects.None, 0);
-                DrawData starDraw = new DrawData(star, pos, new Rectangle?(rect), Color.HotPink, 0, origin, scale, SpriteEffects.None, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.HotPink).UseSecondaryColor(Color.HotPink);
-                GameShaders.Misc["LCWingShader"].Apply(new DrawData?());
-                starDraw.Draw(spriteBatch);
-                spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            }*/
-            return true;
-        }
-
     }
 }

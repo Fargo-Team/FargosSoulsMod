@@ -6,19 +6,12 @@ using Terraria.DataStructures;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 {
-
     public class TwinsEyeFlash : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Banished Baron Scrap");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -29,7 +22,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 0.4f;
-            //Projectile.light = 1f;
         }
 
         public override void AI()

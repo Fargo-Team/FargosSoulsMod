@@ -50,7 +50,6 @@ namespace FargowiltasSouls.Content.UI
             Main.playerInventory = true;
             RemoveAllChildren();
             OnInitialize();
-            //UpdateSkillList();
         }
         public override void OnClose()
         {
@@ -161,20 +160,6 @@ namespace FargowiltasSouls.Content.UI
 
             FargoSoulsPlayer sPlayer = Main.LocalPlayer.FargoSouls();
             AccessoryEffectPlayer aPlayer = Main.LocalPlayer.AccessoryEffects();
-
-            /*
-            for (int i = 0; i < sPlayer.ActiveSkills.Length; i++)
-            {
-                var skill = sPlayer.ActiveSkills[i];
-                if (skill != null && !aPlayer.Equipped(skill))
-                {
-                    sPlayer.ActiveSkills[i] = null;
-
-                    if (Main.netMode == NetmodeID.MultiplayerClient)
-                        sPlayer.SyncActiveSkill(i);
-                }
-            }
-            */
 
             // Equipped boxes
             float spacing = 6;

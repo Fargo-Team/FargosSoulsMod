@@ -38,10 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                
-            }*/
             float num801 = 0.2f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -54,11 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            float num804 = Projectile.velocity.ToRotation() - 1.57079637f; //npc.ai[3] - 1.57079637f + Projectile.ai[0];
-                                                                           //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
+            float num804 = Projectile.velocity.ToRotation() - 1.57079637f;
             Projectile.rotation = num804;
             num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
@@ -102,8 +94,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position.X = Projectile.ai[0];
             Projectile.position.X += Main.rand.NextFloat(-0.3f, 0.3f) * Main.rand.NextFloat(10 * 16) * (1f - Projectile.localAI[0] / maxTime);
@@ -126,43 +116,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                     Volume = 1.5f
                 }, Projectile.Center + Vector2.UnitY * 2000);
             }
-        }
-
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale;
-
-        public static Color ColorFunction(float _) => new(253, 254, 32, 100);
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            // This should never happen, but just in case.
-            if (Projectile.velocity == Vector2.Zero)
-                return false;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.WillDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 150f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters. This one takes a fademap and a color.
-
-            // The laser should fade to this in the middle.
-            Color brightColor = new(252, 252, 192, 100);
-            shader.TrySetParameter("mainColor", brightColor);
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
-            Texture2D fademap = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Trails/WillStreak").Value;
-            FargoSoulsUtil.SetTexture1(fademap);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Shader: shader), 30);
-            return false;
         }
     }
 }

@@ -65,9 +65,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         private const float dashSpeed = 120f;
         private const float baseDistance = 700f;
 
-        //private float goldScytheAngleOffset;
-        //private float cyanScytheAngleOffset;
-
         public override bool? CanDamage()
         {
             return Projectile.ai[1] >= 120;
@@ -100,7 +97,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (WorldSavingSystem.MasochistModeReal)
                         Main.projectile[p].timeLeft -= 30;
                 }
-            };
+            }
+            ;
 
             if (!spawned)
             {
@@ -166,8 +164,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.Center = player.Center + Projectile.DirectionFrom(player.Center) * baseDistance;
                 Projectile.velocity = Vector2.Zero;
                 Projectile.netUpdate = true;
-                //goldScytheAngleOffset = Main.rand.NextFloat(MathHelper.TwoPi);
-                //cyanScytheAngleOffset = goldScytheAngleOffset + MathHelper.Pi + Main.rand.NextFloat(-MathHelper.PiOver2, MathHelper.PiOver2); //always somewhere in the opposite half
             }
             else if (Projectile.ai[1] == 121) //make the golden sickles
             {
@@ -189,12 +185,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                             Main.projectile[p].timeLeft = Projectile.timeLeft + 180 + 30 + 150;
                     }
                 }
-
-                /*if (FargoSoulsUtil.HostCheck)
-                {
-                    SpawnProjectile(Projectile.Center);
-                    SpawnProjectile(Projectile.Center - Projectile.velocity / 2);
-                }*/
 
                 Projectile.velocity = dashSpeed * Projectile.SafeDirectionTo(new Vector2(Projectile.localAI[0], Projectile.localAI[1])).RotatedBy(MathHelper.ToRadians(degreesOffset));
                 Projectile.netUpdate = true;

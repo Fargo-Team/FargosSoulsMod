@@ -1,4 +1,6 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -85,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHookShot") with { Variants = [1, 2] }, Projectile.Center);
             }
 
-            Projectile.extraUpdates = WorldSavingSystem.EternityMode ? 1 : 0;
+            Projectile.extraUpdates = 3;
 
             if (Projectile.ai[0] == 0)
             {
@@ -104,12 +106,40 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 //}
             }
 
-            if (Projectile.ai[0] == 2f)
+            if (Projectile.ai[0] >= 2f)
             {
                 Projectile.extraUpdates++;
 
                 Projectile.tileCollide = false;
 
+                Projectile.velocity = Vector2.Zero;
+                Projectile.ai[0]++;
+
+                if (Main.rand.NextBool(6))
+                {
+                    Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1, 1), Color.WhiteSmoke, 50, 0.25f, 1f);
+                    p.Spawn();
+                }
+                
+
+                if (npc.TypeAlive<TrojanSquirrelArms>())
+                {
+                    var vel = npc.DirectionTo(Projectile.Center) * 0.1f / Projectile.MaxUpdates;
+                    vel.Y *= 0.4f;
+                    if (WorldSavingSystem.MasochistModeReal && !(npc.As<TrojanSquirrelArms>().body.HasPlayerTarget && Main.player[npc.As<TrojanSquirrelArms>().body.target].Bottom.Y < npc.Center.Y))
+                        vel.Y *= 0.72f;
+                    vel.X *= 1.1f;
+                    npc.As<TrojanSquirrelArms>().body.velocity += vel;
+                }
+                   
+
+                if (Projectile.ai[0] > 100 * Projectile.MaxUpdates)
+                {
+                    Projectile.ai[0] = -1;
+                }
+            }
+            else if (Projectile.ai[0] < 0)
+            {
                 const float speed = 12;
                 Projectile.velocity = speed * Projectile.SafeDirectionTo(ChainOrigin);
 
@@ -118,7 +148,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 if (Projectile.Distance(ChainOrigin) < speed)
                     Projectile.Kill();
             }
-            else if (Projectile.Distance(ChainOrigin) > 1600f)
+            else if (Projectile.Distance(ChainOrigin) > 900f)
             {
                 Projectile.ai[0] = 2f;
                 Projectile.netUpdate = true;

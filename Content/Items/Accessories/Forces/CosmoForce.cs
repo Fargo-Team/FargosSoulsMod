@@ -1,13 +1,20 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
@@ -29,6 +36,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<MeteorEnchant>(),
                 ModContent.ItemType<WizardEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Type, new DrawAnimationRectangularV(3, 10, 12, 118));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -62,6 +72,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             scaling = null;
             return CosmosMoonEffect.BaseDamage(Main.LocalPlayer);
         }
+
+        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+        {
+            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
+            return false;
+        }
     }
     public class CosmosMoonEffect : AccessoryEffect
     {
@@ -78,7 +94,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 if (!player.ItemTimeIsZero)
                 {
                     player.IncrementCooldown<CosmosMoonEffect>(2f * modPlayer.AttackSpeed);
-                    if (player.GetCooldown<CosmosMoonEffect>() >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer)
+                    if (player.GetCooldown<CosmosMoonEffect>() >= FargoSoulsUtil.SecondsToFrames(3) && player.whoAmI == Main.myPlayer)
                     {
 
                         NPC result = null;
@@ -126,7 +142,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             {
                 player.IncrementCooldown<CosmosMoonEffect>(2f * modPlayer.AttackSpeed);
                 int moonCount = player.ownedProjectileCounts[ModContent.ProjectileType<CosmosForceMoon>()];
-                if (player.GetCooldown<CosmosMoonEffect>() >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer && moonCount < 4)
+                if (player.GetCooldown<CosmosMoonEffect>() >= FargoSoulsUtil.SecondsToFrames(3) && player.whoAmI == Main.myPlayer && moonCount < 4)
                 {
                     Projectile.NewProjectileDirect(player.GetSource_EffectItem<CosmosMoonEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosForceMoon>(), BaseDamage(player), 1, player.whoAmI, MathHelper.Pi, ai2: modPlayer.CosmosMoonCycle);
                     player.SetCooldown<CosmosMoonEffect>(0);

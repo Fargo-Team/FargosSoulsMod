@@ -16,7 +16,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(/*EquipType.Head, */EquipType.Front, EquipType.Back, EquipType.Shield)]
+    [AutoloadEquip(EquipType.Front, EquipType.Back, EquipType.Shield)]
     public class MasochistSoul : BaseSoul
     {
         public override bool Eternity => true;
@@ -24,11 +24,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
              AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<DiveEffect>(),
-             AccessoryEffectLoader.GetEffect<FusedLensInstall>(),
+             AccessoryEffectLoader.GetEffect<InstallLightningEffect>(),
              AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(),
              AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
              AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
-             AccessoryEffectLoader.GetEffect<RemoteLightningEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>(),
              AccessoryEffectLoader.GetEffect<AmmoCycleEffect>()];
 
@@ -90,28 +89,19 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.GetDamage(damageClass) += 0.12f;
             player.GetCritChance(damageClass) += 12f;
             player.endurance += 0.05f;
-            //player.GetArmorPenetration(DamageClass.Generic) += 50;
             player.statLifeMax2 += player.statLifeMax / 10;
-            //player.lifeRegen += 4;
             fargoPlayer.WingTimeModifier += 0.5f;
             player.moveSpeed += 0.1f;
 
             //slimy shield
             player.buffImmune[BuffID.Slimed] = true;
-
             player.AddEffect<SlimeFallEffect>(Item);
             player.AddEffect<PlatformFallthroughEffect>(Item);
 
-            //if (player.AddEffect<SlimyShieldEffect>(Item))
-            //player.FargoSouls().SlimyShieldItem = Item;
-
             //agitating lens
-            //player.AddEffect<AgitatingLensEffect>(Item);
-            //player.AddEffect<AgitatingLensInstall>(Item);
             player.AddEffect<LensDashBoost>(Item);
 
             //queen stinger
-            //player.honey = true;
             player.npcTypeNoAggro[210] = true;
             player.npcTypeNoAggro[211] = true;
             player.npcTypeNoAggro[42] = true;
@@ -141,15 +131,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //rotting heart
             fargoPlayer.RottingHeartItem = Item;
-            //player.AddEffect<RottingHeartEaters>(Item);
 
             //gutted heart
             player.AddEffect<GuttedHeartEffect>(Item);
-            //fargoPlayer.GuttedHeartCD -= 2; //faster spawns
 
             //gelic wings
             player.FargoSouls().GelicWingsItem = Item;
-            //player.AddEffect<GelicWingJump>(Item);
 
             //mutant antibodies
             player.buffImmune[BuffID.Wet] = true;
@@ -166,19 +153,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             fargoPlayer.PungentEyeball = true;
             player.AddEffect<PungentEyeballCursor>(Item);
             player.buffImmune[ModContent.BuffType<CrystalSkullBuff>()] = true;
-            /*if (!player.ZoneDungeon)
-            {
-                player.npcTypeNoAggro[NPCID.SkeletonSniper] = true;
-                player.npcTypeNoAggro[NPCID.SkeletonCommando] = true;
-                player.npcTypeNoAggro[NPCID.TacticalSkeleton] = true;
-                player.npcTypeNoAggro[NPCID.DiabolistRed] = true;
-                player.npcTypeNoAggro[NPCID.DiabolistWhite] = true;
-                player.npcTypeNoAggro[NPCID.Necromancer] = true;
-                player.npcTypeNoAggro[NPCID.NecromancerArmored] = true;
-                player.npcTypeNoAggro[NPCID.RaggedCaster] = true;
-                player.npcTypeNoAggro[NPCID.RaggedCasterOpenCoat] = true;
-            }*/
-
 
             //sinister icon
             player.AddEffect<SinisterIconEffect>(Item);
@@ -188,12 +162,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[BuffID.CursedInferno] = true;
             player.buffImmune[BuffID.Ichor] = true;
             player.buffImmune[BuffID.Electrified] = true;
-            fargoPlayer.DubiousCircuitry = true;
-            player.AddEffect<FusedLensInstall>(Item);
+            fargoPlayer.DubiousCircuitry = fargoPlayer.DubiousCircuitryBuffer = true;
+            player.AddEffect<InstallLightningEffect>(Item);
             player.AddEffect<FusedLensStats>(Item);
             player.AddEffect<RemoteControlDR>(Item);
-            //player.AddEffect<ProbeMinionEffect>(Item);
-            player.AddEffect<RemoteLightningEffect>(Item);
             player.AddEffect<ReinforcedStats>(Item);
             player.noKnockback = true;
 
@@ -228,10 +200,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<ParryEffect>(Item);
 
             //celestial rune
-            //player.AddEffect<CelestialRuneAttacks>(Item);
-
             //verdant doomsayer
-
             //chalice of the moon
             player.buffImmune[BuffID.VortexDebuff] = true;
             //player.buffImmune[BuffID.ChaosState] = true;
@@ -261,18 +230,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[ModContent.BuffType<CurseoftheMoonBuff>()] = true;
             player.buffImmune[ModContent.BuffType<DefenselessBuff>()] = true;
             player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
-            //player.buffImmune[ModContent.BuffType<HallowIlluminatedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<FusedBuff>()] = true;
-            //player.buffImmune[ModContent.BuffType<GodEater>()] = true;
             player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
             player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
-            //player.buffImmune[ModContent.BuffType<LowGroundBuff>()] = true;
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
             player.buffImmune[ModContent.BuffType<MidasBuff>()] = true;
-            //player.buffImmune[ModContent.BuffType<PoweroftheCosmosBuff>()] = true;
             player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
             player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
             player.buffImmune[ModContent.BuffType<ReverseManaFlowBuff>()] = true;
@@ -300,10 +265,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient<MarkoftheMaster>()
             .AddIngredient<DeviatingEnergy>(15)
             .AddIngredient<AbomEnergy>(15)
-
             .AddTile<CrucibleCosmosSheet>()
-
-
             .Register();
         }
     }

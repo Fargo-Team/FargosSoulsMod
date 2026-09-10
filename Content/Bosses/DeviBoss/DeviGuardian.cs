@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Baby Guardian");
             Main.projFrames[Type] = 4;
         }
 
@@ -45,18 +44,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.localAI[0] = 1;
-                //Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
                 Projectile.hide = false;
                 Projectile.ai[1] = Main.rand.Next(3);
 
                 SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
-
-                /*for (int i = 0; i < 50; i++)
-                {
-                    Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                    int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                    Main.dust[dust].noGravity = true;
-                }*/
             }
 
             Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
@@ -73,7 +64,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             var metaball = ModContent.GetInstance<SkeletronMetaball>();
             Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
-            //metaPos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
             metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, Projectile.width * 1 - 2f);
 
             Projectile.frameCounter++;
@@ -86,19 +76,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
         }
 
-        public override void OnKill(int timeLeft)
-        {
-            /*for (int i = 0; i < 50; i++)
-            {
-                Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
-            }*/
-        }
-
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
         }

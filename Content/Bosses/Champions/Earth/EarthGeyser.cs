@@ -13,11 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Geyser");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 2;
@@ -58,26 +53,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         Projectile.timeLeft = 90;
                     Projectile.extraUpdates = 0;
                     Projectile.position.Y -= 16;
-                    //make warning dusts
-                    //int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, -8f);
-                    //Main.dust[d].velocity *= 3f;
                 }
                 else //if in air, go up
                 {
                     Projectile.position.Y += 16;
                 }
             }
-
-            //if (Projectile.timeLeft <= 120) //about to erupt, make more dust
-            //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
-
-            /*NPC golem = Main.npc[ai0];
-            if (golem.GetGlobalNPC<NPCs.FargoSoulsGlobalNPC>().Counter == 2 && FargoSoulsUtil.HostCheck) //when golem does second stomp, erupt
-            {
-                Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, Vector2.UnitY * 8, ProjectileID.GeyserTrap, Projectile.damage, 0f, Main.myPlayer);
-                Projectile.Kill();
-                return;
-            }*/
         }
 
         public override void OnKill(int timeLeft)
@@ -98,7 +79,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             Vector2 dir = -Vector2.UnitY;
 
             Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-            float opacity = LumUtils.Saturate(Projectile.localAI[2] / 60f);
+            float opacity = MathHelper.Clamp(Projectile.localAI[2] / 60f, 0, 1);
 
             Main.EntitySpriteDraw(line.Value, Projectile.Center + Vector2.UnitY * 8 - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.OrangeRed * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1.8f, Projectile.scale * 18), SpriteEffects.None);
 

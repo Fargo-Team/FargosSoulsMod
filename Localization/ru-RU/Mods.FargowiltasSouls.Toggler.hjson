@@ -1,9 +1,9 @@
-Disable: Отключить
-Enable: Включить
-DisableAllAttackEffects: "{0} доп. атаки"
-DisableAllMinionEffects: "{0} миньонов"
-DisableAllExtraJumpEffects: "{0} прыжки с крыльями"
-MinionsDeactivatedEffect: "{0} миньонов"
+Disable: Выкл.
+Enable: Вкл.
+DisableAllAttackEffects: Отключить доп. атаки: {0}
+DisableAllMinionEffects: Отключить миньонов: {0}
+DisableAllExtraJumpEffects: Отключить прыжки с крыльями: {0}
+MinionsDeactivatedEffect: Превратить миньонов в урон: {0}
 OpenTabs: Открыть все вкладки
 CloseTabs: Закрыть все вкладки
 DisabledByToggle: Выключено переключателем «{0}»
@@ -88,7 +88,7 @@ ShadowForceTendrilEffect: Теневые усики
 ShadowForceDashEffect: Теневой рывок
 // SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Кости при ударе
-HallowEffect: Постепенное лечение
+HallowEffect: Отражение зелий
 AncientHallowMinion: Отражающий меч
 SpectreOnHitEffect: Духи при уроне
 ForbiddenEffect: Запретный шторм
@@ -137,6 +137,7 @@ FusedLensInstall: Установка близнецов
 RemoteControlDR: Подзарядка при уроне
 ProbeMinionEffect: Прислужник-зонд
 RemoteLightningEffect: Удары молний
+// InstallLightningEffect: Lightning Infuse
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: Маленькие пожиратели
 GuttedHeartEffect: Щит из зрящих
@@ -160,10 +161,8 @@ MasoRing: Фантазматическое кольцо
 MeleeSpeedEffect: Ближняя скорость
 UniverseSpeedEffect: Скорость атаки Вселенной
 // WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-MiningHunt: Зелье охотника
-MiningDanger: Зелье чувства опасности
 MiningSpelunk: Зелье шахтёра
-MiningShine: Зелье света
+// MiningArea: Prospector Mining Area
 BuilderEffect: Режим строителя
 // ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: Агро кастета из плоти

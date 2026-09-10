@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().SoulofTheMaster)
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.CrystalSkullBuff>(), 5);
             else
-                player.AddBuff(ModContent.BuffType<Buffs.Minions.PungentEyeballBuff>(), 5);
+                player.AddBuff(ModContent.BuffType<Buffs.Minions.LithosphericLanternBuff>(), 5);
         }
     }
 }

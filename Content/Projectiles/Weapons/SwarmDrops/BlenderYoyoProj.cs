@@ -1,9 +1,9 @@
-﻿using System;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     owner.itemRotation = owner.SafeDirectionTo(Projectile.Center).ToRotation();
                     if (owner.dead)
                     {
-                        Projectile.Kill(); 
+                        Projectile.Kill();
                         return;
                     }
 
@@ -171,7 +171,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 180);
-            SoundEngine.PlaySound(SoundID.Item22 with { Volume = 1.5f, Pitch = 1f, MaxInstances = 2}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item22 with { Volume = 1.5f, Pitch = 1f, MaxInstances = 2 }, Projectile.Center);
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.TurtleHelmet)
             .AddIngredient(ItemID.TurtleScaleMail)
             .AddIngredient(ItemID.TurtleLeggings)
-            .AddIngredient(ItemID.ChlorophytePartisan)
+            .AddIngredient(ItemID.ChlorophyteClaymore)
             .AddIngredient(ItemID.Yelets)
             .AddIngredient(ItemID.HardySaddle)
 

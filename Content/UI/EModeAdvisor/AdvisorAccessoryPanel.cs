@@ -357,6 +357,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     Item item = new Item(accs[index]);
                     Main.HoverItem = item.Clone();
                     Main.hoverItemName = item.Name;
+                    Main.instance.MouseTextHackZoom(string.Empty);
                 }
             }
 

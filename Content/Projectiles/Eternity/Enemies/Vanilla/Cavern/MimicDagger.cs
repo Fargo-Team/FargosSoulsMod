@@ -10,10 +10,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
     public class MimicDagger : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_93";
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Magic Dagger");
-        }
 
         public override void SetDefaults()
         {
@@ -24,7 +20,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.DamageType = DamageClass.Generic;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = false;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

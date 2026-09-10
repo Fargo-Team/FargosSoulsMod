@@ -90,7 +90,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.FireGauntlet)
             .AddIngredient(ItemID.YoyoBag)
             .AddRecipeGroup("FargowiltasSouls:ScourgeoftheCorruptorOrVampireKnives")
-            .AddIngredient(ItemID.Flairon)
             .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();

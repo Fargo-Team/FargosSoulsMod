@@ -35,6 +35,20 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static bool HostCheck => Main.netMode != NetmodeID.MultiplayerClient;
 
+        // taken from luminance
+        // 
+        public static int SecondsToFrames(int seconds) => seconds * 60;
+
+        public static int NonZeroSign(this float x)
+        {
+            return (x >= 0f) ? 1 : (-1);
+        }
+
+        public static Vector2 SafeDirectionTo(this Entity entity, Vector2 destination)
+        {
+            return (destination - entity.Center).SafeNormalize(Vector2.Zero);
+        }
+        //
 
         public static bool ActuallyClickingInGameplay(Player player) => !player.mouseInterface && !CaptureManager.Instance.Active;
 
@@ -354,15 +368,15 @@ namespace FargowiltasSouls //lets everything access it without using
 
             void FindClosest(bool boss)
             {
-                float range = detectionRange;
+                float range = detectionRange * detectionRange;
                 foreach (NPC n in Main.ActiveNPCs)
                 {
                     if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
                         continue;
-                    if (n.CanBeChasedBy() && n.Distance(location) < range
+                    if (n.CanBeChasedBy() && n.DistanceSQ(location) < range
                         && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0) || (ignoreSightForWallHackers && n.noTileCollide)))
                     {
-                        range = n.Distance(location);
+                        range = n.DistanceSQ(location);
                         closestNpc = n;
                     }
                 }
@@ -571,7 +585,8 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             return Distance(Entity1.Hitbox, Entity2.Hitbox, SquareRoot);
         }
-        public static float RotationDifference(Vector2 from, Vector2 to) => (float)Math.Atan2(to.Y * from.X - to.X * from.Y, from.X * to.X + from.Y * to.Y);
+        public static float RotationDifference(Vector2 from, Vector2 to) => MathF.Atan2(to.Y * from.X - to.X * from.Y, from.X * to.X + from.Y * to.Y);
+        public static float RotationDifferenceAbs(Vector2 from, Vector2 to) => MathF.Abs(MathF.Atan2(to.Y * from.X - to.X * from.Y, from.X * to.X + from.Y * to.Y));
         public static Vector2 PredictiveAim(Vector2 startingPosition, Vector2 targetPosition, Vector2 targetVelocity, float shootSpeed, int iterations = 4)
         {
             float previousTimeToReachDestination = 0f;
@@ -779,7 +794,7 @@ namespace FargowiltasSouls //lets everything access it without using
             {
                 // If the player using the item is the client
                 // (explicitely excluded serverside here)
-                SoundEngine.PlaySound(SoundID.Roar, player.position);
+                //SoundEngine.PlaySound(SoundID.Roar, player.position);
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -1107,24 +1122,59 @@ namespace FargowiltasSouls //lets everything access it without using
 
         }
 
-        public static Vector2 FindGround(Vector2 position) => FindGround(position.ToTileCoordinates()).ToWorldCoordinates();
-        public static Point FindGround(Point p)
+        public static Vector2 FindGround(Vector2 position, bool allowPlatforms = false) => FindGround(position.ToTileCoordinates(), allowPlatforms).ToWorldCoordinates();
+        public static Point FindGround(Point p, bool allowPlatforms = false)
         {
+            bool solid(Point po)
+            {
+                Tile tile = Main.tile[po];
+                return WorldGen.SolidTile(po) || allowPlatforms && tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]);
+            }
             if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
             {
                 Point result = p;
-                if (WorldGen.SolidTile(result))
+                if (solid(result))
                 {
-                    while (WorldGen.SolidTile(result.X, result.Y - 1) && result.Y >= 1)
+                    while (solid(new(result.X, result.Y - 1)) && result.Y >= 1)
                     {
                         result.Y--;
                     }
                 }
                 else
                 {
-                    while (!WorldGen.SolidTile(result.X, result.Y + 1) && result.Y < Main.maxTilesY)
+                    while (!solid(new(result.X, result.Y)) && result.Y < Main.maxTilesY)
                     {
                         result.Y++;
+                    }
+                }
+                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
+                    return result;
+            }
+            return p;
+        }
+        public static Vector2 FindGroundHorizontal(Vector2 position, int dir, bool allowPlatforms = false) => FindGroundHorizontal(position.ToTileCoordinates(), dir, allowPlatforms).ToWorldCoordinates();
+        public static Point FindGroundHorizontal(Point p, int dir, bool allowPlatforms = false)
+        {
+            bool solid(Point po)
+            {
+                Tile tile = Main.tile[po];
+                return WorldGen.SolidTile(po) || allowPlatforms && tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]);
+            }
+            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
+            {
+                Point result = p;
+                if (solid(result))
+                {
+                    while (solid(new(result.X - dir, result.Y)) && result.X >= 3)
+                    {
+                        result.X -= dir;
+                    }
+                }
+                else
+                {
+                    while (!solid(new(result.X, result.Y)) && result.Y < Main.maxTilesX - 2)
+                    {
+                        result.X += dir;
                     }
                 }
                 if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
@@ -1554,6 +1604,30 @@ namespace FargowiltasSouls //lets everything access it without using
             conditionalRule.OnSuccess(rule);
             npcLoot.Add(conditionalRule);
         }
+
+        public static void PortableAntColonyDrop(NPCLoot npcLoot, IItemDropRule rule)
+        {
+            PortableAntColonyDropCondition dropCondition = new();
+            IItemDropRule conditionalRule = new LeadingConditionRule(dropCondition);
+            conditionalRule.OnSuccess(rule);
+            npcLoot.Add(conditionalRule);
+        }
+
+        public static void SlimyBranchDrop(NPCLoot npcLoot, IItemDropRule rule)
+        {
+            SlimyBranchDropCondition dropCondition = new();
+            IItemDropRule conditionalRule = new LeadingConditionRule(dropCondition);
+            conditionalRule.OnSuccess(rule);
+            npcLoot.Add(conditionalRule);
+        }
+
+        public static void NotEModeDrop(NPCLoot npcLoot, IItemDropRule rule)
+        {
+            NotEModeDropCondition dropCondition = new();
+            IItemDropRule conditionalRule = new LeadingConditionRule(dropCondition);
+            conditionalRule.OnSuccess(rule);
+            npcLoot.Add(conditionalRule);
+        }
         public static void DropBasedOnEmode(NPCLoot npcLoot, IItemDropRule ruleForEMode, IItemDropRule ruleForDefault)
         {
             var conditionalRule = new DropBasedOnEMode(ruleForEMode, ruleForDefault);
@@ -1571,20 +1645,15 @@ namespace FargowiltasSouls //lets everything access it without using
 
         #region basedrawing
 
-
-        /*
-         * Draws the given texture using the override color.
-         * Uses a Entity for width, height, position, rotation, and sprite direction.
-         */
+        /// Draws the given texture using the override color.
+        /// Uses a Entity for width, height, position, rotation, and sprite direction.
         public static void DrawTexture(object sb, Texture2D texture, int shader, Entity codable, Color? overrideColor = null, bool drawCentered = false, Vector2 overrideOrigin = default)
         {
             DrawTexture(sb, texture, shader, codable, 1, overrideColor, drawCentered, overrideOrigin);
         }
 
-        /*
-         * Draws the given texture using the override color.
-         * Uses a Entity for width, height, position, rotation, and sprite direction.
-         */
+        /// Draws the given texture using the override color.
+        /// Uses a Entity for width, height, position, rotation, and sprite direction.
         public static void DrawTexture(object sb, Texture2D texture, int shader, Entity codable, int framecountX, Color? overrideColor = null, bool drawCentered = false, Vector2 overrideOrigin = default)
         {
             Color lightColor = overrideColor != null ? (Color)overrideColor : codable is Item item ? item.GetAlpha(GetLightColor(codable.Center)) : codable is NPC nPC6 ? GetNPCColor(nPC6, codable.Center, false) : codable is Projectile projectile ? projectile.GetAlpha(GetLightColor(codable.Center)) : GetLightColor(codable.Center);
@@ -1601,10 +1670,7 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             DrawTexture(sb, texture, shader, position, width, height, scale, rotation, direction, framecount, 1, frame, overrideColor, drawCentered, overrideOrigin);
         }
-
-        /*
-         * Draws the given texture using lighting nearby, or the overriden color given.
-         */
+        /// Draws the given texture using lighting nearby, or the overriden color given.
         public static void DrawTexture(object sb, Texture2D texture, int shader, Vector2 position, int width, int height, float scale, float rotation, int direction, int framecount, int framecountX, Rectangle frame, Color? overrideColor = null, bool drawCentered = false, Vector2 overrideOrigin = default)
         {
             Vector2 origin = overrideOrigin != default ? overrideOrigin : new Vector2(frame.Width / framecountX / 2, texture.Height / framecount / 2);
@@ -1640,25 +1706,19 @@ namespace FargowiltasSouls //lets everything access it without using
             return npc.GetAlpha(BuffEffects(npc, GetLightColor(position != null ? (Vector2)position : npc.Center), shadowOverride != 0f ? shadowOverride : 0f, effects, npc.poisoned, npc.onFire, npc.onFire2, Main.player[Main.myPlayer].detectCreature, false, false, false, npc.venom, npc.midas, npc.ichor, npc.onFrostBurn, false, false, npc.dripping, npc.drippingSlime, npc.loveStruck, npc.stinky));
         }
 
-        /*
-         * Convenience method for getting lighting color using an npc or projectile position.
-         */
+        /// Convenience method for getting lighting color using an npc or projectile position.
         public static Color GetLightColor(Vector2 position)
         {
             return Lighting.GetColor((int)(position.X / 16f), (int)(position.Y / 16f));
         }
 
-        /*
-         * Returns the draw position of a texture for npcs and projectiles.
-         */
+        /// Returns the draw position of a texture for npcs and projectiles.
         public static Vector2 GetDrawPosition(Vector2 position, Vector2 origin, int width, int height, int texWidth, int texHeight, int framecount, float scale, bool drawCentered = false)
         {
             return GetDrawPosition(position, origin, width, height, texWidth, texHeight, framecount, 1, scale, drawCentered);
         }
 
-        /*
-         * Returns the draw position of a texture for npcs and projectiles.
-         */
+        /// Returns the draw position of a texture for npcs and projectiles.
         public static Vector2 GetDrawPosition(Vector2 position, Vector2 origin, int width, int height, int texWidth, int texHeight, int framecount, int framecountX, float scale, bool drawCentered = false)
         {
             Vector2 screenPos = new((int)Main.screenPosition.X, (int)Main.screenPosition.Y);
@@ -1670,9 +1730,7 @@ namespace FargowiltasSouls //lets everything access it without using
             return position - screenPos + new Vector2(width / 2, height) - (new Vector2(texWidth / framecountX / 2, texHeight / framecount) * scale) + (origin * scale) + new Vector2(0f, 5f);
         }
 
-        /*
-         * Applies buff coloring and spawns effects based on if the effect is true or false. 
-         */
+        /// Applies buff coloring and spawns effects based on if the effect is true or false. 
         public static Color BuffEffects(Entity codable, Color lightColor, float shadow = 0f, bool effects = true, bool poisoned = false, bool onFire = false, bool onFire2 = false, bool hunter = false, bool noItems = false, bool blind = false, bool bleed = false, bool venom = false, bool midas = false, bool ichor = false, bool onFrostBurn = false, bool burned = false, bool honey = false, bool dripping = false, bool drippingSlime = false, bool loveStruck = false, bool stinky = false)
         {
             float cr = 1f; float cg = 1f; float cb = 1f; float ca = 1f;

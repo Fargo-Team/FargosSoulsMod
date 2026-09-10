@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 if (Vector2.Distance(Main.player[npc.target].Center, npc.Center) < 200)
                     Counter++;
             }
-            if (Counter >= 120)
+            if (Counter >= 120 && Main.rand.NextBool(1000))
             {
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/Navi"), npc.Center);

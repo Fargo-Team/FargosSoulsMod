@@ -1,4 +1,5 @@
 using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -34,11 +35,22 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.Drax, ItemID.PickaxeAxe), ItemID.Drax, ItemID.PickaxeAxe);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyDrax", group);
 
+            //rubblemaker
+            group = new RecipeGroup(() => AnyItem("Rubblemaker"), ItemID.RubblemakerSmall, ItemID.RubblemakerMedium, ItemID.RubblemakerLarge);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyRubblemaker", group);
+
             //dungeon enemies
             group = new RecipeGroup(() => AnyItem("BonesBanner"), ItemID.AngryBonesBanner, ItemID.BlueArmoredBonesBanner, ItemID.HellArmoredBonesBanner, ItemID.RustyArmoredBonesBanner);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyBonesBanner", group);
 
             //cobalt
+            group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltBar, ItemID.PalladiumBar), ItemID.CobaltBar, ItemID.PalladiumBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltBar", group);
+
+            //mythril, this group only exists in 1.4.5 :(
+            group = new RecipeGroup(() => ItemXOrY(ItemID.MythrilBar, ItemID.OrichalcumBar), ItemID.MythrilBar, ItemID.OrichalcumBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyMythrilBar", group);
+
             /*group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltRepeater, ItemID.PalladiumRepeater), ItemID.CobaltRepeater, ItemID.PalladiumRepeater);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltRepeater", group);
 
@@ -307,11 +319,11 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.FrogGear, ItemID.FrogWebbing), ItemID.FrogGear, ItemID.FrogWebbing);
             RecipeGroup.RegisterGroup("FargowiltasSouls:FrogGearOrWebbing", group);
 
-            if (RecipeGroup.recipeGroupIDs.TryGetValue("Wood", out int index))
-            {
-                group = RecipeGroup.recipeGroups[index];
-                group.ValidItems.Add(ModContent.ItemType<Planks>());
-            }
+            group = new RecipeGroup(() => ItemXOrY(ItemID.MiningHelmet, ItemID.UltrabrightHelmet), ItemID.MiningHelmet, ItemID.UltrabrightHelmet);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:MiningOrUltrabrightHelmet", group);
+
+            group = new RecipeGroup(() => ItemXOrY(ModContent.ItemType<PurpleHorseshoeBalloon>(), ItemID.BalloonHorseshoeFart), ModContent.ItemType<PurpleHorseshoeBalloon>(), ItemID.BalloonHorseshoeFart);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:FartOrBounshroomBalloonHorseshoe", group);
         }
 
         public override void AddRecipes()
@@ -335,7 +347,7 @@ namespace FargowiltasSouls.Core.Systems
                             SoulsItemSets.MaterialOfImportantItem[item.type] = [];
                         SoulsItemSets.MaterialOfImportantItem[item.type].Add(recipe.createItem.type);
                     }
-                        
+
                     foreach (var i in recipe.acceptedGroups)
                     {
                         foreach (var itemType in RecipeGroup.recipeGroups[i].ValidItems)

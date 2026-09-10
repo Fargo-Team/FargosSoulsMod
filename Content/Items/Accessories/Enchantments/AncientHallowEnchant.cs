@@ -1,8 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -64,5 +65,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<AncientHallowEnchant>();
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override bool MinionEffect => true;
+
+        public override void PostUpdateEquips(Player player)
+        {
+            player.IncrementCooldownTowards<AncientHallowMinion>(-1, 0);
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("AncientHallowReflect", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientHallowEnchant").Value, new(150, 133, 100),
+                    () => Main.LocalPlayer.GetCooldown<AncientHallowMinion>() / (900f), true, activeFunction: player.HasEffect<AncientHallowMinion>);
+        }
     }
 }

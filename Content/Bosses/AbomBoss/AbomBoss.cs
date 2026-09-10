@@ -1,6 +1,3 @@
-using System;
-using System.IO;
-using System.Linq;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Textures;
@@ -26,6 +23,9 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -78,11 +78,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             ]);
         }
 
-        /*public override bool Autoload(ref string name)
-        {
-            return false;
-        }*/
-
         public override void SetDefaults()
         {
             NPC.width = 120;
@@ -112,7 +107,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
             NPC.damage = (int)(NPC.damage * 0.5f);
-            NPC.lifeMax = (int)(NPC.lifeMax /** 0.5f*/ * balance);
+            NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
@@ -229,7 +224,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (NPC.life == 1 && WorldSavingSystem.MasochistModeReal)
                 {
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
-                    Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
                 }
             }
 
@@ -269,15 +263,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            int trollSpeedUp = WorldSavingSystem.MasochistModeReal ? 2 : 1;
-                            int max = WorldSavingSystem.MasochistModeReal ? 120 : 30;
-                            for (int i = 0; i < max; i++)
+                            for (int i = 0; i < 30; i++)
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center,
-                                    trollSpeedUp * Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * Math.PI) * Main.rand.NextFloat(30f),
-                                    ModContent.ProjectileType<AbomDeathScythe>(),
-                                    FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 10),
-                                    0f, Main.myPlayer);
+                                    Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * Math.PI) * Main.rand.NextFloat(30f),
+                                    ModContent.ProjectileType<AbomDeathScythe>(), 0, 0f, Main.myPlayer);
                             }
 
                             if (!NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
@@ -356,16 +346,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                         }
                         NPC.localAI[3] = 2; //this marks p2
-                        /*
-                        if (WorldSavingSystem.MasochistModeReal)
-                        {
-                            int heal = (int)(NPC.lifeMax / 90 * Main.rand.NextFloat(1f, 1.5f));
-                            NPC.life += heal;
-                            if (NPC.life > NPC.lifeMax)
-                                NPC.life = NPC.lifeMax;
-                            CombatText.NewText(NPC.Hitbox, CombatText.HealLife, heal);
-                        }
-                        */
+
                         if (NPC.ai[1] > 210)
                         {
                             NPC.ai[0]++;
@@ -489,10 +470,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.SafeDirectionTo(player.Center) * 30f, ModContent.ProjectileType<AbomScytheSplit>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0, ai1);
                         }
                     }
-                    /*else if (NPC.ai[1] == 90)
-                    {
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, NPC.SafeDirectionTo(player.Center + player.velocity * 30) * 30f, ModContent.ProjectileType<AbomScythe>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                    }*/
                     break;
 
                 case 1: //flaming scythe spread (shoots out further in p2)
@@ -506,22 +483,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (WorldSavingSystem.MasochistModeReal)
                             max++;
 
-                        /*if (NPC.ai[1] == 50 && NPC.ai[2] != 4 && NPC.localAI[3] > 1)
-                        {
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                for (int i = 0; i < max; i++)
-                                {
-                                    int p = Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowLine>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0, MathHelper.TwoPi / max * (i + 0.5f));
-                                    if (p != Main.maxProjectiles)
-                                    {
-                                        Main.projectile[p].localAI[1] = NPC.whoAmI;
-                                        if (Main.netMode == NetmodeID.Server)
-                                            NetMessage.SendData(MessageID.SyncProjectile, number: p);
-                                    }
-                                }
-                            }
-                        }*/
                         if (--NPC.ai[1] < 0)
                         {
                             if (++NPC.ai[2] > 4)
@@ -687,10 +648,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         p.Position -= NPC.velocity * i;
                         p.Scale.Y *= 2;
                         p.Spawn();
-                        /*int d = Dust.NewDust(NPC.Center - NPC.velocity * Main.rand.NextFloat(), 0, 0, DustID.InfernoFork, 0f, 0f, 0, new Color());
-                        Main.dust[d].scale = 1f + 4f * (1f - NPC.ai[1] / 30f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 0.1f;*/
                     }
 
                     int delay = NPC.localAI[3] <= 1 ? 5 : 5;
@@ -850,18 +807,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             Main.dust[index2].velocity *= 5f;
                         }
                     }
-                    /*if (NPC.ai[1] > 150 && NPC.ai[1] % 4 == 0) //rain down along the exact borders
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Vector2 spawnPos = NPC.Center - Vector2.UnitY * 1100;
-                            for (int i = -1; i <= 1; i += 2)
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Main.rand.NextFloat(300, 450) * Vector2.UnitX * i, Vector2.UnitY * 8f * Main.rand.NextFloat(1f, 4f),
-                                    ModContent.ProjectileType<AbomFrostShard>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            }
-                        }
-                    }*/
                     if (++NPC.ai[1] > 420)
                     {
                         NPC.netUpdate = true;
@@ -1037,12 +982,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         {
                             Vector2 dustVel = NPC.ai[3].ToRotationVector2() * j * 3f;
 
-                            /*for (int i = 0; i < 20; i++)
-                            {
-                                int dust = Dust.NewDust(NPC.Center, 0, 0, DustID.Smoke, dustVel.X, dustVel.Y, 0, default, 3f);
-                                Main.dust[dust].velocity *= 1.4f;
-                            }*/
-
                             Color purpl = new(102f / 255f, 84f / 255f, 150f / 255f);
                             for (int i = 0; i < 20; i++)
                             {
@@ -1081,13 +1020,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 case 10: //prepare deathray rain
                     if (NPC.ai[1] < 90 && !AliveCheck(player))
                         break;
-
-                    /*for (int i = 0; i < 5; i++) //make warning dust
-                    {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, 87, 0f, 0f, 0, default(Color), 1.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 4f;
-                    }*/
 
                     if (NPC.ai[2] == 0 && NPC.ai[3] == 0) //target one side of arena
                     {
@@ -1149,13 +1081,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            /*
-                            if (NPC.ai[1] < 6)
-                            {
-                                Vector2 vel3 = Vector2.UnitY;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center - vel3 * 1200, vel3, ModContent.ProjectileType<AbomFlamePillarMark>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, timeLeft, NPC.whoAmI);
-                            }
-                            */
                             Vector2 vel1 = -Vector2.UnitY.RotatedBy(MathHelper.ToRadians(20) * (Main.rand.NextDouble() - 0.5));
                             //Vector2 vel2 = -Vector2.UnitY.RotatedBy(MathHelper.ToRadians(20) * (Main.rand.NextDouble() - 0.5));
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center - vel1 * 2000, vel1, ModContent.ProjectileType<AbomDeathrayMark>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, timeLeft);
@@ -1363,13 +1288,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (NPC.ai[1] < 90 && !AliveCheck(player))
                             break;
 
-                        /*for (int i = 0; i < 5; i++) //make warning dust
-                        {
-                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, 87, 0f, 0f, 0, default(Color), 1.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 4f;
-                        }*/
-
                         if (NPC.ai[2] == 0 && NPC.ai[3] == 0) //target one side of arena
                         {
                             NPC.netUpdate = true;
@@ -1419,12 +1337,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             NPC.ai[0]++;
                             NPC.ai[1] = 0;
                         }
-                        /*else if (NPC.ai[1] == 180 || (NPC.dontTakeDamage && NPC.ai[1] == 120))
-                        {
-                            SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-                            if (FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.UnitX * NPC.localAI[2], ModContent.ProjectileType<AbomDeathraySmall2>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
-                        }*/
                     }
                     break;
 
@@ -1651,7 +1563,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     if (ritual != null && projectile.Center.Distance(ritual.Center) >= 1400)
                         projectile.Kill();
                 }
-                else if(projectile.Distance(Main.npc[EModeGlobalNPC.abomBoss].Center) >= 2000)
+                else if (projectile.Distance(Main.npc[EModeGlobalNPC.abomBoss].Center) >= 2000)
                 {
                     projectile.Kill();
                 }
@@ -1665,24 +1577,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            /*for (int i = 0; i < 3; i++)
-            {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= Main.rand.NextVector2Circular(10, 10);
-            }*/
-        }
-
-        //public override bool StrikeNPC(ref double damage, int defense, ref float knockback, int hitDirection, ref bool crit)
-        //{
-        //    if (NPC.localAI[3] > 1 && Main.expertMode)
-        //        modifiers.FinalDamage /= 2;
-
-        //    return true;
-        //}
-
         public override bool CheckDead()
         {
             if (NPC.ai[0] == -4 && NPC.ai[1] >= 180)
@@ -1693,10 +1587,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (NPC.localAI[3] < 2)
             {
                 NPC.localAI[3] = 2;
-                /*if (FargoSoulsUtil.HostCheck && Main.expertMode)
-                {
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
-                }*/
             }
             if (FargoSoulsUtil.HostCheck && NPC.ai[0] > -2)
             {

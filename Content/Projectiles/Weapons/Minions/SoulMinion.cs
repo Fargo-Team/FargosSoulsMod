@@ -1,9 +1,9 @@
-﻿using System;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -126,12 +126,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (Projectile.velocity.Length() > 2f)
                 {
-                    //doesnt mesh well with the sprite and looks weird drawing behind npcs
-                    /*var metaball = ModContent.GetInstance<CoffinMetaball>();
-                    Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 5, Projectile.width / 5);
-                    pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2;
-                    metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * Projectile.velocity * 0.35f, Projectile.width * 0.8f, extraInfo1: -0.04f);*/
-
                     Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 5, Projectile.width / 5), ModContent.DustType<SoulDust>());
                     d.velocity /= 3;
                     d.noGravity = true;

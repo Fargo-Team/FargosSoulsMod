@@ -1,5 +1,7 @@
-﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
+﻿using System;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -8,6 +10,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 {
@@ -24,6 +27,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             {
                 if (npc.damage < 35) //base is 20, has 0.6x difficulty scaling
                     npc.damage = 35; //needs to be a larger buff due to difficulty scaling
+                npc.noTileCollide = true;
             }
         }
 
@@ -63,6 +67,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 Main.spriteBatch.ResetToDefault();
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+        }
+
+        public override void Load()
+        {
+            base.Load();
+            On_NPCUtils.SearchFilters.NonBeeNPCs += DontTargetRoyalSubjects;
+        }
+
+        public static bool DontTargetRoyalSubjects(On_NPCUtils.SearchFilters.orig_NonBeeNPCs orig, NPC self)
+        {
+            if (self.type == ModContent.NPCType<RoyalSubject>())
+                return false;
+            return orig(self);
         }
     }
 }

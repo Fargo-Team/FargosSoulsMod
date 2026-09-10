@@ -74,17 +74,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             player.velocity = Projectile.velocity * .5f;
             player.direction = Projectile.velocity.X > 0 ? 1 : -1;
 
-            /*player.controlLeft = false;
-            player.controlRight = false;
-            player.controlJump = false;
-            player.controlDown = false;*/
             player.controlUseItem = false;
             player.controlUseTile = false;
             player.controlHook = false;
-            //player.controlMount = false;
-
-            //if (player.mount.Active)
-            //player.mount.Dismount(player);
 
             player.immune = true;
             player.immuneTime = Math.Max(player.immuneTime, 2);
@@ -109,13 +101,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.BetsysCurse, LumUtils.SecondsToFrames(20));
+            target.AddBuff(BuffID.BetsysCurse, FargoSoulsUtil.SecondsToFrames(20));
 
             if (Projectile.owner == Main.myPlayer)
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, 0, 0f, Main.myPlayer);
 
-                int reducedCooldown = LumUtils.SecondsToFrames(3.25f);
+                int reducedCooldown = FargoSoulsUtil.SecondsToFrames(3);
                 if (Main.player[Projectile.owner].GetCooldown<SpecialDashEffect>() > reducedCooldown)
                     Main.player[Projectile.owner].SetCooldown<SpecialDashEffect>(reducedCooldown);
 

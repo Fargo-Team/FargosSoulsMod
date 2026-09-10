@@ -54,7 +54,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                         p.Kill();
                     }
                 }
-            };
+            }
+            ;
 
             if (suck > 0)
                 suck--;

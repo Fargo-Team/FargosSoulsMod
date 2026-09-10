@@ -1,13 +1,13 @@
-﻿using System;
-using System.IO;
-using System.Reflection;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.IO;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
         public override void SetDefaults()
         {
             NPC.friendly = false;
-            NPC.lifeMax = 120;
+            NPC.lifeMax = 150;
             NPC.aiStyle = -1;
             NPC.width = 40;
             NPC.height = 40;
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
         }
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            return SpawnCondition.Sky.Chance * 0.1f;
+            return SpawnCondition.Sky.Chance * 0.25f;
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
@@ -84,6 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
         }
         public override void FindFrame(int frameHeight)
         {
+            NPC.frame.Height = 66;
             int frame = NPC.frame.Y / NPC.frame.Height;
             if (NPC.IsABestiaryIconDummy || (Perch == 0 && !NPC.HasValidTarget))
             {
@@ -191,7 +192,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 {
                     opacity = 1.4f * TelegraphTimer / 50f;
                 }
-                    
+
                 TelegraphTimer--;
 
                 spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, Perch == 2 ? 28 : 0), source, drawColor * opacity, NPC.rotation + funnyRot, origin, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
@@ -265,7 +266,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                     if (Perch == 2)
                     {
                         Point tree = new((int)NPC.Center.X / 16, (int)NPC.Center.Y / 16 + 4);
-                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", LumUtils.UniversalBindingFlags);
+                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", FargoSoulsUtil.UniversalBindingFlags);
                         info.Invoke(null, [tree.X, tree.Y]);
                         SoundEngine.PlaySound(SoundID.Grass with { Volume = 0.8f }, NPC.Center);
                     }

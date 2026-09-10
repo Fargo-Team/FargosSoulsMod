@@ -10,8 +10,6 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 {
@@ -38,7 +36,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.defense = WorldSavingSystem.MasochistModeReal ? 9999 : 20;
             NPC.lifeMax = WorldSavingSystem.MasochistModeReal ? 9999 : 800;
             NPC.HitSound = SoundID.NPCHit1;
-            //NPC.DeathSound = SoundID.Grass;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
             NPC.dontCountMe = true;
@@ -47,7 +44,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.chaseable = false;
-
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -76,7 +72,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             return base.CanBeHitByProjectile(projectile);
         }
-
+        public float rotater;
         public override void AI()
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
@@ -109,41 +105,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             NPC.target = plantera.target;
 
-            /*if (NPC.HasPlayerTarget && Main.player[NPC.target].active)
-            {
-                if (++NPC.localAI[2] > 300) //projectile timer
-                {
-                    NPC.localAI[2] = 0;
-                    NPC.netUpdate = true;
-                    if (NPC.ai[1] == 130 && plantera.life > plantera.lifeMax / 2)
-                    {
-                        SoundEngine.PlaySound(SoundID.Grass, NPC.position);
-                        if (Main.netMode != -1)
-                        {
-                            for (int i = -2; i <= 2; i++)
-                            {
-                                Vector2 target = plantera.Center + (Main.player[NPC.target].Center - plantera.Center).RotatedBy(MathHelper.ToRadians(80 / 2) * i);
-                                Projectile.NewProjectile(NPC.Center, 18f * NPC.SafeDirectionTo(target), ModContent.ProjectileType<CrystalLeafShot>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            }
-                        }
-                        for (int index1 = 0; index1 < 30; ++index1)
-                        {
-                            int index2 = Dust.NewDust(NPC.position, NPC.width, NPC.height, 157, 0f, 0f, 0, new Color(), 2f);
-                            Main.dust[index2].noGravity = true;
-                            Main.dust[index2].velocity *= 5f;
-                        }
-                    }
-                }
-            }*/
-
             if (recolor)
                 Lighting.AddLight(NPC.Center, 25f / 255, 47f / 255, 64f / 255);
             else
                 Lighting.AddLight(NPC.Center, 0.1f, 0.4f, 0.2f);
 
             NPC.scale = (Main.mouseTextColor / 200f - 0.35f) * 0.2f + 0.95f;
-            //NPC.life = NPC.lifeMax;
-
             NPC.position = plantera.Center + new Vector2(NPC.ai[1], 0f).RotatedBy(NPC.ai[3]);
             NPC.position.X -= NPC.width / 2;
             NPC.position.Y -= NPC.height / 2;
@@ -173,7 +140,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     NPC.localAI[0] = 90;
 
                 float rotation = NPC.ai[1] == 130f ? 0.03f : -0.015f;
-                NPC.ai[3] += rotation * modifier;
+                NPC.ai[3] += NPC.ai[2] * rotation * modifier;
                 if (NPC.ai[3] > (float)Math.PI)
                 {
                     NPC.ai[3] -= 2f * (float)Math.PI;
@@ -183,17 +150,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
                 if (NPC.ai[1] > 130)
                 {
-                    /*if (plantera.GetGlobalNPC<Plantera>().TentacleTimer < 0)
-                    {
-                        NPC.localAI[0] -= 2;
-                        if (NPC.localAI[0] < 0)
-                            NPC.localAI[0] = 0;
-                    }*/
-
-                    NPC.ai[2] += 2 * (float)Math.PI / 360 * modifier;
-                    if (NPC.ai[2] > (float)Math.PI)
-                        NPC.ai[2] -= 2 * (float)Math.PI;
-                    NPC.ai[1] += (float)Math.Sin(NPC.ai[2]) * 7 * modifier;
+                    rotater += 2 * (float)Math.PI / 360 * modifier;
+                    if (rotater > (float)Math.PI)
+                        rotater -= 2 * (float)Math.PI;
+                    NPC.ai[1] += (float)Math.Sin(rotater) * 7 * modifier;
                     NPC.scale *= 1.5f;
                 }
             }
@@ -274,8 +234,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             color26 = NPC.GetAlpha(color26);
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            //Main.EntitySpriteDraw(texture2D13, NPC.Center - Main.screenPosition + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
 
             color26 *= 0.75f;
 

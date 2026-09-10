@@ -134,46 +134,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             if (BiteTimer > 0)
                 BiteTimer--;
 
-            //sand balls
-            /*if (AttackTimer > 0)
-            {
-                if (AttackTimer == 75)
-                {
-                    SoundEngine.PlaySound(SoundID.Item5, npc.position);
-                }
-
-                AttackTimer--;
-            }
-
-            if (AttackTimer <= 0)
-            {
-                float num265 = 12f;
-                Vector2 pos = new(npc.position.X + (float)npc.width * 0.5f, npc.position.Y + (float)npc.height * 0.5f);
-                float velocityX = Main.player[npc.target].position.X + (float)(Main.player[npc.target].width / 2) - pos.X;
-                float velocityY = Main.player[npc.target].position.Y - pos.Y;
-                float num268 = (float)Math.Sqrt((double)(velocityX * velocityX + velocityY * velocityY));
-                num268 = num265 / num268;
-                velocityX *= num268 * 1.5f;
-                velocityY *= num268 * 1.5f;
-
-                if (FargoSoulsUtil.HostCheck && Main.player[npc.target].Center.Y <= npc.Center.Y && Collision.CanHit(npc.position, npc.width, npc.height, Main.player[npc.target].position, Main.player[npc.target].width, Main.player[npc.target].height))
-                {
-                    int num269 = 10;
-                    int num270 = 31;
-                    int proj = Projectile.NewProjectile(npc.GetSource_FromThis(), pos.X, pos.Y, velocityX, velocityY, num270, num269, 0f, Main.myPlayer, 0f, 0);
-                    if (proj != Main.maxProjectiles)
-                    {
-                        Main.projectile[proj].ai[0] = 2f;
-                        Main.projectile[proj].timeLeft = 300;
-                        Main.projectile[proj].friendly = false;
-                        NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, proj);
-                    }
-                    npc.netUpdate = true;
-
-                    AttackTimer = 75;
-                }
-            }*/
-
             //never fire sand balls from vanilla
             npc.ai[0] = 10;
         }
@@ -189,7 +149,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             if (BittenPlayer == -1 && BiteTimer == 0)
             {
                 target.longInvince = true;
-                //modifiers.FinalDamage *= 0.25f;
             }
         }
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

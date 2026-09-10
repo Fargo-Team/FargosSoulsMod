@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Beetle");
             Main.projFrames[Projectile.type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;

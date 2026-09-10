@@ -17,8 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Nature");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "自然英灵");
             Main.npcFrameCount[NPC.type] = 4;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
@@ -39,7 +37,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.height = 80;
             NPC.damage = 110;
             NPC.defense = 100;
-            NPC.lifeMax = 200000;
+            NPC.lifeMax = 400000;
             NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;
@@ -123,22 +121,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     break;
 
                 case -2: //molten
-                    /*if (++NPC.ai[2] > 60)
-                    {
-                        NPC.ai[2] = 0;
-
-                        SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            const int max = 12;
-                            for (int i = 0; i < max; i++)
-                            {
-                                Vector2 speed = 20f * NPC.SafeDirectionTo(player.Center).RotatedBy(2 * Math.PI / max * i);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<NatureFireball>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            }
-                        }
-                    }*/
                     if (NPC.localAI[0] == 0)
                     {
                         if (FargoSoulsUtil.HostCheck)
@@ -151,21 +133,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     {
                         targetPos = player.Center;
                         Movement(targetPos, 0.10f, 24f);
-
-                        /*
-                        for (int i = 0; i < 20; i++) //warning ring
-                        {
-                            Vector2 offset = new();
-                            double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                            offset.X += (float)(Math.Sin(angle) * 400);
-                            offset.Y += (float)(Math.Cos(angle) * 400);
-                            Dust dust = Main.dust[Dust.NewDust(NPC.Center + offset - new Vector2(4, 4), 0, 0, DustID.Torch, 0, 0, 100, Color.White, 2f)];
-                            dust.velocity = NPC.velocity;
-                            if (Main.rand.NextBool(3))
-                                dust.velocity += Vector2.Normalize(offset) * -5f;
-                            dust.noGravity = true;
-                        }
-                        */
                     }
                     else if (NPC.localAI[0] == 240) //explode into attacks
                     {
@@ -207,12 +174,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            /*Vector2 dir = Main.player[NPC.target].Center - NPC.Center;
-                            float ai1New = Main.rand.Next(100);
-                            Vector2 vel = Vector2.Normalize(dir.RotatedByRandom(Math.PI / 4)) * 6f;
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, vel, ProjectileID.CultistBossLightningOrbArc,
-                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer, dir.ToRotation(), ai1New);*/
-
                             Vector2 speed = player.Center - NPC.Center;
                             speed.Y -= 300;
                             speed /= 40;
@@ -253,7 +214,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         if (++NPC.ai[2] > 6)
                         {
                             NPC.ai[2] = 0;
-                            //NPC.localAI[1] = NPC.localAI[1] == 1 ? -1 : 1;
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 const int max = 6;
@@ -442,15 +402,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 NPC.velocity.Y = cap * Math.Sign(NPC.velocity.Y);
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            /*if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Frostburn, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-            }*/
-        }
-
         public override void HitEffect(NPC.HitInfo hit)
         {
             if (NPC.life <= 0)
@@ -499,11 +450,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         }
         public override void FindFrame(int frameHeight)
         {
-            /*int frameModifier = (int)NPC.ai[3];
-            if (frameModifier > 0)
-                frameModifier--;
-            frameModifier += 3;*/
-
             NPC.frame.Y = 0;
             if (!NPC.HasValidTarget)
                 NPC.frame.Y = frameHeight * 3;

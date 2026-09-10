@@ -8,10 +8,8 @@ float strength;
 
 float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
 {    
-    float4 layer = tex2D(layerTexture, (uv - 0.5) / zoom + 0.5);
-    float noise = tex2D(noiseTexture, uv) * layer.g;
-    
-    float4 color = tex2D(baseTexture, uv - noise * strength);
+    float layer = tex2D(layerTexture, uv);
+    float4 color = tex2D(baseTexture, uv - layer * strength);
     return color;
 }
 

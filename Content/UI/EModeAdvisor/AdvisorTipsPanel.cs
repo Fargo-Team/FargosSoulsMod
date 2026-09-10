@@ -85,17 +85,17 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             if (pokeTimer == 0)
                 Refresh();
 
-            if (timer <= timerMax)
+            if (timer <= timerMax + 1)
             {
                 if (timer % 5 == 0)
                     SoundEngine.PlaySound(SoundID.MenuTick);
                 int len = Math.Min((int)(timer), tipText.Length);
                 text.SetText(tipText.Substring(0, len));
-                text.SetProgress(1f);
+                text.SetProgress(0f);
             }
             if (timer == timerMax && pokeTimer < 0)
                 SoundEngine.PlaySound(SoundID.MenuClose);
-            timer++;
+            timer += 2;
 
             base.Update(gameTime);
         }

@@ -16,20 +16,17 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
-using Color = Microsoft.Xna.Framework.Color;
-using OpCodes = Mono.Cecil.Cil.OpCodes;
-using Point = Microsoft.Xna.Framework.Point;
 using Point16 = Terraria.DataStructures.Point16;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
-    {
+    {   
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static Dictionary<Point16, bool> ShadowChests = new(0);
         public bool PostShadowMasterWorld = false;
+        internal static bool downedShadowMimic;
+        public static bool DownedShadowMimic { get => downedShadowMimic; set => downedShadowMimic = value; }
         public override void PostWorldGen()
         {
             for (int i = 0; i < Main.maxChests; i++)
@@ -51,9 +48,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             }
             PostShadowMasterWorld = true;
         }
-        public override void PostWorldLoad()
+        // Don't remove this
+        /*public override void PostWorldLoad()
         {
-            /*if (PreShadowMasterWorld) // Find a way to check naturally placed chests first
+            if (PreShadowMasterWorld) // Find a way to check naturally placed chests first
             {
                 for (int i = 0; i < Main.maxChests; i++)
                 {
@@ -69,8 +67,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     }
                 }
                 PreShadowMasterWorld = false;
-            }*/
-        }
+            }
+        }*/
         public const string TagString = "FargowiltasSouls_LockedShadowChestSystem_ShadowChests";
         public override void SaveWorldData(TagCompound tag)
         {
@@ -79,8 +77,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 keys.Add(pair.Key);
             }
-            tag.Add(TagString + "_Keys", keys);
-            tag.Add("PostShadowMasterWorld", PostShadowMasterWorld);
+            if (keys.Count != 0)
+                tag.Add(TagString + "_Keys", keys);
+            if (PostShadowMasterWorld)
+                tag.Add("PostShadowMasterWorld", PostShadowMasterWorld);
+
+            if (DownedShadowMimic)
+                tag.Add("DownedShadowMimic", DownedShadowMimic);
         }
         public override void LoadWorldData(TagCompound tag)
         {
@@ -93,16 +96,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
             }
             PostShadowMasterWorld = tag.Get<bool>("PostShadowMasterWorld");
-            // Clear beta worlds' unused save data regarding the Values, then remove this sometime later
-            if (tag.ContainsKey(TagString + "_Values"))
-            {
-                tag.Remove(TagString + "_Values");
-            }
+            DownedShadowMimic = tag.Get<bool>("DownedShadowMimic");
         }
         public override void ClearWorld()
         {
             ShadowChests = new(0);
             PostShadowMasterWorld = false;
+            DownedShadowMimic = false;
+        }
+        public override void NetSend(BinaryWriter writer)
+        {
+            writer.Write(DownedShadowMimic);
+        }
+        public override void NetReceive(BinaryReader reader)
+        {
+            DownedShadowMimic = reader.ReadBoolean();
         }
     }
     public class ShadowChestSyncPlayer : ModPlayer
@@ -162,6 +170,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 if (AppliesToTile(X, Y, out bool hide))
                 {
+                    if (LockedShadowChestSystem.downedShadowMimic && !Main.rand.NextBool(2))
+                    {
+                        RemoveChest(X, Y);
+                        if (Main.netMode == NetmodeID.MultiplayerClient)
+                        {
+                            ModPacket removeChest = FargowiltasSouls.Instance.GetPacket();
+                            removeChest.Write((byte)FargowiltasSouls.PacketID.RequestShadowChestRemoval);
+                            removeChest.Write(X);
+                            removeChest.Write(Y);
+                            removeChest.Write(false);
+                            removeChest.Send();
+                        }
+                        return value;
+                    }
+
                     if (WorldSavingSystem.EternityMode)
                     {
                         ChestVisibility(X, Y, hide: true);
@@ -598,7 +621,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     {
                         if (AttackTimer > -60)
                         {
-                            npc.frame.Y = frameHeight * (13 + (int)(4f * LumUtils.InverseLerp(0, -60, AttackTimer)));
+                            npc.frame.Y = frameHeight * (13 + (int)(4f * Utils.GetLerpValue(0, -60, AttackTimer, true)));
                         }
                         else
                         {
@@ -606,25 +629,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                     }
                 }
-                /*if (CurrentAttack == -2)
-                {
-                    npc.frameCounter = 0;
-                    if (CurrentAttackDuration > 0)
-                    {
-                        npc.frame.Y = frameHeight * 17;
-                    }
-                    else
-                    {
-                        npc.frame.Y = frameHeight * 12;
-                    }
-                }*/
                 if (CurrentAttack == ItemID.FlowerofFire)
                 {
                     npc.frameCounter = 0;
                     int duration = GetAttackDuration();
                     if (CurrentAttackDuration >= duration - 30)
                     {
-                        npc.frame.Y = frameHeight * (13 + (int)(4f * LumUtils.InverseLerp(0, 30, duration - CurrentAttackDuration)));
+                        npc.frame.Y = frameHeight * (13 + (int)(4f * Utils.GetLerpValue(0, 30, duration - CurrentAttackDuration)));
                     }
                     else
                     {
@@ -635,6 +646,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         #endregion Drawing
         #region SafePreAI
+        public override void OnFirstTick(NPC npc)
+        {
+            
+        }
         public override bool SafePreAI(NPC npc)
         {
             // Optimization for global tile
@@ -752,6 +767,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         #endregion SafePreAI
         #region Attacks
+        // Don't remove this
         /*public void GroundPound(NPC npc, Player target)
         {
             AttackTimer += (int)Math.Clamp(AttackTimer + AttackCooldown / 30, 1, AttackCooldown);
@@ -860,13 +876,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             if (RunEmodeAI)
             {
+                Vector2 randomBox = new(npc.width, npc.height);
                 if (LootChest != -1)
                 {
+                    // Intentionally under loot chest as it is only used for replaced chests
+                    NPC.SetEventFlagCleared(ref LockedShadowChestSystem.downedShadowMimic, -1);
+
                     foreach (KeyValuePair<int, int> pair in LootPool)
                     {
-                        Item.NewItem(npc.GetSource_Death(EModeGlobalItem.FavorablePrefixContext), npc.position, new Vector2(npc.width, npc.height), pair.Key, pair.Value);
+                        Item.NewItem(npc.GetSource_Death(EModeGlobalItem.FavorablePrefixContext), npc.position, randomBox, pair.Key, pair.Value);
                     }
-                    Item.NewItem(npc.GetSource_Death(), npc.position, new Vector2(npc.width, npc.height), ItemID.ShadowChest);
+                    Item.NewItem(npc.GetSource_Death(), npc.position, randomBox, ItemID.ShadowChest);
 
                     Chest chest = Main.chest[LootChest];
                     if (chest != null && Main.tile[chest.x, chest.y].TileType == TileID.Containers && Main.tile[chest.x, chest.y].TileFrameX / 36 == 4)
@@ -897,7 +917,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
                 else if (Main.hardMode)
                 {
-                    Item.NewItem(npc.GetSource_Death(EModeGlobalItem.FavorablePrefixContext), npc.position, new Vector2(npc.width, npc.height), AttackType);
+                    Item.NewItem(npc.GetSource_Death(EModeGlobalItem.FavorablePrefixContext), npc.position, randomBox, AttackType);
                 }
             }
         }
@@ -979,23 +999,30 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 Projectile.velocity.Y = TerminalVelocity;
             }
-            Projectile.rotation += 0.3f * Projectile.velocity.LengthSquared() * Projectile.direction;
+            Projectile.rotation += 0.7f * Projectile.direction;
+            Projectile.localAI[0]++;
+            if (Projectile.localAI[0] >= 3f)
+            {
+                Projectile.localAI[0] = 0;
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+            }
         }
         public override Color? GetAlpha(Color lightColor)
         {
-            return base.GetAlpha(lightColor);
+            return Color.White;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (Projectile.velocity.X == 0f && Math.Abs(oldVelocity.X) > 1f)
+            SoundEngine.PlaySound(SoundID.Item10 with { Volume = 0.3f }, Projectile.Center);
+            if (Projectile.velocity.X == 0f && Math.Abs(oldVelocity.X) > 0.1f)
             {
-                Projectile.velocity.X = oldVelocity.X * -0.75f;
+                Projectile.velocity.X = oldVelocity.X * -0.95f;
             }
-            if (Projectile.velocity.Y == 0f && Math.Abs(oldVelocity.Y) > 1f)
+            if (Projectile.velocity.Y == 0f && Math.Abs(oldVelocity.Y) > 0.1f)
             {
-                Projectile.velocity.Y = oldVelocity.Y * -0.75f;
+                Projectile.velocity.Y = oldVelocity.Y * -0.95f;
             }
-            Projectile.timeLeft -= 3;
+            Projectile.timeLeft = Math.Max(Projectile.timeLeft - 10, 0);
             return false;
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -1004,7 +1031,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public override void OnKill(int timeLeft)
         {
-
+            SoundEngine.PlaySound(SoundID.Item10 with { Volume = 1f }, Projectile.Center);
+            for (int i = 0; i < 10; i++)
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
         }
     }
 }

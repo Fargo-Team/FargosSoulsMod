@@ -2,7 +2,9 @@
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
+using Terraria.ID;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
@@ -12,7 +14,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override BlendState BlendState => BlendState.Additive;
         public override int FrameCount => 4;
 
-        public LightningBoltParticle(Vector2 position, Vector2 velocity, Color color, int lifeTime, Vector2 scale)
+        public LightningBoltParticle(Vector2 position, Vector2 velocity, Color color, int lifeTime, Vector2 scale, float rotation = 0)
         {
             Position = position;
             Velocity = velocity;
@@ -20,6 +22,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Lifetime = lifeTime;
             Scale = scale;
             Opacity = 1;
+            Rotation = rotation;
 
             const int frameLength = 125;
             Frame = new(0, Main.rand.Next(FrameCount) * frameLength, frameLength, frameLength);
@@ -28,11 +31,12 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
         public override void Update()
         {
-            if (Time >= Lifetime - 10)
-                Opacity *= 0.965f;
+            //if (Time >= Lifetime - 10)
+            //    Opacity *= 0.965f;
 
-            Velocity *= 0.965f;
-            Rotation = Velocity.ToRotation();
+            Opacity = MathF.Sin(Time * MathHelper.Pi / Lifetime);
+            Scale = new Vector2(1.5f, 0.25f) * 2f;
+            DrawColor *= 1.025f;
         }
 
         public override void Draw(SpriteBatch spriteBatch)
@@ -40,7 +44,13 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             var bloom = FargoAssets.BloomParticleTexture.Value;
             Vector2 origin = bloom.Size() / 2;
 
-            spriteBatch.Draw(bloom, Position - Main.screenPosition, null, DrawColor * Opacity * 0.65f, Rotation, origin, Scale * 3, SpriteEffects.None, 0);
+            spriteBatch.Draw(bloom, Position - Main.screenPosition, null, DrawColor * Opacity * 0.65f, Rotation, origin, Scale * 2.5f, SpriteEffects.None, 0);
+
+            //var shader = ShaderManager.GetShader("FargowiltasSouls.LightningBoltParticleShader");
+            //shader.SetTexture(FargoAssets.CrustyNoise, 1);
+            //shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+            //shader.TrySetParameter("mainColor", DrawColor.ToVector4());
+
             base.Draw(spriteBatch);
         }
     }

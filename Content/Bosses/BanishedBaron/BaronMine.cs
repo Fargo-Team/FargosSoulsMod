@@ -11,8 +11,6 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -103,13 +101,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Floating)
             {
-                if (++Projectile.localAI[2] < 30)
+                if (++Projectile.localAI[2] < 45)
                 {
                     Projectile.velocity *= 0;
                     Projectile.Opacity = 0;
                     Projectile.scale = 0;
                 }
-                else if (Projectile.localAI[2] > 40)
+                else if (Projectile.localAI[2] > 40 + 15)
                 {
                     Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp((Projectile.localAI[0] - 40) / 30, 0, 1));
                     if (Projectile.Opacity < 1f)
@@ -128,6 +126,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             pos.Y = Math.Min(pos.Y, FargoSoulsUtil.FindGround(pos).Y);
                             pos.Y += Main.rand.Next(-6, 6);
                             Particle p = new Bubble(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
+                            p.Spawn();
+
+                            p = new SmokeCloudParticle(pos, -Vector2.UnitY * 16, Color.WhiteSmoke, 60, 0.4f, 1f);
                             p.Spawn();
                         }
                         Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Water, 0, -24, 0, default, 1f);
@@ -203,9 +204,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
             if (!Main.dedServ)
             {
-                for (int j = 0; j < 4; j++)
+                int sparkDuration = 20;
+                float sparkVel = 200f / sparkDuration;
+                int amt = 12;
+                for (int i = 0; i < amt; i++)
                 {
-                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                    Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                    vel /= 1.2f;
+                    Vector2 cloudoffset = Main.rand.NextVector2Circular(200f, 200f);
+                    cloudoffset /= 30;
+                    var p = new SmokeCloudParticle(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
+                    p.Spawn();
                 }
                 for (int i = 1; i <= 3; i++)
                 {

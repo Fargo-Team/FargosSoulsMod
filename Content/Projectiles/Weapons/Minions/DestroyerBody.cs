@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     {
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 10f * Projectile.SafeDirectionTo(Main.npc[selectedTarget].Center),
                             ProjectileID.MiniRetinaLaser, Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: 1f);
-                        SoundEngine.PlaySound(SoundID.Item12 with { MaxInstances = 4, Volume = 0.6f}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item12 with { MaxInstances = 4, Volume = 0.6f }, Projectile.Center);
                     }
                 }
             }

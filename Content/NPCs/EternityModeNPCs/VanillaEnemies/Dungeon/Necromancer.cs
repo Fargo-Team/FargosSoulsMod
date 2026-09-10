@@ -1,5 +1,7 @@
+using Fargowiltas;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -51,7 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 tpDust();
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int guys = Main.rand.Next(2, 4);
+                    int guys = WorldSavingSystem.MasochistModeReal ? 2 : 1;
                     for (int i = 0; i < guys; i++)
                     {
                         Vector2 spot = npc.Center;
@@ -120,7 +122,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
         public int AnimTimer = 0;
         public int Owner = -1;
-        public int immuneTimer = 0;
         public Vector2 start = Vector2.Zero;
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -158,25 +159,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     }
                 }
                 Main.npc[Owner].ai[1] = 40;
-                modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) => hitInfo.Null();
+                modifiers.FinalDamage *= 0.1f;
             }
             base.ModifyHitByAnything(npc, player, ref modifiers);
-        }
-        public override void SafeModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
-        {
-            if (Owner >= 0 && projectile.penetrate >= 0)
-            {
-                immuneTimer = 30;
-                projectile.penetrate += 1;
-            }
-        }
-        public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
-        {
-            if (Owner >= 0)
-            {
-                return immuneTimer == 0 ? base.CanBeHitByProjectile(npc, projectile) : false;
-            }
-            return base.CanBeHitByProjectile(npc, projectile);
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
@@ -204,11 +189,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (AnimTimer < 60 + 1)
             {
                 AnimTimer++;
-            }
-
-            if (immuneTimer > 0)
-            {
-                immuneTimer--;
             }
             npc.behindTiles = false;
             if (AnimTimer < 30)

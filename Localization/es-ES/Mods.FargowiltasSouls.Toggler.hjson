@@ -1,9 +1,9 @@
-// Disable: Disable
-// Enable: Enable
-// DisableAllAttackEffects: "{0} All Extra Attack Effects"
-// DisableAllMinionEffects: "{0} All Minion Effects"
-// DisableAllExtraJumpEffects: Wings {0} All Extra Jumps
-// MinionsDeactivatedEffect: "{0} All Minion Effects for Damage"
+// Disable: Off
+// Enable: On
+// DisableAllAttackEffects: Disable All Extra Attack Effects: {0}
+// DisableAllMinionEffects: Disable All Minion Effects: {0}
+// DisableAllExtraJumpEffects: Wings Disable All Extra Jumps: {0}
+// MinionsDeactivatedEffect: Disable All Minion Effects for Damage: {0}
 // OpenTabs: Open All Tabs
 // CloseTabs: Close All Tabs
 // DisabledByToggle: Disabled by toggle settings
@@ -88,7 +88,7 @@
 // ShadowForceDashEffect: Shadow Dash
 // SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 // FossilBones: Fossil Bones On Hit
-// HallowEffect: Hallowed Healing Potions
+// HallowEffect: Hallowed Potion Repel
 // AncientHallowMinion: Ancient Hallowed Blade
 // SpectreOnHitEffect: Spirits On Hit
 // ForbiddenEffect: Forbidden Storm
@@ -137,6 +137,7 @@
 // RemoteControlDR: Supercharge When Hit
 // ProbeMinionEffect: Probes Minion
 // RemoteLightningEffect: Lightning Strike
+// InstallLightningEffect: Lightning Infuse
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 // RottingHeartEaters: Tiny Eaters
 // GuttedHeartEffect: Creeper Shield
@@ -160,10 +161,8 @@
 // MeleeSpeedEffect: Melee Speed
 // UniverseSpeedEffect: Universe Attack Speed
 // WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-// MiningHunt: Mining Hunter Buff
-// MiningDanger: Mining Dangersense Buff
-// MiningSpelunk: Mining Spelunker Buff
-// MiningShine: Mining Shine Buff
+// MiningSpelunk: Mining Light and Spelunker
+// MiningArea: Prospector Mining Area
 // BuilderEffect: Builder Mode
 // ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 // FleshKnuckleEffect: Flesh Knuckles Aggro

@@ -93,6 +93,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public static int NinjaDecrementMaxCD = 20;
 
         public Item PlatinumEffect;
+        public bool PlatinumVisual;
         public float MythrilTimer;
         public int MythrilDelay;
         public int MythrilSoundCooldown;
@@ -109,9 +110,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SnowEnchantBuildup;
         public int SnowDelay;
         public bool GoldEnchMoveCoins;
-        public bool GoldShell;
-        private int goldHP;
-        public float HallowHealTotal;
         public int HuntressStage;
         public int HuntressMissCD;
         public double AdamantiteSpread;
@@ -157,6 +155,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MoltenAmplified;
 
         public int HallowRepelTime;
+        public int TempHealthToGrant;
+        public int TempHealth;
         public float TurtleShellHP = TurtleEffect.TurtleShellMaxHP;
         public bool TurtleShellBroken;
         public bool ShellHide;
@@ -169,6 +169,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MiningImmunity;
 
         public bool AnglerEnchant;
+        public bool CaptainEnchant;
 
         public HashSet<int> ForceEffects = [];
 
@@ -201,7 +202,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool VoidSoul;
         public bool Eternity;
-        public float TinEternityDamage;
 
         public int MinionSlotsNonstack;
         public int SentrySlotsNonstack;
@@ -220,11 +220,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SupremeDeathbringerFairy;
 
         public int IsDashingTimer;
+        public float DashSpinRotation;
         public bool DeerSinewNerf;
 
         // pure heart
         public Item RottingHeartItem;
-        public int GuttedHeartCD = 60; //should prevent spawning despite disabled toggle when loading into world
         public bool PungentEyeballMinion;
         public bool PungentEyeball;
         public Item GelicWingsItem;
@@ -232,9 +232,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         //lithospheric lantern
         public bool LanternGuarding;
-        public int RunicRitualManaGoal;
-        public int RunicRitualManaStored;
-        public int RunicRitualTime;
         public bool CrystalSkullMinion;
         public bool CrystalSkull;
         public bool SecurityWallet;
@@ -243,6 +240,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool FusedLensCursed;
         public bool FusedLensIchor;
         public bool DubiousCircuitry;
+        public bool DubiousCircuitryBuffer;
         public bool Supercharged;
         public bool TwinsInstall;
         public bool Probes;
@@ -354,9 +352,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ReverseManaFlow;
         public bool CurseoftheMoon;
         public bool OceanicMaul;
-        public int MaxLifeReduction;
-        public int CurrentLifeReduction;
-        public int LifeReductionUpdateTimer;
         public bool Midas;
         public bool HadMutantPresence;
         public bool MutantPresence;
@@ -386,7 +381,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         #region expert accessories
         public bool UniverseCore;
-        public Item SquirrelCharm;
         public bool OxygenTank;
         #endregion
 
@@ -414,7 +408,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
+        public bool XolrDashActive;
+
+        public int xolrDashDelay;
+
         public int WeaponUseTimer;
+
+        public int WoodlandCharmMode;
         #endregion
 
     }

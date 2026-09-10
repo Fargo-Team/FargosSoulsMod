@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override void Update()
         {
             Scale = Vector2.Lerp(Vector2.Zero, Vector2.One * MaxSize, LifetimeRatio);
-            Opacity = MathF.Sin(Time * MathHelper.Pi / Lifetime) * 1.25f;
+            Opacity = MathF.Sin(Time * MathHelper.Pi / Lifetime) * 0.6f;
 
             if (Scale.X >= MaxSize)
             {
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             graphicDevice.SetRenderTarget(RenderTarget);
             graphicDevice.Clear(Color.Transparent);
 
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.ZoomMatrix);
 
             foreach (var particle in shockwaveInstance.Particles)
             {
@@ -92,15 +92,15 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.ShockwaveDistort");
             filter.TrySetParameter("zoom", Main.GameViewMatrix.Zoom);
             filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            filter.TrySetParameter("strength", 3f);
+            filter.TrySetParameter("strength", 1);
             filter.SetTexture(RenderTarget, 1);
             filter.SetTexture(FargoAssets.TurbulentNoise, 2);
             filter.Activate();
 
-            var spriteBatch = Main.spriteBatch;
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-            spriteBatch.Draw(RenderTarget, new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), Color.White);
-            spriteBatch.End();
+            //var spriteBatch = Main.spriteBatch;
+            //spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            //spriteBatch.Draw(RenderTarget, new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), Color.White);
+            //spriteBatch.End();
         }
     }
 }

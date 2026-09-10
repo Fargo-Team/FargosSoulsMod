@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Shadow Hand");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.InsanityShadowHostile];
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = ProjectileID.Sets.TrailCacheLength[ProjectileID.InsanityShadowHostile];
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;

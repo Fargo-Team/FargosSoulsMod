@@ -88,7 +88,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.PygmyNecklace)
             .AddRecipeGroup("FargowiltasSouls:AnySentryAccessory")
             .AddIngredient(ItemID.StormTigerStaff) // Desert Tiger
-            .AddIngredient(ItemID.EmpressBlade) // Terraprisma
             .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();

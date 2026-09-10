@@ -7,10 +7,18 @@ float3 mainColor;
 
 float4 FinalSpark(float2 coords : TEXCOORD0) : COLOR0
 {
+    float change = 0.5;
 	float4 colour = tex2D(uImage0, coords);
 
-	//contrast
-    colour = float4(colour.r + (colour.r - 0.5) * opacity, colour.g + (colour.g - 0.5) * opacity, colour.b + (colour.b - 0.5) * opacity, colour.a);
+    float4 contrast = float4
+	(
+	    (colour.r - change) * opacity + colour.r,
+	    (colour.g - change) * opacity + colour.g,
+	    (colour.b - change) * opacity + colour.b,
+	    colour.a
+	);
+	
+    colour = lerp(colour, contrast, opacity - 0.6);
 
 	//hue shift
 	//float lerp = 1 - uOpacity;

@@ -75,6 +75,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
 
         // This AI code was adapted from vanilla code: Terraria.Projectile.AI_015_Flails() 
+
+        public bool hasPlayedLoop;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -153,15 +155,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             EyeTimer = 0;
                         }
 
-                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
+                        if (!hasPlayedLoop)
                         {
-                            s.Position = Projectile.Center;
-                            s.Volume = Main.gamePaused ? 0 : 0.5f;
-                            if (CurrentAIState != AIState.Spinning || !Projectile.active)
-                                return false;
-                            return true;
+                            hasPlayedLoop = true;
+                            SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame, MaxInstances = 1 }, Projectile.Center, delegate (ActiveSound s)
+                            {
+                                s.Position = Projectile.Center;
+                                s.Volume = 0.5f;
+                                if (CurrentAIState != AIState.Spinning || !Projectile.Alive())
+                                {
+                                    hasPlayedLoop = false;
+                                    return false;
+                                }
+                                return true;
 
-                        });
+                            });
+                        }
 
                         offsetFromPlayer.Y *= 0.8f;
                         if (offsetFromPlayer.Y * player.gravDir > 0f)
@@ -171,8 +180,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Projectile.Center = mountedCenter + offsetFromPlayer * 30f + new Vector2(0, player.gfxOffY);
                         Projectile.velocity = Vector2.Zero;
                         Projectile.localNPCHitCooldown = spinHitCooldown;
-
-
 
                         break;
                     }

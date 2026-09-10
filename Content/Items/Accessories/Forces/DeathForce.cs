@@ -11,10 +11,12 @@ using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -37,6 +39,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<DarkArtistEnchant>(),
                 ModContent.ItemType<NecroEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -95,7 +100,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             scaling = null;
             return ShadowForceTendrilEffect.BaseDamage(Main.LocalPlayer);
         }
+
+        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+        {
+            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
+            return false;
+        }
     }
+
+
     public class ShadowForceEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
@@ -126,12 +139,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (hitInfo.Crit && hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
+            if (hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
             {
-                // stack effect
-                if (modPlayer.AncientShadowCounter >= 4)
-                    modPlayer.AncientShadowCounter++;
-                else modPlayer.AncientShadowCounter = 4;
+                if (modPlayer.AncientShadowCounter < 4)
+                    modPlayer.AncientShadowCounter = 4;
 
                 AshadowProc(player, target);
             }

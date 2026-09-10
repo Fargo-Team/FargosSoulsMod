@@ -162,15 +162,9 @@ namespace FargowiltasSouls.Core.Globals
                         emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ModContent.ItemType<MutantsCreditCard>()));
                         emodeRule.OnSuccess(ItemDropRule.OneFromOptions(1,
                             ItemID.FuzzyCarrot,
-                            ItemID.AnglerHat,
-                            ItemID.AnglerVest,
-                            ItemID.AnglerPants,
                             ItemID.GoldenFishingRod,
                             ItemID.GoldenBugNet,
                             ItemID.FishHook,
-                            ItemID.HighTestFishingLine,
-                            ItemID.AnglerEarring,
-                            ItemID.TackleBox,
                             ItemID.FishermansGuide,
                             ItemID.WeatherRadio,
                             ItemID.Sextant,
@@ -362,11 +356,37 @@ namespace FargowiltasSouls.Core.Globals
                 case var _ when MushroomEnemies.Contains(npc.type):
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.GlowingMushroom, 1, 1, 5));
                     break;
-                case NPCID.PirateShipCannon:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>(), 4));
+                case NPCID.PirateShip:
+                    int[] shipdropstoremove = [ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard, ItemID.Cutlass, ItemID.CoinGun, ItemID.PirateStaff, ItemID.PirateMinecart];
+                    npcLoot.RemoveWhere(rule => rule is CommonDrop drop && shipdropstoremove.Contains(drop.itemId));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.CoinGun, ItemID.PirateStaff));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateMinecart, 4));
+
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.LuckyCoin, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.GoldRing, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.DiscountCard, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.Cutlass, 10));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateStaff, 15));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.CoinGun, 50));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateMinecart, 20));
                     break;
                 case NPCID.PirateCaptain:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 15));
+                    int[] captaindropstoremove = [ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard, ItemID.Cutlass, ItemID.CoinGun, ItemID.PirateStaff];
+                    npcLoot.RemoveWhere(rule => rule is CommonDrop drop && captaindropstoremove.Contains(drop.itemId));
+
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.GoldRing, ItemID.DiscountCard));
+                    
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.LuckyCoin, 500));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.GoldRing, 125));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.DiscountCard, 250));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.Cutlass, 50));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot, ItemDropRule.Common(ItemID.PirateStaff, 250));
+                    FargoSoulsUtil.NotEModeDrop(npcLoot,  ItemDropRule.Common(ItemID.CoinGun, 1000));
+
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 5));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass, ModContent.ItemType<CaptainsHandcannon>(), ModContent.ItemType<PirateCanon>())); //todo add new weapons to drop here
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>()));
                     break;
                 case NPCID.MourningWood:
                     {
@@ -387,6 +407,8 @@ namespace FargowiltasSouls.Core.Globals
                     }
                 case NPCID.RockGolem:
                     {
+                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ModContent.ItemType<Rocksong>(), 4));
+
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.CopperOre, 3, 10, 30));
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.TinOre, 3, 10, 30));
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.IronOre, 4, 8, 25));
@@ -538,7 +560,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.IceGolem:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<FrigidGrasp>(), 3));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.SnowGlobe));
+                    //FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.SnowGlobe));
                     FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
                     break;
 
@@ -674,7 +696,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Golem:
                     {
-
+                        rules.Add(new DropLocalPerClientAndResetsNPCMoneyTo0(ItemID.Picksaw, 1, 1, 1, new FirstKillCondition()));
                     }
                     break;
 

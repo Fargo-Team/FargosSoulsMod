@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -22,7 +23,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Boulder");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         {
             vel = reader.ReadSingle();
         }
-
+        bool bounced = false;
         public override void AI()
         {
             if (!spawned)
@@ -112,6 +112,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
+            if (bounced)
+            {
+                for (int i = 0; i < 6; i++)
+                {
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+                    Vector2 velocity = Main.rand.NextVector2Circular(4, 1);
+                    var p = new SmokeCloudParticle(pos, velocity, Color.WhiteSmoke, 40, 0.25f, 1f);
+                    p.Spawn();
+                }
+
+                Projectile.Kill();
+                return true;
+            }
+            bounced = true;
             if (vel == 0) //use the first bounce block code above, doesn't seem to work otherwise
                 return true;
 

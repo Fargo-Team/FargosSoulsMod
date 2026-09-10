@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 600;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.penetrate = 3;
+            Projectile.penetrate = 5;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 30;
         }
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             }
         }
 
-        public override Color? GetAlpha(Color lightColor) =>  new Color(200, 200, 200, 25);
+        public override Color? GetAlpha(Color lightColor) => new Color(200, 200, 200, 25);
 
         public float WidthFunction(float completionRatio)
         {

@@ -17,15 +17,19 @@ namespace FargowiltasSouls.Content.Items.BossBags
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<BanishedBaron>()));
 
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<BaronMask>(), 7));
-
-            itemLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
-            itemLoot.Add(ItemDropRule.OneFromOptions(3, ItemID.Sextant, ItemID.WeatherRadio, ItemID.FishermansGuide));
-            itemLoot.Add(ItemDropRule.Common(ItemID.FishingBobber, 4, 1, 1));
-            itemLoot.Add(ItemDropRule.Common(ItemID.FishingPotion, 3, 2, 5));
-            itemLoot.Add(ItemDropRule.Common(ItemID.SonarPotion, 2, 2, 5));
-            itemLoot.Add(ItemDropRule.Common(ItemID.CratePotion, 5, 2, 5));
+            itemLoot.Add(ItemDropRule.FewFromOptions(2, 1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
+            itemLoot.Add(ItemDropRule.OneFromOptions(1,
+                ItemID.AnglerHat,
+                ItemID.AnglerVest,
+                ItemID.AnglerPants,
+                ItemID.HighTestFishingLine,
+                ItemID.AnglerEarring,
+                ItemID.TackleBox,
+                ItemID.Sextant,
+                ItemID.WeatherRadio,
+                ItemID.FishermansGuide,
+                ItemID.FishingBobber));
             itemLoot.Add(ItemDropRule.Common(ItemID.GoldenBugNet, 50, 1, 1));
-            itemLoot.Add(ItemDropRule.Common(ItemID.FishHook, 50, 1, 1));
             itemLoot.Add(ItemDropRule.Common(ItemID.GoldenFishingRod, 150, 1, 1));
         }
     }

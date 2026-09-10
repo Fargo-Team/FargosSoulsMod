@@ -1,7 +1,9 @@
 using Fargowiltas;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Consumables;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -156,14 +158,19 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.GetDamage(DamageClass.Generic) *= 0.6f;
             }
 
-            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Wrath) && EmodeItemBalance.HasEmodeChange(Player, ItemID.WrathPotion).Contains("EarlyPotions"))
+            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Wrath) && EmodeItemBalance.HasEmodeChange(Player, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
             {
                 Player.GetDamage(DamageClass.Generic) -= 0.05f;
             }
 
-            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Rage) && EmodeItemBalance.HasEmodeChange(Player, ItemID.RagePotion).Contains("EarlyPotions"))
+            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Rage) && EmodeItemBalance.HasEmodeChange(Player, ItemID.RagePotion).Contains("EarlyPotionsRage"))
             {
                 Player.GetCritChance(DamageClass.Generic) -= 5f;
+            }
+
+            if (!Main.hardMode && Player.HasBuff(BuffID.Ironskin) && EmodeItemBalance.HasEmodeChange(Player, ItemID.IronskinPotion).Contains("Ironskin"))
+            {
+                Player.statDefense -= 4;
             }
         }
 
@@ -172,7 +179,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            float regenReductionTime = LumUtils.SecondsToFrames(5);
+            float regenReductionTime = FargoSoulsUtil.SecondsToFrames(5);
 
             if (Player.lifeRegen > 0 && Player.lifeRegenTime < regenReductionTime)
                 Player.lifeRegen = (int)(Player.lifeRegen * Player.lifeRegenTime / regenReductionTime);
@@ -257,8 +264,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Player.slowFall && Player.TryingToHoverDown && EmodeItemBalance.HasEmodeChange(Player, ItemID.FeatherfallPotion).Contains("FeatherfallPotionNerf"))
             {
-                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.66f)
-                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.66f;
+                bool rain = Player.HasEffect<RainFeatherfallEffect>();
+                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.25f && !rain)
+                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.25f;
             }
 
             base.PreUpdateMovement();

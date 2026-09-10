@@ -59,8 +59,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     {
                         NPC.ai[1] += WorldSavingSystem.EternityMode ? 1.5f : 1f;
 
-                        //HeadAnimationType = 1;
-
                         if (body.dontTakeDamage)
                             NPC.ai[1] += 1f;
 
@@ -91,27 +89,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     if (NPC.ai[1] == 0 && !WorldSavingSystem.MasochistModeReal)
                     {
                         //telegraph
-                        SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup, NPC.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
                         HeadAnimationType = 2;
 
 
                         Vector2 pos = NPC.Center;
                         pos.X += 22 * NPC.direction; //FUCKING LAUGH
                         pos.Y += 22;
-
-                        /*
-                        for (int j = 0; j < 20; j++)
-                        {
-                            int d = Dust.NewDust(pos, 0, 0, DustID.GrassBlades, Scale: 3f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 4f;
-                            Main.dust[d].velocity.X += NPC.direction * Main.rand.NextFloat(6f, 18f);
-                        }
-                        */
                     }
-
-                    if (++NPC.ai[1] % (body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 30 : 45) == 0)
+                    int atkFreq = body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 45 : 45;
+                    if (++NPC.ai[1] % atkFreq == 0)
                     {
+                        int atkC = (int)(NPC.ai[1] / atkFreq);
                         bool doAttack = true;
                         if (!WorldSavingSystem.MasochistModeReal && NPC.localAI[1] == 0)
                         {
@@ -124,20 +113,22 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             Vector2 pos = ShootCenter;
 
                             const float gravity = 0.2f;
-                            float time = 80f;
-                            if (body.dontTakeDamage)
-                                time = 60f;
-                            if (WorldSavingSystem.MasochistModeReal)
-                                time = 45f;
-                            Vector2 distance = Main.player[NPC.target].Center - pos;// + player.velocity * 30f;
+                            float time = 100f;
+                            int mult = WorldSavingSystem.MasochistModeReal ? 110 : 75;
+                            Vector2 distance = Main.player[NPC.target].Center + Vector2.UnitX * NPC.direction * mult * (4 - atkC) - pos;// + player.velocity * 30f;
+                            int minDist = 240;
+                            distance.X = Math.Max(Math.Abs(distance.X), minDist) * Math.Sign(distance.X);
+                            distance *= 1.2f;
                             distance.X /= time;
                             distance.Y = distance.Y / time - 0.5f * gravity * time;
-                            for (int i = 0; i < 10; i++)
+                            for (int i = 1; i < 4; i++)
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon, pos);
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance + Main.rand.NextVector2Square(-0.75f, 0.75f),
+                                    Vector2 rand = Main.rand.NextVector2Square(-0.45f, 0.75f);
+                                    rand.X += NPC.direction * (i - 2) * 0.7f;
+                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance + rand,
                                         ModContent.ProjectileType<TrojanAcorn>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                                 }
                             }
@@ -156,44 +147,54 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 case (int)StateEnum.Squirrels: //squirrel barrage
                     {
                         HeadAnimationType = 4;
-                        if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == 90)
-                        {
-                            NPC arms = (body.ModNPC as TrojanSquirrel).arms;
-                            if (arms != null && arms.ai[0] != 2)
-                            {
-                                arms.ai[0] = 2;
-                                arms.ai[1] = 0;
-                                arms.netUpdate = true;
-                            }
-                        }
 
                         NPC.ai[1]++;
 
-                        int start = 60 + 30;
-                        int end = 240 + 30;
+                        int duration = 60 * 4;
+                        int freq = 80;
                         if (WorldSavingSystem.MasochistModeReal)
                         {
-                            start -= 30 - 30;
-                            end -= 90 - 30;
+                            freq = (int)(freq * 3f / 4);
+                            duration = (int)(duration * 3f / 4);
                         }
 
                         body.velocity.X *= 0.99f;
 
-                        if (NPC.ai[1] % 4 == 0)
+                        if (NPC.ai[1] > freq && NPC.ai[1] % freq < 20)
                         {
-                            ShootSquirrelAt(body.Center + Main.rand.NextVector2Circular(200, 200));
 
-                            if (NPC.ai[1] > start)
+                        }
+                        else
+                        {
+                            if (NPC.frame.X == 138 * 3)
                             {
-                                float ratio = (NPC.ai[1] - start) / (end - start);
-                                Vector2 target = new(NPC.Center.X, Main.player[NPC.target].Center.Y);
-                                target.X += Math.Sign(NPC.direction) * (550f + (WorldSavingSystem.EternityMode ? 1800f : 1200f) * (1f - ratio));
-
-                                ShootSquirrelAt(target);
+                                NPC.frame.Y = 0;
+                                NPC.frameCounter = 0;
                             }
                         }
+                        if (NPC.ai[1] % freq == 0)
+                        {
+                            float safe1 = body.Center.X + NPC.direction * Main.rand.Next(200, 500);
+                            float safe2 = safe1 + NPC.direction * 400;
 
-                        if (NPC.ai[1] > end)
+                            int dist = 24;
+                            int safeSize = 110;
+                            SoundEngine.PlaySound(SoundID.Item61, ShootCenter);
+
+
+                            for (int i = 0; i < 50; i++)
+                            {
+                                Vector2 pos = body.Center + NPC.direction * Vector2.UnitX * dist * i;
+                                if (Math.Abs(pos.X - safe1) < safeSize || Math.Abs(pos.X - safe2) < safeSize)
+                                    continue;
+                                ShootSquirrelAt(pos);
+                            }
+
+
+
+                        }
+
+                        if (NPC.ai[1] > duration)
                         {
                             State = (int)StateEnum.Idle;
                             NPC.ai[1] = 0;
@@ -404,8 +405,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = new Rectangle(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 4, NPC.frame.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
-            //NPC.direction = 1;
-
 
             Color color26 = drawColor;
             color26 = NPC.GetAlpha(color26);
@@ -423,24 +422,24 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public Vector2 ShootCenter => NPC.Center + NPC.direction * Vector2.UnitX * NPC.scale * 30f;
         private void ShootSquirrelAt(Vector2 target)
         {
-            float gravity = 0.6f;
-            const float origTime = 75;
+            float gravity = 0.3f;
+            const float origTime = 100;
             float time = origTime;
             if (body.dontTakeDamage)
-                time -= 15;
+                time -= 10;
             if (WorldSavingSystem.MasochistModeReal)
-                time -= 15;
+                time -= 10;
 
             gravity *= origTime / time;
 
-            Vector2 distance = target - ShootCenter;// + player.velocity * 30f;
-            distance.X += Main.rand.NextFloat(-128, 128);
+            Vector2 distance = target - ShootCenter;
+            distance.X += Main.rand.NextFloat(-40, 40);
             distance.X /= time;
             distance.Y = distance.Y / time - 0.5f * gravity * time;
 
-            distance.X += Math.Min(4f, Math.Abs(NPC.velocity.X)) * Math.Sign(NPC.velocity.X);
+            distance.Y += Main.rand.NextFloat(-1f, 1f) * 0.4f;
 
-            SoundEngine.PlaySound(SoundID.Item1, ShootCenter);
+            distance.X += Math.Min(4f, Math.Abs(NPC.velocity.X)) * Math.Sign(NPC.velocity.X);
 
             if (FargoSoulsUtil.HostCheck)
             {

@@ -10,8 +10,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
@@ -89,13 +87,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
             if (Projectile.localAI[1] >= 0)
             {
-                /*for (int i = 0; i < 4; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Main.rand.NextBool() ? 107 : 157);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.2f;
-                    Main.dust[d].scale = 1.5f;
-                }*/
                 Projectile.rotation += 0.2f * Projectile.localAI[2] * (float)Math.Sin(Projectile.localAI[0] / 60 * MathHelper.Pi + Projectile.localAI[2]);
                 if (++Projectile.localAI[1] > 25)
                 {
@@ -173,17 +164,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                         Main.dust[index2].noGravity = true;
                         Main.dust[index2].velocity *= 5f;
                     }
-
-                    /*const int max = 30; //make some indicator dusts
-                    for (int i = 0; i < max; i++)
-                    {
-                        Vector2 vector6 = Vector2.UnitY * 5f;
-                        vector6 = vector6.RotatedBy((i - (max / 2 - 1)) * 6.28318548f / max) + Projectile.Center;
-                        Vector2 vector7 = vector6 - Projectile.Center;
-                        int d = Dust.NewDust(vector6 + vector7, 0, 0, 107, 0f, 0f, 0, default(Color), 2f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity = vector7;
-                    }*/
                 }
                 else if (Projectile.localAI[0] < -150) //explode
                 {
@@ -216,8 +196,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                                     Main.projectile[p].timeLeft = (int)time;
                             }
                             reverseFrame = true;
-                            //Projectile.frame -= 1;
-                            //Projectile.rotation = Main.rand.Next(360);
                         }
 
 
@@ -227,11 +205,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 }
             }
         }
-
-        /*public override void OnHitPlayer(Player target, int damage, bool crit)
-        {
-            target.AddBuff(ModContent.BuffType<IvyVenom>(), 240);
-        }*/
 
         public override void OnKill(int timeLeft)
         {
@@ -286,8 +259,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 {
                     position += Main.rand.NextVector2Circular(shakeIntensity, shakeIntensity);
                 }
-                //scale = MathHelper.Lerp(Projectile.scale, 1.05f, lerp * 0.6f);
-
             }
             else
                 shakeTimer = 0;

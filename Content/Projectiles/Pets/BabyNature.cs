@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 case (int)StateType.Walk:
                     Projectile.velocity.Y += gravity;
 
-                    int maxIdleTime = Utilities.SecondsToFrames(10);
+                    int maxIdleTime = FargoSoulsUtil.SecondsToFrames(10);
                     if (Idle && Owner.afkCounter > maxIdleTime)
                     {
                         State = (int)StateType.Sleep;

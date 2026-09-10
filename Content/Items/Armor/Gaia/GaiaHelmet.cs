@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                 Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
 
             Texture2D helmetTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Gaia", "GaiaHelmet").Value;
-            
+
 
             DrawData item = new DrawData(helmetTexture, Position, helmetTexture.Frame(), drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, helmetTexture.Frame().Size() / 2f, 1f, drawInfo.playerEffect);
             item.shader = drawInfo.cHead;

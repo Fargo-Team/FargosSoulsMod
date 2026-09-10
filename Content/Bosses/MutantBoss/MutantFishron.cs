@@ -2,7 +2,6 @@ using Fargowiltas;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -25,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Spectral Fishron");
             Main.projFrames[Projectile.type] = 8;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 11;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -78,7 +76,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     int index2 = Dust.NewDust(vector2_1 + vector2_3, 0, 0, DustID.DungeonWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
                     Main.dust[index2].noGravity = true;
                     Main.dust[index2].noLight = true;
-                    //Main.dust[index2].shader = GameShaders.Armor.GetSecondaryShader(41, Main.LocalPlayer);
                     Main.dust[index2].velocity /= 4f;
                     Main.dust[index2].velocity -= Projectile.velocity / 2;
                 }
@@ -138,33 +135,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     else
                         Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, targetPos, Projectile.velocity, 3f, 2f);
                     Projectile.position += Main.player[ai0].velocity / 2f;
-                    /*vel.Y -= 200f;
-                    vel.Normalize();
-                    vel *= 12f;
-                    if (Projectile.velocity.X < vel.X)
-                    {
-                        Projectile.velocity.X += moveSpeed;
-                        if (Projectile.velocity.X < 0 && vel.X > 0)
-                            Projectile.velocity.X += moveSpeed;
-                    }
-                    else if (Projectile.velocity.X > vel.X)
-                    {
-                        Projectile.velocity.X -= moveSpeed;
-                        if (Projectile.velocity.X > 0 && vel.X < 0)
-                            Projectile.velocity.X -= moveSpeed;
-                    }
-                    if (Projectile.velocity.Y < vel.Y)
-                    {
-                        Projectile.velocity.Y += moveSpeed;
-                        if (Projectile.velocity.Y < 0 && vel.Y > 0)
-                            Projectile.velocity.Y += moveSpeed;
-                    }
-                    else if (Projectile.velocity.Y > vel.Y)
-                    {
-                        Projectile.velocity.Y -= moveSpeed;
-                        if (Projectile.velocity.Y > 0 && vel.Y < 0)
-                            Projectile.velocity.Y -= moveSpeed;
-                    }*/
                     if (++Projectile.frameCounter > 5)
                     {
                         Projectile.frameCounter = 0;
@@ -182,33 +152,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
-
-        /*public override void Kill(int timeleft)
-        {
-            SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
-            if (FargoSoulsUtil.HostCheck)
-            {
-                SpawnRazorbladeRing(6, 12f, 1f);
-                SpawnRazorbladeRing(6, 12f, -1f);
-            }
-        }
-
-        private void SpawnRazorbladeRing(int max, float speed, float rotationModifier)
-        {
-            float rotation = 2f * (float)Math.PI / max;
-            Vector2 vel = Projectile.velocity;
-            vel.Normalize();
-            vel *= speed;
-            int type = ModContent.ProjectileType<MutantTyphoon>();
-            for (int i = 0; i < max; i++)
-            {
-                vel = vel.RotatedBy(rotation);
-                int p = Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, vel, type, Projectile.damage, 0f, Main.myPlayer, rotationModifier * Math.Sign(Projectile.velocity.X), speed);
-                if (p != 1000)
-                    Main.projectile[p].timeLeft = 240;
-            }
-            SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
-        }*/
 
         public override bool PreDraw(ref Color lightColor)
         {

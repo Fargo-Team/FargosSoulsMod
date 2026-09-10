@@ -1,5 +1,6 @@
 SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
+CraftingTreeMenu: "[s:FargowiltasSouls/CraftingTreeMenu] Дерево создания"
 
 DeviQuestBoard: {
 	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Доска с заданиями"
@@ -17,6 +18,7 @@ StatSheet: {
 	SummonCritical: Шанс крит. удара: {0}%
 }
 
+// Biomes.SquirrelWorkshop: Squirrel Workshop
 Standard: Обычный режим
 Eternity: Режим Вечность
 Masochist: Режим Мазохиста
@@ -91,6 +93,7 @@ DisplayAll: Показать все
 DisplayEquipped: Показать экипированные
 SearchText: Поиск...
 MainMenu: Fargo's
+BaronMenu: Прилив
 DisabledUnequipped: Отключено: Не экипировано
 ActiveSkills: Активные умения
 AvailableSkills: Доступные умения
@@ -104,6 +107,7 @@ TogglesEternity:
 	'''
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
+SquirrelWorkshopGen: Строим беличье убежище
 
 EModeAdvisor: {
 	Summon: Как призвать

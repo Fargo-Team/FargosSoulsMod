@@ -4,8 +4,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -15,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool FadingOut => Projectile.localAI[2] > 0;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Mine Shrapnel");
             ProjectileID.Sets.TrailCacheLength[Type] = 4;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }

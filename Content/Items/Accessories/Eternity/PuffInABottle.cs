@@ -1,6 +1,9 @@
-using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,19 +46,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             }
         }
 
-        public override float GetDurationMultiplier(Player player)
-        {
-            // Use this hook to set the duration of the extra jump
-            // The XML summary for this hook mentions the values used by the vanilla extra jumps
-            return 0.375f;
-        }
-
-        public override void UpdateHorizontalSpeeds(Player player)
-        {
-            // Use this hook to modify "player.runAcceleration" and "player.maxRunSpeed"
-            // The XML summary for this hook mentions the values used by the vanilla extra jumps
-        }
-
+        public override float GetDurationMultiplier(Player player) => 0.375f;
         public override void OnStarted(Player player, ref bool playSound)
         {
             int offsetY = player.height;
@@ -80,11 +71,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Gore gore = Gore.NewGoreDirect(player.GetSource_FromThis(), position, -player.velocity, Main.rand.Next(11, 14), Scale: 1.25f);
             gore.velocity.X = gore.velocity.X * 0.1f - player.velocity.X * 0.1f;
             gore.velocity.Y = gore.velocity.Y * 0.1f - player.velocity.Y * 0.05f;
-        }
-
-        public override void ShowVisuals(Player player) //once again leaving this if we want it later
-        {
-            // Use this hook to trigger effects that should appear throughout the duration of the extra jump
         }
     }
 }

@@ -17,14 +17,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
     {
         public override string Texture => "Terraria/Images/Projectile_454";
 
-        private const float maxSize = 1200f;
-        private const float minSize = 600f;
+        private const float maxSize = 1000f;
+        private const float minSize = 700f;
 
         public CosmosRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<CosmosChampion>()) { }
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Seal");
             base.SetStaticDefaults();
             Main.projFrames[Projectile.type] = 2;
         }
@@ -77,13 +76,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 if (player.active && !player.dead && !player.ghost && Projectile.Center != player.Center && Projectile.Distance(player.Center) < 3000)
                 {
                     float mult = 0.5f;
-                    mult += 0.5f * LumUtils.InverseLerp(1200, 600, threshold);
+                    mult += 1f * Utils.GetLerpValue(1200, 600, threshold, true);
 
                     // scales 0 to 1 as life goes down
                     float phaseHealthRatioRemaining = 1f - MathHelper.Min(npc.life, npc.lifeMax / 5f) / (npc.lifeMax / 5f);
-                    float dragMultiplier = 1f + 0.5f * phaseHealthRatioRemaining;
-
-                    float dragSpeed = mult * dragMultiplier * Projectile.Distance(player.Center) / 62;
+                    float dragMultiplier = 1f;
+                    float minDist = threshold * 1f;
+                    float dist = Projectile.Distance(player.Center);
+                    float dragSpeed;
+                    if (dist < minDist)
+                        dragSpeed = 0;
+                    else
+                        dragSpeed = mult * dragMultiplier * (dist - minDist) / 8;
                     player.position += Projectile.DirectionFrom(player.Center) * dragSpeed;
                     player.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
                     player.wingTime = 60;
@@ -141,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float mult = 0.25f;
-            mult += 1f * LumUtils.InverseLerp(1200, 600, threshold);
+            mult += 1f * Utils.GetLerpValue(1200, 600, threshold);
             float radius = threshold * mult * 0.3f;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;

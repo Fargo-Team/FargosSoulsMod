@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White});
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
             return false;
         }
 
@@ -57,7 +57,6 @@ namespace FargowiltasSouls.Content.Items.Accessories
         {
             CreateRecipe()
                 .AddIngredient(ItemID.BeetleHusk, 5)
-                //.AddIngredient<Devilstone>(5)
                 .AddIngredient(ItemID.HeroShield)
                 .AddIngredient(ItemID.FrozenTurtleShell)
                 .AddTile(TileID.TinkerersWorkbench)
@@ -65,7 +64,6 @@ namespace FargowiltasSouls.Content.Items.Accessories
 
             CreateRecipe()
                 .AddIngredient(ItemID.BeetleHusk, 5)
-                //.AddIngredient<Devilstone>(5)
                 .AddIngredient(ItemID.FrozenShield)
                 .AddIngredient(ItemID.FleshKnuckles)
                 .AddTile(TileID.TinkerersWorkbench)

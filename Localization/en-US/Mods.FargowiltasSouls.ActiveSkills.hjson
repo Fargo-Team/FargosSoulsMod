@@ -24,7 +24,7 @@ SupremeDashEffect: {
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/QueenStinger] Perform a short skeletal punch dash towards your cursor
-		[i:FargowiltasSouls/NecromanticBrew] Punch deals high knockback and rebounds you on hit
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Punch deals high knockback, causes a slime explosion, and rebounds you on hit
 		[i:FargowiltasSouls/AgitatingLens] Punching an enemy berserks you, temporarily increasing attack speed but making movement uncontrollable
 		'''
 }
@@ -35,7 +35,6 @@ DiveEffect: {
 		'''
 		Activate in the air to fastfall
 		Fastfalling onto ground creates a massive flaming eruption
-		Defaults to Double Tap DOWN if no key is bound to skill slot
 		'''
 }
 
@@ -57,7 +56,6 @@ ParryEffect: {
 		Hold to guard, increasing defense by 20
 		Guard shortly before being hit to parry, nullifying damage taken
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		'''
 	PumpkingCape:
 		'''
@@ -65,14 +63,12 @@ ParryEffect: {
 		Guard shortly before being hit to parry, nullifying damage taken
 		Steals life based on the blocked damage
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		'''
 	SilverDread:
 		'''
 		Hold to guard
 		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		'''
 	// silver + pumpking is just pumpking
 	DreadPumpking:
@@ -81,7 +77,6 @@ ParryEffect: {
 		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
 		Steals life based on the blocked damage
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		'''
 }
 
@@ -92,7 +87,6 @@ DreadShellEffect: {
 		Hold to prepare the shield, decreasing defense by 20
 		Prepare before being hit to cause a massive counterattack, nullifying damage taken
 		Cooldown is increased the more damage is negated
-		Defaults to Right Click if no key is bound to skill slot
 		'''
 }
 
@@ -101,7 +95,7 @@ StardustEffect: {
 	Tooltip:
 		'''
 		Freezes time for 6 seconds
-		While time is frozen, your minions will continue to attack
+		While time is frozen, you and your minions are able to attack
 		90 second cooldown
 		'''
 }
@@ -121,8 +115,8 @@ AgitatingLensInstall: {
 	Tooltip:
 		'''
 		Berserks yourself, increasing attack speed by 35% and increasing movement speed
-		While berserked, greatly reduced defenses and you cannot stop attacking or moving
-		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
+		While berserked, greatly reduced defenses and you cannot stop moving
+		Berserk state lasts for 5 seconds, 10 second cooldown
 		'''
 }
 
@@ -130,8 +124,8 @@ FusedLensInstall: {
 	DisplayName: Infuse
 	Tooltip:
 		'''
-		Inflicts yourself with Cursed Inferno and Ichor
-		Use again to cleanse Cursed Inferno and Ichor
+		You lose 5 defense and slowly take damage over time
+		Use again to cleanse effect
 		'''
 }
 
@@ -140,13 +134,30 @@ RemoteLightningEffect: {
 	Tooltip:
 		'''
 		Rain lightning on the cursor, dealing massive damage to enemies and players
+		Taking damage from your lightning supercharges you for 20 seconds
+		While charged, increased movement and attack speed and you summon 3 probes to fight for you
 		12 second cooldown
+		'''
+}
+
+InstallLightningEffect: {
+	DisplayName: Lightning Infuse
+	Tooltip:
+		'''
+		Rain lightning on the cursor, dealing massive damage to enemies
+		Getting hit by your lightning infuses you for 10 seconds
+		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
+		6 second cooldown
 		'''
 }
 
 FrigidGraspKeyEffect: {
 	DisplayName: Frigid Spell
-	Tooltip: Summons an ice block to your cursor
+	Tooltip:
+		'''
+		Conjures a row of temporary ice blocks in the direction of your cursor
+		20 second cooldown
+		'''
 }
 
 IceShieldEffect: {
@@ -254,4 +265,14 @@ DCUEffect: {
 RunicCandleEffect: {
 	DisplayName: Runic Ritual
 	Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+}
+
+AncientShadowBolt: {
+	DisplayName: Shadow Blast
+	Tooltip:
+		'''
+		Fire a pair of shadow blasts that arc towards your cursor
+		Blasted enemies take 40% more damage from damaging debuffs for 8 seconds
+		12 second cooldown
+		'''
 }

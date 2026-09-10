@@ -50,13 +50,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             {
                 skullTimer = 5;
                 SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot);
-                //float ai = Main.rand.NextFloat((float)Math.PI * 2);
-                /*for (int i = 0; i <= 4; i++)
-                {
-                    int p = Projectile.NewProjectile(position, new Vector2(speedX, speedY).RotatedByRandom(MathHelper.Pi / 18),
-                        ModContent.ProjectileType<DragonFireball>(), damage * 3, knockBack, player.whoAmI);
-                    Main.projectile[p].netUpdate = true;
-                }*/
                 Projectile.NewProjectile(source, position, 2f * velocity,//.RotatedByRandom(MathHelper.Pi / 18),
                     ModContent.ProjectileType<DragonFireball>(), damage, knockback * 6f, player.whoAmI);
             }
@@ -81,7 +74,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient<EnergizerBetsy>()
             .AddIngredient<AbomEnergy>(10)
             .AddTile<CrucibleCosmosSheet>()
-
             .Register();
         }
     }

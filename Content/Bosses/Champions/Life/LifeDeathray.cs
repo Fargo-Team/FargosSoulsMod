@@ -19,8 +19,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Holy Deathray");
         }
 
         public override void AI()

@@ -6,7 +6,6 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
@@ -47,7 +46,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Vector2 offset = new Vector2(-4, 0);
             Vector2 offset2 = new Vector2(0, 10);
             Vector2 gravityacc = new Vector2(0, 0.2f);
-            Projectile hornet = Main.projectile[(int)HornetLocation];
+
+            Projectile hornet = Main.projectile[(int)FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, MathHelper.Clamp(HornetLocation, 0, Main.maxProjectiles - 1), ModContent.ProjectileType<HiveHornet>())];
 
             if (VerletChain == null || VerletChain.Count < ChainLength)
             {
@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     if (BeeTimer == 0)
                     {
                         BeeTimer = 20;
-                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile));
+                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile), Projectile);
                     }
                     if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && p.velocity != Vector2.Zero && speed)
                     {
@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     if (BeeTimer == 0)
                     {
                         BeeTimer = 20;
-                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile));
+                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile), Projectile);
                     }
                     if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && npc.velocity != Vector2.Zero && speed)
                     {
@@ -154,9 +154,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     if (BeeTimer == 0)
                     {
                         BeeTimer = 40;
-                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile));
+                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile), Projectile);
                     }
-                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && player.velocity != Vector2.Zero)
+                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && player.velocity != Vector2.Zero && speed)
                     {
                         if (player.controlDown && player.controlJump)
                         {
@@ -182,7 +182,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
             }
         }
-        public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source)
+        public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source, Projectile projectile)
         {
             for (int i = 0; i < 10; i++)
                 new SmokeCloudParticle(pos + Main.rand.NextVector2Circular(range, range), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 60, 0.5f, 1f).Spawn();
@@ -197,7 +197,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 if (!player.dead && player.Distance(pos) < range)
                 {
-                    if (player.hostile)
+                    if (player.hostile && player != Main.player[projectile.owner])
                         player.AddBuff(ModContent.BuffType<BeeDamageBuff>(), (int)(timer * 60));
                     else
                         player.AddBuff(BuffID.Honey, 60 * 2);
@@ -241,7 +241,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 center = Projectile.Center;
-            Projectile hornet = Main.projectile[(int)HornetLocation];
+            Projectile hornet = Main.projectile[(int)FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, HornetLocation, ModContent.ProjectileType<HiveHornet>())];
             Vector2 offset2 = new Vector2(-4, 0);
             Vector2 offset3 = new Vector2(0, 10);
             if (VerletChain != null)
@@ -254,7 +254,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     float rotation = i == VerletChain.Count - 1 ? VerletChain[i].Position.AngleFrom(VerletChain[i - 1].Position) : VerletChain[i].Position.AngleTo(VerletChain[i + 1].Position);
                     Color light = Lighting.GetColor(position.ToTileCoordinates());
                     Vector2 scale = new(Projectile.scale);
-                    Vector2 offset = Vector2.Zero;
 
                     if (i < 5)
                     {

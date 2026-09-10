@@ -12,13 +12,14 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class HiveHornet : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
-        public ref float HiveLocation => ref Projectile.ai[2];
+        public int HiveLocation;
         public int Variant;
         public override void SetStaticDefaults()
         {
@@ -28,10 +29,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(Variant);
+            writer.Write(HiveLocation);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Variant = reader.ReadInt32();
+            HiveLocation = reader.ReadInt32();
         }
         public override void SetDefaults()
         {
@@ -49,19 +52,30 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             Player player = Main.player[Projectile.owner];
 
+            Projectile hive = Main.projectile[FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, MathHelper.Clamp(HiveLocation, 0, Main.maxProjectiles - 1), ModContent.ProjectileType<HiveSentry>())];
+            if (!hive.active)
+                Projectile.Kill();
+
             Projectile.Animate(2);
             float distance = Vector2.Distance(Main.player[Projectile.owner].Center, Projectile.Center);
             if (distance > 4000)
             {
                 Projectile.Kill();
             }
-
-            if (!Main.projectile[(int)HiveLocation].active)
-                Projectile.Kill();
         }
 
         public override void OnSpawn(IEntitySource source)
         {
+            Vector2 offset = new Vector2(-4, 55);
+
+            if (Main.myPlayer == Projectile.owner)
+            {
+                HiveLocation = Projectile.NewProjectile(source, Main.MouseWorld + offset, Vector2.Zero, ModContent.ProjectileType<HiveSentry>(), 10, 0.25f, Projectile.owner, ai2: Projectile.identity);
+            }
+
+            if (HiveLocation.IsWithinBounds(Main.maxProjectiles))
+                Main.projectile[HiveLocation].originalDamage = 10;
+
             WeightedRandom<int> wr = new(Main.rand.Next());
 
             wr.Add(0, 22);

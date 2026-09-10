@@ -29,6 +29,7 @@ using ReLogic.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -513,6 +514,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void ChooseNextAttack(params int[] args)
         {
+            var atks = args.ToList();
+            if (!FargowiltasSouls.LoadWIP)
+            {
+                atks.Remove(35); // qs
+                atks.Remove(28); // wof
+            }
             float buffer = AttackChoice + 1;
             AttackChoice = 52;
             NPC.ai[1] = 0;
@@ -545,7 +552,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     //if randomizer, start with a random attack, else use the previous state + 1 as starting attempt BUT DO SOMETHING ELSE IF IT'S ALREADY USED
                     if (useRandomizer)
-                        NPC.ai[2] = Main.rand.Next(args);
+                        NPC.ai[2] = Main.rand.Next(atks);
 
                     while (recentAttacks.Count > 0)
                     {
@@ -558,7 +565,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 foundAttackToUse = true;
                                 break;
                             }
-                            NPC.ai[2] = Main.rand.Next(args);
+                            NPC.ai[2] = Main.rand.Next(atks);
                         }
 
                         if (foundAttackToUse)
@@ -2783,6 +2790,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void QueenSlimeRain()
         {
+                
             /*if (NPC.ai[3] == 0)
             {
                 NPC.ai[3] = Main.rand.NextBool().ToDirectionInt(); // Randomly decide the attack's rotation

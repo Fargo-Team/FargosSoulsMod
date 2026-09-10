@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
 
 public class SquirrelWorkshopBiome : ModBiome
 {
+    public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
     public override LocalizedText DisplayName => Language.GetText("Mods.FargowiltasSouls.UI.Biomes.SquirrelWorkshop");
 
     public override string BestiaryIcon => FargoAssets.GetAssetString("UI/BestiaryIcons", "SquirrelWorkshopBestiaryIcon");

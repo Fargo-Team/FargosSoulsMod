@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[0], ModContent.ProjectileType<PungentEyeballMinion>());
+            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[0], ModContent.ProjectileType<LithosphericLanternMinion>());
             if (byIdentity != -1)
             {
                 Projectile.Center = Main.projectile[byIdentity].Center + Vector2.UnitX.RotatedBy(Main.projectile[byIdentity].rotation) * 10f;

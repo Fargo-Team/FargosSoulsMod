@@ -428,9 +428,9 @@ PlanterasChildBuff: {
 	Description: 世纪之花的孩子将会保护你
 }
 
-PungentEyeballBuff: {
-	DisplayName: 尖刻眼球
-	Description: 尖刻眼球将会保护你
+LithosphericLanternBuff: {
+	// DisplayName: Glooming Lantern
+	// Description: The Glooming Lantern will protect you
 }
 
 SaucerMinionBuff: {

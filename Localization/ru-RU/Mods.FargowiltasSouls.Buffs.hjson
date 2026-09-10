@@ -432,9 +432,9 @@ PlanterasChildBuff: {
 	Description: Дитя Плантеры защищает вас
 }
 
-PungentEyeballBuff: {
-	DisplayName: Мрачный фонарь
-	Description: Мрачный фонарь защищает вас
+LithosphericLanternBuff: {
+	// DisplayName: Glooming Lantern
+	// Description: The Glooming Lantern will protect you
 }
 
 SaucerMinionBuff: {

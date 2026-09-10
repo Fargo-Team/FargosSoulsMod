@@ -432,7 +432,7 @@ PlanterasChildBuff: {
 	Description: The child of Plantera will protect you
 }
 
-PungentEyeballBuff: {
+LithosphericLanternBuff: {
 	DisplayName: Glooming Lantern
 	Description: The Glooming Lantern will protect you
 }

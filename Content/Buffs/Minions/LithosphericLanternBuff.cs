@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Minions
 {
-    public class PungentEyeballBuff : ModBuff
+    public class LithosphericLanternBuff : ModBuff
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", Name);
         public override void SetStaticDefaults()
@@ -18,8 +18,8 @@ namespace FargowiltasSouls.Content.Buffs.Minions
         public override void Update(Player player, ref int buffIndex)
         {
             player.FargoSouls().PungentEyeballMinion = true;
-            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<PungentEyeballMinion>()] < 1)
-                Projectile.NewProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<PungentEyeballMinion>(), 0, 0f, player.whoAmI);
+            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<LithosphericLanternMinion>()] < 1)
+                Projectile.NewProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<LithosphericLanternMinion>(), 0, 0f, player.whoAmI);
         }
     }
 }

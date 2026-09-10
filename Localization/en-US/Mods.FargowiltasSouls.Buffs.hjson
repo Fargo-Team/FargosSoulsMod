@@ -777,8 +777,8 @@ GuttedHeartCDBuff: {
 }
 
 BeeDamageBuff: {
-	DisplayName: Bee Damage Buff
-	Description: Mods.FargowiltasSouls.Buffs.BeeDamageBuff.Description
+	DisplayName: Bzzzzzzzz
+	Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
 }
 
 ShadowAmplifyBuff: {
@@ -787,6 +787,6 @@ ShadowAmplifyBuff: {
 }
 
 HiveDamageBuff: {
-	DisplayName: Hive Damage Buff
-	Description: Beeing buzzed by bees
+	DisplayName: Bzzzzzzzz
+	Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
 }

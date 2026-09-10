@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
                     NPC.localAI[0] = 1f;
                     SoundEngine.PlaySound(SoundID.Item1, NPC.Center);
                 }
-                if (NPC.velocity.Y == 0)
+                if (NPC.velocity.Y == 0 || (NPC.velocity.Y > 0 && Collision.WetCollision(NPC.position + NPC.velocity, NPC.width, NPC.height)))
                 {
                     NPC.velocity *= 0;
                     NPC.ai[2] = 1;

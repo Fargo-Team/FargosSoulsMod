@@ -230,18 +230,18 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         #endregion
 
         #region Overrides
-        public override void HitEffect(NPC.HitInfo hit)
+        public override bool SpecialOnKill()
         {
-            if (NPC.life <= 0)
+            if (Main.netMode != NetmodeID.Server)
             {
-
                 for (int i = 1; i <= 4; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
+                    Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
                 }
-
+            }
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
                 for (int i = 0; i < 100; i++)
                 {
                     Vector2 inVel = Main.rand.NextVector2Circular(0.65f, 1f);
@@ -250,10 +250,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     {
                         Main.projectile[p].Opacity = 0.4f;
                     }
-
                 }
             }
-
+            return base.SpecialOnKill();
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

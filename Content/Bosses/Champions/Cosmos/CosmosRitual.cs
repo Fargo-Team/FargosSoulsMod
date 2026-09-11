@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
-
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
@@ -155,20 +155,25 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             Vector4 shaderColor = Color.Cyan.ToVector4();
             shaderColor.W = 1;
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.BlackHoleShader");
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly / 2);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("midColor", shaderColor);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("mults", new Vector2(0.125f, 14));
+
+            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.CreateAutoloadPass();
+
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly / 2;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.midColor = shaderColor;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.mults = new Vector2(0.125f, 14);
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
+
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

@@ -1,6 +1,5 @@
 ﻿sampler diagonalNoise : register(s1);
 
-float colorMult;
 float time;
 float maxOpacity;
 float radius;

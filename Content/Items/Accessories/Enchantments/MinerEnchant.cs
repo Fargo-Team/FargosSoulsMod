@@ -41,10 +41,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 player.FargoSouls().AttackSpeed += pickSpeed;
             }
-            player.nightVision = true;
 
             player.AddEffect<MiningSpelunk>(item);
-
             player.FargoSouls().MiningImmunity = true;
         }
 

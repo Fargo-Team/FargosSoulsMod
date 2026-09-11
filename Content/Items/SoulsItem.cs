@@ -1,10 +1,9 @@
-﻿using Fargowiltas.Content.UI;
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Localization;

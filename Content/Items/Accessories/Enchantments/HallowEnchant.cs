@@ -103,8 +103,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static float HealMultiplier(Player player)
         {
             bool forceEffect = player.ForceEffect<HallowHealMultiplier>();
-            if (player.FargoSouls().Eternity)
-                return 1.25f;
             if (forceEffect)
                 return 1.15f;
             return 1.1f;

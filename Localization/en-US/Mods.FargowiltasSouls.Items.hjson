@@ -1769,13 +1769,17 @@ DimensionSoul: {
 
 EternitySoul: {
 	DisplayName: Soul of Eternity
-	Tooltip: ""
+	Tooltip: 
+		'''
+		+250% damage, +100% critical strike chance, +100% attack speed, +100% projectile velocity, +100% knockback, +999 maximum mana, +20 minion slots, +10 sentry slots
+		x5 max life, +40% damage reduction, massively increases life regeneration, reduces healing potion cooldown by 25%
+		'''
 
 	Extra: {
 		Additional: Additionally grants:
 		// Additional effects are automatically pulled from material tooltips
 		// Tooltips which start the with the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
-		StartsWithFilter: "'"
+		StartsWithFilter: "'|+"
 		// Tooltips which contain the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
 		ContainsFilter: Following effects|Grants toggleable
 		Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity'"

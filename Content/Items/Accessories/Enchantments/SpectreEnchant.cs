@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     }
                 }
 
-                if (player.HasEffectEnchant<SpectreEffect>() && !modPlayer.TerrariaSoul && !modPlayer.Eternity)
+                if (player.HasEffectEnchant<SpectreEffect>() && !modPlayer.TerrariaSoul)
                     player.SetCooldown<SpectreEffect>(FargoSoulsUtil.SecondsToFrames(5));
 
                 string text = Language.GetTextValue($"Mods.{FargowiltasSouls.Instance.Name}.Message.Revived");
@@ -138,19 +138,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), reviveCooldown);
             }
-            ;
 
-            if (modPlayer.Eternity)
-            {
-                Revive(player.statLifeMax2 / 2 > 300 ? player.statLifeMax2 / 2 : 300, 10800);
-                //if (player.HasEffect<SpectreOnHitEffect>())
-                //   XWay(30, player.GetSource_Misc("FossilEnchant"), player.Center, ModContent.ProjectileType<FossilBone>(), 15, spiritDamage, 0, player.whoAmI);
-            }
-            else if (modPlayer.TerrariaSoul)
+            if (modPlayer.TerrariaSoul)
             {
                 Revive(300, 14400);
-                //if (player.HasEffect<SpectreOnHitEffect>())
-                //    XWay(25, player.GetSource_Misc("FossilEnchant"), player.Center, ModContent.ProjectileType<FossilBone>(), 15, spiritDamage, 0, player.whoAmI);
             }
             else
             {

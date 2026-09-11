@@ -654,7 +654,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             if (SandsofTime && !FargoUtils.AnyBossAlive() && Player.respawnTimer > 10)
-                Player.respawnTimer -= Eternity ? 6 : 1;
+                Player.respawnTimer--;
 
             //maso disables respawning during mp boss
             /*if (WorldSavingSystem.MasochistModeReal && FargoUtils.AnyBossAlive())

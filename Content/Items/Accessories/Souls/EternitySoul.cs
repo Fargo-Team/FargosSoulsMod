@@ -111,22 +111,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             MasochistSoul.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
             ModContent.GetInstance<TerrariaSoul>().UpdateVanity(player);
-
-            player.FargoSouls().WoodEnchantDiscount = true;
-
-            //cell phone
-            player.accWatch = 3;
-            player.accDepthMeter = 1;
-            player.accCompass = 1;
-            player.accFishFinder = true;
-            player.accDreamCatcher = true;
-            player.accOreFinder = true;
-            player.accStopwatch = true;
-            player.accCritterGuide = true;
-            player.accJarOfSouls = true;
-            player.accThirdEye = true;
-            player.accCalendar = true;
-            player.accWeatherRadio = true;
         }
 
         public override void UpdateInventory(Player player) => PassiveEffect(player);

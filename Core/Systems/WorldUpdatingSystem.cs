@@ -423,9 +423,9 @@ namespace FargowiltasSouls.Core.Systems
                 bool sandstorm = Sandstorm.Happening;
                 bool blizzard = Main.IsItRaining;
 
-                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
-                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
-                Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
+                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
+                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
+                Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.townNPCs < 3 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
                 Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 
                 if (sandstorm && desertPlayer != null && !DownedTyrantlion)

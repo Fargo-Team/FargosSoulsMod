@@ -437,6 +437,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     LootChest = Chest.FindChest(point.X, point.Y);
                     if (LootChest != -1 && Main.chest[LootChest] is Chest chest)
                     {
+                        WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
                         Item[] items = chest.item;
                         foreach (Item item in items)
                         {

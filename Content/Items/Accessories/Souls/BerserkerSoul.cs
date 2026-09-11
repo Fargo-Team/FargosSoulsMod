@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -15,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.HandsOn, EquipType.HandsOff)]
     public class BerserkerSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

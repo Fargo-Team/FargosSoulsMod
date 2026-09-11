@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Front, EquipType.Back, EquipType.Shield)]
     public class MasochistSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.35f;
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),

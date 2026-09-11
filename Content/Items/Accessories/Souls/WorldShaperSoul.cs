@@ -17,6 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Back, EquipType.HandsOn, EquipType.HandsOff)]
     public class WorldShaperSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.1f;
         public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<DCUEffect>()];
 
         public override void SetStaticDefaults()

@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Shield)]
     public class TerrariaSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.2f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<StardustEffect>(),

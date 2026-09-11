@@ -174,6 +174,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 return false;
             if (StateMachine.CurrentState.Identifier == BehaviorStates.SlamWShockwave && NPC.velocity.Y <= 0)
                 return false;
+            if (StateMachine.CurrentState.Identifier == BehaviorStates.WavyShotSlam && NPC.velocity.Y <= 0)
+                return false;
             return base.CanHitPlayer(target, ref cooldownSlot);
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)

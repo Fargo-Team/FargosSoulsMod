@@ -258,7 +258,7 @@ namespace FargowiltasSouls.Content.Items
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (modPlayer.NoUsingItems > 0)
+            if (modPlayer.NoUsingItems > 0 && item.mountType == -1)
                 return false;
 
             if (PyramidGenSystem.ArenaItemPrevention(item, player))

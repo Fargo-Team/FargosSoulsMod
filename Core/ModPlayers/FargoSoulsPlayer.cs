@@ -1564,6 +1564,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
+                    if (layer == PlayerDrawLayers.MountBack || layer == PlayerDrawLayers.MountFront)
+                        continue;
                     layer.Hide();
                 }
             }

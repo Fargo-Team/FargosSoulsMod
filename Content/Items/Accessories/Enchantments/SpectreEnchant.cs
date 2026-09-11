@@ -153,24 +153,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static void GhostUpdate(Player player)
         {
-            player.immune = true;
-            player.immuneTime = 90;
-            player.hurtCooldowns[0] = 90;
-            player.hurtCooldowns[1] = 90;
+            player.SetImmuneTimeForAllTypes(90);
+            player.immuneNoBlink = true;
             player.stealth = 1;
             player.controlUseItem = false;
             player.controlUseTile = false;
             player.cursed = true;
             player.controlThrow = false;
             player.controlMount = false;
-            player.GrantInfiniteFlight();
+            player.wingsLogic = ArmorIDs.Wing.SpectreWings;
+            player.wingTime = player.wingTimeMax = 90;
 
             player.controlHook = false;
             player.RemoveAllGrapplingHooks();
             player.releaseHook = true;
-            if (player.mount.Active)
-                player.mount.Dismount(player);
-            //fargoPlayer.Stunned = true;
             player.FargoSouls().NoUsingItems = 2;
 
             if (player.ownedProjectileCounts[ModContent.ProjectileType<SpectreGhostProj>()] <= 0)

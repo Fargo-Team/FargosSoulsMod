@@ -31,6 +31,11 @@ namespace FargowiltasSouls.Content.UI.Elements
             if (Instance.Children.Any(b => b is UICooldownBar cdBar && cdBar.Active && cdBar.NameKey == nameKey))
                 return;
 
+            float ratio = fillRatio.Invoke();
+
+            if (ratio <= 0 || !displayAtFull && ratio >= 1 || !activeFunction.Invoke())
+                return;
+
             activeFunction ??= () => true;
 
             float x = ClientConfig.Instance.CooldownBarsX;

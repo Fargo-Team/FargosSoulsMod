@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Daybreak.Common.Rendering;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core.Globals;
@@ -10,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.GameContent.RGB;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
@@ -67,7 +69,8 @@ namespace FargowiltasSouls.Content.Sky
 
         public override float GetCloudAlpha() => MathHelper.Lerp(1, 0, intensity);
         public override Color OnTileColor(Color inColor) => Color.Lerp(inColor, SkyColor, intensity - 0.25f);
-
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronSkyBoltShader.Parameters> BoltShader;
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronSkyShader.Parameters> SkyShader;
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
@@ -151,14 +154,19 @@ namespace FargowiltasSouls.Content.Sky
             var pixel = TextureAssets.MagicPixel.Value;
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
-            var clouds = ShaderManager.GetShader("FargowiltasSouls.BaronSkyShader");
-            clouds.SetTexture(FargoAssets.TurbulentNoise, 1);
-            clouds.TrySetParameter("mainColor", (Color.Lerp(Color.DarkGray, SkyColor, 0.65f)).ToVector4());
-            clouds.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            clouds.TrySetParameter("opacity", intensity);
+            SkyShader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronSkyShader.CreateAutoloadPass();
+
+            SkyShader.Parameters.mainColor = (Color.Lerp(Color.DarkGray, SkyColor, 0.65f)).ToVector4();
+            SkyShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            SkyShader.Parameters.opacity = intensity;
+
+            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, clouds.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SkyShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+
+            SkyShader.Apply();
+
             spriteBatch.Draw(pixel, fullScreen, Color.White);
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
@@ -208,19 +216,22 @@ namespace FargowiltasSouls.Content.Sky
             var texture = FargoAssets.BloomTexture.Value;
             Vector2 origin = texture.Size() / 2;
 
-            var shader = ShaderManager.GetShader("FargowiltasSouls.BaronSkyBoltShader");
-            shader.SetTexture(FargoAssets.CrustyNoise, 1);
+            BoltShader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronSkyBoltShader.CreateAutoloadPass();
 
-            shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("mainColor", Color.Violet.ToVector4() * intensity);
+            BoltShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            BoltShader.Parameters.mainColor = Color.Violet.ToVector4() * intensity;
+
+            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.CrustyNoise.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, BoltShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
 
             foreach (var bolt in Bolts)
             {
-                shader.TrySetParameter("opacity", bolt.Opacity);
-                shader.TrySetParameter("offset", bolt.Offset);
+                BoltShader.Parameters.opacity = bolt.Opacity;
+                BoltShader.Parameters.offset = bolt.Offset;
+
+                BoltShader.Apply();
 
                 spriteBatch.Draw(texture, bolt.Position, null, Color.White, 0, origin, bolt.Scale, SpriteEffects.None, 0);
             }

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Daybreak.Common.Rendering;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core.Systems;
@@ -152,6 +153,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Projectile.hide)
                 behindNPCsAndTiles.Add(index);
         }
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             var spriteBatch = Main.spriteBatch;
@@ -163,19 +165,24 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Rectangle frame = new((int)position.X - tornadoWidth / 2, (int)position.Y, tornadoWidth, Main.screenHeight);
             Color color = Color.White;
 
-            var shader = ShaderManager.GetShader("FargowiltasSouls.BaronTornadoShader");
-            shader.SetTexture(FargoAssets.TurbulentNoise, 1);
-            shader.SetTexture(FargoAssets.WavyNoise, 2, SamplerState.LinearWrap);
+            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.CreateAutoloadPass();
+
+            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
+            spriteBatch.GraphicsDevice.Textures[2] = FargoAssets.WavyNoise.Value;
+            spriteBatch.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
+
             Color mainColor = Color.Lerp(Color.White, BaronSky.SkyColor, 0.5f);
 
-            shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("opacity", Projectile.Opacity);
-            shader.TrySetParameter("mainColor", mainColor);
-            shader.TrySetParameter("widthMul", 0.5f);
-            shader.TrySetParameter("topMul", 1.1f);
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.opacity = Projectile.Opacity;
+            Shader.Parameters.mainColor = mainColor.ToVector4();
+            Shader.Parameters.widthMul = 0.5f;
+            Shader.Parameters.topMul = 1.1f;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
 
             for (int side = -1; side < 2; side ++)
             {

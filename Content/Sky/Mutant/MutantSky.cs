@@ -230,6 +230,9 @@ namespace FargowiltasSouls.Content.Sky.Mutant
         }
 
         #region Static
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.MutantNewBackgroundShader.Parameters> Sky;
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.Aurora.Parameters> Aurora;
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.MutantBackgroundShader.Parameters> MutantBackground;
         public static void DrawMutantSky(bool ui, float opacity, Color? newColor = null, float extraElements = 1, float mutantIntensity = 1, Vector2 positionOffset = default)
         {
             Vector2 centerOffset = Vector2.UnitY * 50;
@@ -263,18 +266,22 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             void DrawSky()
             {
                 var space = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/deepspace");
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.MutantNewBackgroundShader");
 
-                shader.SetTexture(space.Value, 1);
-                shader.TrySetParameter("radius", Main.screenHeight * 1.6f);
-                shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-                shader.TrySetParameter("anchorPoint", screenCenter - Vector2.UnitY * Main.screenHeight * 2);
-                shader.TrySetParameter("screenPosition", Main.screenPosition);
-                shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                shader.TrySetParameter("maxOpacity", opacity * 1 * 0.5f * extraElements * 0.4f);
+                Sky ??= Core.AssetReferences.Assets.Effects.Shaders.MutantNewBackgroundShader.CreateAutoloadPass();
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, transformMatrix);
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Sky.Shader, transformMatrix);
+
+                Sky.Parameters.radius = Main.screenHeight * 1.6f;
+                Sky.Parameters.time = Main.GlobalTimeWrappedHourly;
+                Sky.Parameters.anchorPoint = screenCenter - Vector2.UnitY * Main.screenHeight * 2;
+                Sky.Parameters.screenPosition = Main.screenPosition;
+                Sky.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                Sky.Parameters.maxOpacity = opacity * 1 * 0.5f * extraElements * 0.4f;
+
+                spriteBatch.GraphicsDevice.Textures[1] = space.Value;
+
+                Sky.Apply();
 
                 spriteBatch.Draw(pixel, fullScreen, Color.White);
 
@@ -287,16 +294,22 @@ namespace FargowiltasSouls.Content.Sky.Mutant
                 var texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/Aurora").Value;
                 var mainColor = Color.Lerp(Color.White * 0.65f, Color.Blue, 0.15f).ToVector4();
 
-                var shader = ShaderManager.GetShader("FargowiltasSouls.Aurora");
-                shader.SetTexture(FargoAssets.HarshNoise, 1);
-                shader.SetTexture(texture, 2);
-                shader.SetTexture(FargoAssets.ColorNoiseMap, 3, SamplerState.LinearWrap);
-                shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-                shader.TrySetParameter("opacity", opacity * extraElements * 0.7f);
-                shader.TrySetParameter("mainColor", mainColor);
+                spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.HarshNoise.Value;
+                spriteBatch.GraphicsDevice.Textures[2] = texture;
+                spriteBatch.GraphicsDevice.Textures[3] = FargoAssets.ColorNoiseMap.Value;
+                spriteBatch.GraphicsDevice.SamplerStates[3] = SamplerState.LinearWrap;
+
+                Aurora ??= Core.AssetReferences.Assets.Effects.Shaders.Aurora.CreateAutoloadPass();
+
+                Aurora.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+                Aurora.Parameters.opacity = opacity * extraElements * 0.7f;
+                Aurora.Parameters.mainColor = mainColor;
+
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, transformMatrix);
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, Main.Rasterizer, Aurora.Shader, transformMatrix);
+
+                Aurora.Apply();
 
                 spriteBatch.Draw(pixel, fullScreen, Color.White);
 
@@ -343,16 +356,20 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             {
                 var risingFlame = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/MutantFlame");
 
-                ManagedShader wavyTvShader = ShaderManager.GetShader("FargowiltasSouls.MutantBackgroundShader");
-                wavyTvShader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-                wavyTvShader.TrySetParameter("screenPosition", Main.screenPosition);
-                wavyTvShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                wavyTvShader.TrySetParameter("scrollSpeed", opacity);
-                wavyTvShader.TrySetParameter("opacity", opacity * extraElements * mutantIntensity); /*shaderIntensity * lifeIntensity * extraElementsIntensity*/
-                wavyTvShader.SetTexture(risingFlame, 1);
+                MutantBackground ??= Core.AssetReferences.Assets.Effects.Shaders.MutantBackgroundShader.CreateAutoloadPass();
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, wavyTvShader.WrappedEffect, transformMatrix);
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, MutantBackground.Shader, transformMatrix);
+
+                MutantBackground.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+                MutantBackground.Parameters.screenPosition = Main.screenPosition;
+                MutantBackground.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                MutantBackground.Parameters.scrollSpeed = opacity;
+                MutantBackground.Parameters.opacity = opacity * extraElements * mutantIntensity;
+
+                MutantBackground.Apply();
+
+                spriteBatch.GraphicsDevice.Textures[1] = risingFlame.Value;
 
                 spriteBatch.Draw(pixel, fullScreen, default);
 

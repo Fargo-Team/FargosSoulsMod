@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             HitsLeft--;
             FreezeTime = 4;
 
-            if (target.knockBackResist <= 0f)
+            if (target.knockBackResist <= 0f || hit.Knockback == 0)
                 return;
             Player player = Main.player[Projectile.owner];
             Vector2 velocity = player.DirectionTo(Main.MouseWorld) * 30f * target.knockBackResist;

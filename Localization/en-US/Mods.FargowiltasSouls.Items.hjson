@@ -1769,7 +1769,7 @@ DimensionSoul: {
 
 EternitySoul: {
 	DisplayName: Soul of Eternity
-	Tooltip: 
+	Tooltip:
 		'''
 		+250% damage, +100% critical strike chance, +100% attack speed, +100% projectile velocity, +100% knockback, +999 maximum mana, +20 minion slots, +10 sentry slots
 		x5 max life, +40% damage reduction, massively increases life regeneration, reduces healing potion cooldown by 25%

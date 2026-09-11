@@ -43,6 +43,7 @@ namespace FargowiltasSouls.Core.Systems
         public static int InactiveCursedCoffin = -1;
         public static int ActiveCursedCoffin = -1;
         public static int ShadowMimic = -1;
+        public static int TavernkeepPortal = -1;
 
         public override void PreUpdateNPCs()
         {
@@ -75,6 +76,10 @@ namespace FargowiltasSouls.Core.Systems
             if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
             {
                 EModeGlobalNPC.brainBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(TavernkeepPortal, ModContent.NPCType<TavernkeepPortal>()))
+            {
+                TavernkeepPortal = -1;
             }
             if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee))
             {
@@ -423,9 +428,9 @@ namespace FargowiltasSouls.Core.Systems
                 bool sandstorm = Sandstorm.Happening;
                 bool blizzard = Main.IsItRaining;
 
-                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
-                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
-                Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
+                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
+                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
+                Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.townNPCs < 3 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
                 Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 
                 if (sandstorm && desertPlayer != null && !DownedTyrantlion)
@@ -601,18 +606,15 @@ namespace FargowiltasSouls.Core.Systems
             if (NPC.downedBoss2 && !NPC.savedBartender)
             {
                 Player? surfacePlayer = Main.player.FirstOrDefault(x => x.active && (x.ZoneOverworldHeight || (Main.remixWorld && x.ZoneUnderworldHeight)));
-                if (surfacePlayer != null && !NPC.AnyNPCs(ModContent.NPCType<TavernkeepPortal>()))
+                if (surfacePlayer != null && TavernkeepPortal == -1)
                 {
                     int portalCD = FargoSoulsUtil.SecondsToFrames(90);
 
                     TavernkeepPortalTimer++;
                     if (TavernkeepPortalTimer >= portalCD && !NPC.AnyNPCs(NPCID.BartenderUnconscious))
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.TavernkeepPortal", Color.HotPink);
                         FargoSoulsUtil.SpawnOnPlayerNoMessage(surfacePlayer.whoAmI, ModContent.NPCType<TavernkeepPortal>());
                         TavernkeepPortalTimer = -portalCD;
-                        if (Main.dedServ)
-                            NetMessage.SendData(MessageID.WorldData);
                     }
                 }
                 else

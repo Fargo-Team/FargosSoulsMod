@@ -348,7 +348,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     return true;
             }
 
-            Main.NewText(HeldProjectile);
+            //Main.NewText(HeldProjectile);
 
             Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Armless");
 

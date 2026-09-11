@@ -20,6 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Shoes)]
     public class SupersonicSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.25f;
         public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {

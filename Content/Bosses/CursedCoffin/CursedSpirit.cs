@@ -214,13 +214,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override bool CheckActive() => false;
         public override void OnKill()
         {
-            NPC owner = FargoSoulsUtil.NPCExists(Owner, ModContent.NPCType<CursedCoffin>());
-            if (!owner.TypeAlive<CursedCoffin>())
-            {
-                return;
-            }
-            if (FargoSoulsUtil.HostCheck)
-                owner.StrikeInstantKill();
+            
         }
         #region AI
         public override void AI()

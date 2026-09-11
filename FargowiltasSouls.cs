@@ -1,12 +1,12 @@
 ﻿global using FargowiltasSouls.Core.ModPlayers;
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
-global using LumUtils = Luminance.Common.Utilities.Utilities;
-global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using Color = Microsoft.Xna.Framework.Color;
-global using Rectangle = Microsoft.Xna.Framework.Rectangle;
-global using Point = Microsoft.Xna.Framework.Point;
+global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
+global using Point = Microsoft.Xna.Framework.Point;
+global using Rectangle = Microsoft.Xna.Framework.Rectangle;
+global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
@@ -33,13 +33,14 @@ using FargowiltasSouls.Content.Patreon.Volknet;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Sky;
+using FargowiltasSouls.Content.Sky.Mutant;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.ModCalls;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
@@ -60,7 +61,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
-using FargowiltasSouls.Content.Sky.Mutant;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -652,6 +652,7 @@ namespace FargowiltasSouls
 
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
+                MenuLoader.LastSelectedModMenu = ModContent.GetInstance<FargoMenuScreen>().FullName;
             }
             catch (Exception e)
             {
@@ -745,6 +746,7 @@ namespace FargowiltasSouls
             SyncShadowChestSingle,
             SyncLeaf,
             SyncInvasionMaxProgress,
+            SyncBaseballBatHeavyKnockback,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -944,7 +946,7 @@ namespace FargowiltasSouls
                                 spirit.BiteTimer = -90; //cooldown
 
                                 // dash away otherwise it's bullshit
-                                
+
                                 npc.velocity = -npc.SafeDirectionTo(victim.Center) * 12;
                                 victim.immune = true;
                                 victim.immuneTime = Math.Max(victim.immuneTime, 30);
@@ -1324,6 +1326,30 @@ namespace FargowiltasSouls
                         {
                             int progress = reader.Read7BitEncodedInt();
                             Main.invasionProgressMax = progress;
+                        }
+                        break;
+                    case PacketID.SyncBaseballBatHeavyKnockback:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int npcIndex = reader.ReadByte();
+                                Vector2 velocity = reader.ReadPackedVector2();
+                                int damage = reader.ReadInt32();
+                                int time = reader.ReadByte();
+                                int playerIndex = reader.ReadByte();
+
+                                NPC npc = Main.npc[npcIndex];
+                                npc.velocity += velocity;
+                                var gnpc = npc.FargoSouls();
+                                gnpc.HeavyKnockbackDamage = damage;
+                                gnpc.HeavyKnockbackTimer = time;
+                                gnpc.HeavyKnockbackPlayer = playerIndex;
+                                npc.netUpdate = true;
+                            }
+                            else
+                            {
+                                // Don't dot hat
+                            }
                         }
                         break;
                     default:

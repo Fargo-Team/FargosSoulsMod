@@ -1,16 +1,13 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -47,13 +44,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             const int linesToShow = 7;
 
-            string description = "";
-            description += "                                                                                                                                                                "; // blankspaces for consistent box size lmao
+            string description = Language.GetTextValue("Mods.FargowiltasSouls.Items.EternitySoul.Extra.Additional");
+            description += "                                                                                                                                                       "; // blankspaces for consistent box size lmao
 
-            if (Main.GameUpdateCount % 5 == 0 || EternitySoulSystem.TooltipLines == null)
+            if ((Main.GameUpdateCount % 7 == 0 && !Main.gamePaused) || EternitySoulSystem.TooltipLines == null)
             {
                 EternitySoulSystem.TooltipLines = [];
-                for (int i = 0; i < linesToShow; i++)
+                for (int i = 0; i < 12; i++)
                 {
                     string line = Main.rand.NextFromCollection(EternitySoulSystem.Tooltips.Where(s => s.Length < description.Length).ToList());
                     if (EternitySoulSystem.TooltipLines.Contains(line)) // duplicate
@@ -112,26 +109,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         void PassiveEffect(Player player)
         {
-            BionomicCluster.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
-            LithosphericCluster.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
-
-            player.AddEffect<AmmoCycleEffect>(ModContent.GetInstance<MasochistSoul>().Item);
-
-            player.FargoSouls().WoodEnchantDiscount = true;
-
-            //cell phone
-            player.accWatch = 3;
-            player.accDepthMeter = 1;
-            player.accCompass = 1;
-            player.accFishFinder = true;
-            player.accDreamCatcher = true;
-            player.accOreFinder = true;
-            player.accStopwatch = true;
-            player.accCritterGuide = true;
-            player.accJarOfSouls = true;
-            player.accThirdEye = true;
-            player.accCalendar = true;
-            player.accWeatherRadio = true;
+            MasochistSoul.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
+            ModContent.GetInstance<TerrariaSoul>().UpdateVanity(player);
         }
 
         public override void UpdateInventory(Player player) => PassiveEffect(player);
@@ -141,30 +120,31 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             PassiveEffect(player);
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            //auto use, debuffs, mana up
             modPlayer.Eternity = true;
 
             //UNIVERSE
             modPlayer.UniverseSoul = modPlayer.UniverseSoulBuffer = true;
-            //modPlayer.UniverseCore = true;
-            player.GetDamage(DamageClass.Generic) += 2.5f;
+            player.GetDamage(DamageClass.Generic) += 2.5f; //250%
+            player.GetCritChance(DamageClass.Generic) += 100; //100%
             player.AddEffect<UniverseSpeedEffect>(Item);
-            player.maxMinions += 20;
-            player.maxTurrets += 10;
-            //accessorys
 
+            if (modPlayer.MinionSlotsNonstack < 20 && modPlayer.MinionSlotsNonstack >= 0)
+                modPlayer.MinionSlotsNonstack = 20;
+            if (modPlayer.SentrySlotsNonstack < 10 && modPlayer.SentrySlotsNonstack >= 0)
+                modPlayer.SentrySlotsNonstack = 10;
+            player.kbGlove = true;
+            player.autoReuseGlove = true;
+            player.meleeScaleGlove = true;
             player.counterWeight = 556 + Main.rand.Next(6);
             player.yoyoGlove = true;
             player.yoyoString = true;
-
             player.manaFlower = true;
             player.manaMagnet = true;
             player.magicCuffs = true;
-            player.manaCost -= 0.5f;
 
             //DIMENSIONS
             player.statLifeMax2 *= 5;
-            player.buffImmune[BuffID.ChaosState] = true;
+            modPlayer.DimensionSoul = true;
             ColossusSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, 0, 0.4f, 8);
             SupersonicSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
             FlightMasterySoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item);
@@ -221,7 +201,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                             tooltipToSplit = rumination;
 
                         var tooltips = tooltipToSplit.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) // trim lines start with whitespace
-                            .Where(line => !startsWithFilter.Any(line.StartsWith) && !containsFilter.Any(line.Contains)); // filter flavor text or undesired lines
+                            .Where(line => !startsWithFilter.Any(line.StartsWith) && !containsFilter.Any(line.Contains)); // filter flavor text or undesired lines including stat lines
 
                         Tooltips.AddRange(tooltips);
                     }

@@ -21,7 +21,7 @@ using Point16 = Terraria.DataStructures.Point16;
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
-    {   
+    {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static Dictionary<Point16, bool> ShadowChests = new(0);
         public bool PostShadowMasterWorld = false;
@@ -153,6 +153,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         public override void Load()
         {
             On_Chest.Unlock += Chest_Unlock;
+            On_Player.IsInTileInteractionRange += BlockHiddenChests;
+            On_Player.TileInteractionsCheckLongDistance += BlockHiddenChestsAgain;
         }
         // LOCAL CLIENT ONLY
         public static bool Chest_Unlock(On_Chest.orig_Unlock orig, int X, int Y)
@@ -248,6 +250,28 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
             }
             return value;
+        }
+        public bool BlockHiddenChests(On_Player.orig_IsInTileInteractionRange orig, Player self, int targetX, int targetY, TileReachCheckSettings settings)
+        {
+            if (WorldUpdatingSystem.ShadowMimic != -1)
+            {
+                Point16 point16 = TileObjectData.TopLeft(targetX, targetY);
+                Tile tile = Framing.GetTileSafely(point16.X, point16.Y);
+                if (tile.TileFrameX / 36 == 4 && AppliesToTile(point16.X, point16.Y, out bool hide) && hide)
+                    return false;
+            }
+            return orig(self, targetX, targetY, settings);
+        }
+        private void BlockHiddenChestsAgain(On_Player.orig_TileInteractionsCheckLongDistance orig, Player self, int myX, int myY)
+        {
+            if (WorldUpdatingSystem.ShadowMimic != -1)
+            {
+                Point16 point16 = TileObjectData.TopLeft(myX, myY);
+                Tile tile = Framing.GetTileSafely(point16.X, point16.Y);
+                if (tile.TileFrameX / 36 == 4 && AppliesToTile(point16.X, point16.Y, out bool hide) && hide)
+                    return;
+            }
+            orig(self, myX, myY);
         }
         public override bool PreDraw(int i, int j, int type, SpriteBatch spriteBatch)
         {
@@ -437,6 +461,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     LootChest = Chest.FindChest(point.X, point.Y);
                     if (LootChest != -1 && Main.chest[LootChest] is Chest chest)
                     {
+                        WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
                         Item[] items = chest.item;
                         foreach (Item item in items)
                         {
@@ -648,7 +673,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #region SafePreAI
         public override void OnFirstTick(NPC npc)
         {
-            
+
         }
         public override bool SafePreAI(NPC npc)
         {

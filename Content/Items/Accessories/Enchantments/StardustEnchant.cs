@@ -161,8 +161,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     cooldownInSeconds = 75;
                 if (modPlayer.TerrariaSoul)
                     cooldownInSeconds = 60;
-                if (modPlayer.Eternity)
-                    cooldownInSeconds = 30;
                 player.ClearBuff(ModContent.BuffType<TimeFrozenBuff>());
                 for (int i = 0; i < Main.maxPlayers; i++)
                 {

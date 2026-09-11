@@ -202,10 +202,16 @@ namespace FargowiltasSouls.Core.Globals
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(defKnockBackResist);
+            binaryWriter.Write(HeavyKnockbackDamage);
+            binaryWriter.Write((byte)HeavyKnockbackTimer);
+            binaryWriter.Write((byte)HeavyKnockbackPlayer);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             defKnockBackResist = binaryReader.ReadSingle();
+            HeavyKnockbackDamage = binaryReader.ReadInt16();
+            HeavyKnockbackTimer = binaryReader.ReadByte();
+            HeavyKnockbackPlayer = binaryReader.ReadByte();
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
         {

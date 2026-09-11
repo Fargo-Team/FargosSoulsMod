@@ -745,6 +745,7 @@ namespace FargowiltasSouls
             SyncShadowChestSingle,
             SyncLeaf,
             SyncInvasionMaxProgress,
+            SyncBaseballBatHeavyKnockback,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1324,6 +1325,30 @@ namespace FargowiltasSouls
                         {
                             int progress = reader.Read7BitEncodedInt();
                             Main.invasionProgressMax = progress;
+                        }
+                        break;
+                    case PacketID.SyncBaseballBatHeavyKnockback:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int npcIndex = reader.ReadByte();
+                                Vector2 velocity = reader.ReadPackedVector2();
+                                int damage = reader.ReadInt32();
+                                int time = reader.ReadByte();
+                                int playerIndex = reader.ReadByte();
+
+                                NPC npc = Main.npc[npcIndex];
+                                npc.velocity += velocity;
+                                var gnpc = npc.FargoSouls();
+                                gnpc.HeavyKnockbackDamage = damage;
+                                gnpc.HeavyKnockbackTimer = time;
+                                gnpc.HeavyKnockbackPlayer = playerIndex;
+                                npc.netUpdate = true;
+                            }
+                            else
+                            {
+                                // Don't dot hat
+                            }
                         }
                         break;
                     default:

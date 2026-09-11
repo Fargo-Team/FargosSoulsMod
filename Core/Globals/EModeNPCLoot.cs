@@ -253,7 +253,7 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.QueenBee:
                     {
                         emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ModContent.ItemType<QueenStinger>()));
-                        emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ItemID.HerbBag, 5));
+                        emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ItemID.HerbBag, 3));
                     }
                     break;
                 case NPCID.QueenSlimeBoss:

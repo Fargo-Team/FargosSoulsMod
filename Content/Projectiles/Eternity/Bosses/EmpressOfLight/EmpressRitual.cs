@@ -80,6 +80,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             if (Projectile.hide)
                 behindNPCsAndTiles.Add(index);
         }
+
+        private static WrapperShaderData<ShaderEffect.Auras.EmpressRitualShader.Parameters> EmpressRitualShader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
@@ -158,25 +160,28 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             Color mediumColor = Color.Lerp(darkColor, Color.White, 0.5f);
             Color lightColor2 = Color.White;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.EmpressRitualShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius * scale);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("sensMode", enraged || ClientConfig.Instance.PhotosensitivityMode);
 
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+            EmpressRitualShader ??= ShaderEffect.Auras.EmpressRitualShader.CreateAutoloadPass();
+            EmpressRitualShader.Parameters.colorMult = 7.35f;
+            EmpressRitualShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            EmpressRitualShader.Parameters.radius = radius * scale;
+            EmpressRitualShader.Parameters.anchorPoint = auraPos;
+            EmpressRitualShader.Parameters.screenPosition = Main.screenPosition;
+            EmpressRitualShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            EmpressRitualShader.Parameters.playerPosition = target.Center;
+            EmpressRitualShader.Parameters.maxOpacity = maxOpacity;
+            EmpressRitualShader.Parameters.sensMode = enraged || ClientConfig.Instance.PhotosensitivityMode;
+
+            EmpressRitualShader.Parameters.darkColor = darkColor.ToVector4();
+            EmpressRitualShader.Parameters.midColor = mediumColor.ToVector4();
+            EmpressRitualShader.Parameters.lightColor = lightColor2.ToVector4();
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, EmpressRitualShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            EmpressRitualShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

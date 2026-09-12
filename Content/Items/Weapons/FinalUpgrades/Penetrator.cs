@@ -1,11 +1,14 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Daybreak.Common.Features.Rarities;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -39,7 +42,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.knockBack = 7f;
             Item.width = 72;
             Item.height = 72;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<PenetratorRarity>();
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.Penetrator>();
             Item.value = Item.sellPrice(1);
@@ -209,24 +212,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             return false;
         }
 
-        public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
-        {
-            if (line.Mod == "Terraria" && line.Name == "ItemName")
-            {
-                Main.spriteBatch.End(); //end and begin main.spritebatch to apply a shader
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, null, null, null, null, null, Main.UIScaleMatrix);
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.Text");
-                shader.TrySetParameter("mainColor", new Color(28, 222, 152));
-                shader.TrySetParameter("secondaryColor", new Color(168, 245, 228));
-                shader.Apply("PulseUpwards");
-                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), Color.White, 1); //draw the tooltip manually
-                Main.spriteBatch.End(); //then end and begin again to make remaining tooltip lines draw in the default way
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, Main.UIScaleMatrix);
-                return false;
-            }
-            return true;
-        }
-
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -237,6 +222,31 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 .AddIngredient<MutantEye>()
                 .AddTile<CrucibleCosmosSheet>()
                 .Register();
+        }
+    }
+
+    public class PenetratorRarity : ModRarity, IRarityTextRenderer
+    {
+        public override Color RarityColor => Color.White;
+
+
+        private static WrapperShaderData<ShaderEffect.UI.Text.Parameters> UITextPulse;
+        void IRarityTextRenderer.RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth, float spread)
+        {
+            bool popup = drawContext.DrawKind == RarityDrawContext.Kind.PopupText;
+            UITextPulse ??= ShaderEffect.UI.Text.CreateAutoloadPass();
+            UITextPulse.Parameters.mainColor = new Color(28, 222, 152).ToVector3();
+            UITextPulse.Parameters.secondaryColor = new Color(168, 145, 228).ToVector3();
+
+            RasterizerState rasterizerState = sb.GraphicsDevice.RasterizerState;
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UITextPulse.Shader, popup ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix);
+
+            UITextPulse.Apply();
+            Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, Color.White, Color.Black, origin, scale.X);
+
+            sb.End();
+            sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, Main.GameViewMatrix.TransformationMatrix);
         }
     }
 }

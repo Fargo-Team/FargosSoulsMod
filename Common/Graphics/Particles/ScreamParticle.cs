@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Core.Platforms;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -65,8 +67,9 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
             foreach (var particle in Particles)
-            {
-                DrawParticle(particle, spriteBatch);
+            {   
+                if (!ClientConfig.Instance.PhotosensitivityMode)
+                    DrawParticle(particle, spriteBatch);
             }
 
             spriteBatch.End();

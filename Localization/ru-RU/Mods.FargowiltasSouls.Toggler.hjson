@@ -137,7 +137,7 @@ FusedLensInstall: Установка близнецов
 RemoteControlDR: Подзарядка при уроне
 ProbeMinionEffect: Прислужник-зонд
 RemoteLightningEffect: Удары молний
-// InstallLightningEffect: Lightning Infuse
+InstallLightningEffect: Насыщение молнии
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: Маленькие пожиратели
 GuttedHeartEffect: Щит из зрящих
@@ -161,8 +161,8 @@ MasoRing: Фантазматическое кольцо
 MeleeSpeedEffect: Ближняя скорость
 UniverseSpeedEffect: Скорость атаки Вселенной
 // WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-MiningSpelunk: Зелье шахтёра
-// MiningArea: Prospector Mining Area
+MiningSpelunk: Зелье сияния и шахтёра
+MiningArea: Увеличенная площадь копания
 BuilderEffect: Режим строителя
 // ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: Агро кастета из плоти

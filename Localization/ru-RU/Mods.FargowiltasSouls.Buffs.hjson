@@ -433,8 +433,8 @@ PlanterasChildBuff: {
 }
 
 LithosphericLanternBuff: {
-	// DisplayName: Glooming Lantern
-	// Description: The Glooming Lantern will protect you
+	DisplayName: Мрачный фонарь
+	Description: Мрачный фонарь защищает вас
 }
 
 SaucerMinionBuff: {
@@ -777,8 +777,8 @@ GuttedHeartCDBuff: {
 }
 
 BeeDamageBuff: {
-	DisplayName: Жалящие пчёлы
-	Description: Это какие-то неправильные пчёлы
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
 }
 
 ShadowAmplifyBuff: {
@@ -787,6 +787,6 @@ ShadowAmplifyBuff: {
 }
 
 HiveDamageBuff: {
-	DisplayName: Пчёлы из улья
-	Description: Жалят и не жалеют
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
 }

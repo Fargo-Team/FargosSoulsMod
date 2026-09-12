@@ -107,6 +107,9 @@ TogglesEternity:
 SquirrelWorkshop: Squirrel Workshop
 TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
 SquirrelWorkshopGen: Constructing a squirrely hideout...
+ChestLootChanges: Chest Loot Changes
+TogglesChestLootChanges: Toggles various changes to chest loot.
+ChestLootChangesGen: Adding shinies to containers...
 
 EModeAdvisor: {
 	Summon: Summon Method

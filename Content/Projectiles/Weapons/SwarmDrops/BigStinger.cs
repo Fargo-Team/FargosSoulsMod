@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +14,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
-    public class BigStinger : ModProjectile, IPixelatedPrimitiveRenderer
+    public class BigStinger : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
         public override void SetStaticDefaults()
@@ -191,27 +192,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             return false;
         }
 
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.width * 0.8f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(Color.DarkOrange, Color.Orange, completionRatio);
-        }
-
+        private static WrapperShaderData<ShaderEffect.Trails.StingerTrail.Parameters> Shader;
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.StingerTrail");
-            FargoAssets.ColorNoiseMap.Value.SetTexture1();
+            //todo move to jasper prim system
+            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.ColorNoiseMap.Value;
 
             float progress = 1 - Projectile.ai[2] / 20f;
             int num = (int)Math.Round(Projectile.oldPos.Length * progress);
             Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-
-            PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
+            //PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
         }
     }
 }

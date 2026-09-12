@@ -24,6 +24,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Projectiles.EffectVisual;
+using static Terraria.GameContent.Animations.Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -513,6 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
         }
+        private static WrapperShaderData<AssetReferences.Assets.Effects.Shaders.Auras.WoFAuraShader.Parameters> Shader;
         public void DrawAura(NPC npc, SpriteBatch spriteBatch, Vector2 position)
         {
             Vector2 auraPos = npc.Center;
@@ -523,21 +525,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return;
             var maxOpacity = npc.Opacity;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.WoFAuraShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= AssetReferences.Assets.Effects.Shaders.Auras.WoFAuraShader.CreateAutoloadPass();
+
+            Shader.Parameters.colorMult = 7.35f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly * 2;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
         }

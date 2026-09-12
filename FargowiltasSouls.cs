@@ -8,6 +8,7 @@ global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using static FargowiltasSouls.Core.AssetReferences;
+global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;

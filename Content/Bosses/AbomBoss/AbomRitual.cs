@@ -3,6 +3,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -99,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (Projectile.hide)
                 behindNPCsAndTiles.Add(index);
         }
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.AbomRitualShader.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.AbomRitualShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             // base.PreDraw(ref lightColor);
@@ -120,7 +121,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             var maxOpacity = Projectile.Opacity;
             float scale = MathF.Sqrt(VisualScale);
 
-            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.AbomRitualShader.CreateAutoloadPass();
+            Shader ??= ShaderEffect.AbomRitualShader.CreateAutoloadPass();
 
             //Shader.Parameters.time
             Shader.Parameters.time = Main.GlobalTimeWrappedHourly;

@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -39,7 +40,7 @@ namespace FargowiltasSouls.Content.Sky
                 }
             }
         }
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.CultistSkyShader.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Sky.CultistSkyShader.Parameters> Shader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
@@ -55,7 +56,7 @@ namespace FargowiltasSouls.Content.Sky
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
 
-            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.CultistSkyShader.CreateAutoloadPass();
+            Shader ??= ShaderEffect.Sky.CultistSkyShader.CreateAutoloadPass();
 
             Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
             Shader.Parameters.radius = radius;

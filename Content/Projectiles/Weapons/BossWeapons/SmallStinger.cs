@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +14,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
-    public class SmallStinger : ModProjectile, IPixelatedPrimitiveRenderer
+    public class SmallStinger : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
         public override void SetStaticDefaults()
@@ -170,14 +171,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             return Color.Lerp(Color.DarkOrange, Color.Orange, completionRatio);
         }
 
+        private static WrapperShaderData<ShaderEffect.Trails.StingerTrail.Parameters> Shader;
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.StingerTrail");
-            FargoAssets.ColorNoiseMap.Value.SetTexture1();
+        {   
+            //todo move to jasper prim system
+            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.ColorNoiseMap.Value;
+
             float progress = 1 - Projectile.ai[2] / TrailFadeTime;
             int num = (int)Math.Round(Projectile.oldPos.Length * progress);
             Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-            PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
+            //PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
         }
     }
 }

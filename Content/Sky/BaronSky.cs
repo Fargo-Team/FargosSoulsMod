@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -69,8 +70,8 @@ namespace FargowiltasSouls.Content.Sky
 
         public override float GetCloudAlpha() => MathHelper.Lerp(1, 0, intensity);
         public override Color OnTileColor(Color inColor) => Color.Lerp(inColor, SkyColor, intensity - 0.25f);
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronSkyBoltShader.Parameters> BoltShader;
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronSkyShader.Parameters> SkyShader;
+        private static WrapperShaderData<ShaderEffect.Sky.BaronSkyBoltShader.Parameters> BoltShader;
+        private static WrapperShaderData<ShaderEffect.Sky.BaronSkyShader.Parameters> SkyShader;
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
@@ -154,9 +155,9 @@ namespace FargowiltasSouls.Content.Sky
             var pixel = TextureAssets.MagicPixel.Value;
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
-            SkyShader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronSkyShader.CreateAutoloadPass();
+            SkyShader ??= ShaderEffect.Sky.BaronSkyShader.CreateAutoloadPass();
 
-            SkyShader.Parameters.mainColor = (Color.Lerp(Color.DarkGray, SkyColor, 0.65f)).ToVector4();
+            SkyShader.Parameters.mainColor = Color.Lerp(Color.DarkGray, SkyColor, 0.65f).ToVector4();
             SkyShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             SkyShader.Parameters.opacity = intensity;
 
@@ -216,7 +217,7 @@ namespace FargowiltasSouls.Content.Sky
             var texture = FargoAssets.BloomTexture.Value;
             Vector2 origin = texture.Size() / 2;
 
-            BoltShader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronSkyBoltShader.CreateAutoloadPass();
+            BoltShader ??= ShaderEffect.Sky.BaronSkyBoltShader.CreateAutoloadPass();
 
             BoltShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             BoltShader.Parameters.mainColor = Color.Violet.ToVector4() * intensity;

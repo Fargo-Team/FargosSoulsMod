@@ -1,6 +1,7 @@
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -43,6 +44,7 @@ namespace FargowiltasSouls.Content.Sky
             }
         }
 
+        private static WrapperShaderData<ShaderEffect.Sky.EridanusBackgroundShader.Parameters> Shader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
@@ -64,18 +66,20 @@ namespace FargowiltasSouls.Content.Sky
                 timeIncrement = 0;
             ScrollVector += timeIncrement * new Vector2(0.7f, 0.3f) * 0.0035f;
 
-            ManagedShader blackShader = ShaderManager.GetShader("FargowiltasSouls.EridanusBackgroundShader");
-            blackShader.TrySetParameter("radius", radius);
-            blackShader.TrySetParameter("scrollVector", ScrollVector);
-            blackShader.TrySetParameter("anchorPoint", auraPos);
-            blackShader.TrySetParameter("screenPosition", Main.screenPosition);
-            blackShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            blackShader.TrySetParameter("maxOpacity", intensity);
+            Shader ??= ShaderEffect.Sky.EridanusBackgroundShader.CreateAutoloadPass();
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.scrollVector = ScrollVector;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = intensity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = noise.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+
+            Shader.Apply();
             Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
             spriteBatch.Draw(blackTile.Value, rekt, default);
             spriteBatch.End();

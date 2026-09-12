@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Lifelight;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework.Graphics;
@@ -107,6 +108,7 @@ namespace FargowiltasSouls.Content.Sky
             return Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
         }
 
+        private static WrapperShaderData<ShaderEffect.Sky.LifelightSky.Parameters> Shader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (minDepth < 3f && maxDepth <= float.MaxValue)
@@ -120,19 +122,20 @@ namespace FargowiltasSouls.Content.Sky
                 var pixel = TextureAssets.MagicPixel.Value;
                 Rectangle fullscreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
-                var shader = ShaderManager.GetShader("FargowiltasSouls.LifelightSky");
-                shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-                shader.TrySetParameter("opacity", opacity);
-                shader.TrySetParameter("zoom", Main.GameViewMatrix.Zoom);
-                shader.TrySetParameter("mainColor", MainColor.ToVector4());
+                Shader ??= ShaderEffect.Sky.LifelightSky.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+                Shader.Parameters.opacity = opacity;
+                Shader.Parameters.zoom = Main.GameViewMatrix.Zoom.X;
+                Shader.Parameters.mainColor = MainColor.ToVector4();
 
-                //shader.TrySetParameter("windSpeed", Math.Min(Main.windSpeedTarget, Main.windSpeedTarget - Main.windSpeedCurrent * 0.85f));
-                shader.TrySetParameter("posOffset", GroundInterpolation() - 0.85f);
-                shader.SetTexture(FargoAssets.TurbulentNoise, 1);
+                Shader.Parameters.posOffset = GroundInterpolation() - 0.85f;
+                spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
+
+                Shader.Apply();
 
                 using (spriteBatch.Scope())
                 {
-                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
                     spriteBatch.Draw(pixel, fullscreen, Color.White);
                     spriteBatch.End();
                 }

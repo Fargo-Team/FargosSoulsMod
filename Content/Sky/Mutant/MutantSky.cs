@@ -1,5 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -214,25 +216,31 @@ namespace FargowiltasSouls.Content.Sky.Mutant
         }
 
         #region Draw Methods
+
+        private static WrapperShaderData<ShaderEffect.Sky.BaronSkyShader.Parameters> Shader;
         private void DrawDarkClouds(SpriteBatch spriteBatch, Texture2D pixel, Rectangle fullScreen)
         {
-            var shader = ShaderManager.GetShader("FargowiltasSouls.BaronSkyShader");
-            shader.SetTexture(FargoAssets.TurbulentNoise, 1);
-            shader.TrySetParameter("mainColor", (Color.Lerp(Color.Gray, Color.Blue, 0.2f)).ToVector4());
-            shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("opacity", darkCloudsOpacity * opacity);
+            Shader ??= ShaderEffect.Sky.BaronSkyShader.CreateAutoloadPass();
+
+            Shader.Parameters.mainColor = Color.Lerp(Color.Gray, Color.Blue, 0.2f).ToVector4();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.opacity = darkCloudsOpacity * opacity;
+
+            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+
+            Shader.Apply();
             spriteBatch.Draw(pixel, fullScreen, Color.White);
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
         }
 
         #region Static
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.MutantNewBackgroundShader.Parameters> Sky;
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.Aurora.Parameters> Aurora;
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.MutantBackgroundShader.Parameters> MutantBackground;
+        private static WrapperShaderData<ShaderEffect.Sky.MutantNewBackgroundShader.Parameters> Sky;
+        private static WrapperShaderData<ShaderEffect.Sky.Aurora.Parameters> Aurora;
+        private static WrapperShaderData<ShaderEffect.Sky.MutantBackgroundShader.Parameters> MutantBackground;
         public static void DrawMutantSky(bool ui, float opacity, Color? newColor = null, float extraElements = 1, float mutantIntensity = 1, Vector2 positionOffset = default)
         {
             Vector2 centerOffset = Vector2.UnitY * 50;
@@ -267,7 +275,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             {
                 var space = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/deepspace");
 
-                Sky ??= Core.AssetReferences.Assets.Effects.Shaders.MutantNewBackgroundShader.CreateAutoloadPass();
+                Sky ??= ShaderEffect.Sky.MutantNewBackgroundShader.CreateAutoloadPass();
 
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Sky.Shader, transformMatrix);
@@ -299,7 +307,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
                 spriteBatch.GraphicsDevice.Textures[3] = FargoAssets.ColorNoiseMap.Value;
                 spriteBatch.GraphicsDevice.SamplerStates[3] = SamplerState.LinearWrap;
 
-                Aurora ??= Core.AssetReferences.Assets.Effects.Shaders.Aurora.CreateAutoloadPass();
+                Aurora ??= ShaderEffect.Sky.Aurora.CreateAutoloadPass();
 
                 Aurora.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
                 Aurora.Parameters.opacity = opacity * extraElements * 0.7f;
@@ -356,7 +364,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             {
                 var risingFlame = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/MutantFlame");
 
-                MutantBackground ??= Core.AssetReferences.Assets.Effects.Shaders.MutantBackgroundShader.CreateAutoloadPass();
+                MutantBackground ??= ShaderEffect.Sky.MutantBackgroundShader.CreateAutoloadPass();
 
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, MutantBackground.Shader, transformMatrix);

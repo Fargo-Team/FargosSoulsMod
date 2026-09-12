@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (Projectile.hide)
                 behindNPCsAndTiles.Add(index);
         }
-        private static WrapperShaderData<ShaderEffect.AbomRitualShader.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Auras.AbomRitualShader.Parameters> AbomRitualShader;
         public override bool PreDraw(ref Color lightColor)
         {
             // base.PreDraw(ref lightColor);
@@ -121,23 +121,23 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             var maxOpacity = Projectile.Opacity;
             float scale = MathF.Sqrt(VisualScale);
 
-            Shader ??= ShaderEffect.AbomRitualShader.CreateAutoloadPass();
+            AbomRitualShader ??= ShaderEffect.Auras.AbomRitualShader.CreateAutoloadPass();
 
             //Shader.Parameters.time
-            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.radius = radius * scale;
-            Shader.Parameters.anchorPoint = auraPos;
-            Shader.Parameters.screenPosition = Main.screenPosition;
-            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.playerPosition = target.Center;
-            Shader.Parameters.maxOpacity = maxOpacity;
+            AbomRitualShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            AbomRitualShader.Parameters.radius = radius * scale;
+            AbomRitualShader.Parameters.anchorPoint = auraPos;
+            AbomRitualShader.Parameters.screenPosition = Main.screenPosition;
+            AbomRitualShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            AbomRitualShader.Parameters.playerPosition = target.Center;
+            AbomRitualShader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, AbomRitualShader.Shader, Main.GameViewMatrix.TransformationMatrix);
 
-            Shader.Apply();
+            AbomRitualShader.Apply();
 
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);

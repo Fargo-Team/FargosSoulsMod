@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -1103,6 +1104,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return base.PreDraw(projectile, ref lightColor);
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
         public static void AdeptDraw(Projectile projectile, ref Color lightColor)
         {
             if (!projectile.Alive() || !projectile.sentry)
@@ -1132,24 +1134,26 @@ namespace FargowiltasSouls.Content.Projectiles
                 return;
             var maxOpacity = 0.6f * progress * (timer / 60f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
-            borderShader.TrySetParameter("opacityAmp", 3f);
+            Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
+            Shader.Parameters.colorMult = 7.35f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.playerPosition = target.Center;
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.darkColor = darkColor.ToVector4();
+            Shader.Parameters.midColor = mediumColor.ToVector4();
+            Shader.Parameters.lightColor = lightColor2.ToVector4();
+            Shader.Parameters.opacityAmp = 3f;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

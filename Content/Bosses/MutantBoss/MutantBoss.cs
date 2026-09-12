@@ -4145,7 +4145,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             Vector2 auraPosition = AuraCenter;
             if (ShouldDrawAura)
-                DrawAura(spriteBatch, auraPosition, AuraScale);
+                DrawAura(spriteBatch, auraPosition, AuraScale, Color.CadetBlue, NPC.Opacity);
 
             #region main mutant drawing
             Texture2D mutant = Terraria.GameContent.TextureAssets.Npc[Type].Value;
@@ -4265,14 +4265,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             return false;
         }
 
-        public void DrawAura(SpriteBatch spriteBatch, Vector2 position, float auraScale)
+        private static WrapperShaderData<ShaderEffect.Auras.MutantP1Aura.Parameters> MutantP1Aura;
+        public static void DrawAura(SpriteBatch spriteBatch, Vector2 position, float auraScale, Color outerColor, float Opacity = 1f)
         {
-            Color outerColor = FargoSoulsUtil.AprilFools ? Color.Red : Color.CadetBlue;
             outerColor.A = 0;
 
             Color darkColor = outerColor;
             Color mediumColor = Color.Lerp(outerColor, Color.White, 0.75f);
-            Color lightColor2 = Color.Lerp(outerColor, Color.White, 0.5f);
+            Color lightColor = Color.Lerp(outerColor, Color.White, 0.5f);
 
             Vector2 auraPos = position;
             float radius = 2000f * auraScale;
@@ -4281,25 +4281,27 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             var diagonalNoise = FargoAssets.WavyNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
-            var maxOpacity = NPC.Opacity;
+            var maxOpacity = Opacity;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.MutantP1Aura");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+            MutantP1Aura ??= ShaderEffect.Auras.MutantP1Aura.CreateAutoloadPass();
+            MutantP1Aura.Parameters.colorMult = 7.35f;
+            MutantP1Aura.Parameters.time = Main.GlobalTimeWrappedHourly;
+            MutantP1Aura.Parameters.radius = radius;
+            MutantP1Aura.Parameters.anchorPoint = auraPos;
+            MutantP1Aura.Parameters.screenPosition = Main.screenPosition;
+            MutantP1Aura.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            MutantP1Aura.Parameters.playerPosition = target.Center;
+            MutantP1Aura.Parameters.maxOpacity = maxOpacity;
+            MutantP1Aura.Parameters.darkColor = darkColor.ToVector4();
+            MutantP1Aura.Parameters.midColor = mediumColor.ToVector4();
+            MutantP1Aura.Parameters.lightColor = lightColor.ToVector4();
 
             spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, MutantP1Aura.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            MutantP1Aura.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             spriteBatch.End();

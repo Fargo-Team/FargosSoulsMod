@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -753,6 +754,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
              );
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.NatureAuraShader.Parameters> NatureAuraShader;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
@@ -817,20 +819,22 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     return false;
                 var maxOpacity = NPC.Opacity;
 
-                ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.NatureAuraShader");
-                borderShader.TrySetParameter("colorMult", 7.35f);
-                borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-                borderShader.TrySetParameter("radius", radius);
-                borderShader.TrySetParameter("anchorPoint", auraPos);
-                borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-                borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                borderShader.TrySetParameter("playerPosition", target.Center);
-                borderShader.TrySetParameter("maxOpacity", maxOpacity);
+                NatureAuraShader ??= ShaderEffect.Auras.NatureAuraShader.CreateAutoloadPass();
+                NatureAuraShader.Parameters.colorMult = 7.35f;
+                NatureAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+                NatureAuraShader.Parameters.radius = radius;
+                NatureAuraShader.Parameters.anchorPoint = auraPos;
+                NatureAuraShader.Parameters.screenPosition = Main.screenPosition;
+                NatureAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                NatureAuraShader.Parameters.playerPosition = target.Center;
+                NatureAuraShader.Parameters.maxOpacity = maxOpacity;
 
                 spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, NatureAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+                NatureAuraShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 spriteBatch.End();

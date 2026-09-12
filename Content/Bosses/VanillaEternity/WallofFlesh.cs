@@ -514,7 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
         }
-        private static WrapperShaderData<AssetReferences.Assets.Effects.Shaders.Auras.WoFAuraShader.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Auras.WoFAuraShader.Parameters> WoFAuraShader;
         public void DrawAura(NPC npc, SpriteBatch spriteBatch, Vector2 position)
         {
             Vector2 auraPos = npc.Center;
@@ -525,22 +525,22 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return;
             var maxOpacity = npc.Opacity;
 
-            Shader ??= AssetReferences.Assets.Effects.Shaders.Auras.WoFAuraShader.CreateAutoloadPass();
+            WoFAuraShader ??= ShaderEffect.Auras.WoFAuraShader.CreateAutoloadPass();
 
-            Shader.Parameters.colorMult = 7.35f;
-            Shader.Parameters.time = Main.GlobalTimeWrappedHourly * 2;
-            Shader.Parameters.radius = radius;
-            Shader.Parameters.anchorPoint = auraPos;
-            Shader.Parameters.screenPosition = Main.screenPosition;
-            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.maxOpacity = maxOpacity;
+            WoFAuraShader.Parameters.colorMult = 7.35f;
+            WoFAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly * 2;
+            WoFAuraShader.Parameters.radius = radius;
+            WoFAuraShader.Parameters.anchorPoint = auraPos;
+            WoFAuraShader.Parameters.screenPosition = Main.screenPosition;
+            WoFAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            WoFAuraShader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, WoFAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
             
-            Shader.Apply();
+            WoFAuraShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
 

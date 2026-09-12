@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -865,6 +866,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<AccursedRags>(), 4));
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.SpiritAuraShader.Parameters> SpiritAuraShader;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
@@ -905,23 +907,23 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     return false;
                 var maxOpacity = NPC.Opacity;
 
-                ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.SpiritAuraShader");
-                borderShader.TrySetParameter("colorMult", 7.35f);
-                borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-                borderShader.TrySetParameter("radius", radius);
-                borderShader.TrySetParameter("anchorPoint", auraPos);
-                borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-                borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                borderShader.TrySetParameter("playerPosition", target.Center);
-                borderShader.TrySetParameter("maxOpacity", maxOpacity);
-                borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-                borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-                borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+                SpiritAuraShader ??= ShaderEffect.Auras.SpiritAuraShader.CreateAutoloadPass();
+
+                SpiritAuraShader.Parameters.colorMult = 7.35f;
+                SpiritAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+                SpiritAuraShader.Parameters.radius = radius;
+                SpiritAuraShader.Parameters.anchorPoint = auraPos;
+                SpiritAuraShader.Parameters.screenPosition = Main.screenPosition;
+                SpiritAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                SpiritAuraShader.Parameters.playerPosition = target.Center;
+                SpiritAuraShader.Parameters.maxOpacity = maxOpacity;
 
                 spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SpiritAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+                SpiritAuraShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 spriteBatch.End();

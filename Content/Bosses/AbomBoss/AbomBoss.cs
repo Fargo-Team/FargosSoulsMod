@@ -4,6 +4,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -1696,43 +1697,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             if (NPC.localAI[3] == 1) // draw aura
             {
-                Color outerColor = Color.DarkOrange;
-                outerColor.A = 0;
-
-                Color darkColor = outerColor;
-                Color mediumColor = Color.Lerp(outerColor, Color.White, 0.75f);
-                Color lightColor2 = Color.Lerp(outerColor, Color.White, 0.5f);
-
-                Vector2 auraPos = NPC.Center;
-                float radius = 2000f;
-                var target = Main.LocalPlayer;
-                var blackTile = TextureAssets.MagicPixel;
-                var diagonalNoise = FargoAssets.WavyNoise;
-                if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                    return false;
-                var maxOpacity = NPC.Opacity;
-
-                ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.MutantP1Aura");
-                borderShader.TrySetParameter("colorMult", 7.35f);
-                borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-                borderShader.TrySetParameter("radius", radius);
-                borderShader.TrySetParameter("anchorPoint", auraPos);
-                borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-                borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                borderShader.TrySetParameter("playerPosition", target.Center);
-                borderShader.TrySetParameter("maxOpacity", maxOpacity);
-                borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-                borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-                borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
-
-                spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-                Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-                spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                MutantBoss.MutantBoss.DrawAura(spriteBatch, NPC.Center, 2000f, Color.DarkOrange, NPC.Opacity);
             }
             return false;
         }

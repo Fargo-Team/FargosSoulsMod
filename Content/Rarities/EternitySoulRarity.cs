@@ -24,14 +24,15 @@ namespace FargowiltasSouls.Content.Rarities
             UITextPulse.Parameters.secondaryColor = emodeColor.ToVector3();
 
             RasterizerState rasterizerState = sb.GraphicsDevice.RasterizerState;
+            Matrix matrix = popup? Main.GameViewMatrix.TransformationMatrix : Main.UIScaleMatrix;
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UITextPulse.Shader, popup ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UITextPulse.Shader, matrix);
 
             UITextPulse.Apply();
             Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, Color.White, Color.Black, origin, scale.X);
             //draw the tooltip manually
             sb.End();
-            sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, Main.GameViewMatrix.TransformationMatrix);
+            sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, matrix);
         }
     }
 }

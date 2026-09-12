@@ -6,9 +6,9 @@ global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
+global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using static FargowiltasSouls.Core.AssetReferences;
-global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
@@ -621,38 +621,9 @@ namespace FargowiltasSouls
                 //    bossHealthBar.Call("hbFinishSingle", ModContent.NPCType<MutantBoss>());
                 //}
 
-                //mutant shop
-                Mod fargos = MutantMod;
-                fargos.Call("AddSummon", 0.5f, "FargowiltasSouls", "SquirrelCoatofArms", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel]), Item.buyPrice(0, 4));
-                fargos.Call("AddSummon", 2.79f, "FargowiltasSouls", "CursedArtifact", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin]), Item.buyPrice(0, 9));
-                fargos.Call("AddSummon", 6.9f, "FargowiltasSouls", "DevisCurse", new Func<bool>(() => WorldSavingSystem.DownedDevi), Item.buyPrice(0, 17, 50));
-                fargos.Call("AddSummon", 8.7f, "FargowiltasSouls", "MechLure", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron]), Item.buyPrice(0, 22));
-                fargos.Call("AddSummon", 11.49f, "FargowiltasSouls", "CrystallineEffigy", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight]), Item.buyPrice(0, 45));
-                fargos.Call("AddSummon", 18.009f, "FargowiltasSouls", "SigilOfChampions", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion]), Item.buyPrice(5));
-                fargos.Call("AddSummon", 18.01f, "FargowiltasSouls", "AbomsCurse", new Func<bool>(() => WorldSavingSystem.DownedAbom), Item.buyPrice(10));
-                //fargos.Call("AddSummon", 18.01f, "FargowiltasSouls", "TruffleWormEX", () => WorldSavingSystem.downedFishronEX, Item.buyPrice(10));
-                fargos.Call("AddSummon", 18.02f, "FargowiltasSouls", "MutantsCurse", new Func<bool>(() => WorldSavingSystem.DownedMutant), Item.buyPrice(20));
+                MutantModCalls();
+                BoBWCalls();
 
-                //stat sheet
-                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<RabiesVaccine>()), () => Main.LocalPlayer.FargoSouls().RabiesVaccine);
-                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<MutantsDiscountCard>()), () => Main.LocalPlayer.FargoSouls().MutantsDiscountCard);
-                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<MutantsCreditCard>()), () => Main.LocalPlayer.FargoSouls().MutantsCreditCard);
-                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<OrdinaryCarrot>()), () => Main.LocalPlayer.FargoSouls().OrdinaryCarrot);
-                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<ConcentratedRainbowMatter>()), () => Main.LocalPlayer.FargoSouls().ConcentratedRainbowMatter);
-
-                // emode world gen screen toggle
-                Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", true, setEmode, true, 99f);
-
-                if (FargowiltasSouls.LoadWIP)
-                {
-                    Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                    BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.SquirrelWorkshop", "Mods.FargowiltasSouls.UI.TogglesSquirrelWorkshop", Color.White, FargoAssets.Filepath + "Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
-                }
-
-
-                //symbols
-                fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
                 MenuLoader.LastSelectedModMenu = ModContent.GetInstance<FargoMenuScreen>().FullName;
             }
             catch (Exception e)
@@ -661,6 +632,52 @@ namespace FargowiltasSouls
             }
         }
 
+        public void MutantModCalls()
+        {
+            //mutant shop
+            Mod fargos = MutantMod;
+            fargos.Call("AddSummon", 0.5f, "FargowiltasSouls", "SquirrelCoatofArms", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel]), Item.buyPrice(0, 4));
+            fargos.Call("AddSummon", 2.79f, "FargowiltasSouls", "CursedArtifact", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin]), Item.buyPrice(0, 9));
+            fargos.Call("AddSummon", 6.9f, "FargowiltasSouls", "DevisCurse", new Func<bool>(() => WorldSavingSystem.DownedDevi), Item.buyPrice(0, 17, 50));
+            fargos.Call("AddSummon", 8.7f, "FargowiltasSouls", "MechLure", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron]), Item.buyPrice(0, 22));
+            fargos.Call("AddSummon", 11.49f, "FargowiltasSouls", "CrystallineEffigy", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight]), Item.buyPrice(0, 45));
+            fargos.Call("AddSummon", 18.009f, "FargowiltasSouls", "SigilOfChampions", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion]), Item.buyPrice(5));
+            fargos.Call("AddSummon", 18.01f, "FargowiltasSouls", "AbomsCurse", new Func<bool>(() => WorldSavingSystem.DownedAbom), Item.buyPrice(10));
+            //fargos.Call("AddSummon", 18.01f, "FargowiltasSouls", "TruffleWormEX", () => WorldSavingSystem.downedFishronEX, Item.buyPrice(10));
+            fargos.Call("AddSummon", 18.02f, "FargowiltasSouls", "MutantsCurse", new Func<bool>(() => WorldSavingSystem.DownedMutant), Item.buyPrice(20));
+
+            //stat sheet
+            fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<RabiesVaccine>()), () => Main.LocalPlayer.FargoSouls().RabiesVaccine);
+            fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<MutantsDiscountCard>()), () => Main.LocalPlayer.FargoSouls().MutantsDiscountCard);
+            fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<MutantsCreditCard>()), () => Main.LocalPlayer.FargoSouls().MutantsCreditCard);
+            fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<OrdinaryCarrot>()), () => Main.LocalPlayer.FargoSouls().OrdinaryCarrot);
+            fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<ConcentratedRainbowMatter>()), () => Main.LocalPlayer.FargoSouls().ConcentratedRainbowMatter);
+
+            //symbols
+            fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
+        }
+        public void BoBWCalls()
+        {
+            string genToggle = "AddWorldGenToggle";
+            string newFeature = "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures";
+            string ui = "Mods.FargowiltasSouls.UI.";
+            // emode world gen screen toggle
+            Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
+            BOBW?.Call(genToggle, Name, newFeature, ui + "Eternity", ui + "TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", true, setEmode, true, 99f);
+
+            Action<bool> chestLootChanges = (value) =>
+            {
+                WorldGenSystem.ToggleWaterChestBait = value;
+                // Add more here when necessary
+            };
+            BOBW?.Call(genToggle, Name, newFeature, ui + "ChestLootChanges", ui + "TogglesChestLootChanges", Color.White, FargoSoulsUtil.VanillaTextureItem(ItemID.ApprenticeBait), true, chestLootChanges, true, 5f);
+
+            if (LoadWIP)
+            {
+                Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
+                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoAssets.Filepath + "Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
+            }
+        }
 
         public static void ManageMusicTimestop(bool playMusicAgain)
         {

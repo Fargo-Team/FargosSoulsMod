@@ -225,7 +225,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             int dashTime = AI2 > 0 ? 17 : 14;
                             int endTime = AI2 > 1 ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 15;
 
-                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.5f * healthScaler);
+                            if (AI2 > 0)
+                                telegraphTime -= 15;
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.3f * healthScaler);
                             if (AI2 > 1)
                                 endTime = (int)(endTime - endTime * 0.25f * healthScaler);
 
@@ -335,12 +338,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         else
                         {
                             int dashes = 2;
-                            int telegraphTime = (WorldSavingSystem.MasochistModeReal ? 35 : 40);
+                            int telegraphTime = (WorldSavingSystem.MasochistModeReal ? 30 : 35);
                             int dashTime = 20;
                             int endTime = AI2 > dashes ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 7;
                             Timer++;
 
-                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.5f * healthScaler);
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.3f * healthScaler);
                             if (AI2 > dashes)
                                 endTime = (int)(endTime - endTime * 0.25f * healthScaler);
 
@@ -349,6 +352,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (Timer < telegraphTime)
                             {
                                 float factor = 0.7f;
+
+                                desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
+
                                 Movement(npc, desiredPos, factor, 15);
                                 dashDir.Normalize();
                                 float rot = MathHelper.PiOver2 * 0.22f;
@@ -663,6 +669,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (Timer < telegraphTime)
                             {
                                 var desiredPos = player.Center - Vector2.UnitX * npc.direction * 500;
+                                desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
                                 Movement(npc, desiredPos, 1, 15);
 
                                 new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f).Spawn();
@@ -782,6 +789,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Timer++;
                             if (Timer < telegraphTime)
                             {
+                                desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
                                 Movement(npc, desiredPos, 1, 15);
 
                                 new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f).Spawn();
@@ -961,6 +969,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     attacks.Remove((int)LastSetupState); // just to make sure
 
+                    if (NPC.HasPlayerTarget && NPC.Center.Y > Main.player[NPC.target].Center.Y + 200)
+                        attacks.Remove((int)States.StingerBarrage);
+
                     if (attacks.Count == 0)
                     {
                         AvailableStatesSetup.Clear();
@@ -976,6 +987,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     List<int> attacks = [.. AvailableStates]; // copy
 
                     attacks.Remove((int)LastNormalState); // just to make sure
+
+                    if (NPC.HasPlayerTarget && NPC.Center.Y > Main.player[NPC.target].Center.Y + 200)
+                        attacks.Remove((int)States.StingerBarrage);
 
                     if (attacks.Count == 0)
                     {

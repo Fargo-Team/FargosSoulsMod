@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
     public class CrystalLeafShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", "CrystalLeafShot");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.CrystalLeafShot.KEY;
 
         public bool hasRedirect = false;
 

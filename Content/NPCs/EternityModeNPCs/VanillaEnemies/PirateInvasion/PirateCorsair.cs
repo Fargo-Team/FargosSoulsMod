@@ -26,9 +26,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             swordRotation = MathHelper.ToRadians(35);
             armRotation = MathHelper.ToRadians(45);
-            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Corsair_Arm");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Corsair_Arm");
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Corsair_Sword");
+            Asset<Texture2D> arm = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Corsair_Arm.Asset;
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Corsair_Arm.KEY;
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Corsair_Sword.KEY;
             armSource = new Rectangle(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = new Vector2(-8, 1);
             swordOrigin = new Vector2(18, 32);

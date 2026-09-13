@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 {
     public class BetsyDash : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/HeartOfTheMaster", "BetsyDash");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.HeartOfTheMaster.BetsyDash.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;

@@ -6,11 +6,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.Projectiles.Armor
 {
     public class BrambleLeaf : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "TimberLeafStorm");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.TimberLeafStorm.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 22;

@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class SlimeRainBall : Bosses.MutantBoss.MutantSlimeBall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories", "SlimeBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.SlimeBall.KEY;
 
         public override void SetDefaults()
         {

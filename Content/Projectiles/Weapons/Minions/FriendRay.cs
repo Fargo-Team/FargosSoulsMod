@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class FriendRay : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
         public FriendRay() : base(120) { }
 
         public override void SetStaticDefaults()

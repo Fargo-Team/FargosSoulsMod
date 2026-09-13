@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
 {
     public class SpectralAbominationn : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/AbomBoss", "AbominationnSoul");
+        public override string Texture => FargoTexture.Content.Bosses.AbomBoss.AbominationnSoul.KEY;
 
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 57f;

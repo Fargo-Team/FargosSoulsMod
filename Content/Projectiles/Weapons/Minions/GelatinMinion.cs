@@ -227,7 +227,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool MinionContactDamage() => State == (int)States.Dashing;
 
-        Asset<Texture2D> wingTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", "GelatinMinion_Wings"));
+        Asset<Texture2D> wingTexture = FargoTexture.Content.Projectiles.Weapons.Minions.GelatinMinion_Wings.Asset;
         public override bool PreDraw(ref Color lightColor)
         {
             Rectangle wingFrame = wingTexture.Value.Frame(1, 10, 0, wingY);

@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class CaptainsHandcannon : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Captain_Cannon");
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Captain_Cannon.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;            

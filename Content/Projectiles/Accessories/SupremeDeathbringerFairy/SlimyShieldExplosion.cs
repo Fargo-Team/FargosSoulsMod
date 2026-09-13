@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
 {
     public class SlimyShieldExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "Slimesplosion");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.Slimesplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

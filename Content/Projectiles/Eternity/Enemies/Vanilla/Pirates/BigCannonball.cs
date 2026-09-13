@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
 {
     public class BigCannonball : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Pirates", "BigCannonball");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates.BigCannonball.KEY;
         
         public override void SetDefaults()
         {

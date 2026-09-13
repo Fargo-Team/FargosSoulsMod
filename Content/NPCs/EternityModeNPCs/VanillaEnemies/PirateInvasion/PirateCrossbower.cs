@@ -26,9 +26,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             swordRotation = MathHelper.ToRadians(0);
             armRotation = MathHelper.ToRadians(0);
-            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Arm");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Arm");
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Crossbow");
+            Asset<Texture2D> arm = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Arm.Asset;
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Arm.KEY;
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Crossbow.KEY;
             armSource = new Rectangle(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = new Vector2(7, 2);
             swordOrigin = new Vector2(30, 12);

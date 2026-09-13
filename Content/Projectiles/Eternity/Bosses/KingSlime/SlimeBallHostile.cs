@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
 {
     public class SlimeBallHostile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories", "SlimeBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.SlimeBall.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 16;

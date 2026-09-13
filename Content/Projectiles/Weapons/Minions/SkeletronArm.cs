@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class SkeletronArm : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch.KEY;
 
         public override void SetStaticDefaults()
         {

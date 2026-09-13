@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class RoseTintedVisorDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
 
         public RoseTintedVisorDeathray() : base(30, drawDistance: 1000) { }
 

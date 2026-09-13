@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 {
     public class Beehive : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "HiveSentry");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.HiveSentry.KEY;
 
         public override void SetStaticDefaults()
         {

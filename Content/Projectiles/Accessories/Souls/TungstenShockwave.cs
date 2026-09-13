@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TungstenShockwave : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "GlowRingHollow");
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRingHollow.KEY;
         public const int Duration = 20;
         public const int BaseRadius = 52;
         public override void SetDefaults()

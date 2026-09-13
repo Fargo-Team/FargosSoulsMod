@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class MechElectricOrbFriendly : MechElectricOrb
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/MechanicalBosses", "MechElectricOrb");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MechanicalBosses.MechElectricOrb.KEY;
 
         bool hasIframes = true;
 

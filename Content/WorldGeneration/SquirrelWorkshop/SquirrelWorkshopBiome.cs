@@ -15,11 +15,11 @@ public class SquirrelWorkshopBiome : ModBiome
     public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
     public override LocalizedText DisplayName => Language.GetText("Mods.FargowiltasSouls.UI.Biomes.SquirrelWorkshop");
 
-    public override string BestiaryIcon => FargoAssets.GetAssetString("UI/BestiaryIcons", "SquirrelWorkshopBestiaryIcon");
+    public override string BestiaryIcon => FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY;
 
-    public override string MapBackground => FargoAssets.GetAssetString("UI/MapBackgrounds", "SquirrelWorkshopMapBackground");
+    public override string MapBackground => FargoTexture.UI.MapBackgrounds.SquirrelWorkshopMapBackground.KEY;
 
-    public override string BackgroundPath => FargoAssets.GetAssetString("UI/MapBackgrounds", "SquirrelWorkshopMapBackground");
+    public override string BackgroundPath => FargoTexture.UI.MapBackgrounds.SquirrelWorkshopMapBackground.KEY;
 
 
     //public override int Music => base.Music;

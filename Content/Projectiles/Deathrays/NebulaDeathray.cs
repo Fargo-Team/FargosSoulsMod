@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class NebulaDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
 
         public NebulaDeathray() : base(120, drawDistance: 3500) { }
 

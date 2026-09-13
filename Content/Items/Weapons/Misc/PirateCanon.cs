@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class PirateCanon : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "PirateCanon");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.PirateCanon.KEY;
         public override void SetDefaults()
         {
             

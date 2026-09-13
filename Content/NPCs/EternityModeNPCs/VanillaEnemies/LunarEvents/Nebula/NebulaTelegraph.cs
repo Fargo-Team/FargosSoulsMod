@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 {
     public class NebulaTelegraph : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/LunaticCultist", "CelestialPillar");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.CelestialPillar.KEY;
 
         public override void SetStaticDefaults()
         {

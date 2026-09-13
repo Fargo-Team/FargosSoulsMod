@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
             swordAngle = MathHelper.ToRadians(45);
             swordOrigin = new(4, 42);
             armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(170);
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Mushroom", "Spore_Skeleton_Arm");
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom.Spore_Skeleton_Arm.KEY;
             swordTexture = "Terraria/Images/Item_" + ItemID.Hammush;
             ShoulderOffset = new Vector2(9, 2);
         }

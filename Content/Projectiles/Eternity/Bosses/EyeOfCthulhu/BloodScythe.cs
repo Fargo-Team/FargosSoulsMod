@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
     public class BloodScythe : ModProjectile, IPixelatedPrimitiveRenderer
     {
         public ref float randomize => ref Projectile.ai[0];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodScytheVanilla1");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu.BloodScytheVanilla1.KEY;
 
         public bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode && Projectile.ai[2] != 1;
         public override void SetStaticDefaults()

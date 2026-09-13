@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 {
     public class FallingIcicle : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Environment", "FallingIcicle");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Environment.FallingIcicle.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

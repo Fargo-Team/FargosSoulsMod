@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class RegurgitatorHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", "Regurgitator");
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.Regurgitator.KEY;
 
         public override void SetStaticDefaults()
         {

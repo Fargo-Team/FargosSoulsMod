@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class GhostCutlass : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", "GhostCutlass");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.GhostCutlass.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 44;

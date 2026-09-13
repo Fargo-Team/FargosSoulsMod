@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class AbomMinion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/AbomBoss", "AbominationnSoul");
+        public override string Texture => FargoTexture.Content.Bosses.AbomBoss.AbominationnSoul.KEY;
 
         public override void SetStaticDefaults()
         {

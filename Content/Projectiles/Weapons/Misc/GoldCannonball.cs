@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.IO;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -123,7 +122,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             {
                 Projectile.rotation += MathHelper.ToRadians(10);
             }
-            if (Projectile.timeLeft == 199) SoundEngine.PlaySound(SoundID.CoinPickup with { Pitch = -1f}, Projectile.Center);
+            if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft - 1)
+            {
+                SoundEngine.PlaySound(SoundID.Item88 with { Pitch = 0.5f, Volume = 0.8f }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.7f }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.CoinPickup with { Pitch = -1f }, Projectile.Center);
+            }
             if (Projectile.timeLeft < 180 && Projectile.velocity.Y < 16 && Projectile.ai[0] == 0)
             {
                 Projectile.velocity.Y += 0.3f;

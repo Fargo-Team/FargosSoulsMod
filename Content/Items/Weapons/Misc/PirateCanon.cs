@@ -8,7 +8,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -55,19 +54,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 player.FargoSouls().CanonAnimationTimer += player.FargoSouls().CachedAttackSpeed;
             }
         }
-        public override bool? UseItem(Player player)
-        {
-            if (player.FargoSouls().CanonAnimationTimer >= 20)
-            {
-                SoundEngine.PlaySound(SoundID.Item88 with { Pitch = 0.5f, Volume = 0.8f }, player.Center);
-                SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.7f }, player.Center);
-            }
-            return base.UseItem(player);
-        }
         public override void OnConsumeMana(Player player, int manaConsumed)
         {
             //dont consume mana before firing
-            if (player.FargoSouls().CanonAnimationTimer < 20)
+            if (player.FargoSouls().CanonAnimationTimer < 20 && player.HeldItem.type == Type)
                 player.statMana += manaConsumed;
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
@@ -82,7 +72,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.FargoSouls().CanonAnimationTimer < 20) return false;
+            if (player.FargoSouls().CanonAnimationTimer < 20 && player.HeldItem.type == Type) 
+                return false;
 
             for (int i = 0; i < 10; i++)
             {

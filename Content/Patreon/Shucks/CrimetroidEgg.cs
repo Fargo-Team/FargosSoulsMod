@@ -9,8 +9,6 @@ namespace FargowiltasSouls.Content.Patreon.Shucks
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Crimetroid Egg");
-            // Tooltip.SetDefault("Summons the Baby\nNot to be confused with criminal androids");
         }
 
         public override void SetDefaults()

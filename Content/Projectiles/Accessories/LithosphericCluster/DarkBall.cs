@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
                             {
                                 for (int i = 0; i < Main.maxProjectiles; i++)
                                 {
-                                    if (Main.projectile[i].type == ModContent.ProjectileType<PungentEyeballMinion>() && Main.projectile[i].owner == p.whoAmI && Main.projectile[i].active)
+                                    if (Main.projectile[i].type == ModContent.ProjectileType<LithosphericLanternMinion>() && Main.projectile[i].owner == p.whoAmI && Main.projectile[i].active)
                                     {
                                         Main.projectile[i].localAI[0] += 30; //charge
                                         break;

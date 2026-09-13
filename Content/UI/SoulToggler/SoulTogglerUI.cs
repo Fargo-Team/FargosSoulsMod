@@ -335,6 +335,38 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             var deactivatedMinions = AccessoryEffectLoader.GetEffect<MinionsDeactivatedEffect>();
 
             List<SoulTogglerHeader> headers = [];
+
+            List<Item> uniqueItems = effectPlayer.EffectItems.Where(i => i != null && i.type >= ItemID.None).DistinctBy(item => item.type).OrderBy(i => i.type).ToList();
+
+
+            foreach (var item in uniqueItems)
+            {
+                SoulTogglerHeader listHeader = new SoulTogglerHeader($"[i:{item.type}] " + item.Name, item.ModItem?.Mod.Name ?? "FargowiltasSouls", item.type);
+
+                string[] headerWords = item.Name.Split(' ');
+                IEnumerable<Toggle> headerToggles = toggler.Toggles.Values.Where((toggle) =>
+                {
+                    string[] words = toggle.GetRawToggleName().Split(' ');
+                    return
+                    (effectPlayer.Equipped(toggle.Effect) || alwaysDisplay) &&
+                    toggle.Effect.HasToggle &&
+                    effectPlayer.EffectItems[toggle.Effect.Index]?.type == item.type &&
+                    toggle.Effect.Index != deactivatedMinions.Index &&
+                    (string.IsNullOrEmpty(SearchBar.Input) || SearchMatches(words) || SearchMatches(headerWords));
+                });
+                if (headerToggles.Any())
+                {
+                    if (ForceBuildOpen)
+                        listHeader.InstantOpen();
+                    foreach (Toggle toggle in headerToggles.OrderBy(i => i.Effect.ToggleDescription))
+                    {
+                        listHeader.ToggleList.Add(new UIToggle(toggle.Effect, toggle.Mod));
+                    }
+                    headers.Add(listHeader);
+                }
+            }
+
+            /*
             foreach (Header header in LoadedHeaders.OrderBy(h => h.Priority))
             {
                 SoulTogglerHeader listHeader = new SoulTogglerHeader(header.HeaderDescription, header.Mod.Name, header.Item);
@@ -360,6 +392,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                     headers.Add(listHeader);
                 }
             }
+            */
 
 
             HeaderList.AddRange(headers);

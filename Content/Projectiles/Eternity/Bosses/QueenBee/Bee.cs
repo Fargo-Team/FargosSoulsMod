@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bee");
             Main.projFrames[Projectile.type] = 4;
         }
 

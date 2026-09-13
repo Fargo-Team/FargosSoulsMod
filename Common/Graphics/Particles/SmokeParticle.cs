@@ -61,12 +61,12 @@ namespace FargowiltasSouls.Assets.Particles
             int height = 28;
             Rectangle frame = new(width * horizontalFrame, height * Variant, width, height);
 
-            Vector2 origin = Vector2.Zero;
+            Vector2 origin = frame.Size()/2;
             float x = MathHelper.Clamp(frame.X + Texture.Frame.X, Texture.Frame.X, Texture.Frame.X + Texture.Frame.Width - width);
             float y = MathHelper.Clamp(frame.Y + Texture.Frame.Y, Texture.Frame.Y, Texture.Frame.Y + Texture.Frame.Height - height);
             Rectangle frameOnAtlas = new((int)x, (int)y, (int)width, (int)height);
-            Vector2 offset = new Vector2(-28, -28).RotatedBy(Rotation);
-            spriteBatch.Draw(Texture.Atlas.Texture.Value, Position - Main.screenPosition + offset, frameOnAtlas, Lighting.GetColor(Position.ToTileCoordinates(), DrawColor) * opacity, Rotation, origin, Scale * 2f, 0, 0f);
+            //Vector2 offset = new Vector2(-28, -28).RotatedBy(Rotation);
+            spriteBatch.Draw(Texture.Atlas.Texture.Value, Position - Main.screenPosition, frameOnAtlas, Lighting.GetColor(Position.ToTileCoordinates(), DrawColor) * opacity, Rotation, origin, Scale * 2f, 0, 0f);
         }
     }
 }

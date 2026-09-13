@@ -56,17 +56,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             HitsLeft--;
             FreezeTime = 4;
 
-            if (target.knockBackResist <= 0f)
+            if (target.knockBackResist <= 0f || hit.Knockback == 0)
                 return;
             Player player = Main.player[Projectile.owner];
-            target.velocity += player.DirectionTo(Main.MouseWorld) * 30f * target.knockBackResist;
+            Vector2 velocity = player.DirectionTo(Main.MouseWorld) * 30f * target.knockBackResist;
+            target.velocity += velocity;
             var gnpc = target.FargoSouls();
             gnpc.HeavyKnockbackDamage = damageDone;
             gnpc.HeavyKnockbackTimer = 30;
             gnpc.HeavyKnockbackPlayer = player.whoAmI;
-            target.netUpdate = true;
-
-
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)FargowiltasSouls.PacketID.SyncBaseballBatHeavyKnockback);
+                packet.Write((byte)target.whoAmI);
+                packet.WritePackedVector2(velocity);
+                packet.Write(gnpc.HeavyKnockbackDamage);
+                packet.Write((byte)gnpc.HeavyKnockbackTimer);
+                packet.Write((byte)gnpc.HeavyKnockbackPlayer);
+                packet.Send();
+            }
         }
         float SmootherStep(float edge0, float edge1, float x)
         {

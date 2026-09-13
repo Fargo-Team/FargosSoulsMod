@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class MoltenAmplifyBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "PlaceholderDebuff");
+        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
 
         public override void SetStaticDefaults()
         {

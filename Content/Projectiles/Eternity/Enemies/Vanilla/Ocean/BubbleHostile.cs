@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Ocean
     {
         public override string Texture => "Terraria/Images/Projectile_410";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Bubble");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.Bubble);

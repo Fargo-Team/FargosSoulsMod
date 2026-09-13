@@ -78,3 +78,4 @@ SummonMulticlass: O dano por lacaios diminui quando você ataca usando outras cl
 // AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
 // ImprovedGroundMinion: Improved minion targetting behaviour
 // ManaRegenPotion: Part of effect is now granted by default
+// Cutlass: Swings launch a ghostly cutlass

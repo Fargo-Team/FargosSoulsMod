@@ -16,9 +16,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     public class Sparkthrower : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
-        public override void SetStaticDefaults()
-        {
-        }
         public override void SetDefaults()
         {
             Item.width = 50;
@@ -223,20 +220,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 Projectile.timeLeft = 0;
         }
 
-        public override void OnSpawn(IEntitySource source)
-        {   
-            /*
-            byte color = (byte)(Main.rgbToHsl(Color.Yellow).X * 255f);
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
-            {
-                PositionInWorld = Projectile.Center,
-                MovementVector = Projectile.velocity,
-
-                UniqueInfoPiece = color
-            });
-            */
-        }
-
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
@@ -251,7 +234,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Rectangle sparkRect = theForbidden.Frame();
             Vector2 sparkOrigin = sparkRect.Size() / 2f;
 
-            //Main.NewText(lerp);
             Color sparkColor = Color.Orange with { A = 150 } * lerp;
             float scale = 0.75f * lerp;
             Main.EntitySpriteDraw(theForbidden, position, sparkRect, sparkColor * lerp, 0, sparkOrigin, scale, SpriteEffects.None, 0);

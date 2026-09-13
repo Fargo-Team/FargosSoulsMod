@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 SoundEngine.PlaySound(SoundID.Splash with { Pitch = -0.5f }, Projectile.Center);
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FishNukeExplosion>(), Projectile.damage, Projectile.knockBack * 2f, Projectile.owner, 0, 0, Main.rand.Next(0, 365));
                 Projectile.timeLeft = 20;
-                Projectile.hide = true;
+                Projectile.ai[0] = -2f;
                 Projectile.velocity *= 0;
                 Projectile.knockBack *= 2f;
                 Projectile.Resize(500, 500);

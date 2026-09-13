@@ -78,37 +78,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.DelBuff(0);
             }
 
-            /*if (npc.velocity.Length() < 5f) //old spam bones and skulls code
-            {
-                npc.velocity.Normalize();
-                npc.velocity *= 5f;
-            }
-            if (--Counter < 0)
-            {
-                Counter = 60;
-                if (npc.HasPlayerTarget && FargoSoulsUtil.HostCheck)
-                {
-                    Vector2 speed = Main.player[npc.target].Center - npc.Center;
-                    speed.X += Main.rand.Next(-20, 21);
-                    speed.Y += Main.rand.Next(-20, 21);
-                    speed.Normalize();
-                    speed *= 3f;
-                    speed += npc.velocity * 2f;
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ProjectileID.Skull, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer, -1f, 0);
-                }
-            }
-            if (++Counter2 > 6)
-            {
-                Counter2 = 0;
-                Vector2 speed = new Vector2(Main.rand.Next(-100, 101), Main.rand.Next(-100, 101));
-                speed.Normalize();
-                speed *= 6f;
-                speed += npc.velocity * 1.25f;
-                speed.Y -= Math.Abs(speed.X) * 0.2f;
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<SkeletronBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-            }*/
-
             if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost && npc.Hitbox.Intersects(Main.LocalPlayer.Hitbox))
             {
                 Main.LocalPlayer.immune = false;
@@ -426,11 +395,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnHitPlayer(npc, target, hurtInfo);
 
             target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
-            //target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 420);
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 420);
-
-            //target.immune = false; //handled by special checks in ai
-            //target.immuneTime = 0;
         }
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)

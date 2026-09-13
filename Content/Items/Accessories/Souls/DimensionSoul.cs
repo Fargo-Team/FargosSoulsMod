@@ -42,34 +42,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         public override bool? UseItem(Player player) => true;
 
-        public override void UseItemFrame(Player player)
-        {
-            if (player.itemTime == player.itemTimeMax / 2)
-            {
-                player.Spawn(PlayerSpawnContext.RecallFromItem);
-
-                for (int d = 0; d < 70; d++)
-                    Dust.NewDust(player.position, player.width, player.height, DustID.MagicMirror, 0f, 0f, 150, default, 1.5f);
-            }
-        }
-
-        public override void UpdateInventory(Player player)
-        {
-            //cell phone
-            player.accWatch = 3;
-            player.accDepthMeter = 1;
-            player.accCompass = 1;
-            player.accFishFinder = true;
-            player.accDreamCatcher = true;
-            player.accOreFinder = true;
-            player.accStopwatch = true;
-            player.accCritterGuide = true;
-            player.accJarOfSouls = true;
-            player.accThirdEye = true;
-            player.accCalendar = true;
-            player.accWeatherRadio = true;
-        }
-
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().DimensionSoul = true;

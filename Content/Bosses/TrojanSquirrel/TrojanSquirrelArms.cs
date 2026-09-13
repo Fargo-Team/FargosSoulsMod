@@ -262,15 +262,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 Vector2 pos = GetShootPos();
                                 SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup, pos);
-                                /*
-                                for (int j = 0; j < 20; j++)
-                                {
-                                    int d = Dust.NewDust(pos, 0, 0, DustID.SnowBlock, Scale: 3f);
-                                    Main.dust[d].noGravity = true;
-                                    Main.dust[d].velocity *= 4f;
-                                    Main.dust[d].velocity.X += NPC.direction * Main.rand.NextFloat(6f, 24f);
-                                }
-                                */
                             }
                         }
 

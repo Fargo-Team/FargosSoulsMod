@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2 };
         public static readonly SoundStyle Chimes = new SoundStyle(SoundsPath + "Chimes_", 4) with { Volume = 1f, MaxInstances = 8 };
         public static readonly SoundStyle ChimesBreak = new SoundStyle(SoundsPath + "Chimes_Break", 1) with { Volume = 0.8f, MaxInstances = 2 };
+        public static readonly SoundStyle BeeBuzz = new(SoundsPath + "BeeBuzz");
 
         public static readonly SoundStyle Sneeze = new(SoundsPath + "Sneeze");
 
@@ -164,5 +165,14 @@ namespace FargowiltasSouls.Assets.Sounds
         // Enemies
         public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
         public static readonly SoundStyle RavenSwoop = new SoundStyle(SoundsPath + "Enemies/RavenSwoop");
+        public static readonly SoundStyle RumbleShort = new SoundStyle(SoundsPath + "Enemies/RumbleShort");
+
+
+        // squirrel workshop
+
+        public const string SquirrelWorkshopPath = SoundsPath + "Enemies/SquirrelWorkshop/";
+
+        public static readonly SoundStyle SquirrelUnburrow = new SoundStyle(SquirrelWorkshopPath + "SquirrelUnburrow");
+        public static readonly SoundStyle SquirrelCharge = new SoundStyle(SquirrelWorkshopPath + "SquirrelCharge");
     }
 }

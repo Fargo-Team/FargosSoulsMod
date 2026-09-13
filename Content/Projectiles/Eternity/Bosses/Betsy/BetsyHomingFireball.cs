@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -34,7 +33,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Projectile.alpha = 60;
             Projectile.ignoreWater = true;
             Projectile.extraUpdates = 1;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

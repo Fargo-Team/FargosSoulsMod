@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Skeletron Prime");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.SkeletronPrime];
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;

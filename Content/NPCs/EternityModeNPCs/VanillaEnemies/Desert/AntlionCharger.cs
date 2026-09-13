@@ -192,5 +192,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                 npc.frame.Y = num * frame;
             }
         }
+        public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
+        {
+            if (DigTimer < 0)
+            {
+                modifiers.DisableKnockback();
+            }
+        }
     }
 }

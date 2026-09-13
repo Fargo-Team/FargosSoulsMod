@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Javelin");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     public class PlasmaArrow : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Plasma Arrow");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子矢");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 15;

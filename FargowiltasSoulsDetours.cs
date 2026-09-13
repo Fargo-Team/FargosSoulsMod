@@ -96,12 +96,14 @@ namespace FargowiltasSouls
             On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float += IgnorePlayerImmunityCooldowns;
             On_Player.PutHallowedArmorSetBonusOnCooldown += ShadowDodgeNerf;
             On_Player.QuickGrapple += DontDismountOnGrappleShoot;
+            On_Player.ApplyLifeAndOrMana += ApplyLifeAndOrMana;
+            On_Player.QuickHeal += QuickHeal;
             On_Player.QuickHeal_GetItemToUse += QuickHeal_GetItemToUse;
             On_Player.GrappleMovement += DontDismountOnGrappleLand;
             On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
-
+            
             On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
             On_Projectile.GetLastPrismHue += GetLastPrismHue;
 
@@ -357,9 +359,57 @@ namespace FargowiltasSouls
             orig(self, type, timeToAdd, quiet, foodHack);
         }
 
+        public static void ApplyLifeAndOrMana(On_Player.orig_ApplyLifeAndOrMana orig, Player self, Item item)
+        {
+            int heal = self.GetHealLife(item, true);
+            int oldHealth = self.statLife;
+
+            orig(self, item);
+
+            if (self.HasEffect<HallowOverheal>() && self.statLife == self.statLifeMax2)
+            {
+                int overheal = heal - (self.statLifeMax2 - oldHealth);
+                if (overheal > 0)
+                {
+                    int cap = HallowOverheal.MaxOverheal(self);
+                    overheal = Math.Min(overheal, cap);
+                    self.FargoSouls().TempHealthToGrant += overheal;
+                }
+            }
+        }
+
+        private void QuickHeal(On_Player.orig_QuickHeal orig, Player self)
+        {
+            int overheal = 1;
+            if (overheal > 0) // bypass conditions being unusable at max hp
+            {
+                self.statLifeMax2 += overheal;
+            }
+
+            orig(self);
+
+            if (overheal > 0)
+            {
+                self.statLifeMax2 -= overheal;
+            }
+            
+        }
+
         private Item QuickHeal_GetItemToUse(On_Player.orig_QuickHeal_GetItemToUse orig, Player self)
         {
+            int overheal = HallowOverheal.MaxOverheal(self);
+            if (overheal > 0) // bypass conditions being unusable at max hp
+            {
+                self.statLifeMax2 += overheal;
+            }
+                
             Item value = orig(self);
+
+            if (overheal > 0)
+            {
+                self.statLifeMax2 -= overheal;
+            }
+
 
             int num3 = 58;
             if (self.useVoidBag())

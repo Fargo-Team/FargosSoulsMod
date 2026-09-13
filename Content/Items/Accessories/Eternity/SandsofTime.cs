@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 11));
             ItemID.Sets.AnimatesAsSoul[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()
@@ -57,7 +58,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateVanity(Player player) => PassiveEffects(player);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetDamage(DamageClass.Generic) += 0.04f;
             ActiveEffects(player);
         }
         public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.SoulofTheMaster ? 60 : 60 * 3;

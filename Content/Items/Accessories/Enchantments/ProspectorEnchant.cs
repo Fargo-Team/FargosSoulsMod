@@ -1,7 +1,8 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -44,9 +45,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.nightVision = true;
 
             player.AddEffect<MiningSpelunk>(item);
-            player.AddEffect<MiningHunt>(item);
-            player.AddEffect<MiningDanger>(item);
-            player.AddEffect<MiningShine>(item);
             player.AddEffect<MiningArea>(item);
 
             player.FargoSouls().MiningImmunity = true;
@@ -56,9 +54,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             CreateRecipe()
                 .AddIngredient(ModContent.ItemType<MinerEnchant>())
-                .AddRecipeGroup("FargowiltasSouls:AnyCobaltBar", 30)
-                .AddIngredient(ItemID.RockGolemHead)
-                .AddIngredient(ItemID.MilkCarton)
+                .AddRecipeGroup("FargowiltasSouls:AnyMythrilBar", 30)
+                .AddRecipeGroup("FargowiltasSouls:AnyRubblemaker")
+                .AddIngredient(ItemID.DeadMansSweater) //preparation for it becoming an armor piece OHGOD
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
@@ -94,9 +92,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Tile tileSafely = Framing.GetTileSafely(x, y);
             if (TileID.Sets.CanBeDugByShovel[tileSafely.TileType] || TileID.Sets.Stone[tileSafely.TileType])
             {
-                int pickPower = 30;
+                int pickPower = item.pick;
                 if (tileSafely.HasTile && (TileID.Sets.Conversion.Grass[tileSafely.TileType] || TileID.Sets.Conversion.JungleGrass[tileSafely.TileType] || tileSafely.TileType == TileID.MushroomGrass || tileSafely.TileType == TileID.AshGrass))
-                    user.PickTile(x, y, 100);
+                    user.PickTile(x, y, Math.Max(pickPower, 100));
 
                 user.PickTile(x, y, pickPower);
             }

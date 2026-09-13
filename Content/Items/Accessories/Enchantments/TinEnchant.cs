@@ -57,8 +57,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public static int TinFloor(Player player)
         {
-            if (player.FargoSouls().Eternity)
-                return 50;
             if (!player.HasEffectEnchant<TinEffect>())
                 return 0;
             return 5;
@@ -67,17 +65,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.Eternity)
-            {
-                if (modPlayer.TinEternityDamage > 47.5f)
-                    modPlayer.TinEternityDamage = 47.5f;
-
-                if (player.HasEffect<EternityTin>())
-                {
-                    player.GetDamage(DamageClass.Generic) += modPlayer.TinEternityDamage;
-                    player.statDefense += (int)(modPlayer.TinEternityDamage * 10); //1 defense per .1 damage
-                }
-            }
 
             if (modPlayer.TinProcCD > 0)
                 modPlayer.TinProcCD--;
@@ -98,9 +85,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (modPlayer.TinCritBuffered && modPlayer.TinProcCD <= 0)
             {
                 modPlayer.TinCritBuffered = false;
-                if (player.HasEffectEnchant<TinEffect>() || modPlayer.Eternity)
+                if (player.HasEffectEnchant<TinEffect>())
                 {
-                    int gain = modPlayer.Eternity ? 10 : 5;
+                    int gain = 5;
                     modPlayer.TinCrit += gain;
                     if (modPlayer.TinCrit > modPlayer.TinCritMax)
                         modPlayer.TinCrit = modPlayer.TinCritMax;
@@ -110,15 +97,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 else
                     return;
 
-                if (modPlayer.Eternity)
-                {
-                    modPlayer.TinProcCD = 1;
-                    modPlayer.TinEternityDamage += .05f;
-                }
-                else
-                {
-                    modPlayer.TinProcCD = modPlayer.ForceEffect<TinEnchant>() ? 30 : 120;
-                }
+                modPlayer.TinProcCD = modPlayer.ForceEffect<TinEnchant>() ? 30 : 120;
             }
         }
 
@@ -130,8 +109,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             float oldCrit = modPlayer.TinCrit;
-            if (modPlayer.Eternity)
-                modPlayer.TinEternityDamage = 0;
             modPlayer.TinCrit = TinFloor(player);
 
             double diff = Math.Round(oldCrit - modPlayer.TinCrit, 1);
@@ -142,16 +119,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             //set max crit and current crit with no interference from accessory order
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.Eternity)
-            {
-                modPlayer.TinCritMax = 100;
-                FargoSoulsUtil.AllCritEquals(modPlayer.Player, modPlayer.TinCrit);
-            }
-            else
-            {
-                modPlayer.TinCritMax = (modPlayer.ForceEffect<TinEnchant>() && player.HasEffectEnchant<TinEffect>()) ? 35 : 25;
-                player.GetCritChance(DamageClass.Generic) += modPlayer.TinCrit;
-            }
+            modPlayer.TinCritMax = (modPlayer.ForceEffect<TinEnchant>() && player.HasEffectEnchant<TinEffect>()) ? 35 : 25;
+            player.GetCritChance(DamageClass.Generic) += modPlayer.TinCrit;
         }
     }
 }

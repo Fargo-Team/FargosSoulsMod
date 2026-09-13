@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn Scythe");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -32,10 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.hostile = true;
         }
 
-        public override bool? CanDamage()
-        {
-            return WorldSavingSystem.MasochistModeReal;
-        }
+        public override bool? CanDamage() => false;
 
         public override bool? CanHitNPC(NPC target)
         {
@@ -56,13 +52,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.velocity.Y -= 0.6f;
 
             Projectile.rotation += Projectile.localAI[0];
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -44,8 +44,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             player.GetCritChance(DamageClass.Generic) += 6;
             player.moveSpeed += 0.15f;
             player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
-            /*if (!player.HasEffect<TikiEffect>()) //no double dipping on whip speed!!! very scary.
-                player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.15f;*/
         }
 
         public override void AddRecipes()

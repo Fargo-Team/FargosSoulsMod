@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class TimeStopCDBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.TimeStopCDBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

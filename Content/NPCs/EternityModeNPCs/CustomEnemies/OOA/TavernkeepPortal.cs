@@ -1,12 +1,14 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -33,13 +35,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
             NPC.lifeMax = 1000;
             NPC.ShowNameOnHover = false;
             NPC.dontTakeDamage = true;
+            NPC.rarity = 1;
         }
 
         public ref float state => ref NPC.ai[0];
         public ref float timer => ref NPC.ai[1];
-
+        public override void OnSpawn(IEntitySource source)
+        {
+            WorldUpdatingSystem.TavernkeepPortal = NPC.whoAmI;
+        }
         public override void AI()
         {
+            WorldUpdatingSystem.TavernkeepPortal = NPC.whoAmI;
             NPC.dontTakeDamage = true;
             void SparkCircle(Vector2 center, int count, Color color, float posOffset, float vel, float scale, int lifeTime)
             {
@@ -379,6 +386,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
             }
 
             Main.EntitySpriteDraw(value17, vector18 + offset, rectangle7, color18, 0, origin8, 1, flip, 0f);
+        }
+    }
+    public class PortalInfoDisplay : GlobalInfoDisplay
+    {
+        public override void ModifyDisplayParameters(InfoDisplay currentDisplay, ref string displayValue, ref string displayName, ref Color displayColor, ref Color displayShadowColor)
+        {
+            /*if (currentDisplay == InfoDisplay.LifeformAnalyzer && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.TavernkeepPortal, ModContent.NPCType<TavernkeepPortal>()))
+            {
+                if (Main.npc[WorldUpdatingSystem.TavernkeepPortal].GivenOrTypeName == displayValue)
+                {
+                    // Piss yellow text
+                    displayColor = Main.OurFavoriteColor;
+                    displayShadowColor = displayColor * 0.1f;
+                    byte b = displayShadowColor.A = Main.mouseTextColor;
+                    byte a = b;
+                    displayColor.A = a;
+                }
+            }*/
         }
     }
 }

@@ -8,10 +8,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
     public class MimicTitanGlove : ModProjectile
     {
         public override string Texture => "Terraria/Images/Item_536";
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Titan Glove");
-        }
 
         public override void SetDefaults()
         {
@@ -23,7 +19,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.DamageType = DamageClass.Generic;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = false;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

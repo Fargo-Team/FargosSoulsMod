@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
         public override int ToggleItemType => ModContent.ItemType<SlimyShield>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 8);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 25);
         public override void PostUpdateEquips(Player player)
         {
             player.IncrementCooldownTowards<SlimyShieldEffect>(-1, 0);

@@ -135,6 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             behindNPCsAndTiles.Add(index);
         }
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronShockwave.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Color darkColor = Color.Blue;
@@ -170,24 +171,26 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 return false;
             var maxOpacity = Projectile.Opacity;
 
-            ManagedShader innerShader = ShaderManager.GetShader("FargowiltasSouls.BaronShockwave");
-            innerShader.TrySetParameter("colorMult", 7.35f);
-            innerShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            innerShader.TrySetParameter("radius", radius);
-            innerShader.TrySetParameter("anchorPoint", auraPos);
-            innerShader.TrySetParameter("screenPosition", Main.screenPosition);
-            innerShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            innerShader.TrySetParameter("nearbyPosition", nearbyPosition);
-            innerShader.TrySetParameter("maxOpacity", maxOpacity);
-            innerShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            innerShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            innerShader.TrySetParameter("arcWidth", arcWidth);
+            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronShockwave.CreateAutoloadPass();
 
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.nearbyPosition = nearbyPosition;
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.darkColor = darkColor.ToVector4();
+            Shader.Parameters.midColor = mediumColor.ToVector4();
+            Shader.Parameters.arcWidth = arcWidth;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, innerShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
+
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

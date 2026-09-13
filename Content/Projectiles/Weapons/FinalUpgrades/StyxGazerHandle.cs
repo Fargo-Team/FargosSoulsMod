@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class StyxGazerHandle : Deathrays.BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public StyxGazerHandle() : base(120) { }
         public int counter;
         public override void SetDefaults()
@@ -51,10 +51,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            //if (Projectile.localAI[0] == 0f)
-            //{
-            //   SoundEngine.PlaySound(SoundID.Zombie104 with { Volume = 0.6f, Pitch = 0 }, Projectile.Center);
-            //}
             float num801 = 1f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -68,8 +64,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.scale = num801;
             }
             float num804 = Projectile.velocity.ToRotation();
-            /*if (Main.npc[ai1].velocity != Vector2.Zero)
-                num804 += Projectile.ai[0];*/
             Projectile.rotation = num804 - 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
@@ -123,7 +117,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<AbomBlast>(), 0, 0f, Projectile.owner);
 
             target.AddBuff(BuffID.ShadowFlame, 300);
-            //target.immune[Projectile.owner] = Main.player[Projectile.owner].ownedProjectileCounts[ModContent.ProjectileType<BossWeapons.StyxGazer>()] > 0 ? 1 : 3;
         }
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;

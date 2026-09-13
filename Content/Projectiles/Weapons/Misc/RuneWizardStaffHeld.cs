@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -18,6 +19,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "RuneWizardStaff");
+        public static Asset<Texture2D> glowMask;
+
+        public override void Load()
+        {
+            if (!Main.dedServ)
+                glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Misc", "RuneWizardStaff_glow");
+            base.Load();
+        }
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 5;
@@ -213,6 +222,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
 
             Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(glowMask.Value, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rotation, origin, Projectile.scale, effects, 0);
             return false;
         }
     }

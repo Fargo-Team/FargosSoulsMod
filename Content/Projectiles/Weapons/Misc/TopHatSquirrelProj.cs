@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
     {
         public int Counter = 1;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "TophatSquirrelWeapon");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.TophatSquirrelWeapon.KEY;
 
         public override void SetStaticDefaults()
         {

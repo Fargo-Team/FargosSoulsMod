@@ -8,13 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantGlowything : ModProjectile
     {
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            // DisplayName.SetDefault("Retiray telegraph");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 18;

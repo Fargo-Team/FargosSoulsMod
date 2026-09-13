@@ -43,18 +43,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             int dustID = DustID.Torch;
             if (Projectile.alpha <= 0) //vanilla display code
             {
-                /*for (int i = 0; i < 2; ++i)
-                {
-                    if (!Main.rand.NextBool(4))
-                    {
-                        Dust dust = Dust.NewDustDirect(Projectile.Center - Projectile.Size / 4f, Projectile.width / 2, Projectile.height / 2,
-                            Utils.SelectRandom(Main.rand, new int[3] { 6, 31, 31 }), 0.0f, 0.0f, 0, default, 1f);
-                        dust.noGravity = true;
-                        dust.velocity *= 2.3f;
-                        dust.fadeIn = 1.5f;
-                        dust.noLight = true;
-                    }
-                }*/
                 Vector2 vector2_1 = 16f * new Vector2(0f, (float)Math.Cos(Projectile.frameCounter * 6.28318548202515 / 40.0 - (float)Math.PI / 2)).RotatedBy(Projectile.rotation);
                 Vector2 vector2_2 = Vector2.Normalize(Projectile.velocity);
 
@@ -90,18 +78,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (Projectile.alpha < 0)
                 {
                     Projectile.alpha = 0;
-                    /*float num1 = 16f;
-                    for (int index1 = 0; index1 < num1; ++index1)
-                    {
-                        Vector2 vector2 = -Vector2.UnitY.RotatedBy(index1 * (6.28318548202515 / num1)) * new Vector2(1f, 4f);
-                        vector2 = vector2.RotatedBy(Projectile.velocity.ToRotation());
-                        int index2 = Dust.NewDust(Projectile.Center, 0, 0, dustID, 0.0f, 0.0f, 0, default, 1f);
-                        Main.dust[index2].scale = 1.5f;
-                        Main.dust[index2].noLight = true;
-                        Main.dust[index2].noGravity = true;
-                        Main.dust[index2].position = Projectile.Center + vector2;
-                        Main.dust[index2].velocity = Main.dust[index2].velocity * 4f + Projectile.velocity * 0.3f;
-                    }*/
                 }
             }
             DelegateMethods.v3_1 = new Vector3(1f, 0.6f, 0.2f);

@@ -14,10 +14,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-    public class MutantTrueEyeDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class MutantTrueEyeDeathray : BaseDeathray
     {
-
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", FargoSoulsUtil.AprilFools ? "PhantasmalDeathray" : "PhantasmalDeathrayML");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayML.KEY;
         public MutantTrueEyeDeathray() : base(90) { }
         public override bool CanHitPlayer(Player target)
         {
@@ -32,16 +31,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*int ai1 = (int)Projectile.ai[1];
-            if (Main.projectile[ai1].active && Main.projectile[ai1].type == ModContent.ProjectileType<MutantTrueEyeL>())
-            {
-                Projectile.Center = Main.projectile[ai1].Center - Vector2.UnitY * 6f;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -113,49 +102,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-        }
-
-        public override bool PreDraw(ref Color lightColor) => false;
-
-        public float WidthFunction(float trailInterpolant) => Projectile.width * Projectile.scale * 1.3f;
-
-        public static Color ColorFunction(float trailInterpolant)
-        {
-            Color color = FargoSoulsUtil.AprilFools ? Color.Red : Color.Cyan;//Color.Lerp(new(31, 187, 192), new(51, 255, 191), trailInterpolant) * Projectile.Opacity;
-            color.A = 100;
-            return color;
-        }
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.hide)
-                return;
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance * 1.1f;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = Projectile.Center;// - Projectile.velocity * 70f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters. This one takes a fademap and a color.
-
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
-            FargoSoulsUtil.SetTexture1(FargoAssets.MutantStreak.Value);
-            // The laser should fade to this in the middle.
-            shader.TrySetParameter("mainColor", FargoSoulsUtil.AprilFools ? new Color(253, 252, 183, 100) : new Color(183, 252, 253, 100));
-            shader.TrySetParameter("stretchAmount", 3);
-            shader.TrySetParameter("scrollSpeed", 2f);
-            shader.TrySetParameter("uColorFadeScaler", 1f);
-            shader.TrySetParameter("useFadeIn", true);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 20);
         }
     }
 }

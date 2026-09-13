@@ -36,7 +36,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void AddEffects(Player player, Item item)
         {
             player.AddEffect<MeteorMomentumEffect>(item);
-            //player.AddEffect<MeteorTrailEffect>(item);
             player.AddEffect<MeteorEffect>(item);
         }
 
@@ -76,40 +75,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 DelegateMethods.v3_1 = new Vector3(1.2f, 0.6f, 0.4f);
                 Utils.PlotTileLine(player.Center, player.Center + player.velocity * 6f, 20f, DelegateMethods.CastLightOpen);
                 Utils.PlotTileLine(player.Left, player.Right, 20f, DelegateMethods.CastLightOpen);
-
-                /*if (!player.FargoSouls().NoMomentum && !player.mount.Active) //overriden by nomomentum
-                {
-                    player.runAcceleration *= 1.3f;
-                    player.runSlowdown *= 1.3f;
-                }
-                if (player.HasEffect<MeteorTrailEffect>())
-                {
-                    const int SparkDelay = 2;
-                    int Timer = (int)(Main.GlobalTimeWrappedHourly * 60) % 60;
-                    if (player.velocity != Vector2.Zero && Timer % SparkDelay == 0)
-                    {
-                        for (int i = -1; i < 2; i += 2)
-                        {
-                            Vector2 vel = (-player.velocity).RotatedBy(i * MathHelper.Pi / 7).RotatedByRandom(MathHelper.Pi / 12);
-                            int damage = 22;
-                            Vector2 pos = player.Center;
-                            Vector2 offset = Vector2.Normalize(player.velocity).RotatedBy(MathHelper.PiOver2 * -i) * (player.width / 2);
-                            Projectile.NewProjectile(GetSource_EffectItem(player), pos + offset, vel, ModContent.ProjectileType<MeteorFlame>(), FargoSoulsUtil.HighestDamageTypeScaling(player, damage), 0.5f, player.whoAmI);
-                        }
-                    }
-                }
-                */
             }
         }
     }
-    /*
-    public class MeteorTrailEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
-        public override int ToggleItemType => ModContent.ItemType<MeteorEnchant>();
-        public override bool ExtraAttackEffect => true;
-    }
-    */
+
     public class MeteorEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();

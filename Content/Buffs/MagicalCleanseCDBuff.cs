@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class MagicalCleanseCDBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", Name);
+        public override string Texture => FargoTexture.Content.Buffs.MagicalCleanseCDBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

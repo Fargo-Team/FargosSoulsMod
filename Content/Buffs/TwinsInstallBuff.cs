@@ -6,12 +6,12 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class TwinsInstallBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", Name);
+        public override string Texture => FargoTexture.Content.Buffs.TwinsInstallBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;
             Main.debuff[Type] = true;
-            Main.buffNoTimeDisplay[Type] = true;
+            //Main.buffNoTimeDisplay[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)
@@ -21,10 +21,16 @@ namespace FargowiltasSouls.Content.Buffs
             if (player.lifeRegen > 0)
                 player.lifeRegen = 0;
             player.lifeRegenTime = 0f;
-            player.lifeRegen -= 24;
-            player.statDefense -= 15;
-            if (player.buffTime[buffIndex] < 2)
-                player.buffTime[buffIndex] = 2;
+
+            player.lifeRegen -= 6;
+            player.statDefense -= 5;
+
+            if (!player.FargoSouls().DubiousCircuitry)
+            {
+                if (player.buffTime[buffIndex] < 2)
+                    player.buffTime[buffIndex] = 2;
+            }
+            
             player.FargoSouls().TwinsInstall = true;
         }
     }

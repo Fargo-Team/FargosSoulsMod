@@ -18,11 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             "FargowiltasSouls/Content/Bosses/MutantBoss/MutantDestroyerTail_April" :
             "FargowiltasSouls/Assets/Textures/EModeResprites/NPC_136";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("The Destroyer");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 24;
@@ -78,14 +73,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if ((int)Main.time % 120 == 0) Projectile.netUpdate = true;
 
             int num1038 = 30;
-
-            //dust!
-            /*int dustId = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.BlueTorch, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.BlueTorch, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId3].noGravity = true;*/
 
             bool flag67 = false;
             Vector2 value67 = Vector2.Zero;

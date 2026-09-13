@@ -94,12 +94,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.Center = mutant.Center;
             }
 
-            /*Vector2 target = new Vector2(mutant.localAI[1], mutant.localAI[2]);
-            Vector2 distance = target - mutant.Center;
-            NPC.Center = target;
-            NPC.position.X += distance.X * NPC.ai[1];
-            NPC.position.Y += distance.Y * NPC.ai[2];*/
-
             if (--NPC.ai[3] == 0)
             {
                 int ai0;
@@ -124,22 +118,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreKill() => false;
 
-        public override void FindFrame(int frameHeight)
-        {
-            /*if (++NPC.frameCounter > 6)
-            {
-                NPC.frameCounter = 0;
-                NPC.frame.Y += frameHeight;
-                if (NPC.frame.Y >= 4 * frameHeight)
-                    NPC.frame.Y = 0;
-            }*/
-        }
-
-        public override void BossHeadSpriteEffects(ref SpriteEffects spriteEffects)
-        {
-            //spriteEffects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-        }
-
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D mutant = Terraria.GameContent.TextureAssets.Npc[Type].Value;
@@ -147,13 +125,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Vector2 mutantOrigin = mutantRectangle.Size() / 2f;
 
             // 26 = ID of the fishron wings texture.
-
             Vector2 scale = new(1);
 
             Texture2D wings = TextureAssets.Wings[26].Value;
             Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
             Rectangle wingsRectangle = new(0, 62 * (NPC.frame.Y / 62), 86, 62);
-            //Main.NewText((NPC.frame.Y / 62));
             Vector2 wingsOrigin = wingsRectangle.Size() / 2f;
             Vector2 wingOffset = new(NPC.spriteDirection < 0 ? 12 : -12, 0);
 

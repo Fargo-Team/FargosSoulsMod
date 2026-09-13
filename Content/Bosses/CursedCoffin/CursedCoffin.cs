@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     [AutoloadBossHead]
     public partial class CursedCoffin : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_Bosses.KEY;
 
         private static Asset<Texture2D> BackTexture;
 
@@ -105,9 +105,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             if (!Main.dedServ)
             {
-                BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back");
-                GlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Glow");
-                MaskGlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_MaskGlow");
+                BackTexture = FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_Back.Asset;
+                GlowTexture = FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_Glow.Asset;
+                MaskGlowTexture = FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_MaskGlow.Asset;
             }
 
         }
@@ -115,7 +115,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
-                //BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.any,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             });
 
@@ -175,6 +174,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 return false;
             if (StateMachine.CurrentState.Identifier == BehaviorStates.SlamWShockwave && NPC.velocity.Y <= 0)
                 return false;
+            if (StateMachine.CurrentState.Identifier == BehaviorStates.WavyShotSlam && NPC.velocity.Y <= 0)
+                return false;
             return base.CanHitPlayer(target, ref cooldownSlot);
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
@@ -188,15 +189,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             return new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height / 3);
         }
-
-        /*
-        public Rectangle MaskHitbox()
-        {
-            Vector2 maskCenter = MaskCenter();
-            int maskRadius = 24;
-            return new((int)(maskCenter.X - maskRadius * NPC.scale), (int)(maskCenter.Y - maskRadius * NPC.scale), maskRadius * 2, maskRadius * 2);
-        }
-        */
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
@@ -238,18 +230,18 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         #endregion
 
         #region Overrides
-        public override void HitEffect(NPC.HitInfo hit)
+        public override bool SpecialOnKill()
         {
-            if (NPC.life <= 0)
+            if (Main.netMode != NetmodeID.Server)
             {
-
                 for (int i = 1; i <= 4; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
+                    Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
                 }
-
+            }
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
                 for (int i = 0; i < 100; i++)
                 {
                     Vector2 inVel = Main.rand.NextVector2Circular(0.65f, 1f);
@@ -258,10 +250,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     {
                         Main.projectile[p].Opacity = 0.4f;
                     }
-
                 }
             }
-
+            return base.SpecialOnKill();
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

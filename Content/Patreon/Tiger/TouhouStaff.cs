@@ -118,10 +118,6 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                 .AddIngredient<DeviatingEnergy>(10)
                 .AddIngredient(ItemID.Leather, 3)
                 .AddRecipeGroup("FargowiltasSouls:AnyFairy", 5)
-                /*.AddIngredient(ItemID.FlinxFur, 10)
-                .AddIngredient(ItemID.ZebraSwallowtailButterfly, 10)//recipe group tm
-                .AddIngredient(ItemID.Firefly, 10)
-                .AddIngredient(ItemID.Feather, 10)*/
                 .AddTile(TileID.Anvils)
                 .Register();
             }

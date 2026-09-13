@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
     {
         public override string Texture => FargoSoulsUtil.AprilFools ?
             "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpear_April" :
-            FargoAssets.GetAssetString("Content/Projectiles/Weapons/FinalUpgrades", "Penetrator");
+            FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -261,7 +261,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     drawRotation = MathHelper.Lerp(drawRotation, endRotation, modifier);
 
                     Utilities.Draw(Main.spriteBatch, glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor with { A = 255 }, drawRotation, null, Vector2.One * scale, SpriteEffects.None);
-                    //SpriteBatch.Draw(glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor, drawRotation, gloworigin2, scale, SpriteEffects.None, 0);
                 }
             }
 

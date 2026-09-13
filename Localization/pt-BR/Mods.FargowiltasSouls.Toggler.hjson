@@ -88,7 +88,7 @@
 // ShadowForceDashEffect: Shadow Dash
 // SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 // FossilBones: Fossil Bones On Hit
-// HallowEffect: Hallowed Healing Potions
+// HallowEffect: Hallowed Potion Repel
 // AncientHallowMinion: Ancient Hallowed Blade
 // SpectreOnHitEffect: Spirits On Hit
 // ForbiddenEffect: Forbidden Storm
@@ -137,6 +137,7 @@
 // RemoteControlDR: Supercharge When Hit
 // ProbeMinionEffect: Probes Minion
 // RemoteLightningEffect: Lightning Strike
+// InstallLightningEffect: Lightning Infuse
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 // RottingHeartEaters: Tiny Eaters
 // GuttedHeartEffect: Creeper Shield
@@ -160,10 +161,7 @@ MutantArmorHeader: Verdadeira Armadura do Mutant
 // MeleeSpeedEffect: Melee Speed
 // UniverseSpeedEffect: Universe Attack Speed
 // WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-// MiningHunt: Mining Hunter Buff
-// MiningDanger: Mining Dangersense Buff
-// MiningSpelunk: Mining Spelunker Buff
-// MiningShine: Mining Shine Buff
+// MiningSpelunk: Mining Light and Spelunker
 // MiningArea: Prospector Mining Area
 // BuilderEffect: Builder Mode
 // ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"

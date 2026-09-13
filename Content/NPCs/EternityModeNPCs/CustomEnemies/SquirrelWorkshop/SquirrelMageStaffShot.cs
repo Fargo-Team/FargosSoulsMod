@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.friendly = false;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 300;
-            Projectile.tileCollide = true;
+            Projectile.tileCollide = false;
         }
         public ref float Variant => ref Projectile.ai[0];
         public int TorchType => ((int)Variant) switch { 0 => TorchID.Purple, 1 => TorchID.Yellow, 2 => TorchID.Blue, 3 => TorchID.Green, 4 => TorchID.Red, 5 => TorchID.Yellow, _ => TorchID.White };
@@ -50,9 +50,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             return Math.Sqrt(dX * dX + dY * dY) <= Projectile.width / 2;
         }
-
+        public int timer;
         public override void AI()
         {
+            if (++timer > 3)
+                Projectile.tileCollide = true;
             Lighting.AddLight(Projectile.Center, TorchType);
 
             for (int i = 0; i < 3; i++)

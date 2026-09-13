@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             {
                 if (npc.damage < 35) //base is 20, has 0.6x difficulty scaling
                     npc.damage = 35; //needs to be a larger buff due to difficulty scaling
+                npc.noTileCollide = true;
             }
         }
 

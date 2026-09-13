@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
@@ -28,7 +29,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
             Intensity += inc;
 
-            SetFilter();
+            if (!ClientConfig.Instance.PhotosensitivityMode)
+                SetFilter();
         }
 
         private void SetFilter()

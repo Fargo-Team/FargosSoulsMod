@@ -18,11 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
     {
         public override string Texture => "Terraria/Images/Projectile_578";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Vortex");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -60,7 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     float dragSpeed = Projectile.Distance(player.Center) / 60;
                     player.position += Projectile.DirectionFrom(player.Center) * dragSpeed;
                     player.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
-                    player.wingTime = 60;
+                    player.wingTime = player.wingTimeMax;
                 }
             }
             ;
@@ -186,19 +181,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Projectile.scale = maxScale;
                 Projectile.alpha = 0;
                 Projectile.rotation = Projectile.rotation - rotationMult * (float)Math.PI / 60f;
-                /*
-                if (Main.rand.NextBool())
-                {
-                    Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                    Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
-                    dust.noGravity = true;
-                    dust.position = Projectile.Center - spinningpoint * Main.rand.Next(10, 21);
-                    dust.velocity = spinningpoint.RotatedBy((float)Math.PI / 2, new Vector2()) * 6f;
-                    dust.scale = 0.5f + Main.rand.NextFloat();
-                    dust.fadeIn = 0.5f;
-                    dust.customData = Projectile.Center;
-                }
-                */
 
                 if (Projectile.ai[1] != 0)
                 {
@@ -256,47 +238,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Projectile.rotation = Projectile.rotation - rotationMult * (float)Math.PI / 30f;
                 if (Projectile.alpha >= 255)
                     Projectile.Kill();
-
-                /*
-                Vector2 spinningpoint1 = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                Dust dust1 = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint1 * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
-                dust1.noGravity = true;
-                dust1.position = Projectile.Center - spinningpoint1 * Main.rand.Next(10, 21);
-                dust1.velocity = spinningpoint1.RotatedBy((float)Math.PI / 2, new Vector2()) * 6f;
-                dust1.scale = 0.5f + Main.rand.NextFloat();
-                dust1.fadeIn = 0.5f;
-                dust1.customData = Projectile.Center;
-                */
             }
-
-            /*
-            if (Main.rand.NextBool())
-            {
-                Dust dust3 = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, new Color(), 1f)];
-                dust3.velocity *= 5f;
-                dust3.fadeIn = 1f;
-                dust3.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                dust3.noGravity = true;
-            }
-            */
-
-            /*
-            float num1 = 0.5f;
-            for (int i = 0; i < 5; ++i)
-            {
-                if (Main.rand.NextFloat() >= num1)
-                {
-                    float f = Main.rand.NextFloat() * 6.283185f;
-                    float num2 = Main.rand.NextFloat();
-                    Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), 229, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
-                    dust.scale = 0.9f;
-                    dust.fadeIn = 1.15f + num2 * 0.3f;
-                    //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
-                    dust.noGravity = true;
-                    //dust.noLight = true;
-                }
-            }
-            */
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -334,7 +276,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (Projectile.hide)
                 overWiresUI.Add(index);
         }
-
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -356,22 +298,29 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             Vector4 shaderColor = Color.Cyan.ToVector4();
             shaderColor.W = 1;
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.BlackHoleShader");
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("midColor", shaderColor);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("mults", new Vector2(0.125f, 14));
+
+            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.CreateAutoloadPass();
+
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.midColor = shaderColor;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.mults = new Vector2(0.125f, 14);
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
+
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+
+
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 

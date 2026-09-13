@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
 {
     public class AbomPresenceBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Boss", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Boss.AbomPresenceBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

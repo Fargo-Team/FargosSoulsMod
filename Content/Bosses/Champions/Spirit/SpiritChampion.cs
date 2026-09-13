@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -95,7 +96,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
@@ -240,25 +240,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         for (int i = 0; i < 20; i++)
                         {
                             int dust = Dust.NewDust(dustPos - new Vector2(16, 16), 32, 32, DustID.Smoke, 0f, 0f, 100, default, 2f);
-                            //Main.dust[dust].velocity *= 1.4f;
                         }
-
-                        /*for (int i = 0; i < 20; i++)
-                        {
-                            int dust = Dust.NewDust(dustPos - new Vector2(16, 16), 32, 32, 6, 0f, 0f, 100, default(Color), 3.5f);
-                            Main.dust[dust].noGravity = true;
-                            Main.dust[dust].velocity *= 7f;
-                            dust = Dust.NewDust(dustPos - new Vector2(16, 16), 32, 32, 6, 0f, 0f, 100, default(Color), 1.5f);
-                            Main.dust[dust].velocity *= 3f;
-                        }*/
 
                         float scaleFactor9 = 0.5f;
                         for (int j = 0; j < 4; j++)
                         {
                             int gore = Gore.NewGore(NPC.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
                             Main.gore[gore].velocity *= scaleFactor9;
-                            //Main.gore[gore].velocity.X += 1f;
-                            //Main.gore[gore].velocity.Y += 1f;
                         }
                     }
                 }
@@ -638,72 +626,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         if (NPC.Distance(targetPos) > 25)
                             Movement(targetPos, 0.8f, 24f);
 
-                        /* lol!
-                        const float distance = 150;
-
-                        for (int i = 0; i < 20; i++)
-                        {
-                            Vector2 offset = new();
-                            double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                            offset.X += (float)(Math.Sin(angle) * distance);
-                            offset.Y += (float)(Math.Cos(angle) * distance);
-                            Dust dust = Main.dust[Dust.NewDust(
-                                NPC.Center + offset - new Vector2(4, 4), 0, 0,
-                                DustID.GemTopaz, 0, 0, 100, Color.White, 1f
-                                )];
-                            dust.velocity = NPC.velocity;
-                            //if (Main.rand.NextBool(3)) dust.velocity += Vector2.Normalize(offset) * -5f;
-                            dust.noGravity = true;
-                        }
-
-                        if (NPC.ai[1] > 80)
-                        {
-                            Main.projectile.Where(x => x.active && x.friendly && !FargoSoulsUtil.IsSummonDamage(x, false)).ToList().ForEach(x => //reflect projectiles
-                            {
-                                if (Vector2.Distance(x.Center, NPC.Center) <= distance)
-                                {
-                                    for (int i = 0; i < 5; i++)
-                                    {
-                                        int dustId = Dust.NewDust(x.position, x.width, x.height, DustID.GemTopaz,
-                                            x.velocity.X * 0.2f, x.velocity.Y * 0.2f, 100, default, 1.5f);
-                                        Main.dust[dustId].noGravity = true;
-                                    }
-
-                                    // Set ownership
-                                    x.hostile = true;
-                                    x.friendly = false;
-                                    x.owner = Main.myPlayer;
-                                    x.damage /= 4;
-
-                                    // Turn around
-                                    x.velocity *= -1f;
-
-                                    // Flip sprite
-                                    if (x.Center.X > NPC.Center.X * 0.5f)
-                                    {
-                                        x.direction = 1;
-                                        x.spriteDirection = 1;
-                                    }
-                                    else
-                                    {
-                                        x.direction = -1;
-                                        x.spriteDirection = -1;
-                                    }
-
-                                    //x.netUpdate = true;
-
-                                    if (x.owner == Main.myPlayer)
-                                        Projectile.NewProjectile(NPC.GetSource_FromThis(), x.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.Souls.IronParry>(), 0, 0f, Main.myPlayer);
-                                }
-                            });
-                        }
-
-                        */
                         if (NPC.ai[1] == 0)
                         {
                             SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
-                            //if (FargoSoulsUtil.HostCheck)
-                            //    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -6);
                         }
 
                         if (++NPC.ai[3] > 10) //spirits
@@ -793,9 +718,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     NPC.ai[0]++;
                     break;
 
-                /*case 10:
-                    goto case 0;*/
-
                 default:
                     NPC.ai[0] = 0;
                     goto case 0;
@@ -827,15 +749,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         }
                     }
                 }
-                /*
-                for (int i = 0; i < 20; i++) //dust
-                {
-                    int d = Dust.NewDust(NPC.Center + auraDistance * Vector2.UnitX.RotatedBy(Math.PI * 2 * Main.rand.NextDouble()), 0, 0, DustID.GemTopaz);
-                    Main.dust[d].velocity = NPC.velocity;
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].scale++;
-                }
-                */
             }
         }
 
@@ -953,12 +866,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<AccursedRags>(), 4));
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.SpiritAuraShader.Parameters> SpiritAuraShader;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = drawColor;
@@ -971,11 +883,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                 Color color27 = color26 * 0.5f;
                 color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
                 Vector2 value4 = NPC.oldPos[i];
-                float num165 = NPC.rotation; //NPC.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
+                float num165 = NPC.rotation;
+                Main.EntitySpriteDraw(texture2D13, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
 
             if (NPC.localAI[2] != 0 && WorldSavingSystem.EternityMode) //aura
             {
@@ -995,23 +907,23 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     return false;
                 var maxOpacity = NPC.Opacity;
 
-                ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.SpiritAuraShader");
-                borderShader.TrySetParameter("colorMult", 7.35f);
-                borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-                borderShader.TrySetParameter("radius", radius);
-                borderShader.TrySetParameter("anchorPoint", auraPos);
-                borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-                borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                borderShader.TrySetParameter("playerPosition", target.Center);
-                borderShader.TrySetParameter("maxOpacity", maxOpacity);
-                borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-                borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-                borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+                SpiritAuraShader ??= ShaderEffect.Auras.SpiritAuraShader.CreateAutoloadPass();
+
+                SpiritAuraShader.Parameters.colorMult = 7.35f;
+                SpiritAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+                SpiritAuraShader.Parameters.radius = radius;
+                SpiritAuraShader.Parameters.anchorPoint = auraPos;
+                SpiritAuraShader.Parameters.screenPosition = Main.screenPosition;
+                SpiritAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                SpiritAuraShader.Parameters.playerPosition = target.Center;
+                SpiritAuraShader.Parameters.maxOpacity = maxOpacity;
 
                 spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SpiritAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+                SpiritAuraShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 spriteBatch.End();

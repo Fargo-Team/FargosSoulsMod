@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -97,11 +98,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             return Color.Lerp(Color.Goldenrod, Color.Transparent, completionRatio) * 0.4f * opacity * Projectile.Opacity;
         }
 
+        private static WrapperShaderData<ShaderEffect.Trails.WillChampTrail.Parameters> Shader;
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.WillChampTrail");
-            FargoSoulsUtil.SetTexture1(FargoAssets.MagmaStreak.Value);
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
+            //TODO: move to jasper prim system because imogen's shitty ass system can only input ManagedShaders (genius!!!! seriously why)
+            Shader ??= ShaderEffect.Trails.WillChampTrail.CreateAutoloadPass();
+
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.MagmaStreak.Value;
+            //PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: Shader), 44);
         }
     }
 }

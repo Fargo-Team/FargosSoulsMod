@@ -61,7 +61,6 @@ namespace FargowiltasSouls.Content.Patreon.Sam
             TileID.Sets.HousingWalls[Type] = true; //needed for non-solid blocks to count as walls
             TileID.Sets.HasOutlines[Type] = true;
             LocalizedText name = CreateMapEntryName();
-            // name.SetDefault("Squidward Door");
             AddMapEntry(new Color(200, 200, 200), name);
 
             AdjTiles = [TileID.OpenDoor];
@@ -72,12 +71,6 @@ namespace FargowiltasSouls.Content.Patreon.Sam
         {
             return true;
         }
-        /*
-        public override void KillMultiTile(int i, int j, int frameX, int frameY)
-        {
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 32, 48, ModContent.ItemType<SquidwardDoor>());
-        }
-        */
         public override void MouseOver(int i, int j)
         {
             Player player = Main.LocalPlayer;

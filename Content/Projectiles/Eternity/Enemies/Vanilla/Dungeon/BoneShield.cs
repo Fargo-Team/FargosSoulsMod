@@ -41,6 +41,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         {
             Projectile.hide = false;
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
+            int variant = Main.npc[(int)OwnerIndex].type switch
+            {
+                NPCID.AngryBones => 0,
+                NPCID.AngryBonesBig => 1,
+                NPCID.AngryBonesBigMuscle => 2,
+                NPCID.AngryBonesBigHelmet => 3,
+                _ => 0
+            };
+            Rectangle rect = new(0, 24 * variant, 18, 24);
+            Vector2 origin = rect.Size() / 2f;
             lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
             float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
             SpriteEffects effects = SpriteEffects.None;
@@ -48,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             Color glowColorBase = AngryBones.weaponGlowColor((int)Projectile.localAI[0]);
             if (OwnerIndex > -1 && Main.npc[(int)OwnerIndex].spriteDirection == -1)
             {
-                effects = SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;
+                effects = SpriteEffects.FlipHorizontally;
             }
             float fade = 30;
             if (AttackTimer > 0 && AttackTimer < AngryBones.TelegraphTime + fade)
@@ -63,10 +73,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     Color glowColor = glowColorBase with { A = 0 } * 0.7f * lightLevel * progress * 2f;
 
 
-                    Main.EntitySpriteDraw(t.Value, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, t.Size() / 2, Projectile.scale, effects);
+                    //Main.EntitySpriteDraw(t.Value, Projectile.Center + afterimageOffset - Main.screenPosition, rect, glowColor, Projectile.rotation, t.Size() / 2, Projectile.scale, effects);
                 }
             }
-            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, t.Size() / 2, 1, effects);
+            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, rect, lightColor, Projectile.rotation, origin, 1, effects);
             if (OwnerIndex >= 0)
             {
                 Main.instance.DrawHealthBar(Projectile.Bottom.X, Projectile.Bottom.Y, (int)ShieldHealth, (int)ShieldMaxHealth, 0.8f, 0.5f);
@@ -81,12 +91,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
 
         public override void SendExtraAI(BinaryWriter writer)
         {
-            writer.Write(Projectile.localAI[0]);
             writer.Write(Projectile.localAI[1]);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            Projectile.localAI[0] = reader.ReadSingle();
             Projectile.localAI[1] = reader.ReadSingle();
         }
         public override void OnSpawn(IEntitySource source)
@@ -103,55 +111,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            //SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
             for (int i = 0; i < 20; i++)
             {
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Bone);
                 d.velocity *= 0.5f;
             }
-            if (FargoSoulsUtil.HostCheck)
-            {
-                if (AngryBones.HellBone.Contains((int)Projectile.localAI[0]))
-                {
-                    Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ProjectileID.InfernoHostileBlast, Projectile.damage, 10);
-                    proj.timeLeft = 30;
-                    NetMessage.SendData(MessageID.SyncProjectile, number: proj.whoAmI);
-                }
-                if (AngryBones.RustBone.Contains((int)Projectile.localAI[0]))
-                {
-                    Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BloodDroplet>(), Projectile.damage, 10);
-                }
-            }
         }
         public override bool CanHitPlayer(Player target)
         {
             return AttackTimer > AngryBones.TelegraphTime && AttackTimer < AngryBones.TelegraphTime + AngryBones.AttackTime ? base.CanHitPlayer(target) : false;
-        }
-        public override bool OnTileCollide(Vector2 oldVelocity)
-        {
-            if (!AngryBones.BlueBone.Contains((int)Projectile.localAI[0]))
-            {
-                if (Collision.SolidCollision(Projectile.TopLeft, Projectile.width, -6))
-                {
-                    Projectile.velocity.Y = 5;
-
-                    Projectile.velocity.X = oldVelocity.X;
-                    return false;
-                }
-                if (Projectile.oldVelocity.Y <= 0)
-                {
-                    return false;
-                }
-            }
-            else
-            {
-                if (oldVelocity.Y != Projectile.velocity.Y)
-                    Projectile.velocity.Y = -oldVelocity.Y;
-                if (oldVelocity.X != Projectile.velocity.X)
-                    Projectile.velocity.X = -oldVelocity.X;
-                return false;
-            }
-            return base.OnTileCollide(oldVelocity);
         }
         public override void AI()
         {
@@ -159,24 +128,26 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             if ((int)OwnerIndex >= 0 && (Main.npc[(int)OwnerIndex] == null || !Main.npc[(int)OwnerIndex].Alive() || !AngryBones.AllBones.Contains(Main.npc[(int)OwnerIndex].type)))
             {
                 OwnerIndex = -1;
-            }
-            if (OwnerIndex == -1)
-            {
-                Projectile.height = (int)(12 * Projectile.scale);
-                Projectile.tileCollide = true;
-                Projectile.velocity = new Vector2(0, -8).RotatedByRandom(MathHelper.ToRadians(10));
-                OwnerIndex = -2;
-            }
-            else if (OwnerIndex == -2)
-            {
-
-                Projectile.velocity += new Vector2(0, 0.2f);
-                Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.Length() * 2);
+                Projectile.Kill();
             }
             else
             {
-                NPC owner = Main.npc[(int)OwnerIndex];
-                Projectile.localAI[0] = owner.type;
+                int index = (int)OwnerIndex;
+
+                if (!index.IsWithinBounds(Main.maxNPCs))
+                {
+                    Projectile.Kill();
+                    return;
+                }
+
+                NPC owner = Main.npc[index];
+
+                if (!owner.Alive())
+                {
+                    Projectile.Kill();
+                    return;
+                }
+
                 owner.knockBackResist = 0;
                 if (owner.TryGetGlobalNPC(out AngryBones skele))
                     AttackTimer = skele.AttackTimer;
@@ -193,15 +164,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 }
                 //Projectile.Center += new Vector2(15 * owner.spriteDirection, 0);
                 Projectile.velocity = Vector2.Zero;
-                float downAngle = owner.spriteDirection == 1 ? 20 : -20;
-                float upAngle = owner.spriteDirection == 1 ? -15 : 15;
-                if (owner.frame.Y >= 5 * owner.frame.Height && owner.frame.Y <= 7 * owner.frame.Height || owner.frame.Y >= 12 * owner.frame.Height && owner.frame.Y <= 14 * owner.frame.Height)
+                float downAngle = 20 * owner.spriteDirection;
+                float upAngle = -15 * owner.spriteDirection;
+                int frame = owner.frame.Y / owner.frame.Height;
+                if (frame >= 5 && frame <= 7 || frame >= 12 && frame <= 14)
                 {
-                    Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(downAngle), 0.08f);
+                    Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(downAngle), 0.04f);
                 }
                 else
                 {
-                    Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(upAngle), 0.08f);
+                    Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(upAngle), 0.04f);
                 }
                 if (Projectile.ai[1] <= 0)
                 {

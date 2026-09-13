@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -16,6 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class ArchWizardsSoul : BaseSoul
     {
         public Asset<Texture2D> glowTexture;
+        public override float DrawScaleMultiplier => 1.1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

@@ -2,7 +2,6 @@ using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -12,6 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
     public class UniverseSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.15f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.GetCritChance(damageClass) += 25;
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            //use speed, velocity, debuffs, crit dmg, mana up, double knockback
+            //use speed, velocity, crit dmg, mana up, double knockback
             modPlayer.UniverseSoul = modPlayer.UniverseSoulBuffer = true;
             //modPlayer.UniverseCore = true;
 
@@ -81,11 +81,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
     public class UniverseSpeedEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<UniverseHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<UniverseSoul>();
         public override void PostUpdateEquips(Player player)
         {
-            float speed = player.FargoSouls().Eternity ? 2.5f : 0.25f;
+            float speed = player.FargoSouls().Eternity ? 1f : 0.25f;
             player.FargoSouls().AttackSpeed += speed;
         }
     }

@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Mounts
 {
     public class TrojanSquirrelMountBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Mounts", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Mounts.TrojanSquirrelMountBuff.KEY;
         public override bool IsLoadingEnabled(Mod mod) => false;
         public override void SetStaticDefaults()
         {

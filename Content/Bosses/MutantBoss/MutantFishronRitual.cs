@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantFishronRitual : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/DukeFishron", "FishronRitual");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.DukeFishron.FishronRitual.KEY;
 
         private const int safeRange = 150;
         public override void SetDefaults()
@@ -86,22 +86,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             Projectile.scale = 1f - Projectile.alpha / 255f;
             Projectile.rotation += (float)Math.PI / 70f;
-
-            /*int num1 = (300 - Projectile.timeLeft) / 60;
-            float num2 = Projectile.scale * 0.4f;
-            float num3 = Main.rand.Next(1, 3);
-            Vector2 vector2 = new Vector2(Main.rand.Next(-10, 11), Main.rand.Next(-10, 11));
-            vector2.Normalize();
-            int index2 = Dust.NewDust(Projectile.Center, 0, 0, 135, 0f, 0f, 100, new Color(), 2f);
-            Main.dust[index2].noGravity = true;
-            Main.dust[index2].noLight = true;
-            Main.dust[index2].velocity = vector2 * num3;
-            if (Main.rand.NextBool())
-            {
-                Main.dust[index2].velocity *= 2f;
-                Main.dust[index2].scale += 0.5f;
-            }
-            Main.dust[index2].fadeIn = 2f;*/
 
             Lighting.AddLight(Projectile.Center, 0.4f, 0.9f, 1.1f);
 

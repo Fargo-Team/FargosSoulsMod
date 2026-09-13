@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mega Flameburst");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 

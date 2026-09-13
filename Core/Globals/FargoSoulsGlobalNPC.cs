@@ -58,6 +58,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public bool FirstTick;
         //        //debuffs
+        public bool HiveDamage;
 
         public bool ApprenticePoison;
         public bool OriPoison;
@@ -101,6 +102,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public bool Smite;
         public bool MoltenAmplify;
+        public bool ShadowAmplify;
         public bool Anticoagulation;
         public bool BloodDrinker;
         public bool MagicalCurse;
@@ -159,6 +161,7 @@ namespace FargowiltasSouls.Core.Globals
             SoulBurnMarked = false;
             // Corrupted = false;
             // CorruptedForce = false;
+            HiveDamage = false;
             OriPoison = false;
             ApprenticePoison = false;
             EarthPoison = false;
@@ -174,6 +177,7 @@ namespace FargowiltasSouls.Core.Globals
             // SnowChilled = false;
             Smite = false;
             MoltenAmplify = false;
+            ShadowAmplify = false;
             Anticoagulation = false;
             BloodDrinker = false;
             FlamesoftheCosmos = false;
@@ -204,10 +208,16 @@ namespace FargowiltasSouls.Core.Globals
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(defKnockBackResist);
+            binaryWriter.Write(HeavyKnockbackDamage);
+            binaryWriter.Write((byte)HeavyKnockbackTimer);
+            binaryWriter.Write((byte)HeavyKnockbackPlayer);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             defKnockBackResist = binaryReader.ReadSingle();
+            HeavyKnockbackDamage = binaryReader.ReadInt16();
+            HeavyKnockbackTimer = binaryReader.ReadByte();
+            HeavyKnockbackPlayer = binaryReader.ReadByte();
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
@@ -389,17 +399,6 @@ namespace FargowiltasSouls.Core.Globals
                     Main.dust[dust].noGravity = !Main.rand.NextBool(4);
                     Main.dust[dust].velocity.X *= 0.3f;
                     Main.dust[dust].velocity.Y -= 0.5f;
-                }
-            }
-
-            if (ApprenticePoison)
-            {
-                if (Main.rand.NextBool(3))
-                {
-                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.RainbowTorch, Alpha: 120, Scale: 0.2f);
-                    d.velocity *= 0.9f;
-                    d.noGravity = true;
-                    d.fadeIn = 1f;
                 }
             }
 
@@ -843,7 +842,7 @@ namespace FargowiltasSouls.Core.Globals
             {
                 if (Fargowiltas.Fargowiltas.CalamityMod == null)
                     if (npc.onFire || npc.onFire2 || npc.onFire3 || npc.onFrostBurn || npc.onFrostBurn2 || npc.shadowFlame)
-                        npc.lifeRegen -= 20;
+                        npc.lifeRegen -= 30;
             }
 
             if (CurseoftheMoon)
@@ -938,6 +937,9 @@ namespace FargowiltasSouls.Core.Globals
             if (player.HasEffect<OrichalcumEffect>())
                 multiplier += OrichalcumEffect.OriDotModifier(npc, player.FargoSouls()) - 1;
 
+            if (npc.FargoSouls().ShadowAmplify)
+                multiplier += 0.4f;
+
             if (npc.FargoSouls().MagicalCurse)
                 multiplier += 5;
 
@@ -1023,11 +1025,14 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            var walls = SquirrelWorkshopUnsafeWalls.Types;
-            int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
-            int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
-            if (walls.Contains(playerWall) || walls.Contains(spawnWall))
-                pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
+            if (FargowiltasSouls.LoadWIP)
+            {
+                var walls = SquirrelWorkshopUnsafeWalls.Types;
+                int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
+                int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
+                if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+                    pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
+            }
 
             int y = spawnInfo.SpawnTileY;
             bool day = Main.dayTime;

@@ -21,10 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 1800);
-
-            /*int buffTime = 300;
-            target.AddBuff(ModContent.BuffType<Crippled>(), buffTime);
-            target.AddBuff(ModContent.BuffType<ClippedWings>(), buffTime);*/
         }
     }
 }

@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Common
 {
     public class EternityWorldIcon : WorldIcon
     {
-        public override string Texture => FargoAssets.GetAssetString("UI", "EternityModeIcon");
+        public override string Texture => FargoTexture.UI.EternityModeIcon.KEY;
         public override LocalizedText Description => Language.GetText("Mods.FargowiltasSouls.UI.EternityEnabled");
         public override bool IsVisible(WorldFileData worldFile)
         {
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Common
     }
     public class MasochistWorldIcon : WorldIcon
     {
-        public override string Texture => FargoAssets.GetAssetString("UI", "MasochistModeIcon");
+        public override string Texture => FargoTexture.UI.MasochistModeIcon.KEY;
         public override LocalizedText Description => Language.GetText("Mods.FargowiltasSouls.UI.MasochistEnabled");
         public override bool IsVisible(WorldFileData worldFile)
         {

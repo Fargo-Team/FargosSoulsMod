@@ -10,10 +10,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
     public class DecrepitAirstrikeNukeSplinter : ModProjectile
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/BanishedBaron/BaronScrap";
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Banished Baron Scrap");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 18;

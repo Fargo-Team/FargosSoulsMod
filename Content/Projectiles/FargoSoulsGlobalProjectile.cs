@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -45,8 +46,6 @@ namespace FargowiltasSouls.Content.Projectiles
     public class FargoSoulsGlobalProjectile : GlobalProjectile
     {
         public override bool InstancePerEntity => true;
-
-        //        private bool townNPCProj;
         public int counter;
         public bool Rainbow;
         public int GrazeCD;
@@ -60,7 +59,6 @@ namespace FargowiltasSouls.Content.Projectiles
         /// </summary>
         public bool CanSplit = true;
         public bool ItemSource = false;
-        // private int numSplits = 1;
         public float TungstenScale = 1;
         public bool TungstenAffected = false;
         public int TikiTagged;
@@ -75,8 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public float AdeptTimer = 0;
         public float AdeptRadius = -1;
-
-        //        public bool SuperBee;
         public bool ChilledProj;
         public int ChilledTimer;
         public bool canUmbrellaReflect = true;
@@ -274,8 +270,6 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 DoesNotAffectHuntressType.Add(projectile.type); // fix vanilla jank
             }
-
-            //            Fargowiltas.ModProjDict.TryGetValue(projectile.type, out ModProjID);
         }
         public void ModifyProjectileSize(Projectile projectile, Player player, IEntitySource source)
         {
@@ -419,7 +413,6 @@ namespace FargowiltasSouls.Content.Projectiles
                             projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.7f, 1f), Color.OrangeRed, Main.rand.NextFloat(0.75f, 1.25f), 20, true, Color.Red);
                         p.Spawn();
                     }
-                    //Projectile.NewProjectile(Entity.InheritSource(projectile), projectile.Center, projectile.velocity, ProjectileID.ConfettiGun, 0, 0f, projectile.owner);
                     projectile.active = false;
                 }
             }
@@ -557,10 +550,6 @@ namespace FargowiltasSouls.Content.Projectiles
             }
 
             ModifyProjectileSize(projectile, player, source);
-            /*
-            if (player.HasEffect<TungstenEffect>())
-                TungstenEffect.TungstenIncreaseProjSize(projectile, modPlayer, source);
-            */
 
             if (player.HasEffect<HuntressEffect>()
                 && ItemSource
@@ -1048,14 +1037,14 @@ namespace FargowiltasSouls.Content.Projectiles
                             float amount = Utils.GetLerpValue(0f, 0.3f, num7, clamped: true) * Utils.GetLerpValue(1f, 0.5f, num7, clamped: true);
                             float scaleFactor2 = MathHelper.Lerp(0.6f, 1f, amount);
                             scaleFactor2 *= slashScaleModifier;
-                            Microsoft.Xna.Framework.Color fairyQueenWeaponsColor = projectile.GetFairyQueenWeaponsColor(0.25f, 0f, (Main.rand.NextFloat() * 0.33f + Main.GlobalTimeWrappedHourly) % 1f);
+                            Color fairyQueenWeaponsColor = projectile.GetFairyQueenWeaponsColor(0.25f, 0f, (Main.rand.NextFloat() * 0.33f + Main.GlobalTimeWrappedHourly) % 1f);
                             Texture2D value3 = TextureAssets.Projectile[projectile.type].Value;
-                            Microsoft.Xna.Framework.Color color2 = fairyQueenWeaponsColor;
+                            Color color2 = fairyQueenWeaponsColor;
                             color2 *= num8 * 0.5f;
                             Vector2 origin2 = value3.Size() / 2f;
-                            Microsoft.Xna.Framework.Color value4 = Microsoft.Xna.Framework.Color.White * num8;
+                            Color value4 = Color.White * num8;
                             value4.A /= 2;
-                            Microsoft.Xna.Framework.Color color3 = value4 * 0.5f;
+                            Color color3 = value4 * 0.5f;
                             float num9 = 1f;
                             float num10 = Main.rand.NextFloat() * 2f;
                             float num11 = Main.rand.NextFloatDirection();
@@ -1088,7 +1077,6 @@ namespace FargowiltasSouls.Content.Projectiles
                             FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, tex);
                             return false;
                         }
-
                     }
                     break;
                 default:
@@ -1116,6 +1104,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return base.PreDraw(projectile, ref lightColor);
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
         public static void AdeptDraw(Projectile projectile, ref Color lightColor)
         {
             if (!projectile.Alive() || !projectile.sentry)
@@ -1145,30 +1134,30 @@ namespace FargowiltasSouls.Content.Projectiles
                 return;
             var maxOpacity = 0.6f * progress * (timer / 60f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
-            borderShader.TrySetParameter("opacityAmp", 3f);
+            Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
+            Shader.Parameters.colorMult = 7.35f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.playerPosition = target.Center;
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.darkColor = darkColor.ToVector4();
+            Shader.Parameters.midColor = mediumColor.ToVector4();
+            Shader.Parameters.lightColor = lightColor2.ToVector4();
+            Shader.Parameters.opacityAmp = 3f;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-
         }
 
         public static void AdeptEffect(Projectile projectile)
@@ -1274,80 +1263,9 @@ namespace FargowiltasSouls.Content.Projectiles
 
             switch (projectile.type)
             {
-                #region pets
-
                 case ProjectileID.StardustGuardian:
                     KillPet(projectile, player, BuffID.StardustGuardianMinion, player.HasEffect<StardustMinionEffect>(), true);
-                    //if (modPlayer.FreezeTime && modPlayer.freezeLength > 60) //throw knives in stopped time
-                    //{
-                    //    if (projectile.owner == Main.myPlayer && counter % 20 == 0)
-                    //    {
-                    //        int target = -1;
-
-                    //        NPC minionAttackTargetNpc = projectile.OwnerMinionAttackTargetNPC;
-                    //        if (minionAttackTargetNpc != null && minionAttackTargetNpc.CanBeChasedBy())
-                    //        {
-                    //            target = minionAttackTargetNpc.whoAmI;
-                    //        }
-                    //        else
-                    //        {
-                    //            const float homingMaximumRangeInPixels = 1000;
-                    //            for (int i = 0; i < Main.maxNPCs; i++)
-                    //            {
-                    //                NPC n = Main.npc[i];
-                    //                if (n.CanBeChasedBy(projectile))
-                    //                {
-                    //                    float distance = projectile.Distance(n.Center);
-                    //                    if (distance <= homingMaximumRangeInPixels &&
-                    //                        (target == -1 || //there is no selected target
-                    //                        projectile.Distance(Main.npc[target].Center) > distance)) //or we are closer to this target than the already selected target
-                    //                    {
-                    //                        target = i;
-                    //                    }
-                    //                }
-                    //            }
-                    //        }
-
-                    //        if (target != -1)
-                    //        {
-                    //            const int totalUpdates = 2 + 1;
-                    //            const int travelTime = TimeFreezeMoveDuration * totalUpdates;
-
-                    //            Vector2 spawnPos = projectile.Center + 16f * projectile.SafeDirectionTo(Main.npc[target].Center);
-
-                    //            //adjust speed so it always lands just short of touching the enemy
-                    //            Vector2 vel = Main.npc[target].Center - spawnPos;
-                    //            float length = (vel.Length() - 0.6f * Math.Max(Main.npc[target].width, Main.npc[target].height)) / travelTime;
-                    //            if (length < 0.1f)
-                    //                length = 0.1f;
-
-                    //            float offset = 1f - (modPlayer.freezeLength - 60f) / 540f; //change how far they stop as time decreases
-                    //            if (offset < 0.1f)
-                    //                offset = 0.1f;
-                    //            if (offset > 1f)
-                    //                offset = 1f;
-                    //            length *= offset;
-
-                    //            const int max = 3;
-                    //            int damage = 100; //at time of writing, raw hellzone does 190 damage, 7.5 times per second, 1425 dps
-                    //            if (modPlayer.CosmoForce)
-                    //                damage = 150;
-                    //            if (modPlayer.TerrariaSoul)
-                    //                damage = 300;
-                    //            damage = (int)(damage * player.ActualClassDamage(DamageClass.Summon));
-                    //            float rotation = MathHelper.ToRadians(60) * Main.rand.NextFloat(0.2f, 1f);
-                    //            float rotationOffset = MathHelper.ToRadians(5) * Main.rand.NextFloat(-1f, 1f);
-                    //            for (int i = -max; i <= max; i++)
-                    //            {
-                    //                Projectile.NewProjectile(projectile.GetSource_FromThis(), spawnPos, length * Vector2.Normalize(vel).RotatedBy(rotation / max * i + rotationOffset),
-                    //                    ModContent.ProjectileType<StardustKnife>(), damage, 4f, Main.myPlayer);
-                    //            }
-                    //        }
-                    //    }
-                    //}
                     break;
-
-                #endregion
 
                 case ProjectileID.Flamelash:
                 case ProjectileID.MagicMissile:
@@ -1419,23 +1337,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     && !ProjectileID.Sets.IsAWhip[p.type]
                     && projectile.Colliding(projectile.Hitbox, p.Hitbox)))
                 {
-                    if (p.FargoSouls().TikiTagged == 0 && projectile.owner == Main.myPlayer)
-                    {
-                        /*SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
-                        for (int i = 0; i < 8; i++)
-                        {
-                            int dust = Dust.NewDust(new Vector2(p.position.X - 2f, p.position.Y - 2f), p.width + 4, p.height + 4, DustID.JungleSpore, p.velocity.X * 0.4f, p.velocity.Y * 0.4f, 100, Color.LimeGreen, .8f);
-                            Main.dust[dust].noGravity = true;
-                            Main.dust[dust].velocity *= 1.8f;
-                            Dust expr_1CCF_cp_0 = Main.dust[dust];
-                            expr_1CCF_cp_0.velocity.Y -= 0.5f;
-                            if (Main.rand.NextBool(4))
-                            {
-                                Main.dust[dust].noGravity = false;
-                                Main.dust[dust].scale *= 0.5f;
-                            }
-                        }*/
-                    }
                     p.FargoSouls().TikiTagged = player.ForceEffect<TikiEffect>() ? 2 : 1;
                     p.FargoSouls().TikiTimer = 180;
                 }
@@ -1493,10 +1394,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 IsAHeldProj = true;
                 if (TungstenScale == 1)
                     ModifyProjectileSize(projectile, player, null);
-                /*
-                if (player.HasEffect<TungstenEffect>() && TungstenScale == 1)
-                    TungstenEffect.TungstenIncreaseProjSize(projectile, modPlayer, null);
-                */
+
                 if (player.HeldItem.IsWeapon() && (player.controlUseItem || player.controlUseTile))
                 {
                     modPlayer.WeaponUseTimer = Math.Max(modPlayer.WeaponUseTimer, 2);
@@ -1535,7 +1433,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             GrazeCD = 30 * projectile.MaxUpdates;
 
                             if (player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet)
-                                NekomiHood.OnGraze(player);//, projectile.damage * 4);
+                                NekomiHood.OnGraze(player);
                             if (fargoPlayer.DeviGraze)
                                 SparklingAdoration.OnGraze(player, fargoPlayer, projectile.damage * 4);
                         }
@@ -1667,9 +1565,6 @@ namespace FargowiltasSouls.Content.Projectiles
             Player player = Main.player[projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
-            //modifiers.SourceDamage *= 0.75f;
-
             if (TikiTagged != 0)
             {
                 modifiers.FinalDamage *= TikiTagged == 2 ? 1.25f : 1.15f;
@@ -1683,28 +1578,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     modifiers.SourceDamage *= 8 * modPlayer.CachedAttackSpeed;
                 }
             }
-            /*
-            int AccountForDefenseShred(int modifier)
-            {
-                int defenseIgnored = projectile.ArmorPenetration;
-                if (target.ichor)
-                    defenseIgnored += 15;
-                if (target.betsysCurse)
-                    defenseIgnored += 40;
-
-                int actualDefenseIgnored = Math.Min(defenseIgnored, target.defense);
-                int effectOnDamage = actualDefenseIgnored / 2;
-
-                return effectOnDamage / modifier;
-            }
-
-            if (AdamModifier != 0)
-            {
-               //modifiers.FinalDamage /= AdamModifier;
-                // TODO: maybe use defense here
-                //modifiers.FinalDamage.Flat -= AccountForDefenseShred(AdamModifier);
-            }
-            */
 
             if (noInteractionWithNPCImmunityFrames)
                 tempIframe = target.immune[projectile.owner];
@@ -1815,7 +1688,6 @@ namespace FargowiltasSouls.Content.Projectiles
             if (sourceNPC is not null && sourceNPC.FargoSouls().BloodDrinker)
             {
                 modifiers.FinalDamage *= 1.3f;
-                // damage = (int)Math.Round(damage * 1.3);
             }
 
             if (squeakyToy)
@@ -1851,16 +1723,6 @@ namespace FargowiltasSouls.Content.Projectiles
             }
         }
 
-        //        public override void UseGrapple(Player player, ref int type)
-        //        {
-        //            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-        //            if (modPlayer.JungleEnchant)
-        //            {
-        //                modPlayer.CanJungleJump = true;
-        //            }
-        //        }
-
         public override void GrapplePullSpeed(Projectile projectile, Player player, ref float speed)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -1875,15 +1737,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 speed *= multiplier;
             }
         }
-
-        /*public override void GrappleRetreatSpeed(Projectile projectile, Player player, ref float speed)
-        {
-            if (player.HasEffect<MahoganyEffect>())
-            {
-                float multiplier = 3f;
-                speed *= multiplier;
-            }
-        }*/ //already covered by extraupdates
 
         public override void PostDraw(Projectile projectile, Color lightColor)
         {

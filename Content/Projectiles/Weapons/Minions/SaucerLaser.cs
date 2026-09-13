@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Laser");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
@@ -23,14 +22,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             Projectile.width = 8;
             Projectile.height = 8;
-            Projectile.aiStyle = -1;//1;
-                                    //AIType = ProjectileID.SaucerLaser;
+            Projectile.aiStyle = -1;
             Projectile.friendly = true;
-            //Projectile.alpha = 255;
             Projectile.extraUpdates = 1;
             Projectile.timeLeft = 120;
             Projectile.DamageType = DamageClass.Summon;
-            //Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
         }
 

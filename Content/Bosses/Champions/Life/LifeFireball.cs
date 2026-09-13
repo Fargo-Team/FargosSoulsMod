@@ -15,10 +15,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-
             Main.projFrames[Type] = Main.projFrames[ProjectileID.CultistBossFireBall];
         }
 
@@ -99,13 +97,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     float targetAngle = vel.ToRotation();
                     Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, 0.025f));
                 }
-
-                /*if (Projectile.velocity.Y <= 0) //don't home upwards ever
-                {
-                    Projectile.velocity = Projectile.oldVelocity;
-                    if (Projectile.localAI[1] < 90)
-                        Projectile.velocity *= 1.04f;
-                }*/
             }
 
             Projectile.rotation += 0.2f;
@@ -113,20 +104,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnKill(int timeLeft)
         {
-            /*
-            if (timeLeft > 0)
-            {
-                for (int i = 0; i < 5; i++) //drop greek fire
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center.X, Projectile.Center.Y, Main.rand.NextFloat(-6, 6), Main.rand.NextFloat(-10, 0),
-                              Main.rand.Next(326, 329), Projectile.damage / 4, 0f, Main.myPlayer);
-                    }
-                }
-            }
-            */
-
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
 
             for (int i = 0; i < 10; i++)

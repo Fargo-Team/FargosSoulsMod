@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class VagrantSoul : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinDarkSouls.KEY;
 
         #region Variables
 
@@ -405,17 +405,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override void HitEffect(NPC.HitInfo hit)
         {
             //TODO: gore
-            /*
-            if (NPC.life <= 0)
-            {
-                for (int i = 1; i <= 4; i++)
-                {
-                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
-                }
-            }
-            */
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

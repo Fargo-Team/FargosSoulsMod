@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
     public class LowGroundEridanusBuff : ModBuff
     {
         // This exists so you can't have immunity to it, and to only disable platforms and nothing else.
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", "LowGroundBuff");
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.LowGroundBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

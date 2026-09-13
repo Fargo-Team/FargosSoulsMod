@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public int Counter;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "TophatSquirrelWeapon");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.TophatSquirrelWeapon.KEY;
 
         public override void SetStaticDefaults()
         {

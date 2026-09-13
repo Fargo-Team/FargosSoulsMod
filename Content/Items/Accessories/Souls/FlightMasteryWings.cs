@@ -1,5 +1,4 @@
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
@@ -9,6 +8,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
     public abstract class FlightMasteryWings : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.25f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

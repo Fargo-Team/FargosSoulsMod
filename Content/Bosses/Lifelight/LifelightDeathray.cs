@@ -15,12 +15,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
-    public class LifelightDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class LifelightDeathray : BaseDeathray
     {
-
-        public PixelationPrimitiveLayer LayerToRenderTo => PixelationPrimitiveLayer.AfterProjectiles;
-
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
 
         public LifelightDeathray() : base(3600) { }
         public override void SetDefaults()
@@ -143,59 +140,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 new SparkParticle(position, velocity, color, Main.rand.NextFloat(1.5f, 1.9f), Main.rand.Next(25, 45),
                     true, Color.PaleGoldenrod).Spawn();
             }
-        }
-
-        public override bool PreDraw(ref Color lightColor) => false;
-
-        public float WidthFunction(float completionRatio) => Projectile.scale * Projectile.width;
-
-        public Color ColorFunction(float completionRatio)
-        {
-            float colorInterpolant = MathF.Sin(Main.GlobalTimeWrappedHourly * -3.2f + completionRatio * 23f) * 0.5f + 0.5f;
-            return Color.Lerp(Color.Lerp(Color.Gold, Color.PaleGoldenrod, colorInterpolant * 0.67f), Color.White, 0.1f);
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.LifelightDeathray");
-            FargoSoulsUtil.SetTexture1(FargoAssets.FadedStreak.Value);
-
-            Vector2 start = Projectile.Center;
-            Vector2 end = Projectile.Center + Projectile.velocity * Projectile.localAI[1];
-            Vector2[] points = new Vector2[8];
-
-            for (int i = 0; i < points.Length; i++)
-                points[i] = Vector2.Lerp(start, end, (float)i / points.Length);
-
-            shader.TrySetParameter("mainColor", Color.Pink);
-            FargoSoulsUtil.SetTexture1(FargoAssets.SmokyNoise.Value);
-            FargoSoulsUtil.SetTexture2(FargoAssets.WavyNoise.Value);
-
-            PrimitiveRenderer.RenderTrail(points, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 40);
-            Vector2 drawPosition = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * 30f - Main.screenPosition;
-            float opacity = Utils.GetLerpValue(0f, 5f, Projectile.localAI[0], true);
-            float scale = MathHelper.Lerp(0.05f, 0.175f, FargoSoulsUtil.SineInOut(Projectile.scale));
-            // Draw a nice bloom flare.
-            Texture2D bloomFlare = FargoAssets.BloomFlareTexture.Value;
-            Texture2D bloom = FargoAssets.BloomParticleTexture.Value;
-            float rotation = Main.GlobalTimeWrappedHourly * 1.1f;
-
-            Color bloomFlareColor1 = Color.OrangeRed with { A = 0 } * 0.7f;
-            Color bloomFlareColor2 = Color.Gold with { A = 0 } * 0.7f;
-
-            float bigGlowOpacity = MathHelper.Lerp(0.3f, 0.4f, (1f + MathF.Sin(MathF.PI * Main.GlobalTimeWrappedHourly)) * 0.5f);
-            Main.spriteBatch.Draw(bloom, Projectile.Center - Main.screenPosition, null, Color.Gold with { A = 0 } * bigGlowOpacity, 0f, bloom.Size() * 0.5f, 10f, 0, 0f);
-
-
-            float orbScale = MathHelper.Lerp(1.2f, 1.6f, (1f + MathF.Sin(MathF.PI * Main.GlobalTimeWrappedHourly * 9.5f)) * 0.5f);
-            Main.spriteBatch.Draw(bloom, drawPosition, null, Color.PaleGoldenrod with { A = 0 }, 0f, bloom.Size() * 0.5f, orbScale, 0, 0f);
-
-            Main.spriteBatch.Draw(bloomFlare, drawPosition, null, bloomFlareColor1, rotation, bloomFlare.Size() * 0.5f, scale, 0, 0f);
-            Main.spriteBatch.Draw(bloomFlare, drawPosition, null, bloomFlareColor2, -rotation, bloomFlare.Size() * 0.5f, scale, 0, 0f);
-        }
-        public void DrawPixelPrimitives(SpriteBatch spriteBatch)
-        {
-
-
         }
     }
 }

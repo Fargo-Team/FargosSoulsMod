@@ -4,6 +4,7 @@ using Fargowiltas.Content.Items.Summons.VanillaCopy;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
@@ -34,6 +35,15 @@ namespace FargowiltasSouls.Content.Items
         const float newViolentBaseAttackSpeed = 0.005f;
         public const int AdamantiteBuildupMax = 60 * 5;
         public const string FavorablePrefixContext = "RollPrefixFavorably";
+        public override void SetDefaults(Item item)
+        {
+            if (item.type == ItemID.Cutlass)
+            {
+                item.shoot = ModContent.ProjectileType<GhostCutlass>();
+                item.shootSpeed = 10;
+            }
+            base.SetDefaults(item);
+        }
         public override void OnSpawn(Item item, IEntitySource source)
         {
             if (!WorldSavingSystem.EternityMode)
@@ -184,11 +194,6 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-            //ammo nerf
-            //if (ammo.ammo == AmmoID.Arrow || ammo.ammo == AmmoID.Bullet || ammo.ammo == AmmoID.Dart)
-            //{
-            //    damage -= (int)Math.Round(ammo.damage * player.GetDamage(DamageClass.Ranged).Additive * 0.5, MidpointRounding.AwayFromZero); //always round up
-            //}
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
@@ -248,40 +253,8 @@ namespace FargowiltasSouls.Content.Items
 
             if (item == player.HeldItem)
                 ePlayer.WeaponHitCounter = 0;
-
-            /*
-            if (item.type == ItemID.RodOfHarmony && FargoUtils.AnyBossAlive())
-            {
-                player.hurtCooldowns[0] = 0;
-                var defense = player.statDefense;
-                float endurance = player.endurance;
-                player.statDefense.FinalMultiplier *= 0;
-                player.endurance = 0;
-                player.Hurt(PlayerDeathReason.ByCustomReason(Language.GetTextValue("Mods.FargowiltasSouls.DeathMessage.RodOfHarmony", player.name)), player.statLifeMax2 / 7, 0, false, false, 0, false);
-                player.statDefense = defense;
-                player.endurance = endurance;
-            }
-            */
-            //TODO: mana pot rework
-            /*
-            if (item.healMana > 0)
-            {
-                return !player.HasBuff(BuffID.ManaSickness);
-            }
-            */
             return base.CanUseItem(item, player);
         }
-        //TODO: mana pot rework
-        /*
-        public override void GetHealMana(Item item, Player player, bool quickHeal, ref int healValue)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                healValue = (int)(healValue * 1.5f);
-            }
-            base.GetHealMana(item, player, quickHeal, ref healValue);
-        }
-        */
 
         public static void SetupBossConsumables()
         {
@@ -387,6 +360,13 @@ namespace FargowiltasSouls.Content.Items
                 return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
             switch (item.type)
             {
+                case ItemID.Cutlass:
+                    if (player.ownedProjectileCounts[item.shoot] == 0 && WorldSavingSystem.EternityMode)
+                    {
+                        Projectile.NewProjectile(source, position, velocity, type, (int)(damage*1.3f), knockback, player.whoAmI, ai2: player.FargoSouls().swingDirection * player.direction);
+                        
+                    }
+                    return false;
                 default:
                     break;
             }

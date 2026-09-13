@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomReticle2 : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity", "TargetingReticle");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
 
         public override void SetDefaults()
         {

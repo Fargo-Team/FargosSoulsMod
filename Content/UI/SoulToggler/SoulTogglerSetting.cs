@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -45,6 +46,8 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         public virtual TogglerSettingState State => TogglerSettingState.Default;
 
+
+        private WrapperShaderData<ShaderEffect.UI.UIGlowShader.Parameters> UIGlowShader;
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             string path = FargoAssets.GetAssetString(BaseTexturePath, Texture);
@@ -68,20 +71,22 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                 float radius = MathHelper.Min(20 + 0.5f * timeSinceHover, 30);
                 Color color = Color.Yellow;
 
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.UIGlowShader");
-                shader.TrySetParameter("timer", Main.GlobalTimeWrappedHourly);
-                shader.TrySetParameter("radius", radius);
-                shader.TrySetParameter("gapWidth", MathHelper.PiOver4 / 2f);
-                shader.TrySetParameter("gapCount", 6);
-                shader.TrySetParameter("anchorPoint", GetDimensions().Center());
-                shader.TrySetParameter("spinSpeed", 30f);
-                shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                shader.TrySetParameter("opacity", 1f);
-                shader.TrySetParameter("color", color.ToVector4());
+                UIGlowShader ??= ShaderEffect.UI.UIGlowShader.CreateAutoloadPass();
+                UIGlowShader.Parameters.timer = Main.GlobalTimeWrappedHourly;
+                UIGlowShader.Parameters.radius = radius;
+                UIGlowShader.Parameters.gapWidth = MathHelper.PiOver4 / 2f;
+                UIGlowShader.Parameters.gapCount = 6;
+                UIGlowShader.Parameters.anchorPoint = GetDimensions().Center();
+                UIGlowShader.Parameters.spinSpeed = 30f;
+                UIGlowShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                UIGlowShader.Parameters.opacity = 1f;
+                UIGlowShader.Parameters.color = color.ToVector4();
 
                 RasterizerState rasterizerState = spriteBatch.GraphicsDevice.RasterizerState;
                 Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, shader.WrappedEffect, Main.UIScaleMatrix);
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UIGlowShader.Shader, Main.UIScaleMatrix);
+
+                UIGlowShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 Main.spriteBatch.ResetToDefaultUI();

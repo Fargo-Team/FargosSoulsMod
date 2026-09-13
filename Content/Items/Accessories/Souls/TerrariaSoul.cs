@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Shield)]
     public class TerrariaSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.2f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<StardustEffect>(),
@@ -108,59 +109,4 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .Register();
         }
     }
-    /*
-    public class TerrariaMoonEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<EternityHeader>();
-        public override int ToggleItemType => ModContent.ItemType<TerrariaSoul>();
-        public override bool ExtraAttackEffect => true;
-        
-
-        public override void PostUpdateEquips(Player player)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TerrariaSoulProcCD > 0)
-                modPlayer.TerrariaSoulProcCD--;
-        }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            if (hitInfo.Crit)
-            {
-                MoonProc(player, target);
-            }
-        }
-
-        public static void MoonProc(Player player, NPC target)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TerrariaSoulProcCD == 0)
-            {
-                int dmg = 1222;
-                int cdLength = 160;
-
-                // cooldown scaling from 2x to 1x depending on how recently you got hurt
-                int maxHurtTime = 60 * 30;
-                if (modPlayer.TimeSinceHurt < maxHurtTime)
-                {
-                    float multiplier = 2f - (modPlayer.TimeSinceHurt / maxHurtTime) * 1f;
-                    cdLength = (int)(cdLength * multiplier);
-                }
-
-                Vector2 ai = target.Center - player.Center;
-                Vector2 velocity = Vector2.Normalize(ai) * 0.1f;
-
-                int damage = FargoSoulsUtil.HighestDamageTypeScaling(modPlayer.Player, dmg);
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/ThrowShort") with { Volume = 0.5f }, player.Center);
-                FargoSoulsUtil.NewProjectileDirectSafe(modPlayer.Player.GetSource_ItemUse(player.HeldItem), player.Center, velocity, ModContent.ProjectileType<TerrariaSoulMoon>(), damage, 0f, player.whoAmI, ai1: target.whoAmI);
-
-                modPlayer.TerrariaSoulProcCD = cdLength;
-            }
-        }
-        public override void OnHurt(Player player, Player.HurtInfo info)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.TerrariaSoulProcCD = 160 * 2;
-        }
-    }
-    */
 }

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
     {
         public bool home = true;
         public bool BeenOutside = false;
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.HomingPixie.KEY;
 
         public override void SetStaticDefaults()
         {

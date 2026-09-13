@@ -83,39 +83,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             HitsLeft--;
 
             target.AddBuff(BuffID.Frostburn, 120);
-            // Flask debuff support is abysmal so here's what I could best gather.
-            /*Player player = Main.player[Projectile.owner];
-            if (player != null && player.active && player.meleeEnchant != 0)
-            {
-                int type = (player.meleeEnchant switch
-                {
-                    1 => BuffID.Venom,
-                    2 => BuffID.CursedInferno,
-                    3 => BuffID.OnFire,
-                    4 => BuffID.Midas,
-                    5 => BuffID.Ichor,
-                    6 => BuffID.Confused,
-                    7 => -1,
-                    8 => BuffID.Poisoned,
-                    _ => -1
-                });
-                int duration = (type switch
-                {
-                    -1 => -1,
-                    BuffID.Venom => 60 * Main.rand.Next(5, 10),
-                    BuffID.CursedInferno => 60 * Main.rand.Next(3, 7),
-                    BuffID.OnFire => 60 * Main.rand.Next(3, 7),
-                    BuffID.Midas => 60 * 2,
-                    BuffID.Ichor => 60 * Main.rand.Next(10, 20),
-                    BuffID.Confused => 60 * Main.rand.Next(1, 4),
-                    BuffID.Poisoned => 60 * Main.rand.Next(5, 10),
-                    _ => -1
-                });
-                if (type != -1 && duration != -1)
-                {
-                    target.AddBuff(type, duration);
-                }
-            }*/
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
@@ -194,8 +161,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 float animProgress = (progress - firstSwingEnd) / pauseDuration;
                 SwingRotation = maxAngle;
-                //if (animProgress > 0.5f)
-                //flip = true;
                 Swinging = false;
                 Projectile.ResetLocalNPCHitImmunity();
                 Projectile.damage = player.GetWeaponDamage(player.HeldItem);
@@ -264,8 +229,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.spriteDirection *= -1;
 
             Projectile.timeLeft = 2;
-
-            //player.itemRotation = (Projectile.velocity * Projectile.direction).ToRotation();
             player.heldProj = Projectile.whoAmI;
             player.itemTime = 2;
             player.itemAnimation = 2;
@@ -335,7 +298,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 rotation += MathHelper.PiOver2;
 
 
-            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture, pos, new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
             return false;
         }
 

@@ -70,27 +70,6 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
         public override bool DrawnManually => false;
-        /*
-        public override void Load()
-        {
-            On_Main.DrawNPCs += DrawMetaballs;
-            base.Load();
-        }
-
-        private static void DrawMetaballs(On_Main.orig_DrawNPCs orig, Main self, bool behindTiles)
-        {
-            var metaball = ModContent.GetInstance<CoffinMetaballAfterNPC>();
-            if (metaball.ShouldRender)
-            {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                metaball.RenderLayerWithShader();
-                Main.spriteBatch.ResetToDefault();
-            }
-
-            orig(self, behindTiles);
-        }
-        */
         public override void UpdateParticle(MetaballInstance particle)
         {
             ref float timer = ref particle.ExtraInfo[0];

@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                         const int timeToFinishArc = 60;
                                         const float gravity = 0.4f;
                                         float velX = (baseTarget.X + Main.rand.NextFloat(-xVariance, xVariance) - Projectile.Center.X) / timeToFinishArc;
-                                        float velY = (baseTarget.Y /*+ Main.rand.NextFloat(-32, 32)*/ - Projectile.Center.Y) / timeToFinishArc - gravity * timeToFinishArc / 2;
+                                        float velY = (baseTarget.Y - Projectile.Center.Y) / timeToFinishArc - gravity * timeToFinishArc / 2;
                                         Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, new Vector2(velX, velY), ModContent.ProjectileType<MutantIchor>(), Projectile.damage, Projectile.knockBack, Projectile.owner, gravity, timeToFinishArc);
                                     }
                                 }

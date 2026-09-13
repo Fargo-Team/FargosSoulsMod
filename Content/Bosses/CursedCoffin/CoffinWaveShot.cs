@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinWaveShot : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinWaveShot.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
@@ -78,20 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             float rot = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            /*
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = GlowColor;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }
-            */
-
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rot, origin2, Projectile.scale, effects, 0);
-
-
             return false;
         }
         public override void OnKill(int timeLeft)
@@ -113,9 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public static Color ColorFunction(float completionRatio)
         {
             return Color.Lerp(Color.Lerp(Color.Lerp(Color.Purple, Color.MediumPurple, 0.5f), GlowColor, 0.5f), GlowColor with { A = 100 } * 0.5f, completionRatio);
-            //return Color.Lerp(GlowColor, Color.Transparent, completionRatio) * 0.7f;
         }
-
 
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

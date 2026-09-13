@@ -7,8 +7,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fish");
-            // Description.SetDefault("This fish will fight for you");
             Main.buffNoSave[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;
         }

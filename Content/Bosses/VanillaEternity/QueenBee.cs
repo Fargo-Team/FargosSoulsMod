@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -11,9 +12,12 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Numerics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -26,56 +30,101 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.QueenBee);
 
-        public int HiveThrowTimer;
-        public int StingerRingTimer;
-        public int BeeSwarmTimer = 600;
-        public int ForgorDeathrayTimer;
         public int EnrageFactor;
 
-        public bool SpawnedRoyalSubjectWave1;
-        public bool SpawnedRoyalSubjectWave2;
         public bool InPhase2;
+        public bool InPhase3;
 
         public bool DroppedSummon;
-        public bool SubjectDR;
 
         public Vector2 LockVector1;
-        public int ShotTimer = 0;
-        public bool ChargePosition;
+
+
+        public int Animation = 0;
+
+        public NPC NPC;
+
+        public List<int> AvailableStates = [];
+        public List<int> AvailableStatesSetup = [];
+
+        public ref float State => ref NPC.ai[0];
+        public ref float Timer => ref NPC.ai[1];
+        public ref float AI2 => ref NPC.ai[2];
+
+        public int AttackCycle;
+        public bool SpawnCheck;
+        public bool Dashing;
+
+        public int LastNormalState;
+        public int LastSetupState;
+
+        public enum States
+        {
+            // normal attacks
+            FastDash,
+            DiagonalDash,
+            BeeRainDash,
+            StingerBarrage,
+            SubjectDash,
+            // ZoC attacks
+            BeeZoneDash,
+            HiveThrow,
+            BeeZoneDashVertical,
+            // other
+            PhaseTransition,
+        }
+        public List<int> Attacks => InPhase2 ?
+            [
+            (int)States.FastDash,
+            (int)States.DiagonalDash,
+            (int)States.BeeRainDash,
+            (int)States.StingerBarrage,
+            (int)States.SubjectDash,
+            ] 
+                :
+            [
+            (int)States.FastDash,
+            (int)States.DiagonalDash,
+            (int)States.BeeRainDash,
+            (int)States.StingerBarrage,
+            (int)States.HiveThrow,
+            ];
+
+        public List<int> SetupAttacks =>
+            [
+                (int)States.HiveThrow,
+                (int)States.BeeZoneDash,
+                (int)States.BeeZoneDashVertical,
+            ];
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write(HiveThrowTimer);
-            binaryWriter.Write(StingerRingTimer);
-            binaryWriter.Write(BeeSwarmTimer);
             binaryWriter.WriteVector2(LockVector1);
-            bitWriter.WriteBit(SpawnedRoyalSubjectWave1);
-            bitWriter.WriteBit(SpawnedRoyalSubjectWave2);
             bitWriter.WriteBit(InPhase2);
-            bitWriter.WriteBit(ChargePosition);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            HiveThrowTimer = binaryReader.ReadInt32();
-            StingerRingTimer = binaryReader.ReadInt32();
-            BeeSwarmTimer = binaryReader.ReadInt32();
             LockVector1 = binaryReader.ReadVector2();
-            SpawnedRoyalSubjectWave1 = bitReader.ReadBit();
-            SpawnedRoyalSubjectWave2 = bitReader.ReadBit();
             InPhase2 = bitReader.ReadBit();
-            ChargePosition = bitReader.ReadBit();
         }
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
 
+            if (NPCID.Sets.TrailingMode[NPCID.QueenBee] < 0)
+                NPCID.Sets.TrailingMode[NPCID.QueenBee] = 3;
+        }
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
 
-            npc.damage = (int)(npc.damage * 1.2f);
+            if (npc.damage < 36)
+                npc.damage = 36;
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1f);
         }
 
@@ -86,10 +135,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.buffImmune[BuffID.Poisoned] = true;
         }
 
+        public float HealthScaler() // enrage factor, slightly faster telegraphs/endlag the lower hp gets
+        {
+            float percent = NPC.GetLifePercent();
+            float max = 0.8f;
+            if (percent >= max)
+                return 0;
+            return MathHelper.Lerp(1, 0, percent / max);
+        }
+        public static SoundStyle DashSound => SoundID.DD2_BetsyFireballShot with { Pitch = -0f };
         public override bool SafePreAI(NPC npc)
         {
-            bool result = base.SafePreAI(npc);
-            //FargoSoulsUtil.PrintAI(npc);
+            NPC = npc;
 
             EModeGlobalNPC.beeBoss = npc.whoAmI;
             Main.LocalPlayer.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
@@ -111,21 +168,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.active = false;
             }
 
-            if (npc.ai[0] == 0) // sound fix
-            {
-                int oldDash = ShotTimer;
-                ShotTimer = (int)npc.localAI[0];
-                if (oldDash != ShotTimer && ShotTimer == 1)
-                    SoundEngine.PlaySound(SoundID.Zombie125, npc.position);
-            }
-
-            if (npc.ai[0] == 2 && npc.HasValidTarget)
-            {
-                float lerp = Math.Min(++npc.ai[1] / 3000f, 1f);
-                npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(Main.player[npc.target].Center) * npc.velocity.Length(), lerp);
-            }
-
-
             if (npc.HasPlayerTarget && npc.HasValidTarget && (!Main.player[npc.target].ZoneJungle
                 || Main.player[npc.target].position.Y < Main.worldSurface * 16))
             {
@@ -146,567 +188,854 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 EnrageFactor = 0;
             }
 
-
-            if (!SpawnedRoyalSubjectWave1 && npc.life < npc.lifeMax / 3 * 2 && npc.HasPlayerTarget)
-            {
-                SpawnedRoyalSubjectWave1 = true;
-
-                Vector2 vector72 = new(npc.position.X + npc.width / 2 + Main.rand.Next(20) * npc.direction, npc.position.Y + npc.height * 0.8f);
-
-                int n = FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), vector72, ModContent.NPCType<RoyalSubject>(),
-                    velocity: new Vector2(Main.rand.Next(-200, 201) * 0.1f, Main.rand.Next(-200, 201) * 0.1f));
-                if (n != Main.maxNPCs)
-                    Main.npc[n].localAI[0] = 60f;
-
-                FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue($"Mods.{Mod.Name}.NPCs.RoyalSubject.DisplayName"));
-
-                npc.netUpdate = true;
-                NetSync(npc);
-            }
-
-            if (!SpawnedRoyalSubjectWave2 && npc.life < npc.lifeMax / 3 && npc.HasPlayerTarget)
-            {
-                SpawnedRoyalSubjectWave2 = true;
-
-                if (WorldSavingSystem.MasochistModeReal)
-                    SpawnedRoyalSubjectWave1 = false; //do this again
-
-                Vector2 vector72 = new(npc.position.X + npc.width / 2 + Main.rand.Next(20) * npc.direction, npc.position.Y + npc.height * 0.8f);
-
-                int n = FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), vector72, ModContent.NPCType<RoyalSubject>(),
-                    velocity: new Vector2(Main.rand.Next(-200, 201) * 0.1f, Main.rand.Next(-200, 201) * 0.1f));
-                if (n != Main.maxNPCs)
-                    Main.npc[n].localAI[0] = 60f;
-
-                FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue($"Mods.{Mod.Name}.NPCs.RoyalSubject.DisplayName"));
-
-                NPC.SpawnOnPlayer(npc.target, ModContent.NPCType<RoyalSubject>()); //so that both dont stack for being spawned from qb
-
-                npc.netUpdate = true;
-                NetSync(npc);
-            }
-
-
-            if (!InPhase2 && npc.life < npc.lifeMax / 2) //enable new attack and roar below 50%
-            {
-                InPhase2 = true;
-                SoundEngine.PlaySound(SoundID.Zombie125, npc.Center);
-
-                if (WorldSavingSystem.MasochistModeReal)
-                    SpawnedRoyalSubjectWave1 = false; //do this again
-
-                npc.netUpdate = true;
-                NetSync(npc);
-            }
-
-            SubjectDR = NPC.AnyNPCs(ModContent.NPCType<RoyalSubject>());
-            if (SubjectDR)
-            {
-                npc.HitSound = SoundID.NPCHit4;
-                npc.chaseable = false;
-
-                //if in dash mode, but not actually dashing right this second
-                if (npc.ai[0] == 0 && npc.ai[1] % 2 == 0)
-                {
-                    npc.ai[0] = 3; //dont
-                    npc.ai[1] = 0;
-                    npc.netUpdate = true;
-                }
-
-                //shoot stingers mode
-                if (npc.ai[0] == 3)
-                {
-                    if (npc.ai[1] > 1 && !WorldSavingSystem.MasochistModeReal)
-                        npc.ai[1] -= 0.5f; //slower stingers
-                }
-            }
-            else
-            {
-                npc.HitSound = SoundID.NPCHit1;
-                npc.chaseable = true;
-
-                if (InPhase2 && HiveThrowTimer % 2 == 0)
-                    HiveThrowTimer++; //throw hives faster when no royal subjects alive
-            }
-
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                HiveThrowTimer++;
-
-                if (ForgorDeathrayTimer > 0 && --ForgorDeathrayTimer % 10 == 0 && npc.HasValidTarget && FargoSoulsUtil.HostCheck)
-                {
-                    Projectile.NewProjectile(npc.GetSource_FromThis(),
-                        Main.player[npc.target].Center - 2000 * Vector2.UnitY, Vector2.UnitY,
-                        ModContent.ProjectileType<WillDeathraySmall>(),
-                        (int)(npc.damage * .75), 0f, Main.myPlayer,
-                        Main.player[npc.target].Center.X, npc.whoAmI, 1f);
-
-                    for (int i = 0; i < 22; i++)
-                    {
-                        Vector2 rand = Vector2.UnitX * Main.rand.NextFloat(-100, 100) - Vector2.UnitY * 90 * i;
-                        Vector2 spawnPos = Main.player[npc.target].Center - 22 * 90 * Vector2.UnitY + rand;
-                        Vector2 speed = new Vector2(Main.rand.NextFloat(-0.1f, 0.1f), 22);
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos, speed, ModContent.ProjectileType<RoyalSubjectProjectile>(),
-                            FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                    }
-                }
-            }
-
-            if (InPhase2)
-            {
-                if (++HiveThrowTimer > 570 && BeeSwarmTimer <= 600 && (npc.ai[0] == 3f || npc.ai[0] == 1f)) //lobs hives below 50%, not dashing
-                {
-                    HiveThrowTimer = 0;
-
-                    npc.netUpdate = true;
-                    NetSync(npc);
-
-                    const float gravity = 0.25f;
-                    float time = 75f;
-                    Vector2 distance = Main.player[npc.target].Center - Vector2.UnitY * 16 - npc.Center + Main.player[npc.target].velocity * 30f;
-                    distance.X /= time;
-                    distance.Y = distance.Y / time - 0.5f * gravity * time;
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, distance, ModContent.ProjectileType<Beehive>(),
-                            FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, time - 5);
-                    }
-                }
-
-                if (npc.ai[0] == 0 && npc.ai[1] == 1f) //if qb tries to start doing dashes of her own volition
-                {
-                    npc.ai[0] = 3f;
-                    npc.ai[1] = 0f; //don't
-                    npc.ai[2] = 0f;
-                    npc.localAI[0] = 0f;
-                    npc.netUpdate = true;
-                }
-            }
-
-            //only while stationary mode
-            if (npc.ai[0] == 3f || npc.ai[0] == 1f)
-            {
-                if (InPhase2 && ++BeeSwarmTimer > 600)
-                {
-                    if (BeeSwarmTimer < 720) //slow down
-                    {
-                        if (BeeSwarmTimer == 601)
-                        {
-                            npc.netUpdate = true;
-                            NetSync(npc);
-
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                for (int j = -1; j <= 1; j += 2)
-                                {
-                                    for (int i = -1; i <= 1; i++)
-                                    {
-                                        Vector2 dir = j * 3 * Vector2.UnitX.RotatedBy(i * MathHelper.Pi / 7);
-                                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, Vector2.Zero, ModContent.ProjectileType<MutantGlowything>(), 0, 0f, Main.myPlayer, dir.ToRotation(), npc.whoAmI, 1f);
-                                    }
-                                }
-                            }
-
-                            if (npc.HasValidTarget)
-                                SoundEngine.PlaySound(SoundID.Zombie125, Main.player[npc.target].Center); //eoc roar
-
-                            if (WorldSavingSystem.MasochistModeReal)
-                                BeeSwarmTimer += 30;
-                        }
-
-                        Player p = Main.player[npc.target];
-                        if (npc.Distance(p.Center) > 500)
-                        {
-                            Movement(npc, p.Center + p.DirectionTo(npc.Center) * 500, 1f, 12);
-                        }
-                        if (Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0))
-                        {
-                            npc.velocity *= 0.975f;
-                        }
-                        else if (BeeSwarmTimer > 630)
-                        {
-                            BeeSwarmTimer--; //stall this section until has line of sight
-                            return MovementRework(npc, true);
-                        }
-                    }
-                    else if (BeeSwarmTimer < 840) //spray bees
-                    {
-                        npc.velocity = Vector2.Zero;
-
-                        if (BeeSwarmTimer % 2 == 0 && FargoSoulsUtil.HostCheck)
-                        {
-                            const float rotation = 0.025f;
-                            for (int i = -1; i <= 1; i += 2)
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + new Vector2(3 * npc.direction, 15), i * Main.rand.NextFloat(9f, 18f) * Vector2.UnitX.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-45, 45))),
-                                    ModContent.ProjectileType<Bee>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, WorldSavingSystem.MasochistModeReal ? 4f / 3 : 1), 0f, Main.myPlayer, npc.target, Main.rand.NextBool() ? -rotation : rotation);
-                            }
-                        }
-                    }
-                    else if (BeeSwarmTimer > 870) //return to normal AI
-                    {
-                        BeeSwarmTimer = 0;
-                        HiveThrowTimer -= 60;
-
-                        npc.netUpdate = true;
-                        NetSync(npc);
-
-                        npc.ai[0] = 0f;
-                        npc.ai[1] = 4f; //trigger dashes, but skip the first one
-                        npc.ai[2] = -44f;
-                        npc.ai[3] = 0f;
-                    }
-
-                    if (npc.netUpdate)
-                    {
-                        npc.netUpdate = false;
-
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
-                    }
-                    return MovementRework(npc, false);
-                }
-            }
-
-            if (npc.ai[0] == 0 && npc.ai[1] == 4) //when about to do dashes triggered by royal subjects/bee swarm, telegraph and stall
-            {
-                if (npc.ai[2] < 0)
-                {
-                    if (npc.ai[2] == -44) //telegraph
-                    {
-                        /*
-                        SoundEngine.PlaySound(SoundID.Item21, npc.Center);
-
-                        for (int i = 0; i < 44; i++)
-                        {
-                            int d = Dust.NewDust(npc.position, npc.width, npc.height, Main.rand.NextBool() ? 152 : 153, npc.velocity.X * 0.2f, npc.velocity.Y * 0.2f);
-                            Main.dust[d].scale = Main.rand.NextFloat(1f, 3f);
-                            Main.dust[d].velocity *= Main.rand.NextFloat(4.4f);
-                            Main.dust[d].noGravity = Main.rand.NextBool();
-                            if (Main.dust[d].noGravity)
-                            {
-                                Main.dust[d].scale *= 2.2f;
-                                Main.dust[d].velocity *= 4.4f;
-                            }
-                        }
-                        */
-
-                        if (WorldSavingSystem.MasochistModeReal)
-                            npc.ai[2] = 0;
-
-                        ForgorDeathrayTimer = 95;
-                        if (Main.getGoodWorld)
-                            ForgorDeathrayTimer += 60;
-                    }
-
-                    npc.velocity *= 0.95f;
-                    npc.ai[2]++;
-
-                    return MovementRework(npc, false);
-                }
-            }
-
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                //if in dash mode, but not actually dashing right this second
-                if (npc.ai[0] == 0 && npc.ai[1] % 2 == 0)
-                {
-                    if (npc.HasValidTarget && Math.Abs(Main.player[npc.target].Center.Y - npc.Center.Y) > npc.velocity.Y * 2)
-                        npc.position.Y += npc.velocity.Y;
-                }
-            }
-
-            EModeUtils.DropSummon(npc, ItemID.Abeemination, NPC.downedQueenBee, ref DroppedSummon);
-
-            return MovementRework(npc, result);
-        }
-        public bool MovementRework(NPC npc, bool result)
-        {
             if (!npc.HasPlayerTarget)
             {
-                npc.TargetClosest();
-                Player p = Main.player[npc.target];
-                if (!p.active || p.dead || Vector2.Distance(npc.Center, p.Center) > 5000f)
-                {
-                    npc.noTileCollide = true;
-                    if (npc.timeLeft > 30)
-                        npc.timeLeft = 30;
-                    npc.velocity.Y += 1f;
-                    return false;
-                }
+                return false;
             }
-            if (result && npc.HasPlayerTarget) // ai rework normal flying ai rework
+
+            Player player = Main.player[npc.target];
+            Animation = 0;
+            Dashing = false;
+
+            Lighting.AddLight(npc.Center, TorchID.Yellow);
+
+            float healthScaler = HealthScaler();
+
+            switch ((States)State)
             {
-                if (npc.ai[0] != 0) // reset charge memory
-                    ChargePosition = false;
-
-                Player player = Main.player[npc.target];
-                if (npc.ai[0] == 2) // replaces preparing bees
-                {
-                    result = false;
-                    ref float timer = ref npc.ai[1];
-                    float speedMod = 1f;
-                    npc.spriteDirection = npc.direction = (int)npc.HorizontalDirectionTo(player.Center);
-
-                    // speed
-                    timer++;
-                    int duration = 60 * 7;
-                    float durationDiv = 1f;
-                    float lifeFraction = npc.GetLifePercent();
-                    if (lifeFraction < 0.75)
-                        durationDiv += 0.12f;
-                    if (lifeFraction < 0.5)
-                        durationDiv += 0.12f;
-                    if (lifeFraction < 0.25)
-                        durationDiv += 0.12f;
-                    if (lifeFraction < 0.1)
-                        durationDiv += 0.12f;
-                    if (NPC.AnyNPCs(ModContent.NPCType<RoyalSubject>()))
-                        durationDiv = 1f;
-                    duration = (int)Math.Round(duration / durationDiv);
-
-                    float progress = timer / duration;
-
-                    float positionFrac = 0.25f;
-                    float spreadFrac = 110f / duration;
-                    float straightFrac = 1f - spreadFrac;
-                    if (progress < positionFrac) // get in position
+                case States.FastDash:
                     {
-                        speedMod = 1.5f;
-                    }
-                    else if (progress < straightFrac) // straight shots
-                    {
-                        speedMod = 0.8f;
-                        float spread = MathHelper.PiOver2 * 0.05f;
-
-                        float baseFrequency = 13f;
-                        float frequency = (int)Math.Round(baseFrequency / durationDiv);
-                        if (timer % frequency == 0)
+                        if (Timer == 0)
                         {
-                            float angle = Main.rand.NextFloat(-spread, spread);
-                            SoundEngine.PlaySound(SoundID.Item97, npc.position);
-                            float speed = 7f;
-                            speed += 5f * ((progress - positionFrac) / straightFrac);
-                            Shot(angle, 0f, speed);
-                        }
-                    }
-                    else if (progress < 1) // spread shots
-                    {
-                        speedMod = 0.05f;
-                        float spreadProgress = (progress - straightFrac) / (1f - straightFrac);
-                        float spread = MathHelper.PiOver2 * 1.4f * spreadProgress;
+                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 380;
+                            Movement(npc, desiredPos, 1, 15);
 
-                        float baseFrequency = 6;
-                        float frequency = (int)Math.Round(baseFrequency / durationDiv);
-                        if (frequency < 5)
-                            frequency = 5;
-                        if (timer % frequency == 0)
-                        {
-                            float angleTimer = timer - straightFrac * duration;
-                            float angle = spread * MathF.Sin(MathF.Tau * angleTimer / 127f);
-                            SoundEngine.PlaySound(SoundID.Item97, npc.position);
-                            float speed = 12f;
-                            Shot(angle, 0f, speed);
-                        }
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
 
-                        // bees
-                        if (timer % 10 == 0 && NPC.CountNPCS(NPCID.Bee) + NPC.CountNPCS(NPCID.BeeSmall) < 6f)
-                        {
-                            SoundEngine.PlaySound(SoundID.NPCHit1, npc.position);
-                            if (FargoSoulsUtil.HostCheck)
+                            if (npc.Distance(desiredPos) < 30)
                             {
-                                Vector2 vector84 = new Vector2(npc.position.X + (float)(npc.width / 2) + (float)(Main.rand.Next(20) * npc.direction), npc.position.Y + (float)npc.height * 0.8f);
-                                int num670 = Main.rand.Next(210, 212);
-                                int num671 = NPC.NewNPC(npc.GetSource_FromAI(), (int)vector84.X, (int)vector84.Y, num670);
-                                Main.npc[num671].velocity = player.Center - npc.Center;
-                                Main.npc[num671].velocity.Normalize();
-                                NPC nPC3 = Main.npc[num671];
-                                nPC3.velocity *= 5f;
-                                Main.npc[num671].CanBeReplacedByOtherNPCs = true;
-                                Main.npc[num671].localAI[0] = 60f;
-                                Main.npc[num671].netUpdate = true;
+                                Timer = 1;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
                             }
-                        }
-                    }
 
-                    // exit as normal
-                    if (timer > duration)
-                    {
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 300f;
-                        Movement(npc, desiredPos, 0.5f, (int)(10 + player.velocity.Length()));
-                        if (npc.Distance(player.Center) < 400f && (npc.velocity.Length() < 4f || timer > duration * 1.25f))
-                        {
-                            npc.ai[0] = -1f;
-                            npc.ai[1] = 1f;
-                            npc.netUpdate = true;
-                            return result;
-                        }
-                    }
-                    else
-                    {
-                        float rectDist = 500f;
-                        int side = (int)player.HorizontalDirectionTo(npc.Center);
-                        int ySide = (int)Math.Sign(npc.Center.Y - player.Center.Y);
-                        Vector2 desiredPos = player.Center + Vector2.UnitX * side * rectDist + Vector2.UnitY * ySide * rectDist;
-                        Vector2 chosenPos = player.Center;
-                        for (float i = 0.2f; i <= 1f; i += 0.05f)
-                        {
-                            Vector2 newchosenPos = Vector2.Lerp(player.Center, desiredPos, i);
-                            if (!Collision.CanHitLine(newchosenPos - npc.Size / 2, npc.width, npc.height, player.Center, 1, 1))
-                                break;
-                            chosenPos = newchosenPos;
-                        }
-                        Movement(npc, chosenPos, speedMod, 20);
-                    }
-                }
-                else if (npc.ai[0] == 3) // normal flying ai with stingers
-                {
-                    result = false;
-                    float enrageFactor = 0f;
-                    if ((double)(npc.position.Y / 16f) < Main.worldSurface)
-                    {
-                        enrageFactor += 1f;
-                    }
-                    if (!Main.player[npc.target].ZoneJungle)
-                    {
-                        enrageFactor += 1f;
-                    }
-                    if (Main.getGoodWorld)
-                    {
-                        enrageFactor += 0.5f;
-                    }
-                    npc.ai[1] += 1f;
-                    float lifeFraction = npc.GetLifePercent();
-                    int shotFrequency = lifeFraction < 0.1f ? 30 : lifeFraction < (1f / 3) ? 40 : lifeFraction <= 2 ? 45 : 50;
-                    shotFrequency -= (int)(5f * enrageFactor);
-
-                    // real AI
-                    ref float timer = ref npc.ai[1];
-                    if (timer - (int)timer > 0 && !NPC.AnyNPCs(ModContent.NPCType<RoyalSubject>()))
-                        timer = (int)timer;
-                    int cycle = (int)(shotFrequency * 2);
-                    if (cycle < 50)
-                        cycle = 50;
-                    float cycleProgress = (timer / cycle) % 1;
-                    npc.spriteDirection = npc.direction = (int)npc.HorizontalDirectionTo(player.Center);
-                    if (timer % cycle <= 1) // start of cycle, get position
-                    {
-                        int maxIter = 40;
-                        for (int i = 0; i < maxIter; i++)
-                        {
-                            float randomMax = MathHelper.PiOver2 * 0.25f;
-                            float randomRot = Main.rand.NextFloat(-randomMax, randomMax);
-                            LockVector1 = player.Center + player.DirectionTo(npc.Center).RotatedBy(randomRot) * 240f;
-                            if (Collision.CanHit(LockVector1 - npc.Size / 2, npc.width, npc.height, player.Center, 1, 1))
-                                break;
-                        }
-                        npc.netUpdate = true;
-
-                    }
-                    if (timer % cycle > 5) // give time for sync
-                    {
-                        float speedMod = 1f;
-                        int maxSpeed = 15;
-                        if (enrageFactor > 0)
-                        {
-                            maxSpeed = 25;
-                            speedMod += 1f * enrageFactor;
-                        }
-                        speedMod += ((70f - shotFrequency) / 70f) * 0.4f;
-                        if (cycleProgress < 0.45f) // relock if too close
-                        {
-                            float threshold = 160;
-                            if (LockVector1.Distance(player.Center) < threshold)
-                                LockVector1 = player.Center + player.DirectionTo(LockVector1) * threshold;
-                        }
-                        Vector2 desiredPos = LockVector1;
-                        Movement(npc, desiredPos, speedMod, maxSpeed);
-                    }
-                    if (cycleProgress < 0.5f) // movement part of cycle
-                    {
-                        ShotTimer = 0;
-                    }
-                    else // attack part of cycle
-                    {
-                        if (timer - (int)timer < 0.4f)
-                            ShotTimer++;
-
-                        int frequency = lifeFraction < 0.1f ? 10 : lifeFraction < (1f / 3) ? 10 : lifeFraction <= 2 ? 12 : 14;
-                        //frequency += 2;
-                        if (ShotTimer % frequency == 0 && timer - (int)timer < 0.4f)
-                        {
-                            float spreadFactor = (float)ShotTimer / frequency;
-                            spreadFactor = (int)(spreadFactor);
-                            spreadFactor -= 1;
-                            float spread = spreadFactor * MathHelper.PiOver2 * 0.18f;
-                            if (spreadFactor < 3)
-                            {
-                                SoundEngine.PlaySound(SoundID.Item17, npc.position);
-                                if (FargoSoulsUtil.HostCheck)
-                                {
-                                    int stop = 0;
-                                    if (spreadFactor >= 1)
-                                        stop = 1;
-                                    else
-                                        spread = 0;
-                                    for (int i = -1; i <= stop; i += 2)
-                                    {
-                                        Shot(spread * i, enrageFactor);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    float durationScale = 20f;
-                    durationScale -= 5f * enrageFactor;
-                    if (npc.ai[1] > (float)shotFrequency * durationScale)
-                    {
-                        npc.ai[0] = -1f;
-                        npc.ai[1] = 3f;
-                        npc.netUpdate = true;
-                    }
-                }
-                else if (npc.ai[0] == 0) // charging 
-                {
-                    if (!ChargePosition)
-                    {
-                        float distX = MathF.Abs(npc.Center.X - player.Center.X);
-                        float desiredDist = 550f;
-                        if (distX < desiredDist)
-                        {
-                            Vector2 desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * (desiredDist + 50);
-                            Movement(npc, desiredPos, 2f, (int)(10 + player.velocity.Length()));
-                            result = false;
                         }
                         else
                         {
-                            ChargePosition = true;
-                            npc.netUpdate = true;
+                            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 40 : 45;
+                            int dashTime = AI2 > 0 ? 17 : 14;
+                            int endTime = AI2 > 1 ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 15;
+
+                            if (AI2 > 0)
+                                telegraphTime -= 15;
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.3f * healthScaler);
+                            if (AI2 > 1)
+                                endTime = (int)(endTime - endTime * 0.25f * healthScaler);
+
+                            Timer++;
+                            if (Timer < telegraphTime)
+                            {
+                                if (AI2 == 0)
+                                {
+                                    float rot = MathHelper.PiOver2 * 0.22f;
+                                    npc.rotation = MathHelper.Lerp(npc.rotation, rot * -npc.direction, 0.1f);
+                                    npc.velocity.X = -npc.direction * 2;
+                                    npc.velocity.Y *= 0.8f;
+                                }
+                                else
+                                {
+                                    float rot = MathHelper.PiOver2 * 0.22f;
+                                    npc.rotation = MathHelper.Lerp(npc.rotation, rot * -npc.direction, 0.1f);
+                                    npc.velocity = -npc.DirectionTo(player.Center) * 2;
+                                    LockVector1 = -npc.velocity.SafeNormalize(Vector2.Zero);
+                                }
+                            }
+                            else if (Timer < telegraphTime + dashTime)
+                            {
+                                if (Timer == telegraphTime)
+                                {
+                                    SoundEngine.PlaySound(DashSound, NPC.Center);
+                                    for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
+                                        npc.oldPos[i] = npc.position;
+                                }
+                                    
+                                if (AI2 == 0)
+                                {
+                                    Animation = 1;
+                                    npc.velocity.X = npc.direction * 34;
+                                    npc.rotation = 0;
+                                    npc.velocity.Y = 0;
+
+                                    if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                                        new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                }
+                                else
+                                {
+                                    Animation = 1;
+                                    Vector2 dashDir = LockVector1 * NPC.direction;
+                                    npc.velocity = LockVector1 * 34;
+                                    npc.rotation = dashDir.ToRotation();
+
+                                    if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                                        new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                }
+                                Dashing = true;
+                            }
+                            else
+                            {
+                                Dashing = true;
+                                npc.velocity *= 0.9f;
+                                if (Timer == telegraphTime + dashTime)
+                                    npc.rotation = MathHelper.PiOver2 * npc.direction;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, 0, 0.2f);
+                                if (Timer >= telegraphTime + dashTime + endTime)
+                                {
+                                    AI2++;
+                                    if (AI2 < 3)
+                                    {
+                                        NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                                        Timer = 1;
+                                        SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                                        NPC.netUpdate = true;
+                                    }
+                                    else
+                                    {
+                                        StateReset();
+                                    }
+                                }
+                            }
                         }
                     }
-                }
+                    break;
+                case States.DiagonalDash:
+                    {
+                        var desiredPos = player.Center + LockVector1 * -npc.direction * 500;
+                        if (Timer == 0)
+                        {
+                            if (LockVector1 == Vector2.Zero)
+                            {
+                                float minRot = 0.15f;
+                                float maxRot = 0.25f;
+                                LockVector1 = Vector2.UnitX.RotatedBy(Main.rand.NextFloat(minRot, maxRot) * Main.rand.NextFromList([1, -1]) * MathHelper.PiOver2);
+                            }
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            
+
+                            float factor = AI2 > 0 ? 2 : 1;
+                            Movement(npc, desiredPos, factor, 15);
+
+                            
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                                NPC.netUpdate = true;
+                            }
+                        }
+                        else
+                        {
+                            int dashes = 2;
+                            int telegraphTime = (WorldSavingSystem.MasochistModeReal ? 30 : 35);
+                            int dashTime = 20;
+                            int endTime = AI2 > dashes ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 7;
+                            Timer++;
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.3f * healthScaler);
+                            if (AI2 > dashes)
+                                endTime = (int)(endTime - endTime * 0.25f * healthScaler);
+
+                            var dashDir = LockVector1 * NPC.direction;
+
+                            if (Timer < telegraphTime)
+                            {
+                                float factor = 0.7f;
+
+                                desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
+
+                                Movement(npc, desiredPos, factor, 15);
+                                dashDir.Normalize();
+                                float rot = MathHelper.PiOver2 * 0.22f;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, (dashDir * NPC.direction).ToRotation() + rot * -npc.direction, 0.1f);
+                                
+
+                            }
+                            else if (Timer < telegraphTime + dashTime)
+                            {
+                                if (Timer == telegraphTime)
+                                    SoundEngine.PlaySound(DashSound, NPC.Center);
+
+                                Animation = 1;
+                                npc.velocity = dashDir * 44;
+                                npc.rotation = (dashDir * NPC.direction).ToRotation();
+
+                                if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+
+                                Dashing = true;
+                            }
+                            else
+                            {
+                                Dashing = true;
+
+                                npc.velocity *= 0.8f;
+                                if (Timer == telegraphTime + dashTime)
+                                    npc.rotation = MathHelper.PiOver2 * npc.direction;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, 0, 0.2f);
+                                if (Timer >= telegraphTime + dashTime + endTime)
+                                {
+                                    if (AI2 <= dashes)
+                                    {
+                                        Timer = 0;
+                                        LockVector1 = Vector2.Zero;
+                                        NPC.netUpdate = true;
+                                    }
+                                    else
+                                    {
+                                        StateReset();
+                                        break;
+                                    }
+                                    AI2++;
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case States.BeeRainDash:
+                    {
+                        if (Timer == 0)
+                        {
+                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 400 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 400;
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                            }
+
+                        }
+                        else
+                        {
+                            int telegraphTime = 20;
+                            int dashTime = 50;
+                            int endTime = 20;
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
+                            endTime = (int)(endTime - endTime * 0.25f * healthScaler);
+
+                            Timer++;
+                            if (Timer < telegraphTime)
+                            {
+                                float rot = MathHelper.PiOver2 * 0.22f;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, rot * -npc.direction, 0.1f);
+                                npc.velocity.X = -npc.direction * 2;
+                                npc.velocity.Y *= 0.8f;
+                            }
+                            else if (Timer < telegraphTime + dashTime)
+                            {
+                                if (Timer == telegraphTime)
+                                    SoundEngine.PlaySound(DashSound, NPC.Center);
+
+                                Animation = 1;
+                                npc.velocity.X = npc.direction * 34 / 2;
+                                npc.rotation = 0;
+                                npc.velocity.Y = 0;
+
+                                Dashing = true;
+
+                                if (Timer > telegraphTime + 2 && Main.rand.NextBool(4))
+                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+
+                                int freq = WorldSavingSystem.MasochistModeReal ? 7 : 9;
+                                if (Timer % freq == 0)
+                                {
+                                    Vector2 pos = npc.Center;
+                                    SoundEngine.PlaySound(SoundID.Item17, pos);
+                                    if (FargoSoulsUtil.HostCheck)
+                                    {
+                                        int n = FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, NPCID.Bee, velocity: Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * -4 + Vector2.UnitX * Main.rand.NextFloat(-3, 3));
+                                        if (n.IsWithinBounds(Main.maxNPCs))
+                                        {
+                                            Main.npc[n].noTileCollide = true;
+                                        }
+                                    }
+                                    
+  
+                                }
+                            }
+                            else
+                            {
+                                Dashing = true;
+
+                                npc.velocity *= 0.9f;
+                                if (Timer == telegraphTime + dashTime)
+                                    npc.rotation = MathHelper.PiOver2 * npc.direction;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, 0, 0.1f);
+                                if (Timer >= telegraphTime + dashTime + endTime)
+                                {
+                                    StateReset();
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case States.StingerBarrage:
+                    {
+                        var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 300 - Vector2.UnitY * 312;
+                        if (Timer == 0)
+                        {
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                            }
+
+                        }
+                        else
+                        {
+                            int telegraphTime = 60;
+                            var projPos = npc.Center + Vector2.UnitY * npc.height * 0.4f;
+                            var dir = new Vector2(npc.direction, 1).SafeNormalize(Vector2.Zero);
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
+
+                            if (Timer < telegraphTime)
+                            {
+                                Movement(npc, desiredPos, 2, 15);
+                                npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                                new SmokeCloudParticle(projPos + Main.rand.NextVector2Circular(16, 16), dir.RotatedByRandom(MathHelper.PiOver2 * 0.22f), Color.Goldenrod, 20, 0.25f, 1f).Spawn();
+                            }
+                            if (Timer == telegraphTime)
+                            {
+                                SoundEngine.PlaySound(SoundID.Item97, npc.position);
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    int max = WorldSavingSystem.MasochistModeReal ? 4 : 2;
+                                    for (int i = -max; i <= max; i++)
+                                    {
+                                        var vel = dir.RotatedBy(i * MathHelper.PiOver2 * 0.14f);
+                                        if (Math.Abs(i) % 2 == 1)
+                                            vel *= 0.8f;
+                                        int p = Projectile.NewProjectile(npc.GetSource_FromAI(), projPos + vel * 4, vel * 10, ProjectileID.QueenBeeStinger, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                                        if (p.IsWithinBounds(Main.maxProjectiles))
+                                            Main.projectile[p].tileCollide = false;
+                                    }
+                                }
+                                npc.velocity -= dir * 12;
+                            }
+                            else
+                            {
+                                if (Timer > telegraphTime + 5 && AI2 == 0)
+                                {
+                                    AI2 = 1;
+                                    Timer = 1;
+                                }
+                                npc.velocity *= 0.9f;
+                                int time = 80;
+                                
+                                if (Timer > telegraphTime + time)
+                                {
+                                    StateReset();
+                                    break;
+                                }
+                            }
+                            Timer++;
+                        }
+                    }
+                    
+                    break;
+                case States.SubjectDash:
+                    {
+                        if (Timer == 0)
+                        {
+                            if (!SpawnCheck)
+                            {
+                                SpawnCheck = true;
+                                NPC.netUpdate = true;
+
+                                int side = Main.rand.NextBool() ? 1 : -1;
+                                for (int i = -1; i <= 1; i += 2)
+                                {
+                                    var dir = npc.HorizontalDirectionTo(player.Center);
+                                    float xOffset = (i == 1 ? 450 : 50) + Main.rand.NextFloat(80);
+                                    float yOffset = i * side * Main.rand.NextFloat(150, 250);
+
+                                    NPC.NewNPC(NPC.GetSource_FromThis(), (int)(npc.Center.X - dir * (700 + xOffset)), (int)(npc.Center.Y + yOffset), ModContent.NPCType<RoyalSubject>(), ai0: NPC.whoAmI, ai1: xOffset, ai2: yOffset, Target: npc.target);
+                                }
+
+                            }
+                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 380;
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                                SpawnCheck = false;
+                            }
+
+                        }
+                        else
+                        {
+                            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 32 : 38;
+                            int dashTime = 17;
+                            int endTime = WorldSavingSystem.MasochistModeReal ? 50 : 55;
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
+                            endTime = (int)(endTime - endTime * 0.25f * healthScaler);
+
+                            Timer++;
+                            if (Timer < telegraphTime)
+                            {
+                                float rot = MathHelper.PiOver2 * 0.22f;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, rot * -npc.direction, 0.1f);
+                                npc.velocity.X = -npc.direction * 2;
+                                npc.velocity.Y *= 0.8f;
+                            }
+                            else if (Timer < telegraphTime + dashTime)
+                            {
+                                if (Timer == telegraphTime)
+                                    SoundEngine.PlaySound(DashSound, NPC.Center);
+
+                                Animation = 1;
+                                npc.velocity.X = npc.direction * 34;
+                                npc.rotation = 0;
+                                npc.velocity.Y = 0;
+
+                                Dashing = true;
+
+                                if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                            }
+                            else
+                            {
+                                Dashing = true;
+
+                                npc.velocity *= 0.9f;
+                                if (Timer == telegraphTime + dashTime)
+                                    npc.rotation = MathHelper.PiOver2 * npc.direction;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, 0, 0.1f);
+                                if (Timer >= telegraphTime + dashTime + endTime)
+                                {
+                                    AI2++;
+                                    if (AI2 < 2)
+                                    {
+                                        Timer = 0;
+                                        NPC.netUpdate = true;
+                                    }
+                                    else
+                                    {
+                                        StateReset();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                // ZoC attacks
+                case States.BeeZoneDash:
+                    {
+                        if (Timer == 0)
+                        {
+                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 750;
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                            }
+
+                        }
+                        else
+                        {
+                            int telegraphTime = 50;
+                            int dashTime = InPhase3 ? 35 : 50;
+                            int endTime = InPhase3 ? 10 : 30;
+                            Timer++;
+                            if (Timer < telegraphTime)
+                            {
+                                var desiredPos = player.Center - Vector2.UnitX * npc.direction * 500;
+                                desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
+                                Movement(npc, desiredPos, 1, 15);
+
+                                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f).Spawn();
+
+                                float rot = MathHelper.PiOver2 * 0.22f;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, rot * -npc.direction, 0.1f);
+                            }
+                            else if (Timer < telegraphTime + dashTime)
+                            {
+                                if (Timer == telegraphTime)
+                                    SoundEngine.PlaySound(DashSound, NPC.Center);
+
+                                Animation = 1;
+                                npc.velocity.X = npc.direction * (InPhase3 ? 26 * 1.5f : 26);
+                                npc.rotation = 0;
+                                npc.velocity.Y = 0;
+
+                                Dashing = true;
+
+                                int freq = InPhase3 ? 4 : 6;
+                                if (InPhase2 && Timer % freq == 0 && FargoSoulsUtil.HostCheck)
+                                {
+                                    float dur = InPhase3 ? 5.5f : 8;
+                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<BeeField>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, Main.myPlayer, 60 * dur);
+                                }
+
+                                if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                            }
+                            else
+                            {
+                                Dashing = true;
+
+                                npc.velocity *= 0.9f;
+                                if (Timer == telegraphTime + dashTime)
+                                    npc.rotation = MathHelper.PiOver2 * npc.direction;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, 0, 0.1f);
+                                if (Timer >= telegraphTime + dashTime + endTime)
+                                {
+                                    StateReset();
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case States.HiveThrow:
+                    {
+                        if (Timer == 0)
+                        {
+                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 350;
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                foreach (var p in Main.ActiveNPCs)
+                                {
+                                    if (p.TypeAlive<Beehive>())
+                                        p.StrikeInstantKill();
+                                }
+                                Timer = 1;
+
+                                float gravity = Beehive.Gravity;
+                                float time = 75f;
+                                Vector2 distance = Main.player[npc.target].Center - Vector2.UnitY * 16 - npc.Center + Main.player[npc.target].velocity * 30f;
+                                distance.X /= time;
+                                distance.Y = distance.Y / time - 0.5f * gravity * time;
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), npc.Center, ModContent.NPCType<Beehive>(), ai0: time - 5, velocity: distance);
+                                }
+                            }
+
+                        }
+                        else
+                        {
+                            npc.velocity *= 0.9f;
+                            int time = 50;
+
+                            time = (int)(time - time * 0.25f * healthScaler);
+
+                            Timer++;
+                            if (Timer > time)
+                            {
+                                StateReset();
+                            }
+                        }
+                    }
+                    break;
+                case States.BeeZoneDashVertical:
+                    {
+                        var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 60 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 700;
+                        if (Timer == 0)
+                        {
+                            
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                            }
+
+                        }
+                        else
+                        {
+                            int telegraphTime = 50;
+                            int dashTime = InPhase3 ? 35 : 50;
+                            int endTime = InPhase3 ? 10 : 30;
+
+                            telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
+                            endTime = (int)(endTime - endTime * 0.25f * healthScaler);
+
+                            Timer++;
+                            if (Timer < telegraphTime)
+                            {
+                                desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
+                                Movement(npc, desiredPos, 1, 15);
+
+                                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f).Spawn();
+
+                                float rot = MathHelper.PiOver2 * 0.22f;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, (NPC.DirectionTo(player.Center) * NPC.direction).ToRotation() + rot * -npc.direction, 0.1f);
+
+                                LockVector1 = NPC.DirectionTo(player.Center);
+                            }
+                            else if (Timer < telegraphTime + dashTime)
+                            {
+                                if (Timer == telegraphTime)
+                                    SoundEngine.PlaySound(DashSound, NPC.Center);
+
+                                Animation = 1;
+
+                                Vector2 dashDir = LockVector1 * NPC.direction;
+                                npc.velocity = LockVector1 * (InPhase3 ? 26 * 1.5f : 26);
+                                npc.rotation = dashDir.ToRotation();
+
+                                Dashing = true;
+
+                                int freq = InPhase3 ? 4 : 6;
+                                if (InPhase2 && Timer % freq == 0 && FargoSoulsUtil.HostCheck)
+                                {
+                                    float dur = InPhase3 ? 5.5f : 8;
+                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<BeeField>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, Main.myPlayer, 60 * dur);
+                                }
+
+                                if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                            }
+                            else
+                            {
+                                Dashing = true;
+
+                                npc.velocity *= 0.9f;
+                                if (Timer == telegraphTime + dashTime)
+                                    npc.rotation = MathHelper.PiOver2 * npc.direction;
+                                npc.rotation = MathHelper.Lerp(npc.rotation, 0, 0.1f);
+                                if (Timer >= telegraphTime + dashTime + endTime)
+                                {
+                                    StateReset();
+                                }
+                            }
+                        }
+                    }
+
+                    break;
+                // other
+                case States.PhaseTransition:
+                    {
+                        if (Timer == 0)
+                        {
+                            var desiredPos = player.Center + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 300;
+                            Movement(npc, desiredPos, 1, 15);
+
+                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                            if (npc.Distance(desiredPos) < 30)
+                            {
+                                Timer = 1;
+                                if (InPhase2)
+                                    InPhase3 = true;
+                                InPhase2 = true;
+                                SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
+                                new ScreamParticle(NPC.Top, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+
+                                AvailableStates.Clear();
+                            }
+
+                        }
+                        else
+                        {
+                            npc.velocity *= 0f;
+                            int time = 90;
+                            Timer++;
+                            if (Timer > time)
+                            {
+                                StateReset();
+                            }
+                        }
+                    }
+                    break;
             }
-            void Shot(float angle, float enrageFactor, float speed = 10f)
-            {
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    speed += 7f * enrageFactor;
-                    Vector2 pos = new Vector2(npc.Center.X, npc.position.Y + npc.height * 0.8f);
-                    int dmg = 14;
-                    int type = ProjectileID.QueenBeeStinger;
-                    Vector2 vel = npc.DirectionTo(Main.player[npc.target].Center) * speed;
-                    vel = vel.RotatedBy(angle);
-                    int num688 = Projectile.NewProjectile(npc.GetSource_FromAI(), pos, vel, type, dmg, 0f, Main.myPlayer);
-                    Main.projectile[num688].timeLeft = 300;
-                }
-            }
-            return result;
+
+
+            EModeUtils.DropSummon(npc, ItemID.Abeemination, NPC.downedQueenBee, ref DroppedSummon);
+
+            return false;
         }
-        public void Movement(NPC npc, Vector2 desiredPos, float speedMod, int maxMovementSpeed)
+        int frameCounter;
+        int Frame;
+        public override void FindFrame(NPC npc, int frameHeight)
+        {
+            if (NPC == null || npc.IsABestiaryIconDummy)
+                return;
+            int minFrame = 0;
+            int maxFrame = 0;
+            switch (Animation)
+            {
+                case 0: // normal hover
+                    minFrame = 4;
+                    maxFrame = 11;
+                    break;
+                case 1: // dash
+                    minFrame = 0;
+                    maxFrame = 3;
+                    break;
+
+            }
+
+            if (Frame < minFrame)
+                Frame = minFrame;
+
+            frameCounter++;
+            if (frameCounter >= 5)
+            {
+                frameCounter = 0;
+                Frame++;
+            }
+            if (Frame > maxFrame)
+                Frame = minFrame;
+
+            NPC.frame.Y = frameHeight * Frame;
+        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            var tex = TextureAssets.Npc[npc.type].Value;
+            if (Dashing)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
+                {
+                    Color color27 = Color.Goldenrod * 1f;
+                    color27 *= (float)(NPCID.Sets.TrailCacheLength[npc.type] - i) / NPCID.Sets.TrailCacheLength[npc.type];
+                    Vector2 value4 = npc.oldPos[i];
+                    float num165 = npc.oldRot[i];
+                    spriteBatch.Draw(tex, value4 + npc.Size / 2f - screenPos + new Vector2(0, npc.gfxOffY), npc.frame, color27, num165, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                }
+                Main.spriteBatch.ResetToDefault();
+            }
+
+            spriteBatch.Draw(tex, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+            return false;
+        }
+        void StateReset(bool randomizeState = true)
+        {
+            NPC.rotation = 0;
+            NPC.TargetClosest(false);
+            if (!InPhase2 && NPC.GetLifePercent() < 0.8f)
+            {
+                State = (int)States.PhaseTransition;
+            }
+            else if (InPhase2 && !InPhase3 && NPC.GetLifePercent() < 0.4f)
+            {
+                State = (int)States.PhaseTransition;
+            }
+            else if (randomizeState)
+            {
+                RandomizeState();
+            }
+
+            Timer = 0;
+            AI2 = 0;
+            LockVector1 = Vector2.Zero;
+            NPC.netUpdate = true;
+            NetSync(NPC);
+        }
+        void RandomizeState() // cycles between attacks in a random order: for increased variety
+        {
+            List<int> GetAttacks()
+            {
+                if (InPhase2 && AttackCycle == 0)
+                {
+                    List<int> attacks = [.. AvailableStatesSetup]; // copy
+
+                    attacks.Remove((int)LastSetupState); // just to make sure
+
+                    if (NPC.HasPlayerTarget && NPC.Center.Y > Main.player[NPC.target].Center.Y + 200)
+                        attacks.Remove((int)States.StingerBarrage);
+
+                    if (attacks.Count == 0)
+                    {
+                        AvailableStatesSetup.Clear();
+                        AvailableStatesSetup.AddRange(SetupAttacks);
+
+                        AvailableStatesSetup.Remove((int)State); //avoid possible repeat after refilling list
+                        attacks = GetAttacks();
+                    }
+                    return attacks;
+                }
+                else
+                {
+                    List<int> attacks = [.. AvailableStates]; // copy
+
+                    attacks.Remove((int)LastNormalState); // just to make sure
+
+                    if (NPC.HasPlayerTarget && NPC.Center.Y > Main.player[NPC.target].Center.Y + 200)
+                        attacks.Remove((int)States.StingerBarrage);
+
+                    if (attacks.Count == 0)
+                    {
+                        AvailableStates.Clear();
+                        AvailableStates.AddRange(Attacks);
+
+                        AvailableStates.Remove((int)State); //avoid possible repeat after refilling list
+                        attacks = GetAttacks();
+                    }
+                    return attacks;
+                }
+                    
+            }
+
+            int index;
+            var attacks = GetAttacks();
+            if (FargoSoulsUtil.HostCheck) //only run for host in mp, will sync to others
+            {
+                index = Main.rand.Next(attacks.Count);
+                State = attacks[index];
+                if (InPhase2 && AttackCycle == 0)
+                {
+                    AvailableStatesSetup.Remove((int)State);
+                    LastSetupState = (int)State;
+                }
+                else
+                {
+                    AvailableStates.Remove((int)State);
+                    LastNormalState = (int)State;
+                }
+                    
+                
+                if (InPhase2)
+                {
+                    AttackCycle++;
+                    int cycle = InPhase3 ? 2 : 3;
+                    AttackCycle %= cycle;
+                }
+            }
+            NPC.netUpdate = true;
+        }
+        public static void Movement(NPC npc, Vector2 desiredPos, float speedMod, int maxMovementSpeed)
         {
             float Acceleration = 0.25f;
 
-            speedMod *= 1.6f;
+            speedMod *= 2f;
             float accel = Acceleration * speedMod;
             float decel = Acceleration * 5 * speedMod;
             float max = maxMovementSpeed * speedMod;
@@ -745,28 +1074,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             target.AddBuff(BuffID.Poisoned, Main.rand.Next(120, 181));
-            if (npc.ai[0] == 0 && WorldSavingSystem.MasochistModeReal) //in dash mode
-            {
-                target.AddBuff(BuffID.BrokenArmor, 60 * 5);
-            }
-        }
-
-        public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
-        {
-            if (SubjectDR)
-                modifiers.FinalDamage /= 3;
-
-            base.ModifyIncomingHit(npc, ref modifiers);
-        }
-        public override void UpdateLifeRegen(NPC npc, ref int damage)
-        {
-            if (npc.lifeRegen >= 0)
-                return;
-            if (SubjectDR)
-            {
-                npc.lifeRegen /= 2;
-                damage /= 2;
-            }
         }
         public override void LoadSprites(NPC npc, bool recolor)
         {
@@ -775,28 +1082,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadNPCSprite(recolor, npc.type);
             LoadBossHeadSprite(recolor, 14);
             LoadGoreRange(recolor, 303, 308);
-        }
-
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            if (SubjectDR && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ReflectiveSilverDye);
-                shader.Apply(npc, new Terraria.DataStructures.DrawData?());
-            }
-            return true;
-        }
-
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            if (SubjectDR && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            }
         }
     }
 }

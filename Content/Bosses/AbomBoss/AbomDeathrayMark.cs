@@ -11,9 +11,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
-    public class AbomDeathrayMark : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class AbomDeathrayMark : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public AbomDeathrayMark() : base(30, drawDistance: 6000) { }
 
         public override bool? CanDamage()
@@ -28,23 +28,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Main.npc[(int)Projectile.ai[1]].active && Main.npc[(int)Projectile.ai[1]].type == ModContent.NPCType<MutantBoss>())
-            {
-                Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
-            }*/
             float num801 = 0.3f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -57,14 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f;
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
-            //Projectile.velocity = num804.ToRotationVector2();
+
             float num805 = 3f;
             float num806 = Projectile.width;
             Vector2 samplingPoint = Projectile.Center;
@@ -105,32 +85,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;
-        }
-        public override bool PreDraw(ref Color lightColor)
-        {
-            return false;
-        }
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale;
-
-        public static Color ColorFunction(float _) => new(253, 254, 32, 100);
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
-            shader.TrySetParameter("laserDirection", Projectile.velocity);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.SetTexture(FargoAssets.WavyNoise.Value, 1, SamplerState.LinearWrap);
-
-            PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader);
-            PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
-            Main.spriteBatch.ResetToDefault();
         }
         public override void OnKill(int timeLeft)
         {

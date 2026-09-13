@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class SouloftheMasochistBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Minions.SouloftheMasochistBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;
@@ -28,8 +28,8 @@ namespace FargowiltasSouls.Content.Buffs.Minions
                 {
                     fargoPlayer.PungentEyeballMinion = true;
                     int damage = PungentMinion.BaseDamage(player);
-                    if (player.ownedProjectileCounts[ModContent.ProjectileType<PungentEyeballMinion>()] < 1)
-                        FargoSoulsUtil.NewSummonProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<PungentEyeballMinion>(), damage, 0f, player.whoAmI);
+                    if (player.ownedProjectileCounts[ModContent.ProjectileType<LithosphericLanternMinion>()] < 1)
+                        FargoSoulsUtil.NewSummonProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<LithosphericLanternMinion>(), damage, 0f, player.whoAmI);
                 }
 
                 if (player.AddEffect<UfoMinionEffect>(item))

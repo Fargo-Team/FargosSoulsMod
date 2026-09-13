@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public bool HasHitEnemy = false;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public int EyeTimer = 0;
         public int WaitTimer = 0;
@@ -361,8 +361,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-
-
             // Flails do 20% more damage while spinning
             if (CurrentAIState == AIState.Spinning)
             {
@@ -425,13 +423,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                 }
             }
-
-            /*Particle p = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 2f, 25);
-            Particle p2 = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 1.75f, 25);
-            Particle p3 = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 1.5f, 25);
-            p.Spawn();
-            p2.Spawn();
-            p3.Spawn();*/
         }
 
 

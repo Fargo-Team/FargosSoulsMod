@@ -73,20 +73,32 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
+            binaryWriter.Write(Creepers);
+            binaryWriter.Write(ConfusionCooldown);
             binaryWriter.Write(CloneFade);
             binaryWriter.Write(Timer);
+            binaryWriter.Write(State);
+            binaryWriter.Write(AI2);
             bitWriter.WriteBit(PhaseTwo);
             bitWriter.WriteBit(KnockbackImmune);
+
+            binaryWriter.WriteVector2(LockVector1);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
+            Creepers = binaryReader.ReadInt32();
+            ConfusionCooldown = binaryReader.ReadInt32();
             CloneFade = binaryReader.ReadSingle();
             Timer = binaryReader.ReadInt32();
+            State = binaryReader.ReadInt32();
+            AI2 = binaryReader.ReadInt32();
             PhaseTwo = bitReader.ReadBit();
             KnockbackImmune = bitReader.ReadBit();
+
+            LockVector1 = binaryReader.ReadVector2();
         }
 
         public override void SetDefaults(NPC npc)
@@ -117,6 +129,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.DistanceSQ(Main.LocalPlayer.Center) < 3000 * 3000)
                 Main.LocalPlayer.ZoneCrimson = true;
+
+            bool underground = !Main.LocalPlayer.ZoneOverworldHeight && !Main.LocalPlayer.ZoneSkyHeight;
 
             if (Main.LocalPlayer.active && Main.LocalPlayer.Eternity().ShorterDebuffsTimer < 2)
                 Main.LocalPlayer.Eternity().ShorterDebuffsTimer = 2;
@@ -290,12 +304,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 dest = Player.Center - Vector2.UnitY * 280;
 
                         Vector2 extra = WorldSavingSystem.MasochistModeReal ? Vector2.UnitX * AI2 * 1f : Vector2.Zero;
+                        if (underground)
+                            extra /= 3;
 
                         Timer++;
 
                         if (Timer == 5)
                         {
                             AI2 = Main.rand.NextBool() ? 2 : -2;
+                            if (underground)
+                                AI2 /= 2;
                             NPC.netUpdate = true;
                         }
 
@@ -656,10 +674,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     dir.X += MathF.Sin(Timer * MathHelper.PiOver2 / 23f);
                                     dir.X = MathF.Sign(dir.X) * MathF.Pow(MathF.Abs(dir.X), 2f);
                                     dir.X *= max;
-                                    Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
-
+                                    int p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                    if (p.IsWithinBounds(Main.maxProjectiles))
+                                        Main.projectile[p].tileCollide = false;
                                     if (WorldSavingSystem.MasochistModeReal)
-                                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                    {
+                                        p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                        if (p.IsWithinBounds(Main.maxProjectiles))
+                                            Main.projectile[p].tileCollide = false;
+                                    }
+                                        
                                 }
                             }
                         }
@@ -896,6 +920,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
             binaryWriter.Write(IchorAttackTimer);
+            binaryWriter.Write(BrainIndex);
+            binaryWriter.Write(MyIndex);
+            binaryWriter.Write(MyIndexCache);
+            binaryWriter.Write(Creepers);
+            binaryWriter.Write(State);
+
+            binaryWriter.WriteVector2(LockVector1);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -903,6 +934,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
             IchorAttackTimer = binaryReader.ReadInt32();
+            BrainIndex = binaryReader.ReadInt32();
+            MyIndex = binaryReader.ReadInt32();
+            MyIndexCache = binaryReader.ReadInt32();
+            Creepers = binaryReader.ReadInt32();
+            State = binaryReader.ReadInt32();
+
+            LockVector1 = binaryReader.ReadVector2();
         }
 
         public override void SetDefaults(NPC npc)
@@ -968,6 +1006,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     Vector2 dest = Main.rand.NextVector2FromRectangle(brain.Hitbox);
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 0.6f * strength, 0.6f * strength);
+                    npc.netUpdate = true;
                 }
                 else
                 {
@@ -1013,8 +1052,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             basePos += dir * offset * 0.3f;
 
                             Vector2 lanceDirection = basePos.DirectionTo(brainAI.Player.Center);
-
-
 
                             if (timer < telegraphTime)
                             {
@@ -1112,6 +1149,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 Vector2 desiredPos = basePos + dir * offset;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.9f, 0.9f);
+                                npc.netUpdate = true;
                             }
                             else if (timer < attackTime + 35f)
                             {

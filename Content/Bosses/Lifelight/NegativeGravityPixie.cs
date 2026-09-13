@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
     public class NegativeGravityPixie : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.NegativeGravityPixie.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

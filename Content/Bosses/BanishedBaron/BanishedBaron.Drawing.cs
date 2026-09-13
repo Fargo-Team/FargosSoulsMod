@@ -164,8 +164,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (ShakeDuration > 0)
             {
                 shakeStrength += 0.15f;
-                if (shakeStrength > (hitByLightning ? 3 : 1))
-                    shakeStrength = hitByLightning ? 3 : 1;
+                if (shakeStrength > (hitByLightning ? 1.4f : 1))
+                    shakeStrength = hitByLightning ? 1.4f : 1;
             }
             else
             {
@@ -190,28 +190,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-
-            /*for (int i = 0; i < Math.Min(Trail, NPCID.Sets.TrailCacheLength[NPC.type]); i++) //math.min to safeguard against uncached trail
-            {
-                float oldrot = NPC.oldRot[i] + (NPC.direction == 1 ? 0 : MathHelper.Pi);
-                Vector2 value4 = NPC.oldPos[i];
-                int oldFrame = Frame;
-                Rectangle oldRectangle = new(0, oldFrame * bodytexture.Height / Main.npcFrameCount[NPC.type], bodytexture.Width, bodytexture.Height / Main.npcFrameCount[NPC.type]);
-                DrawData oldGlow = new(bodytexture, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(oldRectangle), NPC.GetAlpha(drawColor) * (0.5f / i), oldrot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.Blue).UseSecondaryColor(Color.Black);
-                GameShaders.Misc["LCWingShader"].Apply(oldGlow);
-                oldGlow.Draw(spriteBatch);
-            }*/
-
             Vector2 EnginePosP1 = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
             Vector2 EnginePosP2 = -(new Vector2(71, 0) * NPC.direction) - new Vector2(0, 27);
             Vector2 engineOffset = Vector2.Lerp(EnginePosP1, EnginePosP2, EngineInterpolant);
 
             ThrusterFrame = new(78 * ThrusterFrameX, 70 * ThrusterFrameY, 78, 70);
             Vector2 thrusterOffset = engineOffset - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
-
-            if (hitByLightning)
-                color = new Color(15, 15, 15);
 
             //Thrusters
             spriteBatch.Draw(
@@ -293,9 +277,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (WingFrameType is (int)WingAnimationID.Spinning or (int)WingAnimationID.SpinningDown or (int)WingAnimationID.SpinningUp)
                 WingGlowMaskOpacity = 0.5f;
 
-            if (hitByLightning)
-                WingGlowMaskOpacity = 0;
-
             spriteBatch.Draw(
                 texture: BaronWingsBack_Glow.Value,
                 position: bodyPos + backWingOffset.RotatedBy(rot),
@@ -315,7 +296,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 texture: Willbur.Value,
                 position: bodyPos + willburOffset.RotatedBy(rot),
                 sourceRectangle: WillburFrame,
-                color: hitByLightning ? Color.White : color,
+                color: color,
                 rotation: rot,
                 origin: WillburFrame.Size() / 2,
                 scale: NPC.scale,
@@ -363,9 +344,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            if (!hitByLightning)
-            {
-                spriteBatch.Draw(
+            spriteBatch.Draw(
                 texture: BaronHead_Glow.Value,
                 position: bodyPos + headOffset.RotatedBy(rot),
                 sourceRectangle: HeadFrame,
@@ -376,17 +355,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-                spriteBatch.Draw(
-                    texture: BaronHead_Glow2.Value,
-                    position: bodyPos + headOffset.RotatedBy(rot),
-                    sourceRectangle: HeadFrame,
-                    color: NPC.GetAlpha(Color.White * 0.3f),
-                    rotation: rot,
-                    origin: HeadFrame.Size() / 2,
-                    scale: NPC.scale,
-                    effects: flip,
-                    layerDepth: 0f);
-            }
+            spriteBatch.Draw(
+                texture: BaronHead_Glow2.Value,
+                position: bodyPos + headOffset.RotatedBy(rot),
+                sourceRectangle: HeadFrame,
+                color: NPC.GetAlpha(Color.White * 0.3f),
+                rotation: rot,
+                origin: HeadFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
 
             if (State == (int)StateEnum.P2LaserSweep && AI3 > 0) // laser telegraph
             {
@@ -993,7 +971,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 case (int)WillburAnimationID.Stare:
                     {
                         WillburFrameX = 7;
-                        if (WillburFrameY == 5 && WillburFrameCounter <= 0 && FargoSoulsUtil.HostCheck)
+                        if (WillburFrameY == 5 && WillburFrameCounter <= 0)
                             SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f }, NPC.Center);
                         ++WillburFrameCounter;
                         if (WillburFrameY >= 7 && blinkAmount == 1)

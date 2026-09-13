@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class LifeRunespearHitbox : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.LifeRunespearHitbox.KEY;
         public const int Length = 260;
 
         public override void SetDefaults()

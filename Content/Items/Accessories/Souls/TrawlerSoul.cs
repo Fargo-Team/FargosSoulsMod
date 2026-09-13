@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
     public class TrawlerSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.2f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

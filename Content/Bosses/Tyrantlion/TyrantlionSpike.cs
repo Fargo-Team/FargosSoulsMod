@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
     public class TyrantlionSpike : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Tyrantlion.TyrantlionSpike.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;

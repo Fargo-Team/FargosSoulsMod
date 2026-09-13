@@ -1,5 +1,4 @@
-﻿using Fargowiltas;
-using FargowiltasSouls.Assets.Particles;
+﻿using System;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -8,17 +7,10 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Misc
@@ -46,7 +38,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.knockBack = 5;
             Item.crit = 8;
             Item.mana = 20;
-            base.SetDefaults();
         }
         public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
         {
@@ -63,20 +54,21 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             {
                 player.FargoSouls().CanonAnimationTimer++;
             }
-            base.UseStyle(player, heldItemFrame);
         }
         public override bool? UseItem(Player player)
         {
             if (player.FargoSouls().CanonAnimationTimer >= 20)
             {
+                SoundEngine.PlaySound(SoundID.Item88 with { Pitch = 0.5f, Volume = 0.8f }, player.Center);
                 SoundEngine.PlaySound(SoundID.Item14, player.Center);
             }
-                return base.UseItem(player);
+            return base.UseItem(player);
         }
-        public override Vector2? HoldoutOffset()
+        public override void OnConsumeMana(Player player, int manaConsumed)
         {
-
-            return null;
+            //dont consume mana before firing
+            if (player.FargoSouls().CanonAnimationTimer < 20)
+                player.statMana += manaConsumed;
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
@@ -84,11 +76,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             bool pearlwood2 = player.ForceEffect<PearlwoodEffect>() && player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(0, 100) < player.GetWeaponCrit(Item);
             if (Main.rand.NextFloat(0,100) < player.GetWeaponCrit(Item) || pearlwood || pearlwood2)
             {
-                damage = (int)(damage* 1.2f);
+                damage = (int)(damage * 1.2f);
                 type = ModContent.ProjectileType<GoldCannonball>();
             }
-            //type = ModContent.ProjectileType<GoldCannonball>();
-            base.ModifyShootStats(player, ref position, ref velocity, ref type, ref damage, ref knockback);
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -96,8 +86,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             for (int i = 0; i < 10; i++)
             {
-                Vector2 vel = velocity.RotatedByRandom(MathHelper.ToRadians(25)) * Main.rand.NextFloat(0.1f, 0.3f) + player.velocity*0.6f;
-                Dust.NewDustDirect(position, 1, 1, type == ModContent.ProjectileType<SilverCannonball>() ? DustID.SilverCoin : DustID.GoldCoin).velocity = vel;
+                Dust d = Dust.NewDustPerfect(position + velocity, type == ModContent.ProjectileType<SilverCannonball>() ? DustID.BubbleBurst_White : DustID.Enchanted_Gold, Scale: 1.6f);
+                d.noGravity = true;
+                d.velocity += velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(3f, 8f);
+                d.position += d.velocity * 5f;
             }
             for (int j = 0; j < 5; j++)
             {

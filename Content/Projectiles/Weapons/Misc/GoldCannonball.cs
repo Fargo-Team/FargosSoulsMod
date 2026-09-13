@@ -1,15 +1,10 @@
-﻿using FargowiltasSouls.Assets.Particles;
+﻿using System.Collections.Generic;
+using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -68,8 +63,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 Projectile.netUpdate = true;
                 for (int i = 0; i < 10; i++)
                 {
-                    Vector2 vel = -Projectile.velocity.RotatedByRandom(MathHelper.ToRadians(25)) * Main.rand.NextFloat(0.1f, 0.4f);
-                    Dust.NewDustDirect(Projectile.Center, 1, 1, DustID.GoldCoin).velocity = vel;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Enchanted_Gold, Scale: 1.6f);
+                    d.noGravity = true;
+                    d.velocity -= Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(2f, 8f);
                 }
                 for (int i = 0; i < 4; i++)
                 {
@@ -111,8 +107,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 for (int i = 0; i < 10; i++)
                 {
-                    Vector2 vel = -oldVelocity.RotatedByRandom(MathHelper.ToRadians(25)) * Main.rand.NextFloat(0.1f, 0.4f);
-                    Dust.NewDustDirect(Projectile.Center, 1, 1, DustID.GoldCoin).velocity = vel;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Enchanted_Gold, Scale: 1.6f);
+                    d.noGravity = true;
+                    d.velocity -= Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(2f, 8f);
                 }
                 Projectile.ResetLocalNPCHitImmunity();
                 return false;
@@ -126,7 +123,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             {
                 Projectile.rotation += MathHelper.ToRadians(10);
             }
-            if (Projectile.timeLeft == 199) SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
             if (Projectile.timeLeft < 180 && Projectile.velocity.Y < 16 && Projectile.ai[0] == 0)
             {
 

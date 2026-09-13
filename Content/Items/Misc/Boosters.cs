@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Microsoft.Xna.Framework;
 using System.Reflection;
 using Terraria;
@@ -135,5 +136,4 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
     }
     #endregion
-
 }

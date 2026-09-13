@@ -18,6 +18,7 @@ using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
@@ -46,6 +47,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             scaling = null;
             return ApprenticeSupport.BaseDamage(Main.LocalPlayer);
         }
+
+        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+        {
+            base.SafeModifyTooltips(tooltips);
+
+
+            FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
+            if (localSoulsPlayer.ApprenticeForceList != null)
+            {
+                foreach (int force in localSoulsPlayer.ApprenticeForceList)
+                {
+                    ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
+                    tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+                }
+            }
+        }
+
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -104,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 15f;
                 int damage = darkArtist ? DarkArtistEnchant.BaseDamage(player) : BaseDamage(player);
 
-                int ai2 = darkArtist ? 1 : 0;
+                    int ai2 = darkArtist ? 1 : 0;
 
                 Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<ApprenticeFireball>(), damage, 5f, ai1: damage, ai2: ai2);
 

@@ -432,9 +432,9 @@ PlanterasChildBuff: {
 	Description: Дитя Плантеры защищает вас
 }
 
-PungentEyeballBuff: {
-	DisplayName: Мрачный фонарь
-	Description: Мрачный фонарь защищает вас
+LithosphericLanternBuff: {
+	// DisplayName: Glooming Lantern
+	// Description: The Glooming Lantern will protect you
 }
 
 SaucerMinionBuff: {
@@ -525,11 +525,6 @@ OriPoisonBuff: {
 SolarFlareBuff: {
 	DisplayName: Солнечная вспышка
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-CorruptingBuff: {
-	DisplayName: Увядание
-	Description: Вы увядаете
 }
 
 TimeFrozenBuff: {
@@ -694,13 +689,6 @@ QuicksandBuff: {
 	Description: Вы тонете
 }
 
-RunicRitualBuff: {
-	DisplayName: Рунический ритуал
-	Description: Вы заряжаете ману
-	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
-	FailureText: Недостаточно маны
-}
-
 DragonSupportBuff: {
 	DisplayName: Та самая дракониха!
 	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
@@ -788,7 +776,27 @@ GuttedHeartCDBuff: {
 	Description: Ваш щит из зрящих восстанавливается
 }
 
+BeeDamageBuff: {
+	// DisplayName: Bzzzzzzzz
+	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+ShadowAmplifyBuff: {
+	// DisplayName: Shadow Amplify Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	// DisplayName: Bzzzzzzzz
+	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
 ApprenticeEarthBuff: {
 	// DisplayName: Apprentice Earth Buff
 	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeEarthBuff.Description
+}
+
+ApprenticeBuff: {
+	// DisplayName: Apprentice Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeBuff.Description
 }

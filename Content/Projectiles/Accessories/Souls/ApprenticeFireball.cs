@@ -3,12 +3,14 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -27,8 +29,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetDefaults()
         {
-            Player player = Main.player[Projectile.owner];
-
             Projectile.width = 52;
             Projectile.height = 18;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
@@ -39,9 +39,17 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             AIType = ProjectileID.Bullet;
 
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = 30;
 
 
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            FargoSoulsPlayer modPlayer = Main.player[Projectile.owner].FargoSouls();
+
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>())) Projectile.penetrate = 2;
+            base.OnSpawn(source);
         }
 
         public override void AI()
@@ -88,9 +96,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.width = 58;
                 Projectile.height = 22;
             }
+            
 
-
-            // Spirit Homing
+                // Spirit Homing
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<SpiritForce>())) {
 
                 const int aislotHomingCooldown = 0;
@@ -118,7 +126,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            
+            Projectile.damage /= 2;
+
             //Will Shred
             FargoSoulsGlobalNPC modNPC = target.FargoSouls();
             if (modNPC.ApprenticeWillShred < 5 && modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<WillForce>()))
@@ -155,7 +164,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //Terra Explosion
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TerraForce>()))
             {
-                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ApprenticeExplosion>(), Projectile.damage / 2, 0, Projectile.owner, ai0: darkartist);
+                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ApprenticeExplosion>(), Projectile.damage, 0, Projectile.owner, ai0: darkartist);
+            }
+
+            //Cosmos/Life Pickup
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()))
+            {
+                int n = Item.NewItem(Projectile.GetSource_FromThis(), Projectile.Hitbox, ModContent.ItemType<ApprenticeBooster>(), noGrabDelay: true);
             }
         }
 

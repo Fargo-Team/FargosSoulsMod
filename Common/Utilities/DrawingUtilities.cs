@@ -66,7 +66,7 @@ namespace FargowiltasSouls
         public static string VanillaTextureNPC(int npcID) => $"Terraria/Images/NPC_{npcID}";
         public static string VanillaTextureItem(int itemID) => $"Terraria/Images/Item_{itemID}";
 
-        public static void GenericProjectileDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, float? rotation = null, Rectangle? frame = null)
+        public static void GenericProjectileDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, float? rotation = null, Rectangle? frame = null, SpriteEffects? effects = null)
         {
             rotation ??= projectile.rotation;
             drawPos ??= projectile.Center;
@@ -82,7 +82,14 @@ namespace FargowiltasSouls
                 rectangle = frame.Value;
 
             Vector2 origin = rectangle.Size() / 2f;
-            SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects spriteEffects;
+            if (effects == null)
+            {
+                spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            } else
+            {
+                spriteEffects = (SpriteEffects)effects;
+            }
             Main.EntitySpriteDraw(texture, drawPos.Value - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), rectangle, projectile.GetAlpha(lightColor),
                     rotation.Value, origin, projectile.scale, spriteEffects, 0);
         }

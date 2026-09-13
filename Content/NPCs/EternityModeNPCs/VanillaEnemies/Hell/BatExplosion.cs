@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class BatExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ObsidianExplosion");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ObsidianExplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 6;

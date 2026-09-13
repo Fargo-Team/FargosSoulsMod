@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class BorealSnowball : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", "MeltingSnow");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.ChallengerItems.MeltingSnow.KEY;
 
         public override void SetStaticDefaults()
         {

@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class BoxLantern : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.BoxLantern.KEY;
 
         public int[] BoxLanternType = [ModContent.TileType<BoxLanternTile>(), ModContent.TileType<BoxLanternTileTwo>(), ModContent.TileType<BoxLanternTileThree>()];
         public int index;
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
     public class BoxLanternTileDefaults : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", "BoxLanternTile");
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.BoxLanternTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileLighted[Type] = true;

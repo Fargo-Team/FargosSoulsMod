@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class DeviBigDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
 
         public static List<Asset<Texture2D>> RingTextures =>
         [

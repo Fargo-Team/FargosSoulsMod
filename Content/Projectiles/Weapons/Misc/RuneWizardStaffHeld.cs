@@ -18,13 +18,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "RuneWizardStaff");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RuneWizardStaff.KEY;
         public static Asset<Texture2D> glowMask;
 
         public override void Load()
         {
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Misc", "RuneWizardStaff_glow");
+                glowMask = FargoTexture.Content.Items.Weapons.Misc.RuneWizardStaff_glow.Asset;
             base.Load();
         }
         public override void SetStaticDefaults()

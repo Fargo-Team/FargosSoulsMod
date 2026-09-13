@@ -26,9 +26,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             swordRotation = MathHelper.ToRadians(0);
             armRotation = MathHelper.ToRadians(0);
-            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Deadeye_Arm");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Deadeye_Arm");
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Deadeye_Gun");
+            Asset<Texture2D> arm = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Deadeye_Arm.Asset;
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Deadeye_Arm.KEY;
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Deadeye_Gun.KEY;
             armSource = new Rectangle(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = new(7, 4);
             swordOrigin = new(18, 10);

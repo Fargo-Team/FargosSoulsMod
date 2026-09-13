@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class SilverCannonball : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", "SilverCannonball");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SilverCannonball.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 26;

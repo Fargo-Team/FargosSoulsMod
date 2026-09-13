@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class HallowSword : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", "HallowSword");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.HallowSword.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;

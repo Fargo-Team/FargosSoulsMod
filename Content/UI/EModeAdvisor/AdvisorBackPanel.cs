@@ -11,9 +11,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
     public class AdvisorBackPanel : UIPanel
     {
-        private static readonly Asset<Texture2D> ringsTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorBackRings"));
-        private static readonly Asset<Texture2D> borderTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorBackBorder"));
-        private static readonly Asset<Texture2D> backgroundTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorBackBackground"));
+        private static readonly Asset<Texture2D> ringsTexture = FargoTexture.UI.Advisor.AdvisorBackRings.Asset;
+        private static readonly Asset<Texture2D> borderTexture = FargoTexture.UI.Advisor.AdvisorBackBorder.Asset;
+        private static readonly Asset<Texture2D> backgroundTexture = FargoTexture.UI.Advisor.AdvisorBackBackground.Asset;
 
         int _cornerSize;
         int _barSize;

@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class RockeaterLauncherHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", "EaterLauncher");
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.EaterLauncher.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 102;

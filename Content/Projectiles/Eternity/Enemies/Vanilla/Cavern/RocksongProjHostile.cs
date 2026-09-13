@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 {
     public class RocksongProjHostile : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "RocksongProj");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RocksongProj.KEY;
 
         public override void SetStaticDefaults()
         {

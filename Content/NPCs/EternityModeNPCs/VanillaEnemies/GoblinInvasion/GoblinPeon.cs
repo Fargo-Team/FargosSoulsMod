@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             swordRotation = 0;
             swordTexture = "Terraria/Images/Item_" + ItemID.SpikyBall;
             ShoulderOffset = new Vector2(7, 4);
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.GoblinArm.KEY;
             swordOrigin = new(12, 12);
             //swordHandleIndent = 4;
             entity.npcSlots = 0.3f;

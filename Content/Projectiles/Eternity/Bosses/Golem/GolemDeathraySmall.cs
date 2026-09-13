@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 {
     public class GolemDeathraySmall : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayGolem");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayGolem.KEY;
         public GolemDeathraySmall() : base(60) { }
         public override void AI()
         {

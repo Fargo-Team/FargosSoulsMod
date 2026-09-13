@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class CursedUrnTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", "CursedUrnTile");
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.CursedUrnTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

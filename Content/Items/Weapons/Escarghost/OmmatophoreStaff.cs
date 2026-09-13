@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
     public class OmmatophoreStaff : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Escarghost", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
 
         public override void SetDefaults()
         {
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
 
     public class OmmatophoreStaffProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Escarghost", "OmmatophoreStaff");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 1;

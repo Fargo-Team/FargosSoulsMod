@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     {
         private Vector2 mousePos;
         private int syncTimer;
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ForbiddenTornado");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ForbiddenTornado.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 10;

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class TheDestroyerProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", "TheDestroyerProj");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.TheDestroyerProj.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.IsAWhip[Type] = true;

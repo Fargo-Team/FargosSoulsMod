@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Assets.Textures
         public static string Filepath => "FargowiltasSouls/Assets/Textures/";
         public static string TilePath => Filepath + "Tiles/";
 
-        //[Obsolete("unusued", true)]
+        [Obsolete("unusued", false)]
         public static string GetAssetString(string path, string name) => Filepath + path + "/" + name;
 
         /// <summary>

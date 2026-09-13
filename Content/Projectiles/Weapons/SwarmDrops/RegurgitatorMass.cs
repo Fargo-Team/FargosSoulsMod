@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class RegurgitatorMass : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", "RegurgitatorHungry");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.RegurgitatorHungry.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 15;

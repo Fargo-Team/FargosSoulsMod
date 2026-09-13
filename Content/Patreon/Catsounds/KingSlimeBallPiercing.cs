@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
 {
     public class KingSlimeBallPiercing : SlimeBall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories", "SlimeBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.SlimeBall.KEY;
 
         public override void SetStaticDefaults()
         {

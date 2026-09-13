@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class SparklingDevi : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/DeviBoss", "DevianttSoul");
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DevianttSoul.KEY;
 
         public override void SetStaticDefaults()
         {

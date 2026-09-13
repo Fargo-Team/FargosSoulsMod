@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             if (player.FargoSouls().CanonAnimationTimer < 20)
             {
-                player.FargoSouls().CanonAnimationTimer++;
+                player.FargoSouls().CanonAnimationTimer += player.FargoSouls().CachedAttackSpeed;
             }
         }
         public override bool? UseItem(Player player)
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             if (player.FargoSouls().CanonAnimationTimer >= 20)
             {
                 SoundEngine.PlaySound(SoundID.Item88 with { Pitch = 0.5f, Volume = 0.8f }, player.Center);
-                SoundEngine.PlaySound(SoundID.Item14, player.Center);
+                SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.7f }, player.Center);
             }
             return base.UseItem(player);
         }

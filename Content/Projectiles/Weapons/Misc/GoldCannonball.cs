@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     Projectile.damage = 0;
                     if (Projectile.ai[0] == 2)
-                        Projectile.velocity = new Microsoft.Xna.Framework.Vector2(Projectile.velocity.X < 0 ? 5 : -5, -7);
+                        Projectile.velocity = new Vector2(Projectile.velocity.X < 0 ? 5 : -5, -7);
                 }
                 if (Projectile.timeLeft < 12 && Projectile.ai[0] == 2)
                 {
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 if (Projectile.timeLeft == 14)
                 {
-                    Projectile.velocity = new Microsoft.Xna.Framework.Vector2(Projectile.velocity.X < 0 ? -0.01f : 0, 0);
+                    Projectile.velocity = new Vector2(Projectile.velocity.X < 0 ? -0.01f : 0, 0);
                     Projectile.penetrate = -1;
                     Projectile.hide = true;
                     SoundEngine.PlaySound(SoundID.Item52 with { Pitch = 0.5f }, Projectile.Center);

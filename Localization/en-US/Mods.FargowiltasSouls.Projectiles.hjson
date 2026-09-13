@@ -503,7 +503,7 @@ FrostIcicle.DisplayName: Frost Icicle
 GladiatorJavelin.DisplayName: Javelin
 GrowingPumpkin.DisplayName: Pumpkin
 IronParry.DisplayName: Iron Parry
-MegaFlameburst.DisplayName: Mega Flameburst
+ApprenticeFireball.DisplayName: Apprentice Fireball
 NecroGrave.DisplayName: Necro Grave
 PalladOrb.DisplayName: Palladium Life Orb
 PumpkinFlame.DisplayName: Flame
@@ -1014,9 +1014,7 @@ SquirrelMageStaff.DisplayName: Squirrel Mage Staff
 SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
 HiveHornet.DisplayName: Hive Hornet
 CoinProjectile.DisplayName: Coin
-<<<<<<< HEAD
 ApprenticeExplosion.DisplayName: Apprentice Explosion
-=======
 RocksongHeld.DisplayName: Rocksong Held
 RocksongProj.DisplayName: Pebble
 RocksongProjHostile.DisplayName: Rocksong Proj Hostile
@@ -1037,4 +1035,3 @@ GhostCutlass.DisplayName: Ghost Cutlass
 CorpseFlower.DisplayName: Corpse Flower
 PollenProjectile.DisplayName: Pollen Cloud
 SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
->>>>>>> 2.0

@@ -845,6 +845,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Эффекты магосвета
 		«Был здесь ещё с Большого взрыва»
 		'''
+	// ApprenticeEffect: Fireball drops a buff pickup on hit
 }
 
 EarthForce: {
@@ -866,6 +867,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Увеличивает скорость и высоту прыжка; удерживайте ВНИЗ, чтобы падать быстрее
 		«Благословение Геи озаряет вас»
 		'''
+	// ApprenticeEffect: Fireball inflicts a debuff on the enemy
 }
 
 LifeForce: {
@@ -888,6 +890,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Эффекты рюкзака-улья
 		«Не трясти!!!»
 		'''
+	// ApprenticeEffect: Fireball drops a health pickup on hit
 }
 
 NatureForce: {
@@ -903,6 +906,7 @@ NatureForce: {
 		[i:FargowiltasSouls/ShroomiteEnchant] Грибы восстанавливают 50 ОЗ, накапливают споры и накладывают на вас «Силу грибов» на 20 секунд
 		«Познали все секреты дикой природы»
 		'''
+	// ApprenticeEffect: Fireball is stronger the less it travels
 }
 
 DeathForce: {
@@ -918,6 +922,7 @@ DeathForce: {
 		[i:FargowiltasSouls/DarkArtistEnchant] Меняйте оружия, чтобы стрелять сразу несколькими и усиливать усики
 		«Темнее, темнее, ещё темнее»
 		'''
+	// ApprenticeEffect: Fireball does... something?
 }
 
 SpiritForce: {
@@ -929,6 +934,7 @@ SpiritForce: {
 		[i:FargowiltasSouls/TikiEnchant] Увеличивает дальность хлыстов, урон хлыстов увеличивается с уроном любого класса, а хлысты улучшают урон ваших снарядов при попадании по ним
 		«Вознесись выше этого мира смертных»
 		'''
+	// ApprenticeEffect: Fireball homes in on the closest enemy
 }
 
 TerraForce: {
@@ -943,6 +949,7 @@ TerraForce: {
 		«Земля делится своей силой»
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/IronEnchant] Перековки всегда дают наилучший префикс, но стоят на 50% дороже, увеличивает дальность подбора предметов"
+	// ApprenticeEffect: Fireball explodes on hit
 }
 
 TimberForce: {
@@ -957,6 +964,7 @@ TimberForce: {
 		[i:FargowiltasSouls/WoodEnchant] Вы получаете скидку в магазине, размер которой зависит от заполнения бестиария (работает в инвентаре и слотах для украшений)
 		«Воняет клеем для дерева»
 		'''
+	// ApprenticeEffect: Fireball has a shorter cooldown
 }
 
 WillForce: {
@@ -970,6 +978,7 @@ WillForce: {
 		[i:FargowiltasSouls/PlatinumEnchant] У врагов есть шанс 33% выронить больше добычи, зависящий от удачи
 		«Разум несокрушимой решимости»
 		'''
+	// ApprenticeEffect: Fireball reduces defense of enemies
 }
 
 AbominableWand: {
@@ -4545,4 +4554,9 @@ DeathBloom: {
 		Призывает завянувший цветок, кашляющий пыльцой на врагов поблизости
 		«Только пластмассовые цветы не вянут»
 		'''
+}
+
+ApprenticeBooster: {
+	// DisplayName: Apprentice Booster
+	// Tooltip: ""
 }

@@ -52,9 +52,8 @@ ApprenticeEnchant: {
 	// DisplayName: Apprentice Enchantment
 	/* Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Consumables are consumed, mana is spent, and ammo is selected
+		Attacks are accompanied by a magical fireball
+		The fireball gains effects depending on the forces of equipped enchantments
 		'A long way to perfection'
 		''' */
 	// WizardEffect: Secondary weapon damage increased to a third
@@ -849,6 +848,7 @@ CosmoForce: {
 		[i:5513] Aperte a tecla Congelar para congelar o tempo por 9 segundos, tempo de recarga de 60 segundos
 		'Estive por aí desde o Big Bang'
 		'''
+	// ApprenticeEffect: Fireball drops a buff pickup on hit
 }
 
 EarthForce: {
@@ -873,6 +873,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increased jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
+	// ApprenticeEffect: Fireball inflicts a debuff on the enemy
 }
 
 LifeForce: {
@@ -898,6 +899,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		'Do not shake!!'
 		''' */
+	// ApprenticeEffect: Fireball drops a health pickup on hit
 }
 
 NatureForce: {
@@ -916,6 +918,7 @@ NatureForce: {
 		[i:5529] Todos os ataques ganham trilhas de cogumelos
 		'Explorando todos os segredos da vida selvagem'
 		'''
+	// ApprenticeEffect: Fireball is stronger the less it travels
 }
 
 DeathForce: {
@@ -931,6 +934,7 @@ DeathForce: {
 		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
+	// ApprenticeEffect: Fireball does... something?
 }
 
 SpiritForce: {
@@ -949,6 +953,7 @@ SpiritForce: {
 		[i:5533] Os danos têm uma chance de invocar esferas que causam dano e de cura
 		'Ascenda deste reino mortal'
 		'''
+	// ApprenticeEffect: Fireball homes in on the closest enemy
 }
 
 TerraForce: {
@@ -965,6 +970,7 @@ TerraForce: {
 		'A terra empresta sua força'
 		'''
 	// VanityTooltip: "[i:FargowiltasSouls/IronEnchant] Your reforges always grant a great prefix for +50% cost, increases item grab range"
+	// ApprenticeEffect: Fireball explodes on hit
 }
 
 TimberForce: {
@@ -979,6 +985,7 @@ TimberForce: {
 		[i:5520] Ataques podem invocar uma estrela quando eles atingem algo
 		'Extremamente rígido'
 		'''
+	// ApprenticeEffect: Fireball has a shorter cooldown
 }
 
 WillForce: {
@@ -994,6 +1001,7 @@ WillForce: {
 		[i:5543] Aumenta a eficiência de fontes de cura em 50%
 		'Uma mente de determinação inquebrável'
 		'''
+	// ApprenticeEffect: Fireball reduces defense of enemies
 }
 
 AbominableWand: {
@@ -4619,4 +4627,9 @@ DeathBloom: {
 		Summons a corpse flower to cough out pollen at nearby enemies
 		'Only plastic flowers never die'
 		''' */
+}
+
+ApprenticeBooster: {
+	// DisplayName: Apprentice Booster
+	// Tooltip: ""
 }

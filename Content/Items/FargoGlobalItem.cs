@@ -51,9 +51,19 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.ModItem is BaseEnchant)
             {
-                if (!player.FargoSouls().ApprenticeForceList.Contains(BaseEnchant.Force[item.ModItem.Type]))
+                if (item.ModItem.Type == ModContent.ItemType<ApprenticeEnchant>() || item.ModItem.Type == ModContent.ItemType<DarkArtistEnchant>()) return;
+                int GetForce(int type)
                 {
-                    player.FargoSouls().ApprenticeForceList.Add(BaseEnchant.Force[item.ModItem.Type]);
+                    int force = BaseEnchant.Force[type];
+                    if (force <= 0)
+                        return BaseEnchant.CraftsInto[type] > 0 ? GetForce(BaseEnchant.CraftsInto[type]) : 0;
+                    return force;
+                }
+                int force = GetForce(item.type);
+
+                if (!player.FargoSouls().ApprenticeForceList.Contains(force))
+                {
+                    player.FargoSouls().ApprenticeForceList.Add(force);
                 }
             }
         }

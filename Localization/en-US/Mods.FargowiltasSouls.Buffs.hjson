@@ -795,3 +795,8 @@ ApprenticeEarthBuff: {
 	DisplayName: Apprentice Earth Buff
 	Description: Mods.FargowiltasSouls.Buffs.ApprenticeEarthBuff.Description
 }
+
+ApprenticeBuff: {
+	DisplayName: Apprentice Buff
+	Description: Mods.FargowiltasSouls.Buffs.ApprenticeBuff.Description
+}

@@ -1203,7 +1203,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     float telegraphTime = AbomSword.positionTime + AbomSword.startTime + AbomSword.windbackTime;
                     float attackTime = AbomSword.slashTime;
-                    float telegraphTime2 = AbomSword.startTime + AbomSword.windbackTime;
+                    float telegraphTime2 = AbomSword.startTime + AbomSword.windbackTime / 2;
 
                     if (timer == AbomSword.positionTime)
                     {

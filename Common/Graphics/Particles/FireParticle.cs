@@ -26,8 +26,9 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override BlendState BlendState => BlendState.Additive;
 
         public float extraRotation;
+        public bool InvertOpacity;
 
-        public FireParticle(Vector2 position, Vector2 velocity, Color color, int lifetime, float scale)
+        public FireParticle(Vector2 position, Vector2 velocity, Color color, int lifetime, float scale, bool invertOpacity)
         {
             Position = position;
             Velocity = velocity;
@@ -36,6 +37,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Variant = Main.rand.Next(2);
             Lifetime = lifetime;
             extraRotation = Main.rand.NextFloat(-MathHelper.PiOver4, MathHelper.PiOver4) * 1.3f;
+            InvertOpacity = invertOpacity;
         }
 
         public override void Update()
@@ -49,6 +51,8 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
             Velocity *= 0.9f;
             Opacity = LumUtils.InverseLerp(0f, 0.28f, LifetimeRatio);
+            if (InvertOpacity)
+                Opacity = 1f - Opacity;
         }
 
         public override void Draw(SpriteBatch spriteBatch)

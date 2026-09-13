@@ -1,9 +1,12 @@
 ﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -11,19 +14,23 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class MegaFlameburst : ModProjectile
+    public class ApprenticeFireball : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_668";
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+
+        public float darkartist = 0f;
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 28;
-            Projectile.height = 28;
+            Player player = Main.player[Projectile.owner];
+
+            Projectile.width = 52;
+            Projectile.height = 18;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
@@ -33,26 +40,53 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
+
+
         }
 
         public override void AI()
         {
+
+            if (++Projectile.frameCounter > 4)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame++;
+            }
+
+            if (Projectile.frame >= Main.projFrames[Type])
+            {
+                Projectile.frame = 0;
+            }
+
+            Projectile.rotation = Projectile.velocity.ToRotation();
+
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             float basedamage = Projectile.ai[1];
 
+            darkartist = Projectile.ai[2];
+
+            
+
             //Nature Scaling
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<NatureForce>()))
-            {   
-                if (Projectile.scale == 1f) Projectile.scale = 3f;
-                if (Projectile.scale > 2f) Projectile.scale -= 1 / 30f;
-                float modifier = Projectile.scale / 2f;
-                Projectile.damage = (int)(basedamage * modifier); 
+            {
+                if (Projectile.scale == 1f) Projectile.scale = 1.5f;
+                if (Projectile.scale > 1f) Projectile.scale -= 1 / 60f;
+                if (Projectile.scale < 1f) Projectile.scale = 0.999f; //LOL
+                float modifier = (Projectile.scale - 1f) * 0.5f;
+                Projectile.damage = (int)(basedamage + (basedamage * modifier));
             }
             else
             {
-                Projectile.scale = 2f;
+                Projectile.scale = 1f;
+            }
+
+            if (darkartist > 0) //dartist size change
+            {
+                Projectile.width = 58;
+                Projectile.height = 22;
             }
 
 
@@ -105,7 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_GoblinBomb, Projectile.Center);
 
             const int num226 = 12;
             for (int i = 0; i < num226; i++)
@@ -121,8 +155,48 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //Terra Explosion
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TerraForce>()))
             {
-                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ApprenticeExplosion>(), Projectile.damage / 2, 0, Projectile.owner);
+                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ApprenticeExplosion>(), Projectile.damage / 2, 0, Projectile.owner, ai0: darkartist);
             }
         }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Player player = Main.player[Projectile.owner];
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
+            Texture2D t;
+            if (darkartist > 0)
+            {
+                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "DarkArtistFireball")).Value;
+            } else
+            {
+                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ApprenticeFireball")).Value;
+            }
+            bool right = Projectile.Center.X > player.Center.X;
+
+            SpriteEffects effect = right ? SpriteEffects.None : SpriteEffects.FlipVertically;
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: t, effects: effect);
+
+
+            /*
+            Rectangle source = new Rectangle(0, t.Height / Main.projFrames[Type] * Projectile.frame, t.Width, t.Height / Main.projFrames[Type]);
+
+            Vector2 origin = source.Size() / 2;
+
+            Main.EntitySpriteDraw(
+                t,
+                Projectile.Center - Main.screenPosition,
+                source,
+                lightColor,
+                Projectile.rotation,
+                origin,
+                Projectile.scale,
+                effect
+            );
+            */
+            return false;
+        }
+
     }
 }

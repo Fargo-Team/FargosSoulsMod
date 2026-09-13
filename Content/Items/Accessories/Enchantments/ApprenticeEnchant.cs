@@ -104,7 +104,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 15f;
                 int damage = darkArtist ? DarkArtistEnchant.BaseDamage(player) : BaseDamage(player);
 
-                Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<MegaFlameburst>(), damage, 5f, ai1: damage);
+                int ai2 = darkArtist ? 1 : 0;
+
+                Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<ApprenticeFireball>(), damage, 5f, ai1: damage, ai2: ai2);
 
                 int cooldown = modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TimberForce>()) ? 60 * 3 : 60 * 4;
 

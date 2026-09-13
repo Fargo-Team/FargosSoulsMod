@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -14,6 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class ApprenticeExplosion : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public float darkartist = 0f;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;
@@ -51,6 +53,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.frame++;
             }
 
+            Player player = Main.player[Projectile.owner];
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            darkartist = Projectile.ai[0];
+
+            if (darkartist > 0)
+            {
+                Projectile.scale = 1.2f;
+            }
+
             if (Projectile.frame >= Main.projFrames[Type])
             {
                 Projectile.Kill();
@@ -80,7 +91,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Texture2D t;
+            if (darkartist > 0)
+            {
+                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "DarkArtistExplosion")).Value;
+            }
+            else
+            {
+                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ApprenticeExplosion")).Value;
+            }
+
+            Rectangle source = new Rectangle(0, t.Height / Main.projFrames[Type] * Projectile.frame, t.Width, t.Height / Main.projFrames[Type]);
+
+            Vector2 origin = source.Size() / 2;
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: t);
             return false;
         }
     }

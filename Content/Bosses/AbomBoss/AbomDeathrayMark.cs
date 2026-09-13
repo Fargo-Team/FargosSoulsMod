@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomDeathrayMark : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public AbomDeathrayMark() : base(30, drawDistance: 6000) { }
 
         public override bool? CanDamage()

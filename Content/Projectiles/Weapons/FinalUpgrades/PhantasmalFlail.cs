@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public bool HasHitEnemy = false;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public int EyeTimer = 0;
 

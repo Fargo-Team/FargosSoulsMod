@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
 {
     public class GrabbedHarmlessBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Boss", "GrabbedBuff");
+        public override string Texture => FargoTexture.Content.Buffs.Boss.GrabbedBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

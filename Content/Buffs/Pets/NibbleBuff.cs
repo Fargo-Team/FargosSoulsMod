@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class NibbleBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Pets", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Pets.NibbleBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

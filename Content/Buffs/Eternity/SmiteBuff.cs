@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class SmiteBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.SmiteBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

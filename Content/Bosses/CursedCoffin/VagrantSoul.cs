@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class VagrantSoul : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinDarkSouls.KEY;
 
         #region Variables
 

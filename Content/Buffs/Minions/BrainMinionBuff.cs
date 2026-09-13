@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class BrainMinionBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Minions.BrainMinionBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class BabyAbomBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Pets", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Pets.BabyAbomBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

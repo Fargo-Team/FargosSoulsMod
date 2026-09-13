@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
     public class Lifelight : ModNPC, IPixelatedPrimitiveRenderer
     {
         #region Variables
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.Lifelight_Bosses.KEY;
 
         public static readonly SoundStyle ScreechSound1 = FargosSoundRegistry.LifelightScreech1 with { Volume = 1.5f };
         public static readonly SoundStyle DashSound1 = FargosSoundRegistry.LifelightDash with { Volume = 1.5f };

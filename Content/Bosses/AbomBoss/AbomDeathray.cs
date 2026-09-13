@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public AbomDeathray() : base(120, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;

@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantFishronRitual : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/DukeFishron", "FishronRitual");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.DukeFishron.FishronRitual.KEY;
 
         private const int safeRange = 150;
         public override void SetDefaults()

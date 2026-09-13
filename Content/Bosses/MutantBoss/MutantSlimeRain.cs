@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
     {
         public override string Texture => FargoSoulsUtil.AprilFools ?
             "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSlimeRain_April" :
-            FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", "SlimeRain");
+            FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
 
         public override void SetStaticDefaults()
         {

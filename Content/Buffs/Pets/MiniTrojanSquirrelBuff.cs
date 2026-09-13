@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class MiniTrojanSquirrelBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Pets", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Pets.MiniTrojanSquirrelBuff.KEY;
 
         public override void SetStaticDefaults()
         {

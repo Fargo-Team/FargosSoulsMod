@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class SadismBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.SadismBuff.KEY;
 
         public override void SetStaticDefaults()
         {

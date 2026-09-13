@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinWaveShot : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinWaveShot.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 8;

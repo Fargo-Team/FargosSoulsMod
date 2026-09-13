@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class PixieBombExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieBombExplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 1;

@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinDarkSouls : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinDarkSouls.KEY; //FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
 
         const int TrailLength = 10;
 

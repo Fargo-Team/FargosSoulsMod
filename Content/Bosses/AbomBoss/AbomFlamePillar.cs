@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     public class AbomFlamePillar : BaseDeathray, IPixelatedPrimitiveRenderer
     {
         public PixelationPrimitiveLayer LayerToRenderTo => PixelationPrimitiveLayer.AfterProjectiles;
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public AbomFlamePillar() : base(240, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;

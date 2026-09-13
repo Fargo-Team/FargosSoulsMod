@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class CursedSpirit : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CursedSpirit.KEY;
         //TODO: re-enable boss checklist compat, localizationhelper addSpawnInfo
 
         #region Variables
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
 
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", Name + "_glow");
+                glowMask = FargoTexture.Content.Bosses.CursedCoffin.CursedSpirit_glow.Asset;
         }
         public override void SetDefaults()
         {

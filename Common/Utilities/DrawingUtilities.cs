@@ -182,7 +182,7 @@ namespace FargowiltasSouls
                 Main.spriteBatch.ResetToDefault();
             }
         }
-        public static string EmptyTexture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public static string EmptyTexture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public static Vector2 MonitorResOffset(Texture2D texture)
         {

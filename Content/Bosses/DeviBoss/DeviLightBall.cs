@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviLightBall : LightBall, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/SkyAndRain", "LightBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain.LightBall.KEY;
 
         public override void SetStaticDefaults()
         {

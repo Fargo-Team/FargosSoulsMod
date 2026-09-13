@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
     public class NatureIcicle : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "FrostIcicle");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.FrostIcicle.KEY;
 
         public override void SetStaticDefaults()
         {

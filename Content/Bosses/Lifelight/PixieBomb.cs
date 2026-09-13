@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
     public class PixieBomb : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieBomb.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 1;

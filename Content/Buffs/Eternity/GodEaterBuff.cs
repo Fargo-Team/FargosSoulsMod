@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class GodEaterBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.GodEaterBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

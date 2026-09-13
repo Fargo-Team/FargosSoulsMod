@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class LightslingerShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;

@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class LifeDeathraySmall : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public LifeDeathraySmall() : base(60) { }
         public override bool? CanDamage()
         {

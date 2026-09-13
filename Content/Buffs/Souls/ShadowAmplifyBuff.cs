@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class ShadowAmplifyBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", "ShadowflameBuff");
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.ShadowflameBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
     public class NatureDeathraySmall : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "NatureDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.NatureDeathray.KEY;
         public NatureDeathraySmall() : base(60) { }
 
         public override void SetStaticDefaults()

@@ -13,18 +13,18 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ApprenticeExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ObsidianExplosion");
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 6;
+            Main.projFrames[Type] = 5;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
         }
         private int fpf = 4;
         public override void SetDefaults()
         {
-            Projectile.width = 300;
-            Projectile.height = 300;
+            Projectile.width = 104;
+            Projectile.height = 104;
             Projectile.aiStyle = 0;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
@@ -37,8 +37,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
-
-            Projectile.scale = 0.5f;
         }
         public override void OnSpawn(IEntitySource source)
         {

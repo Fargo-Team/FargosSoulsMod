@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public abstract class AbomSpecialDeathray : BaseDeathray
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomSpecialDeathray");
-        public AbomSpecialDeathray(int maxTime) : base(maxTime, sheeting: TextureSheeting.Horizontal) { }
+        public AbomSpecialDeathray(int maxTime, int length = 3000) : base(maxTime, sheeting: TextureSheeting.Horizontal, drawDistance: length) { }
 
         public override void SetStaticDefaults()
         {

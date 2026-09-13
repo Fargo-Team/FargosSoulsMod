@@ -244,7 +244,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void AI()
         {
             Player player = Main.player[NPC.target];
-            NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
+            if (NPC.ai[0] != 15)
+                NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
             Vector2 targetPos;
             float speedModifier;
 
@@ -463,6 +464,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             NPC.ai[1] = 0;
                             NPC.ai[2] = 0;
                             NPC.velocity = NPC.SafeDirectionTo(player.Center) * 2f;
+
                         }
                         else if (FargoSoulsUtil.HostCheck)
                         {
@@ -937,6 +939,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         //NPC.TargetClosest();
                         if (NPC.localAI[3] > 1 && WorldSavingSystem.EternityMode) //if in maso p2, do super attacks
                         {
+
                             if (NPC.localAI[1] == 0)
                             {
                                 NPC.localAI[1] = 1;
@@ -1194,25 +1197,64 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     break;
 
                 case 15: //beginning of laevateinn, pause and then sworddash
-                    NPC.velocity *= 0.9f;
 
-                    void FancyFireballs(int repeats)
+                    ref float timer = ref NPC.ai[1];
+                    ref float lockedDir = ref NPC.ai[2];
+
+                    float telegraphTime = AbomSword.positionTime + AbomSword.startTime + AbomSword.windbackTime;
+                    float attackTime = AbomSword.slashTime;
+                    float telegraphTime2 = AbomSword.startTime + AbomSword.windbackTime;
+
+                    if (timer == AbomSword.positionTime)
                     {
-                        float modifier = 0;
-                        for (int i = 0; i < repeats; i++)
-                            modifier = MathHelper.Lerp(modifier, 1f, 0.08f);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -Vector2.UnitY, ModContent.ProjectileType<AbomSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, 0, NPC.whoAmI, ai2: 1);
+                    }
 
-                        float distance = 1400 * (1f - modifier);
-                        float rotation = MathHelper.TwoPi * modifier;
-                        const int max = 4;
-                        for (int i = 0; i < max; i++)
+                    if (timer < telegraphTime) // reposition to side of player
+                    {
+                        Vector2 target = player.Center + player.HorizontalDirectionTo(NPC.Center) * Vector2.UnitX * 700 + Vector2.UnitY * 100;
+                        NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        lockedDir = NPC.direction;
+
+                        NPC.velocity = Vector2.Lerp(NPC.velocity, (target - NPC.Center) / 10f, 0.1f);
+                    }
+                    else if (timer < telegraphTime + attackTime) // dash forward, then idle
+                    {
+                        if (timer == telegraphTime)
                         {
-                            int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.ShadowbeamStaff, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 0;
-                            Main.dust[d].scale = (6f - 4f * modifier) * 1.3f;
+                            NPC.velocity = NPC.direction * 24 * Vector2.UnitX;
+                        }
+                        NPC.velocity *= 0.95f;
+                    }
+                    else if (timer < telegraphTime + attackTime + telegraphTime2) // reposition for second slash
+                    {
+                        Vector2 target = player.Center + lockedDir * Vector2.UnitX * 700 - Vector2.UnitY * 100;
+                        NPC.direction = NPC.spriteDirection = -lockedDir.NonZeroSign();
+
+                        NPC.velocity = Vector2.Lerp(NPC.velocity, (target - NPC.Center) / 10f, 0.1f);
+                    }
+                    else // second slash dash forward, then idle
+                    {
+                        if (timer == telegraphTime + attackTime + telegraphTime2)
+                        {
+                            NPC.velocity = NPC.direction * 24 * Vector2.UnitX;
+                        }
+                        NPC.velocity *= 0.95f;
+
+                        if (timer > telegraphTime + attackTime + telegraphTime2 + attackTime)
+                        {
+                            NPC.netUpdate = true;
+                            NPC.ai[0] = NPC.dontTakeDamage ? -4 : 0;
+                            NPC.ai[1] = 0;
+                            NPC.ai[2] = 0;
+                            NPC.ai[3] = 0;
                         }
                     }
+                    timer++;
+                    /*
+                    NPC.velocity *= 0.9f;
+
+
 
                     if (NPC.ai[1] < 60)
                         FancyFireballs((int)NPC.ai[1]);
@@ -1249,7 +1291,28 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (WorldSavingSystem.MasochistModeReal)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -vel, ModContent.ProjectileType<AbomSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, ai0, NPC.whoAmI, ai2: 1);
                     }
+                    */
+
+                    void FancyFireballs(int repeats)
+                    {
+                        float modifier = 0;
+                        for (int i = 0; i < repeats; i++)
+                            modifier = MathHelper.Lerp(modifier, 1f, 0.08f);
+
+                        float distance = 1400 * (1f - modifier);
+                        float rotation = MathHelper.TwoPi * modifier;
+                        const int max = 4;
+                        for (int i = 0; i < max; i++)
+                        {
+                            int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.ShadowbeamStaff, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
+                            Main.dust[d].noGravity = true;
+                            Main.dust[d].velocity *= 0;
+                            Main.dust[d].scale = (6f - 4f * modifier) * 1.3f;
+                        }
+                    }
+
                     break;
+
 
                 case 16: //while dashing
                     NPC.direction = NPC.spriteDirection = Math.Sign(NPC.velocity.X);

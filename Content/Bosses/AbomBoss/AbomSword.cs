@@ -4,6 +4,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
+using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,11 +18,23 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomSword : AbomSpecialDeathray
     {
-        public AbomSword() : base(300) { }
+        public AbomSword() : base(300, Length) { }
 
         public int counter;
+        public float timer;
         public bool spawnedHandle;
+        public float swordLerp;
 
+        public static int positionTime => 20;
+        public static int startTime => 10;
+        public static int windbackTime => WorldSavingSystem.MasochistModeReal ? 45 : 60;
+        public static int slashTimeMaso => 70;
+        public static int slashTimeEmode => 70;
+        public static int slashTime => WorldSavingSystem.MasochistModeReal ? slashTimeMaso : slashTimeEmode;
+
+        public static int Length => 950;
+
+        Vector2 cachedRotation = Vector2.Zero;
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -29,10 +42,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.extraUpdates = 1;
             Projectile.alpha = 0;
             Projectile.netImportant = true;
+
+            maxTime = (startTime + windbackTime + slashTime) * Projectile.MaxUpdates * 2;
         }
         public override void AI()
         {
             base.AI();
+
+            bool slashing = false;
 
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
@@ -53,14 +70,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            if (Projectile.localAI[0] == 0f)
-            {
-                if (!Main.dedServ)
-                {
-                    SoundEngine.PlaySound(FargosSoundRegistry.StyxGazer with { Volume = 1.5f }, Projectile.Center);
-                    SoundEngine.PlaySound(FargosSoundRegistry.GenericDeathray, Projectile.Center);
-                }
-            }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -74,9 +83,82 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.scale = num801;
             }
             float rotation = Projectile.velocity.ToRotation();
-            if ((abom.velocity != Vector2.Zero || abom.ai[0] == 19) && abom.ai[0] != 20)
+            if (true)
             {
-                rotation += Projectile.ai[0] / Projectile.MaxUpdates;
+                float windbackStart = startTime;
+                float slashStart = windbackStart + windbackTime;
+                float slashEnd = slashStart + slashTime;
+
+                float windbackStart2 = slashEnd + startTime;
+                float slashStart2 = windbackStart2 + windbackTime;
+                float slashEnd2 = slashStart2 + slashTime;
+
+
+                timer += 1f / Projectile.MaxUpdates;
+                Vector2 slashStartDir = -Vector2.UnitY - Vector2.UnitX * abom.direction * 1f;
+                Vector2 slashStartDir2 = Vector2.UnitY - Vector2.UnitX * abom.direction * 1f;
+
+                float slashModifier = (WorldSavingSystem.MasochistModeReal ? 0.06f : 0.05f) * 1.05f;
+
+                Projectile.spriteDirection = abom.spriteDirection;
+
+                if (timer == slashStart)
+                {
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(FargosSoundRegistry.StyxGazer with { Volume = 1.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.GenericDeathray, Projectile.Center);
+                    }
+                }
+                if (timer < windbackStart)
+                {
+                   
+                }
+                else if (timer < slashStart)
+                {
+                    float progress = (timer - windbackStart) / (slashStart - windbackStart);
+                    rotation = (-Vector2.UnitY).RotateTowards(slashStartDir.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                    swordLerp = progress;
+                }
+                else if (timer < slashEnd)
+                {
+                    float progress = (timer - slashStart) / (slashEnd - slashStart);
+                    float rotFactor = MathHelper.PiOver2 * slashModifier;
+                    float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
+                    sine *= sine;
+                    rotation += abom.direction * sine * rotFactor;
+
+                    if (progress > 0.2f && progress < 0.75f)
+                    {
+                        slashing = true;
+                    }
+
+                    cachedRotation = rotation.ToRotationVector2();
+                }
+                else if (timer < windbackStart2)
+                {
+                    float progress = (timer - slashEnd) / (windbackStart2 - slashEnd);
+                    rotation = (cachedRotation).RotateTowards(Vector2.UnitY.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                }
+                else if (timer < slashStart2)
+                {
+                    
+                    float progress = (timer - windbackStart2) / (slashStart2 - windbackStart2);
+                    rotation = (Vector2.UnitY).RotateTowards(slashStartDir2.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                }
+                else if (timer < slashEnd2)
+                {
+                    float progress = (timer - slashStart2) / (slashEnd2 - slashStart2);
+                    float rotFactor = MathHelper.PiOver2 * slashModifier;
+                    float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
+                    sine *= sine;
+                    rotation -= abom.direction * sine * rotFactor;
+
+                    if (progress > 0.2f && progress < 0.75f)
+                    {
+                        slashing = true;
+                    }
+                }
             }
 
             Projectile.rotation = rotation - 1.57079637f;
@@ -91,7 +173,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             float[] array3 = new float[(int)num805];
             //Collision.LaserScan(samplingPoint, Projectile.velocity, num806 * Projectile.scale, 3000f, array3);
             for (int i = 0; i < array3.Length; i++)
-                array3[i] = 3000f;
+                array3[i] = Length;
             float num807 = 0f;
             int num3;
             for (int num808 = 0; num808 < array3.Length; num808 = num3 + 1)
@@ -104,31 +186,36 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
             if (Projectile.localAI[0] % 2 == 0)
             {
-                if (abom.velocity != Vector2.Zero)
+                if (swordLerp > 0 && slashing)
                 {
-                    if (--counter < 0)
+                    float fires = 20 * swordLerp;
+                    for (int i = 0; i < fires; i++)
                     {
-                        counter = 5;
-                        if (FargoSoulsUtil.HostCheck) //spawn bonus projs
-                        {
-                            Vector2 spawnPos = Projectile.Center;
-                            Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * Math.Sign(Projectile.ai[0]));
-                            const int max = 15;
-                            for (int i = 1; i <= max; i++)
-                            {
-                                spawnPos += Projectile.velocity * 3000f / max;
-                                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), spawnPos, vel, ModContent.ProjectileType<AbomSickle2>(), Projectile.damage, 0f, Projectile.owner);
-                            }
-                        }
+                        float fireScale = Main.rand.NextFloat(0.5f, 1.4f) * 0.8f;
+                        Color fireColor = Color.Lerp(darkColor, midColor, Main.rand.NextFloat());
+
+
+                        float lerper = i + Main.rand.NextFloat(-0.7f, 0.7f);
+                        Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * Length / fires;
+                        spawnPos += Projectile.velocity * 200f;
+
+                        Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
+                        vel *= Main.rand.NextFloat(6, 12f);
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
+                        vel *= 1.3f;
+
+                        FireParticle fire = new(spawnPos, vel, fireColor, Main.rand.Next(20, 42), fireScale);
+                        fire.Spawn();
                     }
+
                     // spark visuals
-                    const float sparks = 60;
+                    float sparks = 20 * swordLerp;
                     for (int i = 2; i < sparks; i++)
                     {
                         if (Main.rand.NextBool(6))
                         {
                             float lerper = i + Main.rand.NextFloat(-0.7f, 0.7f);
-                            Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * 3000f / sparks;
+                            Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * Length / sparks;
                             Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
                             vel *= Main.rand.NextFloat(6, 12f);
                             vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
@@ -136,13 +223,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             p.Spawn();
                         }
                     }
-                    const float smoke = 20;
+                    float smoke = 20 * swordLerp;
                     for (int i = 2; i < smoke; i++)
                     {
                         if (Main.rand.NextBool(10))
                         {
                             float lerper = i + Main.rand.NextFloat(-0.7f, 0.7f);
-                            Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * 3000f / smoke;
+                            Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * Length / smoke;
                             Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
                             vel *= Main.rand.NextFloat(2f, 4f);
                             vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
@@ -159,7 +246,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 spawnedHandle = true;
             }
         }
-
+        public override bool? CanDamage()
+        {
+            if (swordLerp <= 0)
+                return false;
+            return base.CanDamage();
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.velocity.X = target.Center.X < Main.npc[(int)Projectile.ai[1]].Center.X ? -15f : 15f;
@@ -174,7 +266,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override Color? GetAlpha(Color lightColor) => null;
 
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;
+        public float WidthFunction(float completionRatio) 
+        {
+            float widthFactor = MathHelper.Lerp(0.75f, 1f, completionRatio);
+            return widthFactor * Projectile.width * Projectile.scale * 1.5f * swordLerp;
+        }
         public static Color FromDecimal(double r, double g, double b, double a) => new((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
         public static readonly Color darkColor = FromDecimal(0.75, 0.36, 0.08, 1);
         public static readonly Color midColor = FromDecimal(0.96, 0.60, 0.09, 1);
@@ -184,7 +280,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            DrawStyxGazerDeathray(Projectile, drawDistance, WidthFunction);
+            DrawStyxGazerDeathray(Projectile, drawDistance * swordLerp, WidthFunction);
             return false;
         }
         public static void DrawStyxGazerDeathray(Projectile projectile, float drawDistance, PrimitiveSettings.VertexWidthFunction widthFunction, bool drawHandle = true, bool fadeStart = false)
@@ -196,7 +292,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.StyxGazerShader");
+            //ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.StyxGazerShader");
             Texture2D hiltTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/AbomBoss/AbomSword").Value;
 
             Vector2 direction = projectile.velocity.SafeNormalize(Vector2.UnitY);
@@ -205,7 +301,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 offset = direction;
 
             // Get the laser positions.
-            Vector2 laserStartOffset = direction * -176 * projectile.scale;
+            Vector2 laserStartOffset = direction * -198 * projectile.scale;
             Vector2 laserStart = projectile.Center + offset * 2 + laserStartOffset;
             Vector2 laserEnd = laserStart + direction * drawDistance;
 
@@ -218,12 +314,42 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             for (int i = 0; i < baseDrawPoints.Length; i++)
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.PrimitiveBloomShader");
+            shader.TrySetParameter("innerGlowIntensity", 0.29f);
+
+            float BloomWidthFunction(float completionRatio)
+            {
+                float widthFactor = MathHelper.SmoothStep(0f, 1f, LumUtils.InverseLerp(0.012f, 0.115f, completionRatio)) * 1.4f;
+                return widthFunction(completionRatio) * widthFactor * 2f;
+            }
+
+            Color BloomColorFunction(float completionRatio)
+            {
+                float opacity = projectile.Opacity * LumUtils.InverseLerp(0.94f, 0.8f, completionRatio);
+                return darkColor * opacity * 0.4f;
+            }
+
+            PrimitiveSettings bloomSettings = new(BloomWidthFunction, BloomColorFunction, Shader: shader);
+            PrimitiveRenderer.RenderTrail(baseDrawPoints, bloomSettings, 42);
+
+            ManagedShader flameShader = ShaderManager.GetShader("FargowiltasSouls.FlameSwordShader");
+            flameShader.TrySetParameter("localTime", Main.GlobalTimeWrappedHourly);
+            flameShader.TrySetParameter("glowPower", 2.5f);
+            flameShader.TrySetParameter("glowColor", midColor.ToVector4());
+            flameShader.TrySetParameter("edgeFadeThreshold", 0.1f);
+            flameShader.SetTexture(MiscTexturesRegistry.WavyBlotchNoise.Value, 1, SamplerState.LinearWrap);
+
+            PrimitiveSettings settings = new(widthFunction, x => projectile.GetAlpha(ColorFunction(x)), _ => Vector2.Zero, Pixelate: false, Shader: flameShader);
+            PrimitiveRenderer.RenderTrail(baseDrawPoints, settings, 35);
+
+            /*
             // Set shader parameters. This one takes a fademap and a color.
 
             // The laser should fade to this in the middle.
             Color brightColor = midColor;
             shader.TrySetParameter("mainColor", brightColor);
             shader.TrySetParameter("fadeStart", fadeStart);
+            shader.TrySetParameter("lengthScale", drawDistance / 3000f);
 
             // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
             Texture2D fademap = FargoAssets.MagmaStreak.Value;
@@ -232,20 +358,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             {
                 PrimitiveSettings primSettings = new(widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Shader: shader);
                 PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
-                /*
-                for (int i = 0; i < baseDrawPoints.Length / 2; i++)
-                {
-                    Vector2 temp = baseDrawPoints[i];
-                    int swap = baseDrawPoints.Length - 1 - i;
-                    baseDrawPoints[i] = baseDrawPoints[swap];
-                    baseDrawPoints[swap] = temp;
-                }
-                PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
-                */
             }
+            */
 
             if (drawHandle)
             {
+                var spef = projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
                 Main.spriteBatch.UseBlendState(BlendState.Additive);
 
                 // glow
@@ -255,12 +373,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     Color glowColor = darkColor;
 
                     Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset + afterimageOffset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, projectile.GetAlpha(glowColor),
-                        direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, SpriteEffects.None, 0);
+                        direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, spef, 0);
                 }
                 Main.spriteBatch.ResetToDefault();
 
                 Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, projectile.GetAlpha(lightColor),
-                    direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, SpriteEffects.None, 0);
+                    direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, spef, 0);
             }
             else
             {

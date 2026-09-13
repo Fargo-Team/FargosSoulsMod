@@ -1,9 +1,57 @@
 {
   "frames": {
-    "HallowEnchantBarrier": {
+    "FireB": {
       "frame": {
         "x": 0,
         "y": 0,
+        "w": 2048,
+        "h": 2048
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 2048,
+        "h": 2048
+      },
+      "sourceSize": {
+        "w": 2048,
+        "h": 2048
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "FireA": {
+      "frame": {
+        "x": 2048,
+        "y": 0,
+        "w": 2048,
+        "h": 2048
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 2048,
+        "h": 2048
+      },
+      "sourceSize": {
+        "w": 2048,
+        "h": 2048
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "HallowEnchantBarrier": {
+      "frame": {
+        "x": 0,
+        "y": 2048,
         "w": 160,
         "h": 636
       },
@@ -27,7 +75,7 @@
     "LightningBoltParticle": {
       "frame": {
         "x": 160,
-        "y": 0,
+        "y": 2048,
         "w": 125,
         "h": 500
       },
@@ -51,7 +99,7 @@
     "SandParticle": {
       "frame": {
         "x": 285,
-        "y": 0,
+        "y": 2048,
         "w": 457,
         "h": 453
       },
@@ -74,8 +122,8 @@
     },
     "FlameParticle": {
       "frame": {
-        "x": 0,
-        "y": 636,
+        "x": 742,
+        "y": 2048,
         "w": 32,
         "h": 362
       },
@@ -98,8 +146,8 @@
     },
     "SmokeParticle": {
       "frame": {
-        "x": 32,
-        "y": 636,
+        "x": 742,
+        "y": 2410,
         "w": 80,
         "h": 218
       },
@@ -122,8 +170,8 @@
     },
     "ShockwaveParticle": {
       "frame": {
-        "x": 112,
-        "y": 636,
+        "x": 774,
+        "y": 2048,
         "w": 210,
         "h": 210
       },
@@ -147,7 +195,7 @@
     "CloudParticle": {
       "frame": {
         "x": 285,
-        "y": 453,
+        "y": 2501,
         "w": 34,
         "h": 176
       },
@@ -171,7 +219,7 @@
     "ElectricSpark": {
       "frame": {
         "x": 319,
-        "y": 453,
+        "y": 2501,
         "w": 22,
         "h": 170
       },
@@ -192,10 +240,34 @@
         "y": 0.5
       }
     },
+    "BroadswordSlash": {
+      "frame": {
+        "x": 774,
+        "y": 2258,
+        "w": 126,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 2,
+        "w": 126,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
     "Bloom": {
       "frame": {
         "x": 160,
-        "y": 500,
+        "y": 2548,
         "w": 100,
         "h": 100
       },
@@ -218,8 +290,8 @@
     },
     "AlphaBloom": {
       "frame": {
-        "x": 32,
-        "y": 854,
+        "x": 341,
+        "y": 2501,
         "w": 93,
         "h": 93
       },
@@ -240,34 +312,10 @@
         "y": 0.5
       }
     },
-    "MetaballBase": {
-      "frame": {
-        "x": 125,
-        "y": 846,
-        "w": 64,
-        "h": 64
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 64,
-        "h": 64
-      },
-      "sourceSize": {
-        "w": 64,
-        "h": 64
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
     "SparkParticle": {
       "frame": {
-        "x": 125,
-        "y": 910,
+        "x": 341,
+        "y": 2594,
         "w": 64,
         "h": 64
       },
@@ -288,10 +336,34 @@
         "y": 0.5
       }
     },
+    "MetaballBase": {
+      "frame": {
+        "x": 405,
+        "y": 2594,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
     "BigSparkle": {
       "frame": {
-        "x": 32,
-        "y": 947,
+        "x": 469,
+        "y": 2628,
         "w": 50,
         "h": 50
       },
@@ -314,8 +386,8 @@
     },
     "RectangleParticle": {
       "frame": {
-        "x": 82,
-        "y": 947,
+        "x": 519,
+        "y": 2628,
         "w": 16,
         "h": 50
       },
@@ -338,8 +410,8 @@
     },
     "HexagonParticle": {
       "frame": {
-        "x": 189,
-        "y": 846,
+        "x": 535,
+        "y": 2628,
         "w": 36,
         "h": 40
       },
@@ -363,7 +435,7 @@
     "HeartParticle": {
       "frame": {
         "x": 260,
-        "y": 500,
+        "y": 2548,
         "w": 22,
         "h": 20
       },
@@ -386,8 +458,8 @@
     },
     "FeatherParticle": {
       "frame": {
-        "x": 98,
-        "y": 974,
+        "x": 774,
+        "y": 2384,
         "w": 10,
         "h": 20
       },
@@ -410,8 +482,8 @@
     },
     "Bubble": {
       "frame": {
-        "x": 108,
-        "y": 974,
+        "x": 341,
+        "y": 2658,
         "w": 10,
         "h": 19
       },
@@ -434,8 +506,8 @@
     },
     "CosmosMetaball": {
       "frame": {
-        "x": 118,
-        "y": 974,
+        "x": 260,
+        "y": 2568,
         "w": 18,
         "h": 18
       },
@@ -458,8 +530,8 @@
     },
     "SmallSparkle": {
       "frame": {
-        "x": 136,
-        "y": 974,
+        "x": 535,
+        "y": 2668,
         "w": 15,
         "h": 15
       },
@@ -482,8 +554,8 @@
     },
     "ScorchParticle": {
       "frame": {
-        "x": 98,
-        "y": 994,
+        "x": 774,
+        "y": 2404,
         "w": 4,
         "h": 4
       },
@@ -511,8 +583,8 @@
     "image": "ParticleAtlas.png",
     "format": "RGBA8888",
     "size": {
-      "w": 742,
-      "h": 998
+      "w": 4096,
+      "h": 2684
     },
     "scale": 1
   }

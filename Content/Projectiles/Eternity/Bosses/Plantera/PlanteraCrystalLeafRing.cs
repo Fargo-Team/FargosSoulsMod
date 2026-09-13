@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 {
     public class PlanteraCrystalLeafRing : MutantCrystalLeaf
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/BossMinions", "CrystalLeaf");
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeaf.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -77,15 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                 if (plantera != null && Projectile.Distance(plantera.Center) < 1600f && FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, 4f * Projectile.ai[1].ToRotationVector2(), ModContent.ProjectileType<CrystalLeafShot>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai0: plantera.whoAmI);
             }
-
-            /*
-            if (true || Projectile.localAI[0] % 2 == 0)
-            {
-                Color color = recolor ? Color.SkyBlue : Color.Lime;
-                Particle boom = new AlphaBloomParticle(Projectile.Center - Projectile.velocity, Vector2.Zero, color, Vector2.One * 1, Vector2.One * 0.1f, 120, false);
-                boom.Spawn();
-            }
-            */
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

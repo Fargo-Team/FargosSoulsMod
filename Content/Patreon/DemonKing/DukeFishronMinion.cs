@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Duke Fishron");
             Main.projFrames[Projectile.type] = 8;
             ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
@@ -105,12 +104,6 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
 
                 if (Projectile.spriteDirection < 0)
                     Projectile.rotation += (float)Math.PI;
-
-                /*if (Projectile.localAI[0] % 2 == 0 && Main.myPlayer == Projectile.owner)
-                {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 10f * Vector2.UnitX.RotatedByRandom(2 * Math.PI), 
-                        ModContent.ProjectileType<DukeBubble>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
-                }*/
 
                 int num22 = 7;
                 for (int index1 = 0; index1 < num22; ++index1)

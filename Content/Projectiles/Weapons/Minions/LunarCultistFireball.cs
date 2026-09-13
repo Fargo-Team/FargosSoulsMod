@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;

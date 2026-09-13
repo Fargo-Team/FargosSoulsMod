@@ -1,6 +1,7 @@
 ﻿using Luminance.Assets;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria.ModLoader;
 
 // Base namespace for convinience
@@ -11,11 +12,7 @@ namespace FargowiltasSouls.Assets.Textures
         public static string Filepath => "FargowiltasSouls/Assets/Textures/";
         public static string TilePath => Filepath + "Tiles/";
 
-        /// <summary>
-        /// Retrieves the asset string associated with a texture
-        /// </summary>
-        /// <param name="path"></param>
-        /// <param name="name"></param>
+        [Obsolete("unusued", false)]
         public static string GetAssetString(string path, string name) => Filepath + path + "/" + name;
 
         /// <summary>
@@ -28,7 +25,6 @@ namespace FargowiltasSouls.Assets.Textures
         /// <returns></returns>
         public static Asset<Texture2D> GetTexture2D(string path, string name, AssetRequestMode mode = AssetRequestMode.AsyncLoad) => ModContent.Request<Texture2D>(GetAssetString(path, name), mode);
 
-        //TODO: Change these to use Luminance's LazyAsset loading system.
 
         #region Misc
         public static Asset<Texture2D> BroadswordSlash => ModContent.Request<Texture2D>(Filepath + "Misc/BroadswordSlash");

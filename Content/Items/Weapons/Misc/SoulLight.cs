@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -12,6 +13,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     public class SoulLight : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<Soulpiercer>();
+        }
 
         public override void SetDefaults()
         {

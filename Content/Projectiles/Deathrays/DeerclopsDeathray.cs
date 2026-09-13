@@ -12,14 +12,12 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class DeerclopsDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathray.KEY;
         public DeerclopsDeathray() : base(300) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Ice Beam");
         }
 
         public override void SetDefaults()

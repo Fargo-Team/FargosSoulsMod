@@ -15,11 +15,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         //public float RangedDamageModifier = 1;
         //public float MagicDamageModifier = 1;
         //public float SummonDamageModifier = 1;
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nano Core");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "纳米基核");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 4;

@@ -10,12 +10,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TitaniumShard : ModProjectile
     {
-        //private readonly int shrinkTimer = 0;
         public override string Texture => "Terraria/Images/Projectile_908";
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Rain Cloud");
             Main.projFrames[Projectile.type] = 12;
         }
 
@@ -34,17 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 Projectile.Kill();
             }
-            //else
-            //{
-            //    Projectile.timeLeft = 2;
-            //}
 
-
-            //if (!player.active || player.dead || !player.hasTitaniumStormBuff)
-            //{
-            //    this.Kill();
-            //    return;
-            //}
             if (Projectile.frameCounter == 0)
             {
                 Projectile.frameCounter = 1;

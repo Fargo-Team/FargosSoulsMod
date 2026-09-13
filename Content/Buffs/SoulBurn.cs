@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class SoulBurnBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", "SpectreReviveCDBuff");
+        public override string Texture => FargoTexture.Content.Buffs.Souls.SpectreReviveCDBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

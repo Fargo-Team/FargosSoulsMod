@@ -17,8 +17,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public static float PeonSpeed = 2;
         public static int MaxPeonsNearBarrel = 6;
         public static float WarriorSpeed = 1.7f;
-        public static float WarriorDashSpeed = 8;
-        public static float WarriorDashSpeedBuffed = 14;
+        public static float WarriorDashSpeed = 6;
+        public static float WarriorDashSpeedBuffed = 10;
         public static int SorcererProjCount = 3;
         public static float SorcererSpeedModifier = 1;
         public static float SorcererBuffedModifier = 2;

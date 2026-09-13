@@ -75,22 +75,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 d.velocity -= Projectile.velocity * 0.7f;
                 d.noLight = true;
             }
-
-            /*float distance = Projectile.width * Projectile.scale; //aura dust
-            for (int i = 0; i < 10; i++)
-            {
-                Vector2 offset = new Vector2();
-                double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                offset.X += (float)(Math.Sin(angle) * distance);
-                offset.Y += (float)(Math.Cos(angle) * distance);
-                Dust dust = Main.dust[Dust.NewDust(
-                    Projectile.Center + Projectile.velocity + offset - new Vector2(4, 4), 0, 0,
-                    DustID.Shadowflame, 0, 0, 100, Color.White, 1f)];
-                dust.velocity = Projectile.velocity;
-                if (Main.rand.NextBool(3))
-                    dust.velocity += Vector2.Normalize(offset) * -3f;
-                dust.noGravity = true;
-            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)

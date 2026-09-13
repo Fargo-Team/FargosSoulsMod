@@ -129,15 +129,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Main.dust[d].velocity.Y -= 5;
                 }
             }
-
-            /*if (!MoltenAuraProj.CombinedAura(player))
-            {
-                int visualProj = ModContent.ProjectileType<EbonwoodAuraProj>();
-                if (player.ownedProjectileCounts[visualProj] <= 0)
-                {
-                    Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
-                }
-            }*/
         }
     }
 }

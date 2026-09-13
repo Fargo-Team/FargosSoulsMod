@@ -11,11 +11,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class CactusMine : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Cactus Mine");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 24;

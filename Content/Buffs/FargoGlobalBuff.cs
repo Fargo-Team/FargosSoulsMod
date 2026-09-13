@@ -47,12 +47,6 @@ namespace FargowiltasSouls.Content.Buffs
                                 tip = tip.Replace("10", "5");
                         }
                         break;
-                    /*case BuffID.Inferno:
-                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.InfernoPotion).Contains("EarlyPotions"))
-                        {
-                            
-                        }
-                        break;*/
                     case BuffID.Ironskin:
                         if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.IronskinPotion).Contains("Ironskin"))
                         {
@@ -134,8 +128,6 @@ namespace FargowiltasSouls.Content.Buffs
                 case BuffID.BrokenArmor:
                     npc.FargoSouls().BrokenArmor = true;
                     break;
-
-                //                //case BuffID.Chilled: npc.GetGlobalNPC<NPCs.FargoSoulsGlobalNPC>().Chilled = true; break;
 
                 case BuffID.Cursed:
                     npc.FargoSouls().Cursed = true;

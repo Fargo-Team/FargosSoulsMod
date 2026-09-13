@@ -17,8 +17,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<BanishedBaron>()));
 
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<BaronMask>(), 7));
-
-            itemLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
+            itemLoot.Add(ItemDropRule.FewFromOptions(2, 1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
             itemLoot.Add(ItemDropRule.OneFromOptions(1,
                 ItemID.AnglerHat,
                 ItemID.AnglerVest,

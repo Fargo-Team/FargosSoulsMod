@@ -237,23 +237,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public void IncrementAttackCounter()
         {
-            /*
-            // Normal mode doesn't do the mechanic
-            if (Main.expertMode && PhaseTwo)
-                AttackCounter++;
-            if (AttackCounter > 6) // interrupted during random stuff attack, reset anyway
-            {
-                AttackCounter = 0;
-                return;
-            }
-            if (AttackCounter == 6)
-            {
-                if (WorldSavingSystem.EternityMode) // Special emode attack
-                    StateMachine.StateStack.Push(StateMachine.StateRegistry[BehaviorStates.RandomStuff]);
-                else
-                    AttackCounter = 0;
-            }
-            */
+
         }
     }
 }

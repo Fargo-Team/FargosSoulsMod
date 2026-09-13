@@ -76,43 +76,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Fade = true;
             }
-            //Animate = true;
-            /*
-            if (parentNPC)
-            {
-                
-                NPC parent = Main.npc[(int)ParentID];
-                
-                const int BaronHeight = 132 / 2;
-                
-                if (parent != null && parent.active && parent.type == ModContent.NPCType<BanishedBaron>())
-                {
-                    Projectile.Center = parent.Center + (Vector2.UnitY * ((Projectile.height / 2) + BaronHeight));
-                }
-                
-                
-                
-            }
-            else
-            {
-                Projectile parent = Main.projectile[(int)ParentID];
-                if (parent != null && parent.active && parent.type == Type && !Animate)
-                {
-                    //Projectile.Center = parent.Center + Vector2.UnitY * Projectile.height;
-                    int frame = parent.frame - 1;
-                    if (frame < 0 || frame >= Main.projFrames[Type])
-                    {
-                        frame = Main.projFrames[Type] - 1;
-                    }
-                    Projectile.frame = frame; //makes it look good and connected
-                }
-                else
-                {
-                    Animate = true;
-                    Fade = true;
-                }
-            }
-            */
             const int projTime = 50;
             const int projTimeVar = 46;
             if (Projectile.alpha == 0)

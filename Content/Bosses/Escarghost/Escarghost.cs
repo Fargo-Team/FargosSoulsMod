@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Escarghost;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
 using FargowiltasSouls.Core.Systems;
@@ -14,6 +16,7 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -26,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
     public class Escarghost : ModNPC
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Escarghost", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Escarghost.Escarghost_Bosses.KEY;
 
 
         #region Variables
@@ -92,10 +95,9 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             if (!Main.dedServ)
             {
-                Body = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "Escarghost");
-                Organs1 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans1");
-                Organs2 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans2");
-                Shell = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostShell");
+                Organs1 = FargoTexture.Content.Bosses.Escarghost.EscarghostOrgans1.Asset;
+                Organs2 = FargoTexture.Content.Bosses.Escarghost.EscarghostOrgans2.Asset;
+                Shell = FargoTexture.Content.Bosses.Escarghost.EscarghostShell.Asset;
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -281,10 +283,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     Timer++;
                     NPC.velocity.Y = -4f;
 
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                    }
+                    SlamHitbox();
                     return;
                 }
                 NPC.velocity.Y += 2f;
@@ -464,10 +463,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     Timer = 0;
                     NPC.velocity.Y = -4f;
 
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                    }
+                    SlamHitbox();
                     return;
                 }
                 if (Timer < 15)
@@ -518,7 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             bool SlamHandling()
             {
                 ref float substate = ref AI3;
-                if (NPC.Bottom.Y >= player.Top.Y)
+                if (NPC.Bottom.Y >= player.Top.Y && NPC.velocity.Y >= 0)
                     NPC.noTileCollide = false;
                 else
                     NPC.noTileCollide = true;
@@ -530,10 +526,6 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     NPC.velocity.Y = -15f;
                     SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
 
-                    if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                    }
                     return true;
                 }
 
@@ -621,11 +613,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
                     SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
 
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        SlamHitbox();
-                        
-                    }
+                    SlamHitbox();
                     return;
                 }
 
@@ -698,7 +686,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                         dirX *= NPC.direction;
                         Vector2 vel = dirX * Vector2.UnitX * 2;
                         var pos = player.Center + Vector2.UnitX * (150 * dirX + Main.rand.NextFloat(-50, 50));
-                        pos = FargoSoulsUtil.FindGround(pos) + Vector2.UnitY * 8;
+                        pos = FargoSoulsUtil.FindGround(pos) - Vector2.UnitY * 8;
                         FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, ModContent.NPCType<SnowElemental>());
                     }
                 }
@@ -787,7 +775,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.frameCounter = 0;
             }
 
-            if (Frame > frameCount)
+            if (Frame >= frameCount)
                 Frame = 0;
 
             NPC.spriteDirection = NPC.direction;
@@ -797,6 +785,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            Texture2D bodyTexture = TextureAssets.Npc[Type].Value;
             Vector2 drawPos = NPC.Center - screenPos + Vector2.UnitY * NPC.gfxOffY;
             Vector2 origin = NPC.frame.Size() / 2;
             origin.X -= NPC.direction * 28;
@@ -815,7 +804,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             void DrawParts(Vector2 pos, Color clr, float rot)
             {
-                spriteBatch.Draw(Body.Value, pos, NPC.frame, NPC.GetAlpha(clr) * bodyOp, rot, origin, NPC.scale, flip, 0f);
+                spriteBatch.Draw(bodyTexture, pos, NPC.frame, NPC.GetAlpha(clr) * bodyOp, rot, origin, NPC.scale, flip, 0f);
 
                 spriteBatch.Draw(Organs1.Value, pos, gutFrame, NPC.GetAlpha(clr) * organ1Op, rot, origin, NPC.scale, flip, 0f);
 
@@ -870,15 +859,14 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            // TODO: finish loot
-            //npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<EscarghostMask>(), 7));
 
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<OmmatophoreStaff>()));
 
-            //npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
-            
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<EscarghostRelic>()));
+
         }
 
         #endregion
@@ -965,7 +953,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         public void SlamHitbox()
         {
             Vector2 pos = NPC.Bottom - Vector2.UnitY * 16;
-            Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
+            if (FargoSoulsUtil.HostCheck)
+                Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
 
             if (!Main.dedServ)
             {

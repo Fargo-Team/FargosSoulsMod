@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class PhantasmalSphereDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayML");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayML.KEY;
         public PhantasmalSphereDeathray() : base(30) { }
         public override bool? CanDamage()
         {
@@ -41,10 +41,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
-            }*/
             float num801 = 0.3f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -57,14 +53,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f;
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
-            //Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
             Vector2 samplingPoint = Projectile.Center;
@@ -105,8 +93,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;

@@ -428,9 +428,9 @@ PlanterasChildBuff: {
 	Description: 世纪之花的孩子将会保护你
 }
 
-PungentEyeballBuff: {
-	DisplayName: 尖刻眼球
-	Description: 尖刻眼球将会保护你
+LithosphericLanternBuff: {
+	// DisplayName: Glooming Lantern
+	// Description: The Glooming Lantern will protect you
 }
 
 SaucerMinionBuff: {
@@ -521,11 +521,6 @@ OriPoisonBuff: {
 SolarFlareBuff: {
 	DisplayName: 耀斑
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-CorruptingBuff: {
-	DisplayName: 凋零
-	Description: 你正在凋零
 }
 
 TimeFrozenBuff: {
@@ -690,13 +685,6 @@ QuicksandBuff: {
 	// Description: You are sinking
 }
 
-RunicRitualBuff: {
-	// DisplayName: Runic Ritual
-	// Description: You are charging mana
-	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
-	// FailureText: Not enough mana
-}
-
 DragonSupportBuff: {
 	// DisplayName: The Dragon!
 	// Description: I'm not calling you a "good dragon," that buff was [i:5395]
@@ -782,4 +770,19 @@ SoulMinionBuff: {
 GuttedHeartCDBuff: {
 	// DisplayName: Gutted Heart Cooldown
 	// Description: Your creeper shield is reforming
+}
+
+BeeDamageBuff: {
+	// DisplayName: Bzzzzzzzz
+	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+ShadowAmplifyBuff: {
+	// DisplayName: Shadow Amplify Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	// DisplayName: Bzzzzzzzz
+	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
 }

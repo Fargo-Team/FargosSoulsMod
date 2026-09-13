@@ -608,7 +608,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 case (int)StateEnum.Running:
                     {
-                        Main.NewText(LegFrameType);
                         Vector2 target = player.Bottom - Vector2.UnitY;
                         float distance = NPC.Center.X - target.X;
                         bool passedTarget = Math.Sign(distance) == NPC.localAI[1];
@@ -890,14 +889,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 pos.X -= width / 2f;
                 pos.Y -= height / 2f;
 
-                /*for (int i = 0; i < 3; i++)
-                {
-                    int d = Dust.NewDust(pos, width, height, DustID.Smoke, NPC.velocity.X, NPC.velocity.Y, 50, default, 2.5f);
-                    Main.dust[d].velocity.Y -= 1.5f;
-                    Main.dust[d].velocity *= 1.5f;
-                    Main.dust[d].noGravity = true;
-                }*/
-
                 if (Main.rand.NextBool(2))
                 {
                     int d = Dust.NewDust(pos, width, height, DustID.Torch, NPC.velocity.X * 0.9f, NPC.velocity.Y * 0.9f, 100, default, 2f);
@@ -929,32 +920,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 pos.X -= width / 2f;
                 pos.Y -= height / 2f;
-
-                /*for (int i = 0; i < 2; i++)
-                {
-                    int d = Dust.NewDust(pos, width, height, DustID.Smoke, NPC.velocity.X, NPC.velocity.Y, 50, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                }*/
-
-                /*if (Main.rand.NextBool(6))
-                {
-                    int d2 = Dust.NewDust(pos, width, height, DustID.Torch, NPC.velocity.X * 0.4f, NPC.velocity.Y * 0.4f, 100, default, 3f);
-                    Main.dust[d2].noGravity = true;
-                }*/
             }
             else
             {
                 lifeMaxArms = arms.lifeMax;
                 arms = FargoSoulsUtil.NPCExists(arms.whoAmI, ModContent.NPCType<TrojanSquirrelArms>());
             }
-
-            /*if (NPC.life < NPC.lifeMax / 2 && Main.rand.NextBool(3))
-            {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Smoke, NPC.velocity.X, NPC.velocity.Y, 50, default, 4f);
-                Main.dust[d].velocity.Y -= 1.5f;
-                Main.dust[d].velocity *= 1.5f;
-                Main.dust[d].noGravity = true;
-            }*/
 
             if (WorldSavingSystem.EternityMode)
             {
@@ -1034,8 +1005,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 p.Spawn();
                 p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Color.Black, 25, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
                 p.Spawn();
-                //Particle p2 = new SmokeParticle(armsmokepos * -1, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 0.05f);
-                //p2.Spawn();
             }
         }
 
@@ -1401,7 +1370,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 }
             }
         }
-
+        
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             // I have setup the loot placement in this way because 
@@ -1414,20 +1383,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<TrojanMask>(), 7));
 
-            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Planks>(), 1, 50, 50));
+            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Planks>(), 1, 250, 250));
 
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TreeChainsaw>(), ModContent.ItemType<AcornCannon>(), ModContent.ItemType<SnowballStaff>(), ModContent.ItemType<KamikazeSquirrelStaff>()));
             rule.OnSuccess(ItemDropRule.OneFromOptions(1,
                 ItemID.Squirrel,
                 ItemID.SquirrelRed
-            //ItemID.SquirrelGold,
-            //ItemID.GemSquirrelAmber,
-            //ItemID.GemSquirrelAmethyst,
-            //ItemID.GemSquirrelDiamond,
-            //ItemID.GemSquirrelEmerald,
-            //ItemID.GemSquirrelRuby,
-            //ItemID.GemSquirrelSapphire,
-            //ItemID.GemSquirrelTopaz
             ));
             rule.OnSuccess(ItemDropRule.Common(ItemID.SquirrelHook, 3));
             rule.OnSuccess(ItemDropRule.Common(ItemID.Acorn, 1, 15, 25));

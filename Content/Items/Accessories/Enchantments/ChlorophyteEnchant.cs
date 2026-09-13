@@ -27,11 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            //player.AddEffect<ChloroMinion>(item);
             player.FargoSouls().ChlorophyteEnchantActive = true;
-            //player.AddEffect<JungleJumpEffect>(Item);
-            //player.jumpBoost = true;
-            //player.noFallDmg = true;
             player.AddEffect<JungleHerbEffect>(Item);
             player.AddEffect<JungleDashEffect>(Item);
             player.AddEffect<JungleSporesEffect>(Item);
@@ -45,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ChlorophytePlateMail)
                 .AddIngredient(ItemID.ChlorophyteGreaves)
                 .AddIngredient<JungleEnchant>()
-                .AddIngredient(ItemID.ChlorophyteClaymore)
+                .AddIngredient(ItemID.ChlorophytePartisan)
                 .AddIngredient(ItemID.JungleRose) // replace later
 
                 .AddTile<EnchantedTreeSheet>()
@@ -70,30 +66,4 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.dashDelay--;
         }
     }
-    /*public class ChloroMinion : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
-        public override int ToggleItemType => ModContent.ItemType<ChlorophyteEnchant>();
-        public override bool MinionEffect => true;
-        public static int BaseDamage(Player player)
-        {
-            int dmg = player.ForceEffect<ChloroMinion>() ? 50 : 30;
-            if (player.HasEffect<NatureEffect>())
-                dmg = 150;
-            return dmg;
-        }
-        public override void PostUpdateEquips(Player player)
-        {
-            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<Chlorofuck>()] == 0)
-            {
-                const int max = 5;
-                float rotation = 2f * (float)Math.PI / max;
-                for (int i = 0; i < max; i++)
-                {
-                    Vector2 spawnPos = player.Center + new Vector2(60, 0f).RotatedBy(rotation * i);
-                    FargoSoulsUtil.NewSummonProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<Chlorofuck>(), BaseDamage(player), 10f, player.whoAmI, Chlorofuck.Cooldown, rotation * i);
-                }
-            }
-        }
-    }*/
 }

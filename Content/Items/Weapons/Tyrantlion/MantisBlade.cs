@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             public bool FirstSwing = true;
             public float SlashOpacity = 0f;
             public float Charge = 0f;
-            public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Tyrantlion", "MantisBladeHandle");
+            public override string Texture => FargoTexture.Content.Items.Weapons.Tyrantlion.MantisBladeHandle.KEY;
             public override void SetStaticDefaults()
             {
                 Main.projFrames[Projectile.type] = 1;

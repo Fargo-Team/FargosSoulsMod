@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -40,7 +41,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            Asset<Texture2D> texture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorPortraitBase"));
+            Asset<Texture2D> texture = FargoTexture.UI.Advisor.AdvisorPortraitBase.Asset;
             Rectangle frame = texture.Frame();
             spriteBatch.Draw(texture.Value, GetInnerDimensions().Center(), frame, Color.White, 0f, frame.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }
@@ -201,6 +202,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             }
         }
 
+
         private class MutantMedal : UIElement
         {
             int timer;
@@ -230,7 +232,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             }
 
             float scale = 1f;
-            private static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "MutantMedal"));
+            private static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoTexture.UI.MutantMedal.KEY);
             protected override void DrawSelf(SpriteBatch spriteBatch)
             {
                 base.DrawSelf(spriteBatch);
@@ -279,6 +281,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             }
 
             // Glow shader
+            private WrapperShaderData<ShaderEffect.UI.UIGlowShader.Parameters> UIGlowShader;
             void DrawGlow(SpriteBatch spriteBatch)
             {
                 float progress = MathHelper.Clamp(timer / 30f, 0f, 1f);
@@ -295,20 +298,23 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
                 float opacity = progress * 0.75f;
 
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.UIGlowShader");
-                shader.TrySetParameter("timer", timer);
-                shader.TrySetParameter("radius", radius);
-                shader.TrySetParameter("gapWidth", MathHelper.PiOver4 / 2f);
-                shader.TrySetParameter("gapCount", 6);
-                shader.TrySetParameter("anchorPoint", pos);
-                shader.TrySetParameter("spinSpeed", 1f);
-                shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                shader.TrySetParameter("opacity", opacity);
-                shader.TrySetParameter("color", color.ToVector4());
+
+                UIGlowShader ??= ShaderEffect.UI.UIGlowShader.CreateAutoloadPass();
+                UIGlowShader.Parameters.timer = timer;
+                UIGlowShader.Parameters.radius = radius;
+                UIGlowShader.Parameters.gapWidth = MathHelper.PiOver4 / 2f;
+                UIGlowShader.Parameters.gapCount = 6;
+                UIGlowShader.Parameters.anchorPoint = pos;
+                UIGlowShader.Parameters.spinSpeed = 1f;
+                UIGlowShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                UIGlowShader.Parameters.opacity = opacity;
+                UIGlowShader.Parameters.color = color.ToVector4();
 
                 RasterizerState rasterizerState = spriteBatch.GraphicsDevice.RasterizerState;
                 Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, shader.WrappedEffect, Main.UIScaleMatrix);
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UIGlowShader.Shader, Main.UIScaleMatrix);
+
+                UIGlowShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 Main.spriteBatch.End();
@@ -404,7 +410,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         {
             base.DrawChildren(spriteBatch);
 
-            Asset<Texture2D> portraitFront = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorPortraitFront"));
+            Asset<Texture2D> portraitFront = FargoTexture.UI.Advisor.AdvisorPortraitFront.Asset;
             Rectangle pFrame = portraitFront.Frame();
             spriteBatch.Draw(portraitFront.Value, GetInnerDimensions().Center() + new Vector2(-2, 0), pFrame, Color.White * 0.85f, 0f, pFrame.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }

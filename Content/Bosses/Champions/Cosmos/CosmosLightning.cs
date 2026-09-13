@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lightning Arc");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 20;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 1;
         }
@@ -73,20 +72,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Vector2 rotationVector2 = spinningpoint.RotatedBy(Projectile.ai[1] * (Math.Floor(Math.Sin((Projectile.localAI[0] - MathHelper.Pi / 4) * 2)) + 0.5f) * MathHelper.Pi / 4); //math thing for zigzag pattern
             Projectile.velocity = rotationVector2;
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
-
-            /*for (int index1 = 1; index1 < Projectile.oldPos.Length; index1++)
-            {
-                const int max = 5;
-                Vector2 offset = Projectile.oldPos[index1 - 1] - Projectile.oldPos[index1];
-                offset /= max;
-                for (int i = 0; i < 5; i++)
-                {
-                    Vector2 position = Projectile.oldPos[index1] + offset * i;
-                    int index2 = Dust.NewDust(position, Projectile.width, Projectile.height, 160, 0.0f, 0.0f, 0, new Color(), 1f);
-                    Main.dust[index2].scale = Main.rand.Next(70, 110) * 0.013f;
-                    Main.dust[index2].velocity *= 0.2f;
-                }
-            }*/
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)

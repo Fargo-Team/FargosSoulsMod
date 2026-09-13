@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
 {
     public class GrazeRing : GlowRingHollow
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "GlowRingHollow");
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRingHollow.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();

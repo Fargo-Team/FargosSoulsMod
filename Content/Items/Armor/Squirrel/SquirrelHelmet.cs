@@ -30,12 +30,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 3;
-        }
-
-        public override void UpdateEquip(Player player)
-        {
-
+            Item.defense = 2;
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -56,33 +51,25 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public static void SquirrelSetBonus(Player player, Item item)
         {
-            var modPlayer = player.FargoSouls();
+            player.TryGetModPlayer<SquirrelTechPlayer>(out SquirrelTechPlayer sp);
+            sp.SquirrelTechSet = true;
 
             int maxJumpTime = 100;
-            float jumpFrac = (float)modPlayer.SquirrelJumpTimer / maxJumpTime;
+            float jumpFrac = (float)sp.SquirrelJumpTimer / maxJumpTime;
             if (player.velocity.Y == 0)
             {
-                if (player.controlUp)
-                {
-                    if (modPlayer.SquirrelJumpTimer < maxJumpTime)
-                        modPlayer.SquirrelJumpTimer++;
-                    else
-                        modPlayer.SquirrelJumpTimer = maxJumpTime;
-                }
+                if (sp.SquirrelJumpTimer < maxJumpTime)
+                    sp.SquirrelJumpTimer++;
                 else
-                {
-                    if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 2;
-                    else
-                        modPlayer.SquirrelJumpTimer = 0;
-                }
+                    sp.SquirrelJumpTimer = maxJumpTime;
 
                 if (player.controlJump && player.releaseJump)
                 {
                     if (jumpFrac > 0.5f)
                     {
                         int amt = 8;
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2], Pitch = 0.25f, Volume = 0.5f }, player.Bottom);
+                        if (!Main.dedServ)
+                            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2], Pitch = 0.25f, Volume = 0.5f }, player.Bottom);
                         for (int i = 0; i < amt; i++)
                         {
                             int side = i % 2 == 0 ? 1 : -1;
@@ -99,51 +86,51 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             {
                 if (player.controlUp)
                 {
-                    if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 1;
+                    if (sp.SquirrelJumpTimer > 0)
+                        sp.SquirrelJumpTimer -= 1;
                     else
-                        modPlayer.SquirrelJumpTimer = 0;
+                        sp.SquirrelJumpTimer = 0;
                 }
                 else
                 {
-                    if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 2;
+                    if (sp.SquirrelJumpTimer > 0)
+                        sp.SquirrelJumpTimer -= 2;
                     else
-                        modPlayer.SquirrelJumpTimer = 0;
+                        sp.SquirrelJumpTimer = 0;
                 }
             }
             // value is depleted in LandingEffects
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SquirrelJumpCharge", FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelGreaves").Value, Color.Brown,
-                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => true, displayAtFull: true);
+                () => (float)sp.SquirrelJumpTimer / maxJumpTime, activeFunction: () => sp.SquirrelTechSet, displayAtFull: true);
 
             player.jumpSpeedBoost += jumpFrac * (!player.controlDown ? 5f : 2.5f);
 
             int runDirection = Math.Sign(player.velocity.X);
-            int runDirectionMatching = runDirection * modPlayer.OldRunDirection;
+            int runDirectionMatching = runDirection * sp.OldRunDirection;
             if (runDirection == -1 && !player.controlLeft)
                 runDirectionMatching = -1;
             if (runDirection == 1 && !player.controlRight)
                 runDirectionMatching = -1;
-            modPlayer.OldRunDirection = runDirection;
+            sp.OldRunDirection = runDirection;
             if (player.velocity.X != 0 && runDirectionMatching > 0)
             {
-                modPlayer.SquirrelRunTimer++;
+                sp.SquirrelRunTimer++;
             }
             else
             {
-                modPlayer.SquirrelRunTimer = 0;
+                sp.SquirrelRunTimer = 0;
             }
-            if (modPlayer.SquirrelRunTimer == 60 * 3)
+            if (sp.SquirrelRunTimer == 60 * 3)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.Fizzle, player.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.Fizzle with { Volume = 0.4f }, player.Center);
                 for (int i = 0; i < 4; i++)
                 {
                     Particle p = new SparkParticle(player.Bottom, -player.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(1f, 2f), Color.OrangeRed, 0.5f, 60);
                     p.Spawn();
                 }
             }
-            if (modPlayer.SquirrelRunTimer >= 60 * 3)
+            if (sp.SquirrelRunTimer >= 60 * 3)
             {
                 float mult = 1.4f;
                 player.maxRunSpeed *= mult;
@@ -156,11 +143,31 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<Planks>(20)
-                .AddRecipeGroup(RecipeGroupID.IronBar, 10)
+                .AddIngredient<Planks>(10)
+                .AddRecipeGroup(RecipeGroupID.IronBar, 3)
                 .AddTile(TileID.Anvils)
 
                 .Register();
+        }
+    }
+
+    public class SquirrelTechPlayer : ModPlayer
+    {
+        public int SquirrelRunTimer;
+        public int SquirrelJumpTimer;
+        public bool SquirrelTechSet;
+
+        public int OldRunDirection;
+
+        public override void UpdateDead()
+        {
+            SquirrelRunTimer = 0;
+            SquirrelJumpTimer = 0;
+        }
+
+        public override void ResetEffects()
+        {
+            SquirrelTechSet = false;
         }
     }
 }

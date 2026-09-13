@@ -33,9 +33,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
             npc.lifeMax = (int)(npc.lifeMax * 1.5f);
             npc.damage = (int)(npc.damage * 1.5f);
             npc.knockBackResist *= 0.6f;
-            swordRotation = MathHelper.ToRadians(100);
+            swordRotation = MathHelper.ToRadians(235);
+            swordAngle = MathHelper.ToRadians(45);
+            swordOrigin = new(4, 42);
             armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(170);
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Mushroom", "Spore_Skeleton_Arm");
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom.Spore_Skeleton_Arm.KEY;
             swordTexture = "Terraria/Images/Item_" + ItemID.Hammush;
             ShoulderOffset = new Vector2(9, 2);
         }
@@ -135,7 +137,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                         npc.netUpdate = true;
                         NetSync(npc);
                         armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(170);
-                        swordRotation = MathHelper.ToRadians(100);
+                        swordRotation = MathHelper.ToRadians(235);
                     }
                 }
             }

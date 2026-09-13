@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -86,7 +87,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             orig(self);
 
             var shockwaveInstance = ModContent.GetInstance<ShockwaveRenderer>();
-            if (shockwaveInstance.Particles?.Count <= 0)
+            if (shockwaveInstance.Particles?.Count <= 0 || ClientConfig.Instance.PhotosensitivityMode)
                 return;
 
             ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.ShockwaveDistort");

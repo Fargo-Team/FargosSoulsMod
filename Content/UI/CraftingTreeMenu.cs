@@ -1,24 +1,16 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
@@ -26,8 +18,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
-using static Daybreak.Common.Features.Hooks.GlobalInfoDisplayHooks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.UI
 {
@@ -67,8 +57,7 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void OnClose()
         {
-            //if (DragPanel.dragging)
-            //    DragPanel.DragEnd(Main.MouseScreen);
+
         }
 
         public override void OnInitialize()
@@ -95,7 +84,15 @@ namespace FargowiltasSouls.Content.UI
             TopPanel.PaddingLeft = TopPanel.PaddingRight = TopPanel.PaddingTop = TopPanel.PaddingBottom = 0;
             TopPanel.BackgroundColor = new Color(73, 94, 171) * 0.9f;
 
-            List<int> tabs = [ModContent.ItemType<TerrariaSoul>(), ModContent.ItemType<MasochistSoul>(), ModContent.ItemType<UniverseSoul>(), ModContent.ItemType<DimensionSoul>()];
+            List<int> tabs =
+            [
+                ModContent.ItemType<TerrariaSoul>(),
+                ModContent.ItemType<MasochistSoul>(),
+                ModContent.ItemType<UniverseSoul>(),
+                ModContent.ItemType<DimensionSoul>(),
+                .. CraftingTreeSystem.AdditionalTabs
+            ];
+
             int x = 0;
             int y = 0;
             int width = TopPanelHeight;
@@ -107,14 +104,6 @@ namespace FargowiltasSouls.Content.UI
                 x += width + 4;
                 TopPanel.Append(tab);
             }
-
-            /*
-            DragPanel = new();
-            DragPanel.Width.Set(BackWidth, 0);
-            DragPanel.Height.Set(DragPanelHeight, 0);
-            DragPanel.Left.Set(0, 0);
-            DragPanel.Top.Set(0, 0);
-            */
 
             CloseButton = new UICloseButton();
             CloseButton.Left.Set(-30, 1f);
@@ -133,7 +122,6 @@ namespace FargowiltasSouls.Content.UI
 
             Append(BackPanel);
             BackPanel.Append(TopPanel);
-            //BackPanel.Append(DragPanel);
             BackPanel.Append(CloseButton);
             BackPanel.Append(CraftingTreePanel);
 
@@ -360,6 +348,20 @@ namespace FargowiltasSouls.Content.UI
         public static List<int>[] CraftsFrom; // for each SoulsItem; get its material accessories
         public static bool[] CraftingTreeItem; // if item is in crafting tree
 
+        /// <summary>
+        /// Additional root items that should appear as tabs in the crafting tree menu.
+        /// </summary>
+        public static readonly List<int> AdditionalTabs = [];
+
+        /// <summary>
+        /// Adds another item as a root tab in the crafting tree menu.
+        /// </summary>
+        public static void AddTab(int itemType)
+        {
+            if (!AdditionalTabs.Contains(itemType))
+                AdditionalTabs.Add(itemType);
+        }
+
         public override void Load()
         {
             On_Recipe.Create += DetectCraft;
@@ -473,7 +475,7 @@ namespace FargowiltasSouls.Content.UI
 
     public class CraftingTreeItem : UIPanel
     {
-        public static DynamicSpriteFont Font => Terraria.GameContent.FontAssets.ItemStack.Value;
+        public static DynamicSpriteFont Font => FontAssets.ItemStack.Value;
         public float Opacity = 1f;
         public int ItemType;
         public int ParentItemType;
@@ -504,7 +506,6 @@ namespace FargowiltasSouls.Content.UI
         public virtual void PreDraw(SpriteBatch spriteBatch, Vector2 position) { }
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            //base.DrawSelf(spriteBatch);
             Vector2 position = GetDimensions().Position();
             PreDraw(spriteBatch, position);
 

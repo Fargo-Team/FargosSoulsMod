@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Glow Ring");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
 
@@ -35,7 +34,6 @@ namespace FargowiltasSouls.Content.Projectiles
             Projectile.penetrate = -1;
             Projectile.hostile = true;
             Projectile.alpha = 0;
-            //Projectile.timeLeft = 1200;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }

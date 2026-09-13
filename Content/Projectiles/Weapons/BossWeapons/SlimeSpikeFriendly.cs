@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
     {
         public override string Texture => "Terraria/Images/Projectile_605";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Slime Spike");
-        }
-
         public override void SetDefaults()
         {
             Projectile.DamageType = DamageClass.Melee;

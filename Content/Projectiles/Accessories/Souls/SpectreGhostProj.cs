@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return;
             }
 
-            Projectile.position = player.position;
+            Projectile.Center = player.MountedCenter;
             Projectile.spriteDirection = player.direction;
         }
         public override bool PreDraw(ref Color lightColor)

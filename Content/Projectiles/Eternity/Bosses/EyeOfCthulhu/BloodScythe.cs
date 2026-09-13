@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
     public class BloodScythe : ModProjectile, IPixelatedPrimitiveRenderer
     {
         public ref float randomize => ref Projectile.ai[0];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodScytheVanilla1");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu.BloodScytheVanilla1.KEY;
 
         public bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode && Projectile.ai[2] != 1;
         public override void SetStaticDefaults()
@@ -48,8 +48,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 120)
                 Projectile.velocity *= 1.03f;
 
-            //for (int i = 0; i < 3; i++)
-            //{
             Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
             offset = offset.RotatedByRandom(MathHelper.Pi / 6);
             int d = Dust.NewDust(Projectile.Center, 0, 0, recolor ? DustID.Vortex : DustID.BloodWater, 0f, 0f, 150);
@@ -63,7 +61,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             {
                 Main.dust[d].scale = 0f;
             }
-            //}
 
             if (Projectile.timeLeft < 180)
                 Projectile.tileCollide = true;
@@ -112,10 +109,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override void OnKill(int timeLeft)
         {
-            /*Particle p = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(5, 5), recolor? Color.White : Color.Red, 1f, 25, false, null);
-            p.Spawn();
-            p.Spawn();
-            p.Spawn();*/
             for (int i = 0; i < 4; i++)
             {
                 int d = Dust.NewDust(Projectile.Center, 0, 0, DustID.SnowSpray, 0f, 0f, 150);

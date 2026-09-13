@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinSlamShockwave : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinSlamShockwave.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;
@@ -38,8 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public float ScaleX = 1;
         public override void AI()
         {
-            const int VisualHeight = 70;
-
             int frameCounterMax = (int)Math.Round(12 - MathHelper.Clamp(6 * Projectile.velocity.X / 60f, 0, 6));
             Projectile.Animate(frameCounterMax);
 
@@ -84,26 +82,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.Kill();
 
             Projectile.position = Vector2.Lerp(oldPos, Projectile.position, 0.1f);
-            /*
-            for (int j = 0; j < 5; j++)
-            {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Sand, Projectile.velocity.X / 2, Main.rand.NextFloat(-5, 5), Scale: Main.rand.NextFloat(1, 3));
-            }
-            */
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)
                 behindNPCsAndTiles.Add(index);
-        }
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
-        {
-            //modifiers.Null();
-
-        }
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-
         }
         public override Color? GetAlpha(Color lightColor) => Color.White;
         public override bool PreDraw(ref Color lightColor)

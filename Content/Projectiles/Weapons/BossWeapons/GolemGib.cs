@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class GolemGib : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "GolemGib1");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.GolemGib1.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 30;
@@ -102,11 +102,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.velocity.Y = 16f;
             }
         }
-
-        /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.immune[Projectile.owner] = 6;
-        }*/
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {

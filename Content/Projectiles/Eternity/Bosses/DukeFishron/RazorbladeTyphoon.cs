@@ -12,11 +12,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
     public class RazorbladeTyphoon : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_409";
-        //public Vector2 spawn = Vector2.Zero;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Razorblade Typhoon");
             Main.projFrames[Projectile.type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;

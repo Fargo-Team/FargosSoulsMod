@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
 {
     public class BoneRain : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinRandomStuff");
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinRandomStuff.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;

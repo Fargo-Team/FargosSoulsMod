@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
         public override string Texture => $"FargowiltasSouls/Assets/Textures/EModeResprites/{EoCName}";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Sky Dragon's Fury");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.EyeofCthulhu];
 
             ProjectileID.Sets.TrailCacheLength[Type] = 15;
@@ -60,8 +59,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                     Projectile.frame = 3;
             }
 
-
-
             const float speedModifier = 0.3f;
             int npcTarget = (int)Projectile.ai[1];
             if (!npcTarget.IsWithinBounds(Main.maxPlayers))
@@ -89,23 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             }
 
             Timer++;
-            if (false)//++Timer == 1) //teleport to random position
-            {
-                /*
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    Projectile.Center = Main.player[Projectile.target].Center;
-                    Projectile.position.X += Main.rand.NextBool() ? -600 : 600;
-                    Projectile.position.Y += Main.rand.NextBool() ? -400 : 400;
-                    Projectile.TargetClosest(false);
-                    Projectile.netUpdate = true;
-                    NetSync(npc);
-
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<SpectralEoC>(), 0, 0, Main.myPlayer, Timer);
-                }
-                */
-            }
-            else if (Timer < 90) //fade in, moving into position
+            if (Timer < 90) //fade in, moving into position
             {
                 Projectile.alpha -= WorldSavingSystem.MasochistModeReal ? 5 : 4;
                 if (Projectile.alpha < 0)
@@ -130,37 +111,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 Vector2 target = targetCenter;
                 target.X += Projectile.Center.X < target.X ? -600 : 600;
                 target.Y += Projectile.Center.Y < target.Y ? -400 : 400;
-
-                /*
-                if (Projectile.Center.X < target.X)
-                {
-                    Projectile.velocity.X += speedModifier;
-                    if (Projectile.velocity.X < 0)
-                        Projectile.velocity.X += speedModifier * 2;
-                }
-                else
-                {
-                    Projectile.velocity.X -= speedModifier;
-                    if (Projectile.velocity.X > 0)
-                        Projectile.velocity.X -= speedModifier * 2;
-                }
-                if (Projectile.Center.Y < target.Y)
-                {
-                    Projectile.velocity.Y += speedModifier;
-                    if (Projectile.velocity.Y < 0)
-                        Projectile.velocity.Y += speedModifier * 2;
-                }
-                else
-                {
-                    Projectile.velocity.Y -= speedModifier;
-                    if (Projectile.velocity.Y > 0)
-                        Projectile.velocity.Y -= speedModifier * 2;
-                }
-                if (Math.Abs(Projectile.velocity.X) > 24)
-                    Projectile.velocity.X = 24 * Math.Sign(Projectile.velocity.X);
-                if (Math.Abs(Projectile.velocity.Y) > 24)
-                    Projectile.velocity.Y = 24 * Math.Sign(Projectile.velocity.Y);
-                */
                 Projectile.velocity = Vector2.Zero;
             }
             else if (!FinalPhaseBerserkDashesComplete) //berserk dashing phase
@@ -172,8 +122,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
                 if (++FinalPhaseDashCD == 1)
                 {
-
-
                     if (!FinalPhaseDashHorizSpeedSet) //only set this on the first dash of each set
                     {
                         FinalPhaseDashHorizSpeedSet = true;
@@ -181,13 +129,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                     }
 
                     Projectile.velocity.Y = Projectile.Center.Y < targetCenter.Y ? ySpeed : -ySpeed; //alternate this every dash
-
-                    //ScytheSpawnTimer = 30;
-                    //if (WorldSavingSystem.MasochistModeReal)
-                    //    SpawnServants();
-                    //if (FargoSoulsUtil.HostCheck)
-                    //FargoSoulsUtil.XWay(8, Projectile.GetSource_FromThis(), Projectile.Center, ModContent.ProjectileType<BloodScythe>(), 1f, FargoSoulsUtil.ScaledProjectileDamage(Projectile.damage), 0);
-
                     Projectile.netUpdate = true;
                 }
                 else if (FinalPhaseDashCD > 20)
@@ -202,7 +143,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
                 if (++FinalPhaseDashStageDuration > 450 * 3 / xSpeed + 5) //proceed
                 {
-                    //ScytheSpawnTimer = 0;
                     FinalPhaseDashStageDuration = 0;
                     FinalPhaseBerserkDashesComplete = true;
                     if (!WorldSavingSystem.MasochistModeReal)
@@ -295,31 +235,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 if (Timer > threshold) //reset
                 {
                     Projectile.Kill();
-                    /*
-                    Timer = 0;
-                    FinalPhaseDashCD = 0;
-                    FinalPhaseBerserkDashesComplete = false;
-                    FinalPhaseDashHorizSpeedSet = false;
-                    if (mustRest)
-                        FinalPhaseAttackCounter = 0;
-                    Projectile.velocity = Vector2.Zero;
-                    Projectile.netUpdate = true;
-                    */
                 }
             }
-            /*
-            if (Projectile.netUpdate)
-            {
-                if (Main.netMode == NetmodeID.Server)
-                {
-                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, Projectile.whoAmI);
-                    NetSync(npc);
-                }
-                Projectile.netUpdate = false;
-            }
-            */
-
-            //Projectile.position += player.velocity.Y * Vector2.UnitY;
         }
 
         public override bool PreDraw(ref Color lightColor)

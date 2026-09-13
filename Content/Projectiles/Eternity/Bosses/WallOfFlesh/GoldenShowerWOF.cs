@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Golden Shower");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 15;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -47,24 +46,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                 Projectile.localAI[1] = 1;
                 SoundEngine.PlaySound(SoundID.Item17, Projectile.Center);
             }
-
-            /*for (int i = 0; i < 2; i++) //vanilla dusts
-            {
-                for (int j = 0; j < 2; ++j)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 170, 0.0f, 0.0f, 100, default, 0.75f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.1f;
-                    Main.dust[d].velocity += Projectile.velocity * 0.5f;
-                    Main.dust[d].position -= Projectile.velocity / 3 * j;
-                }
-                if (Main.rand.NextBool(8))
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 170, 0.0f, 0.0f, 100, default, 0.325f);
-                    Main.dust[d].velocity *= 0.25f;
-                    Main.dust[d].velocity += Projectile.velocity * 0.5f;
-                }
-            }*/
 
             if (--Projectile.ai[0] < 0)
                 Projectile.tileCollide = true;

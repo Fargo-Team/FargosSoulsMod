@@ -18,21 +18,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public const float halfRange = 500f;
         public const float halfRangeReduced = halfRange / 10f;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Dragon's Breath");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 30;
             Projectile.height = 30;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
-            //Projectile.alpha = 255;
             Projectile.penetrate = -1;
             Projectile.friendly = true;
-            //Projectile.usesLocalNPCImmunity = true;
-            //Projectile.localNPCHitCooldown = 8;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 5;
             Projectile.DamageType = DamageClass.Ranged;
@@ -89,19 +81,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             float num3 = Math.Max((Projectile.ai[0] - halfRangeReduced * 0.95f) / halfRangeReduced, 0f) * 2;
             if (num3 > num2)
                 num3 = num2;
-            //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2() * halfRange * num3, Projectile.Center + Projectile.rotation.ToRotationVector2() * halfRange * num2, 16f, new Utils.PerLinePoint(DelegateMethods.CastLight));
-            //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(10))) * halfRange * num3, Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(10))) * halfRange * num2, 16f, new Utils.PerLinePoint(DelegateMethods.CastLight));
-            //Utils.PlotTileLine(Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(-MathHelper.ToRadians(Main.rand.NextFloat(10))) * halfRange * num3, Projectile.Center + Projectile.rotation.ToRotationVector2().RotatedBy(-MathHelper.ToRadians(5)) * halfRange * num2, 16f, new Utils.PerLinePoint(DelegateMethods.CastLight));
-
-            /*if (Main.rand.NextBool(4) && Projectile.ai[0] >= 25f)
-			{
-				Vector2 vector = Projectile.Center + Projectile.rotation.ToRotationVector2() * 600f;
-				vector -= Utils.RandomVector2(Main.rand, -halfRangeReduced, halfRangeReduced);
-				Gore gore = Gore.NewGoreDirect(vector, Vector2.Zero, 61 + Main.rand.Next(3), 1f);
-				gore.velocity *= 0.6f;
-				gore.velocity += Projectile.rotation.ToRotationVector2() * 4f;
-			}*/
-            //Projectile.frameCounter++;
             Projectile.ai[0] += 1f;
             if (Projectile.ai[0] > halfRangeReduced * 1.1f)
             {

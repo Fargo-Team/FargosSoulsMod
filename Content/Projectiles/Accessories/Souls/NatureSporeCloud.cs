@@ -3,10 +3,12 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Text;
 using System;
 using System.IO;
 using Terraria;
@@ -147,6 +149,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
         }
+
+        private static WrapperShaderData<ShaderEffect.Projectiles.SporeCloudShader.Parameters> SporeCloudShader;
         public override bool PreDraw(ref Color lightColor)
         {
 
@@ -159,21 +163,22 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
-
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.SporeCloudShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            SporeCloudShader ??= ShaderEffect.Projectiles.SporeCloudShader.CreateAutoloadPass();
+            SporeCloudShader.Parameters.colorMult = 7.35f;
+            SporeCloudShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            SporeCloudShader.Parameters.radius = radius;
+            SporeCloudShader.Parameters.anchorPoint = auraPos;
+            SporeCloudShader.Parameters.screenPosition = Main.screenPosition;
+            SporeCloudShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            SporeCloudShader.Parameters.playerPosition = target.Center;
+            SporeCloudShader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SporeCloudShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            SporeCloudShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
@@ -197,23 +202,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     target.AddBuff(moltenDebuff, 20);
             }
 
-            if (player.HasEffect<CrimsonEffect>())
+            if (player.HasEffect<CrimsonEffect>() && !player.HasBuff(BuffID.PotionSickness))
             {
-                int time = player.FargoSouls().TimeSinceHurt;
-                float minTime = 60 * 4;
-                if (time > minTime)
-                {
-                    float maxBonus = 4; // at 16s
-                    float bonus = MathHelper.Clamp(time / (60 * 4), 1, maxBonus);
-                    int naturedmg = (int)(50 * bonus);
-
-                    int heal = naturedmg / 100;
-                    if (heal > 0)
-                    {
-                        player.FargoSouls().HealPlayer(heal);
-                        HealCooldown = 20;
-                    }
-                }
+                int heal = 3;
+                player.FargoSouls().HealPlayer(heal);
+                HealCooldown = 20;
             }
 
             if (player.HasEffect<RainUmbrellaEffect>())

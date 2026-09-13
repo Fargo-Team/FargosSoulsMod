@@ -1,7 +1,9 @@
 ﻿using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
@@ -13,7 +15,7 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
-            bool stunned = GoldShell || Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
+            bool stunned = Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
 
             var keys = FargowiltasSouls.ActiveSkillKeys;
             for (int i = 0; i < keys.Length; i++)
@@ -132,6 +134,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.HasEffect<FrigidGraspKeyEffect>())
             {
                 Player.IncrementCooldownTowards<FrigidGraspKeyEffect>(-1, 0);
+                if (Player.whoAmI == Main.myPlayer)
+                    CooldownBarManager.Activate("FrigidGraspCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "FrigidGrasp").Value, Color.LightBlue,
+                        () => Main.LocalPlayer.GetCooldown<FrigidGraspKeyEffect>() / (60f * 20), true, activeFunction: Main.LocalPlayer.HasEffect<FrigidGraspKeyEffect>);
             }
 
             #endregion

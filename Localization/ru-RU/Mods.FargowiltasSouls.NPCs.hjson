@@ -329,7 +329,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Одолейте 2 блуждающих души, сидящих в урнах в подземной пустыне, и сразитесь с ним в особенной комнате в пирамиде. Используйте [i:FargowiltasSouls/CursedArtifact], чтобы призвать его снова.
+		SpawnInfo: Одолейте 2 блуждающих души, сидящих в [i:FargowiltasSouls/CursedUrn] урнах в подземной пустыне, и сразитесь с ним в особенной комнате в пирамиде. Используйте [i:FargowiltasSouls/CursedArtifact], чтобы призвать его снова.
 		DespawnMessage: Скверный Саркофаг закапывается обратно в песчаные глубины...
 	}
 }
@@ -409,7 +409,7 @@ Tyrantlion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
-		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/ForbiddenScarab]песчаной бури
+		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/ForbiddenScarab]песчаной бури или при использовании [i:FargowiltasSouls/PortableAntColony]
 		DespawnMessage: Муравьиный лев-тиран закапывается обратно в песок...
 		KilledAllMessage: Муравьиный лев-тиран защитил свою колонию.
 	}
@@ -432,7 +432,7 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]метели
+		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]метели или при использовании [i:FargowiltasSouls/SlimyBranch]
 		DespawnMessage: Эскардух пропадает в тумане...
 		KilledAllMessage: Эскардух увёл всех в непроглядный туман.
 	}
@@ -447,3 +447,4 @@ Chipmunk.DisplayName: Бурундук
 SquirrelSquire.DisplayName: Белка-оруженосец
 Bungus.DisplayName: Прыгрибок
 SquirrelMage.DisplayName: Белка-маг
+// Beehive.DisplayName: Beehive

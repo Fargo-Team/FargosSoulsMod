@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Fireball");
             Main.projFrames[Projectile.type] = 4;
         }
 

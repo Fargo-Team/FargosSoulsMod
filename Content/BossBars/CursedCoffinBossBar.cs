@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.BossBars
             }
             return null;
         }
+
         public override bool? ModifyInfo(ref BigProgressBarInfo info, ref float life, ref float lifeMax, ref float shield, ref float shieldMax)
         {
             NPC npc = Main.npc[info.npcIndexToAimAt];

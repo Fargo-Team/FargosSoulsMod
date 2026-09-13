@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lightning Orb");
             Main.projFrames[Projectile.type] = 4;
         }
 

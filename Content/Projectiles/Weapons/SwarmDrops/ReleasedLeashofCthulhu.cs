@@ -42,12 +42,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Projectile.width = 66;
             Projectile.height = 74;
-            //Projectile.aiStyle = 1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.tileCollide = false;
             Projectile.penetrate = -1;
-            //AIType = ProjectileID.Bullet;
             Projectile.scale = 1.5f;
             Projectile.timeLeft = 120;
 
@@ -101,10 +99,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 //dash
                 if (++DashTimer >= 45 && DashAmount < 4)
                 {
-                    if (DashAmount < 4)
-                    {
-                        //SoundEngine.PlaySound(SoundID.ForceRoarPitched with { Volume = 0.05f, MaxInstances = 1 }, Projectile.Center);
-                    }
                     Projectile.velocity = Projectile.SafeDirectionTo(n.Center + n.velocity * 10) * 65 + Main.rand.NextVector2Circular(5, 5);
                     DashTimer = 0;
                     DashAmount += 1;
@@ -130,12 +124,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 10 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.4f, 45, true).Spawn();
                         }
                     }
-                    /*Particle p = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(45, 45), Color.DarkRed, 2f, 25);
-                    Particle p2 = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(35, 35), Color.DarkRed, 2f, 25);
-                    Particle p3 = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 2f, 25);
-                    p.Spawn();
-                    p2.Spawn();
-                    p3.Spawn();*/
                     Projectile.Kill();
                 }
             }
@@ -153,26 +141,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                 }
             }
-            /*Particle p = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(45, 45)) * 0.4f, Color.DarkRed, 2f, 25);
-            Particle p2 = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(35, 35)) * 0.4f, Color.DarkRed, 1.75f, 25);
-            Particle p3 = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(25, 25)) * 0.4f, Color.DarkRed, 1.5f, 25);
-            p.Spawn();
-            p2.Spawn();
-            p3.Spawn();*/
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            /*for (int num468 = 0; num468 < 20; num468++)
-            {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Silver, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 1.5f);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Silver, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, .75f);
-                Main.dust[num469].velocity *= 2f;
-            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -194,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 {
                     Color color27 = color26 * 0.4f;
                     color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                    Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2 - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
+                    Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2 - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
                 }
             }
             return true;

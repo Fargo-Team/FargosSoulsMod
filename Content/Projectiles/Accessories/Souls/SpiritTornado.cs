@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     {
         private Vector2 mousePos;
         private int syncTimer;
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ForbiddenTornado");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ForbiddenTornado.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -59,22 +59,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             Projectile.damage = (int)(SpiritTornadoEffect.BaseDamage(player) * Projectile.scale);
-
-            /*
-            if (Timer % 13 == 0)
-            {
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    Vector2 vel = Vector2.UnitX * (Main.rand.NextBool() ? 1 : -1);
-                    vel *= Main.rand.NextFloat(5f, 8f);
-                    vel = vel.RotatedByRandom(MathF.PI * 0.23f);
-
-                    NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1500, true, true));
-                    if (target != null)
-                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.InheritSource(Projectile), Projectile.Center + Vector2.UnitY * Main.rand.Next(-50, 50), vel, ProjectileID.SpectreWrath, Projectile.damage, 0, player.whoAmI, target.whoAmI);
-                }
-            }
-            */
 
             float num1123 = 900f;
             if (Projectile.soundDelay == 0)
@@ -137,11 +121,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Vector2 vector145 = Vector2.Lerp(value72, value73, 0.5f);
             Vector2 value74 = new(0f, value73.Y - value72.Y);
             value74.X = value74.Y * 0.2f;
-            /*
-            Projectile.width = (int)(value74.X * 0.65f);
-            Projectile.height = (int)value74.Y;
-            Projectile.Center = vector145;
-            */
             if (Projectile.owner == Main.myPlayer)
             {
                 bool flag75 = false;
@@ -232,7 +211,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 Projectile.position = Projectile.Center;
                 Projectile.scale += 1f / 8;
-                //Projectile.width = Projectile.height = (int)(10 * Projectile.scale);
                 Projectile.Center = Projectile.position;
             }
             else

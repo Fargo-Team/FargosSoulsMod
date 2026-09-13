@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinHand : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinHand.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;

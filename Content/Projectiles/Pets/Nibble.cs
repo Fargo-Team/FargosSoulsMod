@@ -68,13 +68,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 if (!Collision.SolidCollision(Projectile.position + Projectile.velocity.X * Vector2.UnitX, Projectile.width, Projectile.height))
                     Projectile.position.X += Projectile.velocity.X;
 
-                //high jump
-                //if (Projectile.velocity.Y < 0) Projectile.position.Y += Projectile.velocity.Y;
-
-                //animation
-                //bool relativelyStillVertically = Projectile.velocity.Y >= 0 && Projectile.velocity.Y <= 0.8f;
-                //if (relativelyStillVertically)
-                //{
                 if (Math.Abs(Projectile.velocity.X) < 0.1f)
                 {
                     realFrameCounter = 0;
@@ -93,11 +86,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                             realFrame = 0;
                     }
                 }
-                //}
-                //else
-                //{
-                //    realFrame = 1;
-                //}
 
                 Projectile.ai[2] = 0;
             }
@@ -113,16 +101,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                     Projectile.rotation = Projectile.velocity.ToRotation();
                     if (Projectile.spriteDirection > 0)
                         Projectile.rotation += MathHelper.Pi;
-
-                    /*for (int i = 0; i < 2; i++)
-                    {
-                        Vector2 dustPos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * (8f + 4f * Main.rand.NextFloat(Projectile.velocity.Length()));
-                        int index = Dust.NewDust(dustPos, 0, 0,
-                          DustID.Torch, Projectile.velocity.X, Projectile.velocity.Y, 100, new Color(), 1.5f);
-                        Main.dust[index].noGravity = true;
-                        //Main.dust[index].velocity = Main.dust[index].velocity * 0.3f;
-                        Main.dust[index].velocity = Main.dust[index].velocity - Projectile.velocity * 0.1f;
-                    }*/
                 }
 
                 if (++realFrameCounter > 3)
@@ -134,8 +112,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 if (realFrame < firstFlyFrame || realFrame >= Main.projFrames[Projectile.type])
                     realFrame = firstFlyFrame;
             }
-
-            //Projectile.spriteDirection = Math.Sign(Projectile.velocity.X == 0 ? player.Center.X - Projectile.Center.X : Projectile.velocity.X);
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -162,26 +138,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Vector2 drawoffset = 3.4f * Vector2.UnitY;
             if (shivering)
                 drawoffset.X += Main.rand.NextFloat(-1f, 1f);
-
-            //Color color26 = Color.Cyan * Projectile.Opacity * 0.5f;
-            //color26.A = 20;
-
-            //float scale = Projectile.scale * ((Main.mouseTextColor / 200f - 0.35f) * 0.25f + 0.9f);
-            //for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.25f)
-            //{
-            //    Color color27 = color26 * 0.3f;
-            //    float fade = (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-            //    color27 *= fade * fade;
-            //    int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
-            //    if (max0 < 0)
-            //        continue;
-            //    float num165 = Projectile.oldRot[max0];
-            //    Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
-            //    center += Projectile.Size / 2;
-            //    Main.EntitySpriteDraw(texture2D13, center + drawoffset - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
-            //}
-
-            //Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawoffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, scale, effects, 0);
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawoffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;

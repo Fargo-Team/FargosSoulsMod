@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -32,7 +33,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.damage = 17;
 
             NPC.width = 22;
-            NPC.height = 34;
+            NPC.height = 30;
 
             NPC.value = Item.buyPrice(copper: 50);
             //NPC.aiStyle = NPCAIStyleID.Fighter;
@@ -47,13 +48,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
             //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            SpawnModBiomes = [ModContent.GetInstance<SquirrelWorkshopBiome>().Type]; 
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
                 new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SquirrelMage")
             });
             base.SetBestiary(database, bestiaryEntry);
@@ -75,7 +76,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
             int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
             if (walls.Contains(playerWall) || walls.Contains(spawnWall))
-                rate = 0.1f;
+                rate = 0.2f;
             return rate;
         }
         public override void DrawBehind(int index)
@@ -171,12 +172,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                 var origin = pos;
                                 pos += Main.rand.NextVector2Unit() * Main.rand.Next(200, 800);
                                 pos.X += Math.Sign(pos.X - origin.X) * 80;
-
+                                bool done = false;
                                 if (Collision.CanHitLine(pos, 0, 0, origin, 0, 0))
                                 {
-                                    NPC.Bottom = FargoSoulsUtil.FindGround(pos, true);
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(origin).NonZeroSign();
-                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                                    for (int j = 0; j < 100; j++)
+                                    {
+                                        NPC.Bottom = FargoSoulsUtil.FindGround(pos, true) - Vector2.UnitY * 8;
+                                        NPC.position += Main.rand.NextVector2Circular(16, 16);
+
+                                        if (i < 50 && !SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[NPC.Top.ToTileCoordinates()].WallType))
+                                            continue;
+
+                                        NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(origin).NonZeroSign();
+                                        if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                                        {
+                                            done = true;
+                                            break;
+                                        }
+                                    }
+                                    if (done)
                                         break;
                                 }
                             }

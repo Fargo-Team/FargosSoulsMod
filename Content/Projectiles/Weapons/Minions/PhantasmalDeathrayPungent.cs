@@ -16,14 +16,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class PhantasmalDeathrayPungent : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayWOF");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
         public PhantasmalDeathrayPungent() : base(120) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Divine Deathray");
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 
@@ -34,8 +32,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Generic;
-            //Projectile.Opacity = FargoClientConfig.Instance.TransparentFriendlyProjectiles;
-
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 6;
         }
@@ -48,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[0], ModContent.ProjectileType<PungentEyeballMinion>());
+            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[0], ModContent.ProjectileType<LithosphericLanternMinion>());
             if (byIdentity != -1)
             {
                 Projectile.Center = Main.projectile[byIdentity].Center + Vector2.UnitX.RotatedBy(Main.projectile[byIdentity].rotation) * 10f;
@@ -128,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.hide)
                 behindProjectiles.Add(index);
         }
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 1f /* FargoClientConfig.Instance.TransparentFriendlyProjectiles*/;
+        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 1f;
 
         public static Color ColorFunction(float _)
         {

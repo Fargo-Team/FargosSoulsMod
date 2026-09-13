@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Nebula Blaze");
             Main.projFrames[Projectile.type] = 4;
         }
 

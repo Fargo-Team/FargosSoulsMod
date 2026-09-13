@@ -8,6 +8,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
     public class SquirrelWorkshopUnsafeWalls : ModSystem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static HashSet<int> Types = [ModContent.WallType<PlanksPanelWallUnsafe>(), ModContent.WallType<LivingWoodWallUnsafe>(), ModContent.WallType<PlanksWallTileUnsafe>()];
         public static Dictionary<int, int> WallConversion = [];
 
@@ -20,7 +21,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
     }
     public class PlanksPanelWallUnsafe : ModWall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", "PlanksPanelWall");
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelWall.KEY;
         public override void SetStaticDefaults()
         {
             Main.wallHouse[Type] = false;
@@ -34,7 +36,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
     }
     public class LivingWoodWallUnsafe : ModWall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", "LivingWoodWall");
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.LivingWoodWall.KEY;
         public override void SetStaticDefaults()
         {
             Main.wallHouse[Type] = false;
@@ -49,7 +52,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
     public class PlanksWallTileUnsafe : ModWall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", "PlanksWallTile");
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksWallTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.wallHouse[Type] = false;

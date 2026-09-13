@@ -16,6 +16,7 @@ using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -92,10 +93,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 RustedOxygenTank.PassiveEffect(Player);
             }
-
-            if (GoldShell)
-                GoldUpdate();
-            else Player.IncrementCooldownTowards<GoldKeyEffect>(-1, 0);
 
             //horizontal dash
             if (MonkDashing > 0)
@@ -193,19 +190,34 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
                     Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
             }
+
+            UpdateStrongestDamageClass();
+        }
+
+        public void UpdateStrongestDamageClass()
+        {
+            float Base = 100f;
+            DamageClass damageClass = DamageClass.Generic;
+
+            if (Player.GetTotalDamage(DamageClass.Melee).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Melee;
+
+            if (Player.GetTotalDamage(DamageClass.Ranged).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Ranged;
+
+            if (Player.GetTotalDamage(DamageClass.Magic).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Magic;
+
+            if (Player.GetTotalDamage(DamageClass.Summon).ApplyTo(Base) > Player.GetTotalDamage(damageClass).ApplyTo(Base))
+                damageClass = DamageClass.Summon;
+
+            // TODO do we want to check the vanilla subclasses?
+
+            StrongestClass = damageClass;
         }
 
         public override void PostUpdateBuffs()
         {
-            if (Berserked && !Player.CCed)
-            {
-                if (Player.HeldItem != null && Player.HeldItem.IsWeapon() && Player.HeldItem.type != ModContent.ItemType<BoomShuriken>())
-                {
-                    Player.controlUseItem = true;
-                    Player.releaseUseItem = true;
-                }
-
-            }
             if (LowGround)
             {
                 Player.gravControl = false;
@@ -297,6 +309,29 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.runSlowdown += 0.2f;
             }
 
+            if (TempHealthToGrant > 0)
+            {
+                TempHealth += TempHealthToGrant;
+                Player.statLifeMax2 += TempHealth;
+
+                Player.statLife += TempHealthToGrant;
+
+                if (Player.statLife > Player.statLifeMax2)
+                    Player.statLife = Player.statLifeMax2;
+
+                TempHealthToGrant = 0;
+            }
+            else
+            {
+                if (Player.miscCounter % 10 == 0 && TempHealth > 0)
+                {
+                    TempHealth -= 1;
+                }
+                if (TempHealth < 0 || !Player.HasEffect<HallowOverheal>())
+                    TempHealth = 0;
+                Player.statLifeMax2 += TempHealth;
+            }
+
             if (Player.HasBuff<GladiatorBuff>())
             {
                 float stats = 0.08f;
@@ -341,15 +376,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
             }*/
 
-            if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
+            if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>() && !Player.HasEffect<InstallLightningEffect>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());
 
             if (Player.HasBuff<BerserkerInstallBuff>() && !Player.HasEffect<AgitatingLensInstall>() && !Player.HasEffect<SupremeDashEffect>())
             {
                 Player.ClearBuff(ModContent.BuffType<BerserkerInstallBuff>());
-                int stunDuration = 120; //2sec
                 Player.AddBuff(ModContent.BuffType<BerserkerInstallCDBuff>(), 60 * 10);
-                Player.AddBuff(ModContent.BuffType<StunnedBuff>(), stunDuration);
             }
 
             if (BetsysHeartItem != null || QueenStingerItem != null || Player.HasEffect<SupremeDashEffect>())
@@ -417,6 +450,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             DashManager.AddDashes(Player);
             DashManager.ManageDashes(Player);
+            PatreonPlayer.Xolr_CheckBaseDash(Player);
 
             if (LihzahrdTreasureBoxItem != null)
                 TryFastfallUpdate();
@@ -440,11 +474,25 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * Main.rand.NextFloatDirection() / 2);
                     Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
                     float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                    Color c = Color.Lerp(Color.DarkRed, Color.White, 0.25f) * lightLevel;
+                    Color c = Color.Lerp(Color.Black, Color.White, 0.25f) * lightLevel;
                     Particle p = new SparkParticle(pos + vel, vel, c, 0.4f, Main.rand.Next(30, 61), false);
                     p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.velocity.X.NonZeroSign();
                     p.Spawn();
                 }
+
+                /*
+                if (SupremeDeathbringerFairy)
+                {
+                    DashSpinRotation += 0.6f * Math.Sign(Player.velocity.X == 0 ? Player.direction : Player.velocity.X);
+                    Player.fullRotation = DashSpinRotation;
+                    Player.fullRotationOrigin = Player.Center - Player.position;
+                }
+                */
+            }
+            else if (DashSpinRotation != 0)
+            {
+                Player.fullRotation = 0f;
+                DashSpinRotation = 0f;
             }
             if (Player.FargoSouls().Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();
@@ -542,9 +590,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.lifeRegen < 0)
             {
                 LeadEffect.ProcessLeadEffectLifeRegen(Player);
-
-                if (GoldShell)
-                    Player.lifeRegen = 0;
             }
 
             //placed here so it runs after our modded dots
@@ -771,15 +816,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance -= 0.15f;
             }
 
-            if (Player.IncrementCooldownTowards<HallowEffect>(-1, 0))
-            {
-                const int healDelay = 60;
-                if (Player.HasEffect<HallowEffect>() && Player.GetCooldown<HallowEffect>() % healDelay == 0)
-                {
-                    int heal = (int)Math.Round(HallowHealTotal / 10);
-                    Player.Heal(heal);
-                }
-            }
             if (++frameCounter >= 60)
                 frameCounter = 0;
 

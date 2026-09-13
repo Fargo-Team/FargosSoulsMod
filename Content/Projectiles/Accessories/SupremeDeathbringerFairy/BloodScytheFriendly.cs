@@ -8,10 +8,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy
 {
-    public class BloodScytheFriendly : ModProjectile//, IPixelatedPrimitiveRenderer
+    public class BloodScytheFriendly : ModProjectile
     {
         public ref float randomize => ref Projectile.ai[1];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodScytheVanilla1");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu.BloodScytheVanilla1.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 1;

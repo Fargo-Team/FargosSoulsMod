@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
     public class Lightslinger : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.Lightslinger.KEY;
         const int ReqShots = 40;
         int ShotType = ModContent.ProjectileType<LightslingerShot>();
 
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class LightslingerShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
@@ -244,7 +244,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class LightslingerBomb : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "PixieNuke");
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieNuke.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;

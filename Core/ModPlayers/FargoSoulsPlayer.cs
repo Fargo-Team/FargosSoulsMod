@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
@@ -82,24 +83,22 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MushroomBounceCD;
 
         public bool RustRifleReloading = false;
-        public float RustRifleReloadZonePos = 0;
-        public float RustRifleTimer = 0;
+        public float RustRifleReloadZonePos;
+        public float RustRifleTimer;
 
         public int ArmorTailFrameCounter;
         public int ArmorTailFrame;
-
-        public int SquirrelRunTimer;
-        public int SquirrelJumpTimer;
         public bool BrambleArmor;
         public int BrambleCooldown;
-        public int OldRunDirection;
 
         public bool AdeptArmor;
 
         public int LeashHit;
 
-        public int EgyptianFlailCD = 0;
+        public int EgyptianFlailCD;
         public int SKSCancelTimer;
+        public int CaptainCannonballCounter;
+        public float CanonAnimationTimer;
 
         public int The22Incident;
         public bool DevianttIntroduction = false;
@@ -110,11 +109,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int BandageFrame;
         public bool Grappled = false;
 
-        public float LockedMana = 0;
+        public float LockedMana;
 
         public bool shouldShoot;
         public int useDirection = -1;
-        public float useRotation = 0;
+        public float useRotation;
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
@@ -133,15 +132,14 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Toggler_ExtraAttacksDisabled = false;
         public bool Toggler_MinionsDisabled = false;
         public bool Toggler_ExtraJumpsDisabled = false;
-        public int ToggleRebuildCooldown = 0;
-        public int EmodeToggleCooldown = 0;
+        public int ToggleRebuildCooldown;
+        public int EmodeToggleCooldown;
         public TogglerSettingState Toggler_HoveredState = TogglerSettingState.None;
         public bool Toggler_HoverBuffer = false;
 
         public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
         public bool ImmuneToDamage =>
             BetsyDashing ||
-            GoldShell ||
             Player.GetCooldown<SpectreEffect>() > 0;
 
         public bool IsStillHoldingInSameDirectionAsMovement
@@ -172,6 +170,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MouseSyncTimer;
 
         public bool SummonCrits;
+
+        public DamageClass StrongestClass = DamageClass.Generic;
+        // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
 
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
@@ -331,8 +332,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             ZephyrusBootEffects = false;
             AeolusBootEffects = false;
 
-            //            Wood = false;
-
             WingTimeModifier = 1f;
 
             if (Player.Alive())
@@ -345,12 +344,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             BrambleArmor = false;
             AdeptArmor = false;
             GaiaSet = false;
-            /*if (!Player.HasBuff<RunicRitualBuff>())
-            {
-                RunicRitualManaGoal = 0;
-                RunicRitualManaStored = 0;
-                RunicRitualTime = 0;
-            }*/
 
             SquirrelMinion = false;
             SoulMinion = false;
@@ -378,14 +371,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             BabyEarth = false;
             BabyBaron = false;
 
-            //            #region enchantments 
             PetsActive = true;
-            //CrimsonRegen = false;
             LifeForceActive = false;
             CosmosForce = false;
             FirstStrike = false;
             ShellHide = false;
-            GoldShell = false;
             LavaWet = false;
 
             WoodEnchantDiscount = false;
@@ -406,9 +396,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
-
-            //            #endregion
-
             MiningImmunity = false;
 
             //souls
@@ -458,7 +445,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             FusedLensCursed = false;
             FusedLensIchor = false;
             TwinsInstall = false;
-            DubiousCircuitry = false;
+            if (!DubiousCircuitryBuffer)
+                DubiousCircuitry = false;
+            DubiousCircuitryBuffer = false;
             Supercharged = false;
             Probes = false;
             PlanterasChild = false;
@@ -622,6 +611,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             GelatinMinions = new(0);
+
+            if (CanonAnimationTimer > 0 && (Player.itemTime == 0 || Player.HeldItem.type != ModContent.ItemType<PirateCanon>()))
+            {
+                CanonAnimationTimer--;
+            }
         }
         public override void OnRespawn()
         {
@@ -653,17 +647,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             if (SandsofTime && !FargoUtils.AnyBossAlive() && Player.respawnTimer > 10)
-                Player.respawnTimer -= Eternity ? 6 : 1;
-
-            //maso disables respawning during mp boss
-            /*if (WorldSavingSystem.MasochistModeReal && FargoUtils.AnyBossAlive())
-            {
-                if (Player.respawnTimer < 10)
-                    Player.respawnTimer = 10;
-
-                if (Main.netMode == NetmodeID.MultiplayerClient && Main.npc[FargoSoulsGlobalNPC.boss].HasValidTarget && Main.npc[FargoSoulsGlobalNPC.boss].HasPlayerTarget)
-                    Player.Center = Main.player[Main.npc[FargoSoulsGlobalNPC.boss].target].Center;
-            }*/
+                Player.respawnTimer--;
 
             PalladiumDisable = 5;
 
@@ -674,9 +658,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             AnabasisCellRevived = false;
 
             EridanusTimer = 0;
-            RunicRitualManaGoal = 0;
-            RunicRitualManaStored = 0;
-            RunicRitualTime = 0;
 
             //debuffs
             unstableCD = 0;
@@ -766,11 +747,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     AttackSpeed += .1f;
                 }
-
-                //if (MagicSoul && item.CountsAsClass(DamageClass.Magic))
-                //{
-                //    AttackSpeed += .2f;
-                //}
 
                 if (Player.HasEffect<MythrilEffect>())
                 {
@@ -1108,14 +1084,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //fullBright = true;
             }
 
-            if (GoldShell && Main.rand.NextBool(30) && drawInfo.shadow == 0f)
-            {
-                int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.TintableDustLighted, 0f, 0f, 254, Color.White, 0.5f);
-                Main.dust[d].velocity *= 0.1f;
-                Main.dust[d].velocity.Y -= 0.2f;
-                drawInfo.DustCache.Add(d);
-            }
-
             if (LavaWet)
             {
                 if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
@@ -1262,13 +1230,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Main.NewText(text, Color.Yellow);
                     Player.AddBuff(ModContent.BuffType<AbomRebirthBuff>(), 900);
                     retVal = false;
-                    /*
-                    for (int i = 0; i < 24; i++)
-                    {
-                        Projectile.NewProjectile(Player.GetSource_Accessory(AnabasisCellItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
-                            ModContent.ProjectileType<StyxArmorScythe2>(), 0, 10f, Main.myPlayer, -60 - Main.rand.Next(60), -1);
-                    }
-                    */
                 }
             }
 
@@ -1298,19 +1259,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                     damageSource = DeathByLocalization("DivineWrath");
             }
 
-            /*if (MutantPresence)
-            {
-                damageSource = PlayerDeathReason.ByCustomReason(Player.name + " was penetrated.");
-            }*/
-
             if (StatLifePrevious > 0 && Player.statLife > StatLifePrevious)
                 StatLifePrevious = Player.statLife;
 
             if (!retVal)
             {
-                //if (!Main.dedServ)
-                //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/Revive"), Player.Center);
-
                 if (Player.whoAmI == Main.myPlayer && MutantSetBonusItem != null)
                     Projectile.NewProjectile(Player.GetSource_Accessory(MutantSetBonusItem), Player.Center, -Vector2.UnitY, ModContent.ProjectileType<GiantDeathray>(), (int)(7000 * Player.ActualClassDamage(DamageClass.Magic)), 10f, Player.whoAmI);
             }
@@ -1512,61 +1465,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = volume }, center);
         }
 
-        //        public override void CatchFish(Item fishingRod, Item bait, int power, int liquidType, int poolSize, int worldLayer, int questFish, ref int caughtType, ref bool junk)
-        //        {
-        //            if (bait.type == ModContent.ItemType<TruffleWormEX>())
-        //            {
-        //                caughtType = 0;
-        //                bool spawned = false;
-        //                for (int i = 0; i < 1000; i++)
-        //                {
-        //                    if (Main.projectile[i].active && Main.projectile[i].bobber
-        //                        && Main.projectile[i].owner == Player.whoAmI && Player.whoAmI == Main.myPlayer)
-        //                    {
-        //                        Main.projectile[i].ai[0] = 2f; //cut fishing lines
-        //                        Main.projectile[i].netUpdate = true;
 
-        //                        if (!spawned && Main.projectile[i].wet && WorldSavingSystem.EternityMode && !NPC.AnyNPCs(NPCID.DukeFishron)) //should spawn boss
-        //                        {
-        //                            spawned = true;
-        //                            if (Main.netMode == NetmodeID.SinglePlayer) //singlePlayer
-        //                            {
-        //                                EModeGlobalNPC.spawnFishronEX = true;
-        //                                NPC.NewNPC((int)Main.projectile[i].Center.X, (int)Main.projectile[i].Center.Y + 100,
-        //                                    NPCID.DukeFishron, 0, 0f, 0f, 0f, 0f, Player.whoAmI);
-        //                                EModeGlobalNPC.spawnFishronEX = false;
-        //                                Main.NewText("Duke Fishron EX has awoken!", 50, 100, 255);
-        //                            }
-        //                            else if (Main.netMode == NetmodeID.MultiPlayerClient) //MP, broadcast(?) packet from spawning Player's client
-        //                            {
-        //                                var netMessage = mod.GetPacket();
-        //                                netMessage.Write((byte)FargowiltasSouls.PacketID.SpawnFishronEX);
-        //                                netMessage.Write((byte)Player.whoAmI);
-        //                                netMessage.Write((int)Main.projectile[i].Center.X);
-        //                                netMessage.Write((int)Main.projectile[i].Center.Y + 100);
-        //                                netMessage.Send();
-        //                            }
-        //                            else if (Main.netMode == NetmodeID.Server)
-        //                            {
-        //                                ChatHelper.BroadcastChatMessage(Terraria.Localization.NetworkText.FromLiteral("???????"), Color.White);
-        //                            }
-        //                        }
-        //                    }
-        //                }
-        //                if (spawned)
-        //                {
-        //                    bait.stack--;
-        //                    if (bait.stack <= 0)
-        //                        bait.SetDefaults(0);
-        //                }
-        //            }
-        //        }
-
-
-        public int frameCounter = 0;
+        public int frameCounter;
         public int frameSnow = 1;
-        public int frameMutantAura = 0;
-        //public int frameMutantLightning = 0;
+        public int frameMutantAura;
 
         public override void HideDrawLayers(PlayerDrawSet drawInfo)
         {
@@ -1574,8 +1476,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
-                    if (!GoldShell || (layer.FullName != "FargowiltasSouls/GoldShellDrawLayer" && Player.GetCooldown<GoldKeyEffect>() > 30))
-                        layer.Hide();
+                    if (layer == PlayerDrawLayers.MountBack || layer == PlayerDrawLayers.MountFront)
+                        continue;
+                    layer.Hide();
                 }
             }
             else if (SpecialDash)
@@ -1598,31 +1501,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-
-            /*if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
-            {
-                foreach (var layer in PlayerDrawLayerLoader.Layers)
-                {
-                    if (layer == Terraria.DataStructures.PlayerDrawLayers.Wings)
-                    {
-                        //layer.Hide();
-                    }
-                }
-            }*/
-
-            //if (SquirrelMount)
-            //{
-            //    foreach (PlayerDrawLayer layer in PlayerDrawLayerLoader.Layers)
-            //    {
-            //        layer.
-
-
-            //        if (layer != PlayerLayer.MountBack && PlayerLayer != PlayerLayer.MountFront && PlayerLayer != PlayerLayer.MiscEffectsFront && PlayerLayer != PlayerLayer.MiscEffectsBack)
-            //        {
-            //            PlayerLayer.visible = false;
-            //        }
-            //    }
-            //}
             if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
             {
                 PlayerDrawLayers.HeldItem.Hide();
@@ -1632,20 +1510,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int GetHealMultiplier(int heal)
         {
             float multiplier = 1f;
-            bool squire = SquireEnchantItem != null;
-            bool valhalla = ValhallaEnchantActive;
-            if ((squire || valhalla))
-            {
-                bool forceEffect = SquireEnchantItem != null && SquireEnchantItem.ModItem is BaseEnchant && (ForceEffect<SquireEnchant>() || ForceEffect<ValhallaKnightEnchant>());
-                if (Eternity)
-                    multiplier = 5f;
-                else if (forceEffect && valhalla)
-                    multiplier = 1.25f;
-                else if (valhalla || (forceEffect && squire))
-                    multiplier = 1.15f;
-                else if (squire)
-                    multiplier = 1.10f;
-            }
+
+            if (Player.HasEffect<HallowHealMultiplier>())
+                multiplier *= HallowHealMultiplier.HealMultiplier(Player);
 
             if (MutantPresence)
                 multiplier *= 0.8f;
@@ -1662,18 +1529,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     healValue = 50;
 
             PatreonPlayer.Lumina_GetHealValue(Player, ref healValue);
-
-            if (Player.HasEffect<HallowEffect>())
-            {
-
-                if (FargowiltasSouls.DrawingTooltips)
-                {
-                    float mult = Player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
-                    healValue = (int)(healValue * mult);
-                }
-                else
-                    healValue = 0;
-            }
         }
 
         public override void GetHealMana(Item item, bool quickHeal, ref int healValue)

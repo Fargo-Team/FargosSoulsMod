@@ -45,9 +45,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.lifeMax *= 1;
         }
 
-        //public override bool CanHitNPC(NPC target) => false;
-
-        //public override bool CanHitPlayer(Player target, ref int cooldownSlot) => false;
         public override bool? CanFallThroughPlatforms()
         {
             if (!NPC.HasPlayerTarget)
@@ -124,34 +121,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             }
         }
-
-        /*
-        public override bool CheckDead()
-        {
-            if (NPC.DeathSound != null)
-                SoundEngine.PlaySound(NPC.DeathSound.Value, NPC.Center);
-            NPC.active = false;
-
-            return false;
-        }
-
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            if (NPC.life <= 0)
-            {
-                for (int i = 0; i < 20; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.PinkTorch);
-                    Main.dust[d].velocity *= 3f;
-                    Main.dust[d].scale += 0.75f;
-                }
-
-                //for (int i = 0; i < 2 ; i++)
-                //    if (!Main.dedServ)
-                //            Gore.NewGore(NPC.position + new Vector2(Main.rand.Next(NPC.width), Main.rand.Next(NPC.height)), NPC.velocity / 2, 1260, NPC.scale);
-            }
-        }
-        */
 
         public override void FindFrame(int frameHeight)
         {

@@ -167,13 +167,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.ai[2]++;
                     result = false;
                 }
-                /*
-                if (npc.ai[2] == 800 - 90)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<TargetingReticle>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
-                }
-                */
                 if (npc.ai[2] < 800 - 5)
                 {
                     ReticleTarget = npc.target;
@@ -205,13 +198,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 noArms = true;
             }
 
-            if (Phase > 1)
-            {
-                var metaball = ModContent.GetInstance<SkeletronMetaball>();
-                Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
-                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
-            }
-
             if (!noArms || Phase == 3) // phase 1 and 3
             {
                 return ArmsPhaseAI();
@@ -220,6 +206,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.ai[1] == 1f || npc.ai[1] == 2f) //spinning or DG mode
             {
+                Skipped = false;
                 //only runs once per spin
                 if (ReticleTarget > -1 && ReticleTarget < Main.maxPlayers)
                 {
@@ -251,7 +238,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     float dashStart = 55;
                     float dashWindup = 30;
                     float dashTime = 35;
-                    float dashEndlag = 10;
+                    float dashEndlag = 60;
 
                     float totalDashTime = dashStart + dashWindup + dashTime + dashEndlag;
 
@@ -287,7 +274,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         float timer2 = timer - (dashStart + dashWindup + dashTime);
                         float lerp = MathHelper.Clamp(timer2 / dashEndlag, 0, 1);
-                        VelocityOverride = Vector2.Lerp(VelocityOverride, npc.DirectionTo(Target.Center) * 6.5f, 0.06f);
+                        VelocityOverride = Vector2.Lerp(VelocityOverride, npc.DirectionTo(Target.Center) * 6.5f, 0.067f);
                         if (lerp >= 1)
                             VelocityOverride = Vector2.Zero;
                     }
@@ -302,13 +289,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
 
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            SprayHomingBabies(npc);
-
-                            //if (WorldSavingSystem.MasochistModeReal && !NPC.AnyNPCs(NPCID.SkeletronHand) && !FirstCycle) //skip the first cycle so you never get fucked by Double Cross Guardian Attack
-                            //    DungeonGuardianAttack(npc);
-                        }
+                        SprayHomingBabies(npc);
                     }
 
                     FirstCycle = false;
@@ -323,7 +304,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.TargetClosest(false);
 
                     //prevent skeletron from firing his stupid tick 1 no telegraph skull right after finishing spin
-                    //if (!WorldSavingSystem.MasochistModeReal)
                     npc.ai[2] = 1;
 
                     // flip attack
@@ -340,11 +320,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (SpawnGrace <= 0) //phase 2 (spawn grace check prevents spawning first frame)
                 {
+                    if (BabyGuardianTimer < 60 && Skipped)
+                    {
+                        var metaball = ModContent.GetInstance<SkeletronMetaball>();
+                        Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
+                        metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
+                    }
                     if (--BabyGuardianTimer < 0)
                     {
                         BabyGuardianTimer = BabyGuardianTimerRefresh(npc);
                         if (!WorldSavingSystem.MasochistModeReal)
                             BabyGuardianTimer += 60;
+
+                        BabyGuardianTimer += 40;
 
                         if (!Skipped)
                         {
@@ -355,6 +343,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
 
                             BigHeartFan(npc);
+
+
                         }
                     }
                 }
@@ -375,7 +365,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (Main.IsItDay())
                 {
-                    //npc.Transform(NPCID.DungeonGuardian);
                     DGDaytime = true;
                 }
                 
@@ -447,18 +436,29 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (!npc.HasPlayerTarget)
                 return;
-            const int max = 18;
-            float modifier = lerper;
-            modifier *= 4f / 3f; //scaling maxes at 25% life
-            if (modifier > 1f) //cap it, or force it to cap in maso
-                modifier = 1f;
-            int actualNumberToSpawn = (int)(max * modifier);
-            for (int i = 0; i < actualNumberToSpawn; i++)
+
+            if (FargoSoulsUtil.HostCheck)
             {
-                float speed = Main.rand.NextFloat(3f, 9f);
-                Vector2 velocity = speed * npc.DirectionFrom(Main.player[npc.target].Center).RotatedBy(Math.PI * (Main.rand.NextDouble() - 0.5));
-                float ai1 = speed / (60f + Main.rand.NextFloat(actualNumberToSpawn * 2));
-                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, velocity, ModContent.ProjectileType<SkeletronGuardian>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer, 0f, ai1, ai2: npc.target);
+                const int max = 18;
+                float modifier = lerper;
+                modifier *= 4f / 3f; //scaling maxes at 25% life
+                if (modifier > 1f) //cap it, or force it to cap in maso
+                    modifier = 1f;
+                int actualNumberToSpawn = (int)(max * modifier);
+                for (int i = 0; i < actualNumberToSpawn; i++)
+                {
+                    float speed = Main.rand.NextFloat(3f, 9f);
+                    Vector2 velocity = speed * npc.DirectionFrom(Main.player[npc.target].Center).RotatedBy(Math.PI * (Main.rand.NextDouble() - 0.5));
+                    float ai1 = speed / (60f + Main.rand.NextFloat(actualNumberToSpawn * 2));
+                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, velocity, ModContent.ProjectileType<SkeletronGuardian>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer, 0f, ai1, ai2: npc.target);
+                }
+            }
+
+            for (int i = 0; i < 30; i++)
+            {
+                var metaball = ModContent.GetInstance<SkeletronMetaball>();
+                Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
+                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
             }
         }
 
@@ -494,11 +494,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            if (FargoSoulsUtil.HostCheck) //one more shot straight behind skeletron
+            for (int i = 0; i < 30; i++)
             {
-                float velModifier = 10f;
-                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, velModifier * npc.DirectionFrom(Main.player[npc.target].Center),
-                    ModContent.ProjectileType<SkeletronGuardian2>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer);
+                var metaball = ModContent.GetInstance<SkeletronMetaball>();
+                Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
+                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
             }
         }
 
@@ -627,8 +627,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
 
@@ -761,8 +759,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (Phase == 3 && P1Timer == hoverTime / 2)
                 {
                     SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
-                    if (FargoSoulsUtil.HostCheck)
-                        SprayHomingBabies(NPC);
+                    SprayHomingBabies(NPC);
                 }
                 var idealPos = Target.Center + Target.DirectionTo(NPC.Center) * 400; // tweak number
                 float speed = 1f;
@@ -783,6 +780,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             // hover to player's side
             // arms individually wind up big side punches which release projs
             var totalTime = 60 * 6 + 50;
+            if (Phase == 3)
+                totalTime += 60;
             P1Timer++;
 
             if (Phase == 3 && P1Timer % 240 == 180)
@@ -798,10 +797,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             newVel.Y += Math.Sign(yDiff) * 0.3f;
             newVel.Y = MathHelper.Clamp(newVel.Y, -5, 5);
             NPC.velocity = Vector2.Lerp(NPC.velocity, newVel, 0.5f);
-            /*
-            float speed = 0.4f;
-            Movement(idealPos, maxSpeed: 30, speedMultiplier: speed);
-            */
             if (P1Timer >= totalTime)
             {
                 P1Reset();
@@ -814,6 +809,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             // hover over player then slam down
             float prepTime = 120;
+            if (Phase == 3)
+                prepTime += 22;
             float waitTime = 40;
             float endlagTime = 100;
 
@@ -824,8 +821,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (Phase == 3 && P1Timer == 60)
                 {
                     SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
-                    if (FargoSoulsUtil.HostCheck)
-                        SprayHomingBabies(NPC);
+                    BigHeartFan(NPC);
                 }
 
 
@@ -869,7 +865,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool RegrowArms()
         {
-            // 
             float slowdownTime = 40;
             float idleTime = 90;
             float endlagTime = 40;
@@ -1084,6 +1079,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
             Lighting.AddLight(npc.Center, recolor ? TorchID.Red : TorchID.White);
 
+            HitPlayer = false;
+            bool didMetaball = false;
+
             switch ((SkeletronHead.State)HeadState)
             {
                 case SkeletronHead.State.NormalSlaps:
@@ -1099,101 +1097,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SlamDown();
                     break;
             }
-            /*
-            if (HeadSpinning(npc)) //during spin
+            
+
+            if (HitPlayer && !didMetaball)
             {
-                SpinAttack();
+                Metaballs();
             }
-            else //outside of spin
-            {
-                NonSpinAI();
-            }
-            */
-            void SpinAttack() // deprecated
-            {
-                ref float lockedRotation = ref npc.localAI[0];
-                ref float lockedDistance = ref npc.localAI[2];
-                ref float rotDir = ref npc.localAI[3];
-                ref float handSide = ref npc.ai[0];
-                if (AttackTimer == GuardianTime + 30) //lock rotation to player
-                {
-                    lockedRotation = (-head.SafeDirectionTo(player.Center)).ToRotation();
-                    rotDir = -handSide;
-                    if (secondSet)
-                    {
-                        lockedRotation += rotDir * MathHelper.Pi * 18f / 16;
-                    }
-                    else
-                    {
-                        lockedRotation += rotDir * MathHelper.Pi * 2f / 16f;
-                    }
-                    lockedDistance = Math.Max(head.Distance(player.Center), head.width + npc.width);
 
-                    AI_Timer = rotwaveTime - 45; //no desyncing
-                    collisionCooldown = 30 + 20;
-                    NetSync(npc);
-                }
-
-
-                HitPlayer = (AttackTimer < GuardianTime - 15); //don't hit player until 15 ticks after attack starts
-                if (AttackTimer < -30 && !WorldSavingSystem.MasochistModeReal || AttackTimer > GuardianTime + 30)
-                {
-                    Neutral();
-                }
-                else
-                {
-                    if (WorldSavingSystem.MasochistModeReal && head.life < head.lifeMax * 0.75f && AttackTimer < 0) //in maso, a bit after first clap in p2
-                    {
-                        lockedDistance += 1;
-                    }
-                    if (npc.Distance(head.Center) > (head.width + npc.width / 2)) //don't do collide thing if too close to head (means they just spam collide) (this happens if it's spinning when they spawn)
-                    {
-                        if (collisionCooldown <= 0)
-                        {
-                            if (CollidingWithOtherHand(npc))
-                            {
-
-                                SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, npc.Center);
-                                collisionCooldown = 20;
-
-                                if (FargoSoulsUtil.HostCheck)
-                                {
-                                    for (int i = 0; i < 2; i++)
-                                    {
-                                        Vector2 vel = head.SafeDirectionTo(npc.Center) * 10;
-                                        vel = vel.RotatedBy(i * rotDir * MathHelper.Pi / 22); //curve second slightly inward so you can't blindspot in center
-                                        int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ModContent.ProjectileType<SkeletronGuardian2>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                    }
-
-                                }
-
-                                rotDir = -rotDir;
-                            }
-                        }
-                    }
-                    int desiredDistance = restDistance * 3;
-                    if (head.life < head.lifeMax / 2)
-                    {
-                        desiredDistance = (int)lockedDistance + 10;
-                    }
-                    float halfRotationTime = (GuardianTime + 10f);
-
-                    //float rot = (float)AttackTimer / (GuardianTime + 10f) * MathHelper.Pi * rotDir;
-                    float moveStrength = 0.2f;
-                    if (AttackTimer > GuardianTime)
-                    {
-                        moveStrength /= 4;
-                    }
-                    else
-                    {
-                        lockedRotation += rotDir * MathHelper.Pi / halfRotationTime;
-                    }
-                    Vector2 desiredPos = head.Center + (lockedRotation.ToRotationVector2() * desiredDistance);
-
-                    npc.velocity = (desiredPos - npc.Center) * moveStrength;
-                    npc.velocity += head.velocity;
-                }
-            }
             void NormalSlaps()
             {
                 const int LungeWindup = 30;
@@ -1245,7 +1155,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 if (Timer > 0) //lunge
                 {
-
+                    HitPlayer = Timer >= LungeWindup && Timer <= LungeWindup + 20;
                     if (Timer < LungeWindup)
                     {
                         Metaballs();
@@ -1307,7 +1217,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         lockedRotation += rotDir * MathHelper.Pi * 2f / 16f;
                     }
 
-                    //AI_Timer = rotwaveTime - 45; //no desyncing
                     if (AttackTimer > clapTime + 55)
                         collisionCooldown = 30 + 20;
                     NetSync(npc);
@@ -1352,7 +1261,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     int desiredDistance = (int)(restDistance * 3.5f);
                     float halfRotationTime = (clapTime + 10);
 
-                    //float rot = (float)AttackTimer / (GuardianTime + 10f) * MathHelper.Pi * rotDir;
                     float moveStrength = 0.2f;
                     if (AttackTimer > clapTime)
                     {
@@ -1381,6 +1289,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 ref float handSide = ref npc.ai[0];
                 ref float lockedRotation = ref npc.localAI[0];
                 ref float Timer = ref npc.localAI[1];
+                int headTimer = headAI.P1Timer;
 
                 float handSideToPlayer = handSide * head.HorizontalDirectionTo(player.Center) == 1 ? 1 : -1;
                 float sqrt2 = MathF.Sqrt(2);
@@ -1388,38 +1297,22 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Vector2 desiredPos = head.Center + idleOffset;
 
                 int punchTime = 60 * 2;
+                if (headAI.Phase == 3)
+                    punchTime *= 2;
+
                 int activeHand = AI_Timer % (punchTime * 2) < punchTime ? 1 : -1;
                 bool isActive = activeHand == handSideToPlayer;
-                //if (WorldSavingSystem.MasochistModeReal) actually this is unfair
-                //    isActive = true;
                 int cycleTime = AI_Timer - 35;
-                if (cycleTime % punchTime == (punchTime / 3 - 35) % punchTime) // start telegraph
+
+                int goTime = (120 / 3 - 35);
+
+                if (cycleTime % punchTime == goTime % punchTime) // start telegraph
                 {
                     if (isActive)
                     {
-                        PrepareLunge();
-                    }
-                }
-
-                void PrepareLunge()
-                {
-                    ref float Timer = ref npc.localAI[1];
-                    //SoundEngine.PlaySound(SoundID.Zombie82 with { Volume = 1.4f }, head.Center);
-                    Timer = 1;
-
-                    /*
-                    const int sparks = 5;
-                    for (int i = 0; i < sparks; i++)
-                    {
-                        Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * (float)i / sparks).RotatedByRandom(MathHelper.Pi / sparks);
-                        vel *= Main.rand.NextFloat(3, 8);
-                        Particle p = new SparkParticle(npc.Center + vel * 4, vel, Color.Red, 1, LungeWindup);
-                        p.Spawn();
-                        Timer = 1;
-                    }
-                    */
-
-                    NetSync(npc);
+                            Timer = 1;
+                            NetSync(npc);
+                     }
                 }
                 if (Timer == 0)
                 {
@@ -1429,7 +1322,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 if (Timer > 0) //lunge
                 {
-
+                    HitPlayer = Timer >= LungeWindup && Timer <= LungeWindup + 30;
                     if (Timer < LungeWindup)
                     {
                         Metaballs();
@@ -1497,7 +1390,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 AI_Timer = headAI.P1Timer;
 
+                
+
                 float prepTime = 120;
+                if (headAI.Phase == 3)
+                    prepTime += 22;
+
+                HitPlayer = AI_Timer >= prepTime && AI_Timer <= prepTime + 50;
+
                 if (AI_Timer < prepTime)
                 {
                     float sqrt2 = MathF.Sqrt(2);
@@ -1567,6 +1467,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = npc.Center + Main.rand.NextVector2Circular(npc.width / 4f, npc.width / 4f);
                 metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f), npc.width * 1f);
+                didMetaball = true;
             }
             if (collisionCooldown > 0)
             {
@@ -1588,15 +1489,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
-
-            //not while spinning outside maso
-            //if (!HeadSpinning(npc) || WorldSavingSystem.MasochistModeReal)
-            //{
-            //    target.AddBuff(BuffID.Dazed, 60);
-            //}
-
         }
         public static bool HeadSpinning(NPC npc)
         {

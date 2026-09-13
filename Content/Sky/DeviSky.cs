@@ -1,4 +1,5 @@
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -76,6 +77,8 @@ namespace FargowiltasSouls.Content.Sky
             return progressPercent;
         }
 
+
+        private static WrapperShaderData<ShaderEffect.Sky.DeviSkyShader.Parameters> Shader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (maxDepth < 0 || minDepth >= 0)
@@ -95,28 +98,27 @@ namespace FargowiltasSouls.Content.Sky
             Vector2 screenSize = Main.ScreenSize.ToVector2();
             Vector2 parallax = Main.screenPosition / screenSize;
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.DeviSkyShader");
-            shader.TrySetParameter("zoom", Main.GameViewMatrix.Zoom.X);
-            shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("screenSize", screenSize);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.TrySetParameter("anchorPoint", anchorPoint);
+            Shader ??= ShaderEffect.Sky.DeviSkyShader.CreateAutoloadPass();
+            Shader.Parameters.zoom = Main.GameViewMatrix.Zoom.X;
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.screenSize = screenSize;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.anchorPoint = anchorPoint;
 
-            shader.TrySetParameter("auraSize", 80);
-            shader.TrySetParameter("parallax", parallax);
-            shader.TrySetParameter("curtainStrength", 200);
-            shader.TrySetParameter("opacity", intensity);
-            shader.TrySetParameter("progress", SurfaceDistance());
+            Shader.Parameters.auraSize = 80;
+            Shader.Parameters.parallax = parallax;
+            Shader.Parameters.curtainStrength = 200;
+            Shader.Parameters.opacity = intensity;
+            Shader.Parameters.progress = SurfaceDistance();
 
-            shader.TrySetParameter("mainColor", color);
-
-            //shader.SetTexture(SceneDarknessRenderer.DarknessTarget, 1, SamplerState.PointWrap);
-
+            Shader.Parameters.mainColor = color.ToVector4();
+            
             Main.spriteBatch.Draw(pixel, rekt, Color.Black);
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
 
+            Shader.Apply();
             Main.spriteBatch.Draw(pixel, rekt, default);
 
             Main.spriteBatch.End();

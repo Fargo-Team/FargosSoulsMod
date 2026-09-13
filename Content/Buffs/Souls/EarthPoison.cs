@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class EarthPoison : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", "OriPoisonBuff");
+        public override string Texture => FargoTexture.Content.Buffs.Souls.OriPoisonBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class DecrepitAirstrike : TrojanAcorn
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity", "TargetingReticle");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
 
         const int maxTime = 60 * 3;
         public override void SetDefaults()

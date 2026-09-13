@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 {
     public class NekomiAxe : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", "SparklingLove");
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -109,12 +109,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 Vector2 dustPoint = Projectile.Center + start * j;
                 dustPoint.X -= 23;
                 dustPoint.Y -= 23;
-
-                /*for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(dustPoint, 46, 46, 86, 0f, 0f, 0, new Color(), scaleModifier * 2f);
-                    Main.dust[dust].velocity *= 1.4f * scaleModifier;
-                }*/
 
                 for (int index1 = 0; index1 < 15; ++index1)
                 {

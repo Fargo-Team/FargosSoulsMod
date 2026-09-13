@@ -185,7 +185,7 @@ AtrophiedBuff: {
 
 BerserkedBuff: {
 	// DisplayName: Berserked
-	// Description: Increased offense, decreased defense, and you cannot control yourself
+	// Description: Increased attack speed, decreased defense, and you cannot control yourself
 }
 
 BloodDrinkerBuff: {
@@ -432,7 +432,7 @@ PlanterasChildBuff: {
 	// Description: The child of Plantera will protect you
 }
 
-PungentEyeballBuff: {
+LithosphericLanternBuff: {
 	// DisplayName: Glooming Lantern
 	// Description: The Glooming Lantern will protect you
 }
@@ -525,11 +525,6 @@ OriPoisonBuff: {
 SolarFlareBuff: {
 	// DisplayName: Solar Flare
 	// Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-CorruptingBuff: {
-	// DisplayName: Withering
-	// Description: You are withering
 }
 
 TimeFrozenBuff: {
@@ -694,13 +689,6 @@ QuicksandBuff: {
 	// Description: You are sinking
 }
 
-RunicRitualBuff: {
-	// DisplayName: Runic Ritual
-	// Description: You are charging mana
-	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
-	// FailureText: Not enough mana
-}
-
 DragonSupportBuff: {
 	// DisplayName: The Dragon!
 	// Description: I'm not calling you a "good dragon," that buff was [i:5395]
@@ -786,4 +774,19 @@ SoulMinionBuff: {
 GuttedHeartCDBuff: {
 	// DisplayName: Gutted Heart Cooldown
 	// Description: Your creeper shield is reforming
+}
+
+BeeDamageBuff: {
+	// DisplayName: Bzzzzzzzz
+	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+ShadowAmplifyBuff: {
+	// DisplayName: Shadow Amplify Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	// DisplayName: Bzzzzzzzz
+	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
 }

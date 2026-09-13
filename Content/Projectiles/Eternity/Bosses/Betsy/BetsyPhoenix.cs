@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantom Phoenix");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.DD2PhoenixBowShot];

@@ -12,9 +12,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
-    public class RoseTintedVisorDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class RoseTintedVisorDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
 
         public RoseTintedVisorDeathray() : base(30, drawDistance: 1000) { }
 
@@ -68,16 +68,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Length += 60;
             }
-            /*int ai1 = (int)Projectile.ai[1];
-            if (Main.npc[ai1].active && Main.npc[ai1].type == ModContent.NPCType<DeviBoss>())
-            {
-                Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center + Projectile.velocity * 250 + Main.rand.NextVector2Circular(5, 5);
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -85,7 +75,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (Projectile.localAI[0] == 0f)
             {
                 SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
-                //SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
             }
             float num801 = 0.5f;
             Projectile.localAI[0] += 1f;
@@ -129,7 +118,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
                 Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
                 int num812 = Dust.NewDust(vector79, 0, 0, DustID.TeleportationPotion, vector80.X, vector80.Y, 0, default, 1f);
-                //Main.dust[num812].scale = 1.7f;
                 num3 = num809;
             }
             if (Main.rand.NextBool(5))
@@ -140,8 +128,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
 
@@ -155,45 +141,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Main.dust[num812].scale = 1f;
                 num3 = num809;
             }
-        }
-
-
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 1f;
-
-        public static Color ColorFunction(float _)
-        {
-            Color color = Color.DeepPink; //new(232, 140, 240);
-            color.A = 0;
-            return color;
-        }
-
-        public override bool PreDraw(ref Color lightColor) => false;
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.hide)
-                return;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1] * 1.1f;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-            Vector2 initialDrawPoint = Projectile.Center;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters.
-            shader.TrySetParameter("mainColor", new Color(240, 220, 240, 0));
-            FargoSoulsUtil.SetTexture1(FargoAssets.GenericStreak.Value);
-            shader.TrySetParameter("stretchAmount", 3);
-            shader.TrySetParameter("scrollSpeed", 1f);
-            shader.TrySetParameter("uColorFadeScaler", 0.8f);
-            shader.TrySetParameter("useFadeIn", false);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 10);
         }
     }
 }

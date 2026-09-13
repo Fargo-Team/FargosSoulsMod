@@ -1,13 +1,14 @@
-﻿
+﻿using Daybreak.Common.Features.Rarities;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -34,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.width = 122;
             Item.height = 118;
             Item.scale = 2f;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<SparklingLoveRarity>();
             Item.UseSound = FargosSoundRegistry.DeviSwing;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.SparklingLove>();
             Item.value = Item.sellPrice(1);
@@ -88,24 +89,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }
 
-        public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
-        {
-            if (line.Mod == "Terraria" && line.Name == "ItemName")
-            {
-                Main.spriteBatch.End(); //end and begin main.spritebatch to apply a shader
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, null, null, null, null, null, Main.UIScaleMatrix);
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.Text");
-                shader.TrySetParameter("mainColor", new Color(255, 48, 154));
-                shader.TrySetParameter("secondaryColor", new Color(255, 169, 240));
-                shader.Apply("PulseCircle");
-                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), new Color(255, 169, 240), 1); //draw the tooltip manually
-                Main.spriteBatch.End(); //then end and begin again to make remaining tooltip lines draw in the default way
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, Main.UIScaleMatrix);
-                return false;
-            }
-            return true;
-        }
-
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -120,6 +103,32 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             .AddTile<CrucibleCosmosSheet>()
 
             .Register();
+        }
+    }
+
+    public class SparklingLoveRarity : ModRarity, IRarityTextRenderer
+    {
+        public override Color RarityColor => Color.White;
+
+
+        private static WrapperShaderData<ShaderEffect.UI.Text.Parameters> UITextPulse;
+        void IRarityTextRenderer.RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth, float spread)
+        {
+            bool popup = drawContext.DrawKind == RarityDrawContext.Kind.PopupText;
+            UITextPulse ??= ShaderEffect.UI.Text.CreatePulseCircle();
+            UITextPulse.Parameters.mainColor = new Color(255, 48, 154).ToVector3();
+            UITextPulse.Parameters.secondaryColor = new Color(255, 169, 240).ToVector3();
+
+            RasterizerState rasterizerState = sb.GraphicsDevice.RasterizerState;
+            Matrix matrix = popup ? Main.GameViewMatrix.TransformationMatrix : Main.UIScaleMatrix;
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UITextPulse.Shader, matrix);
+
+            UITextPulse.Apply();
+            Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, Color.White, Color.Black, origin, scale.X);
+
+            sb.End();
+            sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, matrix);
         }
     }
 }

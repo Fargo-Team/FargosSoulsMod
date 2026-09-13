@@ -63,19 +63,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                 player.wet = true;
                 player.wetCount = 10;
             }
-            //player.wingTime = player.wingTimeMax;
-
-            /*
-            if (player.controlJump && player.GetJumpState(ExtraJump.Flipper).Available) //simulate flipper jump
-            {
-                player.swimTime = 30;
-                player.velocity.Y = (0f - Player.jumpSpeed) * player.gravDir;
-                player.jump = Player.jumpHeight;
-            }
-            */
-            //player.position -= player.velocity * 0.5f; //water speed is half of normal speed
-
-
         }
 
         public override bool AltFunctionUse(Player player)

@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.BossBars
             spriteBatch.Draw(barTexture, topLeft, frameFrame, Color.White * interpolant, 0f, Vector2.Zero, 1f, 0, 0f);
 
             // Icon.
-            Vector2 iconOffset = new(4f, 20f);
+            Vector2 iconOffset = new(6f, 20f);
             Vector2 iconSize = new(26f, 28f);
             Vector2 iconPosition = iconOffset + iconSize * 0.5f;
             spriteBatch.Draw(drawParams.IconTexture, topLeft + iconPosition, drawParams.IconFrame, iconColor * interpolant, 0f, drawParams.IconFrame.Size() / 2f, iconScale, 0, 0f);

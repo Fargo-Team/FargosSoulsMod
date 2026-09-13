@@ -82,10 +82,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     {
                         n ??= nPC;
                         break;
-                        /*else if (n != null && nPC.Center.DistanceSQ(Projectile.Center) < n.Center.DistanceSQ(Projectile.Center)) // Prioritizes closer enemies if original target was gone
-                        {
-                            n = nPC;
-                        }*/
                     }
                 }
                 if (n == null)
@@ -123,10 +119,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Timer++;
         }
 
-        public override void OnKill(int timeleft)
-        {
-            // run in OnHitNPC instead
-        }
         int hitTimer = 0;
         public override bool? CanHitNPC(NPC target)
         {
@@ -141,9 +133,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             hitTimer++;
 
             // cosmos
-
-            //SoundEngine.PlaySound(SoundID.Item89, Projectile.position);
-
             if (!Main.dedServ && Main.LocalPlayer.active)
                 ScreenShakeSystem.StartShake(1, shakeStrengthDissipationIncrement: 4f / 30);
 
@@ -163,15 +152,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     NetMessage.SendData(MessageID.SyncItem, -1, -1, null, n, 1f);
             }
 
-            /*List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
-            FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[modPlayer.CosmosMoonCycle] with { A = 50 }, scale: 3f);
-            for (int i = 0; i < 30; i++)
-            {
-                int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity = 25 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 30 * i);
-            }*/
-
             // terra
             target.AddBuff(BuffID.Electrified, 60 * 5);
             if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<LeadEffect>())
@@ -188,7 +168,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
 
             // nature
-
             target.AddBuff(BuffID.Frostburn2, 120);
             target.AddBuff(BuffID.OnFire3, 120);
 
@@ -201,22 +180,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         target.AddBuff(moltenDebuff, 20);
                 }
 
-                if (Main.LocalPlayer.HasEffect<CrimsonEffect>())
+                if (Main.LocalPlayer.HasEffect<CrimsonEffect>() && !Main.LocalPlayer.HasBuff(BuffID.PotionSickness))
                 {
-                    int time = Main.LocalPlayer.FargoSouls().TimeSinceHurt;
-                    float minTime = 60 * 4;
-                    if (time > minTime)
-                    {
-                        float maxBonus = 4; // at 16s
-                        float bonus = MathHelper.Clamp(time / (60 * 4), 1, maxBonus);
-                        int naturedmg = (int)(50 * bonus);
-
-                        int heal = naturedmg / 200;
-                        if (heal > 0)
-                        {
-                            modPlayer.HealPlayer(heal);
-                        }
-                    }
+                    modPlayer.HealPlayer(3);
                 }
 
                 if (Main.LocalPlayer.HasEffect<RainUmbrellaEffect>())
@@ -237,7 +203,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            //FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
         public float WidthFunction(float completionRatio)

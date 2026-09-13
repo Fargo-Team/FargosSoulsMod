@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Front)]
     public class ColossusSoul : BaseSoul
     {
-
+        public override float DrawScaleMultiplier => 1.1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

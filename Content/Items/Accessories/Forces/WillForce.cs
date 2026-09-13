@@ -13,8 +13,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class WillForce : BaseForce
     {
-        public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<GoldKeyEffect>()];
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -40,7 +38,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             player.AddEffect<GladiatorBanner>(Item);
             // gold
             player.AddEffect<GoldEffect>(Item);
-            player.AddEffect<GoldKeyEffect>(Item);
             // platinum
             modPlayer.PlatinumEffect = Item;
             modPlayer.PlatinumVisual = !hideVisual;
@@ -56,7 +53,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             {
                 player.AddEffect<GladiatorSpears>(Item);
                 player.AddEffect<GoldEffect>(Item);
-                player.AddEffect<GoldKeyEffect>(Item);
                 player.AddEffect<RedRidingEffect>(Item);
             }
         }

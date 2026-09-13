@@ -66,15 +66,21 @@ namespace FargowiltasSouls
         public static string VanillaTextureNPC(int npcID) => $"Terraria/Images/NPC_{npcID}";
         public static string VanillaTextureItem(int itemID) => $"Terraria/Images/Item_{itemID}";
 
-        public static void GenericProjectileDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, float? rotation = null)
+        public static void GenericProjectileDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, float? rotation = null, Rectangle? frame = null)
         {
             rotation ??= projectile.rotation;
             drawPos ??= projectile.Center;
             texture ??= TextureAssets.Projectile[projectile.type].Value;
+            Rectangle rectangle;
+            if (!frame.HasValue)
+            {
+                int sizeY = texture.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
+                int frameY = projectile.frame * sizeY;
+                rectangle = new(0, frameY, texture.Width, sizeY);
+            }
+            else
+                rectangle = frame.Value;
 
-            int sizeY = texture.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
-            int frameY = projectile.frame * sizeY;
-            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Main.EntitySpriteDraw(texture, drawPos.Value - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), rectangle, projectile.GetAlpha(lightColor),
@@ -176,7 +182,7 @@ namespace FargowiltasSouls
                 Main.spriteBatch.ResetToDefault();
             }
         }
-        public static string EmptyTexture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public static string EmptyTexture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public static Vector2 MonitorResOffset(Texture2D texture)
         {

@@ -13,11 +13,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
     {
         public override string Texture => "Terraria/Images/Projectile_259";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Eye Beam");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.EyeBeam);

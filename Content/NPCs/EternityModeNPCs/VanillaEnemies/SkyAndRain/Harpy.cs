@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                                     Point point = chest.ToTileCoordinates() + new Point(t, z);
                                     Tile tile = Main.tile[point];
                                     // is a tree top or is a tree tile with empty tiles above and below (meaning is probably a branch)
-                                    if (tile.TileType == TileID.Trees && (WorldGen.IsTileALeafyTreeTop(point.X, point.Y) /*|| (!Main.tile[point.X, point.Y+1].HasTile && !Main.tile[point.X, point.Y - 1].HasTile)*/))
+                                    if (tile.TileType == TileID.Trees && WorldGen.IsTileALeafyTreeTop(point.X, point.Y))
                                     {
                                         treeSpots.Add(point.ToWorldCoordinates());
                                     }
@@ -409,7 +409,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
         public override bool? CanFallThroughPlatforms(NPC npc)
         {
             return !perched;
-            return base.CanFallThroughPlatforms(npc);
         }
     }
 }

@@ -72,12 +72,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             FargoSoulsUtil.HeartDust(Projectile.Center, Projectile.rotation + MathHelper.PiOver2);
             SoundEngine.PlaySound(FargosSoundRegistry.DeviHeartExplosion with { MaxInstances = 0, Volume = 0.33f }, Projectile.Center);
-            /*for (int i = 0; i < 10; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 86, 0f, 0f, 0, default(Color), 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 8f;
-            }*/
             for (int i = 0; i < 5; i++)
             {
                 // THESE DO NOT CURRENTLY WORK, DO NOT USE.

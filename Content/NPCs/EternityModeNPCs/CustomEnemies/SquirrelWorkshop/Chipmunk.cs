@@ -3,9 +3,11 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
+using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Buffers.Text;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -30,7 +32,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.damage = 17;
 
             NPC.width = 22;
-            NPC.height = 34;
+            NPC.height = 30;
 
             NPC.value = Item.buyPrice(copper: 50);
             NPC.aiStyle = NPCAIStyleID.Fighter;
@@ -46,13 +48,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             Banner = Type;
             //BannerItem = ModContent.ItemType<WendidogBanner>();
             //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            SpawnModBiomes = [ModContent.GetInstance<SquirrelWorkshopBiome>().Type];
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
                 new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.Chipmunk")
             });
             base.SetBestiary(database, bestiaryEntry);
@@ -74,7 +76,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
             int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
             if (walls.Contains(playerWall) || walls.Contains(spawnWall))
-                rate = 0.22f;
+                rate = 0.34f;
 
             return rate;
         }
@@ -111,7 +113,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         }
         public static bool CanReach(Vector2 dest, Vector2 origin, int maxHeight)
         {
-            float dif = dest.X - origin.X;
+            float dif = (dest.X - origin.X) / 16;
             int dir = dif.NonZeroSign();
             Point originP = origin.ToTileCoordinates();
             Point p = FargoSoulsUtil.FindGround(originP, true);
@@ -285,12 +287,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         {
                             int amt = 6;
                             Vector2 position = NPC.Bottom;
+
+                            float baseY = FargoSoulsUtil.FindGround(position, true).Y;
+
                             int width = NPC.width;
                             for (int i = 0; i < amt; i++)
                             {
                                 Vector2 bottomleft = position - Vector2.UnitX * width / 2f;
                                 Vector2 pos = bottomleft + Vector2.UnitX * Main.rand.NextFloat(width);
                                 pos.Y = FargoSoulsUtil.FindGround(pos, true).Y - 8;
+
+                                if (Math.Abs(pos.Y - baseY) > 16 * 1)
+                                    continue;
+
                                 Vector2 vel = -Vector2.UnitY * Main.rand.NextFloat(0.2f, 3);
                                 vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
                                 vel *= 0.6f;
@@ -322,9 +331,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                         {
                             if (NPC.HasPlayerTarget)
                             {
-                                for (int i = 0; i < 30; i++)
+                                for (int i = 0; i < 120; i++)
                                 {
                                     NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(100, 350) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
+
+                                    if (i < 60 && !SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[NPC.Top.ToTileCoordinates()].WallType))
+                                        continue;
+
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }

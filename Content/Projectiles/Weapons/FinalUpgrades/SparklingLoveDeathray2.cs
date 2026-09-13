@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class SparklingLoveDeathray2 : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
         public SparklingLoveDeathray2() : base(60) { }
 
         public override void SetStaticDefaults()
@@ -44,17 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*int ai1 = (int)Projectile.ai[1];
-            if (ai1 > -1 && ai1 < Main.maxProjectiles && Main.Projectile[ai1].active 
-                && Main.Projectile[ai1].type == ModContent.ProjectileType<SparklingLove>())
-            {
-                Projectile.Center = Main.Projectile[ai1].Center;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
+            
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -116,8 +106,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
         }

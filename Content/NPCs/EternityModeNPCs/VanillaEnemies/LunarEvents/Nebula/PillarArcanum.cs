@@ -12,11 +12,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
     {
         public override string Texture => "Terraria/Images/Projectile_617";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Vortex");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;

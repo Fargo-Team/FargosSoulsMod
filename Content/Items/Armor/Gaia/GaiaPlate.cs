@@ -41,8 +41,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             CreateRecipe()
             .AddIngredient(ItemID.BeetleHusk, 6)
-            .AddIngredient(ItemID.ShroomiteBar, 9)
-            .AddIngredient(ItemID.SpectreBar, 9)
+            .AddIngredient(ItemID.ShroomiteBar, 8)
+            .AddIngredient(ItemID.SpectreBar, 8)
             .AddIngredient(ItemID.SpookyWood, 150)
             .AddTile(TileID.LunarCraftingStation)
 
@@ -79,99 +79,4 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             drawInfo.DrawDataCache.Add(shoulderitem);
         }
     }
-    /*
-    public class ScarfDrawLayer : PlayerDrawLayer
-    {
-        public override bool IsHeadLayer => false;
-        public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.Head);
-
-        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
-        {
-            Player player = drawInfo.drawPlayer;
-            if (drawInfo.shadow != 0)
-                return false;
-
-            if (player.body != EquipLoader.GetEquipSlot(Mod, "GaiaPlate", EquipType.Body))
-                return false;
-
-            return true;
-        }
-
-        public List<VerletSegment> VerletChain;
-        public const int chainLength = 10;
-        protected override void Draw(ref PlayerDrawSet drawInfo)
-        {
-            Player player = drawInfo.drawPlayer;
-            //VerletChain = null;
-            if (VerletChain == null || VerletChain.Count != chainLength)
-            {
-                VerletChain = new List<VerletSegment>(chainLength);
-                for (int i = 0; i < chainLength; i++)
-                {
-                    VerletSegment segment = new(player.Center + Vector2.UnitY * (i / 3));
-
-                    VerletChain.Add(segment);
-                }
-
-                VerletChain[0].Locked = true;
-                VerletChain[VerletChain.Count - 1].Locked = true;
-            }
-            VerletSegment first = VerletChain[0];
-            VerletSegment last = VerletChain[VerletChain.Count - 1];
-            first.oldPosition = VerletChain[0].Position;
-            first.Position = player.Center - new Vector2(12 * player.direction, 8);
-            last.oldPosition = last.Position;
-
-            float windSpeedFactor = Main.windSpeedCurrent * 20;
-            Vector2 origin = player.Center - new Vector2(70 * player.direction, (float)Math.Sin(Main.GlobalTimeWrappedHourly * windSpeedFactor) * 4);
-            origin.X += windSpeedFactor * Main.cursorScale;
-            origin -= player.velocity * 2;
-
-            if (!Main.gamePaused)
-                last.Position = Vector2.Lerp(last.Position, origin, 0.15f);
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Gaia", "GaiaArmor_ScarfPieces").Value;
-            Color color = drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow);
-
-            VerletChain = VerletSegment.VerletSimulation(VerletChain, 0, 5);
-
-            if (VerletChain != null)
-                for (int i = 0; i < VerletChain.Count; i++)
-                {
-                    VerletSegment segment = VerletChain[i];
-                    Vector2 position = VerletChain[i].Position;
-
-                    position.Y += (float)Math.Sin(Main.GlobalTimeWrappedHourly * 2 + i) * 1.5f;
-
-                    Rectangle rect = new(0, 0, 8, 8);
-                    if (i > 4)
-                        rect.X = 8;
-                    if (i > 8)
-                    {
-                        position.X += 4 * player.direction;
-                        rect.X = 16;
-                    }
-
-                    if (i % 2 == 0)
-                        position.Y += 4;
-
-                    float rotation;
-                    float sizeFactor;
-                    if (i == 0)
-                    {
-                        rotation = segment.Position.AngleFrom(VerletChain[i + 1].Position);
-                        sizeFactor = position.Distance(VerletChain[i + 1].Position) / 6;
-                    }
-                    else
-                    {
-                        rotation = segment.Position.AngleFrom(VerletChain[i - 1].Position);
-                        sizeFactor = position.Distance(VerletChain[i - 1].Position) / 6;
-                    }
-
-                    DrawData scarfPiece = new DrawData(texture, position - Main.screenPosition, rect, color, rotation + MathHelper.PiOver2, new Vector2(8 / 2, 0), new Vector2(1, 1), SpriteEffects.None, 0);
-                    scarfPiece.shader = drawInfo.cBody;
-                    drawInfo.DrawDataCache.Add(scarfPiece);
-                }
-        }
-    }
-    */
 }

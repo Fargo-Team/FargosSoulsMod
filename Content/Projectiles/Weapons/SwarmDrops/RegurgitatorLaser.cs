@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class RegurgitatorLaser : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "PrimeLaser");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.PrimeLaser.KEY;
 
         public override void SetDefaults()
         {

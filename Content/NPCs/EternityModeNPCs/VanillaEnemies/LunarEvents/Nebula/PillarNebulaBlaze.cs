@@ -26,8 +26,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             }
 
             float num1 = 5f;
-            //float num2 = 250f;
-            //float num3 = 6f;
             Vector2 vector2_1 = new(8f, 10f);
             float num4 = 1.2f;
             Vector3 rgb = new(0.7f, 0.1f, 0.5f);
@@ -40,14 +38,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 Projectile.localAI[0] = -Main.rand.Next(48);
                 SoundEngine.PlaySound(SoundID.Item34, Projectile.position);
             }
-            /*else if ((double)Projectile.ai[1] == 1.0 && Projectile.owner == Main.myPlayer)
-            {
-                
-            }
-            else if ((double)Projectile.ai[1] > (double)num1)
-            {
-                
-            }*/
             if (Projectile.ai[1] >= 1.0 && Projectile.ai[1] < (double)num1)
             {
                 ++Projectile.ai[1];
@@ -66,7 +56,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 if (Projectile.frame >= 4)
                     Projectile.frame = 0;
             }
-            //Lighting.AddLight(Projectile.Center, rgb);
             Projectile.rotation = Projectile.velocity.ToRotation();
             ++Projectile.localAI[0];
             if (Projectile.localAI[0] == 48.0)

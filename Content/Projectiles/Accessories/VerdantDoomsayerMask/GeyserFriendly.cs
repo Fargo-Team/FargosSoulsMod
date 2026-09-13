@@ -8,11 +8,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Geyser");
-        }
-
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.GeyserTrap);

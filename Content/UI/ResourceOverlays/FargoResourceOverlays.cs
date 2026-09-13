@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.UI.ResourceOverlays
             string fancyFolder = "Images/UI/PlayerResourceSets/FancyClassic/";
             string barsFolder = "Images/UI/PlayerResourceSets/HorizontalBars/";
 
-            if (Main.LocalPlayer.FargoSouls().ColossusSoul != true && Main.LocalPlayer.FargoSouls().DimensionSoul != true)
+            if (Main.LocalPlayer.FargoSouls().ColossusSoul != true && Main.LocalPlayer.FargoSouls().DimensionSoul != true && Main.LocalPlayer.FargoSouls().Eternity != true)
                 return;
 
             if (AssetString() != string.Empty)

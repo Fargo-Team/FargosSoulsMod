@@ -140,13 +140,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                     charge += player.FargoSouls().CachedAttackSpeed / 18f;
                 }
 
-                /*
-                if (charge >= chargeMax - 0.2f)
-                {
-                   float shake = 0.8f;
-                    Projectile.position += new Vector2(Main.rand.NextFloat(-shake, shake), Main.rand.NextFloat(-shake, shake));
-                }
-                */
                 if (charge < chargeMax && charge > chargeMax - 1 / 30f * 1.5f)
                 {
                     for (int i = 0; i < 5; i++)
@@ -161,7 +154,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
                 if (soundTimer-- == 0)
                 {
-                    //SoundEngine.PlaySound(SoundID.NPCDeath6 with {Pitch = 0.1f + ((charge - 1) / 3) }, player.Center);
                     soundTimer = 10;
                 }
             }
@@ -243,16 +235,26 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
         {
             Projectile.velocity.Y += 0.1f;
             Projectile.rotation = Projectile.velocity.ToRotation();
-            if (Projectile.ai[1] >= 3 * (40 / Projectile.velocity.Length())) //adjust this 40 according to max shoot speed
+
+            if (Projectile.timeLeft % 1 == 0)
             {
-                if (Main.myPlayer == Projectile.owner)
+                for (int i = -1; i <= 1; i += 2)
                 {
-                    int SplitDamage = (int)(Projectile.originalDamage / 2.5f);
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 4f, ModContent.ProjectileType<SpiritArrowFlame>(), SplitDamage, Projectile.knockBack, Projectile.owner);
+                    new SparkParticle(Projectile.Center + Projectile.rotation.ToRotationVector2() * 32 + Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2 * -i) * 12, -Projectile.velocity.RotatedBy(MathHelper.PiOver4 * 0.15 * i) * 0.2f, Color.Magenta * 0.3f, 1f, 32).Spawn();
                 }
-                Projectile.ai[1] = 0;
-                //spawn spirit  flame
             }
+            
+
+                if (Projectile.ai[1] >= 3 * (40 / Projectile.velocity.Length())) //adjust this 40 according to max shoot speed
+                {
+                    if (Main.myPlayer == Projectile.owner)
+                    {
+                        int SplitDamage = (int)(Projectile.originalDamage / 2.5f);
+                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 4f, ModContent.ProjectileType<SpiritArrowFlame>(), SplitDamage, Projectile.knockBack, Projectile.owner);
+                    }
+                    Projectile.ai[1] = 0;
+                    //spawn spirit  flame
+                }
             if (Projectile.ai[0] > 600f)
             {
                 Projectile.Kill();

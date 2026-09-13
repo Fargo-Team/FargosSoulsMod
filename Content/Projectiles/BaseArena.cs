@@ -115,8 +115,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         movement *= difference < speed ? difference : speed;
                         player.position += movement;
 
-                        if (player.FargoSouls().GoldShell)
-                            player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
 
                         if (dustType > 0)
                         {

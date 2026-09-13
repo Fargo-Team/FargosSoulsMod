@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override void PostUpdateMiscEffects(Player player)
         {
-            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.4f : 0.3f;
+            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.3f : 0.2f;
         }
         public static float SizeMult(FargoSoulsPlayer player) => player.ForceEffect<TungstenEnchant>() ? 1.7f : 1.5f;
         public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer) // modplayer variable used for dlc
@@ -144,14 +144,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             ProjectileID.HallowJoustingLance,
             ProjectileID.ShadowJoustingLance,
             ModContent.ProjectileType<PrismaRegaliaProj>(),
-            //ModContent.ProjectileType<BaronTuskShrapnel>(),
             ModContent.ProjectileType<UmbraRegaliaProj>(),
             ModContent.ProjectileType<SlimeKingSlasherProj>(),
             ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
             ProjectileID.TerraBlade2,
-            //ProjectileID.TerraBlade2Shot,
             ProjectileID.NightsEdge
-            //ProjectileID.TrueNightsEdge
         ];
         public static List<int> TungstenAlwaysAffectProjStyle =
         [
@@ -197,16 +194,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             bool canAffect = false;
             if (TungstenAlwaysAffectProj(projectile) || projectile.FargoSouls().IsAHeldProj)
                 canAffect = true;
-            /*else if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false))
-            {
-                if (source != null && source is EntitySource_Parent parent && parent.Entity is Projectile sourceProj)
-                {
-                    if (sourceProj.GetGlobalProjectile<FargoSoulsGlobalProjectile>().TungstenScale != 1)
-                        canAffect = true;
-                }
-            }*/
-
-            //Main.NewText(projectile.Name + " " + canAffect + " " + FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source) + modPlayer.TungstenCD);
             if (canAffect)
             {
                 float scaleIncrease = SizeMult(modPlayer) - 1;

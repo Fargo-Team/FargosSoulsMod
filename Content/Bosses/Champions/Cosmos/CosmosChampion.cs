@@ -126,13 +126,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 return false;
             return true;
         }
-
-        /*public override bool? CanBeHitByProjectile(Projectile projectile)
-        {
-            if (Animation == 15 && NPC.ai[1] > 90 && NPC.ai[1] < 210) //intangible during timestop
-                return false;
-            return null;
-        }*/
         ref float Animation => ref NPC.ai[0];
         public override void SendExtraAI(BinaryWriter writer)
         {
@@ -518,13 +511,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                             //type = 242;
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                /*const int max = 11;
-                                for (int i = 0; i < max; i++)
-                                {
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, 3f * NPC.SafeDirectionTo(player.Center).RotatedBy(2 * Math.PI / max * (i + 0.5)),
-                                        ModContent.ProjectileType<CosmosNebulaBlaze>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0.007f);
-                                }*/
-
                                 for (int j = -1; j <= 1; j++) //to both sides
                                 {
                                     if (j == 0)
@@ -564,114 +550,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 SoundEngine.PlaySound(SoundID.Item25, NPC.Center);
                             }
                         }
-
-                        /*const int num226 = 150;
-                        for (int num227 = 0; num227 < num226; num227++)
-                        {
-                            Vector2 vector6 = Vector2.UnitX * 50f;
-                            vector6 = vector6.RotatedBy(((num227 - (num226 / 2 - 1)) * 6.28318548f / num226)) + NPC.Center;
-                            Vector2 vector7 = vector6 - NPC.Center;
-                            int num228 = Dust.NewDust(vector6 + vector7, 0, 0, type, 0f, 0f, 0, default);
-                            Main.dust[num228].scale = 3f;
-                            Main.dust[num228].noGravity = true;
-                            Main.dust[num228].velocity = vector7;
-                        }*/
-
-                        /*for (int index = 0; index < 50; ++index) //dust
-                        {
-                            Dust dust = Main.dust[Dust.NewDust(NPC.position, NPC.width, NPC.height, type, 0.0f, 0.0f, 0, new Color(), 1f)];
-                            dust.velocity *= 10f;
-                            dust.fadeIn = 1f;
-                            dust.scale = 1 + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                            if (Main.rand.Next(3) != 0)
-                            {
-                                dust.noGravity = true;
-                                dust.velocity *= 3f;
-                                dust.scale *= 2f;
-                            }
-                        }
-
-                        Vector2 size = new Vector2(500, 500);
-                        Vector2 spawnPos = NPC.Center;
-                        spawnPos.X -= size.X / 2;
-                        spawnPos.Y -= size.Y / 2;
-
-                        for (int num615 = 0; num615 < 30; num615++)
-                        {
-                            int num616 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, 31, 0f, 0f, 100, default(Color), 1.5f);
-                            Main.dust[num616].velocity *= 1.4f;
-                        }
-
-                        for (int num617 = 0; num617 < 50; num617++)
-                        {
-                            int num618 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Torch, 0f, 0f, 100, default(Color), 3.5f);
-                            Main.dust[num618].noGravity = true;
-                            Main.dust[num618].velocity *= 7f;
-                            num618 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Torch, 0f, 0f, 100, default(Color), 1.5f);
-                            Main.dust[num618].velocity *= 3f;
-                        }
-
-                        for (int num619 = 0; num619 < 2; num619++)
-                        {
-                            float scaleFactor9 = 0.4f;
-                            if (num619 == 1) scaleFactor9 = 0.8f;
-                            int num620 = Gore.NewGore(NPC.Center, default(Vector2), Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore97 = Main.gore[num620];
-                            gore97.velocity.X = gore97.velocity.X + 1f;
-                            Gore gore98 = Main.gore[num620];
-                            gore98.velocity.Y = gore98.velocity.Y + 1f;
-                            num620 = Gore.NewGore(NPC.Center, default(Vector2), Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore99 = Main.gore[num620];
-                            gore99.velocity.X = gore99.velocity.X - 1f;
-                            Gore gore100 = Main.gore[num620];
-                            gore100.velocity.Y = gore100.velocity.Y + 1f;
-                            num620 = Gore.NewGore(NPC.Center, default(Vector2), Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore101 = Main.gore[num620];
-                            gore101.velocity.X = gore101.velocity.X + 1f;
-                            Gore gore102 = Main.gore[num620];
-                            gore102.velocity.Y = gore102.velocity.Y - 1f;
-                            num620 = Gore.NewGore(NPC.Center, default(Vector2), Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore103 = Main.gore[num620];
-                            gore103.velocity.X = gore103.velocity.X - 1f;
-                            Gore gore104 = Main.gore[num620];
-                            gore104.velocity.Y = gore104.velocity.Y - 1f;
-                        }
-
-
-                        for (int k = 0; k < 20; k++) //make visual dust
-                        {
-                            Vector2 dustPos = spawnPos;
-                            dustPos.X += Main.rand.Next((int)size.X);
-                            dustPos.Y += Main.rand.Next((int)size.Y);
-
-                            for (int i = 0; i < 20; i++)
-                            {
-                                int dust = Dust.NewDust(dustPos, 32, 32, 31, 0f, 0f, 100, default(Color), 3f);
-                                Main.dust[dust].velocity *= 1.4f;
-                            }
-
-                            for (int i = 0; i < 10; i++)
-                            {
-                                int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default(Color), 3.5f);
-                                Main.dust[dust].noGravity = true;
-                                Main.dust[dust].velocity *= 7f;
-                                dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default(Color), 1.5f);
-                                Main.dust[dust].velocity *= 3f;
-                            }
-
-                            float scaleFactor9 = 0.5f;
-                            for (int j = 0; j < 2; j++)
-                            {
-                                int gore = Gore.NewGore(dustPos, default(Vector2), Main.rand.Next(61, 64));
-                                Main.gore[gore].velocity *= scaleFactor9;
-                                Main.gore[gore].velocity.X += 1f;
-                                Main.gore[gore].velocity.Y += 1f;
-                            }
-                        }*/
                     }
                     break;
 
@@ -698,17 +576,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                     if (++NPC.ai[1] > 150)
                     {
-                        /*const int num226 = 80;
-                        for (int num227 = 0; num227 < num226; num227++)
-                        {
-                            Vector2 vector6 = Vector2.UnitX * 40f;
-                            vector6 = vector6.RotatedBy(((num227 - (num226 / 2 - 1)) * 6.28318548f / num226), default(Vector2)) + NPC.Center;
-                            Vector2 vector7 = vector6 - NPC.Center;
-                            int num228 = Dust.NewDust(vector6 + vector7, 0, 0, 229, 0f, 0f, 0, default(Color), 3f);
-                            Main.dust[num228].noGravity = true;
-                            Main.dust[num228].velocity = vector7;
-                        }*/
-
                         NPC.TargetClosest();
                         Animation--;
                         NPC.ai[1] = 0;
@@ -729,10 +596,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     {
                         SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                         NPC.localAI[2] = 1;
-
-                        //if (FargoSoulsUtil.HostCheck) Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -2);
                         epicMe = 1f;
-
                     }
                     else if (NPC.ai[1] > 180) //LAUGH
                     {
@@ -1108,11 +972,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         {
                             float ai1 = WorldSavingSystem.EternityMode && NPC.localAI[2] != 0 ? -1.2f : NPC.localAI[2] == 0 ? 1f : -1.6f;
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosVortex>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, ai1);
-                            /*for (int i = 0; i < 3; i++) //indicate how lightning will spawn
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), player.Center, (MathHelper.TwoPi / 3 * (i + 0.5f)).ToRotationVector2(),
-                                      ModContent.ProjectileType<GlowLine>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 6, player.whoAmI);
-                            }*/
                         }
 
                         int length = (int)NPC.Distance(player.Center);
@@ -1974,14 +1833,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             }
             switch (Animation)
             {
-                /*case -4:
-                    {
-                        ulong seed = (ulong)(NPC.ai[3] / 6);
-                        Color rainbowFlash = new Color(50 * Utils.RandomInt(ref seed, 0, 6) + 5, 50 * Utils.RandomInt(ref seed, 0, 6) + 5, 50 * Utils.RandomInt(ref seed, 0, 6) + 5);
-                        lerpGlow(rainbowFlash, 0.2f);
-                    }
-                    break;*/
-
                 case 2:
                     lerpGlow(Color.OrangeRed, 1f - NPC.ai[1] / 60);
                     break;

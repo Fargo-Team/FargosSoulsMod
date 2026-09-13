@@ -21,8 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Blazing Deathray");
         }
 
         public override void SetDefaults()
@@ -67,7 +65,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             Projectile.scale = num801;
             float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
@@ -123,15 +120,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                     }
                 }
             }
-            /* ew ew ew ew ew
-            for (int k = 0; k < 5; k++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, 0, 0f, 50, default, 4f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity += Projectile.velocity * 2f;
-                Main.dust[d].velocity *= Main.rand.NextFloat(2f);
-            }
-            */
             if (Collision.SolidTiles(tip + Projectile.velocity * 16f, 0, 0))
             {
                 for (int i = 0; i < 2; i++)

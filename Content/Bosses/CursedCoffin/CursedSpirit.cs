@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class CursedSpirit : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CursedSpirit.KEY;
         //TODO: re-enable boss checklist compat, localizationhelper addSpawnInfo
 
         #region Variables
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
 
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", Name + "_glow");
+                glowMask = FargoTexture.Content.Bosses.CursedCoffin.CursedSpirit_glow.Asset;
         }
         public override void SetDefaults()
         {
@@ -214,13 +214,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override bool CheckActive() => false;
         public override void OnKill()
         {
-            NPC owner = FargoSoulsUtil.NPCExists(Owner, ModContent.NPCType<CursedCoffin>());
-            if (!owner.TypeAlive<CursedCoffin>())
-            {
-                return;
-            }
-            if (FargoSoulsUtil.HostCheck)
-                owner.StrikeInstantKill();
+            
         }
         #region AI
         public override void AI()
@@ -255,18 +249,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (!(owner.target.IsWithinBounds(Main.maxPlayers) && Main.player[owner.target] is Player player && player.Alive()))
                 return;
             CursedCoffin coffin = owner.As<CursedCoffin>();
-
-            /*
-            if (coffin.AttackCounter < 3 && !coffin.Enraged)
-            {
-                NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.SafeDirectionTo(owner.Center) * Math.Min(Math.Max(20, owner.velocity.Length()), NPC.Distance(owner.Center)), 0.2f);
-                LerpOpacity(0.15f);
-                LerpScale(0.4f);
-                if (NPC.Distance(owner.Center) < NPC.width / 2)
-                    NPC.active = false;
-                return;
-            }
-            */
 
             if (BittenPlayer != -1)
             {
@@ -360,15 +342,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                     SlamSupport(owner);
                     break;
-                /*
-            case CursedCoffin.StateEnum.GrabbyHands:
-                {
-                    Timer = 0;
-                    AI3 = 0;
-                }
-                GrabbyHands(owner);
-                break;
-                */
                 case var _ when SlowChargeStates.Contains((float)coffin.StateMachine.CurrentState.Identifier):
                     if (!SlowChargeStates.Contains(State))
                     {
@@ -453,14 +426,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 NPC.velocity *= 0.97f;
                 LerpOpacity(1f, 0.4f);
                 LerpScale(1f, 0.4f);
-                //Movement(player.Center + player.Center.SafeDirectionTo(NPC.Center) * 300, 0.1f, 10, 5, 0.08f, 20);
             }
         }
         void SlowCharges(NPC owner, CursedCoffin.BehaviorStates state)
         {
-
-
-
             if (Timer < 80 && !SwitchSide)
             {
                 LerpScale(0.8f, 0.4f);
@@ -471,7 +440,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 LerpScale(1f, 0.4f);
                 LerpOpacity(1f, 0.4f);
             }
-
 
             Player player = Main.player[owner.target];
             if (Timer <= 0)
@@ -507,8 +475,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             else if (Timer < 50)
             {
-                //Vector2 dir = Vector2.Lerp(player.DirectionTo(NPC.Center), owner.DirectionTo(player.Center), Timer / 140);
-                //Vector2 desiredPos = CursedCoffin.ClampWithinArena(player.Center + dir * 300, NPC);
                 Movement(LockVector1, 0.3f, 25, 10, 0.3f, 20);
 
                 NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), (NPC.DirectionTo(player.Center).ToRotation() + MathHelper.PiOver2).ToRotationVector2(), 0.1f).ToRotation();
@@ -617,7 +583,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (NPC.rotation + MathHelper.PiOver2).ToRotationVector2() * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.1f), 1f, Main.myPlayer, owner.whoAmI, 1, 1);
-                    //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (NPC.rotation - MathHelper.PiOver2).ToRotationVector2() * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.1f), 1f, Main.myPlayer, owner.whoAmI, 1, -1);
                 }
             }
 
@@ -666,16 +631,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 spriteBatch.Draw(bodytexture, drawPos + afterimageOffset, NPC.frame, NPC.GetAlpha(glowColor * NPC.Opacity), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             }
 
-            /*
-            for (int j = 0; j < 12; j++)
-            {
-                float spinOffset = 0;// Main.GameUpdateCount * 0.001f * j;
-                float magnitude = 12;
-                Vector2 afterimageOffset = (MathHelper.TwoPi * (j + spinOffset) / 12f).ToRotationVector2() * magnitude * NPC.scale;
-               
-                spriteBatch.Draw(bodytexture, drawPos + afterimageOffset, NPC.frame, glowColor, NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
-            }
-            */
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             spriteBatch.Draw(glowMask.Value, drawPos, NPC.frame, NPC.GetAlpha(Color.White), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             return false;

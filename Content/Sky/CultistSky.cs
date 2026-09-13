@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -39,7 +40,7 @@ namespace FargowiltasSouls.Content.Sky
                 }
             }
         }
-
+        private static WrapperShaderData<ShaderEffect.Sky.CultistSkyShader.Parameters> Shader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
@@ -55,23 +56,25 @@ namespace FargowiltasSouls.Content.Sky
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.CultistSkyShader");
-            shader.TrySetParameter("colorMult", 7.35f);
-            shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("radius", radius);
-            shader.TrySetParameter("anchorPoint", auraPos);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            shader.TrySetParameter("playerPosition", target.Center);
-            shader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= ShaderEffect.Sky.CultistSkyShader.CreateAutoloadPass();
 
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+
+            Shader.Apply();
+
             Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, default);
+
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
             return;

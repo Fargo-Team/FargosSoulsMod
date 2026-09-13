@@ -45,7 +45,7 @@ AncientShadowEnchant: {
 		Três Esferas das Sombras orbitarão ao seu redor
 		'Arcaico, mas funcional'
 		'''
-	// WizardEffect: Increased damage and projectile speed, decreased cooldown to 1/3 second, slight homing
+	// WizardEffect: Increased damage
 }
 
 ApprenticeEnchant: {
@@ -223,7 +223,7 @@ FossilEnchant: {
 		Colete os ossos para ser curado em 15 PV cada
 		'Além de uma era esquecida'
 		'''
-	// WizardEffect: Revive health increased to 200 and revive bone count doubled
+	// WizardEffect: Revive heal increased to 200 and revive bone count doubled
 }
 
 FrostEnchant: {
@@ -263,20 +263,20 @@ GoldEnchant: {
 		Efeito do Anel da Cobiça
 		'O ouro faz o mundo girar'
 		'''
-	// WizardEffect: Increased shell duration
+	// WizardEffect: Increased coin value, damage and coin pickup range
 }
 
 HallowEnchant: {
 	// DisplayName: Hallowed Enchantment
 	/* Tooltip:
 		'''
-		Healing potions restore 40% more, but take effect over time
+		Increases the effectiveness of healing sources by 10%
 		Using a healing potion creates a shockwave that repels nearby enemy projectiles
-		The shockwave also damages enemies and inflicts Smite
+		Your healing potions can overheal up to 100 above max life
+		Overhealed health degrades over time
 		'Hit me with your best shot'
 		''' */
-	// OverTime: over time
-	// WizardEffect: Increased potion heal bonus from 40% to 70%, doubled repel duration, increased damage
+	// WizardEffect: Increased healing bonus to 15% and maximum overheal to 150, increased repel duration
 }
 
 HuntressEnchant: {
@@ -638,7 +638,7 @@ SpectreEnchant: {
 		Se você atingir criticamente, você pode também conseguir uma esfera de cura
 		'Sua força vital será sua ruína'
 		'''
-	// WizardEffect: Revive health increased to 200, revive spirit count doubled, spirit damage doubled
+	// WizardEffect: Revive heal increased to 200, revive spirit count doubled, spirit damage doubled
 }
 
 SpiderEnchant: {
@@ -669,7 +669,6 @@ SquireEnchant: {
 		Increases mount acceleration, speed, and jump height by 1.25x
 		While mounted, grants a double jump and fall damage immunity
 		Allows the usage of hooks without dismounting
-		Increases the effectiveness of healing sources by 10%
 		'Squire, will you hurry?'
 		''' */
 	// WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
@@ -729,11 +728,11 @@ TungstenEnchant: {
 	// DisplayName: Tungsten Enchantment
 	/* Tooltip:
 		'''
-		Increases melee weapon size by 50% and whip range by 30%
+		Increases melee weapon size by 50% and whip range by 20%
 		Other weapons cause a shockwave that deals 75% of the hit's damage, on a 2.5 second cooldown
 		'Become fully accustomed to the intensity of its density'
 		''' */
-	// WizardEffect: Size bonus increased to 70%, whip range to 40%, shockwaves are 3x as large and frequent
+	// WizardEffect: Size bonus increased to 70%, whip range to 30%, and shockwaves are 3x as large and frequent
 }
 
 TurtleEnchant: {
@@ -758,7 +757,6 @@ ValhallaKnightEnchant: {
 		Increases mount acceleration, speed, and jump height by 1.5x
 		While mounted grants a horizontal and vertical dash, double jump, and fall damage immunity
 		Allows the usage of hooks without dismounting
-		Increases the effectiveness of healing sources by 15%
 		'Valhalla calls'
 		''' */
 	// WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
@@ -803,11 +801,14 @@ WoodEnchant: {
 
 WoodlandCharm: {
 	// DisplayName: Woodland Charm
-	// Tooltip: <right> in inventory to cycle carving
-	// OwlName: Owl Charm
-	// Squirrel: Increases max life by 40, but not to more than 400
-	// Owl: Spelunker and Shine Potion effect
-	// Bunny: +25% movement speed
+	/* Tooltip:
+		'''
+		Grants an effect based off the current carving
+		<right> in inventory to cycle carving
+		''' */
+	// Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 40, but not to more than 400"
+	// Owl: "[c/cdb997:Owl Carving:] Exposes nearby treasure and increases night vision"
+	// Bunny: "[c/cdb997:Bunny Carving:] 25% increased movement speed"
 }
 
 BoxofGizmos: {
@@ -921,8 +922,7 @@ DeathForce: {
 	// DisplayName: Force of Death
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your critical strikes fire Shadow Tendrils
-		[i:FargowiltasSouls/AncientShadowEnchant] Shadow Tendrils are empowered by repeated critical strikes
+		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your attacks fire Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
@@ -1255,8 +1255,6 @@ DubiousCircuitry: {
 		'''
 		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Defenseless
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
-		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
-		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
 		[i:FargowiltasSouls/ReinforcedPlating] Increases defense and damage reduction while debuffed
 		'Malware probably not included'
 		''' */
@@ -1715,7 +1713,7 @@ SupremeDeathbringerFairy: {
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
-		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		Greatly increases [i:FargowiltasSouls/Deerclawps] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
 		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to punch and slime enemies
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
@@ -1847,11 +1845,11 @@ DimensionSoul: {
 		Grants immunity to knockback, several debuffs, Shimmering, lava, fall damage, and mining explosives
 		Allows Supersonic running, flying, dashing, climbing, swimming, and waterwalking
 		[i:FargowiltasSouls/Devilshield] Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
-		[i:PanicNecklace] Increases movement speed and [i:FargowiltasSouls/HallowedPendant] length of invincibility after taking damage, [i:BrainOfConfusion] you have a chance to dodge attacks and [i:FargowiltasSouls/HallowedPendant] retaliate
+		[i:FargowiltasSouls/HallowedPendant] Increases length of invincibility after taking damage, [i:BrainOfConfusion] you have a chance to dodge attacks and [i:FargowiltasSouls/HallowedPendant] retaliate
 		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining ability and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 6 extra lures
 		[i:RoyalGel] Slimes become friendly, [i:FargowiltasSouls/AeolusBoots] flowers grow on the grass you walk on, and [i:VolatileGelatin][i:SporeSac][i:BoneHelm] you release damaging fog at nearby enemies
 		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects
-		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] and exploration potion buffs
+		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] emit light and expose nearby treasure
 		'The dimensions of Terraria at your fingertips'
 		''' */
 }
@@ -1872,7 +1870,7 @@ EternitySoul: {
 		Additional: Além disso, concede:
 		// Additional effects are automatically pulled from material tooltips
 		// Tooltips which start the with the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
-		// StartsWithFilter: "'"
+		// StartsWithFilter: "'|+"
 		// Tooltips which contain the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
 		// ContainsFilter: Following effects|Grants toggleable
 		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity'"
@@ -2001,7 +1999,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
 		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
-		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
+		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
@@ -3399,7 +3397,12 @@ BaronRelic: {
 
 HiveStaff: {
 	// DisplayName: Hive Staff
-	// Tooltip: "'The enslaved minions of a defeated foe...'"
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a hanging hive to swarm your enemies
+		'If ya can't beat 'em, bee 'em!'
+		''' */
 }
 
 ROBGyro: {
@@ -3454,11 +3457,6 @@ TheBiggestSting: {
 
 TestAccessory: {
 	// DisplayName: Test Accessory
-	// Tooltip: ""
-}
-
-PrimeSoul: {
-	// DisplayName: Prime Soul
 	// Tooltip: ""
 }
 
@@ -3582,7 +3580,7 @@ SisypheanFist: {
 	/* Tooltip:
 		'''
 		Allows you to pick up giant boulders while grounded and hurl them towards your cursor
-		Boulder damage scales with its speed, and pierces through enemies with low health
+		Boulder damage scales with its speed, and pierces through enemies with low life
 		''' */
 }
 
@@ -3749,11 +3747,6 @@ Devilshield: {
 		Absorbs 25% of damage done to players on your team when above 25% life
 		Enemies are more likely to target you
 		''' */
-}
-
-Devilstone: {
-	// DisplayName: Devilstone
-	// Tooltip: ""
 }
 
 MainframePainting: {
@@ -4131,7 +4124,7 @@ PlanksSofa: {
 }
 
 PlanksWorkbench: {
-	// DisplayName: Living Wood Planks Workbench
+	// DisplayName: Living Wood Planks Work Bench
 	// Tooltip: ""
 }
 
@@ -4393,7 +4386,7 @@ StargazersSpectacles: {
 		Drinking healing potions generates up to 10 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
-		Stars can endure twice of the used healing potion's health in damage before shattering
+		Stars can endure twice of the used healing potion's life in damage before shattering
 		''' */
 }
 
@@ -4492,12 +4485,20 @@ OmmatophoreStaff: {
 
 SlimyBranch: {
 	// DisplayName: Slimy Branch
-	// Tooltip: Summons Escarghost
+	/* Tooltip:
+		'''
+		Summons Escarghost
+		Drops rarely from any enemy during a Blizzard
+		''' */
 }
 
 PortableAntColony: {
 	// DisplayName: Portable Ant Colony
-	// Tooltip: Summons Tyrantlion
+	/* Tooltip:
+		'''
+		Summons Tyrantlion
+		Drops rarely from any enemy during a Sandstorm
+		''' */
 }
 
 CaptainEnchant: {
@@ -4519,7 +4520,7 @@ ProspectorEnchant: {
 		Digs soft tiles and Stone in a 3x3 area
 		60% increased mining speed
 		Grants immunity to mining explosives
-		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
+		You emit light and expose nearby treasure
 		'The planet trembles with each swing of your pick'
 		''' */
 	// WizardEffect: Capped mining speed
@@ -4559,5 +4560,63 @@ Sparkthrower: {
 		'''
 		Uses gel for ammo
 		Grinds off flaming embers
+		''' */
+}
+
+EscarghostRelic: {
+	// DisplayName: Escarghost Relic
+	// Tooltip: ""
+}
+
+EscarghostMask: {
+	// DisplayName: Escarghost Mask
+	// Tooltip: ""
+}
+
+Rocksong: {
+	// DisplayName: Rocksong
+	/* Tooltip:
+		'''
+		Conjure rocks and fire them at your cursor
+		Conjures twice as many rocks if near terrain
+		Hold <right> to stop up to 8 conjured rocks from being fired
+		''' */
+}
+
+CardboardCrate: {
+	// DisplayName: Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	// DisplayName: Heavy Duty Cardboard Crate
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+CaptainsHandcannon: {
+	// DisplayName: Captain's Handcannon
+	/* Tooltip:
+		'''
+		If you have cannonballs, occasionally fires them alongside bullets
+		<right> to fire only cannonballs at a higher rate
+		''' */
+}
+
+PirateCanon: {
+	// DisplayName: The Pirate Canon
+	/* Tooltip:
+		'''
+		Critical hits deal more damage and inflict midas
+		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
+		''' */
+}
+
+DeathBloom: {
+	// DisplayName: Death Bloom
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		Summons a corpse flower to cough out pollen at nearby enemies
+		'Only plastic flowers never die'
 		''' */
 }

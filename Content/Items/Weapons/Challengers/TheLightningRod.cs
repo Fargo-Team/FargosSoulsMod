@@ -58,11 +58,5 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             .AddTile(TileID.Anvils)
             .Register();
         }
-        /*
-        public override void AddRecipes()
-        {
-            CreateRecipe().AddIngredient<TreasureGuardianBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
-        }
-        */
     }
 }

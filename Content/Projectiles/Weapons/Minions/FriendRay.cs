@@ -11,14 +11,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class FriendRay : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
         public FriendRay() : base(120) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Love Ray");
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 
@@ -57,17 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.Center = Main.player[Projectile.owner].Center + offset.RotatedBy(Projectile.ai[0]);
                 Projectile.velocity = Vector2.Normalize(Main.MouseWorld - Projectile.Center);
             }
-            /*int ai1 = (int)Projectile.ai[1];
-            if (ai1 > -1 && ai1 < Main.maxProjectiles && Main.projectile[ai1].active 
-                && Main.projectile[ai1].type == ModContent.ProjectileType<SparklingLove>())
-            {
-                Projectile.Center = Main.projectile[ai1].Center;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
+            
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -75,7 +63,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.localAI[0] == 0f)
             {
                 SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
-                //SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
             }
             float num801 = 0.5f;
             Projectile.localAI[0] += 1f;
@@ -90,7 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.scale = num801;
             }
             float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
@@ -144,8 +130,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
         }
@@ -153,7 +137,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.Lovestruck, 300);
-            //target.immune[Projectile.owner] = 1;
         }
     }
 }

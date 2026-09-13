@@ -185,7 +185,7 @@ AtrophiedBuff: {
 
 BerserkedBuff: {
 	DisplayName: Свирепость
-	Description: Урон и скорость атаки увеличены, защита снижена, вы не можете себя контролировать
+	Description: Скорость атаки увеличена, защита снижена, вы не можете себя контролировать
 }
 
 BloodDrinkerBuff: {
@@ -432,7 +432,7 @@ PlanterasChildBuff: {
 	Description: Дитя Плантеры защищает вас
 }
 
-PungentEyeballBuff: {
+LithosphericLanternBuff: {
 	DisplayName: Мрачный фонарь
 	Description: Мрачный фонарь защищает вас
 }
@@ -525,11 +525,6 @@ OriPoisonBuff: {
 SolarFlareBuff: {
 	DisplayName: Солнечная вспышка
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-CorruptingBuff: {
-	DisplayName: Увядание
-	Description: Вы увядаете
 }
 
 TimeFrozenBuff: {
@@ -694,13 +689,6 @@ QuicksandBuff: {
 	Description: Вы тонете
 }
 
-RunicRitualBuff: {
-	DisplayName: Рунический ритуал
-	Description: Вы заряжаете ману
-	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
-	FailureText: Недостаточно маны
-}
-
 DragonSupportBuff: {
 	DisplayName: Та самая дракониха!
 	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
@@ -786,4 +774,19 @@ SoulMinionBuff: {
 GuttedHeartCDBuff: {
 	DisplayName: Перезарядка выпотрошенного сердца
 	Description: Ваш щит из зрящих восстанавливается
+}
+
+BeeDamageBuff: {
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
+}
+
+ShadowAmplifyBuff: {
+	// DisplayName: Shadow Amplify Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
 }

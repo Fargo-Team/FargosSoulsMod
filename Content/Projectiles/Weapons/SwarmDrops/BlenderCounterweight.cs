@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
     public class BlenderCounterweightLoose : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", "BlenderCounterweight");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.BlenderCounterweight.KEY;
 
         public override void SetStaticDefaults()
         {

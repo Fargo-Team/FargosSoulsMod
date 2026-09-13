@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -23,18 +24,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPCID.Sets.SpecificDebuffImmunity[Type] = NPCID.Sets.SpecificDebuffImmunity[NPCID.QueenBee];
 
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
-        }
-
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(
-                      ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[NPCID.QueenBee],
-                      quickUnlock: true
-                  );
-            bestiaryEntry.Info.AddRange([
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundJungle,
-                new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.RoyalSubject")
-            ]);
         }
 
         public override void SetDefaults()
@@ -63,36 +52,73 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
-            return ContactDamageTimer >= 120;
+            return ContactDamageTimer >= 60;
         }
-        public override void AI()
+        public ref float ParentID => ref NPC.ai[0];
+        public ref float XOffset => ref NPC.ai[1];
+        public ref float YOffset => ref NPC.ai[2];
+        public int Timer;
+        public override bool PreAI()
         {
-            /*if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee)
-                && !NPC.AnyNPCs(NPCID.QueenBee))
-            {
-                NPC.life = 0;
-                NPC.HitEffect();
-                NPC.checkDead();
-                return;
-            }*/
+            ContactDamageTimer++;
 
-            if (ContactDamageTimer < 120)
-                ContactDamageTimer++;
-
-            //tries to stinger, force into dash
-            if (NPC.ai[0] != 0)
+            if (Timer == 0)
             {
-                NPC.ai[0] = 0f;
-                NPC.netUpdate = true;
+                if (!NPC.HasPlayerTarget)
+                {
+                    NPC.active = false;
+                    return false;
+                }
+                Player player = Main.player[NPC.target];
+                var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * (380 + XOffset) + Vector2.UnitY * YOffset;
+                QueenBee.Movement(NPC, desiredPos, 1, 15);
+
+                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                if (NPC.Distance(desiredPos) < 30)
+                {
+                    Timer = 1;
+                }
+
+            }
+            else
+            {
+                int telegraphTime = WorldSavingSystem.MasochistModeReal ? 28 : 38;
+                int dashTime = 120;
+                Timer++;
+                if (Timer < telegraphTime)
+                {
+                    float rot = MathHelper.PiOver2 * 0.22f;
+                    NPC.rotation = MathHelper.Lerp(NPC.rotation, rot * -NPC.direction, 0.1f);
+                    NPC.velocity.X = -NPC.direction * 2;
+                    NPC.velocity.Y *= 0.8f;
+                }
+                else if (Timer < telegraphTime + dashTime)
+                {
+                    if (Timer == telegraphTime)
+                    {
+                        var dashSound = QueenBee.DashSound;
+                        dashSound.Pitch += 0.2f;
+                        SoundEngine.PlaySound(dashSound, NPC.Center);
+                    }
+                        
+
+                    NPC.localAI[0] = 1;
+                    NPC.velocity.X = NPC.direction * 24;
+                    NPC.rotation = 0;
+                    NPC.velocity.Y = 0;
+
+                    if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
+                        new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                }
+                else
+                {
+                    NPC.active = false;
+                    return false;
+                }
             }
 
-            if (NPC.ai[1] != 2f && NPC.ai[1] != 3f)
-            {
-                NPC.ai[1] = 2f;
-                NPC.netUpdate = true;
-            }
-
-            NPC.position -= NPC.velocity / 3;
+            return false;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
@@ -110,17 +136,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override bool CheckDead()
         {
-            NPC queenBee = FargoSoulsUtil.NPCExists(EModeGlobalNPC.beeBoss, NPCID.QueenBee);
-            if (queenBee != null && FargoSoulsUtil.HostCheck
-                && queenBee.GetGlobalNPC<QueenBee>().BeeSwarmTimer < 600) //dont change qb ai during bee swarm attack
-            {
-                queenBee.ai[0] = 0f;
-                queenBee.ai[1] = 4f; //trigger dashes, but skip the first one
-                queenBee.ai[2] = -44f;
-                queenBee.ai[3] = 0f;
-                queenBee.netUpdate = true;
-            }
-
             if (NPC.DeathSound != null)
                 SoundEngine.PlaySound(NPC.DeathSound.Value, NPC.Center);
 

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 {
     public class GolemDeathraySmall : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayGolem");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayGolem.KEY;
         public GolemDeathraySmall() : base(60) { }
         public override void AI()
         {
@@ -24,24 +24,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*int ai1 = (int)Projectile.ai[1];
-            if (Main.npc[ai1].active && Main.npc[ai1].type == NPCID.GolemHeadFree
-                && Main.npc[ai1].GetGlobalNPC<NPCs.EModeGlobalNPC>().masoBool[0])
-            {
-                Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
+            
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
-            }
-            if (Projectile.localAI[0] == 0f)
-            {
-                //SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
             }
             float num801 = 0.15f;
             Projectile.localAI[0] += 1f;
@@ -56,7 +42,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
                 Projectile.scale = num801;
             }
             float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
@@ -81,31 +66,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             num807 /= num805;
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
-            //Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            //for (int num809 = 0; num809 < 2; num809 = num3 + 1)
-            //{
-            //    float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-            //    float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-            //    Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-            //    int num812 = Dust.NewDust(vector79, 0, 0, DustID.CopperCoin, vector80.X, vector80.Y, 0, default, 1f);
-            //    Main.dust[num812].noGravity = true;
-            //    Main.dust[num812].scale = 1.7f * growScale;
-            //    num3 = num809;
-            //}
-            //if (Main.rand.NextBool(5))
-            //{
-            //    Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-            //    int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.CopperCoin, 0f, 0f, 100, default, 1.5f);
-            //    Dust dust = Main.dust[num813];
-            //    dust.velocity *= 0.5f;
-            //    Main.dust[num813].scale *= growScale;
-            //    Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
-            //}
-
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
-
-
             Projectile.position -= Projectile.velocity;
 
             TelegraphEffects();
@@ -115,11 +75,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         {
             return false;
         }
-
-        //public override Color? GetAlpha(Color lightColor)
-        //{
-        //    return base.GetAlpha(lightColor) * (0.5f + 0.5f * Projectile.localAI[0] / maxTime);
-        //}
 
         public override void OnKill(int timeLeft)
         {

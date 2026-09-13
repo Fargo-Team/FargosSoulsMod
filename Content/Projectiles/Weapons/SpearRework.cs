@@ -75,15 +75,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             }
             else //backswing
             {
-                //projectile.friendly = false; //no hit on backswing
                 projectile.ai[0] = (duration + WaitTime - projectile.ai[1]) / (duration / 2);
                 projectile.velocity = projectile.velocity.RotatedBy(swingDirection * projectile.spriteDirection * -Math.PI / (Swing * player.itemAnimationMax));
             }
-            //if (projectile.ai[1] == duration / 2)
-            //SoundEngine.PlaySound(SoundID.Item1, player.Center);
 
             projectile.ai[1]++;
-            //projectile.velocity = Vector2.Normalize(projectile.velocity); //store direction
             projectile.Center = player.MountedCenter + Vector2.SmoothStep(Vector2.Normalize(projectile.velocity) * HoldoutRangeMin, Vector2.Normalize(projectile.velocity) * HoldoutRangeMax, projectile.ai[0]);
             projectile.position -= projectile.velocity;
 
@@ -95,28 +91,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             else
             {
                 projectile.rotation += MathHelper.ToRadians(135f);
-            }
-
-
-            //extra effects
-            switch (projectile.type)
-            {
-                /*
-                case ProjectileID.ChlorophytePartisan:
-                    {
-                        if (projectile.ai[1] == duration / 2 + WaitTime * 2 / 3 && FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, projectile.velocity * 5, ProjectileID.SporeCloud, projectile.damage / 3, projectile.knockBack / 3, Main.myPlayer);
-                        }
-                        break;
-                    }
-                */
-                /*
-            case ProjectileID.TheRottedFork:
-                {
-                    break;
-                }
-                */
             }
         }
 

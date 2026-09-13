@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Bolt");
             Main.projFrames[Projectile.type] = 5;
         }
 
@@ -28,7 +27,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
-            //AIType = ProjectileID.PhantasmalBolt;
             Projectile.penetrate = -1;
             Projectile.alpha = 255;
             Projectile.hostile = true;
@@ -92,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, glowColor: Color.White, glowRadius: 2f);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
     }

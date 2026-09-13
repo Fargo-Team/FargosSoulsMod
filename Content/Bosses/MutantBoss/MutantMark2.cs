@@ -14,11 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
     {
         public override string Texture => "Terraria/Images/Projectile_226";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Crystal Leaf");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;

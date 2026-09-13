@@ -230,21 +230,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            //whips no longer benefit from melee speed bonus
-            /*if (Player.HeldItem.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[Player.HeldItem.shoot] && !Player.HasEffect<TikiEffect>())
-            {
-                Player.GetAttackSpeed(DamageClass.Melee) = 1;
-            }*/
-            //Player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) /= Player.GetAttackSpeed(DamageClass.Melee);
-
-            if (Player.happyFunTorchTime && ++TorchGodTimer > 60)
-            {
-                TorchGodTimer = 0;
-
-                float ai0 = Main.rand.NextFloat(-2f, 2f);
-                float ai1 = Main.rand.NextFloat(-2f, 2f);
-                Projectile.NewProjectile(Player.GetSource_Misc("TorchGod"), Main.rand.NextVector2FromRectangle(Player.Hitbox), Vector2.Zero, ModContent.ProjectileType<TorchGodFlame>(), 20, 0f, Main.myPlayer, ai0, ai1);
-            }
 
             if (AdamantiteWeaponSpeed > 0)
                 AdamantiteWeaponSpeed--;

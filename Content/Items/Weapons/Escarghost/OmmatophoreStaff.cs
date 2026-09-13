@@ -14,11 +14,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
     public class OmmatophoreStaff : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Escarghost", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
 
         public override void SetDefaults()
         {
-            Item.damage = 20;
+            Item.damage = 28;
             Item.DamageType = DamageClass.Magic;
             Item.width = 40;
             Item.height = 44;
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
 
     public class OmmatophoreStaffProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Escarghost", "OmmatophoreStaff");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 1;
@@ -78,6 +78,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
         public ref float AttackCheck => ref Projectile.ai[1];
         public ref float VisualsTimer => ref Projectile.ai[2];
         public override bool? CanDamage() => false;
+        bool startCheck;
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
@@ -92,6 +93,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
                 Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
                 Projectile.direction = Projectile.spriteDirection = Math.Sign(player.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition()));
                 player.ChangeDir(Projectile.direction);
+                if (!startCheck)
+                {
+                    startCheck = true;
+                    ItemTime = SwingTime - 5;
+                }
             }
 
             Projectile.rotation = MathF.Sin(MathHelper.PiOver2 * 0.1f * ItemTime) * 0.1f;
@@ -116,10 +122,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
                 new SparkParticle(projPos + player.velocity, dustVel, Color.HotPink, 0.5f, 15, true, Color.White).Spawn();
             }
 
-            if (progress > 0.8f)
+            if (progress > 0.9f)
             {
                 if (AttackCheck == 0)
                 {
+                    bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || !player.CheckMana(player.HeldItem, -1, false);
+                    if (cancel)
+                    {
+                        Projectile.Kill();
+                        return false;
+                    }
                     AttackCheck = 1;
                     Projectile.netUpdate = true;
                     if (Projectile.owner == Main.myPlayer && Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem, -1, true, false))
@@ -128,11 +140,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
                         Vector2 pos = Collision.SolidCollision(projPos, 24, 24) ? player.Top + (Vector2.UnitX * 6 * Projectile.direction) : projPos;
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, dir, ModContent.ProjectileType<SpiritShotFriendly>(), Projectile.damage, 0f, Main.myPlayer, 0f, 15);
                     }
-                }
-                bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || !player.CheckMana(player.HeldItem, -1, false);
-                if (cancel)
-                {
-                    Projectile.Kill();
                 }
             }
             else

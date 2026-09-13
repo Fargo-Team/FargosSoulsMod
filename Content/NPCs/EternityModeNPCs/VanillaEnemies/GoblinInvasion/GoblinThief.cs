@@ -24,13 +24,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetDefaults(NPC entity)
         {
             ShoulderOffset = new Vector2(8, 2);
-            swordHandleIndent = 1;
             armRotation = MathHelper.ToRadians(10);
             swordRotation = 0;
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Arm");
+            swordOrigin = new(2, 12);
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.ThiefKnife.KEY;
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.Thief_Arm.KEY;
             flipSword = true;
-
+            
             base.SetDefaults(entity);
         }
         public override void OnKill(NPC npc)
@@ -77,9 +77,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             //float speedMult = (npc.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0) ? 1.5f : 1;
             bool walkNormal = true;
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.ThiefKnife.KEY;
             flipSword = true;
-            swordOriginSide = new Vector2(-1, 1);
+            //swordOriginSide = new Vector2(-1, 1);
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest();
@@ -126,14 +126,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     }
                     float x = (StabTimer - cooldown - windup) / (float)stab;
                     armRotation = Utils.AngleLerp(MathHelper.ToRadians(90), 0, x);
-                    swordRotation = Utils.AngleLerp(0, MathHelper.ToRadians(60), x);
+                    swordRotation = Utils.AngleLerp(0, MathHelper.ToRadians(-60), x);
                     ShoulderOffset = Vector2.Lerp(new Vector2(8, 2), new Vector2(-4, 2), x * x * x * x);
                 }
                 else if (StabTimer < cooldown + windup + stab + endLag)
                 {
                     float x = (StabTimer - cooldown - stab - windup) / (float)endLag;
                     armRotation = Utils.AngleLerp(0, MathHelper.ToRadians(10), 1 - (1 - x) * (1 - x));
-                    swordRotation = Utils.AngleLerp(MathHelper.ToRadians(60), 0, 1 - (1 - x) * (1 - x));
+                    swordRotation = Utils.AngleLerp(MathHelper.ToRadians(-60), 0, 1 - (1 - x) * (1 - x));
                     ShoulderOffset = Vector2.Lerp(new Vector2(-4, 2), new Vector2(8, 2), x);
                 }
 
@@ -186,7 +186,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed, 9, 0.2f);
 
                     swordTexture = "Terraria/Images/Gore_410";
-                    swordOriginSide = new Vector2(1, 1);
+                    swordRotation = MathHelper.ToRadians(0);
+                    swordOrigin = new Vector2(12, 34);
+                    //swordOriginSide = new Vector2(1, 1);
                     flipSword = false;
                     //throw weapon
                     int cooldown = 60;
@@ -213,8 +215,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         }
                         if (x > 0.5f)
                         {
-                            swordOriginSide = new Vector2(-1, 1);
-                            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
+                            //swordOriginSide = new Vector2(-1, 1);
+                            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.ThiefKnife.KEY;
+                            swordRotation = 0;
+                            swordOrigin = new(2, 12);
                             flipSword = true;
                         }
                     }

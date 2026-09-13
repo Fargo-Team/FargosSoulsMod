@@ -110,9 +110,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SnowEnchantBuildup;
         public int SnowDelay;
         public bool GoldEnchMoveCoins;
-        public bool GoldShell;
-        private int goldHP;
-        public float HallowHealTotal;
         public int HuntressStage;
         public int HuntressMissCD;
         public double AdamantiteSpread;
@@ -158,6 +155,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MoltenAmplified;
 
         public int HallowRepelTime;
+        public int TempHealthToGrant;
+        public int TempHealth;
         public float TurtleShellHP = TurtleEffect.TurtleShellMaxHP;
         public bool TurtleShellBroken;
         public bool ShellHide;
@@ -203,7 +202,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool VoidSoul;
         public bool Eternity;
-        public float TinEternityDamage;
 
         public int MinionSlotsNonstack;
         public int SentrySlotsNonstack;
@@ -222,6 +220,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SupremeDeathbringerFairy;
 
         public int IsDashingTimer;
+        public float DashSpinRotation;
         public bool DeerSinewNerf;
 
         // pure heart
@@ -233,9 +232,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         //lithospheric lantern
         public bool LanternGuarding;
-        public int RunicRitualManaGoal;
-        public int RunicRitualManaStored;
-        public int RunicRitualTime;
         public bool CrystalSkullMinion;
         public bool CrystalSkull;
         public bool SecurityWallet;
@@ -244,6 +240,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool FusedLensCursed;
         public bool FusedLensIchor;
         public bool DubiousCircuitry;
+        public bool DubiousCircuitryBuffer;
         public bool Supercharged;
         public bool TwinsInstall;
         public bool Probes;
@@ -410,6 +407,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     HasDash = true;
             }
         }
+
+        public bool XolrDashActive;
+
+        public int xolrDashDelay;
 
         public int WeaponUseTimer;
 

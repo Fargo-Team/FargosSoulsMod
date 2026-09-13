@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Common
         {
             return WorldSavingSystem.EternityMode && Player.FargoSouls().MutantsPactSlot;
         }
-        public override string FunctionalTexture => FargoAssets.GetAssetString("UI", "EnchantSlotIcon");
+        public override string FunctionalTexture => FargoTexture.UI.EnchantSlotIcon.KEY;
         //public override string FunctionalBackgroundTexture => "FargowiltasSouls/Assets/UI/EnchantSlotBackground";
         //public override string VanityBackgroundTexture => "FargowiltasSouls/Assets/UI/EnchantSlotBackground";
         //public override string DyeBackgroundTexture => "FargowiltasSouls/Assets/UI/EnchantSlotBackground";

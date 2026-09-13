@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Baby Guardian");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             Main.projFrames[Type] = 4;
@@ -32,7 +31,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.timeLeft = 360;
             Projectile.hide = true;
@@ -64,16 +62,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.localAI[0] = 1;
-                //Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
                 Projectile.hide = false;
                 Projectile.ai[1] = Main.rand.Next(3);
-
-                /*for (int i = 0; i < 50; i++)
-                {
-                    Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                    int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                    Main.dust[dust].noGravity = true;
-                }*/
             }
 
             if (++Projectile.localAI[0] > 30 && Projectile.localAI[0] < 120)
@@ -87,7 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             {
                 var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
-                //metaPos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
                 metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, Projectile.width * 1 - 2f);
             }
 
@@ -113,7 +102,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
 

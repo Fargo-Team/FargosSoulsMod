@@ -59,23 +59,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
-
-
-        /*public static MethodInfo ApprenticeShootMethod
-        {
-            get;
-            set;
-        }
-        public override void Load()
-        {
-            ApprenticeShootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
-        }
-        public static void ApprenticeShoot(Player player, int playerWhoAmI, Item item, int weaponDamage)
-        {
-            object[] args = new object[] { playerWhoAmI, item, weaponDamage };
-            ApprenticeShootMethod.Invoke(player, args);
-        }*/
-
     }
     public class ApprenticeSupport : AccessoryEffect
     {
@@ -93,15 +76,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool forceEffect = modPlayer.ForceEffect<ApprenticeEnchant>();
-
-            
-            //Main.NewText(player.GetCooldown<ApprenticeSupport>());
-            //Main.NewText(modPlayer.ApprenticeItemUse);
-            //if (FargoSoulsPlayer.ApprenticeSupportItem != null) Main.NewText(FargoSoulsPlayer.ApprenticeSupportItem);
-            
-            
-
-            bool usedItem = false;
             int length = 3; //seconds
 
             //update item cd
@@ -113,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.SetCooldown<ApprenticeSupport>(length * 60);
             }
 
-            if (player.controlUseItem && /* item != player.HeldItem && */ player.GetCooldown<ApprenticeSupport>() == 0)
+            if (player.controlUseItem && player.GetCooldown<ApprenticeSupport>() == 0)
             {
                 FargoSoulsPlayer.ApprenticeSupportItem = player.HeldItem;
                 Item item = FargoSoulsPlayer.ApprenticeSupportItem;
@@ -149,7 +123,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         int itemtimemax = player.itemTimeMax;
                         shootMethod.Invoke(player, [player.whoAmI, item2, damage]); // all the OnSpawn stuff already runs here
                         SoundEngine.PlaySound(item2.UseSound, player.Center);
-                        usedItem = true;
 
                         modPlayer.ApprenticeItemUse = item2.useAnimation;
 

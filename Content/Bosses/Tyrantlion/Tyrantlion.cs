@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
     public class Tyrantlion : ModNPC
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Tyrantlion.Tyrantlion_Bosses.KEY;
 
 
         #region Variables
@@ -136,13 +136,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             if (!Main.dedServ)
             {
-                TyrantlionHead = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionHead");
+                TyrantlionHead = FargoTexture.Content.Bosses.Tyrantlion.TyrantlionHead.Asset;
                 TyrantlionUpperArm = new Asset<Texture2D>[2];
                 for (int i = 0; i < 2; i++)
-                    TyrantlionUpperArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Upper{i}");
+                    TyrantlionUpperArm[i] = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Content/Bosses/Tyrantlion/TyrantlionArm_Upper{i}");
                 TyrantlionLowerArm = new Asset<Texture2D>[3];
                 for (int i = 0; i < 3; i++)
-                    TyrantlionLowerArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Lower{i}");
+                    TyrantlionLowerArm[i] = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Content/Bosses/Tyrantlion/TyrantlionArm_Lower{i}");
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

@@ -154,11 +154,6 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            //if (!WorldSavingSystem.EternityMode)
-            //    return;
-
-            //base.DrawSelf(spriteBatch);
-
             CalculatedStyle style = GetDimensions();
             // Logic
             if (IsMouseHovering && !dragging)
@@ -184,13 +179,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                 }
                 else
                     text += $"\n[c/787878:{TextHoldShift}]";
-
-                /*Utils.DrawBorderString(
-                    spriteBatch,
-                    text,
-                    textPosition,
-                    Color.White);*/
-
 
                 UICommon.TooltipMouseText(text);
             }

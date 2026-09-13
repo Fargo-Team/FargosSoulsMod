@@ -31,11 +31,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
             Item.consumable = true;
             Item.createTile = ModContent.TileType<MutantStatueTile>();
         }
-
-        public override void AddRecipes()
-        {
-
-        }
     }
     [LegacyName("MutantStatue")]
     public class MutantStatueTile : ModTile
@@ -46,8 +41,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
             Main.tileFrameImportant[Type] = true;
             Main.tileObsidianKill[Type] = true;
             Main.tileNoAttach[Type] = true;
-
-
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
             TileObjectData.newTile.StyleMultiplier = 2;
@@ -60,14 +53,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
             TileObjectData.addTile(Type);
 
             LocalizedText name = CreateMapEntryName();
-            // name.SetDefault("Mutant Statue");
             AddMapEntry(new Color(144, 144, 144), name);
         }
-        /*
-        public override void KillMultiTile(int i, int j, int frameX, int frameY)
-        {
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 48, 48, ModContent.ItemType<Items.Placables.MutantStatue>());
-        }
-        */
     }
 }

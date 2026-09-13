@@ -1,3 +1,4 @@
+using Daybreak.Common.Rendering;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
@@ -23,7 +24,6 @@ namespace FargowiltasSouls.Content.Projectiles
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Glow Ring");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
 
@@ -349,6 +349,7 @@ namespace FargowiltasSouls.Content.Projectiles
             //spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             return false;
         }
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.DestroyerCircleTelegraph.Parameters> DestroyerCircleShader;
         public void DrawDestroyerTelegraph()
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
@@ -366,22 +367,26 @@ namespace FargowiltasSouls.Content.Projectiles
                 return;
             var maxOpacity = 0.3f * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.DestroyerCircleTelegraph");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("color", color.ToVector4());
+            DestroyerCircleShader ??= Core.AssetReferences.Assets.Effects.Shaders.DestroyerCircleTelegraph.CreateAutoloadPass();
+
+            DestroyerCircleShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            DestroyerCircleShader.Parameters.radius = radius;
+            DestroyerCircleShader.Parameters.anchorPoint = auraPos;
+            DestroyerCircleShader.Parameters.screenPosition = Main.screenPosition;
+            DestroyerCircleShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            DestroyerCircleShader.Parameters.maxOpacity = maxOpacity;
+            DestroyerCircleShader.Parameters.color = color.ToVector4();
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, DestroyerCircleShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            DestroyerCircleShader.Apply();
+
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
         }

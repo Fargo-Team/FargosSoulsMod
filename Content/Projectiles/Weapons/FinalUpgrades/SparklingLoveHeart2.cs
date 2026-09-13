@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class SparklingLoveHeart2 : SparklingLoveHeart
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", "FakeHeart");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.FakeHeart.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -26,16 +26,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         {
             target.AddBuff(BuffID.Lovestruck, 300);
             target.immune[Projectile.owner] = 1;
-
-            /*if (Projectile.owner == Main.myPlayer)
-            {
-                int healAmount = 2;
-                Main.player[Main.myPlayer].HealEffect(healAmount);
-                Main.player[Main.myPlayer].statLife += healAmount;
-
-                if (Main.player[Main.myPlayer].statLife > Main.player[Main.myPlayer].statLifeMax2)
-                    Main.player[Main.myPlayer].statLife = Main.player[Main.myPlayer].statLifeMax2;
-            }*/
         }
     }
 }

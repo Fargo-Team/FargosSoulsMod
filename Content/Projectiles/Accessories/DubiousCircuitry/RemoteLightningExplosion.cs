@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
 {
     public class RemoteLightningExplosion : CobaltExplosion
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "CobaltExplosion");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CobaltExplosion.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -49,6 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
                 modifiers.DisableSound();
             }
             //doing it like this bc scaled projectile damage doesnt work?
+            if (target.FargoSouls().DubiousCircuitry) // no damage if dubious, DoT instead
+                return;
             if (Main.masterMode) modifiers.SourceDamage.Flat += 270;
             else if (Main.expertMode) modifiers.SourceDamage.Flat += 180;
             else modifiers.SourceDamage.Flat += 120;

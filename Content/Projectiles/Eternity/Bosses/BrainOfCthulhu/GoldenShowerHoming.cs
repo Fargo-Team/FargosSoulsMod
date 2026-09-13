@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
     {
         public override string Texture => "Terraria/Images/Projectile_288";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Golden Shower");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -76,18 +71,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                     float targetAngle = vel.ToRotation();
                     Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, 0.025f));
                 }
-
-                /*
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && !hitATile && Collision.SolidTiles(Projectile.Center, 0, 0))
-                {
-                    hitATile = true;
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        for (int i = 0; i < 8; i++)
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY.RotatedBy(2 * Math.PI / 8 * i) * 2f, ProjectileID.CrimsonSpray, 0, 0f, Main.myPlayer, 8f);
-                    }
-                }
-                */
             }
             else //ai1 below 0 rn
             {

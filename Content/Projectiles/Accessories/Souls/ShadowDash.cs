@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ShadowDash : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

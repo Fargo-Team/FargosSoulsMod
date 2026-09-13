@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -134,15 +135,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             {
                 NPC.TargetClosest(false);
                 NPC.localAI[3] = 1;
-                /*if (NPC.Distance(Main.player[NPC.target].Center) < 1500)
-                {
-                    NPC.localAI[3] = 1;
-                }
-                else
-                {
-                    Movement(Main.player[NPC.target].Center, 0.8f, 32f);
-                    return;
-                }*/
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -241,15 +233,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         else
                         {
                             float accel = 2f;
-                            /*if (Math.Abs(player.Center.X - NPC.Center.X) > 1200) //secretly fast run
-                            {
-                                accel = 24f;
-                            }
-                            else
-                            {
-                                if (Math.Abs(NPC.velocity.X) > 2)
-                                    NPC.velocity.X *= 0.97f;
-                            }*/
                             if (player.Center.X > NPC.Center.X)
                                 NPC.velocity.X = (NPC.velocity.X * 20 + accel) / 21;
                             else
@@ -616,15 +599,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                     SoundEngine.PlaySound(SoundID.ForceRoarPitched, player.Center);
                 }
-                /*
-                Vector2 dustOffset = Vector2.Normalize(player.Center - NPC.Center) * auraDistance;
-                for (int i = 0; i < 20; i++) //dust ring for enrage range
-                {
-                    int d = Dust.NewDust(NPC.Center + dustOffset.RotatedByRandom(2 * Math.PI), 0, 0, DustID.BlueTorch, Scale: 2f);
-                    Main.dust[d].velocity = NPC.velocity;
-                    Main.dust[d].noGravity = true;
-                }
-                */
             }
         }
 
@@ -687,15 +661,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 if (NPC.frame.Y >= frameHeight * 7)
                     NPC.frame.Y = 0;
             }
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            /*if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Frostburn, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-            }*/
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -789,12 +754,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
              );
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.NatureAuraShader.Parameters> NatureAuraShader;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = drawColor;
@@ -839,36 +803,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         }
                     }
 
-                    /*Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Nature/NatureChampion_Neck", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                    Vector2 position = Main.npc[i].Center;
-                    Vector2 mountedCenter = NPC.Center + new Vector2(54 * NPC.spriteDirection, -10);
-                    Rectangle? sourceRectangle = new Rectangle?();
-                    Vector2 origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.5f);
-                    float num1 = texture.Height;
-                    Vector2 vector24 = mountedCenter - position;
-                    float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;
-                    bool flag = true;
-                    if (float.IsNaN(position.X) && float.IsNaN(position.Y))
-                        flag = false;
-                    if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
-                        flag = false;
-                    while (flag)
-                        if (vector24.Length() < num1 + 1.0)
-                        {
-                            flag = false;
-                        }
-                        else
-                        {
-                            Vector2 vector21 = vector24;
-                            vector21.Normalize();
-                            position += vector21 * num1;
-                            vector24 = mountedCenter - position;
-                            Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
-                            color2 = NPC.GetAlpha(color2);
-                            Main.EntitySpriteDraw(texture, position - screenPos, sourceRectangle, color2, rotation, origin, 1f, 
-                                position.X < mountedCenter.X ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
-                        }*/
-
                     DrawHead(spriteBatch, screenPos, Lighting.GetColor((int)Main.npc[i].Center.X / 16, (int)Main.npc[i].Center.Y / 16), Main.npc[i]);
                 }
             }
@@ -885,20 +819,22 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     return false;
                 var maxOpacity = NPC.Opacity;
 
-                ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.NatureAuraShader");
-                borderShader.TrySetParameter("colorMult", 7.35f);
-                borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-                borderShader.TrySetParameter("radius", radius);
-                borderShader.TrySetParameter("anchorPoint", auraPos);
-                borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-                borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                borderShader.TrySetParameter("playerPosition", target.Center);
-                borderShader.TrySetParameter("maxOpacity", maxOpacity);
+                NatureAuraShader ??= ShaderEffect.Auras.NatureAuraShader.CreateAutoloadPass();
+                NatureAuraShader.Parameters.colorMult = 7.35f;
+                NatureAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+                NatureAuraShader.Parameters.radius = radius;
+                NatureAuraShader.Parameters.anchorPoint = auraPos;
+                NatureAuraShader.Parameters.screenPosition = Main.screenPosition;
+                NatureAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                NatureAuraShader.Parameters.playerPosition = target.Center;
+                NatureAuraShader.Parameters.maxOpacity = maxOpacity;
 
                 spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
                 spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, NatureAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+                NatureAuraShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 spriteBatch.End();
@@ -910,13 +846,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         private void DrawHead(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor, NPC head)
         {
-            if (!Terraria.GameContent.TextureAssets.Npc[NPC.type].IsLoaded)
+            if (!TextureAssets.Npc[NPC.type].IsLoaded)
                 return;
 
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[head.type].Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = head.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Texture2D texture2D13 = TextureAssets.Npc[head.type].Value;
+            Rectangle rectangle = head.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = drawColor;
@@ -929,7 +863,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 Color color27 = color26 * 0.5f;
                 color27 *= (float)(NPCID.Sets.TrailCacheLength[head.type] - i) / NPCID.Sets.TrailCacheLength[head.type];
                 Vector2 value4 = head.oldPos[i];
-                float num165 = head.rotation; //head.oldRot[i];
+                float num165 = head.rotation;
                 Main.EntitySpriteDraw(texture2D13, value4 + head.Size / 2f - screenPos + new Vector2(0, head.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, head.scale, effects, 0);
             }
 

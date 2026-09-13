@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.LeadGreaves)
                 .AddIngredient(ItemID.LeadHammer)
                 .AddIngredient(ItemID.PoisonedKnife, 50)
-                .AddIngredient(ItemID.GrayPaint, 100)
+                .AddIngredient(ItemID.DartTrap)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

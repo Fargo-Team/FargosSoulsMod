@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -58,17 +58,6 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
         {
             var modPlayer = player.FargoSouls();
             modPlayer.BrambleArmor = true;
-
-            // use something like this for sword mana
-            /*
-            if (item2.mana > 0)
-            {
-                if (player.CheckMana(item2.mana / 2, true, false))
-                {
-                    player.manaRegenDelay = 300;
-                }
-            }
-             */
         }
 
         public static float BrambleManaRegen(Player player)
@@ -180,7 +169,6 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
                 .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 10)
                 .AddIngredient(ItemID.Silk, 10)
                 .AddTile(TileID.Anvils)
-
                 .Register();
         }
     }

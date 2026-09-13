@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Shadow Hand");
             Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.InsanityShadowHostile];
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = ProjectileID.Sets.TrailCacheLength[ProjectileID.InsanityShadowHostile];
             ProjectileID.Sets.TrailingMode[Projectile.type] = ProjectileID.Sets.TrailingMode[ProjectileID.InsanityShadowHostile];

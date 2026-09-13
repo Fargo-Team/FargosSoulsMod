@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class SlimeBallHoming : SlimeBall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", "SlimeSlingingSlasherSlimeBalls");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.SlimeSlingingSlasherSlimeBalls.KEY;
 
         public override void SetStaticDefaults()
         {

@@ -100,12 +100,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 newNPC.velocity = Vector2.UnitX.RotatedByRandom(2 * Math.PI) * 5f;
                                 newNPC.FargoSouls().CanHordeSplit = false;
                                 DevilDemons.Add(j);
-                                /*
-                                if (newNPC.TryGetGlobalNPC(out EModeNPCBehaviour globalNPC))
-                                {
-                                    globalNPC.FirstTick = false;
-                                }
-                                */
                                 if (Main.netMode == NetmodeID.Server)
                                     NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, j);
                             }
@@ -374,21 +368,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     }
                 }
             }
-            /*
-            if ((npc.type == NPCID.Demon && npc.ai[0] == 100f)
-            || (npc.type == NPCID.RedDevil && ++Counter > 300))
-            {
-                Counter = 0;
-
-                int t = npc.HasPlayerTarget ? npc.target : npc.FindClosestPlayer();
-                if (t != -1 && npc.Distance(Main.player[t].Center) < 800 && FargoSoulsUtil.HostCheck)
-                {
-                    int amount = npc.type == NPCID.RedDevil ? 9 : 6;
-                    int damage = FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, npc.type == NPCID.RedDevil ? 4f / 3 : 1);
-                    FargoSoulsUtil.XWay(amount, npc.GetSource_FromThis(), npc.Center, ProjectileID.DemonSickle, 1, damage, .5f);
-                }
-            }
-            */
 
             if (npc.type == NPCID.VoodooDemon) //can ignite itself to burn up its doll
             {

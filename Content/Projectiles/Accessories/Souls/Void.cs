@@ -14,11 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override string Texture => "Terraria/Images/Projectile_578";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Void");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -77,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     Projectile.localAI[1] += (float)Math.PI * 2 / 3 / 2;
                 }
             }
-            else //if (Projectile.ai[0] <= 40 + time)
+            else
             {
                 Projectile.scale = maxScale;
                 Projectile.alpha = 0;
@@ -112,26 +107,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     int minDist = 500;
                     Player player = Main.player[Projectile.owner];
 
-                    /*for (int i = 0; i < 200; i++)
-                    {
-                        float distance = Projectile.Distance(Main.npc[i].Center);
-                        NPC npc = Main.npc[i];
-
-                        if (!npc.active || npc.townNPC || npc.type == NPCID.TargetDummy || npc.type == NPCID.DD2EterniaCrystal || npc.type == NPCID.DD2LanePortal || npc.boss ||
-                            (distance > minDist))
-                        {
-                            continue;
-                        }
-
-                        Vector2 dir = Projectile.position - npc.Center;
-                        npc.velocity = dir.SafeNormalize(Vector2.Zero) * 8;
-
-                        if (Projectile.timeLeft <= 30 && distance < minDist / 4)
-                        {
-                            npc.active = false;
-                        }
-                    }*/
-
                     for (int i = 0; i < Main.maxProjectiles; i++)
                     {
 
@@ -157,40 +132,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 timer--;
 
             }
-            /*else
-            {
-                Projectile.scale = (float)(1.0 - (Projectile.ai[0] - time) / 60.0) * maxScale;
-                Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
-                Projectile.rotation = Projectile.rotation - (float)Math.PI / 30f;
-                if (Projectile.alpha >= 255)
-                    Projectile.Kill();
-                for (int index = 0; index < 2; ++index)
-                {
-                    switch (Main.rand.Next(3))
-                    {
-                        case 0:
-                            Vector2 spinningpoint1 = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                            Dust dust1 = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint1 * 30f, 0, 0, 229, 0.0f, 0.0f, 0, new Color(), 1f)];
-                            dust1.noGravity = true;
-                            dust1.position = Projectile.Center - spinningpoint1 * Main.rand.Next(10, 21);
-                            dust1.velocity = spinningpoint1.RotatedBy((float)Math.PI / 2, new Vector2()) * 6f;
-                            dust1.scale = 0.5f + Main.rand.NextFloat();
-                            dust1.fadeIn = 0.5f;
-                            dust1.customData = Projectile.Center;
-                            break;
-                        case 1:
-                            Vector2 spinningpoint2 = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                            Dust dust2 = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint2 * 30f, 0, 0, 240, 0.0f, 0.0f, 0, new Color(), 1f)];
-                            dust2.noGravity = true;
-                            dust2.position = Projectile.Center - spinningpoint2 * 30f;
-                            dust2.velocity = spinningpoint2.RotatedBy(-(float)Math.PI / 2, new Vector2()) * 3f;
-                            dust2.scale = 0.5f + Main.rand.NextFloat();
-                            dust2.fadeIn = 0.5f;
-                            dust2.customData = Projectile.Center;
-                            break;
-                    }
-                }
-            }*/
 
             Dust dust3 = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, new Color(), 1f)];
             dust3.velocity *= 5f;

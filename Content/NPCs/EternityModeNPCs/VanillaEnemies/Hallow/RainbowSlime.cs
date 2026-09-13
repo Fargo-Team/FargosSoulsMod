@@ -184,16 +184,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                         Vector2 vel = new(Main.rand.NextFloat(-0.5f, 0.5f), 2);
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, vel, ModContent.ProjectileType<RainbowSlimeSpike>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.5f), 0f, Main.myPlayer);
                     }
-
-                    /*int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ProjectileID.RainbowBack, 0, 1);
-                    if (p != Main.maxProjectiles)
-                    {
-                        Main.projectile[p].friendly = false;
-                        Main.projectile[p].hostile = false;
-                        Main.projectile[p].FargoSouls().Rainbow = true;
-                        Main.projectile[p].Opacity /= 4;
-                        Main.projectile[p].scale = SpawnedByOtherSlime ? 1 : 2;
-                    }*/
                 }
                 if (AttackCounter > 90 && Counter == 0)
                     npc.TargetClosest();

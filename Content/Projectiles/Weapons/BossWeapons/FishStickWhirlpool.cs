@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class FishStickWhirlpool : FishStickProj
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", "FishStick");
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.FishStick.KEY;
 
         public const int TornadoHeight = 12;
 

@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             Main.projFrames[Projectile.type] = 1;
         }
         public const int Width = 92;
@@ -151,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
         {
             return new Color(255, 255, 255, 255) * (1f - Projectile.alpha / 255f);
         }
-
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.CultistIceArcShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
@@ -168,26 +167,29 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
                 return false;
             var maxOpacity = 0.7f * MathF.Pow(Projectile.Opacity * Projectile.scale, 0.5f);
 
-            ManagedShader innerShader = ShaderManager.GetShader("FargowiltasSouls.CultistIceArcShader");
-            innerShader.TrySetParameter("colorMult", 7.35f);
-            innerShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            innerShader.TrySetParameter("radius", innerRadius);
-            innerShader.TrySetParameter("anchorPoint", auraPos);
-            innerShader.TrySetParameter("screenPosition", Main.screenPosition);
-            innerShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            innerShader.TrySetParameter("nearbyPosition", nearbyPosition);
-            innerShader.TrySetParameter("arcWidth", ConeWidth * 2);
-            innerShader.TrySetParameter("maxOpacity", maxOpacity);
-            innerShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            innerShader.TrySetParameter("midColor", mediumColor.ToVector4());
+            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.CultistIceArcShader.CreateAutoloadPass();
 
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = innerRadius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.nearbyPosition = nearbyPosition;
+            Shader.Parameters.arcWidth = ConeWidth * 2;
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.darkColor = darkColor.ToVector4();
+            Shader.Parameters.midColor = mediumColor.ToVector4();
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, innerShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
+
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 

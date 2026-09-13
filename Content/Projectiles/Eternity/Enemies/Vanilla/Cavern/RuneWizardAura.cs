@@ -2,11 +2,13 @@
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Text;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -31,11 +33,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.hostile = true;
             Projectile.penetrate = -1;
             Projectile.scale = 1f;
-            Projectile.timeLeft = 60 * 8;
+            Projectile.timeLeft = 60 * 12;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
-        public int Duration => Devi ? WorldSavingSystem.MasochistModeReal ? 95 : 110 : 60 * 8;
+        public int Duration => Devi ? WorldSavingSystem.MasochistModeReal ? 95 : 110 : 60 * 12;
         public int InnerDistance => Devi ? WorldSavingSystem.MasochistModeReal ? 220 : 140 : 80;
         public int OuterDistance => Devi ? 350 : 300;
         public int ExplosionTime => 20;
@@ -131,7 +133,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             Projectile.Opacity += 1f / Duration;
         }
-        public static bool CombinedAura(Player player) => player.HasEffect<NatureEffect>() && player.HasEffect<MoltenEffect>() && (player.HasEffect<EbonwoodEffect>() || player.HasEffect<EbonwoodEffect>()) && player.HasEffect<TimberEffect>();
+
+        private static WrapperShaderData<ShaderEffect.Auras.RuneWizardInnerAura.Parameters> RuneWizardInnerAura;
+        private static WrapperShaderData<ShaderEffect.Auras.RuneWizardOuterAura.Parameters> RuneWizardOuterAura;
         public override bool PreDraw(ref Color lightColor)
         {
             void FadeToWhite(ref Color input)
@@ -164,23 +168,26 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 FadeToWhite(ref lightColor2);
             }
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.RuneWizardInnerAura");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius * Projectile.scale);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
-            borderShader.TrySetParameter("opacityAmp", 2.5f);
+            RuneWizardInnerAura ??= ShaderEffect.Auras.RuneWizardInnerAura.CreateAutoloadPass();
+
+            RuneWizardInnerAura.Parameters.colorMult = 7.35f;
+            RuneWizardInnerAura.Parameters.time = Main.GlobalTimeWrappedHourly;
+            RuneWizardInnerAura.Parameters.radius = radius * Projectile.scale;
+            RuneWizardInnerAura.Parameters.anchorPoint = auraPos;
+            RuneWizardInnerAura.Parameters.screenPosition = Main.screenPosition;
+            RuneWizardInnerAura.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            RuneWizardInnerAura.Parameters.maxOpacity = maxOpacity;
+            RuneWizardInnerAura.Parameters.darkColor = darkColor.ToVector4();
+            RuneWizardInnerAura.Parameters.midColor = mediumColor.ToVector4();
+            RuneWizardInnerAura.Parameters.lightColor = lightColor2.ToVector4();
+            RuneWizardInnerAura.Parameters.opacityAmp = 2.5f;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, RuneWizardInnerAura.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            RuneWizardInnerAura.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
@@ -199,23 +206,25 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 FadeToWhite(ref lightColor2);
             }
 
-            borderShader = ShaderManager.GetShader("FargowiltasSouls.RuneWizardOuterAura");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius * Projectile.scale);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
-            borderShader.TrySetParameter("opacityAmp", 2.5f);
+            RuneWizardOuterAura ??= ShaderEffect.Auras.RuneWizardOuterAura.CreateAutoloadPass();
+            RuneWizardOuterAura.Parameters.colorMult = 7.35f;
+            RuneWizardOuterAura.Parameters.time = Main.GlobalTimeWrappedHourly;
+            RuneWizardOuterAura.Parameters.radius = radius * Projectile.scale;
+            RuneWizardOuterAura.Parameters.anchorPoint = auraPos;
+            RuneWizardOuterAura.Parameters.screenPosition = Main.screenPosition;
+            RuneWizardOuterAura.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            RuneWizardOuterAura.Parameters.maxOpacity = maxOpacity;
+            RuneWizardOuterAura.Parameters.darkColor = darkColor.ToVector4();
+            RuneWizardOuterAura.Parameters.midColor = mediumColor.ToVector4();
+            RuneWizardOuterAura.Parameters.lightColor = lightColor2.ToVector4();
+            RuneWizardOuterAura.Parameters.opacityAmp = 2.5f;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, RuneWizardOuterAura.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            RuneWizardOuterAura.Apply();
             rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

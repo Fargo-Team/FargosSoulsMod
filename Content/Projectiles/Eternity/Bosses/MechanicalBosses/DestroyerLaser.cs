@@ -15,11 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
     {
         public override string Texture => "FargowiltasSouls/Content/Projectiles/Eternity/Bosses/MechanicalBosses/ProbeLaserHostile";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Death Laser");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 4;
@@ -117,14 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
             Rectangle rectangle = new(0, y3, texture.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             Vector2 scale = new(1 + Projectile.velocity.Length() / 5 * (Projectile.extraUpdates + 1), 1);
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin2, scale, SpriteEffects.None, 0);
-
-            /*if (Projectile.timeLeft > 10 * (Projectile.extraUpdates + 1))
-            {
-                Main.EntitySpriteDraw(hitboxindicator, Projectile.Center - Main.screenPosition, new Rectangle(0, 0, hitboxindicator.Width, hitboxindicator.Height),
-                    new Color(255, 133, 149) * Projectile.Opacity, 0, hitboxindicator.Size() / 2, 0.25f, SpriteEffects.None, 0);
-            }*/
-
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin2, scale, SpriteEffects.None, 0);
             return false;
         }
     }

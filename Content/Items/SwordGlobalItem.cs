@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Items
                 player.direction = mplayer.useDirection;
                 mplayer.useRotation = player.Center.AngleTo(player.FargoSouls().GetLocalMousePosition());
                 float x = 1 - (float)player.itemAnimation / player.itemAnimationMax;
-                float swordSwingPoint = Math.Min(8f / player.itemAnimationMax, 0.23f);
+                float swordSwingPoint = Math.Min(12f / player.itemAnimationMax, 0.3f);
 
                 //ease in out quint
                 float lerp = 0f;
@@ -183,10 +183,10 @@ namespace FargowiltasSouls.Content.Items
                 FargoSoulsPlayer mplayer = player.FargoSouls();
                 int itemWidth = (int)(TextureAssets.Item[item.type].Width() * (player.GetAdjustedItemScale(item)));
                 hitbox = new Rectangle(0, 0, itemWidth, itemWidth);
-                hitbox.Inflate(itemWidth / 8, itemWidth / 8);
+                hitbox.Inflate(itemWidth / 7, itemWidth / 7);
                 hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(mplayer.useRotation + player.itemRotation) - hitbox.Size() / 2).ToPoint();
-
-                if (player.itemAnimation < player.itemAnimationMax - 9)
+                
+                if (player.itemAnimation < player.itemAnimationMax - 10)
                     noHitbox = true;
             }
         }

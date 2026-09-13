@@ -13,14 +13,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class LifeDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public LifeDeathray() : base(WorldSavingSystem.MasochistModeReal ? 75 : 60) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Holy Deathray");
         }
 
         public override void AI()

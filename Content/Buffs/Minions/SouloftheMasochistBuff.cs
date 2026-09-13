@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class SouloftheMasochistBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Minions.SouloftheMasochistBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -62,6 +63,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.Opacity -= 0.15f;
         }
         public override bool ShouldUpdatePosition() => false;
+
+        private static WrapperShaderData<ShaderEffect.Projectiles.TungstenShockwaveShader.Parameters> TungstenShockwaveShader;
         public override bool PreDraw(ref Color lightColor)
         {
             Color darkColor = Color.Black;
@@ -76,23 +79,25 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.TungstenShockwaveShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
-            borderShader.TrySetParameter("opacityAmp", 1f);
+            TungstenShockwaveShader ??= ShaderEffect.Projectiles.TungstenShockwaveShader.CreateAutoloadPass();
+            TungstenShockwaveShader.Parameters.colorMult = 7.35f;
+            TungstenShockwaveShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            TungstenShockwaveShader.Parameters.radius = radius;
+            TungstenShockwaveShader.Parameters.anchorPoint = auraPos;
+            TungstenShockwaveShader.Parameters.screenPosition = Main.screenPosition;
+            TungstenShockwaveShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            TungstenShockwaveShader.Parameters.maxOpacity = maxOpacity;
+            TungstenShockwaveShader.Parameters.darkColor = darkColor.ToVector4();
+            TungstenShockwaveShader.Parameters.midColor = mediumColor.ToVector4();
+            TungstenShockwaveShader.Parameters.lightColor = lightColor2.ToVector4();
+            TungstenShockwaveShader.Parameters.maxOpacity = 1f;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, TungstenShockwaveShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            TungstenShockwaveShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

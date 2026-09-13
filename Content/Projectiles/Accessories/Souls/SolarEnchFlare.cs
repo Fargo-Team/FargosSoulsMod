@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -87,6 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             target.AddBuff(ModContent.BuffType<SolarFlareBuff>(), 180);
         }
 
+        private static WrapperShaderData<ShaderEffect.Projectiles.SolarEnchantShader.Parameters> SolarEnchantShader;
         public override bool PreDraw(ref Color lightColor)
         {
             Player player = Main.player[Projectile.owner];
@@ -103,21 +105,24 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             var diagonalNoise = FargoAssets.WavyNoise;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.SolarEnchantShader");
-            shader.TrySetParameter("colorMult", 7.35f);
-            shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("radius", radius * Projectile.scale);
-            shader.TrySetParameter("anchorPoint", auraPos);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            shader.TrySetParameter("playerPosition", target.Center);
-            shader.TrySetParameter("maxOpacity", maxOpacity);
+            SolarEnchantShader ??= ShaderEffect.Projectiles.SolarEnchantShader.CreateAutoloadPass();
+            SolarEnchantShader.Parameters.colorMult = 7.35f;
+            SolarEnchantShader.Parameters.colorMult = 7.35f;
+            SolarEnchantShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            SolarEnchantShader.Parameters.radius = radius * Projectile.scale;
+            SolarEnchantShader.Parameters.anchorPoint = auraPos;
+            SolarEnchantShader.Parameters.screenPosition = Main.screenPosition;
+            SolarEnchantShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            SolarEnchantShader.Parameters.playerPosition = target.Center;
+            SolarEnchantShader.Parameters.maxOpacity = maxOpacity;
 
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SolarEnchantShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            SolarEnchantShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

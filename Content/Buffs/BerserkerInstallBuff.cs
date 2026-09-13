@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class BerserkerInstallBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", Name);
+        public override string Texture => FargoTexture.Content.Buffs.BerserkerInstallBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 {
     public class TerraLightningOrbDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "TerraLightningOrbDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.TerraLightningOrbDeathray.KEY;
         public TerraLightningOrbDeathray() : base(1000, 0.8f) { }
 
         public override void SetStaticDefaults()

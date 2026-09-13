@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class SparklingLove : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", "SparklingLove");
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove.KEY;
 
         public override void SetStaticDefaults()
         {

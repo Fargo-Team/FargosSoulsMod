@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberPalmTree : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", "PalmTreeSentry");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.PalmTreeSentry.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 70;

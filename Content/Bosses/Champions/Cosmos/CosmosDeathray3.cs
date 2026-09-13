@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosDeathray3 : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "ShadowDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public CosmosDeathray3() : base(30) { }
 
         public override bool? CanDamage() => Projectile.scale >= 3f;

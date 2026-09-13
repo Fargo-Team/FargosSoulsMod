@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
     public class NatureBullet : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", "SniperBullet");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.SniperBullet.KEY;
 
         public int stopped;
 

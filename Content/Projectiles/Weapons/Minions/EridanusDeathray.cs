@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class EridanusDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "ShadowDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public EridanusDeathray() : base(20, 0.7f) { }
 
         public override void SetStaticDefaults()

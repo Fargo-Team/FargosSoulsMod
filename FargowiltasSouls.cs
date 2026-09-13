@@ -7,6 +7,7 @@ global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
+global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;

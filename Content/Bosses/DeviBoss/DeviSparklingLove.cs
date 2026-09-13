@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviSparklingLove : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", "SparklingLove");
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove.KEY;
 
         public int scaleCounter;
 
@@ -245,7 +245,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-            Texture2D texture2D14 = FargoAssets.GetTexture2D("Content/Items/Weapons/FinalUpgrades", "SparklingLove_glow").Value;
+            Texture2D texture2D14 = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove_glow.Asset.Value;
             Main.EntitySpriteDraw(texture2D14, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White * Projectile.Opacity, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }

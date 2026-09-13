@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantDeathrayAim : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayML");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayML.KEY;
         public MutantDeathrayAim() : base(60) { }
 
         public override bool? CanDamage()

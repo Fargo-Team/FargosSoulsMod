@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantGolemBeam : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "GolemBeam");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.GolemBeam.KEY;
         public MutantGolemBeam() : base(420) { }
 
         public override void SetStaticDefaults()

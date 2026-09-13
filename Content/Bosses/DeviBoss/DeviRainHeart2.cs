@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRainHeart2 : DeviRainHeart
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", "FakeHeart");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.FakeHeart.KEY;
 
         public override void OnKill(int timeLeft)
         {

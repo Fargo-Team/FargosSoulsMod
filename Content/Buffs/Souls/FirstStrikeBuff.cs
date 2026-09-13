@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class FirstStrikeBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.FirstStrikeBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

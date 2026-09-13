@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class PungentGazeBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "PlaceholderDebuff");
+        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
 
         public override void SetStaticDefaults()
         {

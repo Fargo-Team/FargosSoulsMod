@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 {
     public class HostileHealingHeart : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;//FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", "FakeHeart");
+        public override string Texture => FargoSoulsUtil.EmptyTexture;//FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.FakeHeart.KEY;
 
         public override void SetStaticDefaults()
         {

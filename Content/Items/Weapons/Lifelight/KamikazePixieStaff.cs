@@ -303,7 +303,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class ExpixiveShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;

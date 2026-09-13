@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomStyxGazerDash : AbomStyxGazer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", "StyxGazer");
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.StyxGazer.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();

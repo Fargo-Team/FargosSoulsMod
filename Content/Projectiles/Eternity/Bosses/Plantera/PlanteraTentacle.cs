@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         {
             var recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
 
-            var baseTexture = FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", "PlanteraSpikevine");
+            var baseTexture = FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraSpikevine.KEY;
             var variant = recolor ? "" : "Vanilla";
             Texture2D spikeTexture = ModContent.Request<Texture2D>(baseTexture + "End" + variant).Value;
             Texture2D texture = ModContent.Request<Texture2D>(baseTexture + variant).Value;

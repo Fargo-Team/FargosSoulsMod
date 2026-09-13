@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class CongregatingPixie : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.CongregatingPixie.KEY;
 
 
         public bool home = true;

@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
     public class LifelightDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
 
         public LifelightDeathray() : base(3600) { }
         public override void SetDefaults()

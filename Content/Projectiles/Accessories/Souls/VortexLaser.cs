@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class VortexLaser : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "NatureDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.NatureDeathray.KEY;
         public VortexLaser() : base(20, drawDistance: 3600) { }
 
         public override void SetStaticDefaults()

@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
 {
     internal class TimsInspectProjectile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public override void SetStaticDefaults()
         {

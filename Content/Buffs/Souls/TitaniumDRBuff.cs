@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class TitaniumDRBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.TitaniumDRBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

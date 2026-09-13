@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
 {
     public class MutantPresenceBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Boss", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Boss.MutantPresenceBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

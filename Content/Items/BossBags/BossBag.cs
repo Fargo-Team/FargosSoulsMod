@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
 {
     public abstract class BossBag : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/BossBags", Name);
+        public override string Texture => "FargowiltasSouls/Assets/Textures/Content/Items/BossBags/" + Name; //FargoAssets.GetAssetString("Content/Items/BossBags", Name);
         protected abstract bool IsPreHMBag { get; }
 
         public sealed override void SetStaticDefaults()

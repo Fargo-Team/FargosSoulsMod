@@ -123,11 +123,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             {
                 Projectile.rotation += MathHelper.ToRadians(10);
             }
+            if (Projectile.timeLeft == 199) SoundEngine.PlaySound(SoundID.CoinPickup with { Pitch = -1f}, Projectile.Center);
             if (Projectile.timeLeft < 180 && Projectile.velocity.Y < 16 && Projectile.ai[0] == 0)
             {
-
                 Projectile.velocity.Y += 0.3f;
-
             }
             if (Projectile.ai[0] > 0)
             {
@@ -147,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     Projectile.velocity = new Microsoft.Xna.Framework.Vector2(Projectile.velocity.X < 0 ? -0.01f : 0, 0);
                     Projectile.penetrate = -1;
                     Projectile.hide = true;
-                    SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item52 with { Pitch = 0.5f }, Projectile.Center);
                     Projectile.Resize(100, 100);
                     for (int i = 0; i < Projectile.oldPos.Length; i++)
                     {

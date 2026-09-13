@@ -14,7 +14,6 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -87,7 +86,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             // base damage is 40
             npc.damage = 35;
-            if (Main.getGoodWorld) npc.lifeMax = (int)(npc.lifeMax * 1.35f);
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -258,17 +256,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         side += 2;
                         up += 1;
                     }
-
-                    if (Main.getGoodWorld) //anti run technology
-                    {
-                        float xdistance = MathF.Abs(Target.Center.X - NPC.Center.X) / 50;
-                        float ydistance = MathF.Abs(Target.Center.Y - NPC.Center.Y) / 50;
-                        Main.NewText(xdistance);
-
-                        side += (int)(xdistance * 2);
-                        up += ydistance / 2;
-                    }
-
                     float yDiff = NPC.Center.Y - Target.Center.Y;
                     if (yDiff > 400)
                         up *= yDiff / 400f;
@@ -281,15 +268,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             else if (Timer == 1) // during jump
             {
                 float threshold = 400;
-
-                if (Main.getGoodWorld)
-                {
-                    threshold = MathHelper.Lerp(400, 50, NPC.GetLifePercent());
-                }
-
                 float distanceFactor = MathF.Abs(Target.Center.X - NPC.Center.X) / threshold;
-
-                float accel = Main.getGoodWorld ? 0.2f : 0.4f;
+                float accel = 0.4f;
                 if (NPC.velocity.X.NonZeroSign() != xDir || distanceFactor > 1)
                     NPC.velocity.X += xDir * accel;
                 else
@@ -605,7 +585,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else // after jump
             {
-                
                 if (counter < 4)
                 {
                     counter++;
@@ -621,19 +600,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     delay -= 10;
                 }
-
-                if (Main.getGoodWorld)
-                {
-                    delay -= 10;
-                }
-
                 delay += NPC.GetLifePercent() * 25;
-
-                if (Main.getGoodWorld && Timer == 3)
-                {
-                    ExplosionProjectiles();
-                }
-
                 if (Timer > delay)
                 {
                     ResetToJumps();
@@ -666,7 +633,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     shouldTP = true;
                 if (!Collision.CanHitLine(NPC.Center, 0, 0, Main.player[NPC.target].Center, 0, 0) || Math.Abs(NPC.Top.Y - Main.player[NPC.target].Bottom.Y) > 400)
                     shouldTP = true;
-                if (TeleportCD >= 4 && !Main.getGoodWorld) // even when forced, not TOO frequent
+                if (TeleportCD >= 4) // even when forced, not TOO frequent
                     shouldTP = false;
 
                 if (shouldTP)

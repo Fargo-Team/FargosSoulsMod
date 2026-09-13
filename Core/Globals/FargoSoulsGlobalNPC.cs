@@ -1392,7 +1392,7 @@ namespace FargowiltasSouls.Core.Globals
                 modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
 
             if (ApprenticeWillShred > 0)
-                modifiers.FlatBonusDamage += (int)ApprenticeWillShred;
+                modifiers.FlatBonusDamage += (int)(ApprenticeWillShred * 3);
 
             if (BrokenArmor)
                 modifiers.ArmorPenetration += 10;

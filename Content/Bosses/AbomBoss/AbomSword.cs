@@ -138,13 +138,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 else if (timer < windbackStart2)
                 {
                     float progress = (timer - slashEnd) / (windbackStart2 - slashEnd);
-                    rotation = (cachedRotation).RotateTowards(Vector2.UnitY.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                    //rotation = (cachedRotation).RotateTowards(Vector2.UnitY.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
                 }
                 else if (timer < slashStart2)
                 {
                     
                     float progress = (timer - windbackStart2) / (slashStart2 - windbackStart2);
-                    rotation = (Vector2.UnitY).RotateTowards(slashStartDir2.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                    rotation = (cachedRotation).RotateTowards(slashStartDir2.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
                 }
                 else if (timer < slashEnd2)
                 {

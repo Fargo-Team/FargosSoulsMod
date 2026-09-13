@@ -51,7 +51,7 @@ ApprenticeEnchant: {
 		The fireball gains effects depending on the forces of equipped enchantments
 		'A long way to perfection'
 		'''
-	WizardEffect: Secondary weapon damage increased to a third
+	WizardEffect: Work in progress
 }
 
 AshWoodEnchant: {
@@ -180,12 +180,11 @@ DarkArtistEnchant: {
 	DisplayName: Dark Artist Enchantment
 	Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
+		Attacks are accompanied by an empowered fireball
+		The fireball gains effects depending on the forces of equipped enchantments
 		'The shadows hold more than they seem'
 		'''
-	WizardEffect: Secondary weapon damage increased to a third
+	WizardEffect: Work in progress
 }
 
 EbonwoodEnchant: {

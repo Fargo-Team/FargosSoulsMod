@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class BlenderCounterweight : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.BlenderCounterweight.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool PreDrawExtras()
         {
-            Texture2D stringTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderString").Value;
+            Texture2D stringTexture = FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.BlenderString.Asset.Value;
             Vector2 position = Projectile.Center;
             Vector2 mountedCenter = Main.player[Projectile.owner].MountedCenter;
             float scale = Projectile.scale;

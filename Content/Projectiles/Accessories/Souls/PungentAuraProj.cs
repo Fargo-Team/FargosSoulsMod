@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             float radius = Projectile.ai[0];
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.HoneycombNoise;
+            var diagonalNoise = FargoTexture.Noise.HoneycombNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
@@ -225,7 +225,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Npc[Type].Value : FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/BossMinions", "CrystalLeafVanilla").Value;
+            Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Npc[Type].Value : FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeafVanilla.Asset.Value;
 
             Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;

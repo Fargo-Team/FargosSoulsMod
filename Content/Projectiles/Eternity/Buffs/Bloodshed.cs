@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
 {
     public class Bloodshed : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Buffs", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Buffs.Bloodshed.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;

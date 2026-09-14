@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Achievements.Obtainment;
 using System.Collections.Generic;
 using Terraria;

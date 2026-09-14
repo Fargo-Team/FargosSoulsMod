@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class FleshHandHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.FleshHandHeld.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 2;

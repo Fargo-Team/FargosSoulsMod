@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Mounts
     public class AcornConstruct : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => false;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Mounts", Name);
+        public override string Texture => FargoTexture.Content.Items.Mounts.AcornConstruct.KEY;
         public override void SetDefaults()
         {
             Item.width = 20;

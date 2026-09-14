@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             if (npc.IsABestiaryIconDummy) return true;
             if (npc.velocity.Length() <= 0.1f) npc.frame.Y = 120;
             if (!HasArrows && npc.velocity.Y == 0) npc.frame.Y = 660;
-            Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Armless");
+            Asset<Texture2D> armless = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Armless.Asset;
             int frameNumber = npc.frame.Y / 60;
             Rectangle frame = new(0, armless.Height() / Main.npcFrameCount[npc.type] * frameNumber, armless.Width(), armless.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

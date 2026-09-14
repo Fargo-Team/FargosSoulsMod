@@ -1,5 +1,5 @@
 using Fargowiltas.Content.Items.Summons.Abom;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items.Armor;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class MoonBow : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.MoonBow.KEY;
         public override bool IsLoadingEnabled(Mod mod) => false; //FargowiltasSouls.LoadWIP;
 
         public override void SetDefaults()
@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
     public class MoonBowHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.MoonBowHeld.KEY;
 
         private int syncTimer;
         private Vector2 mousePos;
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Main.projFrames[Projectile.type] = 2;
 
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/BossDrops", Name + "_glow");
+                glowMask = FargoTexture.Content.Items.Weapons.BossDrops.MoonBowHeld_glow.Asset;
         }
 
         public override void SetDefaults()

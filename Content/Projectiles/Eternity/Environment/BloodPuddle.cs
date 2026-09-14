@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
     // TODO: Move to NPCs Folder.
     public class BloodPuddle : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Environment", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Environment.BloodPuddle.KEY;
         public int Frame = 0;
         public override void SetStaticDefaults()
         {
@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> t = TextureAssets.Npc[Type];
-            Asset<Texture2D> vein = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Environment", "BloodTendril");
+            Asset<Texture2D> vein = FargoTexture.Content.Projectiles.Eternity.Environment.BloodTendril.Asset;
             int frameHeight = t.Height() / Main.npcFrameCount[Type];
             // Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, new Rectangle(0, frameHeight * Projectile.frame, t.Width(), frameHeight), lightColor, Projectile.rotation, new Vector2(t.Width(), frameHeight)/2, Projectile.scale, SpriteEffects.None);
 

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Buffs;
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class HiveSentry : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.HiveSentry.KEY;
         public ref float HornetLocation => ref Projectile.ai[2];
         public ref float BeeTimer => ref Projectile.ai[1];
         public List<VerletSegment> VerletChain;

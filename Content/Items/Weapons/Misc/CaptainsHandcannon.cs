@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas;
 using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

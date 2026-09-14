@@ -1,5 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("NinjaEnchantStealth", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "NinjaEnchant").Value, Color.LightGray,
+                CooldownBarManager.Activate("NinjaEnchantStealth", FargoTexture.Content.Items.Accessories.Enchantments.NinjaEnchant.Asset.Value, Color.LightGray,
                     () => (int)Main.LocalPlayer.GetCooldown<NinjaEffect>() / 5f, true, activeFunction: player.HasEffect<NinjaEffect>);
         }
         public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)

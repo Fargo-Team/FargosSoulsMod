@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
     public class PhantasmalLeashOfCthulhu : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.PhantasmalLeashOfCthulhu.KEY;
 
         public override void SetDefaults()
         {

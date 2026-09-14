@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using Microsoft.Xna.Framework;

@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class EaterRocketJr : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.EaterRocketJr.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 22;

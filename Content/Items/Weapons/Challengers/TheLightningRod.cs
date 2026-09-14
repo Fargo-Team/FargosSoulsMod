@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
     public class TheLightningRod : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TheLightningRod.KEY;
 
         public override void SetDefaults()
         {

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Ammos;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Ammos
 {
     public class FargoArrow : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Ammos", Name);
+        public override string Texture => FargoTexture.Content.Items.Ammos.FargoArrow.KEY;
 
 
         public override void SetDefaults()

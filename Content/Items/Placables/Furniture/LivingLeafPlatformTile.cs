@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System;
 using System.Reflection;
@@ -9,11 +9,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
+namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class LivingLeafPlatform : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingLeafPlatform.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
     }
     public class LivingLeafPlatformTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingLeafPlatformTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileLighted[Type] = true;

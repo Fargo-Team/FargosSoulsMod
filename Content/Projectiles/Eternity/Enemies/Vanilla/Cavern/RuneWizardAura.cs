@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Vector2 auraPos = Projectile.Center;
 
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * FadeIn * 0.8f;

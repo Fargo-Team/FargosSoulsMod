@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class PuffInABottle : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.PuffInABottle.KEY;
 
         public override void SetDefaults()
         {

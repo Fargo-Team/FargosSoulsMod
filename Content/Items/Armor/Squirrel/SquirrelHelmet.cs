@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.UI.Elements;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     [AutoloadEquip(EquipType.Head)]
     public class SquirrelHelmet : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Squirrel", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Squirrel.SquirrelHelmet.KEY;
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             }
             // value is depleted in LandingEffects
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("SquirrelJumpCharge", FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelGreaves").Value, Color.Brown,
+                CooldownBarManager.Activate("SquirrelJumpCharge", FargoTexture.Content.Items.Armor.Squirrel.SquirrelGreaves.Asset.Value, Color.Brown,
                 () => (float)sp.SquirrelJumpTimer / maxJumpTime, activeFunction: () => sp.SquirrelTechSet, displayAtFull: true);
 
             player.jumpSpeedBoost += jumpFrac * (!player.controlDown ? 5f : 2.5f);

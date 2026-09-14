@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             if (Fluttering && !npc.IsABestiaryIconDummy)
             {
                 Vector2 pos = npc.Center - Main.screenPosition + new Vector2(0, -12 + npc.gfxOffY);
-                Texture2D t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Jungle", Name, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Texture2D t = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Jungle/" + Name, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
                 int frameHeight = t.Height / 2;
                 int frame = frameHeight * (FrameCounter / 3 % 2);
                 Rectangle rectangle = new(0, frame, t.Width, frameHeight);

@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Materials
 {
     public class DeviatingEnergy : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.DeviatingEnergy.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(6, 4));

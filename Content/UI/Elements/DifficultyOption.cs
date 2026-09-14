@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core.Systems;
@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
         {
-            var texture = FargoAssets.UI.InactiveDifficulty.Value;
+            var texture = FargoTexture.UI.InactiveDifficulty.Asset.Value;
             Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
             spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
         }
@@ -174,7 +174,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
         {
-            var texture = FargoAssets.UI.EternityModeIcon.Value;
+            var texture = FargoTexture.UI.EternityModeIcon.Asset.Value;
             Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
             spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
         }
@@ -242,7 +242,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
         {
-            var texture = FargoAssets.UI.MasochistModeIcon.Value;
+            var texture = FargoTexture.UI.MasochistModeIcon.Asset.Value;
             Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
             spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
         }

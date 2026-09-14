@@ -666,7 +666,7 @@ namespace FargowiltasSouls.Core.Globals
             }
             if (shrapnel >= 15)
             {
-                Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
+                Texture2D texture = FargoTexture.Content/Projectiles.GlowRing.Asset.Value;
                 Rectangle rectangle = texture.Bounds;
                 Vector2 origin2 = rectangle.Size() / 2f;
                 Color color = Color.Red;

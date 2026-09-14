@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -805,7 +805,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Vector2 auraPos = position;
             float radius = AuraRadius();
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.Techno1Noise;
+            var diagonalNoise = FargoTexture.Noise.Techno1Noise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
             var maxOpacity = npc.Opacity * AuraOpacity;

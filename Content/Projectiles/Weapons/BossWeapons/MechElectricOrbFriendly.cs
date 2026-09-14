@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using System;
 using Terraria;

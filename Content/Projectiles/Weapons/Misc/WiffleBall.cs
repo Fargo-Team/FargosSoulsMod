@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class WiffleBall : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.WiffleBall.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             if (Hit == 0)
                 return;
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }

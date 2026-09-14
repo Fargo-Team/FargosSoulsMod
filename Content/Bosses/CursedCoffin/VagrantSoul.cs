@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;

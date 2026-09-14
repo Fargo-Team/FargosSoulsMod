@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -106,13 +106,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 30);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
+            Texture2D glow = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
             Main.EntitySpriteDraw(glow, Projectile.GetDrawPosition(), glow.Bounds, Projectile.GetAlpha(lightColor) * 0.7f, 0, glow.Size() / 2, Projectile.scale / 1.5f, SpriteEffects.None, 0);
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;

@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.BossBags;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

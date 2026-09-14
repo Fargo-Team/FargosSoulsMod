@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
     public class TheSonOfSquirrel : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.TheSonOfSquirrel.KEY;
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<TheSonOfSquirrelTile>());
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 
     public class TheSonOfSquirrelTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.TheSonOfSquirrelTile.KEY;
 
         public override void SetStaticDefaults()
         {

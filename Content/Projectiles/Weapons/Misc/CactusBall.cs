@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class CactusBall : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.CactusBall.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();

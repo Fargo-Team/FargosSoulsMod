@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ObsidianExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ObsidianExplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 6;

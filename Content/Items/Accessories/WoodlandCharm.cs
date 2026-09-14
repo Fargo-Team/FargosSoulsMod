@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
     [LegacyName("SquirrelCharm")]
     public class WoodlandCharm : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.WoodlandCharm.KEY;
 
         public override void SetStaticDefaults()
         {

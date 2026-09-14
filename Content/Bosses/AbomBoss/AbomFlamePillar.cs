@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlamePillarShader");
             shader.TrySetParameter("laserDirection", Projectile.velocity);
             shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.SetTexture(FargoAssets.WavyNoise.Value, 1, SamplerState.LinearWrap);
+            shader.SetTexture(FargoTexture.Noise.WavyNoise.Asset.Value, 1, SamplerState.LinearWrap);
 
             PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader);
             PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
@@ -204,7 +204,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             shader.TrySetParameter("mainColor", brightColor);
             shader.TrySetParameter("fadeStart", fadeStart);
 
-            Texture2D fademap = FargoAssets.DeviBackStreak.Value;
+            Texture2D fademap = FargoTexture.Trails.DevInnerStreak.Asset.Value;
             FargoSoulsUtil.SetTexture1(fademap);
             for (int j = 0; j < 2; j++)
             {

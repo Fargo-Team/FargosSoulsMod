@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     [AutoloadEquip(EquipType.Legs)]
     public class NekomiLeggings : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiLeggings.KEY;
 
         public override void SetDefaults()
         {

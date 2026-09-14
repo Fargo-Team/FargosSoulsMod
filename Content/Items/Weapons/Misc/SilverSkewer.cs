@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
@@ -11,7 +11,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public abstract class Skewer : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+       
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Weapons/Misc/{Name}"; 
 
         public override void SetDefaults()
         {

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
     public class MainframePainting : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.MainframePainting.KEY;
 
         public override void SafeModifyTooltips(List<TooltipLine> list)
         {
@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 
     public class MainframePaintingTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.MainframePaintingTile.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

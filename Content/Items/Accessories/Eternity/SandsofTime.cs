@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class SandsofTime : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.SandsofTime.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     modPlayer.SandsOfTimeMapFrame = 0;
             }
 
-            var icon = FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SandsofTimeMapIcon").Value;
+            var icon = FargoTexture.Content.Items.Accessories.Eternity.SandsofTimeMapIcon.Asset.Value;
             int frame = modPlayer.SandsOfTimeMapFrame;
             if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true) ? Color.Gray : Color.White, new(1, 11, 0, (byte)frame), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
             {

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class BigBrainProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.BigBrainProj.KEY;
         public const int MaxMinionSlots = 16;
         public int MotherIdentity => Main.projectile.FirstOrDefault(p => p?.active == true && p.type == Type && p.owner == Projectile.owner, null)?.identity ?? Projectile.identity;
 

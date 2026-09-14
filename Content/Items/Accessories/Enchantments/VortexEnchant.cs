@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.SetCooldown<VortexEffect>(cd);
 
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("VortexEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "VortexEnchant").Value, new(0, 242, 170),
+                    CooldownBarManager.Activate("VortexEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.VortexEnchant.Asset.Value, new(0, 242, 170),
                         () => 1f - Main.LocalPlayer.GetCooldown<VortexEffect>() / cd, activeFunction: player.HasEffect<VortexEffect>);
             }
         }

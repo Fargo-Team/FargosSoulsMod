@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using Microsoft.Xna.Framework;
@@ -162,7 +162,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
-            Texture2D glow = FargoAssets.GetTexture2D("Content/Items/Weapons/Escarghost", "OmmatophoreStaff_glow").Value;
+            Texture2D glow = FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff_glow.Asset.Value;
             Vector2 origin = new(Projectile.direction == 1 ? 0 : texture.Width, texture.Height);
             SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 

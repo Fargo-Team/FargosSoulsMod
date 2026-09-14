@@ -1,7 +1,7 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;

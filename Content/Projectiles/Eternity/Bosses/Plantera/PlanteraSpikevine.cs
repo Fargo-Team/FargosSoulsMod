@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
     public class PlanteraSpikevine : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraSpikevine.KEY;
         const int TrailSaveLength = 1000;
         Vector2[] Trail = new Vector2[TrailSaveLength];
         public int TrailLength = 800;

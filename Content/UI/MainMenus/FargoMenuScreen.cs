@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Sky;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -12,9 +12,9 @@ namespace FargowiltasSouls.Content.UI.MainMenus
     public class FargoMenuScreen : ModMenu
     {
         bool forgor = false;
-        public override Asset<Texture2D> Logo => FargoAssets.UI.MainMenu.MenuLogo;  //forgor ? FargoAssets.UI.MainMenu.ForgorMenuLogo : FargoAssets.UI.MainMenu.MenuLogo;
+        public override Asset<Texture2D> Logo => FargoTexture.UI.MenuLogo.Asset;  
 
-        private Asset<Texture2D> LogoGlow => FargoAssets.UI.MainMenu.MenuLogoGlow; // forgor ? FargoAssets.UI.MainMenu.ForgorMenuLogoGlow : FargoAssets.UI.MainMenu.MenuLogoGlow;
+        private Asset<Texture2D> LogoGlow => FargoTexture.UI.MenuLogo_Glow.Asset;
 
         public override int Music => FargowiltasSouls.MusicMod is Mod musicMod
                 ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Nein") : MusicID.MenuMusic;
@@ -38,14 +38,14 @@ namespace FargowiltasSouls.Content.UI.MainMenus
             logoScale = 1f;
 
             var scale = new Vector2(1 + float.Sin(Main.GlobalTimeWrappedHourly * 0.5f) * 0.05f, 1) * logoScale;
-            var texture = FargoAssets.UI.MainMenu.MenuLogo.Value;
+            var texture = FargoTexture.UI.MenuLogo.Asset.Value;
             Vector2 origin = texture.Size() * 0.5f;
 
             spriteBatch.Draw(texture, logoDrawCenter, null, drawColor, logoRotation, origin, scale, SpriteEffects.None, 0);
 
-            texture = FargoAssets.UI.MainMenu.MenuLogoBottom.Value;
+            texture = FargoTexture.UI.MenuLogo_Bottom.Asset.Value;
             origin = texture.Size() * 0.5f;
-            float offset = FargoAssets.UI.MainMenu.MenuLogo.Value.Height * 0.5f;
+            float offset = FargoTexture.UI.MenuLogo.Asset.Value.Height * 0.5f;
 
             spriteBatch.Draw(texture, logoDrawCenter + Vector2.UnitY.RotatedBy(logoRotation) * offset, null, drawColor, logoRotation, origin, scale, SpriteEffects.None, 0);
 

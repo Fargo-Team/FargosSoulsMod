@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_ShoesGlow");
+                glowTexture = FargoTexture.Content.Items.Accessories.Souls.SupersonicSoul_ShoesGlow.Asset;
         }
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {

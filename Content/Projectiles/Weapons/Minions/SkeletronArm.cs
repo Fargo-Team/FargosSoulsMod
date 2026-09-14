@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -148,11 +148,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Player player = Main.player[Projectile.owner];
             if (!player.active || player.dead || !player.FargoSouls().SkeletronArms)
                 return false;
-            string path = "Content/Projectiles/Accessories/SupremeDeathbringerFairy";
+            string path = "FargowiltasSouls/Assets/Textures/Content/Projectiles/Accessories/SupremeDeathbringerFairy/";
             string hand = "NecroBrewHand" + (player.FargoSouls().SupremeDeathbringerFairy ? "_SDF" : string.Empty);
-            var fist = FargoAssets.GetTexture2D(path, hand);
-            var arm = FargoAssets.GetTexture2D(path, "NecroBrewArmInner");
-            var arm2 = FargoAssets.GetTexture2D(path, "NecroBrewArmOuter");
+            var fist = ModContent.Request<Texture2D>(path + hand);
+            var arm = ModContent.Request<Texture2D>(path + "NecroBrewArmInner");
+            var arm2 = ModContent.Request<Texture2D>(path + "NecroBrewArmOuter");
 
             Vector2 wrist = Projectile.Center + new Vector2(0, Projectile.height / 2).RotatedBy(Projectile.rotation - MathHelper.PiOver2);
 

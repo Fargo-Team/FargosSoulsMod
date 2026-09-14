@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs;
 using Microsoft.Xna.Framework;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class HellGuardian : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.HellGuardian.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             for (int j = 0; j < 8; j++)
             {
-                Texture2D t = FargoAssets.GetTexture2D("EModeResprites", "NPC_68").Value;
+                Texture2D t = FargoTexture.EModeResprites.NPC_68.Asset.Value;
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 8f).ToRotationVector2() * Main.rand.Next(3, 6);
                 Color glowColor = Color.MidnightBlue;
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, texture2D13.Size() / 2, Projectile.scale, effects);

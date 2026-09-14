@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
     public class SiblingCollection : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.SiblingCollection.KEY;
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<SiblingCollectionTile>());
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 
     public class SiblingCollectionTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.SiblingCollectionTile.KEY;
 
         public override void SetStaticDefaults()
         {

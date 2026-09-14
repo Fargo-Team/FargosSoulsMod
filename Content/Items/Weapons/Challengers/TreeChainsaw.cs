@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
     public class TreeChainsaw : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TreeChainsaw.KEY;
 
         public override void SetStaticDefaults()
         {

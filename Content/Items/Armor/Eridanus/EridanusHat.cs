@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
     [AutoloadEquip(EquipType.Head)]
     public class EridanusHat : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eridanus", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Eridanus.EridanusHat.KEY;
 
         public Asset<Texture2D> glowTexture;
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         public override void SetStaticDefaults()
         {
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Eridanus", Name + "_HeadGlow");
+                glowTexture = FargoTexture.Content.Items.Armor.Eridanus.EridanusHat_HeadGlow.Asset;
         }
         public override void SetDefaults()
         {

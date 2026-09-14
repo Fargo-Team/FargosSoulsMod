@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 {
     public class GoblinFlag : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", Name);
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.GoblinFlag.KEY;
         public override void SetStaticDefaults()
         {
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
@@ -250,7 +250,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 float radius = 800;
                 var target = Main.LocalPlayer;
                 var blackTile = TextureAssets.MagicPixel;
-                var diagonalNoise = FargoAssets.WavyNoise;
+                var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
                 if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                     return false;
                 float maxOpacity = 1f;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Materials
 {
     public class Eridanium : SoulsItem, IFloatingLootItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.Eridanium.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 30;

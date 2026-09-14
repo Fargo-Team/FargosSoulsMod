@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Terraria;
 using Terraria.DataStructures;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class UniverseCore : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.UniverseCore.KEY;
 
         public override void SetStaticDefaults()
         {

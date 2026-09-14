@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public abstract class SkewerProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", Name);
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/{Name}";
 
         public override void SetStaticDefaults()
         {

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
             shader.TrySetParameter("baseColor", blackColor);
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             Vector2[] oldPos = (Vector2[])Projectile.oldPos.Clone();
             for (int i = 0; i < oldPos.Length; i++)
             {

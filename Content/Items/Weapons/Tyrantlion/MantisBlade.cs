@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
     public class MantisBlade : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Tyrantlion", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Tyrantlion.MantisBlade.KEY;
 
         public override void SetDefaults()
         {

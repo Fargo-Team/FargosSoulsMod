@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
+                CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoTexture.Content.Items.Accessories.Enchantments.AncientShadowEnchant.Asset.Value, new(94, 85, 220),
                     () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 10), true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
@@ -188,7 +188,7 @@ public class ShadowForceDashEffect : AccessoryEffect
         if (farg.IFrameDashTimer > 0)
             farg.IFrameDashTimer--;
         if (player.whoAmI == Main.myPlayer)
-            CooldownBarManager.Activate("DeathForceIframeCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShinobiEnchant").Value, new(147, 91, 24),
+            CooldownBarManager.Activate("DeathForceIframeCooldown", FargoTexture.Content.Items.Accessories.Enchantments.ShinobiEnchant.Asset.Value, new(147, 91, 24),
                 () => 1 - farg.IFrameDashTimer / 250f, activeFunction: player.HasEffect<ShadowForceDashEffect>);
         if (farg.IFrameDashTimer == 1 && player.HasEffect<MonkDashEffect>())
         {

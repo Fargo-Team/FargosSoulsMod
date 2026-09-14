@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
@@ -18,14 +18,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public class DeviBigDeathray : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
-
-        public static List<Asset<Texture2D>> RingTextures =>
-        [
-            FargoAssets.DeviRingTexture,
-            FargoAssets.DeviRing2Texture,
-            FargoAssets.DeviRing3Texture,
-            FargoAssets.DeviRing4Texture,
-        ];
 
         public DeviBigDeathray() : base(180) { }
 

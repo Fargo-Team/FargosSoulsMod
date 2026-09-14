@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -14,13 +14,13 @@ namespace FargowiltasSouls.Content.Items.Accessories
     [AutoloadEquip(EquipType.Shield)]
     public class Devilshield : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Devilshield.KEY;
 
         public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories", Name + "_ShieldGlow");
+                glowTexture = FargoTexture.Content.Items.Accessories.Devilshield_ShieldGlow.Asset;
         }
 
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)

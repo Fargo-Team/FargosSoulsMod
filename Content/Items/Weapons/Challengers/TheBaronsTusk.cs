@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
     public class TheBaronsTusk : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TheBaronsTusk.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.BonusAttackSpeedMultiplier[Type] = 0.25f;

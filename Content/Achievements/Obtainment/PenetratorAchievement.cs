@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using Terraria.ModLoader;
 

@@ -1,5 +1,5 @@
 ﻿using System;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         }
         public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
         {
-            Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/Items/Weapons/Misc", "PirateCanonHeld");
+            Asset<Texture2D> t = FargoTexture.Content.Items.Weapons.Misc.PirateCanonHeld.Asset;
             int frame = (int)MathF.Round(MathHelper.Lerp(0, 5, drawInfo.drawPlayer.FargoSouls().CanonAnimationTimer / 20f));
             Rectangle source = new(0, t.Height() / 6 * frame, t.Width(), t.Height() / 6);
             drawData.texture = t.Value;

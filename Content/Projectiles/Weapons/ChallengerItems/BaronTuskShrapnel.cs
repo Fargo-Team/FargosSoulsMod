@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -162,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (Projectile.ai[1] != 1)
             {
                 ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoAssets.CrustyNoise.Value.SetTexture1();
+                FargoTexture.Noise.CrustyNoise.Asset.Value.SetTexture1();
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
             }
         }

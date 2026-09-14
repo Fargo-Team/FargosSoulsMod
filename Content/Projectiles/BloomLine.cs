@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class BloomLine : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.BloomLine.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;

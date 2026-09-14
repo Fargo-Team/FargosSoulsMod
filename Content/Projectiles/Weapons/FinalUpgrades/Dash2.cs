@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {

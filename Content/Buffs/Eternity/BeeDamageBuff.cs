@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Terraria;
 using Terraria.Audio;

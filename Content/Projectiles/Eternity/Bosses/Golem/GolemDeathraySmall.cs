@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             float groundOffset = -15f;
             bool up = Math.Sign(Projectile.velocity.Y) > 0;
 
-            var bloom = FargoAssets.BloomTexture.Value;
+            var bloom = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
             Vector2 bloomOrig = bloom.Size() / 2;
 
             var effects = up ? SpriteEffects.None : SpriteEffects.FlipVertically;
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             float scaleModifier = 0.02f * MathF.Sin(Main.GlobalTimeWrappedHourly * 10);
 
             var shader = ShaderManager.GetShader("FargowiltasSouls.GolemGeyserShader");
-            shader.SetTexture(FargoAssets.HarshNoise, 1);
+            shader.SetTexture(FargoTexture.Noise.HarshNoise.Asset, 1);
             shader.TrySetParameter("mainColor", Color.White.ToVector4());
             shader.TrySetParameter("extraColor", color.ToVector4() * 1.25f);
             shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             Main.EntitySpriteDraw(bloom, Projectile.Center + Vector2.UnitY * groundOffset - Main.screenPosition, null, color, 0, bloomOrig, 2 * Projectile.scale + scaleModifier, effects);
             Main.spriteBatch.ResetToDefault();
 
-            bloom = FargoAssets.BloomFlareTexture.Value;
+            bloom = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
             bloomOrig = bloom.Size() / 2;
 
             Main.EntitySpriteDraw(bloom, Projectile.Center + Vector2.UnitY * groundOffset - Main.screenPosition, null, color with { A = 0 } * 0.65f, MathHelper.Pi * MathF.Sin(Main.GlobalTimeWrappedHourly * 0.2f), bloomOrig, Projectile.scale + scaleModifier * 0.5f, effects);

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -162,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
             Vector2 nearbyPosition = Rotation.ToRotationVector2();
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.CracksNoise;
+            var diagonalNoise = FargoTexture.Noise.CracksNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = 0.7f * MathF.Pow(Projectile.Opacity * Projectile.scale, 0.5f);

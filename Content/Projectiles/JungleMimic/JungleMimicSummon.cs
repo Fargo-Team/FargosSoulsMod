@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class JungleMimicSummon : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/JungleMimic", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.JungleMimicSummon.KEY;
         public int counter;
         public bool trailbehind;
 

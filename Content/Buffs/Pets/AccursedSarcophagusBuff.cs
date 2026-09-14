@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Projectiles.Pets;
 using Microsoft.CodeAnalysis.FlowAnalysis;
 using Microsoft.Xna.Framework;

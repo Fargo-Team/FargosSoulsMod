@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     public class Terrorclaw : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.Terrorclaw.KEY;
 
         public override void SetDefaults()
         {

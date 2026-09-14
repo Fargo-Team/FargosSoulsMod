@@ -1,5 +1,5 @@
 //using FargowiltasSouls.EternityMode.Content.Boss.HM;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class GlowLine : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.GlowLine.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 5000;

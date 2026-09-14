@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using Luminance.Core.Graphics;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class DynamiteSquirrel : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.DynamiteSquirrel.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 9;

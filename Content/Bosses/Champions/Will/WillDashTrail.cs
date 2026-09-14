@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             //TODO: move to jasper prim system because imogen's shitty ass system can only input ManagedShaders (genius!!!! seriously why)
             Shader ??= ShaderEffect.Trails.WillChampTrail.CreateAutoloadPass();
 
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.MagmaStreak.Value;
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Trails.MagmaStreak.Asset.Value;
             //PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: Shader), 44);
         }
     }

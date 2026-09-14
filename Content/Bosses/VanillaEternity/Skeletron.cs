@@ -1,5 +1,5 @@
 using Daybreak.Common.Mathematics;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -1586,7 +1586,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Texture2D texture = TextureAssets.Npc[npc.type].Value;
             if (resprite)
             {
-                Texture2D punchTexture = resprite ? FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch_Recolor").Value : FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch").Value;
+                Texture2D punchTexture = resprite ? FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch_Recolor.Asset.Value : FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch.Asset.Value;
+
                 Color drawColor = Lighting.GetColor((int)npc.position.X / 16, (int)(npc.position.Y / 16f));
                 NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronHead);
                 if (head == null || !head.active)

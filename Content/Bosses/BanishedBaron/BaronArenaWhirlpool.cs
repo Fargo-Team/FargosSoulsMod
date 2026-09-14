@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core.Systems;
@@ -167,8 +167,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.CreateAutoloadPass();
 
-            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
-            spriteBatch.GraphicsDevice.Textures[2] = FargoAssets.WavyNoise.Value;
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
+            spriteBatch.GraphicsDevice.Textures[2] = FargoTexture.Noise.WavyNoise.Asset.Value;
             spriteBatch.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
 
             Color mainColor = Color.Lerp(Color.White, BaronSky.SkyColor, 0.5f);

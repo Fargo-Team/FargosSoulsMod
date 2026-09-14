@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
 {
     public class LightningVortexHostile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LightningVortexHostile.KEY;
 
         public override void SetDefaults()
         {

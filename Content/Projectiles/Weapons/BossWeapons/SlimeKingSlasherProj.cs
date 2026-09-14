@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -231,7 +231,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     SlashOpacity = 0f;
             }
 
-            Texture2D slashTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "SlimeKingSlasherProjSlash").Value;
+            Texture2D slashTexture = FargoTexture.Content.Projectiles.Weapons.BossWeapons.SlimeKingSlasherProjSlash.Asset.Value;
             Vector2 slashOrigin = slashTexture.Size() / 2f;
             Rectangle rectangle2 = slashTexture.Bounds;
             Main.EntitySpriteDraw(slashTexture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle2), Projectile.GetAlpha(lightColor) * SlashOpacity, rotation, slashOrigin, Projectile.scale, effects, 0);

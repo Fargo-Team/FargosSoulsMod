@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss

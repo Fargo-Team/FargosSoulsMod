@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     [AutoloadEquip(EquipType.Body)]
     public class StyxChestplate : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Styx.StyxChestplate.KEY;
 
 
         public override void SetDefaults()

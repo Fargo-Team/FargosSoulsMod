@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class SmallStinger : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.SmallStinger.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
-            Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "SmallStingerGlow").Value;
+            Texture2D glow = FargoTexture.Content.Projectiles.Weapons.BossWeapons.SmallStingerGlow.Asset.Value;
 
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0.5f, Projectile.gfxOffY - 0.1f), new Rectangle?(rectangle), Color.Orange, Projectile.rotation, origin2, Projectile.scale * 1.1f * Main.cursorScale, spriteEffects, 0);
             Main.EntitySpriteDraw(texture2D3, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {   
             //todo move to jasper prim system
             Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.ColorNoiseMap.Value;
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
 
             float progress = 1 - Projectile.ai[2] / TrailFadeTime;
             int num = (int)Math.Round(Projectile.oldPos.Length * progress);

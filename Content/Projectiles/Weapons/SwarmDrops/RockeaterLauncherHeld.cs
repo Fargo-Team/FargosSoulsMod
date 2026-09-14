@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Player player = Main.player[Projectile.owner];
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D glowTexture = FargoAssets.GetTexture2D("Content/Items/Weapons/SwarmDrops", "EaterLauncher_glow").Value;
+            Texture2D glowTexture = FargoTexture.Content.Items.Weapons.SwarmDrops.EaterLauncher_glow.Asset.Value;
             Vector2 drawPos = Projectile.Center - Main.screenPosition + Vector2.UnitY * player.gfxOffY;
             float rot = Projectile.rotation + MathHelper.Pi;
             SpriteEffects flip = Main.player[Projectile.owner].direction == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;

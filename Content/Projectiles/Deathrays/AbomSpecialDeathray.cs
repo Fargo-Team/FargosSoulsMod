@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Terraria;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays

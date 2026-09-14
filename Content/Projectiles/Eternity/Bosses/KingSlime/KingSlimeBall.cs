@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
 {
     public class KingSlimeBall : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/KingSlime", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.KingSlime.KingSlimeBall.KEY;
 
         public override void SetStaticDefaults()
         {

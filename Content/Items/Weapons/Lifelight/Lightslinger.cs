@@ -1,6 +1,6 @@
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.UI.Elements;
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         {
             FargoSoulsPlayer soulsPlayer = player.FargoSouls();
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("LightslingerCharge", FargoAssets.GetTexture2D("Content/Items/Weapons/Lifelight", "LightslingerBombCooldown", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value, Color.Pink,
+                CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Items.Weapons.Lifelight.LightslingerBombCooldown.Asset.Value, Color.Pink,
                     () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
             if (player.altFunctionUse == 2)
                 soulsPlayer.LightslingerHitShots = 0;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Pets;
 using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Pets
 {
     public class Minibrella : PetItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Pets", Name);
+        public override string Texture => FargoTexture.Content.Items.Pets.Minibrella.KEY;
 
         public override int DefaultsTo => ItemID.QueenBeePetItem;
         public override int ProjectileType => ModContent.ProjectileType<BabyNature>();

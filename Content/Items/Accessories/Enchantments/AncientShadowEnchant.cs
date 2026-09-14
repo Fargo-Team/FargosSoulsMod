@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
+                CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.AncientShadowEnchant.Asset.Value, new(94, 85, 220),
                     () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 12), true, activeFunction: player.HasEffectEnchant<AncientShadowBolt>);
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)

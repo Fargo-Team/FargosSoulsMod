@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     [AutoloadEquip(EquipType.Head)]
     public class SquirrelFurCap : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Squirrel", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Squirrel.SquirrelFurCap.KEY;
 
         public override void SetDefaults()
         {

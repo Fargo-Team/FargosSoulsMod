@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
             var shader = ShaderManager.GetShader("FargowiltasSouls.FlameMetaballShader");
 
-            var texture = FargoAssets.HarshNoise;
+            var texture = FargoTexture.Noise.HarshNoise.Asset;
             shader.SetTexture(texture, 1);
             shader.TrySetParameter("mainColor", recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed);
 

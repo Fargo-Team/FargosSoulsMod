@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh;
 using Microsoft.Xna.Framework;
 using System;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -331,7 +331,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     positions[j] = Projectile.Center + rot.ToRotationVector2() * dist;
                 }
                 ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoAssets.FadedStreak.Value.SetTexture1();
+                FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
                 PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
             }
         }

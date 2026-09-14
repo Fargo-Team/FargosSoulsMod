@@ -13,7 +13,7 @@ global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -664,7 +664,7 @@ namespace FargowiltasSouls
             string ui = "Mods.FargowiltasSouls.UI.";
             // emode world gen screen toggle
             Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-            BOBW?.Call(genToggle, Name, newFeature, ui + "Eternity", ui + "TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", true, setEmode, true, 99f);
+            BOBW?.Call(genToggle, Name, newFeature, ui + "Eternity", ui + "TogglesEternity", new Color(28, 222, 152), "FargowiltasSouls/Assets/Textures/UI/EternityModeIcon", true, setEmode, true, 99f);
 
             Action<bool> chestLootChanges = (value) =>
             {
@@ -676,7 +676,7 @@ namespace FargowiltasSouls
             if (LoadWIP)
             {
                 Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoAssets.Filepath + "Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
+                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, "FargowiltasSouls/Assets/Textures/Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
             }
         }
 
@@ -1407,7 +1407,7 @@ namespace FargowiltasSouls
         public static TitleLinkButton MakeSimpleButton(string textKey, string linkUrl, int horizontalFrameIndex)
         {
             //yummy vanilla code 
-            Asset<Texture2D> val = FargoAssets.UI.MainMenu.TitleLinkButtons;
+            Asset<Texture2D> val = FargoTexture.UI.TitleLinkButtons.Asset;
             Rectangle value = val.Frame(4, 2, horizontalFrameIndex);
             Rectangle value2 = val.Frame(4, 2, horizontalFrameIndex, 1);
             value.Width--;

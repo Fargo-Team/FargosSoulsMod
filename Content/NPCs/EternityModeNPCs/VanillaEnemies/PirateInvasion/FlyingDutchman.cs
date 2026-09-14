@@ -1,6 +1,6 @@
 ﻿using Daybreak.Common.Features.Hooks;
 using Fargowiltas;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates;
@@ -79,12 +79,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             Asset<Texture2D> wonkysail = TextureAssets.Extra[ExtrasID.PirateShipSail4];
             Asset<Texture2D> oar = TextureAssets.Extra[ExtrasID.PirateShipOar];
             Asset<Texture2D> cannon = TextureAssets.Npc[NPCID.PirateShipCannon];
-            Asset<Texture2D> captain = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Captain_OnShip");
+            Asset<Texture2D> captain = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Captain_OnShip.Asset;
             Asset<Texture2D> sword = TextureAssets.Item[ItemID.Cutlass];
 
             if (!Background && Attack == 1 && AttackTimer > 20)
             {
-                ship = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Dutchman_MouthOpen");
+                ship = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Dutchman_MouthOpen.Asset;
             }
 
             Rectangle flagrect = new Rectangle(0, flag.Height() / 4 * (int)(PartsFraming / 10), flag.Width(), flag.Height() / 4);

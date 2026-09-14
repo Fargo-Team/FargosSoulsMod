@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_BackGlow");
+                glowTexture = FargoTexture.Content.Items.Accessories.Souls.SnipersSoul_BackGlow.Asset;
         }
 
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)

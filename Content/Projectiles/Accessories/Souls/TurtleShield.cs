@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TurtleShield : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.TurtleShield.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 7;

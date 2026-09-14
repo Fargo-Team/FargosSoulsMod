@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class TheLightningRodProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TheLightningRodProj.KEY;
         public int damage;
 
         public override void SetStaticDefaults()
@@ -223,8 +223,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/ChallengerItems", "TheLightningRodProj_glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Texture2D outline = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/ChallengerItems", "TheLightningRodProj_outline", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glow = FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TheLightningRodProj_glow.Asset.Value;
+            Texture2D outline = FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TheLightningRodProj_outline.Asset.Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateInvasion;
 using JetBrains.Annotations;
 using Luminance.Core.Graphics;
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             {
                 if (bgStart)
                 ballPos += FlyingDutchman.BGOffset(1, Projectile.Center);
-                ball = FargoAssets.GetTexture2D("Content/Projectiles/Weapons", "NormalCannonball");
+                ball = FargoTexture.Content.Projectiles.Weapons.NormalCannonball.Asset;
             }
             float opacity = Projectile.Opacity;
             if (Projectile.ai[2] == 2) opacity = Projectile.timeLeft / 40f;

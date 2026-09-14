@@ -2,9 +2,11 @@
 //using FargowiltasSouls.Content.Projectiles;
 using Daybreak.Common.Features.Models;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using JetBrains.Annotations;
@@ -15,6 +17,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 //using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -104,7 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             //shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", BindingFlags.NonPublic | BindingFlags.Instance);
             base.Load();
         }
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 100);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 150 : 100);
 
         public override void PostUpdateEquips(Player player)
         {
@@ -116,17 +119,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             bool darkArtist = EffectItem(player).type == ModContent.ItemType<DarkArtistEnchant>();
 
             player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("ApprenticeFireballCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ApprenticeEnchant").Value, new(93, 134, 166),
+                    () => (Main.LocalPlayer.GetCooldown<ApprenticeSupport>() - 20f) / (100f), true, activeFunction: player.HasEffect<ApprenticeSupport>);
 
             if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<ApprenticeSupport>() == 0 && FargoSoulsUtil.HostCheck)
             {
                 Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 15f;
                 int damage = darkArtist ? DarkArtistEnchant.BaseDamage(player) : BaseDamage(player);
 
-                    int ai2 = darkArtist ? 1 : 0;
+                int ai2 = darkArtist ? 1 : 0;
 
                 Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<ApprenticeFireball>(), damage, 5f, ai1: damage, ai2: ai2);
 
-                int cooldown = modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TimberForce>()) ? 60 * 3 : 60 * 4;
+                float cooldown = 60 * 2;
+
+                if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TimberForce>())) cooldown *= 0.8f;
 
                 player.SetCooldown<ApprenticeSupport>(cooldown);
 

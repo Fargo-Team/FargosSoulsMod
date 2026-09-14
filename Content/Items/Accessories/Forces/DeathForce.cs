@@ -63,10 +63,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             // Spooky
             player.AddEffect<SpookyEffect>(Item);
             // Dartist
+            /*
             modPlayer.ApprenticeEnchantActive = true;
             modPlayer.DarkArtistEnchantActive = true;
             if (!player.AddEffect<ApprenticeSupport>(Item) && player.HasEffect<ShadowForceTendrilEffect>())
                 modPlayer.AncientShadowCounter += 3f / 60;
+            */
 
             // Necro
             player.AddEffect<NecroEffect>(Item);
@@ -118,7 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DeathForce>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)(260 * player.ActualClassDamage(DamageClass.Generic));
+        public static int BaseDamage(Player player) => (int)((260 + (260 * 0.1f * player.FargoSouls().ApprenticeForceList.Count)) * player.ActualClassDamage(DamageClass.Generic));
         public override void PostUpdateEquips(Player player)
         {
 

@@ -65,7 +65,13 @@ namespace FargowiltasSouls.Content.Items
                 {
                     player.FargoSouls().ApprenticeForceList.Add(force);
                 }
-            }
+            } else if (item.ModItem is BaseForce)
+            {
+                if (!player.FargoSouls().ApprenticeForceList.Contains(item.ModItem.Type))
+                {
+                    player.FargoSouls().ApprenticeForceList.Add(item.ModItem.Type);
+                }
+            } 
         }
 
         public override void GrabRange(Item item, Player player, ref int grabRange)

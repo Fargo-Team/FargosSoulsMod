@@ -793,10 +793,10 @@ HiveDamageBuff: {
 
 ApprenticeEarthBuff: {
 	DisplayName: Apprentice Earth Buff
-	Description: Mods.FargowiltasSouls.Buffs.ApprenticeEarthBuff.Description
+	Description: The earth curses you
 }
 
 ApprenticeBuff: {
-	DisplayName: Apprentice Buff
-	Description: Mods.FargowiltasSouls.Buffs.ApprenticeBuff.Description
+	DisplayName: Apprentice's Blessing
+	Description: 7% increased damage
 }

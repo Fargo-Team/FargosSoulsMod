@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class ApprenticeBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", "ApprenticeEarthBuff");
+        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

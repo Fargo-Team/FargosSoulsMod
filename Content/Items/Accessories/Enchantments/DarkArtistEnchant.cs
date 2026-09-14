@@ -48,7 +48,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             modPlayer.ApprenticeEnchantActive = true;
             modPlayer.DarkArtistEnchantActive = true;
             player.AddEffect<ApprenticeSupport>(Item);
-            player.AddEffect<DarkArtistMinion>(Item);
         }
 
 
@@ -69,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .Register();
         }
 
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 300);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 750 : 500);
 
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -77,15 +76,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             tooltipColor = null;
             scaling = null;
             return BaseDamage(Main.LocalPlayer);
-        }
-    }
-    public class DarkArtistMinion : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
-        public override int ToggleItemType => ModContent.ItemType<DarkArtistEnchant>();
-        public override bool MinionEffect => true;
-        public override void PostUpdateEquips(Player player)
-        {
         }
     }
 }

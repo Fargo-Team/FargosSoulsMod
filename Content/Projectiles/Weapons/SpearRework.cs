@@ -1,8 +1,8 @@
-﻿using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
@@ -15,7 +15,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
     {
         public override bool InstancePerEntity => true;
 
-        public int SwingDirection = 1;
+        public float SwingDirection = 0f;
+        public Vector2 Velocity = Vector2.Zero;
 
         public static List<int> ReworkedSpears =
         [
@@ -31,29 +32,32 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                 ProjectileID.Swordfish,
                 ProjectileID.ChlorophytePartisan
             ];
-        public override void PostAI(Projectile projectile)
+        public override void AI(Projectile projectile)
         {
+            base.AI(projectile);
             if (WorldSavingSystem.EternityMode && SoulConfig.Instance.WeaponReworks)
             {
                 if (ReworkedSpears.Contains(projectile.type))
                 {
-                    ReworkedSpearSwing(projectile, ref SwingDirection);
+                    ReworkedSpearSwing(projectile, ref SwingDirection, ref Velocity);
                 }
             }
         }
-        public static void ReworkedSpearSwing(Projectile projectile, ref int swingDirection)
+        public static void ReworkedSpearSwing(Projectile projectile, ref float swingDirection, ref Vector2 velocity)
         {
             Texture2D tex = (Texture2D)TextureAssets.Projectile[projectile.type];
             float HoldoutRangeMax = (float)tex.Size().Length() * projectile.scale; //since sprite is diagonal
             float HoldoutRangeMin = (float)projectile.Size.Length(); //(float)-tex.Size().Length() / 4 * projectile.scale; 
             Player player = Main.player[projectile.owner];
 
-            int duration = (int)(player.itemAnimationMax / 1.5f);
+            float duration = (float)player.itemAnimationMax;
             int WaitTime = player.itemAnimationMax / 5;
             player.heldProj = projectile.whoAmI;
             projectile.spriteDirection = player.direction;
             if (projectile.ai[1] == 0)
-                swingDirection = Main.rand.NextBool(2) ? 1 : -1;
+            {
+                swingDirection = Main.rand.NextFloat(-0.5f, 0.5f);
+            }
             float Swing = 13; //higher value = less swing
             projectile.usesLocalNPCImmunity = true;
             projectile.localNPCHitCooldown = player.itemAnimationMax; //only hit once per swing
@@ -63,27 +67,34 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             {
                 projectile.timeLeft = player.itemAnimationMax;
             }
-            if (projectile.ai[1] <= duration / 2)
-            {
-                projectile.ai[0] = projectile.ai[1] / (duration / 2);
-                projectile.velocity = projectile.velocity.RotatedBy(swingDirection * projectile.spriteDirection * -Math.PI / (Swing * player.itemAnimationMax));
-            }
-            else if (projectile.ai[1] <= duration / 2 + WaitTime)
-            {
-                projectile.ai[0] = 1;
-                projectile.velocity = projectile.velocity.RotatedBy(swingDirection * projectile.spriteDirection * (1.5 * duration / WaitTime) * Math.PI / (Swing * player.itemAnimationMax)); //i know how wacky this looks
-            }
-            else //backswing
-            {
-                projectile.ai[0] = (duration + WaitTime - projectile.ai[1]) / (duration / 2);
-                projectile.velocity = projectile.velocity.RotatedBy(swingDirection * projectile.spriteDirection * -Math.PI / (Swing * player.itemAnimationMax));
-            }
 
             projectile.ai[1]++;
-            projectile.Center = player.MountedCenter + Vector2.SmoothStep(Vector2.Normalize(projectile.velocity) * HoldoutRangeMin, Vector2.Normalize(projectile.velocity) * HoldoutRangeMax, projectile.ai[0]);
-            projectile.position -= projectile.velocity;
 
-            projectile.rotation = projectile.velocity.ToRotation();
+            float dir = projectile.velocity.ToRotation();
+
+            velocity = Easing.KeyVector2(projectile.ai[1], 0f, duration / 5f, new Vector2(-20, 0).RotatedBy(dir + MathHelper.ToRadians(150 * swingDirection)), new Vector2(HoldoutRangeMax, 0).RotatedBy(dir), Easing.OutBack);
+            velocity = Easing.KeyVector2(projectile.ai[1], duration / 5f, duration / 2f, new Vector2(HoldoutRangeMax, 0).RotatedBy(dir), new Vector2(HoldoutRangeMax - 20, 0).RotatedBy(dir), Easing.OutCirc, velocity);
+            velocity = Easing.KeyVector2(projectile.ai[1], duration / 2f, duration, new Vector2(HoldoutRangeMax - 20, 0).RotatedBy(dir), new Vector2(30, 3 * swingDirection).RotatedBy(dir), Easing.InCirc, velocity);
+
+            var stretchAmount = Player.CompositeArmStretchAmount.ThreeQuarters;
+
+            if (projectile.ai[1] > duration / 1.5f)
+            {
+                stretchAmount = Player.CompositeArmStretchAmount.Quarter;
+                if (projectile.ai[1] > duration / 1.25f)
+                {
+                    stretchAmount = Player.CompositeArmStretchAmount.None;
+                }
+            }
+            if (projectile.ai[1] < duration / 6f)
+            {
+                stretchAmount = Player.CompositeArmStretchAmount.Full;
+            }
+
+            projectile.Center = player.MountedCenter + velocity;
+
+            projectile.rotation = Vector2.Zero.AngleTo(velocity);
+            projectile.velocity = new Vector2(1, 0).RotatedBy(projectile.rotation);
             if (projectile.spriteDirection == -1)
             {
                 projectile.rotation += MathHelper.ToRadians(45f);
@@ -92,6 +103,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             {
                 projectile.rotation += MathHelper.ToRadians(135f);
             }
+
+            player.SetCompositeArmFront(true, stretchAmount, velocity.ToRotation() - MathHelper.PiOver2);
+            player.SetCompositeArmBack(true, stretchAmount, velocity.ToRotation() - MathHelper.PiOver2 + MathHelper.ToRadians(player.direction * (projectile.velocity.Y * 25f)));
         }
 
         public static float OrichalcumDoTDamageModifier(float lifeRegen)

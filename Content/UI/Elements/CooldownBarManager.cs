@@ -45,7 +45,11 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             // If there's a free unused bar, transform it into the new bar
             if (Instance.Children.FirstOrDefault(b => b is UICooldownBar cdBar && !cdBar.Active) is UICooldownBar freeBar)
-            {
+            {   
+                freeBar.BarTexture ??= FargoTexture.UI.CooldownBar.Asset.Value;
+                freeBar.FillTexture ??= FargoTexture.UI.CooldownBarFill.Asset.Value;
+                freeBar.TicksTexture ??= FargoTexture.UI.CooldownBarTicks.Asset.Value;
+
                 freeBar.Opacity = 0f;
                 freeBar.Active = true;
 

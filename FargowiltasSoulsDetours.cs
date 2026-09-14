@@ -1039,12 +1039,11 @@ namespace FargowiltasSouls
                 Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
-
+        public static readonly FieldInfo? _npcCache_Field = typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance);
         public void CheckPortrait(On_UnlockableNPCEntryIcon.orig_Update orig, UnlockableNPCEntryIcon self, BestiaryUICollectionInfo providedInfo, Rectangle hitbox, EntryIconDrawSettings settings)
         {
             // Red PLEASE make any of your variables public for the love of all that is good in the world
-            NPC? npc = (NPC?)typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(self);
-            if (npc != null)
+            if (_npcCache_Field?.GetValue(self) is NPC npc)
             {
                 npc.FargoSouls().BestiaryHovered = settings.IsHovered;
                 npc.FargoSouls().IsABestiaryPreview = !settings.IsPortrait;

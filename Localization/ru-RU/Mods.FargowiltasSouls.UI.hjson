@@ -18,7 +18,7 @@ StatSheet: {
 	SummonCritical: Шанс крит. удара: {0}%
 }
 
-// Biomes.SquirrelWorkshop: Squirrel Workshop
+Biomes.SquirrelWorkshop: Беличья мастерская
 Standard: Обычный режим
 Eternity: Режим Вечность
 Masochist: Режим Мазохиста
@@ -108,9 +108,9 @@ TogglesEternity:
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
 SquirrelWorkshopGen: Строим беличье убежище
-// ChestLootChanges: Chest Loot Changes
-// TogglesChestLootChanges: Toggles various changes to chest loot.
-// ChestLootChangesGen: Adding shinies to containers...
+ChestLootChanges: Предметы в сундуках
+TogglesChestLootChanges: Переключает различные изменения, касающиеся новых предметов в сундуках.
+ChestLootChangesGen: Прячем больше драгоценностей
 
 EModeAdvisor: {
 	Summon: Как призвать

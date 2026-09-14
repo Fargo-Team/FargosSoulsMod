@@ -1,7 +1,5 @@
- 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -19,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
 
-            Main.projFrames[Type] = 6;
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()

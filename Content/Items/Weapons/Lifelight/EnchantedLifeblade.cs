@@ -289,6 +289,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 SwingProgress = 0.2f;
             }
             SwingTimer += SwingVisual;
+            Timer++;
             return false;
         }
 
@@ -298,7 +299,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         float SwingProgress = 0f;
         public override bool PreDraw(ref Color lightColor)
         {
-            Timer++;
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
             int height = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frame = height * Projectile.frame; //ypos of upper left corner of sprite to draw

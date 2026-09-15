@@ -30,7 +30,6 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
         return c2;
     }
     
-    return float4(0.0, 0.0, 0.0, 0.0);
     return c * ColorGlow * lerp(1.0, 0.0, uv.x);
 
 }

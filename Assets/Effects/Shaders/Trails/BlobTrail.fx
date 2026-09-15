@@ -27,8 +27,8 @@ VertexShaderOutput VertexShaderFunction(in VertexShaderInput input)
     float u = input.TextureCoordinates.x;
     float width = u < 0.1
         ? lerp(3.5, baseWidth, smoothstep(0.0, 0.1, u))
-        : lerp(baseWidth, 0.0, smoothstep(0.1, 1.0, u)) * 4.0;
-    output.TextureCoordinates = float3(u, (input.TextureCoordinates.y - 0.5) * width, width);
+        : lerp(baseWidth, 0.0, smoothstep(0.1, 1.0, u));
+    output.TextureCoordinates = float3(u, (input.TextureCoordinates.y - 0.5) * width, 3 * width);
     return output;
 }
 
@@ -36,7 +36,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
 {
     float4 color = input.Color;
     float2 coords = input.TextureCoordinates.xy;
-    coords.y = coords.y / max(input.TextureCoordinates.z, 0.000001) + 0.5;
+    coords.y = (coords.y - 0.5) / input.TextureCoordinates.z + 0.5;
     
 	float fadeMapBrightness = tex2D(uImage1, float2(frac(coords.x * 0.7 - globalTime * 1.5), coords.y)).r;
     

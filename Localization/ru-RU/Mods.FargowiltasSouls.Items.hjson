@@ -4548,10 +4548,10 @@ DeathBloom: {
 }
 
 LivingWoodLure: {
-	// DisplayName: Living Wood Lure
-	/* Tooltip:
+	DisplayName: Блесна из живой древесины
+	Tooltip:
 		'''
-		All fishing rods have 1 extra lure
-		'Squirrels only say morning...'
-		''' */
+		Все удочки выпускают ещё 1 крючок
+		«Белки говорят только „утро“...»
+		'''
 }

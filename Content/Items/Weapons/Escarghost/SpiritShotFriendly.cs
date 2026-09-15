@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Primitives;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -137,12 +139,59 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
         {
             return Color.Lerp(Color.HotPink, Color.Transparent, completionRatio) * 0.7f;
         }
+        /*
+        public static Vector3[] ToVector3s(Vector2[] v)
+        {
+            var v3 = new List<Vector3>();
+            for (int i = 0; i < v.Length; i++)
+            {
+                if (v[i] != Vector2.Zero)
+                    v3.Add(new Vector3(v[i].X - Main.screenPosition.X, v[i].Y - Main.screenPosition.Y, 0));
+            }
 
+            if (v3.Count < 2)
+                return [Vector3.Zero, Vector3.Zero];
+
+            return v3.ToArray();
+        }
+        private static WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+
+            using var strip = TriangleStripBuilder.BuildStripPooled(ToVector3s(Projectile.oldPos), widthFunc: WidthFunction, colorFunc: ColorFunction, 
+                cache: PrimitiveMeshCache.Shared, smoothingSegments: 0, joinStyle: StripJoinStyle.Miter, textured: true);
+
+            var world = Matrix.Identity;
+            var view = Matrix.Identity;
+            var projection = Matrix.CreateOrthographicOffCenter(
+                0, Main.screenWidth,
+                Main.screenHeight, 0,
+                -500f, 500f);
+
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+
+            using var scope = SanePrimitiveRenderer.BeginShaderScope(Shader.Shader, world, view, projection);
+
+            scope.Draw(strip.View);
+
+            
+            SanePrimitiveRenderer.DrawMesh(
+                world, view, projection,
+                strip.View,
+                blendState: BlendState.AlphaBlend);
+            
+
+            return false;
+        }
+        */
+        
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
             FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
+        
     }
 }

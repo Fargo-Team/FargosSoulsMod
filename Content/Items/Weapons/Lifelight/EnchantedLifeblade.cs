@@ -14,6 +14,8 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.Core.AssetReferences.Assets.Effects;
+using static FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
@@ -176,6 +178,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 {
                     if (!Swinging)
                     {
+                        for (int i = 0; i < Projectile.oldPos.Length; i++)
+                        {
+                            Projectile.oldPos[i] = Projectile.position;
+                        }
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeSwing.Asset.WithPitchOffset(-0.75f + outMult).WithPitchVariance(0.2f), Projectile.Center);
@@ -210,6 +216,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 {
                     if (!Swinging)
                     {
+                        for (int i = 0; i < Projectile.oldPos.Length; i++)
+                        {
+                            Projectile.oldPos[i] = Projectile.position;
+                        }
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeSwing.Asset.WithPitchOffset(-0.75f + outMult).WithPitchVariance(0.2f), Projectile.Center);
@@ -268,17 +278,17 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             player.itemTime = 2;
             player.itemAnimation = 2;
 
-            Timer++;
             if (Swinging)
             {
                 SwingProgress += 0.05f;
-                SwingVisual = 1f;
+                SwingVisual = MathHelper.Lerp(SwingVisual, 1f, 0.2f);
             }
             else
             {
                 SwingVisual *= 0.9f;
                 SwingProgress = 0.2f;
             }
+            SwingTimer += SwingVisual;
             return false;
         }
 
@@ -288,6 +298,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         float SwingProgress = 0f;
         public override bool PreDraw(ref Color lightColor)
         {
+            Timer++;
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
             int height = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frame = height * Projectile.frame; //ypos of upper left corner of sprite to draw
@@ -304,16 +315,23 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
             Vector2 off = new Vector2((float)Math.Sin(Timer / 20f) * 7f, (float)Math.Sin(Timer / 21f) * 7f);
 
-            SwingTimer += SwingVisual;
             if (SwingVisual > 0.1f)
             {
                 Main.spriteBatch.End(out var sb);
+
+                var eff = Shaders.Trails.LifebladeTrail.CreateAutoloadPass();
+                eff.Parameters.NoiseTexture = Trails.PixieTrail.Asset.Value;
+                eff.Parameters.Color1 = new Color(100, 58, 98, 255).ToVector4();
+                eff.Parameters.Color2 = new Color(255, 255, 255, 155).ToVector4();
+                eff.Parameters.ColorGlow = new Color(155, 0, 255, 0).ToVector4();
+                eff.Parameters.Time = Timer / -20f;
+                eff.Apply();
 
                 var Target = ScreenspaceTargetPool.Shared.RentScaled(Main.graphics.GraphicsDevice, Main.ScreenSize, 0.5f);
 
                 using (Target.Scope(clearColor: Color.Transparent))
                 {
-                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, null, Main.Rasterizer);
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, null, Main.Rasterizer, eff.Shader);
                     var world = Matrix.Identity;
                     var view = Matrix.Identity;
                     var projection = Matrix.CreateOrthographicOffCenter(
@@ -337,15 +355,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         Vector2 v = new Vector2(Math.Abs((val % 12) - 6) - 3, 0).RotatedBy(pos2.AngleTo(pos1) + MathHelper.PiOver2) * (float)Math.Pow(10 * progress * SwingProgress, 1.5);
                         v += new Vector2(10 * progress, 0).RotatedBy(Projectile.AngleFrom(Main.player[Projectile.owner].Center));
 
-                        path.Add(new Vector3(((Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f)) / 2f) + v, 0));
+                        path.Add(new Vector3(Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f) + v, 0));
                     }
 
-                    var strip = TriangleStripBuilder.BuildStrip(path, width: a => { return MathHelper.Lerp(30f * SwingVisual, 0f, a); }, Color.HotPink.MultiplyRGBA(new(SwingVisual, SwingVisual, SwingVisual, SwingVisual)), smoothingSegments: 2, joinStyle: StripJoinStyle.Miter, textured: false);
+                    var strip = TriangleStripBuilder.BuildStrip(path, width: 120f * SwingVisual, Color.HotPink.MultiplyRGBA(new(SwingVisual, SwingVisual, SwingVisual, SwingVisual)), smoothingSegments: 2, joinStyle: StripJoinStyle.Miter, textured: true);
 
                     SanePrimitiveRenderer.DrawMesh(
                         world, view, projection,
                         strip,
-                        blendState: BlendState.AlphaBlend);
+                        blendState: BlendState.AlphaBlend, effect: eff.Shader);
                 }
 
                 Main.spriteBatch.Restart(sb with { SamplerState = Main.DefaultSamplerState });

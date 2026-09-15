@@ -594,8 +594,10 @@ namespace FargowiltasSouls.Content.Projectiles
                     splitCount = 5;
                 else if (modPlayer.CaptainEnchant || (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>()))
                     splitCount = 3;
+                else if (modPlayer.LivingWoodLure)
+                    splitCount = 2;
                 if (player.whoAmI == Main.myPlayer && splitCount > 0)
-                    SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
+                    SpawnSingleBobber(projectile, MathHelper.Pi / 6);
             }
 
             // Fix for extended sword hitboxes having a maximum range for some reason
@@ -1241,6 +1243,32 @@ namespace FargowiltasSouls.Content.Projectiles
             }
 
             return projList;
+        }
+
+        public static Projectile SpawnSingleBobber(Projectile projectile, float angleOffset)
+        {
+            if (projectile.type == ModContent.ProjectileType<SpawnProj>())
+            {
+
+                return null;
+            }
+
+            Projectile split = FargoSoulsUtil.NewProjectileDirectSafe(projectile.GetSource_FromThis(), projectile.Center, projectile.velocity.RotatedBy(angleOffset), projectile.type, projectile.damage, projectile.knockBack, projectile.owner, projectile.ai[0], projectile.ai[1]);
+            if (split != null)
+            {
+                split.ai[2] = projectile.ai[2];
+                split.localAI[0] = projectile.localAI[0];
+                split.localAI[1] = projectile.localAI[1];
+                split.localAI[2] = projectile.localAI[2];
+                split.friendly = projectile.friendly;
+                split.hostile = projectile.hostile;
+                split.timeLeft = projectile.timeLeft;
+                split.DamageType = projectile.DamageType;
+                split.FargoSouls().CanSplit = false;
+                split.FargoSouls().TungstenScale = projectile.FargoSouls().TungstenScale;
+                split.FargoSouls().ItemSource = projectile.FargoSouls().ItemSource;
+            }
+            return split;
         }
 
         private static void KillPet(Projectile projectile, Player player, int buff, bool toggle, bool minion = false)

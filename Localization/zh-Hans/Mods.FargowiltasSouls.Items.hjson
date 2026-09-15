@@ -4661,3 +4661,12 @@ DeathBloom: {
 		'Only plastic flowers never die'
 		''' */
 }
+
+LivingWoodLure: {
+	// DisplayName: Living Wood Lure
+	/* Tooltip:
+		'''
+		All fishing rods have 1 extra lure
+		'Squirrels only say morning...'
+		''' */
+}

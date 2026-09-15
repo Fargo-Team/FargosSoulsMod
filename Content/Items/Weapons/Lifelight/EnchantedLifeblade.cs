@@ -1,13 +1,14 @@
+using Daybreak.Common.Rendering;
 using Fargowiltas.Common.Systems.Collections;
- 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Primitives;
 using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.IO;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -105,6 +106,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
             if (hit.Damage > 2)
             {
+                SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeHit.Asset.WithPitchVariance(0.2f), Projectile.Center);
                 for (int j = -1; j <= 1; j += 2)
                 {
                     for (int i = 0; i <= 4; i++)
@@ -172,7 +174,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeSwing.Asset.WithPitchVariance(0.2f), Projectile.Center);
+                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeRetract.Asset.WithPitchVariance(0.05f), Projectile.Center);
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;
@@ -205,7 +208,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeSwing.Asset.WithPitchVariance(0.2f), Projectile.Center);
+                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeRetract.Asset.WithPitchVariance(0.05f), Projectile.Center);
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;
@@ -242,25 +246,47 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
             float forwardDist = player.Distance(Main.MouseWorld);
-            float forwardMax = 300;
+            float forwardMax = 500;
             forwardDist = Math.Min(forwardDist, forwardMax);
             float outMult = MathF.Pow(forwardDist / forwardMax, 0.5f);
 
             float offset = (70f + OutFactor * 100f * outMult) * Projectile.scale;
-            Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
 
-            Projectile.Center += Projectile.velocity * ForwardFactor * (forwardDist - offset);
+            Vector2 targetPos = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
+
+            targetPos += Projectile.velocity * ForwardFactor * (forwardDist - offset);
+
+            float LerpAmount = 0.1f;
+            if (Swinging) LerpAmount = MathHelper.Lerp(0.75f, 0.2f, SwingProgress);
+
+            Projectile.Center = Vector2.Lerp(Projectile.Center, targetPos, LerpAmount);
 
             player.ChangeDir(Projectile.direction);
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.rotation - MathHelper.PiOver2);
 
             Projectile.timeLeft = 2;
-            player.heldProj = Projectile.whoAmI;
+            //player.heldProj = Projectile.whoAmI;
             player.itemTime = 2;
             player.itemAnimation = 2;
+
+            Timer++;
+            if (Swinging)
+            {
+                SwingProgress += 0.05f;
+                SwingVisual = 1f;
+            }
+            else
+            {
+                SwingVisual *= 0.9f;
+                SwingProgress = 0.2f;
+            }
             return false;
         }
 
+        float SwingVisual = 0f;
+        float SwingTimer = 0f;
+        float Timer = 0f;
+        float SwingProgress = 0f;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
@@ -277,8 +303,63 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             if (effects != SpriteEffects.None)
                 rotation += MathHelper.PiOver2;
 
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, rotation, origin, Projectile.scale, effects, 0);
-            Main.EntitySpriteDraw(glowMask.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rotation, origin, Projectile.scale, effects, 0);
+            Vector2 off = new Vector2((float)Math.Sin(Timer / 20f) * 7f, (float)Math.Sin(Timer / 21f) * 7f);
+
+            SwingTimer += SwingVisual;
+            if (SwingVisual > 0.1f)
+            {
+                Main.spriteBatch.End(out var sb);
+
+                var Target = ScreenspaceTargetPool.Shared.RentScaled(Main.graphics.GraphicsDevice, Main.ScreenSize, 0.5f);
+
+                using (Target.Scope(clearColor: Color.Transparent))
+                {
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, null, Main.Rasterizer);
+                    var world = Matrix.Identity;
+                    var view = Matrix.Identity;
+                    var projection = Matrix.CreateOrthographicOffCenter(
+                        0, Main.screenWidth / 2,
+                        Main.screenHeight / 2, 0,
+                        -500f, 500f);
+
+                    List<Vector3> path = new();
+                    for (int i = 0; i < Projectile.oldPos.Length; i++)
+                    {
+                        if (Projectile.oldPos[i] == Vector2.Zero) Projectile.oldPos[i] = Projectile.position;
+
+                        float val = ((float)i * 10.13f) + (SwingTimer * 1.5f);
+
+                        Vector2 pos1 = Projectile.oldPos[i];
+                        Vector2 pos2 = Projectile.position;
+                        if (i > 0) pos2 = Projectile.oldPos[i - 1];
+
+                        float progress = ((float)i / (float)Projectile.oldPos.Length);
+
+                        Vector2 v = new Vector2(Math.Abs((val % 12) - 6) - 3, 0).RotatedBy(pos2.AngleTo(pos1) + MathHelper.PiOver2) * (float)Math.Pow(10 * progress * SwingProgress, 1.5);
+                        v += new Vector2(10 * progress, 0).RotatedBy(Projectile.AngleFrom(Main.player[Projectile.owner].Center));
+
+                        path.Add(new Vector3(((Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f)) / 2f) + v, 0));
+                    }
+
+                    var strip = TriangleStripBuilder.BuildStrip(path, width: a => { return MathHelper.Lerp(30f * SwingVisual, 0f, a); }, Color.HotPink.MultiplyRGBA(new(SwingVisual, SwingVisual, SwingVisual, SwingVisual)), smoothingSegments: 2, joinStyle: StripJoinStyle.Miter, textured: false);
+
+                    SanePrimitiveRenderer.DrawMesh(
+                        world, view, projection,
+                        strip,
+                        blendState: BlendState.AlphaBlend);
+                }
+
+                Main.spriteBatch.Restart(sb with { SamplerState = Main.DefaultSamplerState });
+
+                Main.EntitySpriteDraw(Target.Target, Vector2.Zero + off, Target.Target.Bounds, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0);
+
+                Main.spriteBatch.Restart(sb);
+                Target.Dispose();
+            }
+
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + off, new Microsoft.Xna.Framework.Rectangle?(rectangle), color, rotation, origin, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(glowMask.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + off, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rotation, origin, Projectile.scale, effects, 0);
+
             return false;
         }
     }

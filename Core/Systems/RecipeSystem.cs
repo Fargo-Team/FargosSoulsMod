@@ -17,10 +17,6 @@ namespace FargowiltasSouls.Core.Systems
 {
     public class RecipeSystem : ModSystem
     {
-        /*internal static List<int> DivingAccessoryList =
-        [
-            ItemID.DivingHelmet
-        ];*/
         public static string AnyItem(int id) => $"{Lang.misc[37]} {Lang.GetItemName(id)}";
 
         public static string AnyItem(string fargoSoulsLocalizationKey) => $"{Lang.misc[37]} {Language.GetTextValue($"Mods.FargowiltasSouls.RecipeGroups.{fargoSoulsLocalizationKey}")}";
@@ -50,25 +46,6 @@ namespace FargowiltasSouls.Core.Systems
             //mythril, this group only exists in 1.4.5 :(
             group = new RecipeGroup(() => ItemXOrY(ItemID.MythrilBar, ItemID.OrichalcumBar), ItemID.MythrilBar, ItemID.OrichalcumBar);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyMythrilBar", group);
-
-            /*group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltRepeater, ItemID.PalladiumRepeater), ItemID.CobaltRepeater, ItemID.PalladiumRepeater);
-            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltRepeater", group);
-
-            //mythril
-            group = new RecipeGroup(() => ItemXOrY(ItemID.MythrilRepeater, ItemID.OrichalcumRepeater), ItemID.MythrilRepeater, ItemID.OrichalcumRepeater);
-            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyMythrilRepeater", group);
-
-            //adamantite
-            group = new RecipeGroup(() => ItemXOrY(ItemID.AdamantiteRepeater, ItemID.TitaniumRepeater), ItemID.AdamantiteRepeater, ItemID.TitaniumRepeater);
-            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyAdamantiteRepeater", group);
-
-            //evil wood
-            group = new RecipeGroup(() => ItemXOrY(ItemID.Ebonwood, ItemID.Shadewood), ItemID.Ebonwood, ItemID.Shadewood);
-            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyEvilWood", group);
-
-            //any adamantite
-            group = new RecipeGroup(() => ItemXOrY(ItemID.AdamantiteBar, ItemID.TitaniumBar), ItemID.AdamantiteBar, ItemID.TitaniumBar);
-            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyAdamantite", group);*/
 
             //shroomite head
             group = new RecipeGroup(() => AnyItem(ItemID.ShroomiteHelmet), ItemID.ShroomiteHelmet, ItemID.ShroomiteMask, ItemID.ShroomiteHeadgear);
@@ -166,16 +143,6 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => AnyItem("LunarWings"), ItemID.WingsSolar, ItemID.WingsVortex, ItemID.WingsNebula, ItemID.WingsStardust);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyLunarWings", group);
 
-            //            //phasesabers
-            //            group = new RecipeGroup(() => AnyItem("Phasesaber"), ItemID.RedPhasesaber, ItemID.BluePhasesaber, ItemID.GreenPhasesaber, ItemID.PurplePhasesaber, ItemID.WhitePhasesaber,
-            //                ItemID.YellowPhasesaber);
-            //            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyPhasesaber", group);
-
-            //            //vanilla butterflies
-            //            group = new RecipeGroup(() => AnyItem("Butterfly"), ItemID.JuliaButterfly, ItemID.MonarchButterfly, ItemID.PurpleEmperorButterfly,
-            //                ItemID.RedAdmiralButterfly, ItemID.SulphurButterfly, ItemID.TreeNymphButterfly, ItemID.UlyssesButterfly, ItemID.ZebraSwallowtailButterfly);
-            //            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyButterfly", group);
-
             //berserker soul
             //Any evil orb melee
             group = new RecipeGroup(() => ItemXOrY(ItemID.BallOHurt, ItemID.TheRottedFork), ItemID.BallOHurt, ItemID.TheRottedFork);
@@ -192,16 +159,7 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => AnyItem(ItemID.Squirrel),
                 ItemID.Squirrel,
                 ItemID.SquirrelRed,
-                /*ItemID.SquirrelGold,
-                ItemID.GemSquirrelAmber,
-                ItemID.GemSquirrelAmethyst,
-                ItemID.GemSquirrelDiamond,
-                ItemID.GemSquirrelEmerald,
-                ItemID.GemSquirrelRuby,
-                ItemID.GemSquirrelSapphire,
-                ItemID.GemSquirrelTopaz,*/
                 ModContent.ItemType<TopHatSquirrelCaught>()
-            //ModContent.Find<ModItem>("Fargowiltas", "Squirrel").Type
             );
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnySquirrel", group);
 
@@ -223,25 +181,9 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.Starfruit, ItemID.Dragonfruit), ItemID.Starfruit, ItemID.Dragonfruit);
             RecipeGroup.RegisterGroup("FargowiltasSouls:StarfruitOrDragonfruit", group);
 
-            //            //vanilla fish
-            //            group = new RecipeGroup(() => AnyItem("CommonFish"), ItemID.AtlanticCod, ItemID.Bass, ItemID.Trout, ItemID.RedSnapper, ItemID.Salmon, ItemID.Tuna);
-            //            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCommonFish", group);
-
             //vanilla birds
             group = new RecipeGroup(() => AnyItem(ItemID.Bird), ItemID.Bird, ItemID.BlueJay, ItemID.Cardinal, ItemID.GoldBird, ItemID.Duck, ItemID.MallardDuck, ItemID.Grebe, ItemID.Penguin, ItemID.Seagull);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyBird", group);
-
-            //            //vanilla scorpions
-            //            group = new RecipeGroup(() => AnyItem(ItemID.Scorpion), ItemID.Scorpion, ItemID.BlackScorpion);
-            //            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyScorpion", group);
-
-            //            //gold pick
-            //            group = new RecipeGroup(() => AnyItem(ItemID.GoldPickaxe), ItemID.GoldPickaxe, ItemID.PlatinumPickaxe);
-            //            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyGoldPickaxe", group);
-
-            //            //fish trash
-            //            group = new RecipeGroup(() => AnyItem("FishingTrash"), ItemID.OldShoe, ItemID.TinCan, ItemID.FishingSeaweed);
-            //            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyFishingTrash", group);
 
             //vanilla rotten chunk/vertebrae
             group = new RecipeGroup(() => ItemXOrY(ItemID.RottenChunk, ItemID.Vertebrae), ItemID.RottenChunk, ItemID.Vertebrae);
@@ -358,25 +300,6 @@ namespace FargowiltasSouls.Core.Systems
                         }
                     }
                 }
-
-
-
-                // disable pre-evil meteorite recipes
-                /*
-                if (recipe.HasIngredient(ItemID.MeteoriteBar))
-                {
-                    LocalizedText desc = Language.GetText($"Mods.FargowiltasSouls.Conditions.PostEvilEternity");
-                    Condition c = new(desc, () => WorldSafrievingSystem.EternityMode && Condition.DownedEowOrBoc.IsMet());
-                    recipe.AddCondition(c);
-                }
-                */
-                /*if (recipe.createItem.accessory && !DivingAccessoryList.Contains(recipe.createItem.type))
-                {
-                    foreach (Item item in recipe.requiredItem.Where(i => DivingAccessoryList.Contains(i.type)))
-                    {
-                        DivingAccessoryList.Add(recipe.createItem.type);
-                    }
-                }*/
             }
         }
     }

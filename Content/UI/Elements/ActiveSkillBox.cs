@@ -197,7 +197,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             foreach (var key in keys)
                 keyText += $"{key} ";
             keyText = keyText.Replace("Mouse", "M");
-            Utils.DrawBorderString(spriteBatch, keyText, position + new Vector2(-3 /*32*/, 32), Color.White);
+            Utils.DrawBorderString(spriteBatch, keyText, position + new Vector2(-3, 32), Color.White);
         }
         public override void ModifyTooltip(ref string tooltip)
         {

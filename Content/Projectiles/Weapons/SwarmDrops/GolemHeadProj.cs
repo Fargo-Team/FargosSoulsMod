@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     internal class GolemHeadProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.GolemHeadProj.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;

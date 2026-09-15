@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
     [AutoloadEquip(EquipType.Body)]
     public class EridanusBattleplate : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eridanus", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Eridanus.EridanusBattleplate.KEY;
 
 
         public override void SetDefaults()

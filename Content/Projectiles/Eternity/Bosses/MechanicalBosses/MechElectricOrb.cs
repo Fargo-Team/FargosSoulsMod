@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 {
     public class MechElectricOrb : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/MechanicalBosses", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MechanicalBosses.MechElectricOrb.KEY;
         public static readonly SoundStyle ShotSound = FargosSoundRegistry.ElectricOrbShot with { PitchVariance = 0.3f, Volume = 7f };
         public const int Red = 0;
         public const int Blue = 1;

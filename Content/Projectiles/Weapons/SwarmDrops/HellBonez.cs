@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class HellBonez : Bonez
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.HellBonez.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

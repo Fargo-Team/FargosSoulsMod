@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class MiniTrojanSquirrel : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.MiniTrojanSquirrel.KEY;
 
         private static Asset<Texture2D> Glow;
 

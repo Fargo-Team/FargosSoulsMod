@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
         private void PrepareGenericDeathray(ManagedShader shader)
         {
-            shader.SetTexture(FargoAssets.FadedThinGlowStreak.Value, 1);
+            shader.SetTexture(FargoTexture.Trails.FadedThinGlowStreak.Asset.Value, 1);
             shader.TrySetParameter("mainColor", new Color(240, 220, 240, 0));
             shader.TrySetParameter("stretchAmount", 4);
             shader.TrySetParameter("scrollSpeed", 1f);

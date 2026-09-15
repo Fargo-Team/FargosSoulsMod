@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class SpazmaglaiveExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.SpazmaglaiveExplosion.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 30;

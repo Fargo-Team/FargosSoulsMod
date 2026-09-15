@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class LifeRevitalizer : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LifeRevitalizer.KEY;
         public override void SetStaticDefaults()
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
     public class LifeRevitalizerTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LifeRevitalizerTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

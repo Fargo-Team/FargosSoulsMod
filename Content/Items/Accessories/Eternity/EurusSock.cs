@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [AutoloadEquip(EquipType.Shoes)]
     public class EurusSock : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.EurusSock.KEY;
 
 
         public override void SetDefaults()

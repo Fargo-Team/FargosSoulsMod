@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 {
     public class RocksongProjHostile : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "RocksongProj");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RocksongProj.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class BrainMinion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.BrainMinion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;

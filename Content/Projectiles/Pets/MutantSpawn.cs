@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class MutantSpawn : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.MutantSpawn.KEY;
 
         public bool yFlip; //used to suppress y velocity (pet fastfalls with an extra update per tick otherwise)
         public float notlocalai1 = 0f;
@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            Texture2D texture2D14 = FargoAssets.GetTexture2D("Content/Projectiles/Pets", "MutantSpawn_Glow").Value;
+            Texture2D texture2D14 = FargoTexture.Content.Projectiles.Pets.MutantSpawn_Glow.Asset.Value;
             for (int i = 1; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = Color.White * Projectile.Opacity * 0.6f;

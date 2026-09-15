@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
     public class SnotBaseballSplit : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/OOA", "OgreSmallSpit");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.OOA.OgreSmallSpit.KEY;
 
         public override void SetStaticDefaults()
         {

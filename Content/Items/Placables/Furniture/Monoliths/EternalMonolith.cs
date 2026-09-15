@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 {
     public class EternalMonolith : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.EternalMonolith.KEY;
 
         public override void SetDefaults()
         {
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 
     public class EternalMonolithTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.EternalMonolithTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

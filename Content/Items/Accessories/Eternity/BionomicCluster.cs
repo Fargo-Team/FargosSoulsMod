@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class BionomicCluster : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.BionomicCluster.KEY;
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(), AccessoryEffectLoader.GetEffect<TimsInspectEffect>()];

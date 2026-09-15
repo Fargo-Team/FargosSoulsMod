@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class SigilOfChampions : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.SigilOfChampions.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;

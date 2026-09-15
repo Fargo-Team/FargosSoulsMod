@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class CreeperMinion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.CreeperMinion.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;

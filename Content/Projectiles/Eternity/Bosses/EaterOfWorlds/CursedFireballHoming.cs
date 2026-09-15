@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EaterOfWorlds
 {
     public class CursedFireballHoming : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EaterOfWorlds", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.EaterOfWorlds.CursedFireballHoming.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 5;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
 {
     public class FishronRitual : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/DukeFishron", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.DukeFishron.FishronRitual.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

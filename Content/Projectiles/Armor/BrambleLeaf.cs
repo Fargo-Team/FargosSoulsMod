@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -6,11 +6,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.Projectiles.Armor
 {
     public class BrambleLeaf : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "TimberLeafStorm");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.TimberLeafStorm.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 22;
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
 

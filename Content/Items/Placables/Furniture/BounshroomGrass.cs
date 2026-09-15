@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class BounshroomGrass : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.BounshroomGrass.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileCut[Type] = true;

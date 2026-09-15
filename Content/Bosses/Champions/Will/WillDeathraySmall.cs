@@ -1,6 +1,6 @@
 ﻿
 
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;

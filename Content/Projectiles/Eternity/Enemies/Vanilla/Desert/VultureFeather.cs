@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
 {
     public class VultureFeather : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Desert", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Desert.VultureFeather.KEY;
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.HarpyFeather);

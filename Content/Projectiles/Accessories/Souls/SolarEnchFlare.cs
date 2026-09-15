@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core;
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             float radius = Projectile.width / 2;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
             SolarEnchantShader ??= ShaderEffect.Projectiles.SolarEnchantShader.CreateAutoloadPass();

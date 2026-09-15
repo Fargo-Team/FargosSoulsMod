@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class RockslideSolarFragment : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.RockslideSolarFragment.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
 
             //glowmask
-            Texture2D e = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "_glow").Value;
+            Texture2D e = FargoTexture.Content.Projectiles.Weapons.BossWeapons.RockslideSolarFragment_glow.Asset.Value;
             Main.spriteBatch.Draw(e, Projectile.Center - Main.screenPosition, rectangle, Color.White, Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }

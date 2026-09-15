@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -1249,10 +1249,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (core.ai[0] == 2f)
                 return;
 
-            Texture2D solarTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "SolarTentacles").Value;
-            Texture2D vortexTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "VortexTentacles").Value;
-            Texture2D nebulaTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "NebulaTentacles").Value;
-            Texture2D stardustTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "StardustTentacles").Value;
+            Texture2D solarTentacle = FargoTexture.EModeResprites.MoonlordTentacles.SolarTentacles.Asset.Value;
+            Texture2D vortexTentacle = FargoTexture.EModeResprites.MoonlordTentacles.VortexTentacles.Asset.Value;
+            Texture2D nebulaTentacle = FargoTexture.EModeResprites.MoonlordTentacles.NebulaTentacles.Asset.Value;
+            Texture2D stardustTentacle = FargoTexture.EModeResprites.MoonlordTentacles.StardustTentacles.Asset.Value;
             ClassState state = core.GetGlobalNPC<MoonLordCore>().VulnerabilityState;
 
             switch (state)

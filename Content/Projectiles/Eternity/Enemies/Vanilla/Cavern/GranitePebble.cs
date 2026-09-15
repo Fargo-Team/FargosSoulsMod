@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,13 +13,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 {
     public class GranitePebble : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.GranitePebble.KEY;
 
         public static Asset<Texture2D> glowMask;
         public override void SetStaticDefaults()
         {
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", Name + "_glow");
+                glowMask = FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.GranitePebble_glow.Asset;
         }
         public override void SetDefaults()
         {

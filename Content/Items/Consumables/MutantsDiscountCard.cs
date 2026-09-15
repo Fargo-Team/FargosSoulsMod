@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class MutantsDiscountCard : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
+        public override string Texture => FargoTexture.Content.Items.Consumables.MutantsDiscountCard.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

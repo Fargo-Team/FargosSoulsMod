@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Runtime.CompilerServices;
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Core.Systems
                 On_UIWorldListItem.ctor += UseCustomBorder;
             });
 
-            mutantBorder = FargoAssets.UI.MainMenu.MutantWorldBorder;
+            mutantBorder = FargoTexture.UI.MutantWorldBorder.Asset;
         }
 
         private static void UseCustomBorder(On_UIWorldListItem.orig_ctor orig, UIWorldListItem self, WorldFileData data, int orderInList, bool canBePlayed)

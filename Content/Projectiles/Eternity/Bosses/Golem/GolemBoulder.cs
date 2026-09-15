@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
 
             if (recolor)
-                texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Golem", Name).Value;
+                texture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/Golem/" + Name).Value;
 
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw

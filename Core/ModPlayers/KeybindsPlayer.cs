@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI;
@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.IncrementCooldownTowards<FrigidGraspKeyEffect>(-1, 0);
                 if (Player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("FrigidGraspCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "FrigidGrasp").Value, Color.LightBlue,
+                    CooldownBarManager.Activate("FrigidGraspCooldown", FargoTexture.Content.Items.Accessories.Eternity.FrigidGrasp.Asset.Value, Color.LightBlue,
                         () => Main.LocalPlayer.GetCooldown<FrigidGraspKeyEffect>() / (60f * 20), true, activeFunction: Main.LocalPlayer.HasEffect<FrigidGraspKeyEffect>);
             }
 

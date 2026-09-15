@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class GlowRing : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRing.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
@@ -395,7 +395,7 @@ namespace FargowiltasSouls.Content.Projectiles
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float radius = texture2D13.Width * Projectile.scale / 2;
             var blackTile = TextureAssets.MagicPixel;
-            //var diagonalNoise = FargoAssets.WavyNoise;
+            //var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded) // || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * 1.25f;

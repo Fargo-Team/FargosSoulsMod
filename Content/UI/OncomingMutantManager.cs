@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -32,12 +32,12 @@ namespace FargowiltasSouls.Content.UI
             const int y = 240;
 
             OncomingMutant = new UIOncomingMutant(
-                FargoAssets.UI.EternityModeIcon.Value,
-                FargoAssets.UI.EternityModeIcon_Hover.Value,
-                FargoAssets.UI.MasochistModeIcon.Value,
-                FargoAssets.UI.MasochistModeIcon_Hover.Value,
-                FargoAssets.UI.InactiveDifficulty.Value,
-                FargoAssets.UI.InactiveDifficulty_Hover.Value,
+                FargoTexture.UI.EternityModeIcon.Asset.Value,
+                FargoTexture.UI.EternityModeIcon_Hover.Asset.Value,
+                FargoTexture.UI.MasochistModeIcon.Asset.Value,
+                FargoTexture.UI.MasochistModeIcon_Hover.Asset.Value,
+                FargoTexture.UI.InactiveDifficulty.Asset.Value,
+                FargoTexture.UI.InactiveDifficulty_Hover.Asset.Value,
                 Language.GetTextValue("Mods.FargowiltasSouls.UI.EternityEnabled"),
                 Language.GetTextValue("Mods.FargowiltasSouls.UI.MasochistEnabled"),
                 Language.GetTextValue("Mods.FargowiltasSouls.UI.EternityDisabled"),

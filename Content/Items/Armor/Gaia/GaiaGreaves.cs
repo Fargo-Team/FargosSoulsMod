@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
     [AutoloadEquip(EquipType.Legs)]
     public class GaiaGreaves : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Gaia", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Gaia.GaiaGreaves.KEY;
 
         public Asset<Texture2D> glowTexture;
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         public override void SetStaticDefaults()
         {
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Gaia", Name + "_LegsGlow");
+                glowTexture = FargoTexture.Content.Items.Armor.Gaia.GaiaGreaves_LegsGlow.Asset;
         }
 
         public override void SetDefaults()

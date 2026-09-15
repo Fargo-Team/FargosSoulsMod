@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
     public class PlanksPanelFence : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelFence.KEY;
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableWall(ModContent.WallType<PlanksPanelFenceTile>());
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
     public class PlanksPanelFenceTile : ModWall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelFenceTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.wallHouse[Type] = true;

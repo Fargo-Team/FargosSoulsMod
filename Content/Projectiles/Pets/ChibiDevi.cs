@@ -1,6 +1,6 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class ChibiDevi : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.ChibiDevi.KEY;
 
         private Vector2 oldMouse;
 

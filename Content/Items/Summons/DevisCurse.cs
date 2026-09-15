@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Microsoft.Xna.Framework;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class DevisCurse : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.DevisCurse.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 7));

@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.NPCs.AbominationnNPC;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 {
     public class AbomCage : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", Name);
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.AbomCage.KEY;
         public override void SetDefaults()
         {
             NPC.damage = 0;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Mounts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -63,8 +63,8 @@ namespace FargowiltasSouls.Content.Items.Mounts
                 return;
             }
 
-            MountData.backTexture = FargoAssets.GetTexture2D("Content/Items/Mounts", "TrojanSquirrelMount_Back", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            MountData.frontTexture = FargoAssets.GetTexture2D("Content/Items/Mounts", "TrojanSquirrelMount_Front", ReLogic.Content.AssetRequestMode.ImmediateLoad);
+            MountData.backTexture = FargoTexture.Content.Items.Mounts.TrojanSquirrelMount_Back.Asset;
+            MountData.frontTexture = FargoTexture.Content.Items.Mounts.TrojanSquirrelMount_Front.Asset;
             MountData.textureWidth = MountData.backTexture.Width();
             MountData.textureHeight = MountData.backTexture.Height();
         }

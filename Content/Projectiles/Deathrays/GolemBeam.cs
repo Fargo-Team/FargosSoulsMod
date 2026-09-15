@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class GolemBeam : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.GolemBeam.KEY;
         public GolemBeam() : base(300) { }
 
         public override void SetStaticDefaults()

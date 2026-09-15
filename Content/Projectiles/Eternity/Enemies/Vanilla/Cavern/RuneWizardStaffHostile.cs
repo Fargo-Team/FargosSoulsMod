@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "RuneWizardStaff");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RuneWizardStaff.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 5;

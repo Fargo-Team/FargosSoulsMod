@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using Luminance.Core.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
     [AutoloadEquip(EquipType.Waist)]
     public class BounshroomInABottle : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.BounshroomInABottle.KEY;
 
         public override void SetDefaults()
         {   

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Terraria;
 using Terraria.ID;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class CactusStaff : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.CactusStaff.KEY;
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;

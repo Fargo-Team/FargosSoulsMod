@@ -1,7 +1,7 @@
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -2223,16 +2223,16 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 // Inner ring.
                 Color innerColor = Color.Red;
                 innerColor.A = 0;
-                float radius = FargoAssets.HardEdgeRing.Width() / 2;
+                float radius = FargoTexture.AdditiveTextures.HardEdgeRing.Asset.Width() / 2;
                 int size = WorldSavingSystem.MasochistModeReal ? 200 : 150;
                 float scale = size / radius;
 
-                spriteBatch.Draw(FargoAssets.HardEdgeRing.Value, position, null, innerColor * 0.7f, 0f, FargoAssets.HardEdgeRing.Value.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+                spriteBatch.Draw(FargoTexture.AdditiveTextures.HardEdgeRing.Asset.Value, position, null, innerColor * 0.7f, 0f, FargoTexture.AdditiveTextures.HardEdgeRing.Asset.Value.Size() * 0.5f, scale, SpriteEffects.None, 0f);
 
                 // Outer ring.
                 Color outerColor = Color.Green;
                 outerColor.A = 0;
-                spriteBatch.Draw(FargoAssets.SoftEdgeRing.Value, position, null, outerColor * 0.7f, 0f, FargoAssets.SoftEdgeRing.Value.Size() * 0.5f, 2.05f, SpriteEffects.None, 0f);
+                spriteBatch.Draw(FargoTexture.AdditiveTextures.SoftEdgeRing.Asset.Value, position, null, outerColor * 0.7f, 0f, FargoTexture.AdditiveTextures.SoftEdgeRing.Asset.Value.Size() * 0.5f, 2.05f, SpriteEffects.None, 0f);
             }
 
             void DrawLightBeam(SpriteBatch spriteBatch, Vector2 position)

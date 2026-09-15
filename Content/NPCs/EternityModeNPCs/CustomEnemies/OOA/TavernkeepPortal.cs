@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
 {
     public class TavernkeepPortal : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/OOA", Name);
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA.TavernkeepPortal.KEY;
 
         public override void SetStaticDefaults()
         {

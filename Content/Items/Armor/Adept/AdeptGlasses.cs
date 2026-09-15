@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
     [AutoloadEquip(EquipType.Head)]
     public class AdeptGlasses : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Adept", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Adept.AdeptGlasses.KEY;
 
         public override void SetStaticDefaults()
         {

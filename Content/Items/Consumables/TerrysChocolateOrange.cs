@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class TerrysChocolateOrange : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
+        public override string Texture => FargoTexture.Content.Items.Consumables.TerrysChocolateOrange.KEY;
 
         public override void SetStaticDefaults()
         {

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
 {
     public abstract class BaseTrophyTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Trophies", Name);
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Trophies/{Name}"; 
         protected abstract int ItemType { get; }
 
         public override void SetStaticDefaults()
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
     }
     public abstract class BaseTrophy : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Trophies", Name);
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Trophies/{Name}Tile";
         protected abstract int TileType { get; }
 
         public override void SetDefaults()

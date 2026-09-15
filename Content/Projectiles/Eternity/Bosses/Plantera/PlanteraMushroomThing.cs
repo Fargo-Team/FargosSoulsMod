@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
     public class PlanteraMushroomThing : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraMushroomThing.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         public override bool PreDraw(ref Color lightColor)
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            Texture2D texture = recolor ? TextureAssets.Projectile[Type].Value : FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Plantera", Name + "Vanilla").Value;
+            Texture2D texture = recolor ? TextureAssets.Projectile[Type].Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/Plantera/" + Name + "Vanilla").Value;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {

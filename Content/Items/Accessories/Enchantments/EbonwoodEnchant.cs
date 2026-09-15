@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -114,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.endurance += 0.01f * endMax * player.GetCooldown<EbonwoodEffect>() / chargeCap;
 
 
-            CooldownBarManager.Activate("EbonwoodEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "EbonwoodEnchant").Value, EbonwoodEnchant.NameColor,
+            CooldownBarManager.Activate("EbonwoodEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.EbonwoodEnchant.Asset.Value, EbonwoodEnchant.NameColor,
                 () => Main.LocalPlayer.GetCooldown<EbonwoodEffect>() / chargeCap, true, activeFunction: () => player.HasEffect<EbonwoodEffect>());
 
             // passive visual

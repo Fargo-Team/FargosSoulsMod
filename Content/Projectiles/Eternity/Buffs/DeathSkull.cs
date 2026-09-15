@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
 {
     public class DeathSkull : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Buffs", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Buffs.DeathSkull.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 8;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System;
 using System.Reflection;
@@ -9,11 +9,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
+namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class LivingLeafPlatform : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingLeafPlatform.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
     }
     public class LivingLeafPlatformTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingLeafPlatformTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileLighted[Type] = true;
@@ -72,6 +72,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         public override void PostSetDefaults() => Main.tileNoSunLight[Type] = false;
 
         public override void NumDust(int i, int j, bool fail, ref int num) => num = fail ? 3 : 5;
+        public static readonly MethodInfo? Leaves_Field = typeof(TileDrawing).GetMethod("EmitLivingTreeLeaf", FargoSoulsUtil.UniversalBindingFlags);
         public override void EmitParticles(int i, int j, Tile tile, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
         {
             if (tile != null && tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType])
@@ -109,11 +110,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
             if (Main.rand.NextBool(leafFrequency))
             {
-                Type type = typeof(TileDrawing);
-                TileDrawing instance = new TileDrawing(new TilePaintSystemV2());
-
-                MethodInfo Leaves = type.GetMethod("EmitLivingTreeLeaf", FargoSoulsUtil.UniversalBindingFlags);
-                Leaves.Invoke(instance, [i, j, GoreID.TreeLeaf_Normal]);
+                TileDrawing instance = new(new TilePaintSystemV2()); // TODO: Does this need a new instance each time?
+                Leaves_Field?.Invoke(instance, [i, j, GoreID.TreeLeaf_Normal]);
             }
 
         }

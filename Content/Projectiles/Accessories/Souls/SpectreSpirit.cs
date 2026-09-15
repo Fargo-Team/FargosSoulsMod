@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class SpectreSpirit : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.SpectreSpirit.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (FoundTarget && TargetNPC != -1)
             {
-                Texture2D movingTexture = FargoAssets.GetTexture2D("Content/Projectiles/Accessories/Souls", "SpectreSpiritFlying").Value;
+                Texture2D movingTexture = FargoTexture.Content.Projectiles.Accessories.Souls.SpectreSpiritFlying.Asset.Value;
 
                 Rectangle rectangle = new(0, 0, movingTexture.Width, movingTexture.Height);
                 Vector2 origin = rectangle.Size() / 2f;
@@ -189,7 +189,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (FoundTarget && TargetNPC != -1)
             {
                 ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoAssets.FadedStreak.Value.SetTexture1();
+                FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
             }
         }

@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             Player player = Main.player[Projectile.owner];
             player.SetCooldown<IceShieldEffect>(IceShieldEffect.CD);
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("IceQueenCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "IceQueensShield").Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / IceShieldEffect.CD, activeFunction: player.HasEffect<IceShieldEffect>);
+                CooldownBarManager.Activate("IceQueenCooldown", FargoTexture.Content.Items.Accessories.Eternity.IceQueensShield.Asset.Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / IceShieldEffect.CD, activeFunction: player.HasEffect<IceShieldEffect>);
         }
 
         public override bool? CanDamage()
@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 
             Vector2 nearbyPosition = player.DirectionTo(VisualCenter);
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.CracksNoise;
+            var diagonalNoise = FargoTexture.Noise.CracksNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;

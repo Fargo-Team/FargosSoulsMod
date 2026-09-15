@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
             float arcAngle = Projectile.rotation;
             float arcWidth = ArcAngle * timeLerp;
             var blackTile = TextureAssets.MagicPixel;
-            var noise = FargoAssets.Techno1Noise;
+            var noise = FargoTexture.Noise.Techno1Noise.Asset;
             if (!blackTile.IsLoaded || !noise.IsLoaded)
             {
                 return false;

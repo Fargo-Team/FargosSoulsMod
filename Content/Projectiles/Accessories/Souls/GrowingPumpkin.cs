@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class GrowingPumpkin : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.GrowingPumpkin.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D t = Projectile.ai[2] == 2 ? FargoAssets.GetTexture2D("Content/Projectiles/Accessories/Souls", Name + "Force").Value : TextureAssets.Projectile[Type].Value;
+            Texture2D t = Projectile.ai[2] == 2 ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Content/Projectiles/Accessories/Souls/" + Name + "Force").Value : TextureAssets.Projectile[Type].Value;
             int sizeY = t.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;
             Rectangle rectangle = new(0, frameY, t.Width, sizeY);

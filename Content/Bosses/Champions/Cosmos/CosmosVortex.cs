@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -291,7 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float radius = texture2D13.Width * Projectile.scale / 2;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.HoneycombNoise;
+            var diagonalNoise = FargoTexture.Noise.HoneycombNoise.Asset;
             if (!blackTile.IsLoaded) // || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity;

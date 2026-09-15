@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 Utils.DrawBorderString(spriteBatch, $"[i:{item}]", itemPos + scaleOffset, color, scale);
                 if (!Main.LocalPlayer.AccessoryEffects().Equipped(effect))
                 {
-                    Texture2D cross = FargoAssets.UI.BigCross.Value;
+                    Texture2D cross = FargoTexture.UI.BigCross.Asset.Value;
                     Main.spriteBatch.Draw(cross, itemPos + new Vector2(-10, -10), null, Color.White * 0.8f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
                 }
             }
@@ -197,7 +197,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             foreach (var key in keys)
                 keyText += $"{key} ";
             keyText = keyText.Replace("Mouse", "M");
-            Utils.DrawBorderString(spriteBatch, keyText, position + new Vector2(-3 /*32*/, 32), Color.White);
+            Utils.DrawBorderString(spriteBatch, keyText, position + new Vector2(-3, 32), Color.White);
         }
         public override void ModifyTooltip(ref string tooltip)
         {

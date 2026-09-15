@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Armor
     [AutoloadEquip(EquipType.Legs)]
     public class VagrantCurse : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.VagrantCurse.KEY;
 
         public override void SetStaticDefaults()
         {

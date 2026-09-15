@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using System.Collections.Generic;

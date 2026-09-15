@@ -1,7 +1,5 @@
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -13,13 +11,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 {
     public class BetsyDash : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/HeartOfTheMaster", "BetsyDash");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.HeartOfTheMaster.BetsyDash.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
 
-            Main.projFrames[Type] = 6;
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()

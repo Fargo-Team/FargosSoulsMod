@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TungstenShockwave : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "GlowRingHollow");
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRingHollow.KEY;
         public const int Duration = 20;
         public const int BaseRadius = 52;
         public override void SetDefaults()
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Vector2 auraPos = Projectile.Center;
             float radius = Projectile.width / 2;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.HoneycombNoise;
+            var diagonalNoise = FargoTexture.Noise.HoneycombNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;

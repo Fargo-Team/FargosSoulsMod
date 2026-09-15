@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Luminance.Core.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class RegurgitatorMass : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", "RegurgitatorHungry");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.RegurgitatorHungry.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 15;
@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (HungryAI != 4 && HungryAI != 5)
             {
                 ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoAssets.HarshNoise.Value.SetTexture1();
+                FargoTexture.Noise.HarshNoise.Asset.Value.SetTexture1();
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 14);
             }
         }
@@ -280,7 +280,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             if (HungryAI == 5 && VerletChain != null)
             {
-                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;
+                Texture2D chain = FargoTexture.Content.Projectiles.Weapons.BossWeapons.FleshHandHungryChain.Asset.Value;
                 for (int i = 0; i <= VerletChain.Count - 1; i++)
                 {
                     Vector2 position = VerletChain[i].Position;

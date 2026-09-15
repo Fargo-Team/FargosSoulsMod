@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             float offset = 1;
 
             var filter = ShaderManager.GetFilter("FargowiltasSouls.Scream");
-            filter.SetTexture(FargoAssets.DottedNoise, 1);
+            filter.SetTexture(FargoTexture.Noise.DottedNoise.Asset, 1);
             filter.SetTexture(ScreamParticleRenderer.RenderTarget, 2);
             filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
             filter.TrySetParameter("opacity", Intensity);

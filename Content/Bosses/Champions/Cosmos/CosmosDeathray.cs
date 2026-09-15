@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
@@ -180,7 +180,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             }
 
 
-            FargoSoulsUtil.SetTexture1(FargoAssets.CracksNoise.Value);
+            FargoSoulsUtil.SetTexture1(FargoTexture.Noise.CracksNoise.Asset.Value);
 
             shader.TrySetParameter("laserDirection", Projectile.velocity.SafeNormalize(Vector2.UnitY));
 

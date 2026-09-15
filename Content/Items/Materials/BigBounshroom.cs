@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Materials
 {
     public class BigBounshroom : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.BigBounshroom.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 5;

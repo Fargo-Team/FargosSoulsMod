@@ -444,14 +444,6 @@ namespace FargowiltasSouls.Core.Globals
                                 {
                                     pool[NPCID.Raven] = .1f;
                                 }
-
-
-                                /*if (NPC.downedPlantBoss)
-                                {
-                                    pool[NPCID.SkeletonSniper] = .005f;
-                                    pool[NPCID.SkeletonCommando] = .005f;
-                                    pool[NPCID.TacticalSkeleton] = .005f;
-                                }*/
                             }
                         }
 
@@ -464,19 +456,6 @@ namespace FargowiltasSouls.Core.Globals
                     {
                         if (!NPC.savedWizard && !NPC.AnyNPCs(NPCID.BoundWizard))
                             pool[NPCID.BoundWizard] = .5f;
-                    }
-                    else if (underworld)
-                    {
-
-                        /*if (NPC.downedPlantBoss)
-                        {
-                            pool[NPCID.DiabolistRed] = .01f;
-                            pool[NPCID.DiabolistWhite] = .01f;
-                            pool[NPCID.Necromancer] = .01f;
-                            pool[NPCID.NecromancerArmored] = .01f;
-                            pool[NPCID.RaggedCaster] = .01f;
-                            pool[NPCID.RaggedCasterOpenCoat] = .01f;
-                        }*/
                     }
                     else if (sky && normalSpawn)
                     {
@@ -1092,12 +1071,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             newNPC.velocity = Vector2.UnitX.RotatedByRandom(2 * Math.PI) * 5f;
                             newNPC.FargoSouls().CanHordeSplit = false;
-                            /*
-                            if (newNPC.TryGetGlobalNPC(out EModeNPCBehaviour globalNPC))
-                            {
-                                globalNPC.FirstTick = false;
-                            }
-                            */
                             if (Main.netMode == NetmodeID.Server)
                                 NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, j);
                         }
@@ -1139,64 +1112,6 @@ namespace FargowiltasSouls.Core.Globals
             }
         }
 
-        /*private void Shoot(NPC npc, int delay, float distance, int speed, int proj, int dmg, float kb, bool hostile = false, int dustID = -1)
-        {
-            int t = npc.HasPlayerTarget ? npc.target : npc.FindClosestPlayer();
-            if (t == -1)
-                return;
-
-            Player player = Main.player[t];
-            //npc facing player target or if already started attack
-            if (player.active && !player.dead && npc.direction == (Math.Sign(player.position.X - npc.position.X)) || Stop > 0)
-            {
-                //start the pause
-                if (delay != 0 && Stop == 0 && npc.Distance(player.Center) < distance)
-                {
-                    Stop = delay;
-
-                    //dust ring
-                    if (dustID != -1)
-                    {
-                        for (int i = 0; i < 20; i++)
-                        {
-                            Vector2 vector6 = Vector2.UnitY * 5f;
-                            vector6 = vector6.RotatedBy((i - (20 / 2 - 1)) * 6.28318548f / 20) + npc.Center;
-                            Vector2 vector7 = vector6 - npc.Center;
-                            int d = Dust.NewDust(vector6 + vector7, 0, 0, dustID);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity = vector7;
-                            Main.dust[d].scale = 1.5f;
-                        }
-                    }
-
-                }
-                //half way through start attack
-                else if (delay == 0 || Stop == delay / 2)
-                {
-                    Vector2 velocity = Vector2.Zero;
-
-                    if (npc.Distance(player.Center) < distance || delay != 0)
-                    {
-                        velocity = Vector2.Normalize(player.Center - npc.Center) * speed;
-                    }
-
-                    if (velocity != Vector2.Zero)
-                    {
-                        int p = Projectile.NewProjectile(npc.Center, velocity, proj, dmg, kb, Main.myPlayer);
-                        if (p < 1000)
-                        {
-                            if (hostile)
-                            {
-                                Main.projectile[p].friendly = false;
-                                Main.projectile[p].hostile = true;
-                            }
-                        }
-
-                        Counter[0] = 0;
-                    } 
-                }
-            }
-        }*/
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (!WorldSavingSystem.EternityMode)

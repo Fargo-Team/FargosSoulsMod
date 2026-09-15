@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Terraria;
 using Terraria.Enums;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 {
     public class TophatSquirrelBanner : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Banners.TophatSquirrelBanner.KEY;
 
         public override void SetDefaults()
         {
@@ -20,6 +20,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
     [LegacyName("TophatSquirrelBannerSheet")]
     public class TophatSquirrelBannerTile : ModBannerTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Banners.TophatSquirrelBannerTile.KEY;
     }
 }

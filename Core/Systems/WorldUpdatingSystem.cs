@@ -290,122 +290,6 @@ namespace FargowiltasSouls.Core.Systems
 
             if (EternityMode)
                 PostUpdateWorld_Eternity();
-
-            #region commented
-
-            //right when day starts
-            /*if(/*Main.time == 0 && Main.dayTime && !Main.eclipse && WorldSavingSystem.masochistMode)
-            {
-                    SoundEngine.PlaySound(SoundID.Roar, player.Center);
-
-                    if (Main.netMode == NetmodeID.SinglePlayer)
-                    {
-                        Main.eclipse = true;
-                        //Main.NewText(Lang.misc[20], 50, 255, 130, false);
-                    }
-                    else
-                    {
-                        //NetMessage.SendData(61, -1, -1, "", player.whoAmI, -6f, 0f, 0f, 0, 0, 0);
-                    }
-
-
-            }*/
-
-            // if (this.itemTime == 0 && this.itemAnimation > 0 && item.type == 361 && Main.CanStartInvasion(1, true))
-            // {
-            // this.itemTime = item.useTime;
-            // SoundEngine.PlaySound(SoundID.Roar, this.Center);
-            // if (FargoSoulsUtil.HostCheck)
-            // {
-            // if (Main.invasionType == 0)
-            // {
-            // Main.invasionDelay = 0;
-            // Main.StartInvasion(1);
-            // }
-            // }
-            // else
-            // {
-            // NetMessage.SendData(61, -1, -1, "", this.whoAmI, -1f, 0f, 0f, 0, 0, 0);
-            // }
-            // }
-            // if (this.itemTime == 0 && this.itemAnimation > 0 && item.type == 602 && Main.CanStartInvasion(2, true))
-            // {
-            // this.itemTime = item.useTime;
-            // SoundEngine.PlaySound(SoundID.Roar, this.Center);
-            // if (FargoSoulsUtil.HostCheck)
-            // {
-            // if (Main.invasionType == 0)
-            // {
-            // Main.invasionDelay = 0;
-            // Main.StartInvasion(2);
-            // }
-            // }
-            // else
-            // {
-            // NetMessage.SendData(61, -1, -1, "", this.whoAmI, -2f, 0f, 0f, 0, 0, 0);
-            // }
-            // }
-            // if (this.itemTime == 0 && this.itemAnimation > 0 && item.type == 1315 && Main.CanStartInvasion(3, true))
-            // {
-            // this.itemTime = item.useTime;
-            // SoundEngine.PlaySound(SoundID.Roar, this.Center);
-            // if (FargoSoulsUtil.HostCheck)
-            // {
-            // if (Main.invasionType == 0)
-            // {
-            // Main.invasionDelay = 0;
-            // Main.StartInvasion(3);
-            // }
-            // }
-            // else
-            // {
-            // NetMessage.SendData(61, -1, -1, "", this.whoAmI, -3f, 0f, 0f, 0, 0, 0);
-            // }
-            // }
-            // if (this.itemTime == 0 && this.itemAnimation > 0 && item.type == 1844 && !Main.dayTime && !Main.pumpkinMoon && !Main.snowMoon && !DD2Event.Ongoing)
-            // {
-            // this.itemTime = item.useTime;
-            // SoundEngine.PlaySound(SoundID.Roar, this.Center);
-            // if (FargoSoulsUtil.HostCheck)
-            // {
-            // Main.NewText(Lang.misc[31], 50, 255, 130, false);
-            // Main.startPumpkinMoon();
-            // }
-            // else
-            // {
-            // NetMessage.SendData(61, -1, -1, "", this.whoAmI, -4f, 0f, 0f, 0, 0, 0);
-            // }
-            // }
-
-            // if (this.itemTime == 0 && this.itemAnimation > 0 && item.type == 3601 && NPC.downedGolemBoss && Main.hardMode && !NPC.AnyDanger() && !NPC.AnyoneNearCultists())
-            // {
-            // SoundEngine.PlaySound(SoundID.Roar, this.Center);
-            // this.itemTime = item.useTime;
-            // if (Main.netMode == NetmodeID.SinglePlayer)
-            // {
-            // WorldGen.StartImpendingDoom();
-            // }
-            // else
-            // {
-            // NetMessage.SendData(61, -1, -1, "", this.whoAmI, -8f, 0f, 0f, 0, 0, 0);
-            // }
-            // }
-            // if (this.itemTime == 0 && this.itemAnimation > 0 && item.type == 1958 && !Main.dayTime && !Main.pumpkinMoon && !Main.snowMoon && !DD2Event.Ongoing)
-            // {
-            // this.itemTime = item.useTime;
-            // SoundEngine.PlaySound(SoundID.Roar, this.Center);
-            // if (FargoSoulsUtil.HostCheck)
-            // {
-            // Main.NewText(Lang.misc[34], 50, 255, 130, false);
-            // Main.startSnowMoon();
-            // }
-            // else
-            // {
-            // NetMessage.SendData(61, -1, -1, "", this.whoAmI, -5f, 0f, 0f, 0, 0, 0);
-            // }
-            // }
-
-            #endregion
         }
 
         public void PostUpdateWorld_Eternity()
@@ -590,17 +474,11 @@ namespace FargowiltasSouls.Core.Systems
             if (CorruptWaterTimer > 0)
             {
                 CorruptWaterTimer--;
-
-                //make water do stuff
-                //Main.SceneMetrics.ActiveFountainColor = 6;
             }
 
             if (CrimsonWaterTimer > 0)
             {
                 CrimsonWaterTimer--;
-
-                //make water do stuff
-                //Main.SceneMetrics.ActiveFountainColor = 12;
             }
 
             if (NPC.downedBoss2 && !NPC.savedBartender)
@@ -627,16 +505,5 @@ namespace FargowiltasSouls.Core.Systems
             }
         }
         public static bool CanActuallyPlayMaso => (FargoSoulsUtil.WorldIsMaster() && CanPlayMaso) || Main.zenithWorld;
-
-        public override void ModifyLightingBrightness(ref float scale)
-        {
-            /*
-            if (Main.LocalPlayer.FargoSouls().Illuminated)
-            {
-                if (scale < 1.08f)
-                    scale += 0.08f;
-            }
-            */
-        }
     }
 }

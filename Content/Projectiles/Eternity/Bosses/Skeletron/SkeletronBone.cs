@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
                 Projectile.ai[0] == 1 &&
                 SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
 
-            Texture2D texture = recolor ? FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronBone_Recolor").Value : TextureAssets.Projectile[Type].Value;
+            Texture2D texture = recolor ? FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronBone_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
             FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, Color.White * Projectile.Opacity, texture, additiveTrail: true);
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture);
             return false;

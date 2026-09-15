@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class PalmwoodShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.PalmwoodShot.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.SentryShot[Type] = true;
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D tex = Projectile.ai[2] == 0 ? TextureAssets.Projectile[Type].Value : FargoAssets.GetTexture2D("Content/Projectiles/Accessories/Souls", "PalmwoodShot2").Value;
+            Texture2D tex = Projectile.ai[2] == 0 ? TextureAssets.Projectile[Type].Value : FargoTexture.Content.Projectiles.Accessories.Souls.PalmwoodShot2.Asset.Value;
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, tex);
             return false;
         }

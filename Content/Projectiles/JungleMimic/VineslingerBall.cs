@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class VineslingerBall : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/JungleMimic", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.VineslingerBall.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 22;
@@ -373,7 +373,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
         public override bool PreDraw(ref Color lightColor)
         {
             //chain texture drawing
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/JungleMimic", "VineslingerChain").Value;
+            Texture2D texture = FargoTexture.Content.Projectiles.JungleMimic.VineslingerChain.Asset.Value;
 
             Vector2 position = Projectile.Center;
             Vector2 mountedCenter = Main.player[Projectile.owner].MountedCenter + Vector2.UnitY * 6;

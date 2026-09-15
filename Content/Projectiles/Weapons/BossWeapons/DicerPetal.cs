@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class DicerPetal : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name + "1");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.DicerPetal1.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name + (Level / 2).ToString())).Value;
+            Texture2D t = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/BossWeapons/{Name + (Level / 2).ToString()}").Value;
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, t);
             return false;
         }

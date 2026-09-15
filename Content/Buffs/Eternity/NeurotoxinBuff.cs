@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using System;
 using Terraria;
 using Terraria.ModLoader;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using Terraria;
 using Terraria.ModLoader;

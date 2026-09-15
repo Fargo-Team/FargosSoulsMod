@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override bool PreDraw(ref Color lightColor)
         {
-            var texture = FargoAssets.GenericStreak.Value;
+            var texture = FargoTexture.Trails.GenericStreak.Asset.Value;
             Vector2 origin = texture.Size() / 2;
             origin.X += texture.Width / 2;
 
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             scale = new Vector2(2 * Progress(2f), 0.35f) * Direction;
 
             var shader = ShaderManager.GetShader("FargowiltasSouls.GolemGeyserShader");
-            shader.SetTexture(FargoAssets.HarshNoise, 1);
+            shader.SetTexture(FargoTexture.Noise.HarshNoise.Asset.Value, 1);
             shader.TrySetParameter("extraColor", color.ToVector4());
             shader.TrySetParameter("mainColor", Color.White.ToVector4());
             shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);

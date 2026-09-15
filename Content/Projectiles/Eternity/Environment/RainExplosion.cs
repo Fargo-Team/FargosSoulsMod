@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 {
     public class RainExplosion : CobaltExplosion
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "CobaltExplosion");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CobaltExplosion.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();

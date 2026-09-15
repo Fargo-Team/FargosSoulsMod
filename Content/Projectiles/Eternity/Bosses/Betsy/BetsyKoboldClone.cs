@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 Vector2 auraPos = Projectile.Center;
                 float radius = Projectile.width * 4 * progress;
                 var blackTile = TextureAssets.MagicPixel;
-                var diagonalNoise = FargoAssets.WavyNoise;
+                var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
                 if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                     return false;
 

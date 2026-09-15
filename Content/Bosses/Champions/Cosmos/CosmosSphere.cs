@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoSoulsUtil.SetTexture1(FargoAssets.FadedStreak.Value);
+            FargoSoulsUtil.SetTexture1(FargoTexture.Trails.FadedStreak.Asset.Value);
             if (!(Projectile.velocity.X > 0 || Projectile.velocity.X < 0) && Projectile.velocity.Y != 0)
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
@@ -162,7 +162,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             Color drawColor = Projectile.GetAlpha(lightColor);
 
-            Texture2D circle = FargoAssets.BloomTexture.Value;
+            Texture2D circle = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
             float circleScale = (0.35f * Projectile.scale) * 0.8f;
             Vector2 circleOffset = normalizedVel * 4f * Projectile.scale;
             Main.EntitySpriteDraw(circle, Projectile.Center + circleOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, Color.CornflowerBlue * 0.1f * Projectile.Opacity, Projectile.rotation, circle.Size() / 2f, circleScale, effects, 0);

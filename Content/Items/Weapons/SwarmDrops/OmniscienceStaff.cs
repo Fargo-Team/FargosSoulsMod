@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
     public class OmniscienceStaff : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.OmniscienceStaff.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;

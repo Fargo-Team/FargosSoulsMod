@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class MeteorEnchantMeatball : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.MeteorEnchantMeatball.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 60;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
 
@@ -146,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //draw projectile
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             if (large)
-                texture = FargoAssets.GetTexture2D("Content/Projectiles/Accessories/Souls", "MeteorEnchantMeatballWizard").Value;
+                texture = FargoTexture.Content.Projectiles.Accessories.Souls.MeteorEnchantMeatballWizard.Asset.Value;
 
             int num156 = texture.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
@@ -155,7 +155,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Color drawColor = Projectile.GetAlpha(lightColor);
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Texture2D circle = FargoAssets.BloomTexture.Value;
+            Texture2D circle = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
             float circleScale = (0.35f * Projectile.scale) * GlowScale;
             Vector2 circleOffset = normalizedVel * 4f * Projectile.scale;
             Main.EntitySpriteDraw(circle, Projectile.Center + circleOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, OrangeColor * 0.1f * Projectile.Opacity, Projectile.rotation, circle.Size() / 2f, circleScale, effects, 0);

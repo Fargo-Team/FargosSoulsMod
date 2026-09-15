@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Vector2 nearbyPosition = Projectile.velocity.SafeNormalize(Vector2.Zero);
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.SandyNoise;
+            var diagonalNoise = FargoTexture.Noise.SandyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity;

@@ -1,4 +1,4 @@
-﻿ using FargowiltasSouls.Assets.Textures;
+﻿  
 using FargowiltasSouls.Content.Achievements.Obtainment;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
 using FargowiltasSouls.Content.Rarities;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [AutoloadEquip(EquipType.Waist)]
     public class WretchedPouch : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.WretchedPouch.KEY;
         public override bool Eternity => true;
 
 
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     Main.dust[d].velocity *= 5f;
                 }
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("WretchedPouchCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "WretchedPouch").Value, Color.DarkMagenta,
+                    CooldownBarManager.Activate("WretchedPouchCharge", FargoTexture.Content.Items.Accessories.Eternity.WretchedPouch.Asset.Value, Color.DarkMagenta,
                         () => Main.LocalPlayer.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime, true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
             }
             else

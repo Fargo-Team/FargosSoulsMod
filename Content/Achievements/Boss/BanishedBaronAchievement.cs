@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Terraria.Achievements;
 using Terraria.ModLoader;

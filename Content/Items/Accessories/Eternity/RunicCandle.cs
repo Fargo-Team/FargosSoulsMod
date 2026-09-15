@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [LegacyName("MysticSkull")]
     public class RunicCandle : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.RunicCandle.KEY;
         public override bool Eternity => true;
 
 
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [LegacyName("MysticSkullInactive")]
     public class RunicCandleInactive : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.RunicCandleInactive.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

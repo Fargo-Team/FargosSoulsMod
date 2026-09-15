@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
             float arcWidth = ArcAngle * (1 - timeLerp);
 
             var blackTile = TextureAssets.MagicPixel;
-            var noise = FargoAssets.Techno1Noise;
+            var noise = FargoTexture.Noise.Techno1Noise.Asset;
             if (!blackTile.IsLoaded || !noise.IsLoaded)
             {
                 return false;

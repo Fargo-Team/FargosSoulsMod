@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateInvasion;
 using Microsoft.Xna.Framework;
 using System;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
 {
     public class PirateExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ObsidianExplosion");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ObsidianExplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 6;

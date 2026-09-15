@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -275,7 +275,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             if (!Main.hardMode && npc.GetLifePercent() > 0.99f)
             {
-                Texture2D shleep = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "RockGolemSleep").Value;
+                Texture2D shleep = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.RockGolemSleep.Asset.Value;
                 SpriteEffects dir = npc.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 spriteBatch.Draw(shleep, npc.GetDrawPosition(), null, drawColor, npc.rotation, shleep.Size() / 2, npc.scale, dir, 0);
                 return false;

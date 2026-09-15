@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.DrawLayers
 
             const float scale = 1f;
 
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
+            Texture2D texture = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
             Rectangle rectangle = new(0, 0, texture.Width, texture.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
 

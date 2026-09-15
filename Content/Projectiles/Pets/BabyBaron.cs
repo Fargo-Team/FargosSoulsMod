@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework;
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         #endregion
 
         #region Defaults
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.BabyBaron.KEY;
 
         public override void Load()
         {

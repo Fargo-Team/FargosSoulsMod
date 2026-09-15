@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Terraria;
 using Terraria.DataStructures;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     public class RuneWizardStaff : ModItem
     {
         public static int FramesPerFrame => 8;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RuneWizardStaff.KEY;
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;

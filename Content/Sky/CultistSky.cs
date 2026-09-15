@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Sky
             float radius = Main.screenWidth * 3f / 2;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.PerlinNoise;
+            var diagonalNoise = FargoTexture.Noise.BlurryPerlinNoise.Asset;
             var maxOpacity = intensity * 1f;
 
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)

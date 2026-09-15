@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 {
     public class DevianttStarterBag : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Misc.DevianttStarterBag.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 0;

@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using Microsoft.Xna.Framework;
@@ -19,14 +19,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
 {
     public class BoneFlail : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.BoneFlail.KEY;
 
         public static Asset<Texture2D> Chain, Handle;
 
         public override void Load()
         {
-            Chain = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name + "Chain");
-            Handle = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name + "Handle"); 
+            Chain = FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.BoneFlailChain.Asset;
+            Handle = FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.BoneFlailHandle.Asset; 
         }
 
         public ref float TypeCache => ref Projectile.localAI[0];

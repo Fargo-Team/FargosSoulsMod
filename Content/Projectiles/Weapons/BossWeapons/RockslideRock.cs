@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class RockslideRock : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.RockslideRock.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
@@ -444,7 +444,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             if (PostHitTimer < 50)
             {
-                Texture2D e = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "_glow").Value;
+
+                Texture2D e = FargoTexture.Content.Projectiles.Weapons.BossWeapons.RockslideRock_glow.Asset.Value;
                 Color c = Color.White;
                 c *= MathHelper.Lerp(0, 1, Math.Abs(60 - PostHitTimer) / 50f);
                 FargoSoulsUtil.GenericProjectileDraw(Projectile, c, e, drawPos: pos);

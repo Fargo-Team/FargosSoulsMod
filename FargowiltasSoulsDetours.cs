@@ -74,7 +74,6 @@ namespace FargowiltasSouls
             On_Main.DrawInterface_35_YouDied += DrawInterface_35_YouDied;
             On_Main.DrawMenu += DrawMenu;
             On_Main.DrawWalls += DrawWithWalls;
-            //On_Main.HoverOverNPCs += HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
 
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
@@ -92,7 +91,6 @@ namespace FargowiltasSouls
             On_Player.ItemCheck_Shoot += InterruptShoot;
             On_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += GetTileType;
             On_Player.ItemCheck_UseMiningTools_TryHittingWall += MinerEnchWallHammerSpeed;
-            //On_Player.HorsemansBlade_SpawnPumpkin += HorsemansBlade_SpawnPumpkin;
             On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float += IgnorePlayerImmunityCooldowns;
             On_Player.PutHallowedArmorSetBonusOnCooldown += ShadowDodgeNerf;
             On_Player.QuickGrapple += DontDismountOnGrappleShoot;
@@ -114,8 +112,6 @@ namespace FargowiltasSouls
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
-            //On_Projectile.Damage += PhantasmArrowRainFix;
-            //On_Projectile.IsDamageDodgable += IsDamageDodgable;
             On_Projectile.StatusPlayer += StatusPlayer;
 
             On_ShimmerTransforms.IsItemTransformLocked += IsItemTransformLocked;
@@ -266,9 +262,6 @@ namespace FargowiltasSouls
 
             int result = orig(inv, context, slot, checkItem);
 
-            //if (shouldAllow)
-            //    checkItem.accessory = false;
-
             return result;
         }
 
@@ -315,8 +308,6 @@ namespace FargowiltasSouls
         {
             if (orig(x, y))
                 return true;
-
-            //Main.NewText($"{x} {y}");
 
             int revitalizerType = ModContent.TileType<LifeRevitalizerTile>();
             for (int i = -1; i <= 1; i++)
@@ -444,13 +435,6 @@ namespace FargowiltasSouls
             return ret;
         }
 
-        /*public static bool IsDamageDodgable(On_Projectile.orig_IsDamageDodgable orig, Projectile self)
-        {
-            if (self.type == ModContent.ProjectileType<RemoteLightning>() || self.type == ModContent.ProjectileType<RemoteLightningExplosion>())
-                return false;
-            else return orig(self);
-        }*/
-
         public bool SpecialAmmosDontDropIntoAmmoSlot(On_Item.orig_CanFillEmptyAmmoSlot orig, Item self)
         {
             if (self.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed
@@ -484,13 +468,6 @@ namespace FargowiltasSouls
             orig(item, ref yoyoLogo, ref researchLine, oldKB, ref numLines, toolTipLine, preFixLine, badPreFixLine, toolTipNames, out prefixlineIndex);
             FargowiltasSouls.DrawingTooltips = false;
         }
-        /*public static void HorsemansBlade_SpawnPumpkin(On_Player.orig_HorsemansBlade_SpawnPumpkin orig, Player self, int npcIndex, int dmg, float kb)
-        {
-            NPC npc = Main.npc[npcIndex];
-            if (npc.type is NPCID.GolemFistLeft or NPCID.GolemFistRight && WorldSavingSystem.EternityMode && npc.TryGetGlobalNPC(out GolemFist golemFist) && golemFist.RunEmodeAI)
-                return;
-            orig(self, npcIndex, dmg, kb);
-        }*/
 
         private void InterruptShoot(On_Player.orig_ItemCheck_Shoot orig, Player self, int i, Item sItem, int weaponDamage)
         {
@@ -508,18 +485,13 @@ namespace FargowiltasSouls
             {
                 float num = -60f;
                 string value = Lang.inter[38].Value;
-                //DynamicSpriteFontExtensionMethods.DrawString(spriteBatch, FontAssets.DeathText.Value, value, new Vector2((float)(screenWidth / 2) - FontAssets.DeathText.Value.MeasureString(value).X / 2f, (float)(screenHeight / 2) + num), player[myPlayer].GetDeathAlpha(Microsoft.Xna.Framework.Color.Transparent), 0f, default(Vector2), 1f, SpriteEffects.None, 0f);
                 if (Main.LocalPlayer.lostCoins > 0)
                 {
                     num += 50f;
-                    //string textValue = Language.GetTextValue("Game.DroppedCoins", player[myPlayer].lostCoinString);
-                    //DynamicSpriteFontExtensionMethods.DrawString(spriteBatch, FontAssets.MouseText.Value, textValue, new Vector2((float)(screenWidth / 2) - FontAssets.MouseText.Value.MeasureString(textValue).X / 2f, (float)(screenHeight / 2) + num), player[myPlayer].GetDeathAlpha(Microsoft.Xna.Framework.Color.Transparent), 0f, default(Vector2), 1f, SpriteEffects.None, 0f);
                 }
                 num += (float)((Main.LocalPlayer.lostCoins > 0) ? 24 : 50);
                 num += 20f;
                 float num2 = 0.7f;
-                //string textValue2 = Language.GetTextValue("Game.RespawnInSuffix", ((float)(int)(1f + (float)player[myPlayer].respawnTimer / 60f)).ToString());
-                //DynamicSpriteFontExtensionMethods.DrawString(spriteBatch, FontAssets.DeathText.Value, textValue2, new Vector2((float)(screenWidth / 2) - FontAssets.MouseText.Value.MeasureString(textValue2).X * num2 / 2f, (float)(screenHeight / 2) + num), player[myPlayer].GetDeathAlpha(Microsoft.Xna.Framework.Color.Transparent), 0f, default(Vector2), num2, SpriteEffects.None, 0f);
 
                 // draw our maso you can't respawn text
                 num += 60;
@@ -538,7 +510,7 @@ namespace FargowiltasSouls
             byte b = (byte)((255 + Main.tileColor.R * 2) / 3);
             Mod mod = FargowiltasSouls.Instance;
             Vector2 anchorPosition = new Vector2(18f, (float)(Main.screenHeight - 116 - 22) - upBump);
-            Color color = new Microsoft.Xna.Framework.Color(b, b, b, 255);
+            Color color = new Color(b, b, b, 255);
             upBump += 32f;
             if (MenuLoader.CurrentMenu is FargoMenuScreen /*or BaronMenuScreen*/)
             {
@@ -555,7 +527,7 @@ namespace FargowiltasSouls
                     origin.Y *= 0.5f;
                     for (int i = 0; i < 5; i++)
                     {
-                        Microsoft.Xna.Framework.Color color2 = Microsoft.Xna.Framework.Color.Black;
+                        Color color2 = Color.Black;
                         if (i == 4)
                         {
                             color2 = color;
@@ -708,27 +680,6 @@ namespace FargowiltasSouls
             }
         }
 
-        /*public static void PhantasmArrowRainFix(On_Projectile.orig_Damage orig, Projectile self)
-        { // this detour makes it so Arrow Rain projectiles spawned from max stack Red Riding Enchantment do not proc Phantasm's phantom arrows
-            if (self is not null && self.friendly && self.owner.IsWithinBounds(Main.maxPlayers) && self.owner == Main.myPlayer)
-            {
-                int phantasmTime = -1;
-                var player = Main.player[self.owner];
-                bool phantasmAverted = false;
-                phantasmTime = player.phantasmTime;
-                var globalProj = self.FargoSouls();
-                if (phantasmTime > 0 && globalProj.ArrowRain)
-                {
-                    phantasmAverted = true;
-                    player.phantasmTime = 0;
-                }
-                orig(self);
-                if (phantasmAverted)
-                    player.phantasmTime = phantasmTime;
-            }
-            else orig(self);
-        }*/
-
         public static void ShadowDodgeNerf(On_Player.orig_PutHallowedArmorSetBonusOnCooldown orig, Player self)
         { //Hallowed dodge nerf
             orig(self);
@@ -784,14 +735,6 @@ namespace FargowiltasSouls
 
             if (self.HasEffect<RunSpeed>()) //supersonic soul
             {
-                /*Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
-                e.noGravity = true;
-                e.velocity.X = e.velocity.X * 0.2f;
-                e.velocity.Y = e.velocity.Y * 0.2f;
-                e.scale += Main.rand.Next(-5, 3) * 0.1f;
-                e.color = SupersonicSoul.ItemColor;
-                e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);*/
-
                 Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
                 d.velocity.X *= 0.2f;
                 d.velocity.Y = -1f - Main.rand.NextFloat() * 0.5f;
@@ -1039,12 +982,11 @@ namespace FargowiltasSouls
                 Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
-
+        public static readonly FieldInfo? _npcCache_Field = typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance);
         public void CheckPortrait(On_UnlockableNPCEntryIcon.orig_Update orig, UnlockableNPCEntryIcon self, BestiaryUICollectionInfo providedInfo, Rectangle hitbox, EntryIconDrawSettings settings)
         {
             // Red PLEASE make any of your variables public for the love of all that is good in the world
-            NPC? npc = (NPC?)typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(self);
-            if (npc != null)
+            if (_npcCache_Field?.GetValue(self) is NPC npc)
             {
                 npc.FargoSouls().BestiaryHovered = settings.IsHovered;
                 npc.FargoSouls().IsABestiaryPreview = !settings.IsPortrait;

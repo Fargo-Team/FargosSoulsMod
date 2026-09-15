@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 {
     public class MonolithofTheCosmos : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.MonolithofTheCosmos.KEY;
 
         public override void SetDefaults()
         {
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 
     public class MonolithofTheCosmosTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.MonolithofTheCosmosTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

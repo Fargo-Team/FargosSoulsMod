@@ -1,5 +1,5 @@
 using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class GlowRingHollow : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRingHollow.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
@@ -362,7 +362,7 @@ namespace FargowiltasSouls.Content.Projectiles
             float radius = texture.Width * Projectile.scale / 2;
 
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.Techno1Noise;
+            var diagonalNoise = FargoTexture.Noise.Techno1Noise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
             var maxOpacity = 0.3f * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;

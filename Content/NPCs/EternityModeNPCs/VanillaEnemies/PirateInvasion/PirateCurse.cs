@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             
             if (AttackTimer > 200)
             {
-                swording = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "PiratesCurseLaunch");
+                swording = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.PiratesCurseLaunch.Asset;
                 frame = new(0, swording.Height() / 2 * (AttackTimer > 240 ? 1 : 0), swording.Width(), swording.Height() / 2);
                 originOffset = 38;
                 halfSize = new Vector2((float)(swording.Width() / 2), (float)(swording.Height() / 4));

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using Luminance.Assets;
 using Luminance.Core.Graphics;
@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
             foreach (var particle in Particles)
             {
-                Texture2D texture = FargoAssets.BloomParticleTexture.Value;
+                Texture2D texture = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
                 spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White, 0, texture.Size() * 0.5f, particle.Scale, SpriteEffects.None, 0);
             }
 

@@ -4526,7 +4526,7 @@ CaptainsHandcannon: {
 	/* Tooltip:
 		'''
 		If you have cannonballs, occasionally fires them alongside bullets
-		Hold <right> to fire only cannonballs at a higher rate
+		<right> to fire only cannonballs at a higher rate
 		''' */
 }
 

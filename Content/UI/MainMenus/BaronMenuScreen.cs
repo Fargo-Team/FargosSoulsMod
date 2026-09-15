@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
@@ -15,9 +15,9 @@ namespace FargowiltasSouls.Content.UI.MainMenus
     /* le baron
     public class BaronMenuScreen : ModMenu
     {
-        public override Asset<Texture2D> Logo => FargoAssets.UI.MainMenu.MenuLogo;
+        public override Asset<Texture2D> Logo => FargoTextures.UI.MenuLogo.Asset;
 
-        private static Asset<Texture2D> LogoGlow => FargoAssets.UI.MainMenu.MenuLogoGlow;
+        private static Asset<Texture2D> LogoGlow => FargoTextures.UI.MenuLogo.AssetGlow;
 
         public override string DisplayName => Language.GetTextValue("Mods.FargowiltasSouls.UI.BaronMenu");
 
@@ -28,10 +28,10 @@ namespace FargowiltasSouls.Content.UI.MainMenus
 
         public override void Load()
         {
-            BackgroundBase = FargoAssets.GetTexture2D("UI/MainMenus", "BaronMenuBase");
-            BackgroundClouds = FargoAssets.GetTexture2D("UI/MainMenus", "BaronMenuClouds");
-            BackgroundOcean = FargoAssets.GetTexture2D("UI/MainMenus", "BaronMenuOcean");
-            BackgroundBaron = FargoAssets.GetTexture2D("UI/MainMenus", "BaronMenuBaron");
+            BackgroundBase = FargoTexture.UI/MainMenus.BaronMenuBase.Asset;
+            BackgroundClouds = FargoTexture.UI/MainMenus.BaronMenuClouds.Asset;
+            BackgroundOcean = FargoTexture.UI/MainMenus.BaronMenuOcean.Asset;
+            BackgroundBaron = FargoTexture.UI/MainMenus.BaronMenuBaron.Asset;
         }
 
         public override bool PreDrawLogo(SpriteBatch sb, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)

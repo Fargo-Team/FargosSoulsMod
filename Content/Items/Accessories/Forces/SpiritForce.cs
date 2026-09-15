@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (!player.HasEffectEnchant<ForbiddenEffect>() && player.IncrementCooldownTowards<ForbiddenEffect>(-1, 0))
             {
                 if (Main.myPlayer == player.whoAmI)
-                    CooldownBarManager.Activate("ForbiddenTornadoCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ForbiddenEnchant").Value, new(231, 178, 28),
+                    CooldownBarManager.Activate("ForbiddenTornadoCD", FargoTexture.Content.Items.Accessories.Enchantments.ForbiddenEnchant.Asset.Value, new(231, 178, 28),
                         () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / (60 * 10), activeFunction: Main.LocalPlayer.HasEffect<SpiritTornadoEffect>, displayAtFull: false);
             }
         }

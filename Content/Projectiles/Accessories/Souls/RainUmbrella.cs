@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class RainUmbrella : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.RainUmbrella.KEY;
 
         public override void SetDefaults()
         {
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("RainUmbrellaHealth", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "RainEnchant").Value, Color.Yellow, () => (float)reflectHP / getReflectHP(Main.LocalPlayer), true, 0, () => Projectile.Alive());
+                CooldownBarManager.Activate("RainUmbrellaHealth", FargoTexture.Content.Items.Accessories.Enchantments.RainEnchant.Asset.Value, Color.Yellow, () => (float)reflectHP / getReflectHP(Main.LocalPlayer), true, 0, () => Projectile.Alive());
 
             Main.projectile.Where(x => x.active && x.hostile && x.damage > 0 && Vector2.Distance(x.Center, Projectile.Center) <= focusRadius + Math.Min(x.width, x.height) / 2 && ProjectileLoader.CanDamage(x) != false && ProjectileLoader.CanHitPlayer(x, player) && FargoSoulsUtil.CanDeleteProjectile(x)).ToList().ForEach(x =>
             {

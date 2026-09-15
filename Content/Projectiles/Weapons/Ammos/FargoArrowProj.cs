@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Ammos
 {
     public class FargoArrowProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Ammos", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Ammos.FargoArrowProj.KEY;
         private readonly int[] dusts = [130, 55, 133, 131, 132];
         private int currentDust = 0;
         private int timer = 0;

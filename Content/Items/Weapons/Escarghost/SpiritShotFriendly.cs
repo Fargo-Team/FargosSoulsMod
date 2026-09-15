@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             float threshold = 0.1f;
             if (completionRatio < threshold)
             {
-                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
+                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / threshold);
             }
             completionRatio = (completionRatio - threshold) / (1 - threshold);
             return MathHelper.SmoothStep(baseWidth, 0f, completionRatio) * 4;
@@ -152,18 +152,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
                     v3.Add(new Vector3(v[i].X - Main.screenPosition.X + p.width / 2, v[i].Y - Main.screenPosition.Y + p.height / 2, 0));
             }
 
-            if (v3.Count < 2)
-                return [Vector3.Zero, Vector3.Zero];
-
             return v3.ToArray();
         }
         private static WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Vector3[] trailPositions = ToVector3s(Projectile);
+            if (trailPositions.Length < 2)
+                return false;
+
             Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
 
             Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
             Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.baseWidth = Projectile.scale * Projectile.width;
 
             Shader.Apply();
 
@@ -173,24 +175,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
             using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(Shader.Shader, Matrix.Identity, Matrix.Identity, projection);
-            using var trailMesh = TriangleStripBuilder.BuildStripPooled(ToVector3s(Projectile), WidthFunction, ColorFunction, PrimitiveMeshCache.Shared, textured: true, smoothingCurve: StripCurveType.Hermite);
+            using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, WidthFunction, ColorFunction,
+                PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
+                textured: true, smoothingCurve: StripCurveType.Linear);
             shaderScope.Draw(trailMesh.View);
-
-
-
-            using var strip = TriangleStripBuilder.BuildStripPooled(ToVector3s(Projectile), widthFunc: WidthFunction, colorFunc: ColorFunction,
-                cache: PrimitiveMeshCache.Shared, smoothingSegments: 0, joinStyle: StripJoinStyle.Miter, textured: true);
-            SanePrimitiveRenderer.DrawMesh(Matrix.Identity, Matrix.Identity, projection, strip.View);
             return false;
         }
-        
-        /*
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
-        }
-        */
     }
 }

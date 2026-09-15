@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
             if (hit.Damage > 2)
             {
-                SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeHit.Asset.WithPitchVariance(0.2f), Projectile.Center);
+                SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeHit.Asset.WithPitchVariance(0.6f), Projectile.Center);
                 for (int j = -1; j <= 1; j += 2)
                 {
                     for (int i = 0; i <= 4; i++)
@@ -175,7 +175,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeSwing.Asset.WithPitchVariance(0.2f), Projectile.Center);
-                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeRetract.Asset.WithPitchVariance(0.05f), Projectile.Center);
+                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeRetract.Asset.WithPitchVariance(0.2f).WithVolumeScale(0.3f), Projectile.Center);
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;
@@ -209,7 +209,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeSwing.Asset.WithPitchVariance(0.2f), Projectile.Center);
-                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeRetract.Asset.WithPitchVariance(0.05f), Projectile.Center);
+                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeRetract.Asset.WithPitchVariance(0.2f).WithVolumeScale(0.3f), Projectile.Center);
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;

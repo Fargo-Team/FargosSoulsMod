@@ -142,14 +142,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     Player.RemoveAllGrapplingHooks();
 
-                    /*Player.controlLeft = false;
-                    Player.controlRight = false;
-                    Player.controlJump = false;
-                    Player.controlDown = false;*/
                     Player.controlUseItem = false;
                     Player.controlUseTile = false;
                     Player.controlHook = false;
-                    //Player.controlMount = false;
 
                     Player.itemAnimation = 0;
                     Player.itemTime = 0;
@@ -698,11 +693,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                                 else
                                     CombatText.NewText(Player.Hitbox, Color.Yellow, Language.GetTextValue("Mods.FargowiltasSouls.Items.TinEnchant.CritUp", 25));
                             }
-                            /*if (targetID.IsWithinBounds(Main.maxNPCs) && Main.npc[targetID] is NPC target && target.Alive())
-                            {
-                                TerraLightningEffect.LightningProc(Player, target, 7f);
-                            }*/
-
                         }
                     }
                     if (ForceEffect<SilverEnchant>())
@@ -826,8 +816,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             ModKeybind key = AccessoryEffectLoader.GetKeybind<ParryEffect>(this);
 
             //no need when player has brand of inferno
-            if ((!silverEffect && !dreadEffect && !pumpkingEffect) || key == null/* ||
-                Player.inventory[Player.selectedItem].type == ItemID.DD2SquireDemonSword || Player.inventory[Player.selectedItem].type == ItemID.BouncingShield*/)
+            if ((!silverEffect && !dreadEffect && !pumpkingEffect) || key == null)
             {
                 shieldTimer = 0;
                 shieldHeldTime = 0;
@@ -867,29 +856,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 else //doing this so that on the first tick, these things DO NOT run
                 {
                     RaisedShieldEffects();
-                }
-
-                if (shieldTimer == 1) //parry window over
-                {
-                    //theoretically none of this is necessary when the dye effect indicates the parry window already
-                    /*SoundEngine.PlaySound(SoundID.Item27, Player.Center);
-                    List<int> dusts = [];
-                    if (dreadEffect)
-                        dusts.Add(DustID.LifeDrain);
-                    if (pumpkingEffect)
-                        dusts.Add(87);
-                    if (silverEffect)
-                        dusts.Add(66);
-
-                    if (dusts.Count > 0)
-                    {
-                        for (int i = 0; i < 20; i++)
-                        {
-                            int d = Dust.NewDust(Player.position, Player.width, Player.height, Main.rand.Next(dusts), 0, 0, 0, default, 1.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 3f;
-                        }
-                    }*/
                 }
             }
             else

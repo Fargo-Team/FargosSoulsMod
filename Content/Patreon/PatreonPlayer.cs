@@ -41,6 +41,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Lumina;
         public bool xolr;
         public bool Caradon;
+        public bool threedeadgod;
 
         public int LuminaPotionStacks;
         #endregion
@@ -125,6 +126,7 @@ namespace FargowiltasSouls.Content.Patreon
             Lumina = false;
             xolr = false;
             Caradon = false;
+            threedeadgod = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -132,7 +134,8 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah ||
+                Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -256,7 +259,7 @@ namespace FargowiltasSouls.Content.Patreon
                     Caradon = true;
 
                     Player.GetDamage(DamageClass.Generic) += 0.15f;
-                    Player.GetCritChance(DamageClass.Generic) += 0.15f;
+                    Player.GetCritChance(DamageClass.Generic) += 15;
                     Player.endurance += 0.15f;
                     Player.GetArmorPenetration(DamageClass.Generic) += 10f;
                     Player.fishingSkill += 20;
@@ -268,6 +271,16 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.pStone = true;
                     Player.shinyStone = true;
                     Player.ammoCost80 = true;
+                    break;
+                case "3deadgod":
+                    threedeadgod = true;
+
+                    Player.GetDamage(DamageClass.Generic) -= 0.2f;
+                    Player.GetCritChance(DamageClass.Generic) -= 20;
+                    Player.statDefense -= 15;
+                    Player.endurance -= 0.1f;
+                    Player.manaCost += 0.2f;
+                    Player.GetAttackSpeed(DamageClass.Melee) -= 0.15f;
                     break;
             }
 

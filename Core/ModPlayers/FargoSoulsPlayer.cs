@@ -491,6 +491,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 PrecisionSeal = false;
             GelicWingsItem = null;
 
+            //other
+            LivingWoodLure = false;
+
             Ambrosia = false;
             SpecialDash = false;
 

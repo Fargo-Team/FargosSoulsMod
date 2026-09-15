@@ -129,14 +129,6 @@ namespace FargowiltasSouls.Core.Systems
         }
         public override void PostWorldGen()
         {
-            /*WorldGen.PlaceTile(Main.spawnTileX - 1, Main.spawnTileY, TileID.GrayBrick, false, true);
-            WorldGen.PlaceTile(Main.spawnTileX, Main.spawnTileY, TileID.GrayBrick, false, true);
-            WorldGen.PlaceTile(Main.spawnTileX + 1, Main.spawnTileY, TileID.GrayBrick, false, true);
-            Main.tile[Main.spawnTileX - 1, Main.spawnTileY].slope(0);
-            Main.tile[Main.spawnTileX, Main.spawnTileY].slope(0);
-            Main.tile[Main.spawnTileX + 1, Main.spawnTileY].slope(0);
-            WorldGen.PlaceTile(Main.spawnTileX, Main.spawnTileY - 1, ModContent.Find<ModTile>("Fargowiltas", "RegalStatueSheet"), false, true);*/
-
             TryPlacingUrns();
         }
 
@@ -163,12 +155,6 @@ namespace FargowiltasSouls.Core.Systems
             Rectangle undergroundDesertLocation = GenVars.UndergroundDesertLocation;
             int x15 = undergroundDesertLocation.Center.X;
             int j4 = undergroundDesertLocation.Top - 10;
-
-
-            //if (GenVars.UndergroundDesertLocation.Contains(new Point(num936, num937)))
-
-
-            //    WorldGen.Pyramid(x15, j4);
         }
 
         private void addBouncyMushrooms(GenerationProgress progress, GameConfiguration configuration)
@@ -279,15 +265,6 @@ namespace FargowiltasSouls.Core.Systems
         private void addBlock(int x, int y, int type)
         {
             WorldGen.PlaceTile(x, y, type, mute: true, forced: true);
-
-            //Main.tile[x, y].TileType = (ushort)type;
-            //Main.tile[x, y].ClearBlockPaintAndCoating();
-            //WorldGen.SquareTileFrame(x, y);
-
-            //if (Main.netMode == 2)
-            //{
-            //    NetMessage.SendTileSquare(-1, x, y);
-            //}
         }
     }
 }

@@ -138,8 +138,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            //Player.pickSpeed -= 0.25f;
-
             Player.tileSpeed += 0.25f;
             Player.wallSpeed += 0.25f;
 
@@ -236,12 +234,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (TitaniumWeaponSpeed > 0)
                 TitaniumWeaponSpeed--;
         }
-
-        /*public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
-        {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-        }*/
         public override void PreUpdateMovement()
         {
             if (!WorldSavingSystem.EternityMode)
@@ -278,17 +270,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 modifiers.FinalDamage *= 0.85f;
             }
         }
-        /*public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
-        {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-        }*/
-
-        /*public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
-        {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-        }*/
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             ShorterDebuffsTimer = MaxShorterDebuffsTimer;
@@ -319,39 +300,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (FargoUtils.AnyBossAlive())
                     Respawns++;
-                /*
-                foreach (NPC npc in Main.npc.Where(npc => npc.active && (npc.boss || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsTail)))
-                {
-                    int heal = npc.lifeMax / 10;
-                    if (Main.netMode == NetmodeID.SinglePlayer)
-                    {
-                        npc.life += heal;
-                        if (npc.life > npc.lifeMax)
-                            npc.life = npc.lifeMax;
-                        npc.HealEffect(heal);
-                        npc.netUpdate = true;
-                    }
-                    else
-                    {
-                        var netMessage = Mod.GetPacket();
-                        netMessage.Write((byte)FargowiltasSouls.PacketID.HealNPC);
-                        netMessage.Write((byte)npc.whoAmI);
-                        netMessage.Write(heal);
-                        netMessage.Send();
-                    }
-                }
-                */
             }
-
-            /*if (((Main.snowMoon && NPC.waveNumber < FrostMoonBosses.WAVELOCK) || (Main.pumpkinMoon && NPC.waveNumber < PumpkinMoonBosses.WAVELOCK)) && WorldSavingSystem.MasochistModeReal)
-            {
-                if (NPC.waveNumber > 1)
-                    NPC.waveNumber--;
-                NPC.waveKills /= 4;
-
-                FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.MoonsDeathPenalty", new Color(175, 75, 255));
-            }*/
-
         }
 
         public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
@@ -360,27 +309,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             EmodeItemBalance.BalanceWeaponStats(Player, item, ref damage);
-
-            //if (item.DamageType == DamageClass.Ranged) //changes all of these to additive
-            //{
-            //    //shroomite headpieces
-            //    if (item.useAmmo == AmmoID.Arrow || item.useAmmo == AmmoID.Stake)
-            //    {
-            //        modifiers.FinalDamage Player.arrowDamage.Multiplicative;
-            //        damage += Player.arrowDamage.Multiplicative - 1f;
-            //    }
-            //    else if (item.useAmmo == AmmoID.Bullet || item.useAmmo == AmmoID.CandyCorn)
-            //    {
-            //        modifiers.FinalDamage /= Player.bulletDamage.Multiplicative;
-            //        damage += Player.bulletDamage.Multiplicative - 1f;
-            //    }
-            //    else if (item.useAmmo == AmmoID.Rocket || item.useAmmo == AmmoID.StyngerBolt || item.useAmmo == AmmoID.JackOLantern || item.useAmmo == AmmoID.NailFriendly)
-            //    {
-            //        modifiers.FinalDamage /= Player.bulletDamage.Multiplicative;
-            //        damage += Player.bulletDamage.Multiplicative - 1f;
-            //    }
-            //}
-
         }
 
         public float AttackSpeed

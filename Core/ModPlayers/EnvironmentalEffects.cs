@@ -55,12 +55,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             //water biome effects
             if (WaterWet)
             {
-                //quicksand alpha, theres literally no water in ug... unless?
-                if (Player.ZoneUndergroundDesert)
-                {
-                    //    FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Shimmer, 2);
-                }
-
                 //make ichor proj do this?
                 if (Player.ZoneCrimson && WorldUpdatingSystem.CrimsonWaterTimer > 0)
                 {
@@ -74,12 +68,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            // Pure Heart-affected biome debuffs
-            if (Player.ZoneDesert && !fargoSoulsPlayer.PureHeart)
-            {
-                //DesertDebuffs(currentTile);
-            }
-
+            // Pure Heart-affected biome effects
             if (Player.ZoneSnow && (Player.ZoneDirtLayerHeight || Player.ZoneRockLayerHeight))
             {
                 SpawnIcicles(); //pheart makes deal no dmg
@@ -104,11 +93,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 HallowedIlluminated(); //pheart prevents dr reduction
             }
 
-            /*if (Player.ZoneUnderworldHeight && !fargoSoulsPlayer.PureHeart)
-            {
-                UnderworldFire();
-            }*/
-
             if (Player.Center.ToTileCoordinates().Y <= (Main.worldSurface * 0.25) && !fargoSoulsPlayer.PureHeart)
             {
                 SpaceBreathMeter();
@@ -119,34 +103,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 RainLightning(currentTile); //pheart makes deal no dmg
             }
 
-            if (Main.bloodMoon && !fargoSoulsPlayer.PureHeart)
-            {
-                //Player.AddBuff(BuffID.WaterCandle, 2);
-            }
-
-            //boss environs
-            //deerclops
-            if (!NPC.downedDeerclops && Player.ZoneRockLayerHeight && Player.ZoneSnow && !FargoUtils.AnyBossAlive() && !fargoSoulsPlayer.PureHeart)
-            {
-                //DeerclopsHands();
-            }
-
-            // hallow lifelight sparks
-            if (!WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight] && Player.ZoneHallow && Player.ZoneRockLayerHeight && !FargoUtils.AnyBossAlive() && !fargoSoulsPlayer.PureHeart)
-            {
-                //LifelightSparkles();
-            }
-
             //other stuff not prevent by pure heart
             if (Player.ZoneMeteor)
             {
                 MeteorFallenStars();
             }
-            
-            //TryBouncingBlocks();
         }
-
-
 
         private void EvilWaterDust(int dustId)
         {
@@ -355,7 +317,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         private void MeteorFallenStars()
         {
-
             //manually spawn day stars during day
             if (Main.dayTime && FargoSoulsUtil.HostCheck)
             {
@@ -380,8 +341,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (!Collision.SolidCollision(position, 16, 16))
                     {
-                        //Main.NewText("star spawn");
-
                         float speedX = Main.rand.Next(-100, 101);
                         float speedY = Main.rand.Next(200) + 100;
                         float num16 = (float)Math.Sqrt(speedX * speedX + speedY * speedY);
@@ -392,37 +351,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-        }
-
-        private void DesertDebuffs(Tile currentTile)
-        {
-
-            // Main.NewText("hi " + Player.ZoneDirtLayerHeight + " " + Player.ZoneRockLayerHeight);
-
-            if ((Player.ZoneDirtLayerHeight || Player.ZoneRockLayerHeight) && Player.wet)
-            {
-                Player.AddBuff(ModContent.BuffType<QuicksandBuff>(), 60);
-            }
-
-            /*
-            if (Player.ZoneOverworldHeight && currentTile.WallType == WallID.None)
-            {
-                if (Main.dayTime)
-                {
-                    if (!Player.wet && Main.IsItRaining && !hasUmbrella())
-                    {
-                        FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Weak, 2);
-                    }
-                }
-                else
-                {
-                    if (!Player.resistCold && !Player.HasBuff(BuffID.Campfire) && !Player.HasBuff<Semistation>() && !Player.HasBuff<Omnistation>() && !Main.SceneMetrics.HasCampfire && !ItemID.Sets.Torches[Player.HeldItem.type])
-                    {
-                        FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Chilled, 2);
-                    }
-                }
-            }
-            */
         }
 
         private void HallowedIlluminated()
@@ -451,14 +379,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
         }
-
-        /*private void UnderworldFire()
-        {
-            bool anyAshwoodEffect = Player.HasEffect<AshWoodEffect>() || Player.HasEffect<ObsidianEffect>();
-
-            if (anyAshwoodEffect || !(Player.fireWalk || Player.lavaMax > 0))
-                FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.OnFire, 2);
-        }*/
 
         private void RainLightning(Tile currentTile)
         {
@@ -567,85 +487,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
         }
-
-        private void DeerclopsHands()
-        {
-            if (!FargoSoulsUtil.HostCheck)
-                return;
-
-            if (Player.ZoneHallow)
-                return;
-
-            if (Player.townNPCs >= 2f)
-                return;
-
-            Color light = Lighting.GetColor(Player.Center.ToTileCoordinates());
-            float lightLevel = light.R + light.G + light.B;
-
-            if (lightLevel >= 500)
-                return;
-
-            LightLevelCounter++;
-            if (LightLevelCounter > FargoSoulsUtil.SecondsToFrames(20) && Main.rand.NextBool(600))
-            {
-                Vector2 pos = Player.Center + Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 270;
-                bool failed = false;
-                for (int i = 0; i < 200; i++) // try to find a dark spot
-                {
-                    pos = Player.Center + Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 270;
-                    Color lightAtPos = Lighting.GetColor(pos.ToTileCoordinates());
-                    float lightLevelAtPos = lightAtPos.R + lightAtPos.G + lightAtPos.B;
-                    if (lightLevelAtPos < 500)
-                        break;
-                    if (i == 199) // failed
-                        failed = true;
-                }
-                if (!failed)
-                {
-                    LightLevelCounter = 0;
-
-                    int projType = ModContent.ProjectileType<DeerclopsDarknessHand>();
-
-                    int damage = (Main.hardMode ? 120 : 60) / 4;
-                    int p = Projectile.NewProjectile(Terraria.Entity.GetSource_NaturalSpawn(), pos, Vector2.Zero, projType, damage, 2f, Main.myPlayer);
-                    if (p.IsWithinBounds(Main.maxProjectiles))
-                    {
-                        Main.projectile[p].light = 1f;
-                    }
-
-                    Lighting.AddLight(pos, 1f, 1f, 1f);
-                }
-            }
-        }
-
-        private void LifelightSparkles()
-        {
-            if (!FargoSoulsUtil.HostCheck)
-                return;
-
-            if (Player.townNPCs >= 2f)
-                return;
-
-            Color light = Lighting.GetColor(Player.Center.ToTileCoordinates());
-            float lightLevel = light.R + light.G + light.B;
-
-            if (lightLevel < 500)
-                return;
-
-            LightLevelCounter++;
-            if (LightLevelCounter > FargoSoulsUtil.SecondsToFrames(10) && Main.rand.NextBool(300))
-            {
-                LightLevelCounter = 0;
-                Vector2 pos = Player.Center;
-                int projType = ModContent.ProjectileType<LifelightEnvironmentStar>();
-
-                int damage = (Main.hardMode ? 120 : 60) / 4;
-                Projectile.NewProjectile(Terraria.Entity.GetSource_NaturalSpawn(), pos, Vector2.Zero, projType, damage, 2f, Main.myPlayer, -120);
-            }
-        }
-
-
-
 
         private bool hasUmbrella()
         {

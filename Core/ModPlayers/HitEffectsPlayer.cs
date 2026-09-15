@@ -144,10 +144,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (FirstStrike)
             {
                 modifiers.SetCrit();
-                //modifiers.FinalDamage *= 1.25f;
                 Player.ClearBuff(ModContent.BuffType<FirstStrikeBuff>());
-                //target.defense -= 5;
-                //target.AddBuff(BuffID.BrokenArmor, 600);
             }
 
             if (Illuminated)
@@ -163,13 +160,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)/* tModPorter If you don't need the Projectile, consider using OnHitNPC instead */
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (!target.Hostile())
                 return;
-
-            //if (proj.minion)// && proj.type != ModContent.ProjectileType<CelestialRuneAncientVision>() && proj.type != ModContent.ProjectileType<SpookyScythe>())
-            //    TryAdditionalAttacks(proj.damage, proj.DamageType);
 
             if (proj.FargoSouls().TagStackMultiplier != 1)
             {
@@ -184,7 +178,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         private void OnHitNPCEither(NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, Projectile projectile = null, Item item = null)
         {
-
             //doing this so that damage-inheriting effects dont double dip or explode due to taking on crit boost
             int GetBaseDamage()
             {
@@ -197,7 +190,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return baseDamage;
             }
 
-
             if (Player.HasEffect<TitaniumEffect>() && (projectile == null || projectile.type != ProjectileID.TitaniumStormShard))
             {
                 TitaniumEffect.TitaniumShards(this, Player);
@@ -208,44 +200,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 BrambleBattlemageHat.BrambleOnHit(Player, item, projectile, damageClass);
             }
 
-            /*if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
-                && (projectile == null || (projectile.type != ModContent.ProjectileType<FriendRay>() && projectile.type != ModContent.ProjectileType<FriendHeart>())))
-            {
-                Player.SetCooldown<DevianttHearts>(600);
-
-                if (Main.myPlayer == Player.whoAmI)
-                {
-                    Vector2 offset = 300 * Player.DirectionFrom(Main.MouseWorld);
-                    for (int i = -3; i <= 3; i++)
-                    {
-                        Vector2 spawnPos = Player.Center + offset.RotatedBy(Math.PI / 7 * i);
-                        Vector2 speed = Vector2.Normalize(Main.MouseWorld - spawnPos);
-
-                        int baseHeartDamage = BurningDesire ? 170 : 15;
-                        //heartDamage = (int)(heartDamage * Player.ActualClassDamage(DamageClass.Summon));
-
-                        float ai1 = (Main.MouseWorld - spawnPos).Length() / 17;
-
-                        if (MutantEyeItem == null)
-                            FargoSoulsUtil.NewSummonProjectile(Player.GetSource_Accessory(DevianttHeartItem), spawnPos, 17f * speed, ModContent.ProjectileType<FriendHeart>(), baseHeartDamage, 3f, Player.whoAmI, -1, ai1);
-                        else
-                            FargoSoulsUtil.NewSummonProjectile(Player.GetSource_Accessory(DevianttHeartItem), spawnPos, speed, ModContent.ProjectileType<FriendRay>(), baseHeartDamage, 3f, Player.whoAmI, (float)Math.PI / 7 * i);
-
-                        FargoSoulsUtil.HeartDust(spawnPos, speed.ToRotation());
-                    }
-                }
-            }*/
-
             if (GodEaterImbue)
             {
-                /*if (target.FindBuffIndex(ModContent.BuffType<GodEater>()) < 0 && target.aiStyle != 37)
-                {
-                    if (target.type != ModContent.NPCType<MutantBoss>())
-                    {
-                        target.DelBuff(4);
-                        target.buffImmune[ModContent.BuffType<GodEater>()] = false;
-                    }
-                }*/
                 target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
             }
 
@@ -257,7 +213,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Supercharged)
             {
                 target.AddBuff(BuffID.Electrified, 240);
-                //target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 60);
             }
 
             if (Player.HasEffect<IvyVenomEffect>())
@@ -290,9 +245,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
         {
             float dr = 0;
-
-            //if (npc.FargoSouls().Corrupted || npc.FargoSouls().CorruptedForce)
-            //    dr += 0.2f;
 
             if (npc.FargoSouls().BloodDrinker)
                 dr -= 0.3f;
@@ -443,7 +395,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return false;
             return true;
         }
-        public override void ModifyHurt(ref Player.HurtModifiers modifiers)/* tModPorter Override ImmuneTo, FreeDodge or ConsumableDodge instead to prevent taking damage */
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()) && EModeGlobalNPC.deviBoss.IsWithinBounds(Main.maxNPCs))
                 ((DeviBoss)Main.npc[EModeGlobalNPC.deviBoss].ModNPC).playerInvulTriggered = true;
@@ -549,7 +501,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f }, Player.Center);
                 for (int i = 0; i < 30; i++)
                 {
-                    //Color c = Main.rand.NextFromList(Color.LightSteelBlue);
                     int type = Main.rand.NextFromList(DustID.Glass, DustID.Iron, DustID.Lead, DustID.FireflyHit, DustID.PortalBoltTrail);
                     float scale = 0.7f * Main.rand.NextFloat(1, 1.5f);
                     int d = Dust.NewDust(Player.position, Player.width, Player.height, type, Scale: scale);

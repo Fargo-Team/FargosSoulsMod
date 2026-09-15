@@ -2,7 +2,6 @@
 //using FargowiltasSouls.Content.Projectiles;
 using Daybreak.Common.Features.Models;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
@@ -120,7 +119,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("ApprenticeFireballCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ApprenticeEnchant").Value, new(93, 134, 166),
+                CooldownBarManager.Activate("ApprenticeFireballCD", FargoTexture.Content.Items.Accessories.Enchantments.ApprenticeEnchant.Asset.Value, new(93, 134, 166),
                     () => (Main.LocalPlayer.GetCooldown<ApprenticeSupport>() - 20f) / (100f), true, activeFunction: player.HasEffect<ApprenticeSupport>);
 
             if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<ApprenticeSupport>() == 0 && FargoSoulsUtil.HostCheck)

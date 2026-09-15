@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
+﻿using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
@@ -7,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ApprenticeExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ApprenticeExplosion.KEY;
         public float darkartist = 0f;
         public override void SetStaticDefaults()
         {
@@ -91,15 +91,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D t;
+            Texture2D t = TextureAssets.Projectile[Type].Value;
             if (darkartist > 0)
-            {
-                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "DarkArtistExplosion")).Value;
-            }
-            else
-            {
-                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ApprenticeExplosion")).Value;
-            }
+                t = FargoTexture.Content.Projectiles.Accessories.Souls.DarkArtistExplosion.Asset.Value;
+            
 
             Rectangle source = new Rectangle(0, t.Height / Main.projFrames[Type] * Projectile.frame, t.Width, t.Height / Main.projFrames[Type]);
 

@@ -120,18 +120,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ApprenticeFireballCD", FargoTexture.Content.Items.Accessories.Enchantments.ApprenticeEnchant.Asset.Value, new(93, 134, 166),
-                    () => (Main.LocalPlayer.GetCooldown<ApprenticeSupport>() - 20f) / (100f), true, activeFunction: player.HasEffect<ApprenticeSupport>);
+                    () => (Main.LocalPlayer.GetCooldown<ApprenticeSupport>() - 30f) / (150f), true, activeFunction: player.HasEffect<ApprenticeSupport>);
 
             if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<ApprenticeSupport>() == 0 && FargoSoulsUtil.HostCheck)
             {
-                Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 15f;
+                Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 35f;
                 int damage = darkArtist ? DarkArtistEnchant.BaseDamage(player) : BaseDamage(player);
 
                 int ai2 = darkArtist ? 1 : 0;
 
                 Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<ApprenticeFireball>(), damage, 5f, ai1: damage, ai2: ai2);
 
-                float cooldown = 60 * 2;
+                float cooldown = 60 * 3;
 
                 if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TimberForce>())) cooldown *= 0.8f;
 

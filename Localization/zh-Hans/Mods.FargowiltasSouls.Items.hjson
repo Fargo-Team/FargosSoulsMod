@@ -861,7 +861,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/WizardEnchant] 升级所有魔石的效果
 		“自宇宙大爆炸以来就一直存在”
 		'''
-	// ApprenticeEffect: Fireball drops a buff pickup on hit
+	// ApprenticeEffect: Fireball temporarily increases your damage on hit
 }
 
 EarthForce: {
@@ -915,7 +915,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		'Do not shake!!'
 		''' */
-	// ApprenticeEffect: Fireball drops a health pickup on hit
+	// ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -949,7 +949,7 @@ DeathForce: {
 		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
 		'Dark, Darker, Yet Darker'
 		''' */
-	// ApprenticeEffect: Fireball pierces once
+	// ApprenticeEffect: Fireball temporarily increases your crit chance on hit
 }
 
 SpiritForce: {

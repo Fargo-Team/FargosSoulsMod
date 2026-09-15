@@ -845,7 +845,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Эффекты магосвета
 		«Был здесь ещё с Большого взрыва»
 		'''
-	// ApprenticeEffect: Fireball drops a buff pickup on hit
+	// ApprenticeEffect: Fireball temporarily increases your damage on hit
 }
 
 EarthForce: {
@@ -890,7 +890,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Эффекты рюкзака-улья
 		«Не трясти!!!»
 		'''
-	// ApprenticeEffect: Fireball drops a health pickup on hit
+	// ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -922,7 +922,7 @@ DeathForce: {
 		[i:FargowiltasSouls/DarkArtistEnchant] Меняйте оружия, чтобы стрелять сразу несколькими и усиливать усики
 		«Темнее, темнее, ещё темнее»
 		'''
-	// ApprenticeEffect: Fireball pierces once
+	// ApprenticeEffect: Fireball temporarily increases your crit chance on hit
 }
 
 SpiritForce: {

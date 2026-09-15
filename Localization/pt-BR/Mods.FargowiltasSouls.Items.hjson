@@ -847,7 +847,7 @@ CosmoForce: {
 		[i:5513] Aperte a tecla Congelar para congelar o tempo por 9 segundos, tempo de recarga de 60 segundos
 		'Estive por aí desde o Big Bang'
 		'''
-	// ApprenticeEffect: Fireball drops a buff pickup on hit
+	// ApprenticeEffect: Fireball temporarily increases your damage on hit
 }
 
 EarthForce: {
@@ -898,7 +898,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		'Do not shake!!'
 		''' */
-	// ApprenticeEffect: Fireball drops a health pickup on hit
+	// ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -933,7 +933,7 @@ DeathForce: {
 		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
 		'Dark, Darker, Yet Darker'
 		''' */
-	// ApprenticeEffect: Fireball pierces once
+	// ApprenticeEffect: Fireball temporarily increases your crit chance on hit
 }
 
 SpiritForce: {

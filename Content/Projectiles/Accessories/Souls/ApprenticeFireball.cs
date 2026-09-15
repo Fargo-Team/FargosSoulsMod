@@ -27,6 +27,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.projFrames[Type] = 4;
         }
 
+        Vector2 desiredV;
+
         public override void SetDefaults()
         {
             Projectile.width = 52;
@@ -42,6 +44,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.localNPCHitCooldown = 30;
 
 
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            desiredV = Projectile.velocity;
+
+            Projectile.velocity /= 8;
+
+            base.OnSpawn(source);
         }
 
         public override void AI()
@@ -72,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //Nature Scaling
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<NatureForce>()))
             {
-                if (Projectile.scale == 1f) Projectile.scale = 1.5f;
+                if (Projectile.scale == 1f) Projectile.scale = 2f;
                 if (Projectile.scale > 1f) Projectile.scale -= 1 / 60f;
                 if (Projectile.scale < 1f) Projectile.scale = 0.999f; //LOL
                 float modifier = (Projectile.scale - 1f) * 0.5f;
@@ -89,13 +100,17 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.height = 22;
             }
             
+            if (Projectile.velocity.Length() < desiredV.Length())
+            {
+                Projectile.velocity *= 1.1f;
+            }
 
                 // Spirit Homing
             if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<SpiritForce>())) {
 
                 const int aislotHomingCooldown = 0;
                 const int homingDelay = 5;
-                const float desiredFlySpeedInPixelsPerFrame = 16;
+                float desiredFlySpeedInPixelsPerFrame = (float)desiredV.Length();
                 const float amountOfFramesToLerpBy = 20; // minimum of 1, please keep in full numbers even though it's a float!
 
                 Projectile.ai[aislotHomingCooldown]++;
@@ -132,6 +147,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 target.AddBuff(ModContent.BuffType<ApprenticeEarthBuff>(), 90);
             }
 
+            //Cosmos/Death Buff
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>()))
+                player.AddBuff(ModContent.BuffType<ApprenticeBuff>(), 90);
+
             base.OnHitNPC(target, hit, damageDone);
         }
 
@@ -159,8 +178,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ApprenticeExplosion>(), Projectile.damage, 0, Projectile.owner, ai0: darkartist);
             }
 
-            //Cosmos/Life Pickup
-            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>()))
+            //Life Pickup
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()))
             {
                 int n = Item.NewItem(Projectile.GetSource_FromThis(), Projectile.Hitbox, ModContent.ItemType<ApprenticeBooster>(), noGrabDelay: true);
             }

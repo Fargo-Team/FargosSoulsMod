@@ -594,10 +594,14 @@ namespace FargowiltasSouls.Content.Projectiles
                     splitCount = 5;
                 else if (modPlayer.CaptainEnchant || (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>()))
                     splitCount = 3;
-                else if (modPlayer.LivingWoodLure)
-                    splitCount = 2;
-                if (player.whoAmI == Main.myPlayer && splitCount > 0)
-                    SpawnSingleBobber(projectile, MathHelper.Pi / 6);
+
+                if (player.whoAmI == Main.myPlayer)
+                {
+                    if (splitCount > 0)
+                        SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
+                    else if (modPlayer.LivingWoodLure)
+                        SpawnSingleBobber(projectile, MathHelper.Pi / 6);
+                }
             }
 
             // Fix for extended sword hitboxes having a maximum range for some reason

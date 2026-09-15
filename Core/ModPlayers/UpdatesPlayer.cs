@@ -503,6 +503,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.lifeRegen += 3;
             if (Ambrosia)
                 Player.lifeRegen += 4;
+            if (ApprenticeBuffActive && Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()))
+                Player.lifeRegen += 2;
         }
         public override void UpdateBadLifeRegen()
         {
@@ -652,6 +654,14 @@ namespace FargowiltasSouls.Core.ModPlayers
             Player.IncrementCooldownTowards<CosmosMoonEffect>(-1, 0);
 
             Player.IncrementCooldownTowards<PlatformFallthroughEffect>(-1, 0);
+
+            if (ApprenticeBuffActive)
+            {
+                if (Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()))
+                    Player.GetDamage(DamageClass.Generic) += 0.05f;
+                if (Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>()))
+                    Player.endurance += 0.04f;
+            }
 
             if (RainDRTimer > 0)
                 RainDRTimer--;

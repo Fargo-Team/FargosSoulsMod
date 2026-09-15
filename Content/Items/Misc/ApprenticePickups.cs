@@ -20,11 +20,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 
         public override void PickupEffect(BoosterPlayer boosterPlayer)
         {
-            if (boosterPlayer.Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()))
-                boosterPlayer.Player.AddBuff(ModContent.BuffType<ApprenticeBuff>(), 90);
-
-            if (boosterPlayer.Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()))
-                boosterPlayer.Player.Heal(3);
+            boosterPlayer.Player.AddBuff(ModContent.BuffType<ApprenticeBuff>(), 90);
         }
 
         public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)

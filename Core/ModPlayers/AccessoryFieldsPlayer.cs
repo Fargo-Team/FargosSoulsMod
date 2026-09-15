@@ -304,6 +304,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region buffs
         public bool Ambrosia;
         public bool SpecialDash;
+        public bool ApprenticeBuffActive;
+
         #endregion
 
         #region debuffs

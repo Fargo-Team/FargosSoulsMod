@@ -798,5 +798,5 @@ ApprenticeEarthBuff: {
 
 ApprenticeBuff: {
 	DisplayName: Apprentice's Blessing
-	Description: 7% increased damage
+	Description: Your body feels stronger
 }

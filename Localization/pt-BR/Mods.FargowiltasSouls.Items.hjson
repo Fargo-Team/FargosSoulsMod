@@ -56,7 +56,7 @@ ApprenticeEnchant: {
 		The fireball gains effects depending on the forces of equipped enchantments
 		'A long way to perfection'
 		''' */
-	// WizardEffect: Secondary weapon damage increased to a third
+	// WizardEffect: Increased base fireball damage
 }
 
 AshWoodEnchant: {
@@ -183,12 +183,11 @@ DarkArtistEnchant: {
 	// DisplayName: Dark Artist Enchantment
 	/* Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
+		Attacks are accompanied by an empowered fireball
+		The fireball gains effects depending on the forces of equipped enchantments
 		'The shadows hold more than they seem'
 		''' */
-	// WizardEffect: Secondary weapon damage increased to a third
+	// WizardEffect: Increased base fireball damage
 }
 
 EbonwoodEnchant: {
@@ -926,15 +925,15 @@ DeathForce: {
 	/* Tooltip:
 		'''
 		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your attacks fire Shadow Tendrils
+		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
+		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
-		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
-		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
-	// ApprenticeEffect: Fireball does... something?
+	// ApprenticeEffect: Fireball pierces once
 }
 
 SpiritForce: {

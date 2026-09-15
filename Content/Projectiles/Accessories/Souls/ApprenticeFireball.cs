@@ -44,14 +44,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         }
 
-        public override void OnSpawn(IEntitySource source)
-        {
-            FargoSoulsPlayer modPlayer = Main.player[Projectile.owner].FargoSouls();
-
-            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>())) Projectile.penetrate = 2;
-            base.OnSpawn(source);
-        }
-
         public override void AI()
         {
 
@@ -168,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             //Cosmos/Life Pickup
-            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()))
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<LifeForce>()) || modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>()))
             {
                 int n = Item.NewItem(Projectile.GetSource_FromThis(), Projectile.Hitbox, ModContent.ItemType<ApprenticeBooster>(), noGrabDelay: true);
             }

@@ -15,8 +15,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 
         public override void Update(Player player, ref int buffIndex)
         {
-            if (player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()))
-                player.GetDamage(DamageClass.Generic) += 0.07f;
+            player.FargoSouls().ApprenticeBuffActive = true;
         }
     }
 }

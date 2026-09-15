@@ -392,6 +392,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
 
             ApprenticeForceList = new List<int>();
+            ApprenticeBuffActive = false;
             MonkEnchantActive = false;
             ShinobiEnchantActive = false;
             PlatinumEffect = null;

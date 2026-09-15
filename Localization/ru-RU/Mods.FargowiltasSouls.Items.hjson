@@ -922,7 +922,7 @@ DeathForce: {
 		[i:FargowiltasSouls/DarkArtistEnchant] Меняйте оружия, чтобы стрелять сразу несколькими и усиливать усики
 		«Темнее, темнее, ещё темнее»
 		'''
-	// ApprenticeEffect: Fireball does... something?
+	// ApprenticeEffect: Fireball pierces once
 }
 
 SpiritForce: {

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
     public class SlimeRain : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
 
         public override void SetStaticDefaults()
         {

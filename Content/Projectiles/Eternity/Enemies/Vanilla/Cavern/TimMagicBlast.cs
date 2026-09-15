@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Vector2 auraPos = Projectile.Center;
             float radius = Projectile.ai[2] * 1.3f;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity;

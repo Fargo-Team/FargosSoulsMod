@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
 {
     public class Pumpscare : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/HeartOfTheMaster", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.HeartOfTheMaster.Pumpscare.KEY;
 
         public override void SetStaticDefaults()
         {

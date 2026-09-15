@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using System;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions
 {
     public class GuardianDeathraySmall : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "GuardianDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.GuardianDeathray.KEY;
         public GuardianDeathraySmall() : base(30) { }
 
         private Vector2 offset;

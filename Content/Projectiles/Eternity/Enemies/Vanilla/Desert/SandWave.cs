@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
 {
     public class SandWave : CoffinSlamShockwave
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinSlamShockwave");
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinSlamShockwave.KEY;
         public override void PostAI()
         {
             ScaleX = 1;

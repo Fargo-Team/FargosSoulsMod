@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
     //[AutoloadEquip(EquipType.Neck)]
     public class HallowedPendant : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.HallowedPendant.KEY;
 
 
         public override void SetDefaults()

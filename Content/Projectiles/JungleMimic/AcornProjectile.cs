@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class AcornProjectile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/JungleMimic", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.AcornProjectile.KEY;
         public float bounce = 1;
         public override void SetDefaults()
         {

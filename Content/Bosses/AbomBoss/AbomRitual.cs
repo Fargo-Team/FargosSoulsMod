@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             var target = Main.LocalPlayer;
 
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
 
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;

@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class SquirrelCoatofArms : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.SquirrelCoatofArms.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 3;

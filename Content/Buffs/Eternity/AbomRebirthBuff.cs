@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using Terraria;
 using Terraria.ModLoader;

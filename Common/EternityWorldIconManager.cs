@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Features.InfoIcons;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Core.Systems;
 using Terraria.IO;
 using Terraria.Localization;

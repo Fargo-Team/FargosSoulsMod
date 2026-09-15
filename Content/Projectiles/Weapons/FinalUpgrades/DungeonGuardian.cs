@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class DungeonGuardian : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/FinalUpgrades", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.DungeonGuardian.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;

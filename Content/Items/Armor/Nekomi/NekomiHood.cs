@@ -1,6 +1,6 @@
 ﻿using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories;
@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     [AutoloadEquip(EquipType.Head)]
     public class NekomiHood : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.KEY;
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
             if (player.whoAmI == Main.myPlayer)
             {
-                CooldownBarManager.Activate("NekomiHoodGraze", FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiHood").Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, true, 0, () => np.NekomiSet);
+                CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, true, 0, () => np.NekomiSet);
 
                 if (np.NekomiMeter >= maxMeter)
                     np.NekomiAttackReadyTimer = SuperAttackMaxWindow;

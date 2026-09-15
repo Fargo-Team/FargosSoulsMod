@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Features.ModPanel;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.UI
             private int FrameCounter;
             public SoulsModIcon() : base(TextureAssets.MagicPixel.Value)
             {
-                ModIcon = FargoAssets.GetTexture2D("UI", "ModIcon", AssetRequestMode.ImmediateLoad);
+                ModIcon = FargoTexture.UI.ModIcon.Asset;
             }
 
             public override void Update(GameTime gameTime)

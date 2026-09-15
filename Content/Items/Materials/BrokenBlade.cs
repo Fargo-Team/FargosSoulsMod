@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Materials
 {
     public class BrokenBlade : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.BrokenBlade.KEY;
 
         public override void SetDefaults()
         {

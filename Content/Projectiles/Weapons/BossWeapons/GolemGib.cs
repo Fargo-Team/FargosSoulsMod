@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class GolemGib : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "GolemGib1");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.GolemGib1.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 30;

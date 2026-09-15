@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override bool IsLoadingEnabled(Mod mod) => false;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SoulLanternEffect>()];
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.SoulLantern.KEY;
 
 
         public int SoulLanternID;

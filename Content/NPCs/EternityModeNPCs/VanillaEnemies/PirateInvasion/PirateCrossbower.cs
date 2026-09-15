@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -26,9 +26,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             swordRotation = MathHelper.ToRadians(0);
             armRotation = MathHelper.ToRadians(0);
-            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Arm");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Arm");
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Crossbow");
+            Asset<Texture2D> arm = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Arm.Asset;
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Arm.KEY;
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Crossbow.KEY;
             armSource = new Rectangle(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = new Vector2(7, 2);
             swordOrigin = new Vector2(30, 12);
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             if (npc.IsABestiaryIconDummy) return true;
             if (npc.velocity.Length() <= 0.1f) npc.frame.Y = 120;
             if (!HasArrows && npc.velocity.Y == 0) npc.frame.Y = 660;
-            Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Crossbower_Armless");
+            Asset<Texture2D> armless = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Armless.Asset;
             int frameNumber = npc.frame.Y / 60;
             Rectangle frame = new(0, armless.Height() / Main.npcFrameCount[npc.type] * frameNumber, armless.Width(), armless.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

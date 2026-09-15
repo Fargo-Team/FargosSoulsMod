@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
 {
     public class RemoteLightningExplosion : CobaltExplosion
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "CobaltExplosion");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CobaltExplosion.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();

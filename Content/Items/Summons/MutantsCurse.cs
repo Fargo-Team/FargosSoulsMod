@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class MutantsCurse : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.MutantsCurse.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(6, 6));

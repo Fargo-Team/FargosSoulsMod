@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             var target = Main.LocalPlayer;
 
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.ColorNoiseMap;
+            var diagonalNoise = FargoTexture.Noise.ColorNoiseMap.Asset;
 
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             if (ClientConfig.Instance.PhotosensitivityMode)
             {
                 timerDiv = 300f;
-                diagonalNoise = FargoAssets.PerlinNoise;
+                diagonalNoise = FargoTexture.Noise.BlurryPerlinNoise.Asset;
             }
 
             Color darkColor = enraged ? enragedColor : Main.hslToRgb((Timer / timerDiv + 0.5f) % 1f, 1f, 0.5f); // empress color

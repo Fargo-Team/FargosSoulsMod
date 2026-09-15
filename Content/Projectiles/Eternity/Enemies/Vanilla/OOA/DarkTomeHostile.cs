@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.IO;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
     public class DarkTomeHostile : ModProjectile
     {
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "Tome");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.Tome.KEY;
 
         public override void SetStaticDefaults()
         {

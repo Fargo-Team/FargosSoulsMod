@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class TophatSquirrelWeapon : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.TophatSquirrelWeapon.KEY;
 
         public override void SetDefaults()
         {

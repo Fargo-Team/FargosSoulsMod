@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
     public class PlanteraTooth : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraTooth.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 4;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 Alts.Small => "Small",
                 _ => ""
             };
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Plantera", $"PlanteraTooth{suffix}").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/Plantera/" + $"PlanteraTooth{suffix}").Value;
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color2 = recolor ? Color.DimGray : Color.LimeGreen * 0.75f;

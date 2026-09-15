@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class Soulpiercer : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Soulpiercer.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 5));

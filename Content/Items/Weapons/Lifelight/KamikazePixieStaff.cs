@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
     public class KamikazePixieStaff : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.KamikazePixieStaff.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class KamikazePixie : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.KamikazePixie.KEY;
 
         public override void SetStaticDefaults()
         {

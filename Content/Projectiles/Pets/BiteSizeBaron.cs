@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class BiteSizeBaron : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.BiteSizeBaron.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 8;

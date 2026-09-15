@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -27,8 +27,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             armRotation = MathHelper.ToRadians(10);
             swordRotation = 0;
             swordOrigin = new(2, 12);
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Arm");
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.ThiefKnife.KEY;
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.Thief_Arm.KEY;
             flipSword = true;
             
             base.SetDefaults(entity);
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             if (npc.IsABestiaryIconDummy) return true;
 
-            Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Armless");
+            Asset<Texture2D> body = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.Thief_Armless.Asset;
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             //float speedMult = (npc.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0) ? 1.5f : 1;
             bool walkNormal = true;
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
+            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.ThiefKnife.KEY;
             flipSword = true;
             //swordOriginSide = new Vector2(-1, 1);
             if (!npc.HasValidTarget)
@@ -216,7 +216,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         if (x > 0.5f)
                         {
                             //swordOriginSide = new Vector2(-1, 1);
-                            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
+                            swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.ThiefKnife.KEY;
                             swordRotation = 0;
                             swordOrigin = new(2, 12);
                             flipSword = true;

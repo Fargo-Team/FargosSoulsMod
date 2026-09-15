@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
     public class PlanksPiano : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPiano.KEY;
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<PlanksPianoTile>());
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
     public class PlanksPianoTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPianoTile.KEY;
 
         public override void SetStaticDefaults()
         {

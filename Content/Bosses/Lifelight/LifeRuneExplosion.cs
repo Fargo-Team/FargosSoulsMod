@@ -1,10 +1,11 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -117,14 +118,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             //draw glow ring
             Color RingColor = ColorFunction(1);
-            Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
+            Texture2D ringTexture = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
             float RingScale = Projectile.scale * (1f / 0.7f) * ExplosionSize / ringTexture.Height;
             Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
             Vector2 ringorigin = ringrect.Size() / 2f;
             Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
 
             RingColor = Color.White * MathF.Sqrt(Projectile.Opacity) * 0.25f;
-            ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Value;
+            ringTexture = ringTexture = FargoTexture.Content.Projectiles.GlowRingHollow.Asset.Value;
             RingScale = Projectile.scale * 1f * ExplosionSize / ringTexture.Height;
             ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
             ringorigin = ringrect.Size() / 2f;

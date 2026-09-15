@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class GladiatorSpirit : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.GladiatorSpirit.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 5;
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Vector2 auraPos = Projectile.Center;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;

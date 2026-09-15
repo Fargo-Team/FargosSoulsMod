@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class FleshHandHungry : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.FleshHandHungry.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -262,7 +262,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Player owner = Main.player[Projectile.owner];
             if (Projectile.ai[1] == 0 && owner.Alive() && VerletChain != null)
             {
-                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;
+                Texture2D chain = FargoTexture.Content.Projectiles.Weapons.BossWeapons.FleshHandHungryChain.Asset.Value;
                 for (int i = 0; i <= VerletChain.Count - 1; i++)
                 {
                     Vector2 position = VerletChain[i].Position;

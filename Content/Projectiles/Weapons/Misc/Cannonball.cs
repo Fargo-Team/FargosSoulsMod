@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class Cannonball : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", "NormalCannonball");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.NormalCannonball.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 26;

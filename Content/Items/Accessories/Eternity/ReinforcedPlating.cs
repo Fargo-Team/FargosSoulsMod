@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Rarities;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class ReinforcedPlating : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.ReinforcedPlating.KEY;
         public override bool Eternity => true;
 
 

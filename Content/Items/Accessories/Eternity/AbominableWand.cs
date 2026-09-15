@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class AbominableWand : SoulsItem, IFloatingLootItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.AbominableWand.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

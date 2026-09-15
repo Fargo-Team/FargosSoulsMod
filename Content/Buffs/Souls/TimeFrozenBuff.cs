@@ -1,5 +1,5 @@
 ﻿
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core;

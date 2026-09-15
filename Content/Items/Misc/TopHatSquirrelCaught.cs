@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.NPCs.Critters;
 using Terraria;
 using Terraria.ID;

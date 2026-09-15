@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinDarkSouls : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinDarkSouls.KEY; //FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinDarkSouls.KEY; //FargoTexture.Content/Bosses/CursedCoffin.Name.KEY;
 
         const int TrailLength = 10;
 

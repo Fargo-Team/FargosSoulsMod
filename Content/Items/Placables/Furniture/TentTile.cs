@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
+using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class Tent : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Tent.KEY;
 
         public override void SetDefaults()
         {
@@ -36,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
     }
     public class TentTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.TentTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
@@ -74,7 +75,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             SpriteBatch spriteBatch = Main.spriteBatch;
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
             spriteBatch.Draw(
-                FargoAssets.TentTileBack.Value,
+                FargoTexture.Content.Items.Placables.Furniture.TentTile.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -86,19 +87,19 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (frame.X / 18 == 0)
             {
                 spriteBatch.Draw(
-                    ModContent.Request<Texture2D>(Texture).Value,
+                    FargoTexture.Content.Items.Placables.Furniture.TentTile.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     frame,
                     color, 0f, default, 1f, spriteEffects, 0f);
 
                 spriteBatch.Draw(
-                    ModContent.Request<Texture2D>(Texture + "_Wood").Value,
+                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     frame,
                     color, 0f, default, 1f, spriteEffects, 0f);
 
                 spriteBatch.Draw(
-                    ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     frame,
                     color, 0f, default, 1f, spriteEffects, 0f);
@@ -128,7 +129,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerLeft)
             {
                 spriteBatch.Draw(
-                    ModContent.Request<Texture2D>(Texture + "_Wood").Value,
+                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -137,7 +138,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerCenter)
             {
                 spriteBatch.Draw(
-                    ModContent.Request<Texture2D>(Texture + "_Wood").Value,
+                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -146,7 +147,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerRight)
             {
                 spriteBatch.Draw(
-                    ModContent.Request<Texture2D>(Texture + "_Wood").Value,
+                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -168,7 +169,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerLeft)
             {
                 spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76),
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -177,7 +178,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerCenter)
             {
                 spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76),
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -186,7 +187,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerRight)
             {
                 spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76),
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);

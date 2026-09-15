@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     public class TreeSword : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => false;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TreeSword.KEY;
 
         public override void SetDefaults()
         {

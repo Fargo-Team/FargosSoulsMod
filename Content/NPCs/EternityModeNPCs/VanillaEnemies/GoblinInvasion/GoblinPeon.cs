@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             swordRotation = 0;
             swordTexture = "Terraria/Images/Item_" + ItemID.SpikyBall;
             ShoulderOffset = new Vector2(7, 4);
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.GoblinArm.KEY;
             swordOrigin = new(12, 12);
             //swordHandleIndent = 4;
             entity.npcSlots = 0.3f;
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy || spinning) return true;
-            Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Peon_Armless");
+            Asset<Texture2D> body = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.Peon_Armless.Asset;
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

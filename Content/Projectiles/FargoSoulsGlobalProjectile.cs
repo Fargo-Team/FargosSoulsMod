@@ -1,7 +1,7 @@
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.Projectiles.Explosives;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
@@ -1095,7 +1095,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjAIStyleID.Bobber:
                     if (Main.player[projectile.owner].FargoSouls().TrawlerSoul && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
                     {
-                        Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
+                        Texture2D texture = FargoTexture.Content.Items.Accessories.Souls.TrawlerSoulBobber.Asset.Value;
                         FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
                         return false;
                     }
@@ -1122,7 +1122,7 @@ namespace FargowiltasSouls.Content.Projectiles
             Vector2 auraPos = projectile.Center;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
 
             float dist = target.Distance(auraPos);
             float progress = 1f;
@@ -1742,7 +1742,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             if (projectile.type == ProjectileID.RuneBlast)
             {
-                Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles", "RuneBlast").Value;
+                Texture2D texture2D13 = FargoTexture.Content.Projectiles.RuneBlast.Asset.Value;
                 int num156 = texture2D13.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
                 int y3 = num156 * projectile.frame; //ypos of upper left corner of sprite to draw
                 Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

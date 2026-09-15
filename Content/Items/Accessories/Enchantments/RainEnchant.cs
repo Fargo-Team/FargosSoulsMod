@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
         {
-            Texture2D ItemTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "RainEnchant_world").Value;
+            Texture2D ItemTexture = FargoTexture.Content.Items.Accessories.Enchantments.RainEnchant_world.Asset.Value;
             Rectangle itemFrame = ItemTexture.Frame();
             Vector2 drawOrigin = itemFrame.Size() / 2;
             Vector2 position = Item.Bottom - Main.screenPosition - new Vector2(0, drawOrigin.Y);

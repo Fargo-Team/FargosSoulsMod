@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ArmorIDs.Face.Sets.DrawInFaceFlowerLayer[Item.faceSlot] = true;
 
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_FaceGlow");
+                glowTexture = FargoTexture.Content.Items.Accessories.Souls.ArchWizardsSoul_FaceGlow.Asset;
 
         }
 

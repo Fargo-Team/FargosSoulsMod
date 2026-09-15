@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
@@ -902,7 +902,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                 float radius = auraDistance;
                 var target = Main.LocalPlayer;
                 var blackTile = TextureAssets.MagicPixel;
-                var diagonalNoise = FargoAssets.SandyNoise;
+                var diagonalNoise = FargoTexture.Noise.SandyNoise.Asset;
                 if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                     return false;
                 var maxOpacity = NPC.Opacity;

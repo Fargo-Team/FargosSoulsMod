@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.DrawLayers
         {
             Player player = drawInfo.drawPlayer;
             Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -6 : 8, player.gravDir == -1 ? 22 : 6) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Eridanus", "EridanusBattleplateShouldersBack").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.Eridanus.EridanusBattleplateShouldersBack.Asset.Value;
             DrawData shoulderitem = new DrawData(texture, new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition, null, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.bodyRotation, drawInfo.bodyVect, 1f, drawInfo.playerEffect);
             shoulderitem.shader = drawInfo.cBody;
             drawInfo.DrawDataCache.Add(shoulderitem);
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.DrawLayers
         {
             Player player = drawInfo.drawPlayer;
             Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -6 : 8, player.gravDir == -1 ? 22 : 6) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Eridanus", "EridanusBattleplateShouldersFront").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.Eridanus.EridanusBattleplateShouldersFront.Asset.Value;
 
             DrawData shoulderitem = new DrawData(texture, new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition, null, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.bodyRotation, drawInfo.bodyVect, 1f, drawInfo.playerEffect);
             shoulderitem.shader = drawInfo.cBody;
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.DrawLayers
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
 
             Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -2 : 2, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelTail").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.Squirrel.SquirrelTail.Asset.Value;
             Rectangle rect = new(0, texture.Height / 4 * fargoplayer.ArmorTailFrame, texture.Width, texture.Height / 4);
 
             if (player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.DrawLayers
                 new Vector2(drawPlayer.direction == -1 ? 2 : -2, drawPlayer.gravDir == 1 ? 2 : 10) +
                 Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
 
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/BrambleBattlemage", "BrambleBattlemageHat_HeadReal").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.BrambleBattlemage.BrambleBattlemageHat_HeadReal.Asset.Value;
 
             int frame = drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height;
             Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
@@ -233,7 +233,7 @@ namespace FargowiltasSouls.Content.DrawLayers
             else
                 fargoplayer.ArmorTailFrame = 0;
 
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor", "VagrantCurse_LegsReal").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.VagrantCurse_LegsReal.Asset.Value;
 
             int frame = fargoplayer.ArmorTailFrame;
             Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
@@ -282,7 +282,7 @@ namespace FargowiltasSouls.Content.DrawLayers
                 drawInfo.headVect +
                 new Vector2(drawPlayer.direction == -1 ? 4 : -4, 4);
 
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelFurCap_HeadReal").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.Squirrel.SquirrelFurCap_HeadReal.Asset.Value;
 
             int frame = drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height;
             Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
@@ -320,7 +320,7 @@ namespace FargowiltasSouls.Content.DrawLayers
 
             Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -8 : 12, player.gravDir == -1 ? 16 : 8)
                 + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiTail").Value;
+            Texture2D texture = FargoTexture.Content.Items.Armor.Nekomi.NekomiTail.Asset.Value;
             Rectangle rect = new((texture.Width / 4) * fargoplayer.ArmorTailFrame, (texture.Height / 2) * (player.velocity.X != 0 ? 0 : 1), texture.Width / 4, texture.Height / 2);
 
             float rotation = player.velocity.Y / 28f * player.direction;

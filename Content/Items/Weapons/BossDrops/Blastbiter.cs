@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     [LegacyName("EaterLauncherJr")]
     public class Blastbiter : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.Blastbiter.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.IsRangedSpecialistWeapon[Type] = true;

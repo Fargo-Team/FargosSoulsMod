@@ -1,7 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
     public class NukeFishron : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.NukeFishron.KEY;
 
         public override void SetDefaults()
         {

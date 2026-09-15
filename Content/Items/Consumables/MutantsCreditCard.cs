@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class MutantsCreditCard : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
+        public override string Texture => FargoTexture.Content.Items.Consumables.MutantsCreditCard.KEY;
         public override bool Eternity => true;
 
         public override void SetDefaults()

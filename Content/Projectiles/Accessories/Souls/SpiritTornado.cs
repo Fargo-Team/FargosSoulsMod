@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.UI.Elements;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     {
         private Vector2 mousePos;
         private int syncTimer;
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ForbiddenTornado");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ForbiddenTornado.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 if (Projectile.scale < 2f)
                 {
                     if (Main.myPlayer == Projectile.owner)
-                        CooldownBarManager.Activate("ForbiddenTornadoCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ForbiddenEnchant").Value, new(231, 178, 28),
+                        CooldownBarManager.Activate("ForbiddenTornadoCharge", FargoTexture.Content.Items.Accessories.Enchantments.ForbiddenEnchant.Asset.Value, new(231, 178, 28),
                             () => (Projectile.scale - 1), activeFunction: () => Projectile != null && Projectile.active && Main.LocalPlayer.GetCooldown<ForbiddenEffect>() <= 0, displayAtFull: false);
                 }
                 Projectile.localNPCHitCooldown = 30;

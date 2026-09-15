@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using Microsoft.Xna.Framework;
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public ref float ShieldHealth => ref Projectile.ai[1];
         public ref float ShieldMaxHealth => ref Projectile.localAI[1];
         public ref float AttackTimer => ref Projectile.ai[2];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.BoneShield.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 20;

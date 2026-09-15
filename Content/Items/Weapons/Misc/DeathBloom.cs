@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Terraria;
 using Terraria.DataStructures;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class DeathBloom : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.DeathBloom.KEY;
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override void SetDefaults()
         {

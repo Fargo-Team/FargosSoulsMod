@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     [AutoloadEquip(EquipType.Head)]
     public class StyxCrown : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Styx.StyxCrown.KEY;
 
         public Asset<Texture2D> glowTexture;
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
 
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Styx", Name + "_HeadGlow");
+                glowTexture = FargoTexture.Content.Items.Armor.Styx.StyxCrown_HeadGlow.Asset;
         }
 
         public override void SetDefaults()
@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
 
             if (player.whoAmI == Main.myPlayer)
             {
-                CooldownBarManager.Activate("StyxCrownGraze", FargoAssets.GetTexture2D("Content/Items/Armor/Styx", "StyxCrown").Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, true, 0, () => sp.StyxSet);
+                CooldownBarManager.Activate("StyxCrownGraze", FargoTexture.Content.Items.Armor.Styx.StyxCrown.Asset.Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, true, 0, () => sp.StyxSet);
 
                 if (sp.StyxMeter >= maxMeter)
                     sp.StyxAttackReadyTimer = SuperAttackMaxWindow;

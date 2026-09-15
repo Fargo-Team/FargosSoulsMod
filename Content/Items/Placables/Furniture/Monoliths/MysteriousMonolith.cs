@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 {
     public class MysteriousMonolith : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.MysteriousMonolith.KEY;
 
         public override void SetDefaults()
         {
@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 
     public class MysteriousMonolithTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.MysteriousMonolithTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

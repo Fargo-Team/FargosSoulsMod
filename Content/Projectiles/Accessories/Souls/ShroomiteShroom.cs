@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ShroomiteShroom : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ShroomiteShroom.KEY;
 
         public override void SetStaticDefaults()
         {

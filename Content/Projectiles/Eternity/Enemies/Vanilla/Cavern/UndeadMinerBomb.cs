@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             //draw glow ring
             float modifier = 0.1f;
             Color RingColor = Color.Lerp(Color.Orange, Color.Red, modifier);
-            Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Value;
+            Texture2D ringTexture = FargoTexture.Content.Projectiles.GlowRingHollow.Asset.Value;
             float RingScale = Projectile.scale * ExplosionRadius * 2 / ringTexture.Height;
             Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
             Vector2 ringorigin = ringrect.Size() / 2f;
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
             if (!Main.gamePaused)
                 hazardVisualRotation += 0.04f;
-            Texture2D hazardCircle = FargoAssets.GetTexture2D("Content/Projectiles", "HazardCircle").Value;
+            Texture2D hazardCircle = FargoTexture.Content.Projectiles.HazardCircle.Asset.Value;
             float hazardScale = Projectile.scale * ExplosionRadius * 2 / hazardCircle.Height;
             Main.EntitySpriteDraw(hazardCircle, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);
 

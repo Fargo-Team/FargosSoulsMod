@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", "WiffleBat");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.WiffleBat.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 1;

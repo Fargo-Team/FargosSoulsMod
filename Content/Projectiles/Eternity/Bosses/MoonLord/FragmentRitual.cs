@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class FragmentRitual : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/MoonLord", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.FragmentRitual.KEY;
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 140f;
         private const float threshold = 600f;

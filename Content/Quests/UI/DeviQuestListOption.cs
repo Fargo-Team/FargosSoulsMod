@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Quests.UI
             base.DrawSelf(spriteBatch);
 
             Vector2 position = GetDimensions().Position();
-            Texture2D text = FargoAssets.GetTexture2D("UI/DeviQuests", "ExclamationPoint").Value;
+            Texture2D text = FargoTexture.UI.DeviQuests.ExclamationPoint.Asset.Value;
             int frameY = Math.Floor(OpenTime / 8f) % 2 == 0 ? 0 : text.Height / 2;
             Rectangle frame = new Rectangle(0, frameY, text.Width, text.Height / 2);
             spriteBatch.Draw(text, position, frame, Color.White, scale, frame.Size() / 2, 1, SpriteEffects.None, 0f);

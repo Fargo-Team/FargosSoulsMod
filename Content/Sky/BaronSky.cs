@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core;
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Sky
             SkyShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             SkyShader.Parameters.opacity = intensity;
 
-            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
 
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SkyShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
@@ -214,7 +214,7 @@ namespace FargowiltasSouls.Content.Sky
                 return;
 
             var spriteBatch = Main.spriteBatch;
-            var texture = FargoAssets.BloomTexture.Value;
+            var texture = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
             Vector2 origin = texture.Size() / 2;
 
             BoltShader ??= ShaderEffect.Sky.BaronSkyBoltShader.CreateAutoloadPass();
@@ -222,7 +222,7 @@ namespace FargowiltasSouls.Content.Sky
             BoltShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             BoltShader.Parameters.mainColor = Color.Violet.ToVector4() * intensity;
 
-            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.CrustyNoise.Value;
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.CrustyNoise.Asset.Value;
 
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, BoltShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);

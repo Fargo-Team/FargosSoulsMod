@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Items.Dyes
 {
     public class LifeDye : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Dyes", Name);
+        public override string Texture => FargoTexture.Content.Items.Dyes.LifeDye.KEY;
         public override void SetStaticDefaults()
         {
 
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Dyes
 
     public class WillDye : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Dyes", Name);
+        public override string Texture => FargoTexture.Content.Items.Dyes.WillDye.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 3;
@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Dyes
 
     public class GaiaDye : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Dyes", Name);
+        public override string Texture => FargoTexture.Content.Items.Dyes.GaiaDye.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 3;

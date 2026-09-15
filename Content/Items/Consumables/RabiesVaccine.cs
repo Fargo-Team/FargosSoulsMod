@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class RabiesVaccine : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
+        public override string Texture => FargoTexture.Content.Items.Consumables.RabiesVaccine.KEY;
 
         public override void SetDefaults()
         {

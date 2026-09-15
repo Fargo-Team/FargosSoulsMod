@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
     [AutoloadEquip(EquipType.Head)]
     public class GaiaHelmet : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Gaia", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet.KEY;
 
         public override void SetDefaults()
         {
@@ -163,7 +163,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                 new Vector2(-2 * drawPlayer.direction, drawPlayer.gravDir == 1 ? -11 : 22) +
                 Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
 
-            Texture2D helmetTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Gaia", "GaiaHelmet").Value;
+            Texture2D helmetTexture = FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet.Asset.Value;
 
 
             DrawData item = new DrawData(helmetTexture, Position, helmetTexture.Frame(), drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, helmetTexture.Frame().Size() / 2f, 1f, drawInfo.playerEffect);

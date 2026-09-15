@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class Deerclawps : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.Deerclawps.KEY;
         public override bool Eternity => true;
 
         public override void SetDefaults()

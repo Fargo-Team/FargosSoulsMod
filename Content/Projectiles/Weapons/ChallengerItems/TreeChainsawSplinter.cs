@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class TreeChainsawSplinter : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TreeChainsawSplinter.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.DontApplyParryDamageBuff[Type] = true;

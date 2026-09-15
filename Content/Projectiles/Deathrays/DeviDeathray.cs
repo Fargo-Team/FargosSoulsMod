@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         const int MaxLength = 3000;
         int Length = 10;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
 
 
         public DeviDeathray() : base(60, drawDistance: 3500) { }

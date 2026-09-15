@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Common.Systems.Recipes;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class Rocksong : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Rocksong.KEY;
 
         public override void SetDefaults()
         {
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
     public class RocksongHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RocksongHeld.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 1;
@@ -181,7 +181,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
     public class RocksongProj : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RocksongProj.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Materials;
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
     [AutoloadEquip(EquipType.Balloon)]
     public class BounshroomInABalloon : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.BounshroomInABalloon.KEY;
 
         public override void SetDefaults()
         {

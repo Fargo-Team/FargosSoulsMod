@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class Explosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Explosion.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;

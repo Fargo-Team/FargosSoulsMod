@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Vanity.Masks
     public class TyrantlionMask : ModItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Vanity/Masks", Name);
+        public override string Texture => FargoTexture.Content.Items.Vanity.Masks.TyrantlionMask.KEY;
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false;

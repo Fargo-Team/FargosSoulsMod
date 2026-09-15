@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
 {
     public class KingSlimeBallFriendly : KingSlimeBall
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/KingSlime", "KingSlimeBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.KingSlime.KingSlimeBall.KEY;
         public int BounceCount = 0;
 
         public override void SetDefaults()

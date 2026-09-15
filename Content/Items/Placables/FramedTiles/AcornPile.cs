@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
 {
     public class AcornPile : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.FramedTiles.AcornPile.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 10;
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
 
     public class AcornPileTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.FramedTiles.AcornPileTile.KEY;
         public override void SetStaticDefaults()
         {
             MineResist = 0.5f;

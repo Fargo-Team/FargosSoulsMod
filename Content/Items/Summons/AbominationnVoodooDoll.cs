@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class AbominationnVoodooDoll : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.AbominationnVoodooDoll.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;

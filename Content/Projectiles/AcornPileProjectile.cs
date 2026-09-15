@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class AcornPileProjectile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.AcornPileProjectile.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.FallingBlockDoesNotFallThroughPlatforms[Type] = true;

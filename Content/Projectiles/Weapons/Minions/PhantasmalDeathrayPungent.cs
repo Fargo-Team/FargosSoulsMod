@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class PhantasmalDeathrayPungent : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayWOF");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
         public PhantasmalDeathrayPungent() : base(120) { }
 
         public override void SetStaticDefaults()
@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             // Set shader parameters.
             shader.TrySetParameter("mainColor", Color.DarkMagenta.ToVector4());
             shader.TrySetParameter("secondColor", Color.White.ToVector4());
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             shader.TrySetParameter("stretchAmount", 0.25f);
             shader.TrySetParameter("scrollSpeed", 1f);
             shader.TrySetParameter("uColorFadeScaler", 0.8f);

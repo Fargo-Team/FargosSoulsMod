@@ -1,6 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
     [AutoloadEquip(EquipType.Head)]
     public class BrambleBattlemageHat : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/BrambleBattlemage", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.BrambleBattlemage.BrambleBattlemageHat.KEY;
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;

@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
 using Luminance.Core.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 {
     public class SpiritLongbow : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SpiritLongbow.KEY;
 
         public static readonly SoundStyle PullSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowPull") with { Volume = 1f };
         public static readonly SoundStyle ReleaseSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowRelease") with { Volume = 1f };
@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class SpiritLongbowHoldout : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SpiritLongbowHoldout.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 5;
@@ -194,7 +194,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class SpiritArrow : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SpiritArrow.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

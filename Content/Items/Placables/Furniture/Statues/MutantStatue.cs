@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Creative;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
 {
     public class MutantStatue : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Statues", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Statues.MutantStatue.KEY;
         public override void SetStaticDefaults()
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
     [LegacyName("MutantStatue")]
     public class MutantStatueTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Statues", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Statues.MutantStatueTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

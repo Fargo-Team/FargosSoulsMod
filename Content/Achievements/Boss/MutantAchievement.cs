@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using System.Collections.Generic;
 using Terraria.Achievements;

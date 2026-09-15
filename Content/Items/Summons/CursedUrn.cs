@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Summons
     public class CursedUrn : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => true;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.CursedUrn.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 5;

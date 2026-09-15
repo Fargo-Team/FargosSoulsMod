@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class BabyNature : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.BabyNature.KEY;
 
         private static Asset<Texture2D> Glow;
 
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Main.projFrames[Type] = 5;
             Main.projPet[Type] = true;
 
-            Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
+            Glow = FargoTexture.Content.Projectiles.Pets.BabyNature_Glow.Asset;
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 5, 5).WithOffset(new(-10, 0)).WithCode(CustomPreviewAnimation);
         }
 

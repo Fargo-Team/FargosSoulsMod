@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             armRotation = MathHelper.ToRadians(70);
             swordRotation = MathHelper.ToRadians(30);
             ShoulderOffset = new Vector2(8, 4);
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.GoblinArm.KEY;
             swordTexture = "Terraria/Images/Gore_410";
             swordOrigin = new Vector2(12, 34);
             swordAngle = -MathHelper.ToRadians(15);
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy) return true;
-            Asset<Texture2D> body = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArmless"));
+            Asset<Texture2D> body = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.GoblinArmless.Asset;
             Main.instance.LoadGore(410);
 
             int frameNumber = (npc.frame.Y / npc.frame.Height);

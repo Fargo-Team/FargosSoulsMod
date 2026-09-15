@@ -355,7 +355,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         }
         private delegate void DelegateModifyHurt(Player player, ref Player.HurtModifiers modifiers);
         private static List<AccessoryEffect> HookModifyHurt = AddHook<DelegateModifyHurt>(p => p.ModifyHurt);
-        public override void ModifyHurt(ref Player.HurtModifiers modifiers)/* tModPorter Override ImmuneTo, FreeDodge or ConsumableDodge instead to prevent taking damage */
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             foreach (AccessoryEffect effect in HookModifyHurt)
             {

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Terraria.Achievements;
 using Terraria.ModLoader;

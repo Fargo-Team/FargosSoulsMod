@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
 {
     public class SlimeBall : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.SlimeBall.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 16;

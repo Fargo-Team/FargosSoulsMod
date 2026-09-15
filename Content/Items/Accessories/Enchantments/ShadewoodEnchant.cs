@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             else MadeSound = false;
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShadewoodEnchant").Value, Color.DarkRed,
+                CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoTexture.Content.Items.Accessories.Enchantments.ShadewoodEnchant.Asset.Value, Color.DarkRed,
                     () => (int)Main.LocalPlayer.GetCooldown<ShadewoodEffect>() / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
         }
         public static float GetScaledDamage(Player player, float sourceDamage)

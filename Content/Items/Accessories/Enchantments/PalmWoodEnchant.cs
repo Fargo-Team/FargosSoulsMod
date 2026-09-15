@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Projectile.NewProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), player.Center, speed * player.DirectionTo(Main.MouseWorld), ModContent.ProjectileType<PalmwoodAcorn>(), BaseDamage(player), 6, player.whoAmI, 20);
                     player.SetCooldown<PalmwoodEffect>(FargoSoulsUtil.SecondsToFrames(10));
 
-                    CooldownBarManager.Activate("PalmTreeCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "PalmWoodEnchant").Value, new(183, 141, 86),
+                    CooldownBarManager.Activate("PalmTreeCD", FargoTexture.Content.Items.Accessories.Enchantments.PalmWoodEnchant.Asset.Value, new(183, 141, 86),
                     () => 1f - (float)player.GetCooldown<PalmwoodEffect>() / FargoSoulsUtil.SecondsToFrames(10), activeFunction: () => player.HasEffect<PalmwoodEffect>());
                 }
             }

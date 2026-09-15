@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class EaterRocket : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.EaterRocket.KEY;
         public float targetRotation;
         public override void SetStaticDefaults()
         {
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D glowTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "EaterRocket_glow").Value;
+            Texture2D glowTexture = FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.EaterRocket_glow.Asset.Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

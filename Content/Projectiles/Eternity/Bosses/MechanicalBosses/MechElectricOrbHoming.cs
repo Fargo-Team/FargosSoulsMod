@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 {
     public class MechElectricOrbHoming : MechElectricOrb
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/MechanicalBosses", "MechElectricOrb");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MechanicalBosses.MechElectricOrb.KEY;
         public override void AI()
         {
             base.AI();

@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
+﻿using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 {
     public class ApprenticeBooster : Booster
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Misc.ApprenticeBooster.KEY;
 
         public override int Frames => 4;
 

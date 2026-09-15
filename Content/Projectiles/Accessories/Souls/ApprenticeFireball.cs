@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -11,6 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ApprenticeFireball : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ApprenticeFireball.KEY;
 
         public float darkartist = 0f;
 
@@ -171,14 +171,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            Texture2D t;
+            Texture2D t = TextureAssets.Projectile[Type].Value;
             if (darkartist > 0)
-            {
-                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "DarkArtistFireball")).Value;
-            } else
-            {
-                t = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "ApprenticeFireball")).Value;
-            }
+                t = FargoTexture.Content.Projectiles.Accessories.Souls.DarkArtistFireball.Asset.Value;
+            
             bool right = Projectile.Center.X > player.Center.X;
 
             SpriteEffects effect = right ? SpriteEffects.None : SpriteEffects.FlipVertically;

@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 {
     public class GildedSceptre : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.GildedSceptre.KEY;
         private int delay = 0;
         private bool lastLMouse = false;
         public override void SetStaticDefaults()
@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class GildedSceptreProj : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.GildedSceptreProj.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
@@ -323,7 +323,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
+            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }

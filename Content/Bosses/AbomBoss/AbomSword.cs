@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -27,10 +27,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public static int positionTime => 20;
         public static int startTime => 10;
-        public static int windbackTime => WorldSavingSystem.MasochistModeReal ? 45 : 60;
+        public static int windbackTime => WorldSavingSystem.MasochistModeReal ? 40 : 60;
         public static int slashTimeMaso => 70;
         public static int slashTimeEmode => 70;
         public static int slashTime => WorldSavingSystem.MasochistModeReal ? slashTimeMaso : slashTimeEmode;
+
+        public bool soundCheck = false;
 
         public static int Length => 950;
 
@@ -50,6 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             base.AI();
 
             bool slashing = false;
+            bool noFire = false;
 
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
@@ -86,19 +89,23 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (true)
             {
                 float windbackStart = startTime;
-                float slashStart = windbackStart + windbackTime;
-                float slashEnd = slashStart + slashTime;
+                float slashFrac = 1f;
+                float slashFracTime = (int)(slashTime * slashFrac);
+                float slashWaitTime = slashTime - slashFracTime;
 
-                float windbackStart2 = slashEnd + startTime;
-                float slashStart2 = windbackStart2 + windbackTime;
-                float slashEnd2 = slashStart2 + slashTime;
+                float slashStart = windbackStart + windbackTime;
+                float slashEnd = slashStart + slashFracTime;
+
+                float windbackStart2 = slashEnd + startTime + slashWaitTime;
+                float slashStart2 = windbackStart2 + windbackTime / 2;
+                float slashEnd2 = slashStart2 + slashFracTime;
 
 
                 timer += 1f / Projectile.MaxUpdates;
-                Vector2 slashStartDir = -Vector2.UnitY - Vector2.UnitX * abom.direction * 1f;
-                Vector2 slashStartDir2 = Vector2.UnitY - Vector2.UnitX * abom.direction * 1f;
+                Vector2 slashStartDir = -Vector2.UnitY - Vector2.UnitX * abom.direction * 2f;
+                Vector2 slashStartDir2 = Vector2.UnitY - Vector2.UnitX * abom.direction * 2f;
 
-                float slashModifier = (WorldSavingSystem.MasochistModeReal ? 0.06f : 0.05f) * 1.05f;
+                float slashModifier = 0.05f * 1.05f * 1.4f;
 
                 Projectile.spriteDirection = abom.spriteDirection;
 
@@ -106,13 +113,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 {
                     if (!Main.dedServ)
                     {
-                        SoundEngine.PlaySound(FargosSoundRegistry.StyxGazer with { Volume = 1.5f }, Projectile.Center);
-                        SoundEngine.PlaySound(FargosSoundRegistry.GenericDeathray, Projectile.Center);
+                        //SoundEngine.PlaySound(FargosSoundRegistry.StyxGazer with { Volume = 1.5f }, Projectile.Center);
+                        //SoundEngine.PlaySound(FargosSoundRegistry.GenericDeathray, Projectile.Center);
                     }
                 }
                 if (timer < windbackStart)
                 {
-                   
+                    soundCheck = true;
                 }
                 else if (timer < slashStart)
                 {
@@ -125,8 +132,17 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     float progress = (timer - slashStart) / (slashEnd - slashStart);
                     float rotFactor = MathHelper.PiOver2 * slashModifier;
                     float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
-                    sine *= sine;
+                    sine *= sine * sine;
                     rotation += abom.direction * sine * rotFactor;
+
+                    if (progress > 0.33f && soundCheck)
+                    {
+                        soundCheck = false;
+                        SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item45 with { Pitch = -0.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item60 with { Pitch = -1f }, Projectile.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.GeminiSpaz with { Pitch = -0.7f }, Projectile.Center);
+                    }
 
                     if (progress > 0.2f && progress < 0.75f)
                     {
@@ -139,26 +155,41 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 {
                     float progress = (timer - slashEnd) / (windbackStart2 - slashEnd);
                     //rotation = (cachedRotation).RotateTowards(Vector2.UnitY.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+
+                    soundCheck = true;
                 }
                 else if (timer < slashStart2)
                 {
-                    
+
                     float progress = (timer - windbackStart2) / (slashStart2 - windbackStart2);
-                    rotation = (cachedRotation).RotateTowards(slashStartDir2.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                    rotation = rotation.ToRotationVector2().RotateTowards(slashStartDir2.ToRotation(), 0.025f).ToRotation();
                 }
                 else if (timer < slashEnd2)
                 {
                     float progress = (timer - slashStart2) / (slashEnd2 - slashStart2);
                     float rotFactor = MathHelper.PiOver2 * slashModifier;
                     float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
-                    sine *= sine;
+                    sine *= sine * sine;
                     rotation -= abom.direction * sine * rotFactor;
+
+                    if (progress > 0.33f && soundCheck)
+                    {
+                        soundCheck = false;
+                        SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item45 with { Pitch = -0.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item60 with { Pitch = -1f }, Projectile.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.GeminiSpaz with { Pitch = -0.7f }, Projectile.Center);
+                    }
 
                     if (progress > 0.2f && progress < 0.75f)
                     {
                         slashing = true;
                     }
+                    if (progress > 0.75f)
+                        noFire = true;
                 }
+                else
+                    noFire = true;
             }
 
             Projectile.rotation = rotation - 1.57079637f;
@@ -186,27 +217,36 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
             if (Projectile.localAI[0] % 2 == 0)
             {
-                if (swordLerp > 0 && slashing)
+                if (!noFire)
                 {
-                    float fires = 20 * swordLerp;
+                    float fires = 50f * swordLerp;
                     for (int i = 0; i < fires; i++)
                     {
-                        float fireScale = Main.rand.NextFloat(0.5f, 1.4f) * 0.8f;
+                        float fireScale = Main.rand.NextFloat(0.25f, 1.8f) * 0.8f;
                         Color fireColor = Color.Lerp(darkColor, midColor, Main.rand.NextFloat());
 
 
-                        float lerper = i + Main.rand.NextFloat(-0.7f, 0.7f);
-                        Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * Length / fires;
+                        float lerper = i + 0.1f;
+                        lerper /= fires;
+                        lerper = MathF.Pow(lerper, 0.5f);
+                        lerper += Main.rand.NextFloat(-0.7f, 0.7f) / fires;
+                        Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * Length; // pow 0.5 biases towards the edge of the sword
                         spawnPos += Projectile.velocity * 200f;
+                        spawnPos += Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-1f, 1f) * swordLerp * 10;
 
                         Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
                         vel *= Main.rand.NextFloat(6, 12f);
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
                         vel *= 1.3f;
 
-                        FireParticle fire = new(spawnPos, vel, fireColor, Main.rand.Next(20, 42), fireScale);
+                        FireParticle fire = new(spawnPos, vel, fireColor, (int)(Main.rand.Next(20, 42) * (slashing ? 4 : 1f)), fireScale, invertOpacity: slashing);
                         fire.Spawn();
                     }
+                }
+
+
+                if (slashing)
+                {
 
                     // spark visuals
                     float sparks = 20 * swordLerp;
@@ -248,7 +288,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         }
         public override bool? CanDamage()
         {
-            if (swordLerp <= 0)
+            if (swordLerp <= 0 || Projectile.scale < 1)
                 return false;
             return base.CanDamage();
         }
@@ -280,7 +320,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            DrawStyxGazerDeathray(Projectile, drawDistance * swordLerp, WidthFunction);
+            DrawStyxGazerDeathray(Projectile, drawDistance * swordLerp * Projectile.scale, WidthFunction);
             return false;
         }
         public static void DrawStyxGazerDeathray(Projectile projectile, float drawDistance, PrimitiveSettings.VertexWidthFunction widthFunction, bool drawHandle = true, bool fadeStart = false)

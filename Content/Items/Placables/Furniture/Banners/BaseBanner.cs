@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 {
     public abstract class BaseBanner : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Banners/{Name}";
         protected abstract int TileType { get; }
         public virtual int KillCount => 50;
 
@@ -29,6 +29,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 
     public abstract class BaseBannerTile : ModBannerTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Banners/{Name}";
     }
 }

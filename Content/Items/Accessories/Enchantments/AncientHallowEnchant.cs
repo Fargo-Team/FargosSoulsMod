@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             player.IncrementCooldownTowards<AncientHallowMinion>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("AncientHallowReflect", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientHallowEnchant").Value, new(150, 133, 100),
+                CooldownBarManager.Activate("AncientHallowReflect", FargoTexture.Content.Items.Accessories.Enchantments.AncientHallowEnchant.Asset.Value, new(150, 133, 100),
                     () => Main.LocalPlayer.GetCooldown<AncientHallowMinion>() / (900f), true, activeFunction: player.HasEffect<AncientHallowMinion>);
         }
     }

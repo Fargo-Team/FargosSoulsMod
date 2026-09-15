@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
         private static int turningOnAnimationType;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.BigBounshroomTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = false;

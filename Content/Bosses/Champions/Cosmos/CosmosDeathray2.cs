@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 spinny *= MathF.Sin(MathF.Tau * (i % 4) * Main.GlobalTimeWrappedHourly * 60f / 67);
                 baseDrawPoints[i] += offsets[i] + 0.12f * dif * spinny;
             }
-            FargoSoulsUtil.SetTexture1(FargoAssets.CracksNoise.Value);
+            FargoSoulsUtil.SetTexture1(FargoTexture.Noise.CracksNoise.Asset.Value);
 
             shader.TrySetParameter("laserDirection", Projectile.velocity.SafeNormalize(Vector2.UnitY));
 

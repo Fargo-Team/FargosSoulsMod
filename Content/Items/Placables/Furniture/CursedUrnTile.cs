@@ -1,5 +1,5 @@
 using Fargowiltas.Content.Items.Summons.Abom;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items.Armor;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class CursedUrnTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", "CursedUrnTile");
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.CursedUrnTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.BossBags;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 {
     public class SisypheanFist : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SisypheanFist.KEY;
         private int delay = 0;
         private bool LastMouse = false;
 
@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class SandstoneBoulder : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SandstoneBoulder.KEY;
         private bool launched = false;
         private int bounceCount = 0;
 
@@ -235,7 +235,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class SandstoneShrapnel : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name + "1");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SandstoneShrapnel1.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 22;
@@ -289,11 +289,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Texture2D tex;
             if (Projectile.ai[1] != 0)
             {
-                tex = FargoAssets.GetTexture2D("Content/Items/Weapons/Coffin", GetType().Name + Projectile.ai[1]).Value;
+                tex = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Items/Weapons/Coffin/" + GetType().Name + Projectile.ai[1]).Value;
             }
             else
             {
-                tex = FargoAssets.GetTexture2D("Content/Items/Weapons/Coffin", GetType().Name + 1).Value;
+                tex = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Items/Weapons/Coffin/" + GetType().Name + 1).Value;
             }
             FargoSoulsUtil.DrawTexture(Main.spriteBatch, tex, 0, Projectile, lightColor, true);
             return false;

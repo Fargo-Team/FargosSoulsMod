@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
     [AutoloadEquip(EquipType.Legs)]
     public class BrambleBattlemageLeggings : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/BrambleBattlemage", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.BrambleBattlemage.BrambleBattlemageLeggings.KEY;
 
         public override void SetDefaults()
         {

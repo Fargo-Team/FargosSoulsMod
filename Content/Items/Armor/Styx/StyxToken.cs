@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
 {
     public class StyxToken : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", "StyxMeterToken");
+        public override string Texture => FargoTexture.Content.Items.Armor.Styx.StyxMeterToken.KEY;
 
         public override void SetStaticDefaults()
         {

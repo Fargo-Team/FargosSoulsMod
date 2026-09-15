@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class RustedOxygenTank : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.RustedOxygenTank.KEY;
 
 
         public override void SetDefaults()
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     }
     public class RustedOxygenTankInactive : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.RustedOxygenTankInactive.KEY;
         public override void SetStaticDefaults()
         {
 

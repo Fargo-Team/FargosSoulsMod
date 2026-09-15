@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Terraria.Achievements;
 using Terraria.ModLoader;

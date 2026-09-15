@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class RefractorBlaster : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.RefractorBlaster.KEY;
 
         public override void SetDefaults()
         {
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
     public class RefractorBlasterHoldout : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.RefractorBlasterHoldout.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 16;

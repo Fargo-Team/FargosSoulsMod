@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Core;
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Sky
 
                 filter.TrySetParameter("strength", 0.25f);
                 filter.TrySetParameter("scroll", new Vector2(0.1f * float.Sin(Main.GlobalTimeWrappedHourly * 0.0001f), 0));
-                filter.SetTexture(FargoAssets.TurbulentNoise, 1);
+                filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 1);
                 filter.Activate();
             }
         }
@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.Sky
                 Shader.Parameters.mainColor = MainColor.ToVector4();
 
                 Shader.Parameters.posOffset = GroundInterpolation() - 0.85f;
-                spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
+                spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
 
                 Shader.Apply();
 

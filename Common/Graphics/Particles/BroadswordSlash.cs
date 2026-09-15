@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Color col = Color.MultiplyRGBA(new(Opacity, Opacity, Opacity, Glow ? 0f : Opacity));
             float itemScale = Owner.GetAdjustedItemScale(Owner.HeldItem);
             if (!Glow) col = col.MultiplyRGBA(Lighting.GetColor((Owner.Center / 16).ToPoint()));
-            var asset = FargoAssets.BroadswordSlash;
+            var asset = FargoTexture.Misc.BroadswordSlash.Asset;
             spriteBatch.Draw(
                 asset.Value, Owner.itemLocation - Main.screenPosition, asset.Frame(), col, rot,
                 new Vector2(0 + 40, 128 - 40), 1f * (TextureAssets.Item[Owner.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None, 0f

@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.BossBags;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
     public class CrystallineCongregation : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregation.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class CrystallineCongregationHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", "CrystallineCongregation");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregation.KEY;
 
         public override void SetDefaults()
         {
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class CrystallineCongregationProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregationProj.KEY;
 
         public bool home = true;
 

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
 {
     public class WOFReticle : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/WallOfFlesh", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.WallOfFlesh.WOFReticle.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 110;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Sky;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;

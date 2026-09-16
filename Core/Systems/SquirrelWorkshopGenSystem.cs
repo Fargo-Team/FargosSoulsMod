@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+﻿using FargowiltasSouls.Content.Items.Accessories;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using Microsoft.CodeAnalysis;
 using StructureHelper.API;
 using System;
@@ -420,7 +421,7 @@ namespace FargowiltasSouls.Core.Systems
             rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
 
             int chests = 8;
-            int specialItems = 4;
+            int specialItems = 5;
             var specialIndices = Enumerable.Range(0, chests + 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
             for (int j = 0; j < specialIndices.Count; j++)
             {
@@ -453,6 +454,7 @@ namespace FargowiltasSouls.Core.Systems
                             1 => ItemID.Blowpipe,
                             2 => ItemID.WandofSparking,
                             3 => ItemID.Aglet,
+                            4 => ModContent.ItemType<LivingWoodLure>(),
                             // acorn mallet
                             // sparkthrower
                             // ??

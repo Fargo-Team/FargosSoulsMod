@@ -23,14 +23,6 @@ namespace FargowiltasSouls.Content.Items.Accessories
             player.FargoSouls().LivingWoodLure = true;
         }
 
-        public override void AddRecipes()
-        {
-            Recipe.Create(Type)
-                .AddIngredient<GizmoParts>(2)
-                .AddIngredient<Planks>(15)
-                .AddTile(TileID.Anvils)
-                .Register();
-        }
     }
 }
 

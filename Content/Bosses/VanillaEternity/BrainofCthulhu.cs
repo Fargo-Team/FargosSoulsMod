@@ -417,7 +417,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         if (Timer > teleTime && Timer <= confusionTime)
                         {
-                            float strength = 1f;
+                            float strength = 0.4f;
                             npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, strength, strength);
                         }
                     }
@@ -651,7 +651,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         if (Timer > startTime)
                         {
-                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 1f, 1f);
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 0.4f, 0.4f);
 
                             int brainFreq = 105;
                             if (Timer % brainFreq == 0)

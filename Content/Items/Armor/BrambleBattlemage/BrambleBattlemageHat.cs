@@ -86,13 +86,10 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
                     SoundEngine.PlaySound(SoundID.Grass, player.Center);
                     if (player.whoAmI == Main.myPlayer)
                     {
-                        for (int i = 0; i < 2; i++)
-                        {
-                            Vector2 dir = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.3f);
-                            float damage = 13;
-                            damage *= player.ActualClassDamage(DamageClass.Magic);
-                            Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
-                        }
+                        Vector2 dir = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center);
+                        float damage = 21;
+                        damage *= player.ActualClassDamage(DamageClass.Magic);
+                        Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * 30, ModContent.ProjectileType<BrambleSlash>(), (int)damage, item.knockBack / 2, Main.myPlayer);
                     }
                     player.manaRegenDelay = player.maxRegenDelay;
                     player.FargoSouls().BrambleCooldown += 60; // goes between 60 and -60 to allow overflow

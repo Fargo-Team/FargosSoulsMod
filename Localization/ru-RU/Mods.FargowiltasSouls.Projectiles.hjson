@@ -956,7 +956,7 @@ HazardCircle.DisplayName: Круг опасности
 SlimeBloodsplosion.DisplayName: Слизневзрыв
 ShadowflameSlash.DisplayName: Разрез теневого пламени
 ShadowflameStab.DisplayName: Тычка теневого пламени
-BrambleLeaf.DisplayName: Волшебный лист
+// BrambleSlash.DisplayName: Woodland Slash
 GolemDeathrayBig.DisplayName: Металлический крушитель
 BloodyTeeth.DisplayName: Кровавый зуб
 RuneWizardStaffHeld.DisplayName: Посох рунического пламени

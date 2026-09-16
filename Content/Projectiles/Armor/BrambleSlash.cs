@@ -8,44 +8,45 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Armor
 {
-    public class BrambleLeaf : ModProjectile, IPixelatedPrimitiveRenderer
+    public class BrambleSlash : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.TimberLeafStorm.KEY;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 22;
+            Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
         public override void SetDefaults()
         {
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             AIType = ProjectileID.Bullet;
-            Projectile.width = 12;
-            Projectile.height = 12;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.penetrate = 1;
+            Projectile.penetrate = 3;
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = 20;
             Projectile.ignoreWater = false;
             Projectile.tileCollide = true;
-            Projectile.alpha = 100;
         }
         public override void AI()
         {
+
+            Projectile.Animate(5);
+
             if (Projectile.ai[1] == 0)
             {
                 Projectile.frame = Main.rand.Next(Main.projFrames[Projectile.type]);
                 Projectile.ai[1] = 1;
             }
 
-            Projectile.velocity *= 0.97f;
+            Projectile.velocity *= 0.9f;
 
-            Projectile.rotation = Projectile.velocity.ToRotation();
-            if (++Projectile.frameCounter >= 2)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame = ++Projectile.frame % Main.projFrames[Projectile.type];
-            }
+            if (Projectile.velocity != Vector2.Zero)
+                Projectile.rotation = Projectile.velocity.ToRotation();
+
             if (Main.rand.NextBool(3))
             {
                 Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
@@ -60,6 +61,13 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
                     Projectile.Kill();
             }
         }
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.ai[2] < 20)
+                Projectile.ai[2] = 20;
+            Projectile.velocity *= 0;
+            return false;
+        }
         public override void OnKill(int timeLeft)
         {
             //SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
@@ -70,26 +78,9 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
                 l.velocity += Projectile.velocity * 0.5f;
             }
         }
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public static Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(Color.DarkGreen, Color.Transparent, completionRatio) * 0.3f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
-        }
-
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, lightColor, additiveTrail: true, alsoAdditiveMainSprite: false);
             return false;
         }
     }

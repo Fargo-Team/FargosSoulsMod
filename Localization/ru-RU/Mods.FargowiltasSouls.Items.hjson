@@ -4555,3 +4555,8 @@ LivingWoodLure: {
 		«Белки говорят только „утро“...»
 		'''
 }
+
+AcornHammer: {
+	// DisplayName: Acorn Hammer
+	// Tooltip: ""
+}

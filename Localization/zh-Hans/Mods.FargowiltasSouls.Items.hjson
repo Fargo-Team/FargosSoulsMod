@@ -4670,3 +4670,8 @@ LivingWoodLure: {
 		'Squirrels only say morning...'
 		''' */
 }
+
+AcornHammer: {
+	// DisplayName: Acorn Hammer
+	// Tooltip: ""
+}

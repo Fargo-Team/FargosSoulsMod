@@ -52,15 +52,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             return false;
         }
-
-        public override void AddRecipes()
-        {
-            Recipe.Create(Type)
-                .AddIngredient<GizmoParts>(2)
-                .AddIngredient<Planks>(15)
-                .AddTile(TileID.Anvils)
-                .Register();           
-        }
     }
 
     public class SparkthrowerHoldout : ModProjectile

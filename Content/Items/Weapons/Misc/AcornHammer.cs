@@ -26,11 +26,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 8;
-            Item.value = 10000;
-            Item.rare = ItemRarityID.Green;
+            Item.value = Item.sellPrice(0, 0, 50);
+            Item.rare = ItemRarityID.Blue;
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
-            Item.scale = 1.5f;
+            Item.scale = 1f;
 
             Item.noMelee = true;
             Item.noUseGraphic = true;

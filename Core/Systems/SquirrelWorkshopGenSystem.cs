@@ -483,7 +483,7 @@ namespace FargowiltasSouls.Core.Systems
             var rooms = new List<Rectangle>(Rooms);
             rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
 
-            int chests = 6;
+            int chests = 12;
             int specialItems = 6;
             var specialIndices = Enumerable.Range(0, chests + 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
             for (int j = 0; j < specialIndices.Count; j++)

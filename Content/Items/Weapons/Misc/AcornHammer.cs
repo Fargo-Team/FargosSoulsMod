@@ -92,33 +92,37 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public void OnThrowHit()
         {
             hit = true;
-            Projectile.velocity *= -0.25f;
-            Projectile.velocity.Y -= 4f;
             if (Projectile.timeLeft > 20)
                 Projectile.timeLeft = 20;
             savedRotation *= -0.6f;
 
+            int width = Projectile.width / 2;
+            Projectile.position += Projectile.velocity.SafeNormalize(Vector2.Zero) * width;
+
             Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = (int)(120 * Projectile.scale);
+            Projectile.width = Projectile.height = (int)(100 * Projectile.scale);
             Projectile.Center = Projectile.position;
             if (Main.myPlayer == Projectile.owner)
                 Projectile.Damage();
 
-            HitsLeft = 0;
-
-            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-
             for (int i = 0; i < 12; i++)
             {
-                Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / 12f).RotatedByRandom(MathHelper.PiOver2 / 40f) * 7f * Projectile.scale;
+                Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / 12f).RotatedByRandom(MathHelper.PiOver2 / 40f) * 6f * Projectile.scale;
                 new SmokeCloudParticle(Projectile.Center + vel * 3, vel, Color.SandyBrown * 0.7f, 15, 0.4f, 0.98f).Spawn();
             }
+
+            Projectile.position -= Projectile.velocity.SafeNormalize(Vector2.Zero) * width;
+
+            HitsLeft = 0;
+            Projectile.velocity *= -0.25f;
+            Projectile.velocity.Y -= 4f;
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hitInfo, int damageDone)
         {
             if (thrown && !hit)
             {
-                Projectile.position += Projectile.velocity / 2;
                 OnThrowHit();
                 
             }
@@ -130,7 +134,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             if (thrown && !hit)
             {
-                Projectile.position += Projectile.velocity / 2;
                 OnThrowHit();
             }
             return false;

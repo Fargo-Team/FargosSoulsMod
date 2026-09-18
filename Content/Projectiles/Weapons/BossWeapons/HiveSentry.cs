@@ -1,19 +1,14 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Verlet;
+﻿using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Map;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
@@ -192,7 +187,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             if (timer % 1 == 0 && FargoSoulsUtil.HostCheck)
             {
-                Projectile.NewProjectile(source, pos, Vector2.Zero, ModContent.ProjectileType<HiveVisual>(), 0, 0, projectile.owner);
+                Projectile.NewProjectile(source, pos + Main.rand.NextVector2Circular(range, range) * 0.9f, Main.rand.NextVector2Circular(2, 2), ModContent.ProjectileType<BeeVisual>(), 0, 0, projectile.owner, 40);
             }
 
             foreach (var player in Main.ActivePlayers)
@@ -236,6 +231,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                 }
             }
+        }
+        public override void OnKill(int timeLeft)
+        {
+            Projectile hornet = Main.projectile[(int)FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, HornetLocation, ModContent.ProjectileType<HiveHornet>())];
+            hornet.Kill();
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {

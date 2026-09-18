@@ -16,10 +16,6 @@ float EaseOutQuadratic(float x)
 {
     return 1.0f - pow(1.0f - x, 2.0f);
 }
-float3 AdjustContrast(float3 color, float contrast)
-{
-    return saturate(lerp(float3(0.5, 0.5, 0.5), color, contrast));
-}
 
 float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) : COLOR0
 {

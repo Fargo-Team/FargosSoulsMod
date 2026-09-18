@@ -1003,19 +1003,17 @@ WillForce: {
 		'''
 }
 
-AbominableWand: {
-	DisplayName: 憎恶手杖
-	Tooltip:
+AnabasisCell: {
+	// DisplayName: Anabasis Cell
+	/* Tooltip:
 		'''
-		免疫憎恶毒牙和憎恶驾到减益
-		增加闪烁崇心的擦弹充能效率，红心发射冷却减半
-		增加20%擦弹伤害加成上限
-		暴击时偶尔会召唤幽灵憎恶
-		装备冥河套装时，闪烁崇心擦弹也会增加冥河能量
-		受到致命伤害时，保留1点生命值并避免死亡
-		你再次恢复到满生命值后，免死效果才能再被激活
-		“看起来像是有人遗失的东西”
-		'''
+		Grants immunity to Abominable Fang and Abominable Presence
+		Attack enemies to charge Styx Energy
+		Taking damage consumes some Styx Energy, reducing damage taken by up to 20%
+		You can endure any attack and survive with 1 life
+		Endurance recovers when you reach full life again
+		'Great for powering up massive attacks... and the dead!'
+		''' */
 }
 
 AeolusBoots: {

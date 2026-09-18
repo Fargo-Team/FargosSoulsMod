@@ -65,7 +65,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
             }
         }
-
         public override void OnSpawn(IEntitySource source)
         {
             Vector2 offset = new Vector2(-4, 55);

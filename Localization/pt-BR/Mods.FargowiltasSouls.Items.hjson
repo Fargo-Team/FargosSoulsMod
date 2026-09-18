@@ -996,18 +996,17 @@ WillForce: {
 		'''
 }
 
-AbominableWand: {
-	DisplayName: Varinha Abominável
-	Tooltip:
+AnabasisCell: {
+	// DisplayName: Anabasis Cell
+	/* Tooltip:
 		'''
-		Oferece imunidade a Presa Abominável e Presença Abominável
-		Maior dano ganhado pela aproximação de ataques da Adoração Cintilante e reduz o tempo de recarga dos corações pela metade
-		Abominationn Espectral se manifesta periodicamente para apoiar os seus acertos críticos
-		Com a Armadura Styx, carrega energia quando a aproximação de ataques está cheia
-		Você pode resistir a qualquer ataque e sobreviver com 1 de vida
-		A resistência é recuperada quando você alcança a vida máxima novamente
-		'Parece que está faltando algo'
-		'''
+		Grants immunity to Abominable Fang and Abominable Presence
+		Attack enemies to charge Styx Energy
+		Taking damage consumes some Styx Energy, reducing damage taken by up to 20%
+		You can endure any attack and survive with 1 life
+		Endurance recovers when you reach full life again
+		'Great for powering up massive attacks... and the dead!'
+		''' */
 }
 
 AeolusBoots: {

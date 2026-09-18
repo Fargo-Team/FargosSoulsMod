@@ -1,6 +1,5 @@
 using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 {
     public class HiveField : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Noise", "SmokyNoise");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
         public ref float Fade => ref Projectile.ai[0];
         public ref float AlphaFade => ref Projectile.ai[1];
         public override void SetDefaults()
@@ -30,11 +29,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         public override bool? CanDamage() => false;
         public override void AI()
         {
-            float distance = Vector2.Distance(Main.player[Projectile.owner].Center, Projectile.Center);
-            if (distance > 4000)
-            {
-                Projectile.Kill();
-            }
             if (Fade > 0)
                 Fade -= 1f;
 
@@ -52,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
             float radius = 200;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.SmokyNoise;
+            var diagonalNoise = FargoTexture.Noise.SmokyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
 

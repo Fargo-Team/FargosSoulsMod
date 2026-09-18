@@ -8,9 +8,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
-    public class AbominableWand : SoulsItem, IFloatingLootItem
+    [LegacyName("AbominableWand")]
+    public class AnabasisCell : SoulsItem, IFloatingLootItem
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.AbominableWand.KEY;
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.AnabasisCell.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

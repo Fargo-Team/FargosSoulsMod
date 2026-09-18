@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             .AddIngredient<AbomEnergy>(30)
             .AddIngredient<DeviatingEnergy>(30)
             .AddIngredient<BrokenHilt>()
-            .AddIngredient<AbominableWand>()
+            .AddIngredient<AnabasisCell>()
 
             .AddTile<CrucibleCosmosSheet>()
 

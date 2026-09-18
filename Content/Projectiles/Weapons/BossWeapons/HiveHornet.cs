@@ -50,16 +50,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void AI()
         {
-            Player player = Main.player[Projectile.owner];
-
-            Projectile hive = Main.projectile[FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, MathHelper.Clamp(HiveLocation, 0, Main.maxProjectiles - 1), ModContent.ProjectileType<HiveSentry>())];
+            Projectile hive = Main.projectile[FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, HiveLocation, ModContent.ProjectileType<HiveSentry>())];
             if (!hive.active)
+            {
+                hive.Kill();
                 Projectile.Kill();
+            }
 
             Projectile.Animate(2);
             float distance = Vector2.Distance(Main.player[Projectile.owner].Center, Projectile.Center);
             if (distance > 4000)
             {
+                hive.Kill();
                 Projectile.Kill();
             }
         }

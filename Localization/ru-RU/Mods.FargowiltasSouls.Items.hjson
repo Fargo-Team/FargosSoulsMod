@@ -972,7 +972,7 @@ WillForce: {
 		'''
 }
 
-AbominableWand: {
+AnabasisCell: {
 	DisplayName: Батарея возвышения
 	Tooltip:
 		'''
@@ -4557,6 +4557,6 @@ LivingWoodLure: {
 }
 
 AcornHammer: {
-	// DisplayName: Acorn Hammer
+	DisplayName: Желудёвый молот
 	// Tooltip: ""
 }

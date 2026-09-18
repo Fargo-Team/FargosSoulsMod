@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Rarities;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Materials
 {
     public class EternalEnergy : SoulsItem, IFloatingLootItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.EternalEnergy.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));

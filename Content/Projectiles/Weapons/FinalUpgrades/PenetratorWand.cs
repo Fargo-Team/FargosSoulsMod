@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PenetratorWand : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/FinalUpgrades", "Penetrator");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
 
         private int syncTimer;
         private Vector2 mousePos;

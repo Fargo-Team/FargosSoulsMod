@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using Luminance.Core.Graphics;
@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
         public ref float maxTime => ref Projectile.localAI[2];
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public override void SetStaticDefaults() => ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 10000;
 
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             float arcWidth = Timer > 60 ? 0.3f : Timer / 200f;
 
             var blackTile = TextureAssets.MagicPixel;
-            var noise = FargoAssets.SmokyNoise;
+            var noise = FargoTexture.Noise.SmokyNoise.Asset;
             if (!blackTile.IsLoaded || !noise.IsLoaded)
             {
                 return false;

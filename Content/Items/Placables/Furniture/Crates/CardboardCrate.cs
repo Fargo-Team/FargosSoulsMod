@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
+using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Crates;
 
 public class CardboardCrate : SoulsItem
 {
-    public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Crates", Name);
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Crates.CardboardCrate.KEY;
     public override void SetStaticDefaults()
     {
         Item.ResearchUnlockCount = 5;
@@ -38,7 +39,7 @@ public class CardboardCrate : SoulsItem
 
 public class CardboardCrateTile : ModTile
 {
-    public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Crates", Name);
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Crates.CardboardCrateTile.KEY;
     public override void SetStaticDefaults()
     {
         Main.tileSolidTop[Type] = true;
@@ -58,7 +59,7 @@ public class CardboardCrateTile : ModTile
 
 public class HeavyDutyCardboardCrate : SoulsItem
 {
-    public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Crates", Name);
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Crates.HeavyDutyCardboardCrate.KEY;
     public override void SetStaticDefaults()
     {
         Item.ResearchUnlockCount = 5;
@@ -83,7 +84,7 @@ public class HeavyDutyCardboardCrate : SoulsItem
 
 public class HeavyDutyCardboardCrateTile : ModTile
 {
-    public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Crates", Name);
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Crates.HeavyDutyCardboardCrateTile.KEY;
     public override void SetStaticDefaults()
     {
         Main.tileSolidTop[Type] = true;

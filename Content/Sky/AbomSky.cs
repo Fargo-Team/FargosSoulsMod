@@ -1,5 +1,6 @@
 using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -39,7 +40,7 @@ namespace FargowiltasSouls.Content.Sky
                 }
             }
         }
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.AbomRitualBackgroundShader.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Auras.AbomRitualBackgroundShader.Parameters> AbomRitualBackgroundShader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (maxDepth >= 0 && minDepth < 0)
@@ -62,19 +63,19 @@ namespace FargowiltasSouls.Content.Sky
                     if (!blackTile.IsLoaded)
                         return;
 
-                    Shader ??= Core.AssetReferences.Assets.Effects.Shaders.AbomRitualBackgroundShader.CreateAutoloadPass();
+                    AbomRitualBackgroundShader ??= ShaderEffect.Auras.AbomRitualBackgroundShader.CreateAutoloadPass();
 
-                    Shader.Parameters.radius = radius * scale;
-                    Shader.Parameters.anchorPoint = auraPos;
-                    Shader.Parameters.screenPosition = Main.screenPosition;
-                    Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-                    Shader.Parameters.playerPosition = target.Center;
-                    Shader.Parameters.maxOpacity = intensity;
+                    AbomRitualBackgroundShader.Parameters.radius = radius * scale;
+                    AbomRitualBackgroundShader.Parameters.anchorPoint = auraPos;
+                    AbomRitualBackgroundShader.Parameters.screenPosition = Main.screenPosition;
+                    AbomRitualBackgroundShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                    AbomRitualBackgroundShader.Parameters.playerPosition = target.Center;
+                    AbomRitualBackgroundShader.Parameters.maxOpacity = intensity;
 
                     spriteBatch.End();
-                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, AbomRitualBackgroundShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
 
-                    Shader.Apply();
+                    AbomRitualBackgroundShader.Apply();
 
                     Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
                     spriteBatch.Draw(blackTile.Value, rekt, default);

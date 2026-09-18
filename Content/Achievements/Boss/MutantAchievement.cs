@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using System.Collections.Generic;
 using Terraria.Achievements;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class MutantAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
 
         public override int Index => 10;
 

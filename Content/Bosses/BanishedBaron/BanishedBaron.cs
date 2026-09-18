@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
     [AutoloadBossHead]
     public partial class BanishedBaron : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/BanishedBaron", "BanishedBaron");
+        public override string Texture => FargoTexture.Content.Bosses.BanishedBaron.BanishedBaron_Bosses.KEY;
         Player player => Main.player[NPC.target];
 
         #region Variables
@@ -136,18 +136,18 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (!Main.dedServ)
             {
-                BaronHead = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead", AssetRequestMode.AsyncLoad);
-                BaronHead_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead_glow", AssetRequestMode.AsyncLoad);
-                BaronHead_Glow2 = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead_glow2", AssetRequestMode.AsyncLoad);
-                BaronEngine = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronEngines", AssetRequestMode.AsyncLoad);
-                BaronEngine_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronEngines_glow", AssetRequestMode.AsyncLoad);
-                BaronThruster = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters", AssetRequestMode.AsyncLoad);
-                BaronThruster_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters_glow", AssetRequestMode.AsyncLoad);
-                Willbur = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWillbur", AssetRequestMode.AsyncLoad);
-                BaronWings = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings", AssetRequestMode.AsyncLoad);
-                BaronWings_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings_glow", AssetRequestMode.AsyncLoad);
-                BaronWingsBack = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWingsBack", AssetRequestMode.AsyncLoad);
-                BaronWingsBack_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWingsBack_glow", AssetRequestMode.AsyncLoad);
+                BaronHead = FargoTexture.Content.Bosses.BanishedBaron.BaronHead.Asset;
+                BaronHead_Glow = FargoTexture.Content.Bosses.BanishedBaron.BaronHead_glow.Asset;
+                BaronHead_Glow2 = FargoTexture.Content.Bosses.BanishedBaron.BaronHead_glow2.Asset;
+                BaronEngine = FargoTexture.Content.Bosses.BanishedBaron.BaronEngines.Asset;
+                BaronEngine_Glow = FargoTexture.Content.Bosses.BanishedBaron.BaronEngines_glow.Asset;
+                BaronThruster = FargoTexture.Content.Bosses.BanishedBaron.BaronThrusters.Asset;
+                BaronThruster_Glow = FargoTexture.Content.Bosses.BanishedBaron.BaronThrusters_glow.Asset;
+                Willbur = FargoTexture.Content.Bosses.BanishedBaron.BaronWillbur.Asset;
+                BaronWings = FargoTexture.Content.Bosses.BanishedBaron.BaronWings.Asset;
+                BaronWings_Glow = FargoTexture.Content.Bosses.BanishedBaron.BaronWings_glow.Asset;
+                BaronWingsBack = FargoTexture.Content.Bosses.BanishedBaron.BaronWingsBack.Asset;
+                BaronWingsBack_Glow = FargoTexture.Content.Bosses.BanishedBaron.BaronWingsBack_glow.Asset;
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

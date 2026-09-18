@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         public Action<string> SetText;
 
-        public static string BaseTexturePath => "UI/Toggler";
+        public static string BaseTexturePath => "FargowiltasSouls/Assets/Textures/UI/Toggler";
 
         public virtual string Texture => "Extra_Attack_Toggle";
 
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         private WrapperShaderData<ShaderEffect.UI.UIGlowShader.Parameters> UIGlowShader;
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            string path = FargoAssets.GetAssetString(BaseTexturePath, Texture);
+            string path = BaseTexturePath + "/" + Texture;
 
             Asset<Texture2D> text = ModContent.Request<Texture2D>(path, AssetRequestMode.ImmediateLoad);
 

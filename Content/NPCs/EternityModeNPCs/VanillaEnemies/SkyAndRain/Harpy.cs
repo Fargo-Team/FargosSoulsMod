@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -231,7 +231,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
 
             if (perched)
             {
-                t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched");
+                t = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Space.Harpy_Perched.Asset;
                 npc.frame.Y = 0;
                 npc.spriteDirection = npc.direction;
             }

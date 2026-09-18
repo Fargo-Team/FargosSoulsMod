@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
+ 
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -89,33 +90,36 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
         }
 
+        private static WrapperShaderData<ShaderEffect.Projectiles.TrawlerFogShader.Parameters> TrawlerFogShader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
             float radius = Projectile.width / 2;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.SmokyNoise;
+            var diagonalNoise = FargoTexture.Noise.SmokyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
             if (FromDimensionSoul == 1)
                 maxOpacity /= 2;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.TrawlerFogShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            TrawlerFogShader ??= ShaderEffect.Projectiles.TrawlerFogShader.CreateAutoloadPass();
+            TrawlerFogShader.Parameters.colorMult = 7.35f;
+            TrawlerFogShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            TrawlerFogShader.Parameters.radius = radius;
+            TrawlerFogShader.Parameters.anchorPoint = auraPos;
+            TrawlerFogShader.Parameters.screenPosition = Main.screenPosition;
+            TrawlerFogShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            TrawlerFogShader.Parameters.playerPosition = target.Center;
+            TrawlerFogShader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, TrawlerFogShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            TrawlerFogShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

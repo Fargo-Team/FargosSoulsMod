@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class DeerSinewBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.DeerSinewBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 {
     public class BaronMonolith : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.BaronMonolith.KEY;
 
         public override void SetDefaults()
         {
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 
     public class BaronMonolithTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Monoliths", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Monoliths.BaronMonolithTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

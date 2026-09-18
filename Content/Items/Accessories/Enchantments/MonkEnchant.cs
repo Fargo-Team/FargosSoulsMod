@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -123,11 +122,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.whoAmI == Main.myPlayer)
             {
-                Texture2D sprite = FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MonkEnchant").Value;
+                Texture2D sprite = FargoTexture.Content.Items.Accessories.Enchantments.MonkEnchant.Asset.Value;
                 Color color = new(146, 5, 32);
                 if (modPlayer.ShinobiEnchantActive)
                 {
-                    sprite = FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShinobiEnchant").Value;
+                    sprite = FargoTexture.Content.Items.Accessories.Enchantments.ShinobiEnchant.Asset.Value;
                     color = new(147, 91, 24);
                 }
                 CooldownBarManager.Activate("MonkDash", sprite, color, () => modPlayer.DashCD / 100f, activeFunction: () => player.HasEffect<MonkDashEffect>());

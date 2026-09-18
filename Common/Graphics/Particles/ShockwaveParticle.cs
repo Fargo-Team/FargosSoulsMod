@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
             filter.TrySetParameter("strength", 1);
             filter.SetTexture(RenderTarget, 1);
-            filter.SetTexture(FargoAssets.TurbulentNoise, 2);
+            filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 2);
             filter.Activate();
 
             //var spriteBatch = Main.spriteBatch;

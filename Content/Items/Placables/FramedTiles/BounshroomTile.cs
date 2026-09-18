@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Microsoft.Xna.Framework;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
     [LegacyName("BouncyMushroomTile")]
     public class BounshroomTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.FramedTiles.BounshroomTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = true;

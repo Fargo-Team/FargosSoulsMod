@@ -1,6 +1,6 @@
 ﻿
 
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 {
     public class WillDeathraySmall : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public WillDeathraySmall() : base(60, drawDistance: 3600) { }
         public override bool? CanDamage()
         {

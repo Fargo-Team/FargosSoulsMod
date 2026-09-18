@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             //flying anim
             Vector2 pos = npc.Center - Main.screenPosition;
             string type = npc.type == NPCID.LacBeetle ? "lac" : npc.type == NPCID.CyanBeetle ? "cyan" : "cochineal";
-            Texture2D t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", type + "_beetle", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D t = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern/" + type + "_beetle", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int frameHeight = t.Height / 3;
             int frame = frameHeight * Frame;
             Rectangle rectangle = new(0, frame, t.Width, frameHeight);

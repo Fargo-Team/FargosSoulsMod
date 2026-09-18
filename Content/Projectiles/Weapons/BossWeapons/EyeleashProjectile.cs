@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class EyeleashProjectile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.EyeleashProjectile.KEY;
         public int EyeTimer = 0;
         public int RotationTimer = 0;
         public override void SetStaticDefaults()

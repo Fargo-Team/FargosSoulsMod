@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using System;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class PhantasmalSphereDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayML");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayML.KEY;
         public PhantasmalSphereDeathray() : base(30) { }
         public override bool? CanDamage()
         {

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Terraria;
 using Terraria.ModLoader;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class TwinsInstallBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", Name);
+        public override string Texture => FargoTexture.Content.Buffs.TwinsInstallBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

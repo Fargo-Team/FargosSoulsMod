@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class CobaltExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CobaltExplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

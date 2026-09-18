@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
 {
     public class BrainBomb : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/BrainOfCthulhu", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu.BrainBomb.KEY;
         public static Asset<Texture2D> glowMask;
         public static int ExplosionRadius => 180;
         public static int ExplosionTime => 80;
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
         {
             Main.projFrames[Type] = 3; // vertically
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/BrainOfCthulhu", Name + "_glow", AssetRequestMode.ImmediateLoad);
+                glowMask = FargoTexture.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu.BrainBomb_glow.Asset;
         }
         public override void SetDefaults()
         {
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                 ringScale = 1;
 
             float bloomOpacity = 0.3f;
-            Texture2D bloomTexture = FargoAssets.BloomParticleTexture.Value;
+            Texture2D bloomTexture = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
             float bloomScale = ExplosionRadius * ringScale * 0.05f;
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.DarkGoldenrod with { A = 0 } * bloomOpacity, Projectile.rotation, bloomTexture.Size() * 0.5f, bloomScale, SpriteEffects.None, 0f);
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Gold with { A = 0 } * 0.4f * bloomOpacity, Projectile.rotation, bloomTexture.Size() * 0.5f, bloomScale * 0.66f, SpriteEffects.None, 0f);

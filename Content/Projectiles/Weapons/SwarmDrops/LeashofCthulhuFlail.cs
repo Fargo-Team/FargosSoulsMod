@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public bool HasHitEnemy = false;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public int EyeTimer = 0;
         public int WaitTimer = 0;

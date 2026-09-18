@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 
 
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
     public class MutantDeathray3 : BaseDeathray
     {
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathray.KEY;
         public MutantDeathray3() : base(270, grazeCD: 30) { }
         public override void SetDefaults()
         {

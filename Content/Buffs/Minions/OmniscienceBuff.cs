@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class OmniscienceBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Minions.OmniscienceBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

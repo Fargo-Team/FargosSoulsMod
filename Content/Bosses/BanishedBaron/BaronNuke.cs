@@ -1,11 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -262,9 +263,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             //draw glow ring
             float modifier = (float)RingFlash / RingFlashDuration;
             Color RingColor = Color.DeepPink;
-            Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Value;
-            float RingScale = Projectile.scale * ExplosionDiameter / ringTexture.Height;
-            Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
+            Asset<Texture2D> ringTexture = FargoTexture.Content.Projectiles.GlowRingHollow.Asset;
+            float RingScale = Projectile.scale * ExplosionDiameter / ringTexture.Value.Height;
+            Rectangle ringrect = new(0, 0, ringTexture.Value.Width, ringTexture.Value.Height);
             Vector2 ringorigin = ringrect.Size() / 2f;
             RingColor *= modifier;
             if (!Main.gamePaused)
@@ -272,13 +273,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (ringScale >= 1)
                 ringScale = 1;
 
-            Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, MathHelper.Lerp(0, RingScale, ringScale), SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(ringTexture.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, MathHelper.Lerp(0, RingScale, ringScale), SpriteEffects.None, 0);
 
             if (!Main.gamePaused)
                 hazardVisualRotation += 0.22f * modifier;
-            Texture2D hazardCircle = FargoAssets.GetTexture2D("Content/Projectiles", "HazardCircle").Value;
-            float hazardScale = Projectile.scale * ExplosionDiameter / hazardCircle.Height;
-            Main.EntitySpriteDraw(hazardCircle, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);
+            Asset<Texture2D> hazardCircle = FargoTexture.Content.Projectiles.HazardCircle.Asset;
+            float hazardScale = Projectile.scale * ExplosionDiameter / hazardCircle.Value.Height;
+            Main.EntitySpriteDraw(hazardCircle.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);
 
             //draw projectile
             Texture2D texture2D13 = Rocket ? ModContent.Request<Texture2D>(Texture + "Rocket", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value : Terraria.GameContent.TextureAssets.Projectile[Type].Value;

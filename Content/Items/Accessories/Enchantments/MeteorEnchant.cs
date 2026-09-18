@@ -1,6 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -110,7 +109,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.SetCooldown<MeteorEffect>(Cooldown);
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MeteorEnchant").Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f),
+                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.MeteorEnchant.Asset.Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f),
                     () => 1f - Main.LocalPlayer.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>());
 
             Vector2 pos = new(player.Center.X + Main.rand.NextFloat(-1000, 1000), player.Center.Y - 1000);

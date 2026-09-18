@@ -1,6 +1,6 @@
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.UI.Elements;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
     public class Lightslinger : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.Lightslinger.KEY;
         const int ReqShots = 40;
         int ShotType = ModContent.ProjectileType<LightslingerShot>();
 
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         {
             FargoSoulsPlayer soulsPlayer = player.FargoSouls();
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("LightslingerCharge", FargoAssets.GetTexture2D("Content/Items/Weapons/Lifelight", "LightslingerBombCooldown", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value, Color.Pink,
+                CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Items.Weapons.Lifelight.LightslingerBombCooldown.Asset.Value, Color.Pink,
                     () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
             if (player.altFunctionUse == 2)
                 soulsPlayer.LightslingerHitShots = 0;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class LightslingerShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
@@ -244,7 +244,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class LightslingerBomb : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "PixieNuke");
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieNuke.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;

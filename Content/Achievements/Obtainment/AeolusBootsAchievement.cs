@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Terraria.Achievements;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class AeolusBootsAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
 
         public override int Index => 3;
 

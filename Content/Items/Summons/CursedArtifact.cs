@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 
     public class CursedArtifact : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.CursedArtifact.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 16));

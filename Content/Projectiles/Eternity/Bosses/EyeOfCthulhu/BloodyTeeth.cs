@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
     public class BloodyTeeth : ModProjectile
     {
         public ref float randomize => ref Projectile.ai[0];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu.BloodyTeeth.KEY;
 
         public bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
         public override void SetStaticDefaults()
@@ -89,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 randomize += Main.rand.Next(0, 3); // 0 1 2
                 Projectile.netUpdate = true;
             }
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodyTeeth").Value;
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
             var drawPos = Projectile.GetDrawPosition();
             int sizeX = texture.Width / 3;
             int sizeY = texture.Height / 2;

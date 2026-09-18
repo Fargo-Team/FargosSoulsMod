@@ -928,7 +928,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool SafePreAI(NPC npc)
         {
-            //FargoSoulsUtil.PrintAI(npc);
             NPC head = null;
             int headID = (int)npc.ai[1];
             for (int i = 0; i < 200; i++)
@@ -949,16 +948,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (head != null && head.Alive())
             {
                 npc.timeLeft = 60 * 60;
-                /*
-                if (headEternity.Coiling && head.HasPlayerTarget)
-                {
-                    Player player = Main.player[head.target];
-                    if (player.Distance(npc.Center) < EaterofWorldsHead.CoilRadius)
-                    {
-                        npc.Center = Vector2.Lerp(npc.Center, headEternity.CoilCenter + headEternity.CoilCenter.DirectionTo(npc.Center) * EaterofWorldsHead.CoilRadius, 0.75f);
-                    }
-                }
-                */
             }
             return base.SafePreAI(npc);
         }
@@ -1008,13 +997,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
-            /*
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoSoulsUtil.HostCheck)
-            {
-                for (int i = 0; i < 8; i++)
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.UnitY.RotatedBy(2 * Math.PI / 8 * i) * 2f, ProjectileID.CorruptSpray, 0, 0f, Main.myPlayer, 8f);
-            }
-            */
         }
     }
 }

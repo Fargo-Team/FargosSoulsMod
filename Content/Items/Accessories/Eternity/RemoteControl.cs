@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs;
@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [LegacyName("GroundStick")]
     public class RemoteControl : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.RemoteControl.KEY;
         public override bool Eternity => true;
 
         public override List<AccessoryEffect> ActiveSkillTooltips =>
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 Projectile.NewProjectile(GetSource_EffectItem(player), pos, Vector2.Zero, ModContent.ProjectileType<RemoteScanTelegraph>(), BaseDamage(player), 0f, Main.myPlayer, 0, angle, 1000);
             }
             player.SetCooldown<RemoteLightningEffect>(720);
-            CooldownBarManager.Activate("RemoteCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "RemoteControl").Value, Color.Lerp(Color.Gray, Color.DarkOliveGreen, 0.25f), () => Main.LocalPlayer.GetCooldown<RemoteLightningEffect>() / 720f, activeFunction: null);
+            CooldownBarManager.Activate("RemoteCD", FargoTexture.Content.Items.Accessories.Eternity.RemoteControl.Asset.Value, Color.Lerp(Color.Gray, Color.DarkOliveGreen, 0.25f), () => Main.LocalPlayer.GetCooldown<RemoteLightningEffect>() / 720f, activeFunction: null);
         }
     }
 }

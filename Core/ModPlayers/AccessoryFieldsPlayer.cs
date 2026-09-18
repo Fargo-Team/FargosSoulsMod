@@ -415,6 +415,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int WeaponUseTimer;
 
         public int WoodlandCharmMode;
+
+        public bool LivingWoodLure;
         #endregion
 
     }

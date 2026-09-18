@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class OrdinaryCarrot : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
+        public override string Texture => FargoTexture.Content.Items.Consumables.OrdinaryCarrot.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

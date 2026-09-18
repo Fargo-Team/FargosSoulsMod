@@ -1,7 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -13,12 +12,12 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop
 {
 
     public class SquirrelMageStaff : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/SquirrelWorkshop", Name);
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop.SquirrelMageStaff.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 7;

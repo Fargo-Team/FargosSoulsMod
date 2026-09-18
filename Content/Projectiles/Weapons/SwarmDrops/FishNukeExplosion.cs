@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class FishNukeExplosion : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public int vfxinterpolant;
 
@@ -58,8 +58,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D flare2 = FargoAssets.Smoke.Value;
-            Texture2D flare = FargoAssets.Scorch.Value;
+            Texture2D flare2 = FargoTexture.AdditiveTextures.Smoke.Asset.Value;
+            Texture2D flare = FargoTexture.AdditiveTextures.Scorch.Asset.Value;
 
             float smokesize = MathHelper.SmoothStep(0, 1f, vfxinterpolant * 0.07f) * Projectile.scale;
 

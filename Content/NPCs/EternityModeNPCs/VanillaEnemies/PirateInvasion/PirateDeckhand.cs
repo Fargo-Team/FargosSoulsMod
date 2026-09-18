@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates;
 using FargowiltasSouls.Core.Globals;
@@ -72,8 +72,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> walk = TextureAssets.Npc[npc.type];
-            Asset<Texture2D> barrelWalk = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Deckhand_BarrelWalk");
-            Asset<Texture2D> barrelEquip = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Deckhand_BarrelEquip");
+            Asset<Texture2D> barrelWalk = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Deckhand_BarrelWalk.Asset;
+            Asset<Texture2D> barrelEquip = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Deckhand_BarrelEquip.Asset;
             if (npc.IsABestiaryIconDummy) return true;
             if (State == 0)
             {

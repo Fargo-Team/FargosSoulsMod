@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 {
     public class TargetingReticle : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 110;

@@ -1,15 +1,9 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+﻿using System.Collections.Generic;
+using System.IO;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -20,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class GoldCannonball : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", "GoldCannonball");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.GoldCannonball.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 26;
@@ -68,8 +62,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 Projectile.netUpdate = true;
                 for (int i = 0; i < 10; i++)
                 {
-                    Vector2 vel = -Projectile.velocity.RotatedByRandom(MathHelper.ToRadians(25)) * Main.rand.NextFloat(0.1f, 0.4f);
-                    Dust.NewDustDirect(Projectile.Center, 1, 1, DustID.GoldCoin).velocity = vel;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Enchanted_Gold, Scale: 1.6f);
+                    d.noGravity = true;
+                    d.velocity -= Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(2f, 8f);
                 }
                 for (int i = 0; i < 4; i++)
                 {
@@ -111,8 +106,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 for (int i = 0; i < 10; i++)
                 {
-                    Vector2 vel = -oldVelocity.RotatedByRandom(MathHelper.ToRadians(25)) * Main.rand.NextFloat(0.1f, 0.4f);
-                    Dust.NewDustDirect(Projectile.Center, 1, 1, DustID.GoldCoin).velocity = vel;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Enchanted_Gold, Scale: 1.6f);
+                    d.noGravity = true;
+                    d.velocity -= Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(2f, 8f);
                 }
                 Projectile.ResetLocalNPCHitImmunity();
                 return false;
@@ -126,12 +122,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             {
                 Projectile.rotation += MathHelper.ToRadians(10);
             }
-            if (Projectile.timeLeft == 199) SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft - 1)
+            {
+                SoundEngine.PlaySound(SoundID.Item88 with { Pitch = 0.5f, Volume = 0.8f }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.7f }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.CoinPickup with { Pitch = -1f }, Projectile.Center);
+            }
             if (Projectile.timeLeft < 180 && Projectile.velocity.Y < 16 && Projectile.ai[0] == 0)
             {
-
                 Projectile.velocity.Y += 0.3f;
-
             }
             if (Projectile.ai[0] > 0)
             {
@@ -139,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     Projectile.damage = 0;
                     if (Projectile.ai[0] == 2)
-                        Projectile.velocity = new Microsoft.Xna.Framework.Vector2(Projectile.velocity.X < 0 ? 5 : -5, -7);
+                        Projectile.velocity = new Vector2(Projectile.velocity.X < 0 ? 5 : -5, -7);
                 }
                 if (Projectile.timeLeft < 12 && Projectile.ai[0] == 2)
                 {
@@ -148,10 +147,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 if (Projectile.timeLeft == 14)
                 {
-                    Projectile.velocity = new Microsoft.Xna.Framework.Vector2(Projectile.velocity.X < 0 ? -0.01f : 0, 0);
+                    Projectile.velocity = new Vector2(Projectile.velocity.X < 0 ? -0.01f : 0, 0);
                     Projectile.penetrate = -1;
                     Projectile.hide = true;
-                    SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item52 with { Pitch = 0.5f }, Projectile.Center);
                     Projectile.Resize(100, 100);
                     for (int i = 0; i < Projectile.oldPos.Length; i++)
                     {

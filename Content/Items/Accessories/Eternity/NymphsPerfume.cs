@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Rarities;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class NymphsPerfume : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.NymphsPerfume.KEY;
         public override bool Eternity => true;
 
         public override void SetDefaults()

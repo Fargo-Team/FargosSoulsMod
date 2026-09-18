@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class DiffractorBlasterHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.DiffractorBlasterHeld.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -212,7 +212,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void PostDraw(Color lightColor)
         {
-            Texture2D texture2D = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "DiffractorBlasterHeld_glow").Value;
+            Texture2D texture2D = FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.DiffractorBlasterHeld_glow.Asset.Value;
             int height = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type];
             int width = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Width;
             int frame = height * Projectile.frame;

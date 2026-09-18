@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("TurtleHP", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "TurtleEnchant").Value, Color.SandyBrown, () => Main.LocalPlayer.FargoSouls().TurtleShellHP / TurtleShellMaxHP, activeFunction: () => player.HasEffect<TurtleEffect>());
+                CooldownBarManager.Activate("TurtleHP", FargoTexture.Content.Items.Accessories.Enchantments.TurtleEnchant.Asset.Value, Color.SandyBrown, () => Main.LocalPlayer.FargoSouls().TurtleShellHP / TurtleShellMaxHP, activeFunction: () => player.HasEffect<TurtleEffect>());
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool broken = player.FargoSouls().TurtleShellBroken;
             //Main.NewText($"shell HP: {modPlayer.TurtleShellHP}, counter: {player.GetCooldown<TurtleEffect>()}");

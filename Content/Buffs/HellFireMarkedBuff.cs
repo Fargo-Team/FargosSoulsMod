@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ModLoader;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class HellFireMarkedBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "PlaceholderDebuff");
+        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

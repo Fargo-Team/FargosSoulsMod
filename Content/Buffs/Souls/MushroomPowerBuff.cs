@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class MushroomPowerBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.MushroomPowerBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

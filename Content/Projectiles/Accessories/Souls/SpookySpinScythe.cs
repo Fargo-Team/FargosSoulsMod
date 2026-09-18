@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -15,11 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class SpookySpinScythe : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
-        public override void SetStaticDefaults()
-        {
-            //ProjectileID.Sets.MinionShot[Projectile.type] = true;
-        }
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.SpookySpinScythe.KEY;
         public static int Diameter => 100;
         public static int MaxScale(Player player) => player.ForceEffect<SpookyEffect>() && player.HasEffectEnchant<SpookyEffect>() ? 6 : 5;
         public override void SetDefaults()

@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class PrismaRegaliaProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.PrismaRegaliaProj.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     chargeLevel++;
 
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("PrismaRegaliaCharge", FargoAssets.GetTexture2D("Content/Items/Weapons/BossDrops", "PrismaRegalia").Value, Color.DeepPink,
+                    CooldownBarManager.Activate("PrismaRegaliaCharge", FargoTexture.Content.Items.Weapons.BossDrops.PrismaRegalia.Asset.Value, Color.DeepPink,
                         () => Projectile.ai[2] / maxCharge, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<PrismaRegalia>());
                 if (chargeLevel == (int)maxCharge - 1 && player.whoAmI == Main.myPlayer)
                 {

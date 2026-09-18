@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class LithosphericCluster : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericCluster.KEY;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<DreadShellEffect>()];
         public override bool Eternity => true;
@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class LithosphericClusterInactive : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericClusterInactive.KEY;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<DreadShellEffect>()];
         public override bool Eternity => true;

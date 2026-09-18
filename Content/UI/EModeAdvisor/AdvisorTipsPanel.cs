@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             base.Update(gameTime);
         }
 
-        private static Asset<Texture2D> PanelTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorTipsPanel"));
+        private static Asset<Texture2D> PanelTexture = FargoTexture.UI.Advisor.AdvisorTipsPanel.Asset;
         private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         private class AdvisorGem : UIElement
         {
-            private static Asset<Texture2D> gemTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorGems"));
+            private static Asset<Texture2D> gemTexture = FargoTexture.UI.Advisor.AdvisorGems.Asset;
 
             int type;
             int pos;

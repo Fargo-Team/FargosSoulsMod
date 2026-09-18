@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Core;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
     public class DD2CrystalAura : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public override void SetDefaults()
         {
@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             float radius = Projectile.width;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.HarshNoise;
+            var diagonalNoise = FargoTexture.Noise.HarshNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity;

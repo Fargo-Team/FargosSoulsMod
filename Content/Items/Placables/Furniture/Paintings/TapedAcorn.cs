@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
     public class TapedAcorn : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.TapedAcorn.KEY;
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<TapedAcornTile>());
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 
     public class TapedAcornTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.TapedAcornTile.KEY;
 
         public override void SetStaticDefaults()
         {

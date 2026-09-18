@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     [LegacyName("MechanicalLeashOfCthulhu")]
     public class LeashofCthulhu : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.LeashofCthulhu.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;

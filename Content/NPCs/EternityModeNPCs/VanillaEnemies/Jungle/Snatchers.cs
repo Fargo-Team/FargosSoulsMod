@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
@@ -706,7 +706,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
             Asset<Texture2D> vine = npc.type == NPCID.AngryTrapper ? TextureAssets.Chain14 : npc.type == NPCID.Snatcher ? TextureAssets.Chain5 : TextureAssets.Chain4;
-            Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Jungle", "Snatchers");
+            Asset<Texture2D> t = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle.Snatchers.Asset;
             Rectangle JawLeft = new();
             Vector2 OriginLeft = new();
             Rectangle JawRight = new();

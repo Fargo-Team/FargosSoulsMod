@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Vanity.SoulGuyVanity
     [AutoloadEquip(EquipType.Body)]
     public class SoulGuyBody : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Vanity/SoulGuyVanity", Name);
+        public override string Texture => FargoTexture.Content.Items.Vanity.SoulGuyVanity.SoulGuyBody.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ShimmerTransformToItem[ItemID.FamiliarShirt] = Type;

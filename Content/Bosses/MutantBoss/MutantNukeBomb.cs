@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantNukeBomb : FishNukeExplosion
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public override void SetDefaults()
         {

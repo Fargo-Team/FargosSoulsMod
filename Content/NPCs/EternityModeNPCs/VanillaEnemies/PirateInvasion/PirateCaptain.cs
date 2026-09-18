@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
@@ -38,9 +38,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             
             armRotation = MathHelper.ToRadians(45);
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Captain_Arms");
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Captain_Arms.KEY;
             swordTexture = "Terraria/Images/Item_" + ItemID.Cutlass;
-            //swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Corsair_Sword");
+            //swordTexture = FargoTexture.Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates.Corsair_Sword.KEY;
             armSource = new Rectangle(0, 12, 14, 10);
             ShoulderOffset = new Vector2(7, 0);
             //swordOrigin = new Vector2(4, 42);
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy) return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
-            Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Captain_Armless");
+            Asset<Texture2D> t = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Captain_Armless.Asset;
             int frame = npc.frame.Y / npc.frame.Height;
             Rectangle source = new(0, t.Height() / 20 * frame, t.Width(), t.Height() / 20);
 
@@ -357,7 +357,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                                 swordRotation = MathHelper.ToRadians(0);
                                 swordAngle = MathHelper.ToRadians(90);
                                 flipSword = false;
-                                swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Pirates", "Captain_Cannon");
+                                swordTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Captain_Cannon.KEY;
                             }
                             else
                             {

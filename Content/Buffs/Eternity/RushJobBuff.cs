@@ -1,5 +1,5 @@
 using Fargowiltas;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class RushJobBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.RushJobBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

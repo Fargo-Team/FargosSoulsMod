@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.HarshNoise;
+            var diagonalNoise = FargoTexture.Noise.HarshNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = MathHelper.Lerp(1, 1, MathF.Pow(progress, 2)) * Intensity;

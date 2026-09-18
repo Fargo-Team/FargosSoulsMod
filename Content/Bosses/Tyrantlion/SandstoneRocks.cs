@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
     public class SandstoneRocks : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "FallingSandstone");
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.FallingSandstone.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;

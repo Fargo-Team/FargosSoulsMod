@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using System.Collections.Generic;
 using Terraria;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class MechLure : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.MechLure.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 5;

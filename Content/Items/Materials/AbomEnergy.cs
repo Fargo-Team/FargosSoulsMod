@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Materials
 {
     public class AbomEnergy : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.AbomEnergy.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));

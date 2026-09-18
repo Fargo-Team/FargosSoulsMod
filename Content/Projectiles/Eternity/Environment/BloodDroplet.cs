@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 {
     public class BloodDroplet : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Environment", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Environment.BloodDroplet.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 2;

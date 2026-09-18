@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Projectiles.JungleMimic;
 using Microsoft.Xna.Framework;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class OvergrownKey : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.OvergrownKey.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;

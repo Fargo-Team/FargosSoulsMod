@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class VineslingerProjectileFriendly : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/JungleMimic", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.VineslingerProjectileFriendly.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;

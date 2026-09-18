@@ -606,14 +606,6 @@ namespace FargowiltasSouls.Core.Globals
 
             if (BloodDrinker && !Main.gamePaused)
             {
-                /*if (!Main.rand.NextBool(2))
-                {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.5f;
-                    Main.dust[d].velocity.Y -= npc.height / 10;
-                    Main.dust[d].fadeIn = 2f;
-                }*/
                 Vector2 randompos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
                 Vector2 vel = Main.rand.NextVector2Circular(2, 2);
                 vel.Y -= npc.height / 10;
@@ -652,27 +644,6 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            /*int shrapnel = 0;
-            for (int i = 0; i < Main.maxProjectiles; i++)
-            {
-                Projectile proj = Main.projectile[i];
-                if (proj.TypeAlive<BaronTuskShrapnel>() && proj.owner == Main.myPlayer)
-                {
-                    if (proj.As<BaronTuskShrapnel>().EmbeddedNPC == npc)
-                    {
-                        shrapnel++;
-                    }
-                }
-            }
-            if (shrapnel >= 15)
-            {
-                Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
-                Rectangle rectangle = texture.Bounds;
-                Vector2 origin2 = rectangle.Size() / 2f;
-                Color color = Color.Red;
-                float ringScale = npc.scale / 3f;
-                spriteBatch.Draw(texture, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, npc.rotation, origin2, ringScale, SpriteEffects.None, 0);
-            }*/
             base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override Color? GetAlpha(NPC npc, Color drawColor)
@@ -962,17 +933,6 @@ namespace FargowiltasSouls.Core.Globals
             {
                 spawnRate = (int)(spawnRate / 1.5f);
                 maxSpawns = (int)(maxSpawns * 1.5f);
-                /*
-                Color light = Lighting.GetColor(player.Center.ToTileCoordinates());
-                float modifier = (light.R + light.G + light.B) / 700f;
-                modifier = MathHelper.Clamp(modifier, 0, 1);
-                modifier += 1;
-
-                spawnRate = (int)(spawnRate / modifier);
-                maxSpawns = (int)(maxSpawns * modifier);
-                Main.NewText(spawnRate);
-                Main.NewText(maxSpawns);
-                */
             }
             if (modPlayer.WendidogSkull)
             {
@@ -985,17 +945,6 @@ namespace FargowiltasSouls.Core.Globals
                 spawnRate /= 2;
                 maxSpawns *= 2;
             }
-            /*
-            if (player.HasEffect<SoulLanternEffect>() && player.EffectItem<SoulLanternEffect>().ModItem is SoulLantern lantern && lantern.SoulLanternID > 0)
-            {
-                spawnRate /= 4;
-                //maxSpawns *= 4;
-                SoulLanternEffect.CurrentPlayerLanternID = lantern.SoulLanternID;
-                SoulLanternEffect.InSpawnNPC = true;
-            }
-            */
-
-            //if (modPlayer.BuilderMode) maxSpawns = 0;
         }
 
         public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
@@ -1271,13 +1220,6 @@ namespace FargowiltasSouls.Core.Globals
                 return base.CheckDead(npc);
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            //            /*if (npc.boss && Main.IsNPCActiveAndOneOfTypes(mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>()) && npc.type != ModContent.NPCType<MutantBoss.MutantBoss>())
-            //            {
-            //                npc.active = false;
-            //                SoundEngine.PlaySound(npc.DeathSound, npc.Center);
-            //                return false;
-            //            }*/
 
             if (player.HasEffect<WoodCompletionEffect>())
             {

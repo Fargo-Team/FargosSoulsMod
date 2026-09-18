@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Pets;
 using FargowiltasSouls.Content.Projectiles.Pets;
 using Microsoft.Xna.Framework;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Pets
 {
     public class EnerGear : PetItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Pets", Name);
+        public override string Texture => FargoTexture.Content.Items.Pets.EnerGear.KEY;
 
         public override int DefaultsTo => ItemID.QueenBeePetItem;
         public override int ProjectileType => ModContent.ProjectileType<BiteSizeBaron>();

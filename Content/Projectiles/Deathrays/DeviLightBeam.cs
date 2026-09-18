@@ -1,5 +1,5 @@
 ﻿
-using FargowiltasSouls.Assets.Textures;
+ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class DeviLightBeam : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
 
         public DeviLightBeam() : base(30 * 3) { }
         public override void SetDefaults()

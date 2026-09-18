@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     [AutoloadEquip(EquipType.Body)]
     public class SquirrelBreastplate : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Squirrel", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Squirrel.SquirrelBreastplate.KEY;
 
 
         public override void SetDefaults()

@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     // If you have a problem with this, let me know @Javyz
     public class BoxofGizmos : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.BoxofGizmos.KEY;
 
         public static int MaxItems => 12;
 

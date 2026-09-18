@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class LifeWave : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.LifeWave.KEY;
 
         public override void SetStaticDefaults()
         {

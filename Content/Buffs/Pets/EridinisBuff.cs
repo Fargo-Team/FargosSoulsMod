@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class EridinisBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Pets", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Pets.EridinisBuff.KEY;
 
         public override void SetStaticDefaults()
         {

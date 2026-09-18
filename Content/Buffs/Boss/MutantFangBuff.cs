@@ -1,5 +1,5 @@
 ﻿
-using FargowiltasSouls.Assets.Textures;
+ 
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
 {
     public class MutantFangBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Boss", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Boss.MutantFangBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

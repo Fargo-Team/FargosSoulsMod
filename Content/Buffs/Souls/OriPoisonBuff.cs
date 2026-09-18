@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ModLoader;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class OriPoisonBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.OriPoisonBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

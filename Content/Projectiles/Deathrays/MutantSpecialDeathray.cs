@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using System;
 using Terraria;
 
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public abstract class MutantSpecialDeathray : BaseDeathray
     {
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "MutantSpecialDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.MutantSpecialDeathray.KEY;
         public MutantSpecialDeathray(int maxTime) : base(maxTime, sheeting: TextureSheeting.Horizontal) { }
         public MutantSpecialDeathray(int maxTime, float hitboxModifier) : base(maxTime, hitboxModifier: hitboxModifier, sheeting: TextureSheeting.Horizontal) { }
 

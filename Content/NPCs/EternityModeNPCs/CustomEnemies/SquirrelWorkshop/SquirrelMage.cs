@@ -1,9 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -23,7 +22,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
     public class SquirrelMage : ModNPC
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/SquirrelWorkshop", Name);
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop.SquirrelMage.KEY;
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 13;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantTrueEyeDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", FargoSoulsUtil.AprilFools ? "PhantasmalDeathray" : "PhantasmalDeathrayML");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayML.KEY;
         public MutantTrueEyeDeathray() : base(90) { }
         public override bool CanHitPlayer(Player target)
         {

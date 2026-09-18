@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class SaucerDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayGolem");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayGolem.KEY;
         public SaucerDeathray() : base(25) { }
 
         public override void SetStaticDefaults()

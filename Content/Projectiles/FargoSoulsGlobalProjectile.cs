@@ -1,7 +1,7 @@
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.Projectiles.Explosives;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
@@ -594,8 +594,14 @@ namespace FargowiltasSouls.Content.Projectiles
                     splitCount = 5;
                 else if (modPlayer.CaptainEnchant || (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>()))
                     splitCount = 3;
-                if (player.whoAmI == Main.myPlayer && splitCount > 0)
-                    SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
+
+                if (player.whoAmI == Main.myPlayer)
+                {
+                    if (splitCount > 0)
+                        SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
+                    else if (modPlayer.LivingWoodLure)
+                        SpawnSingleBobber(projectile, MathHelper.Pi / 6);
+                }
             }
 
             // Fix for extended sword hitboxes having a maximum range for some reason
@@ -1095,7 +1101,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjAIStyleID.Bobber:
                     if (Main.player[projectile.owner].FargoSouls().TrawlerSoul && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
                     {
-                        Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
+                        Texture2D texture = FargoTexture.Content.Items.Accessories.Souls.TrawlerSoulBobber.Asset.Value;
                         FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
                         return false;
                     }
@@ -1122,7 +1128,7 @@ namespace FargowiltasSouls.Content.Projectiles
             Vector2 auraPos = projectile.Center;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
 
             float dist = target.Distance(auraPos);
             float progress = 1f;
@@ -1241,6 +1247,32 @@ namespace FargowiltasSouls.Content.Projectiles
             }
 
             return projList;
+        }
+
+        public static Projectile SpawnSingleBobber(Projectile projectile, float angleOffset)
+        {
+            if (projectile.type == ModContent.ProjectileType<SpawnProj>())
+            {
+
+                return null;
+            }
+
+            Projectile split = FargoSoulsUtil.NewProjectileDirectSafe(projectile.GetSource_FromThis(), projectile.Center, projectile.velocity.RotatedBy(angleOffset), projectile.type, projectile.damage, projectile.knockBack, projectile.owner, projectile.ai[0], projectile.ai[1]);
+            if (split != null)
+            {
+                split.ai[2] = projectile.ai[2];
+                split.localAI[0] = projectile.localAI[0];
+                split.localAI[1] = projectile.localAI[1];
+                split.localAI[2] = projectile.localAI[2];
+                split.friendly = projectile.friendly;
+                split.hostile = projectile.hostile;
+                split.timeLeft = projectile.timeLeft;
+                split.DamageType = projectile.DamageType;
+                split.FargoSouls().CanSplit = false;
+                split.FargoSouls().TungstenScale = projectile.FargoSouls().TungstenScale;
+                split.FargoSouls().ItemSource = projectile.FargoSouls().ItemSource;
+            }
+            return split;
         }
 
         private static void KillPet(Projectile projectile, Player player, int buff, bool toggle, bool minion = false)
@@ -1742,7 +1774,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             if (projectile.type == ProjectileID.RuneBlast)
             {
-                Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles", "RuneBlast").Value;
+                Texture2D texture2D13 = FargoTexture.Content.Projectiles.RuneBlast.Asset.Value;
                 int num156 = texture2D13.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
                 int y3 = num156 * projectile.frame; //ypos of upper left corner of sprite to draw
                 Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

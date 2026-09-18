@@ -1,5 +1,5 @@
 ﻿using Daybreak.Common.Mathematics;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 {
     public class NekomiToken : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", "NekomiMeterToken");
+        public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiMeterToken.KEY;
 
         public override void SetStaticDefaults()
         {

@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class Chimes : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Chimes.KEY;
 
         public override void SetDefaults()
         {
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
     }
     public class ChimesTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.ChimesTile.KEY;
 
         public override void SetStaticDefaults()
         {

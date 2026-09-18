@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
 {
     public class DarkBall : LightBall, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/LithosphericCluster", "DarkBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.LithosphericCluster.DarkBall.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

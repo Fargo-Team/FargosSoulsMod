@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     [AutoloadEquip(EquipType.Legs)]
     public class StyxLeggings : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Styx.StyxLeggings.KEY;
 
         public Asset<Texture2D> glowTexture;
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
         public override void SetStaticDefaults()
         {
             if (!Main.dedServ)
-                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Styx", Name + "_LeggingsGlow");
+                glowTexture = FargoTexture.Content.Items.Armor.Styx.StyxLeggings_LeggingsGlow.Asset;
         }
 
         public override void SetDefaults()

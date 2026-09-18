@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Summons
     [LegacyName("FragilePixieLamp")]
     public class CrystallineEffigy : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
+        public override string Texture => FargoTexture.Content.Items.Summons.CrystallineEffigy.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 5;

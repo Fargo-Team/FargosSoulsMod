@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosDeathray3 : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "ShadowDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public CosmosDeathray3() : base(30) { }
 
         public override bool? CanDamage() => Projectile.scale >= 3f;
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 baseDrawPoints[i] += offsets[i] + 0.12f * dif * spinny;
             }
 
-            FargoSoulsUtil.SetTexture1(FargoAssets.CracksNoise.Value);
+            FargoSoulsUtil.SetTexture1(FargoTexture.Noise.CracksNoise.Asset.Value);
 
             shader.TrySetParameter("laserDirection", Projectile.velocity.SafeNormalize(Vector2.UnitY));
 

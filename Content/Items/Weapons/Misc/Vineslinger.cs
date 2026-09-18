@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.JungleMimic;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class Vineslinger : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Vineslinger.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;

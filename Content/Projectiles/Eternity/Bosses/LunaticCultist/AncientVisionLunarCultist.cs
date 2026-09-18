@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 {
     public class AncientVisionLunarCultist : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/LunaticCultist", "AncientVision");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.AncientVision.KEY;
 
         public override void SetStaticDefaults()
         {

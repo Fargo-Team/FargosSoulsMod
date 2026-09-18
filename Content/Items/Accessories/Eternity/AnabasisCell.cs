@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -8,9 +8,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
-    public class AbominableWand : SoulsItem, IFloatingLootItem
+    [LegacyName("AbominableWand")]
+    public class AnabasisCell : SoulsItem, IFloatingLootItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.AnabasisCell.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.JungleMimic;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class JungleMimicSummonBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Minions.JungleMimicSummonBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

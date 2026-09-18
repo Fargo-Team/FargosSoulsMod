@@ -956,7 +956,7 @@ HazardCircle.DisplayName: Круг опасности
 SlimeBloodsplosion.DisplayName: Слизневзрыв
 ShadowflameSlash.DisplayName: Разрез теневого пламени
 ShadowflameStab.DisplayName: Тычка теневого пламени
-BrambleLeaf.DisplayName: Волшебный лист
+// BrambleSlash.DisplayName: Magic Slash
 GolemDeathrayBig.DisplayName: Металлический крушитель
 BloodyTeeth.DisplayName: Кровавый зуб
 RuneWizardStaffHeld.DisplayName: Посох рунического пламени
@@ -1034,3 +1034,4 @@ ChipmunkAcorn.DisplayName: Жёлудь
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
 // SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
+// AcornHammerProj.DisplayName: Acorn Hammer Proj

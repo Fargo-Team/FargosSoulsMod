@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class SwarmWeaponAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
 
         public override int Index => 4;
 

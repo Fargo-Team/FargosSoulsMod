@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Mounts;
 using Terraria;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Mounts
 {
     public class FlonxMountBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "buffTemplate");
+        public override string Texture => FargoTexture.Content.Buffs.PlaceholderBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

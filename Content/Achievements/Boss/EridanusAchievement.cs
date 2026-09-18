@@ -1,4 +1,4 @@
-﻿ using FargowiltasSouls.Assets.Textures;
+﻿  
 using FargowiltasSouls.Content.Achievements.Obtainment;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class EridanusAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
 
         public override int Index => 8;
 

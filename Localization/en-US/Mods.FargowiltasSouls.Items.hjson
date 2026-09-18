@@ -963,7 +963,7 @@ WillForce: {
 		'''
 }
 
-AbominableWand: {
+AnabasisCell: {
 	DisplayName: Anabasis Cell
 	Tooltip:
 		'''
@@ -4494,7 +4494,7 @@ CaptainsHandcannon: {
 	Tooltip:
 		'''
 		If you have cannonballs, occasionally fires them alongside bullets
-		Hold <right> to fire only cannonballs at a higher rate
+		<right> to fire only cannonballs at a higher rate
 		'''
 }
 
@@ -4515,4 +4515,18 @@ DeathBloom: {
 		Summons a corpse flower to cough out pollen at nearby enemies
 		'Only plastic flowers never die'
 		'''
+}
+
+LivingWoodLure: {
+	DisplayName: Living Wood Lure
+	Tooltip:
+		'''
+		All fishing rods have 1 extra lure
+		'Squirrels only say morning...'
+		'''
+}
+
+AcornHammer: {
+	DisplayName: Acorn Hammer
+	Tooltip: ""
 }

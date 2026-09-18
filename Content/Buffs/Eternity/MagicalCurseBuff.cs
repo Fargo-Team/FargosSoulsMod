@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ModLoader;
 
@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class MagicalCurseBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "MagicalCleanseCDBuff");
+        public override string Texture => FargoTexture.Content.Buffs.MagicalCleanseCDBuff.KEY;
 
         public override void SetStaticDefaults()
         {

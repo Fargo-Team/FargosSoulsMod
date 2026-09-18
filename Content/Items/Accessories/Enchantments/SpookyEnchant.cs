@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Projectile.NewProjectile(GetSource_EffectItem(player), player.MountedCenter, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), BaseDamage(player), 1f, player.whoAmI);
             int cd = wiz ? 8 : 12;
             player.SetCooldown<SpookyEffect>(cd * 60);
-            CooldownBarManager.Activate("SpookyEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "SpookyEnchant").Value, new(100, 78, 116),
+            CooldownBarManager.Activate("SpookyEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.SpookyEnchant.Asset.Value, new(100, 78, 116),
                 () => Main.LocalPlayer.GetCooldown<SpookyEffect>() / (cd * 60f), true, activeFunction: player.HasEffect<SpookyEffect>);
         }
     }

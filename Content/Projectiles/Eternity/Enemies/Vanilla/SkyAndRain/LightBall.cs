@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRa
 {
     public class LightBall : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/SkyAndRain", "LightBall");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain.LightBall.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRa
             if (Projectile.velocity != Vector2.Zero)
             {
                 ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoSoulsUtil.SetTexture1(FargoAssets.FadedStreak.Value);
+                FargoSoulsUtil.SetTexture1(FargoTexture.Trails.FadedStreak.Asset.Value);
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
             }
         }

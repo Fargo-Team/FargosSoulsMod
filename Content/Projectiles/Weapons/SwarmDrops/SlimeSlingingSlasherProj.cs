@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", "SlimeSlingingSlasher");
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.SlimeSlingingSlasher.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 1;
@@ -252,7 +252,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     SlashOpacity = 0f;
             }
 
-            Texture2D slashTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "SlimeKingSlasherProjSlash").Value;
+            Texture2D slashTexture = FargoTexture.Content.Projectiles.Weapons.BossWeapons.SlimeKingSlasherProjSlash.Asset.Value;
             Vector2 slashOrigin = slashTexture.Size() / 2f;
             Rectangle rectangle2 = slashTexture.Bounds;
             Main.EntitySpriteDraw(slashTexture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle2), Projectile.GetAlpha(lightColor) * SlashOpacity, rotation, slashOrigin, Projectile.scale, effects, 0);

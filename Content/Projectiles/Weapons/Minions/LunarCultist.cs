@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Core.Globals;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class LunarCultist : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.LunarCultist.KEY;
         Vector2 target;
 
         public override void SetStaticDefaults()
@@ -336,7 +336,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
-            Texture2D texture2D14 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "LunarCultistTrail").Value;
+            Texture2D texture2D14 = FargoTexture.Content.Projectiles.Weapons.Minions.LunarCultistTrail.Asset.Value;
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 3)
             {
                 Color color27 = color26;

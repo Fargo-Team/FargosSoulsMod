@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Projectiles.Pets;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class BabyLifelightBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Pets", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Pets.BabyLifelightBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

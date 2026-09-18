@@ -1,5 +1,5 @@
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 {
     public class EternityAdvisor : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Misc.EternityAdvisor.KEY;
 
         public override void SetStaticDefaults()
         {

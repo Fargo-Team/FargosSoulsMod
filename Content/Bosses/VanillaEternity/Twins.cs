@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax = (int)(npc.lifeMax * 1.2);
+            //npc.lifeMax = (int)(npc.lifeMax * 1.2);
             npc.lifeMax *= 2; // combined healthbar
         }
 
@@ -559,6 +559,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             AuraRadiusCounter = 180;
                     }
 
+                    /*
                     float auraDistance = AuraRadius();
                     if (auraDistance < 2000 - 1)
                     {
@@ -588,6 +589,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                         }
                     }
+                    */
 
                     //2*pi * (# of full circles) / (seconds to finish rotation) / (ticks per sec)
                     float rotationInterval = 2f * (float)Math.PI * 1.2f / 4f / 60f;
@@ -635,9 +637,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 Player player = Main.player[npc.target];
                                 Vector2 pos = player.Center + player.DirectionTo(npc.Center) * 250;
-                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, pos, npc.velocity, 0.9f, 0.9f);
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, pos, npc.velocity, 0.2f, 0.2f);
                             }
-                            npc.velocity *= 1f - (npc.ai[0] - 4f) / 120f;
+                            //npc.velocity *= 1f - (npc.ai[0] - 4f) / 120f;
                             npc.localAI[1] = 0f;
                             npc.ai[3] -= (npc.ai[0] - 4f) / 120f * rotationInterval * (StoredDirectionToPlayer ? 1f : -1f);
                             npc.rotation = -npc.ai[3];
@@ -752,8 +754,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Vector2 AuraPosition = npc.Center;
-            if (ShouldDrawAura)
-                DrawAura(npc, spriteBatch, AuraPosition);
+            //if (ShouldDrawAura)
+            //    DrawAura(npc, spriteBatch, AuraPosition);
 
             Vector2 offset = new Vector2(npc.width - 24, 0).RotatedBy(npc.rotation + 1.57079637);
             Vector2 position = npc.Center + offset;
@@ -805,7 +807,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Vector2 auraPos = position;
             float radius = AuraRadius();
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.Techno1Noise;
+            var diagonalNoise = FargoTexture.Noise.Techno1Noise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
             var maxOpacity = npc.Opacity * AuraOpacity;
@@ -1236,12 +1238,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Vector2 toTarget = npc.DirectionTo(Main.player[npc.target].Center);
                         npc.velocity += toTarget * 0.25f;
-                        npc.velocity = npc.velocity.RotateTowards(toTarget.ToRotation(), 0.007f);
+                        npc.velocity = npc.velocity.RotateTowards(toTarget.ToRotation(), 0.004f);
                     }
                     npc.ai[2] -= 0.5f;
                     if (npc.ai[2] > 50)
                     {
-                        npc.ai[2] -= (0.4f + 0.3f * modifier);
+                        npc.ai[2] -= (0.6f + 0.3f * modifier);
                     }
                     else
                     {

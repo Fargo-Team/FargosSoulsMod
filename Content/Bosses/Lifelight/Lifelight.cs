@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -18,6 +18,7 @@ using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -39,7 +40,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
     public class Lifelight : ModNPC, IPixelatedPrimitiveRenderer
     {
         #region Variables
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.Lifelight_Bosses.KEY;
 
         public static readonly SoundStyle ScreechSound1 = FargosSoundRegistry.LifelightScreech1 with { Volume = 1.5f };
         public static readonly SoundStyle DashSound1 = FargosSoundRegistry.LifelightDash with { Volume = 1.5f };
@@ -2602,10 +2603,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 float modifier = RuneBlinkTimer / 40f;
                 color *= modifier;
 
-                Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
-                Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
+                Asset<Texture2D> ringTexture = FargoTexture.Content.Projectiles.GlowRing.Asset;
+                Rectangle ringrect = new(0, 0, ringTexture.Value.Width, ringTexture.Value.Height);
                 Vector2 ringorigin = ringrect.Size() / 2f;
-                spriteBatch.Draw(origin: ringorigin, texture: ringTexture, position: drawPos, sourceRectangle: ringrect, color: color, rotation: rune.Rotation, scale: rune.Scale * 0.4f, effects: SpriteEffects.None, layerDepth: 0f);
+                spriteBatch.Draw(origin: ringorigin, texture: ringTexture.Value, position: drawPos, sourceRectangle: ringrect, color: color, rotation: rune.Rotation, scale: rune.Scale * 0.4f, effects: SpriteEffects.None, layerDepth: 0f);
             }
             //spriteBatch.Draw(origin: new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), texture: RuneTexture.Atlas.Texture.Value, position: drawPos, sourceRectangle: null, color: color, rotation: rune.Rotation, scale: rune.Scale, effects: SpriteEffects.None, layerDepth: 0f);
             Utilities.Draw(spriteBatch, RuneTexture, drawPos, null, color, rune.Rotation, new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), new Vector2(rune.Scale), SpriteEffects.None);
@@ -2660,7 +2661,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (RuneFormation != Formations.Shield)
                 return;
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoSoulsUtil.SetTexture1(FargoAssets.FadedStreak.Value);
+            FargoSoulsUtil.SetTexture1(FargoTexture.Trails.FadedStreak.Asset.Value);
             PrimitiveRenderer.RenderTrail(NPC.oldPos, new(WidthFunction, ColorFunction, _ => NPC.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
 

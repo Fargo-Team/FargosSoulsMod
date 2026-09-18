@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
     {
         private float rotspeed = 0;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", "EnchantedLifebladeProjectile");
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile.KEY;
 
         public static Asset<Texture2D> glowMask;
         public override void SetStaticDefaults()
@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
 
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Lifelight", "EnchantedLifebladeProjectile_glow");
+                glowMask = FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile_glow.Asset;
         }
         public override void SetDefaults()
         {

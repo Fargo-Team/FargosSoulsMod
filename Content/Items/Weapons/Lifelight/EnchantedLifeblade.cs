@@ -1,5 +1,5 @@
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
     public class EnchantedLifeblade : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifeblade.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public float SlashOpacity = 0f;
         public float OutFactor;
         public float ForwardFactor;
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile.KEY;
         public static Asset<Texture2D> glowMask;
         public override void SetStaticDefaults()
         {
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             ProjectileID.Sets.TrailingMode[Type] = 2;
 
             if (!Main.dedServ)
-                glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Lifelight", Name + "_glow");
+                glowMask = FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile_glow.Asset;
         }
         public override void SetDefaults()
         {

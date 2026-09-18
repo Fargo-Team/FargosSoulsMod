@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PenetratorSpinThrown : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/FinalUpgrades", "Penetrator");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.1f)
             {
                 Player player = Main.player[Projectile.owner];
-                Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/FinalUpgrades", "PenetratorSpinGlow").Value;
+                Texture2D glow = FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.PenetratorSpinGlow.Asset.Value;
                 Color color27 = Color.Lerp(new Color(51, 255, 191, 210), Color.Transparent, (float)Math.Cos(modifier) / 3 + 0.3f);
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 float scale = Projectile.scale - (float)Math.Cos(modifier) / 5;

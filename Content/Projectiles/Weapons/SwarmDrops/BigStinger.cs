@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Core;
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class BigStinger : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.BigStinger.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
@@ -183,7 +183,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             int num159 = 0;
             int num161 = num159;
 
-            Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BigStingerGlow").Value;
+            Texture2D glow = FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.BigStingerGlow.Asset.Value;
 
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0.5f, Projectile.gfxOffY - 0.1f), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Orange, Projectile.rotation, origin2, Projectile.scale * 1.1f * Main.cursorScale, spriteEffects, 0);
 
@@ -197,7 +197,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             //todo move to jasper prim system
             Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.ColorNoiseMap.Value;
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
 
             float progress = 1 - Projectile.ai[2] / 20f;
             int num = (int)Math.Round(Projectile.oldPos.Length * progress);

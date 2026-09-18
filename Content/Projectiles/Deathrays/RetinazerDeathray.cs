@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class RetinazerDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.RetinazerDeathray.KEY;
         public RetinazerDeathray() : base(240, sheeting: TextureSheeting.Vertical) { }
 
         public override void SetStaticDefaults()

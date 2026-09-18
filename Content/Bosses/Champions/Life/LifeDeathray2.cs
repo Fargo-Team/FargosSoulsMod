@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class LifeDeathray2 : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public LifeDeathray2() : base(WorldSavingSystem.MasochistModeReal ? 55 : 30) { }
         public override void AI()
         {

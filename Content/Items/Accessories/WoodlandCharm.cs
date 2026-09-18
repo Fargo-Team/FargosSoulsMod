@@ -1,22 +1,24 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using Fargowiltas.Common.Systems;
-using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems;
+ 
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Items.Accessories
 {
     [LegacyName("SquirrelCharm")]
     public class WoodlandCharm : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.WoodlandCharm.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -105,6 +107,23 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override Rectangle GetFrame(Texture2D texture, int frameCounterOverride = -1)
         {
             return new Rectangle(0, 36 * base.Frame, 26, 36);
+        }
+    }
+
+    public class WoodlandCharmPlayer : ModPlayer
+    {
+        public override bool HoverSlot(Item[] inventory, int context, int slot)
+        {
+            if (Main.mouseRight && Main.mouseRightRelease
+                && inventory[slot].type == ModContent.ItemType<WoodlandCharm>()
+                && (context == ItemSlot.Context.EquipAccessory
+                 || context == ItemSlot.Context.ModdedAccessorySlot))
+            {
+                Player.FargoSouls().WoodlandCharmMode += 1;
+                Player.FargoSouls().WoodlandCharmMode %= 3;
+                SoundEngine.PlaySound(SoundID.MenuTick);
+            }
+            return false;
         }
     }
 }

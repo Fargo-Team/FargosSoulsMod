@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class ConcentratedRainbowMatter : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
+        public override string Texture => FargoTexture.Content.Items.Consumables.ConcentratedRainbowMatter.KEY;
         public override bool Eternity => true;
 
         public override void SetDefaults()

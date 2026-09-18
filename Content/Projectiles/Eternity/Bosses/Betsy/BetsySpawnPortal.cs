@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
     public class BetsySpawnPortal : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/OOA", "TavernkeepPortal");
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA.TavernkeepPortal.KEY;
 
         public override void SetStaticDefaults()
         {

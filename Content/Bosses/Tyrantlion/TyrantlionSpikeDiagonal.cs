@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
     public class TyrantlionSpikeDiagonal : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
+        public override string Texture => FargoTexture.Content.Bosses.Tyrantlion.TyrantlionSpikeDiagonal.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 1;

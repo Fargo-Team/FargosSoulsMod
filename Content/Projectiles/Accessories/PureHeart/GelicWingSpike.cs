@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
             Player player = Main.player[Main.myPlayer];
             if (Projectile.ai[2] == 1)
             {
-                Texture2D pureSpikeTexture = FargoAssets.GetTexture2D("Content/Projectiles/Accessories/PureHeart", "PureHeartCrystal_Spike").Value;
+                Texture2D pureSpikeTexture = FargoTexture.Content.Projectiles.Accessories.PureHeart.PureHeartCrystal_Spike.Asset.Value;
                 FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, pureSpikeTexture);
                 return false;
             }

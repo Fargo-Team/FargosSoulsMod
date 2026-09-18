@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomReticle : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity", "TargetingReticle");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
 
         public override void SetDefaults()
         {

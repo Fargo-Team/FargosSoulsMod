@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using System;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
     public class NatureDeathray : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "NatureDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.NatureDeathray.KEY;
         public NatureDeathray() : base(120) { }
 
         public override void SetStaticDefaults()

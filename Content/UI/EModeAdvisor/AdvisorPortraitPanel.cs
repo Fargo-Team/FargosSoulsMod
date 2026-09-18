@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            Asset<Texture2D> texture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorPortraitBase"));
+            Asset<Texture2D> texture = FargoTexture.UI.Advisor.AdvisorPortraitBase.Asset;
             Rectangle frame = texture.Frame();
             spriteBatch.Draw(texture.Value, GetInnerDimensions().Center(), frame, Color.White, 0f, frame.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }
@@ -232,7 +232,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             }
 
             float scale = 1f;
-            private static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "MutantMedal"));
+            private static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoTexture.UI.MutantMedal.KEY);
             protected override void DrawSelf(SpriteBatch spriteBatch)
             {
                 base.DrawSelf(spriteBatch);
@@ -410,7 +410,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         {
             base.DrawChildren(spriteBatch);
 
-            Asset<Texture2D> portraitFront = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorPortraitFront"));
+            Asset<Texture2D> portraitFront = FargoTexture.UI.Advisor.AdvisorPortraitFront.Asset;
             Rectangle pFrame = portraitFront.Frame();
             spriteBatch.Draw(portraitFront.Value, GetInnerDimensions().Center() + new Vector2(-2, 0), pFrame, Color.White * 0.85f, 0f, pFrame.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }

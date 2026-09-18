@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class RegurgitatorEye : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.RegurgitatorEye.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -279,7 +279,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Player owner = Main.player[Projectile.owner];
             if (owner.Alive())
             {
-                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "RegurgitatorEyeChain").Value;
+                Texture2D chain = FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.RegurgitatorEyeChain.Asset.Value;
                 for (int b = -1; b <= 1; b++)
                 {
                     List<VerletSegment> list = b == -1 ? VerletChain1 : b == 0 ? VerletChain2 : VerletChain3;

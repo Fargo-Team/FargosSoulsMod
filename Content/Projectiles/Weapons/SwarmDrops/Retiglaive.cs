@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Luminance.Assets;
 using Luminance.Core.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class Retiglaive : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.Retiglaive.KEY;
         bool empowered = false;
 
         public bool DrawTrail = false;
@@ -250,7 +250,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.Techno1Noise.Value.SetTexture1();
+            FargoTexture.Noise.Techno1Noise.Asset.Value.SetTexture1();
             if (DrawTrail)
             {
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);

@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [AutoloadEquip(EquipType.Front, EquipType.Back)]
     public class MarkoftheMaster : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.MarkoftheMaster.KEY;
         public override bool Eternity => true;
 
         public override List<AccessoryEffect> ActiveSkillTooltips =>

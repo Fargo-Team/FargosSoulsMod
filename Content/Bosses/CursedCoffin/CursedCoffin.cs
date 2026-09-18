@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     [AutoloadBossHead]
     public partial class CursedCoffin : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_Bosses.KEY;
 
         private static Asset<Texture2D> BackTexture;
 
@@ -105,9 +105,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             if (!Main.dedServ)
             {
-                BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back");
-                GlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Glow");
-                MaskGlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_MaskGlow");
+                BackTexture = FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_Back.Asset;
+                GlowTexture = FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_Glow.Asset;
+                MaskGlowTexture = FargoTexture.Content.Bosses.CursedCoffin.CursedCoffin_MaskGlow.Asset;
             }
 
         }

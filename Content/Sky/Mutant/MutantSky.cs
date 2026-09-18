@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
 using FargowiltasSouls.Core;
@@ -226,7 +226,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             Shader.Parameters.opacity = darkCloudsOpacity * opacity;
 
-            spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.TurbulentNoise.Value;
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
 
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
@@ -302,9 +302,9 @@ namespace FargowiltasSouls.Content.Sky.Mutant
                 var texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/Aurora").Value;
                 var mainColor = Color.Lerp(Color.White * 0.65f, Color.Blue, 0.15f).ToVector4();
 
-                spriteBatch.GraphicsDevice.Textures[1] = FargoAssets.HarshNoise.Value;
+                spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.HarshNoise.Asset.Value;
                 spriteBatch.GraphicsDevice.Textures[2] = texture;
-                spriteBatch.GraphicsDevice.Textures[3] = FargoAssets.ColorNoiseMap.Value;
+                spriteBatch.GraphicsDevice.Textures[3] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
                 spriteBatch.GraphicsDevice.SamplerStates[3] = SamplerState.LinearWrap;
 
                 Aurora ??= ShaderEffect.Sky.Aurora.CreateAutoloadPass();

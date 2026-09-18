@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class BoneZone : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.BoneZone.KEY;
         private int counter = 1;
 
         public override void SetStaticDefaults()

@@ -1,8 +1,9 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -111,13 +112,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
         }
 
+        private static WrapperShaderData<ShaderEffect.Projectiles.SnowMistShader.Parameters> SnowMistShader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
             float radius = Projectile.width / 2 * Math.Max(Radius, 0);
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.DottedNoise;
+            var diagonalNoise = FargoTexture.Noise.DottedNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
@@ -126,24 +128,26 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Color midColor = Frost ? new(144, 231, 225) : new(219, 244, 255);
             Color liteColor = Frost ? Color.LightSkyBlue : Color.White;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.SnowMistShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            borderShader.TrySetParameter("midColor", midColor.ToVector4());
-            borderShader.TrySetParameter("lightColor", liteColor.ToVector4());
+            SnowMistShader ??= ShaderEffect.Projectiles.SnowMistShader.CreateAutoloadPass();
 
+            SnowMistShader.Parameters.colorMult = 7.35f;
+            SnowMistShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            SnowMistShader.Parameters.radius = radius;
+            SnowMistShader.Parameters.anchorPoint = auraPos;
+            SnowMistShader.Parameters.screenPosition = Main.screenPosition;
+            SnowMistShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            SnowMistShader.Parameters.playerPosition = target.Center;
+            SnowMistShader.Parameters.maxOpacity = maxOpacity;
+            SnowMistShader.Parameters.darkColor = darkColor.ToVector4();
+            SnowMistShader.Parameters.midColor = midColor.ToVector4();
+            SnowMistShader.Parameters.lightColor = liteColor.ToVector4();
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SnowMistShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            SnowMistShader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

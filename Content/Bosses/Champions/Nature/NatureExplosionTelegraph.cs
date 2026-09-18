@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Text;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
@@ -59,12 +61,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             }
         }
 
+        private static WrapperShaderData<ShaderEffect.Projectiles.NatureExplosionTelegraphShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
             float radius = Radius;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity;
@@ -73,22 +76,23 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Vector4 midColor = new(1, 0.275f, 0.027f, 1);
             Vector4 lColor = new(1, 0.9f, 0, 1);
 
-
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.NatureExplosionTelegraphShader");
-            borderShader.TrySetParameter("darkColor", darkColor);
-            borderShader.TrySetParameter("midColor", midColor);
-            borderShader.TrySetParameter("lightColor", lColor);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= ShaderEffect.Projectiles.NatureExplosionTelegraphShader.CreateAutoloadPass();
+            Shader.Parameters.darkColor = darkColor;
+            Shader.Parameters.midColor = midColor;
+            Shader.Parameters.lightColor = lColor;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply(); 
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     [LegacyName("MutantMask")]
     public class EternalFlame : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eternal", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Eternal.EternalFlame.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));

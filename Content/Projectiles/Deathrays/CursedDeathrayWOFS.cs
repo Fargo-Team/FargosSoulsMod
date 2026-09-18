@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using Microsoft.Xna.Framework;
 using System;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class CursedDeathrayWOFS : BaseDeathray
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "CursedDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.CursedDeathray.KEY;
         public CursedDeathrayWOFS() : base(240, 0.5f) { }
 
         public override void SetStaticDefaults()

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
     [AutoloadEquip(EquipType.Body)]
     public class AdeptRobe : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Adept", Name);
+        public override string Texture => FargoTexture.Content.Items.Armor.Adept.AdeptRobe.KEY;
 
         public override void SetDefaults()
         {

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+ 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -16,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
     public class MutantSpikevine : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", "PlanteraSpikevine");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraSpikevine.KEY;
         const int TrailSaveLength = 1000;
         Vector2[] Trail = new Vector2[TrailSaveLength];
         public int TrailLength = 800;

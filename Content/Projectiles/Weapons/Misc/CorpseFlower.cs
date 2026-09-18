@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class CorpseFlower : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.CorpseFlower.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -185,7 +185,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D flowerTexture = TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D potTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons", Name + "Pot").Value;
+            Texture2D potTexture = FargoTexture.Content.Projectiles.Weapons.CorpseFlowerPot.Asset.Value;
 
             int frameHeight = flowerTexture.Height / Main.projFrames[Projectile.type];
             int frameWidth = flowerTexture.Width / 3;

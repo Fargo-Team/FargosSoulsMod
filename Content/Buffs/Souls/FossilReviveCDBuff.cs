@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class FossilReviveCDBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Souls", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Souls.FossilReviveCDBuff.KEY;
         public override void SetStaticDefaults()
         {
 
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         {
             if (Main.LocalPlayer.HasEffect<SpectreEffect>())
             {
-                Texture2D tex = FargoAssets.GetTexture2D("Content/Buffs/Souls", "SpectreReviveCDBuff").Value;
+                Texture2D tex = FargoTexture.Content.Buffs.Souls.SpectreReviveCDBuff.Asset.Value;
                 drawParams.Texture = tex;
             }
             return base.PreDraw(spriteBatch, buffIndex, ref drawParams);

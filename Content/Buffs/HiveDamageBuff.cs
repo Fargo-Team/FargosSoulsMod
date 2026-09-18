@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     public class HiveDamageBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", "SwarmingBuff");
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.SwarmingBuff.KEY;
         public int looptimer;
         public bool hasPlayedLoop;
         public override void SetStaticDefaults()

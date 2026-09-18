@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.Systems;
@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             mult += 1f * Utils.GetLerpValue(1200, 600, threshold);
             float radius = threshold * mult * 0.3f;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded) // || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity;

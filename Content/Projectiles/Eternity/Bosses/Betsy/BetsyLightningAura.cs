@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
     internal class BetsyLightningAura : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
         public override void SetDefaults()
         {
             Projectile.hostile = true;
@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             float opac = Projectile.ai[2] > timeToDet ? 0.35f : MathHelper.Lerp(0f, 0.3f, MathHelper.Clamp(ai2 / 58f, 0, 1));
 
             var blackTile = TextureAssets.MagicPixel;
-            var noise = FargoAssets.PerlinNoise;
+            var noise = FargoTexture.Noise.BlurryPerlinNoise.Asset;
             if (!blackTile.IsLoaded || !noise.IsLoaded)
             {
                 return false;

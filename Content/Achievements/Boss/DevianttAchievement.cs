@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using Terraria.Achievements;
 using Terraria.ModLoader;
@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class DevianttAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
 
         public override int Index => 5;
 

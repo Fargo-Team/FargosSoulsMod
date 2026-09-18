@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class JungleMimicSummonCoin : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/JungleMimic", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.JungleMimicSummonCoin.KEY;
         public int coinType = -1;
 
         public override void SetStaticDefaults()

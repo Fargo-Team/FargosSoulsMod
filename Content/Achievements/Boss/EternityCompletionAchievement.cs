@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Achievements
 {
     public class EternityCompletionAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
 
         public override int Index => 11;
 

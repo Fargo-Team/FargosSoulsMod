@@ -1,5 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories;
 using FargowiltasSouls.Content.Rarities;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class BurningDesire : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.BurningDesire.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class HallowSword : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", "HallowSword");
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.HallowSword.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
@@ -251,8 +251,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             bool force = Projectile.localAI[0] == 1;
             Vector2 pos = Projectile.Center - Main.screenPosition;
-            Texture2D value = force ? FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSwordWizard").Value : TextureAssets.Projectile[Type].Value;
-            Texture2D glowValue = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSword" + (force ? "Wizard" : "") + "_glow").Value;
+            Texture2D value = force ? FargoTexture.Content.Projectiles.Weapons.Minions.HallowSwordWizard.Asset.Value : TextureAssets.Projectile[Type].Value;
+            Texture2D glowValue = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/Minions/" + "HallowSword" + (force ? "Wizard" : "") + "_glow").Value;
             Vector2 offset = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
             pos += offset;
             Vector2 origin = value.Size() / 2f;

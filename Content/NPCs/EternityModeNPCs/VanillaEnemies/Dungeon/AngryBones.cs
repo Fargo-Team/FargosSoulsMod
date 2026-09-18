@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
@@ -64,9 +64,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Arm");
-            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Arm");
-            swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"AngryBonesSpear");
+            Asset<Texture2D> arm = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon/NPC_{npc.type}_Arm");
+            armTexture = $"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/DungeonNPC_{npc.type}_Arm";
+            swordTexture = $"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon/AngryBonesSpear";
             armSource = new(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = npc.type switch
             {
@@ -350,7 +350,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
             //Main.NewText(HeldProjectile);
 
-            Asset<Texture2D> armless = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon", $"NPC_{npc.type}_Armless");
+            Asset<Texture2D> armless = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon/" + $"NPC_{npc.type}_Armless");
 
             int variant = npc.type switch
             {

@@ -1,8 +1,9 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,7 +45,11 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             // If there's a free unused bar, transform it into the new bar
             if (Instance.Children.FirstOrDefault(b => b is UICooldownBar cdBar && !cdBar.Active) is UICooldownBar freeBar)
-            {
+            {   
+                freeBar.BarTexture ??= FargoTexture.UI.CooldownBar.Asset.Value;
+                freeBar.FillTexture ??= FargoTexture.UI.CooldownBarFill.Asset.Value;
+                freeBar.TicksTexture ??= FargoTexture.UI.CooldownBarTicks.Asset.Value;
+
                 freeBar.Opacity = 0f;
                 freeBar.Active = true;
 
@@ -59,7 +64,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
             else
             {
-                UICooldownBar newBar = new(nameKey, FargoAssets.UI.CooldownBarTexture.Value, FargoAssets.UI.CooldownBarFillTexture.Value, FargoAssets.UI.CooldownBarTicksTexture.Value, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
+                UICooldownBar newBar = new(nameKey, FargoTexture.UI.CooldownBar.Asset.Value, FargoTexture.UI.CooldownBarFill.Asset.Value, FargoTexture.UI.CooldownBarTicks.Asset.Value, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
                 int nY = i;
                 newBar.Left.Set(x, 0);
                 newBar.Top.Set(y + nY * (SpaceBetweenBars + BarHeight), 0);

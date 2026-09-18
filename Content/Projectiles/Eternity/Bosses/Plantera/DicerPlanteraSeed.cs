@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
     public class DicerPlanteraSeed : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", Name + "1");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.DicerPlanteraSeed1.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = SpriteType <= 0 ? TextureAssets.Projectile[Type].Value : FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Plantera", Name + SpriteType, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture = SpriteType <= 0 ? TextureAssets.Projectile[Type].Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/Plantera/" + Name + SpriteType, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture);
             return false;
         }

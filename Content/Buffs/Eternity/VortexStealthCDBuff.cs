@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         public static int STEALTH_UPTIME => 420;
         public static int STEALTH_DOWNTIME => 1080;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.VortexStealthCDBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class CrystalSkull : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.CrystalSkull.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 2;
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.localAI[0]++;
                 if (Projectile.owner == Main.myPlayer)
-                    CooldownBarManager.Activate("CrystalSkullMinionCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "CrystalSkull").Value, Color.WhiteSmoke, () => Projectile.localAI[0] / (chargeTime * 2f), displayAtFull: true, activeFunction: Projectile.Alive);
+                    CooldownBarManager.Activate("CrystalSkullMinionCharge", FargoTexture.Content.Items.Accessories.Eternity.CrystalSkull.Asset.Value, Color.WhiteSmoke, () => Projectile.localAI[0] / (chargeTime * 2f), displayAtFull: true, activeFunction: Projectile.Alive);
 
                 if (Projectile.localAI[0] == chargeTime * 2f)
                 {

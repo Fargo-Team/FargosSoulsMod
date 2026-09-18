@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using System.Collections.Generic;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class EnchantmentAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
 
         public override int Index => 0;
 

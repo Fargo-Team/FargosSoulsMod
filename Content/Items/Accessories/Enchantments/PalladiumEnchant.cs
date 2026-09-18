@@ -1,5 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
 
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("PalladiumEnchantHeal", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "PalladiumEnchant").Value, new(245, 172, 40),
+                    CooldownBarManager.Activate("PalladiumEnchantHeal", FargoTexture.Content.Items.Accessories.Enchantments.PalladiumEnchant.Asset.Value, new(245, 172, 40),
                         () => Main.LocalPlayer.GetCooldown<PalladiumEffect>() / 80f, true, activeFunction: player.HasEffect<PalladiumEffect>);
             }
 

@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Misc;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class Sparkthrower : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Sparkthrower.KEY;
         public override void SetDefaults()
         {
             Item.width = 50;
@@ -52,20 +52,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             return false;
         }
-
-        public override void AddRecipes()
-        {
-            Recipe.Create(Type)
-                .AddIngredient<GizmoParts>(2)
-                .AddIngredient<Planks>(15)
-                .AddTile(TileID.Anvils)
-                .Register();           
-        }
     }
 
     public class SparkthrowerHoldout : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.SparkthrowerHoldout.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;
@@ -165,7 +156,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             Player player = Main.player[Projectile.owner];
             Texture2D texture = TextureAssets.Projectile[Type].Value;
-            Texture2D glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Misc", Name + "_Glow").Value;
+            Texture2D glowMask = FargoTexture.Content.Items.Weapons.Misc.SparkthrowerHoldout_Glow.Asset.Value;
             Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
             Rectangle rect = new(0, 30 * Projectile.frame, 58, 30);
             Vector2 origin = rect.Size() / 2;

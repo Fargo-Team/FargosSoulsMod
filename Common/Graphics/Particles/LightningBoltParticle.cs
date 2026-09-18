@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -41,13 +41,13 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
         public override void Draw(SpriteBatch spriteBatch)
         {
-            var bloom = FargoAssets.BloomParticleTexture.Value;
+            var bloom = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
             Vector2 origin = bloom.Size() / 2;
 
             spriteBatch.Draw(bloom, Position - Main.screenPosition, null, DrawColor * Opacity * 0.65f, Rotation, origin, Scale * 2.5f, SpriteEffects.None, 0);
 
             //var shader = ShaderManager.GetShader("FargowiltasSouls.LightningBoltParticleShader");
-            //shader.SetTexture(FargoAssets.CrustyNoise, 1);
+            //shader.SetTexture(FargoTexture.Noise.CrustyNoise.Asset, 1);
             //shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
             //shader.TrySetParameter("mainColor", DrawColor.ToVector4());
 

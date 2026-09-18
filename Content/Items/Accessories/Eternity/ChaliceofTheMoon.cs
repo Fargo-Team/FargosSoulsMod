@@ -2,7 +2,7 @@
 using Fargowiltas.Common.Systems;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.Buffs;
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     [LegacyName("GalacticGlobe")]
     public class ChaliceofTheMoon : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.ChaliceofTheMoon.KEY;
         public override bool Eternity => true;
         public override void SetStaticDefaults()
         {

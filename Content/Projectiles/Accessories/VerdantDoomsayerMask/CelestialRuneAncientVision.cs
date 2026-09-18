@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
 {
     public class CelestialRuneAncientVision : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/LunaticCultist", "AncientVision");
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.AncientVision.KEY;
 
         public override void SetStaticDefaults()
         {

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class AccursedAnkh : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.AccursedAnkh.KEY;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));

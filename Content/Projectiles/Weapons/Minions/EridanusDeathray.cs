@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class EridanusDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "ShadowDeathray");
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public EridanusDeathray() : base(20, 0.7f) { }
 
         public override void SetStaticDefaults()
@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 baseDrawPoints[i] += offsets[i];
             }
 
-            FargoSoulsUtil.SetTexture1(FargoAssets.CracksNoise.Value);
+            FargoSoulsUtil.SetTexture1(FargoTexture.Noise.CracksNoise.Asset.Value);
 
             shader.TrySetParameter("laserDirection", Projectile.velocity.SafeNormalize(Vector2.UnitY));
 

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Core.Globals;
@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class LightningRodBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.LightningRodBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

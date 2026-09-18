@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 swordRotation = MathHelper.ToRadians(165);
                 swordAngle = MathHelper.ToRadians(45);
                 armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
-                armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms");
+                armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.Skeleton_Arms.KEY;
                 swordTexture = "Terraria/Images/Item_" + ItemID.BoneSword;
                 armSource = new Rectangle(0, 10 * MeleeSkeletons.AsSpan().IndexOf(npc.type), 16, 8);
                 ShoulderOffset = new Vector2(9, 2);
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 if (npc.type == NPCID.ArmoredSkeleton)
                 {
                     swordTexture = FargoSoulsUtil.VanillaTextureItem(ItemID.BeamSword);
-                    armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Armored_Skeleton_Arm");
+                    armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.Armored_Skeleton_Arm.KEY;
                     armSource = null;
                 }
             }
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     break;
             }
 
-            Asset<Texture2D> skele = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", name);
+            Asset<Texture2D> skele = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern/" + name);
             int frameNumber = npc.frame.Y / npc.frame.Height;
             Rectangle frame = new(0, skele.Height() / Main.npcFrameCount[npc.type] * frameNumber, skele.Width(), skele.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Buffs.Pets;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class MiniCoffin : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Pets", Name);
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.MiniCoffin.KEY;
 
         public override void SetStaticDefaults()
         {

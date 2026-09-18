@@ -1,16 +1,20 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Primitives;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 {
-    public class SpiritShotFriendly : ModProjectile, IPixelatedPrimitiveRenderer
+    public class SpiritShotFriendly : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
@@ -126,8 +130,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             float threshold = 0.1f;
             if (completionRatio < threshold)
             {
-
-                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
+                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / threshold);
             }
             completionRatio = (completionRatio - threshold) / (1 - threshold);
             return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
@@ -137,12 +140,48 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
         {
             return Color.Lerp(Color.HotPink, Color.Transparent, completionRatio) * 0.7f;
         }
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        
+        public static Vector3[] ToVector3s(Projectile p)
         {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
+            var v = p.oldPos;
+
+            var v3 = new List<Vector3>();
+            for (int i = 0; i < v.Length; i++)
+            {
+                if (v[i] != Vector2.Zero)
+                    v3.Add(new Vector3(v[i].X - Main.screenPosition.X + p.width / 2, v[i].Y - Main.screenPosition.Y + p.height / 2, 0));
+            }
+
+            return v3.ToArray();
+        }
+        private static WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Vector3[] trailPositions = ToVector3s(Projectile);
+            if (trailPositions.Length < 2)
+                return false;
+
+            Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
+
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.baseWidth = Projectile.scale * Projectile.width * 0.85f;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(Shader.Shader, Matrix.Identity, Matrix.Identity, projection);
+            using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, WidthFunction, ColorFunction,
+                PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
+                textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: 0);
+            shaderScope.Draw(trailMesh.View);
+
+            SanePrimitiveRenderer.DrawMesh(Matrix.Identity, Matrix.Identity, projection, trailMesh.View);
+            return false;
         }
     }
 }

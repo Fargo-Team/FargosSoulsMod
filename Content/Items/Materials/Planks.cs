@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using Terraria;
 using Terraria.ID;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Materials
     [LegacyName("LivingWoodPlanks")]
     public class Planks : ModItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
+        public override string Texture => FargoTexture.Content.Items.Materials.Planks.KEY;
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 50;

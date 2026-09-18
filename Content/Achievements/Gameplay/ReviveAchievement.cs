@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿ 
 using FargowiltasSouls.Content.Achievements.Obtainment;
 using System.Collections.Generic;
 using Terraria;
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
 {
     public class ReviveAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "GameplayAchievements");
+        public override string TextureName => FargoTexture.Content.Achievements.GameplayAchievements.KEY;
 
         public override int Index => 0;
         public CustomFlagCondition Condition { get; private set; }

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Assets.Textures;
+ 
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Projectiles.Accessories;
 using FargowiltasSouls.Content.Rarities;
@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -17,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     public class SparklingAdoration : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.SparklingAdoration.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
@@ -72,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 string sprite = burningDesire ? "BurningDesire" : "SparklingAdoration";
                 int frames = burningDesire ? 26 : 11;
                 Color color = burningDesire ? new(255, 35, 108) : Color.Pink;
-                CooldownBarManager.Activate("SparklingAdorationGraze", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", sprite).Value, color, () => (float)(fargoPlayer.DeviGrazeBonus / GrazeCap(fargoPlayer)), true, 0, () => fargoPlayer.DeviGraze, frames);
+                CooldownBarManager.Activate("SparklingAdorationGraze", ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Items/Accessories/Eternity/" + sprite).Value, color, () => (float)(fargoPlayer.DeviGrazeBonus / GrazeCap(fargoPlayer)), true, 0, () => fargoPlayer.DeviGraze, frames);
             }
 
             if (!Main.dedServ)

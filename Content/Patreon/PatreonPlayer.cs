@@ -22,6 +22,8 @@ namespace FargowiltasSouls.Content.Patreon
 {
     public class PatreonPlayer : ModPlayer
     {
+        public bool nameMessage;
+
         #region Name Effects
         public bool Gittle;
         public bool Sasha;
@@ -42,6 +44,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool xolr;
         public bool Caradon;
         public bool threedeadgod;
+        public bool giftguy;
 
         public int LuminaPotionStacks;
         #endregion
@@ -127,6 +130,7 @@ namespace FargowiltasSouls.Content.Patreon
             xolr = false;
             Caradon = false;
             threedeadgod = false;
+            giftguy = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -134,12 +138,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah ||
-                Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod)
-            {
-                string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
-                Main.NewText($"{text}, {Player.name}!");
-            }
+            nameMessage = true;
         }
 
         public override void PostUpdateMiscEffects()
@@ -282,6 +281,20 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.manaCost += 0.2f;
                     Player.GetAttackSpeed(DamageClass.Melee) -= 0.15f;
                     break;
+                case "giftguy":
+                    giftguy = true;
+                    break;
+            }
+
+            if (nameMessage)
+            {
+                nameMessage = false;
+                if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah ||
+                    Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod || giftguy)
+                {
+                    string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
+                    Main.NewText($"{text}, {Player.name}!");
+                }
             }
 
             if (CompOrb && Player.itemAnimation > 0)

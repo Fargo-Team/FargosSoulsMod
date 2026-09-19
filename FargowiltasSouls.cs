@@ -1205,7 +1205,7 @@ namespace FargowiltasSouls
         public static TitleLinkButton MakeSimpleButton(string textKey, string linkUrl, int horizontalFrameIndex)
         {
             //yummy vanilla code 
-            Asset<Texture2D> val = FargoTexture.UI.TitleLinkButtons.Asset;
+            Asset<Texture2D> val = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/UI/TitleLinkButtons", AssetRequestMode.ImmediateLoad);
             Rectangle value = val.Frame(4, 2, horizontalFrameIndex);
             Rectangle value2 = val.Frame(4, 2, horizontalFrameIndex, 1);
             value.Width--;

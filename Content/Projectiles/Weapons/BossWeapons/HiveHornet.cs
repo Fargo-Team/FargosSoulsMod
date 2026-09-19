@@ -1,8 +1,4 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
 using System.IO;
@@ -12,7 +8,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {

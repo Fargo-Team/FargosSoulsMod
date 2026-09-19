@@ -72,6 +72,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 
             bool isTerry = player.name.ToLower().Contains("terry");
             bool isLumina = player.Patreon().Lumina;
+            bool isGiftGuy = player.Patreon().giftguy;
 
             if (isTerry)
             {
@@ -96,6 +97,19 @@ namespace FargowiltasSouls.Content.Items.Misc
                 player.QuickSpawnItem(null, ItemID.PurpleDye);
                 player.QuickSpawnItem(null, ItemID.BrightPurpleDye);
                 player.QuickSpawnItem(null, ItemID.NebulaDye);
+            }
+
+            if (isGiftGuy)
+            {
+                player.QuickSpawnItem(null, ItemID.GoldCoin, 10);
+                player.QuickSpawnItem(null, ItemID.MagicLantern);
+                player.QuickSpawnItem(null, ItemID.DirtiestBlock);
+                player.QuickSpawnItem(null, ItemID.MoneyTrough);
+                if (player.difficulty != PlayerDifficultyID.Creative)
+                {
+                    player.QuickSpawnItem(null, ItemID.GrapplingHook);
+                    player.QuickSpawnItem(null, ItemID.CreativeWings);
+                }
             }
 
             //only give once per world

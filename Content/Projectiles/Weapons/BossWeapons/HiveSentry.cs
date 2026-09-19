@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Verlet;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Microsoft.Xna.Framework;
@@ -7,6 +8,7 @@ using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -67,8 +69,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             Projectile.velocity = (Projectile.velocity + gravityacc).RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
             Projectile.rotation = Projectile.position.AngleTo(hornet.position) + MathHelper.PiOver2;
-
-            if (Math.Abs(Main.windSpeedCurrent) > 0)
+            
+            // wind
+            Tile tile = Framing.GetTileSafely(Projectile.position.ToPoint());
+            if (Math.Abs(Main.windSpeedCurrent) > 0 && Projectile.position.Y > Main.worldSurface && !(tile != null && tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType]))
                 Projectile.velocity.X += Main.windSpeedCurrent * 0.2f;
 
             if (Projectile.Distance(hornet.Bottom + offset) > 45)
@@ -183,6 +187,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source, Projectile projectile)
         {
+            SoundEngine.PlaySound(FargosSoundRegistry.HiveHit, pos);
             Projectile.NewProjectile(source, pos, Vector2.Zero, ModContent.ProjectileType<HiveField>(), 0, 0, projectile.owner, ai0: 35, ai1: 0.5f);
 
             if (timer % 1 == 0 && FargoSoulsUtil.HostCheck)

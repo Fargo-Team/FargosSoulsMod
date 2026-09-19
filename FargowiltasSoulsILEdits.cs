@@ -332,6 +332,25 @@ namespace FargowiltasSouls
             cursor.Remove();
         }
     }
+    internal sealed class Kill_Plantera_Seed_Homing_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.AI_001 += KillPlanteraSeedHoming;
+        public static void KillPlanteraSeedHoming(ILContext il)
+        {
+            // Remove Plantera's seed slight homing in Eternity Mode.
+            var cursor = new ILCursor(il);
+            // Thankfully this is the only instance of checking Main.expertMode in the entire method.
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchCall<Main>("get_expertMode")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Plantera seed homing IL edit failed.");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), il);
+                return;
+            }
+            // Emit a delegate checking for Eternity Mode being disabled, then AND with the previous Expert Mode value.
+            cursor.EmitDelegate<Func<bool>>(() => !WorldSavingSystem.EternityMode);
+            cursor.Emit(OpCodes.And);
+        }
+    }
     internal sealed class Projectile_AI_026_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.AI_026 += Projectile_AI_026_IL;

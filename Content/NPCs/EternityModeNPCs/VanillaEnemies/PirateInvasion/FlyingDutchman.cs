@@ -70,6 +70,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (FirstTick) //just trying to get the damn texture to load before the first time it actually needs to draw so that it actually freaking draws on the first frame its needed
+            {
+                Asset<Texture2D> loader = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Dutchman_MouthOpen.Asset;
+            }
             if (npc.IsABestiaryIconDummy) return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             Asset<Texture2D> ship = TextureAssets.Npc[NPCID.PirateShip];
             Asset<Texture2D> flag = TextureAssets.Extra[ExtrasID.PirateShipFlag];
@@ -312,6 +316,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         public int Attack;
         public override bool SafePreAI(NPC npc)
         {
+            if (FargoWorld.AbomClearCD == 7200)
+            {
+                npc.active = false;
+                return false;
+            }
             CannonPositions = [RelativePosNoScale(75, -10), RelativePosNoScale(7, -10), RelativePosNoScale(-61, -10), RelativePosNoScale(-130, -10)];
             //npc.velocity *= 0;
             Vector2 RelativePosNoScale(float x, float y)
@@ -853,7 +862,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             npc.dontTakeDamage = true;
             int NPCCount = 0;
-
+            npc.damage = 0;
             int maxSpawns = 10;
             int rate = 200;
             Player target = null;

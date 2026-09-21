@@ -51,6 +51,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle SlimeSlingingSlash2 = new(WeaponsPath + "SlimeSlingingSlash2");
         public static readonly SoundStyle SlimeSlingingSlash3 = new(WeaponsPath + "SlimeSlingingSlash3");
         public static readonly SoundStyle HiveHit = new SoundStyle(WeaponsPath + "HiveHit_", 3) with { MaxInstances = 3, Volume = 0.8f, Type = SoundType.Sound };
+        public static readonly SoundStyle CorpseFlowerCough = new SoundStyle(WeaponsPath + "cough", 3) with { PitchVariance = 0.5f };
 
 
         // Trojan

@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.DrawLayers
 
             Vector2 drawPos = (drawPlayer.gravDir > 0 ? drawPlayer.Bottom : drawPlayer.Top) - Main.screenPosition;
             drawPos.Y += 48 * drawPlayer.gravDir;
+            drawPos.Y += drawPlayer.gfxOffY;
 
             const float scale = 2f;
 

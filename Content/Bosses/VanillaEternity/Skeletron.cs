@@ -43,7 +43,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool DroppedSummon;
         public bool SpawnedArms;
-        public bool HasSaidEndure;
         public bool FirstCycle;
 
         bool Skipped = false;
@@ -193,7 +192,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
             }
 
-            if (Phase == 4 || Main.IsItDay()) // dg phase
+            if (Main.IsItDay()) // dg
             {
                 noArms = true;
             }
@@ -584,39 +583,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float markiplier = GetDR(npc);
             npc.lifeRegen = (int)(npc.lifeRegen * markiplier);
             damage = (int)(damage * markiplier);
-        }
-
-        public override bool CheckDead(NPC npc)
-        {
-            if (npc.ai[1] != 2f && WorldSavingSystem.MasochistModeReal)
-            {
-                SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-
-                npc.life = npc.lifeMax / 176;
-                if (npc.life < 50)
-                    npc.life = 50;
-
-                if (WorldSavingSystem.SwarmActive && npc.life > 333)
-                    npc.life = 333;
-
-                npc.defense = 9999;
-                npc.damage = npc.defDamage * 15;
-
-                npc.ai[1] = 2f;
-                npc.netUpdate = true;
-                NetSync(npc);
-
-                if (!HasSaidEndure)
-                {
-                    HasSaidEndure = true;
-                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.NPCs.EMode.GuardianForm", new Color(175, 75, 255), npc.FullName);
-                }
-
-                Phase = 4;
-                return false;
-            }
-
-            return base.CheckDead(npc);
         }
 
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)

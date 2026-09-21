@@ -270,6 +270,28 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.pStone = true;
                     Player.shinyStone = true;
                     Player.ammoCost80 = true;
+                    if (NPC.downedSlimeKing || NPC.downedBoss1)
+                    {
+                        Player.accDivingHelm = true;
+                        Player.accFlipper = true;
+                    }
+                    if (Main.hardMode)
+                    {
+                        Player.accRunSpeed = Math.Max(Player.accRunSpeed, 6.75f);
+                        Player.rocketBoots = Player.vanityRocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
+                        Player.moveSpeed += 0.08f;
+                        Player.iceSkate = true;
+                        Player.waterWalk = true;
+                        Player.fireWalk = true;
+                        Player.lavaMax += 420;
+                        Player.lavaRose = true;
+                    }
+                    if (NPC.downedPlantBoss)
+                    {
+                        Player.discountEquipped = true;
+                        Player.hasLuckyCoin = true;
+                        Player.goldRing = true;
+                    }
                     break;
                 case "3deadgod":
                     threedeadgod = true;

@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             else d.scale *= 0.6f;
                             d.velocity += velocity / 3f;
                         }
-                        SoundEngine.PlaySound(SoundID.Item66 with { Pitch = 1.5f, Volume = 0.6f }, Projectile.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/CorpseFlower/cough") with { Variants = [1, 2, 3], PitchVariance = 0.5f });
                     }
 
                     if (Projectile.frame >= 4)

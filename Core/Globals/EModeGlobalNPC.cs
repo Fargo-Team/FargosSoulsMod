@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Core.Globals
             if (BeetleTimer > 0 && npc.Hostile())
             {
                 Vector2 pos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
-                float scale = Main.rand.NextFloat(0.4f, 0.8f);
+                float scale = Main.rand.NextFloat(0.15f, 0.3f);
                 if (BeetleOffenseAura)
                 {
                     Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(1.6f, 2.4f));
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (BeetleDefenseAura)
                 {
                     Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(1.6f, 2.4f));
-                    Particle p = new SmallSparkle(pos + npc.velocity, vel + npc.velocity, Color.DarkCyan, scale / 2, Main.rand.Next(20, 30));
+                    Particle p = new SmallSparkle(pos + npc.velocity, vel, Color.DarkCyan, scale, Main.rand.Next(20, 30));
                     if (Main.rand.NextBool(5)) p.Spawn();
 
                     //knockback res up
@@ -1022,21 +1022,6 @@ namespace FargowiltasSouls.Core.Globals
             //normal damage calc
             base.ModifyIncomingHit(npc, ref modifiers);
         }
-
-        //make aura enemies display them one day(tm)
-        /*public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Color drawColor)
-        {
-            for (int i = 0; i < auraDebuffs.Count; i++)
-            {
-                Texture2D buffIcon = Main.buffTexture[auraDebuffs[i]];
-                Color buffColor = drawColor * 0.5f;
-                Vector2 drawPos = npc.Top;
-                drawPos.Y -= 32f;
-                float mid = auraDebuffs.Count / 2f - 0.5f;
-                drawPos.X -= 32f * (i - mid);
-                Main.EntitySpriteDraw(buffIcon, drawPos - Main.screenPosition + new Vector2(0f, npc.gfxOffY), buffIcon.Bounds, buffColor, 0, buffIcon.Bounds.Size() / 2, 1f, SpriteEffects.None, 0);
-            }
-        }*/
 
         public static void Horde(NPC npc, int size)
         {

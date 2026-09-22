@@ -16,15 +16,17 @@ float EaseOutQuadratic(float x)
 {
     return 1.0f - pow(1.0f - x, 2.0f);
 }
-
+float4 quantize (float4 base, float step)
+{
+    return floor(base * step) / step;
+}
 float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) : COLOR0
 {
     // pixelate
-    float pixelationLevel = screenSize * 0.5;
+    float pixelationLevel = screenSize * 0.4;
     uv = floor(uv * pixelationLevel) / pixelationLevel;
     
     float2 worldUV = screenPosition + screenSize * uv;
-    float2 provUV = anchorPoint / screenSize;
     float worldDistance = distance(worldUV, anchorPoint);
     float adjustedTime = time * 0.1;
     
@@ -43,9 +45,9 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     polar.x *= 0.125;
     polar.y *= 10;
     
-    float4 noiseMesh = tex2D(diagonalNoise, polar - adjustedTime * float2(0, -1));
-    float4 noiseMesh2 = tex2D(diagonalNoise, polar - adjustedTime * float2(-1.39, 0.8));
-    float4 ringDistortion = tex2D(diagonalNoise, polar - adjustedTime) * 0.7;
+    float4 noiseMesh = quantize(tex2D(diagonalNoise, polar - adjustedTime * float2(0, 1)), 30);
+    float4 noiseMesh2 = quantize(tex2D(diagonalNoise, polar - adjustedTime * float2(-1.39, 0.8)), 30);
+    float4 ringDistortion = quantize(tex2D(diagonalNoise, polar - adjustedTime) * 0.7, 30);
     float textureMesh = noiseMesh.g * 0.33 + noiseMesh2.g * 0.33;
     
     // color
@@ -53,7 +55,7 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     float4 midColor = float4(0.659, 0.533, 0.016, 1);
     
     float4 color;
-    color = lerp(darkColor, midColor, 0.8);
+    color = quantize(lerp(darkColor, midColor, 0.8), 10);
     
     float opacity = 1;
     opacity /= pow(abs(textureMesh), 1);
@@ -67,9 +69,9 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     float final = (noiseMesh.r * ring);
     float4 finalFORREALS = (final.xxxx * opacity) * color * worldLight / max(fade01 * opacity, 1.5);
     
-    if (FadeDuration <= 10)
+    if (FadeDuration <= 15)
     {
-        finalFORREALS *= float4(alphaFade, alphaFade, alphaFade, 0);
+        finalFORREALS *= alphaFade;
     }
     if (FadeDuration <= 1)
     {

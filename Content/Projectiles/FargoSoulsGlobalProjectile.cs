@@ -1672,7 +1672,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 target.AddBuff(BuffID.Frostburn, 150);
             }
 
-            if (projectile.type == ProjectileID.IceBlock && Main.player[projectile.owner].HasEffect<FrigidGraspKeyEffect>())
+            if (projectile.type == ProjectileID.IceBlock && Main.player[projectile.owner].HasEffect<FreezingLungsKeyEffect>())
             {
                 target.AddBuff(BuffID.Frostburn, 360);
             }

@@ -151,7 +151,7 @@ InstallLightningEffect: {
 		'''
 }
 
-FrigidGraspKeyEffect: {
+FreezingLungsKeyEffect: {
 	DisplayName: Морозное заклинание
 	Tooltip:
 		'''

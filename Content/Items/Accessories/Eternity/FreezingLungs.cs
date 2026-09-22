@@ -5,23 +5,29 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
-    [LegacyName("FrigidGemstone")]
-    public class FrigidGrasp : SoulsItem
+    public class FreezingLungs : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.FrigidGrasp.KEY;
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.FreezingLungs.KEY;
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>()];
+            [AccessoryEffectLoader.GetEffect<FreezingLungsKeyEffect>()];
+
+        public override void SetStaticDefaults()
+        {
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 7));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+        }
 
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 20;
+            Item.width = 42;
+            Item.height = 44;
             Item.accessory = true;
             Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
@@ -29,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public static void ActiveEffects(Player player, Item item)
         {
-            player.AddEffect<FrigidGraspKeyEffect>(item);
+            player.AddEffect<FreezingLungsKeyEffect>(item);
             player.buffImmune[BuffID.Frostburn] = true;
             player.buffImmune[BuffID.Chilled] = true;
         }
@@ -43,21 +49,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             damageClass = DamageClass.Magic;
             tooltipColor = null;
             scaling = null;
-            return FrigidGraspKeyEffect.BaseDamage(Main.LocalPlayer);
+            return FreezingLungsKeyEffect.BaseDamage(Main.LocalPlayer);
         }
     }
 
-    public class FrigidGraspKeyEffect : AccessoryEffect
+    public class FreezingLungsKeyEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
-        public override int ToggleItemType => ModContent.ItemType<FrigidGrasp>();
+        public override int ToggleItemType => ModContent.ItemType<FreezingLungs>();
         public static int BaseDamage(Player player) => (int)(30 * player.ActualClassDamage(DamageClass.Magic));
         public override void ActiveSkillHeld(Player player, bool stunned)
         {
             if (stunned)
                 return;
-            player.FargoSouls().FrigidGraspKey();
+            player.FargoSouls().FreezingLungsKey();
         }
     }
 }

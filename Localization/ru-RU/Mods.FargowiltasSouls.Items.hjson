@@ -1035,7 +1035,7 @@ BionomicCluster: {
 	VanityTooltip: "[i:FargowiltasSouls/SandsofTime] Пока в мире нет боссов, вы быстрее возрождаетесь"
 	RuminateTooltip:
 		'''
-		Даёт иммунитет к [i:FargowiltasSouls/SandsofTime] «Сильному ветру» (работает в инвентаре или слотах для украшений), [i:FargowiltasSouls/FrigidGrasp] «Ледяному ожогу», «Охлаждению», [i:FargowiltasSouls/NymphsPerfume] «Сглазу» и [i:FargowiltasSouls/SqueakyToy] «Игрушке-пищалке»
+		Даёт иммунитет к [i:FargowiltasSouls/SandsofTime] «Сильному ветру» (работает в инвентаре или слотах для украшений), [i:FargowiltasSouls/FreezingLungs] «Ледяному ожогу», «Охлаждению», [i:FargowiltasSouls/NymphsPerfume] «Сглазу» и [i:FargowiltasSouls/SqueakyToy] «Игрушке-пищалке»
 		[i:FargowiltasSouls/NymphsPerfume] Ваши атаки периодически вызывают похищающие здоровье сердца
 		[i:FargowiltasSouls/SqueakyToy] У вражеских атак есть 10% шанс пискнуть и нанести вам 1 единицу урона
 		[i:FargowiltasSouls/SandsofTime] Используйте, чтобы сохранить вашу позицию, позволяя вам телепортироваться к ней один раз через карту
@@ -1219,7 +1219,7 @@ EurusSock: {
 	Tooltip: Владелец может бегать чуть быстрее обычного
 }
 
-FrigidGrasp: {
+FreezingLungs: {
 	DisplayName: Морозная хватка
 	Tooltip:
 		'''

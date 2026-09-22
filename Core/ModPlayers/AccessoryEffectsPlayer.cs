@@ -109,12 +109,12 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
 
-        public void FrigidGraspKey()
+        public void FreezingLungsKey()
         {
-            if (Player.GetCooldown<FrigidGraspKeyEffect>() > 0)
+            if (Player.GetCooldown<FreezingLungsKeyEffect>() > 0)
                 return;
 
-            Player.SetCooldown<FrigidGraspKeyEffect>(60 * 20);
+            Player.SetCooldown<FreezingLungsKeyEffect>(60 * 20);
 
             SoundEngine.PlaySound(SoundID.Item28, Player.Center);
             var dir = Player.SafeDirectionTo(Main.MouseWorld);
@@ -125,7 +125,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 var pos = target + perpendicular * i * 16;
                 var tilePos = pos.ToTileCoordinates();
-                Projectile.NewProjectile(Player.GetSource_EffectItem<FrigidGraspKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FrigidGraspProjectile>(), FrigidGraspKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
+                Projectile.NewProjectile(Player.GetSource_EffectItem<FreezingLungsKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FreezingLungsProjectile>(), FreezingLungsKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
             }
             
         }

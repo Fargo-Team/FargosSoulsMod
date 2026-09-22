@@ -1059,7 +1059,7 @@ BionomicCluster: {
 	DisplayName: 生态球
 	Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/FrigidGemstone]霜冻、[i:FargowiltasSouls/WretchedPouch]暗影焰、[i:FargowiltasSouls/SqueakyToy]吱吱响的玩具、[i:FargowiltasSouls/ConcentratedRainbowMatter]宇宙之焰减益
+		免疫[i:FargowiltasSouls/FreezingLungs]霜冻、[i:FargowiltasSouls/WretchedPouch]暗影焰、[i:FargowiltasSouls/SqueakyToy]吱吱响的玩具、[i:FargowiltasSouls/ConcentratedRainbowMatter]宇宙之焰减益
 		免疫[i:FargowiltasSouls/WyvernFeather]折翼、跛足、[i:FargowiltasSouls/TribalCharm]被网住和净化减益
 		免疫[i:FargowiltasSouls/NymphsPerfume]热恋、恶臭、[i:FargowiltasSouls/SecurityWallet]迈达斯和着魔减益
 		[i:FargowiltasSouls/SandsofTime]使用以传送到你上一次死亡的地点
@@ -1072,7 +1072,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/TimsConcoction]某些敌人在死亡时会掉落药水
 		[i:FargowiltasSouls/TribalCharm]手动点击攻击时，增加30%非召唤伤害
 		[c/00FFFF:当该饰品放在背包中或时装栏时，下列效果也会生效（右键点击以禁用）：]
-		    免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/RunicCandle]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
+		    免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/RunicCandle]窒息、[i:FargowiltasSouls/FreezingLungs]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
 		    [i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
 		    [i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/RunicCandle]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
 		    [i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
@@ -1082,7 +1082,7 @@ BionomicCluster: {
 		'''
 	VanityTooltip:
 		'''
-		免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/RunicCandle]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
+		免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/RunicCandle]窒息、[i:FargowiltasSouls/FreezingLungs]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
 		[i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
 		[i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/RunicCandle]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
 		[i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
@@ -1090,7 +1090,7 @@ BionomicCluster: {
 		'''
 	/* RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FrigidGrasp] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
+		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FreezingLungs] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
 		[i:FargowiltasSouls/NymphsPerfume] Attacks produce lifestealing hearts occasionally
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
@@ -1278,8 +1278,8 @@ EurusSock: {
 	Tooltip: 穿戴者可跑的很快
 }
 
-FrigidGrasp: {
-	// DisplayName: Frigid Grasp
+FreezingLungs: {
+	// DisplayName: Freezing Lungs
 	/* Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled

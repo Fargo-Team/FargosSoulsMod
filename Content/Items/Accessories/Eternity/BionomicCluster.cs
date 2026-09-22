@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.BionomicCluster.KEY;
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(), AccessoryEffectLoader.GetEffect<TimsInspectEffect>()];
+            [AccessoryEffectLoader.GetEffect<FreezingLungsKeyEffect>(), AccessoryEffectLoader.GetEffect<TimsInspectEffect>()];
 
         public override void SetStaticDefaults()
         {
@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public static void PassiveEffect(Player player, Item item)
         {
-            //FrigidGrasp.PassiveEffects(player, item);
+            //FreezingLungs.PassiveEffects(player, item);
             SandsofTime.PassiveEffects(player);
             //SqueakyToy.PassiveEffects(player, item);
             //NymphsPerfume.PassiveEffects(player, item);
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static void ActiveEffect(Player player, Item item)
         {
             PassiveEffect(player, item);
-            FrigidGrasp.ActiveEffects(player, item);
+            FreezingLungs.ActiveEffects(player, item);
             //SandsofTime.ActiveEffects(player, Item);
             SqueakyToy.ActiveEffects(player, item);
             NymphsPerfume.ActiveEffects(player, item);
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             ActiveEffect(player, Item);
-            player.AddEffect<FrigidGraspKeyEffect>(Item);
+            player.AddEffect<FreezingLungsKeyEffect>(Item);
         }
         public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
         public override bool? UseItem(Player player) => true;
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient<FrigidGrasp>()
+            .AddIngredient<FreezingLungs>()
             .AddIngredient<SandsofTime>()
             .AddIngredient<SqueakyToy>()
             .AddIngredient<NymphsPerfume>()

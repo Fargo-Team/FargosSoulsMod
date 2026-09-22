@@ -399,7 +399,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedEscarghost,
                     () => true,
                     [
-                        ModContent.ItemType<FrigidGrasp>(),
+                        ModContent.ItemType<FreezingLungs>(),
                         ModContent.ItemType<OmmatophoreStaff>(),
                     ],
                     [ModContent.ItemType<WeatherBalloon>()],

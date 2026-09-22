@@ -151,11 +151,11 @@ InstallLightningEffect: {
 		''' */
 }
 
-FrigidGraspKeyEffect: {
-	// DisplayName: Frigid Spell
+FreezingLungsKeyEffect: {
+	// DisplayName: Frigid Breath
 	/* Tooltip:
 		'''
-		Conjures a row of temporary ice blocks in the direction of your cursor
+		Expels a row of temporary ice blocks in the direction of your cursor
 		20 second cooldown
 		''' */
 }

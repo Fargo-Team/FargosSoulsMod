@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy
 {
-    public class FrigidGraspProjectile : ModProjectile, IPixelatedPrimitiveRenderer
+    public class FreezingLungsProjectile : ModProjectile, IPixelatedPrimitiveRenderer
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.NorthPoleSnowflake);
 

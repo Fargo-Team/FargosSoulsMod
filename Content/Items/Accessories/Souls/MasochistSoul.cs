@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
              AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<DiveEffect>(),
              AccessoryEffectLoader.GetEffect<InstallLightningEffect>(),
-             AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(),
+             AccessoryEffectLoader.GetEffect<FreezingLungsKeyEffect>(),
              AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
              AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>(),

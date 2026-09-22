@@ -23,13 +23,19 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class EternitySoul : FlightMasteryWings
     {
 
+        public override string Texture => FargowiltasSouls.LoadWIP? FargoTexture.Content.Items.Accessories.Souls.EternitySoulNew.KEY : FargoTexture.Content.Items.Accessories.Souls.EternitySoul.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
+            if (FargowiltasSouls.LoadWIP)
+            {
+                Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(4, 6, 10));
+            }
+            else
+                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
@@ -104,6 +110,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.value = 200000000;
             Item.shieldSlot = 5;
             Item.defense = 100;
+
+            Item.width = 146;
+            Item.height = 194;
 
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useAnimation = 20;

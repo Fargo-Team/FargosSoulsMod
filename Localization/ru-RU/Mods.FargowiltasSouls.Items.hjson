@@ -4560,3 +4560,8 @@ AcornHammer: {
 	DisplayName: Желудёвый молот
 	// Tooltip: ""
 }
+
+RazorleafStaff: {
+	// DisplayName: Razorleaf Staff
+	// Tooltip: ""
+}

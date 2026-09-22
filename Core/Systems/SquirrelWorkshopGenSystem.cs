@@ -359,7 +359,7 @@ namespace FargowiltasSouls.Core.Systems
             {
                 0 => ModContent.ItemType<AcornHammer>(),
                 1 => ModContent.ItemType<Sparkthrower>(),
-                2 => ItemID.WandofSparking, // agla leaf staff
+                2 => ModContent.ItemType<RazorleafStaff>(),
                 3 => ItemID.BlandWhip, // tail whip
                 4 => ModContent.ItemType<LivingWoodLure>(),
                 5 => ModContent.ItemType<WoodlandCharm>(),

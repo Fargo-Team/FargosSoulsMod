@@ -4530,3 +4530,8 @@ AcornHammer: {
 	DisplayName: Acorn Hammer
 	Tooltip: ""
 }
+
+RazorleafStaff: {
+	DisplayName: Razorleaf Staff
+	Tooltip: ""
+}

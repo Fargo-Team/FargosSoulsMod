@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             else d.scale *= 0.6f;
                             d.velocity += velocity / 3f;
                         }
-                        SoundEngine.PlaySound(FargosSoundRegistry.CorpseFlowerCough);
+                        SoundEngine.PlaySound(FargosSoundRegistry.CorpseFlowerCough with { Volume = 0.4f });
                     }
 
                     if (Projectile.frame >= 4)

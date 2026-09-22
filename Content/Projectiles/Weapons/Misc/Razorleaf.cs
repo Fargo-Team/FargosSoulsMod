@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         {
             base.SetStaticDefaults();
         }
-        public static int MaxTime => 45;
+        public static int MaxTime => 30;
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -51,10 +51,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             Projectile.position = Projectile.Center - Projectile.velocity * Projectile.height / 2;
 
-            float lerper = (float)Projectile.timeLeft / MaxTime;
-            lerper = MathF.Pow(lerper, 2);
-            Projectile.scale = MathF.Sin(lerper * MathHelper.Pi);
-            Projectile.scale *= 1.4f;
+            float lerper = (float)(MaxTime - Projectile.timeLeft) / (MaxTime / 3);
+            if (lerper > 1)
+                lerper = 1;
+            lerper = MathF.Pow(lerper, 0.5f);
+            Projectile.scale = 1.4f * lerper;
 
             Projectile.width = Projectile.height = (int)(40 * Projectile.scale);
             Projectile.Center = Projectile.position + Projectile.velocity * Projectile.height / 2;
@@ -63,15 +64,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             {
                 int dir = Projectile.velocity.X.NonZeroSign();
 
-                Vector2 pos = Projectile.Top + Vector2.UnitX * dir * Main.rand.NextFloat(15, 20);
+                Vector2 pos = Projectile.Top + Vector2.UnitX * dir * Main.rand.NextFloat(15, 30);
                 pos = FargoSoulsUtil.FindGround(pos, true);
-                if (MathF.Abs(pos.Y - Projectile.Center.Y) > 16 * 4)
+                if (MathF.Abs(pos.Y - Projectile.Center.Y) > 16 * 6)
                     return;
 
                 pos.Y -= 8;
 
-                Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * Main.rand.NextFloat(0.1f, 0.3f);
+                Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * Main.rand.NextFloat(-0.1f, 0.5f);
                 Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, ai0: Projectile.ai[0] + 1);
+            }
+        }
+        public override void OnKill(int timeLeft)
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * (Main.rand.NextBool() ? 1 : -1) * Main.rand.NextFloat(0, 7);
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades);
             }
         }
         public override bool ShouldUpdatePosition()

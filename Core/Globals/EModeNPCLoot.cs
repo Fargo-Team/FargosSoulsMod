@@ -517,6 +517,18 @@ namespace FargowiltasSouls.Core.Globals
                         )));
                     break;
 
+                case NPCID.IceGolem:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<FreezingLungs>(), 3));
+
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<FreezingLungs>()));
+                    break;
+
+                case NPCID.SandElemental:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<SandsofTime>(), 3));
+
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ModContent.ItemType<SandsofTime>()));
+                    break;
+
                 case NPCID.RedDevil:
                     break;
             }

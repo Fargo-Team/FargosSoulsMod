@@ -1,17 +1,10 @@
-﻿ 
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+﻿using System;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
-using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
-using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
@@ -22,10 +15,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         {
             base.SetStaticDefaults();
         }
-        public static int MaxTime => 30;
+        public static int MaxTime => 50;
         public override void SetDefaults()
         {
-            base.SetDefaults();
             Projectile.width = Projectile.height = 40;
             Projectile.friendly = true;
             Projectile.hostile = false;
@@ -45,42 +37,57 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         }
         public override void AI()
         {
-            base.AI();
-
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
-
             Projectile.position = Projectile.Center - Projectile.velocity * Projectile.height / 2;
 
-            float lerper = (float)(MaxTime - Projectile.timeLeft) / (MaxTime / 3);
-            if (lerper > 1)
-                lerper = 1;
-            lerper = MathF.Pow(lerper, 0.5f);
-            Projectile.scale = 1.4f * lerper;
+            float lerper = Math.Min(1, (float)(MaxTime - Projectile.timeLeft) / (MaxTime / 3));
+            lerper = Easing.OutBack(lerper);
+
+            //lerper = MathF.Pow(lerper, 0.5f);
+            Projectile.scale = Projectile.ai[2] * lerper;
 
             Projectile.width = Projectile.height = (int)(40 * Projectile.scale);
             Projectile.Center = Projectile.position + Projectile.velocity * Projectile.height / 2;
 
             if (Projectile.timeLeft == MaxTime - 2 && Projectile.ai[0] < 5)
             {
-                int dir = Projectile.velocity.X.NonZeroSign();
+                SoundEngine.PlaySound(SoundID.Grass with { Pitch = 0.5f, PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
 
-                Vector2 pos = Projectile.Top + Vector2.UnitX * dir * Main.rand.NextFloat(15, 30);
+                int dir = Projectile.velocity.X.NonZeroSign();
+                Vector2 pos = Projectile.Bottom + Vector2.UnitX * dir * (20 - Projectile.ai[0] * 3f);
                 pos = FargoSoulsUtil.FindGround(pos, true);
+
+                Tile t = Framing.GetTileSafely(pos.ToTileCoordinates());
+                float slopeOffset = t.IsHalfBlock || t.TopSlope ? -8f : t.BottomSlope ? -16f : 0;
+
                 if (MathF.Abs(pos.Y - Projectile.Center.Y) > 16 * 6)
                     return;
+                pos.Y -= (12f - Projectile.ai[0] * 2.5f) + slopeOffset;
+                Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * 0.2f;
+                Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0] + 1, ai2: Projectile.ai[2] - 0.1f);
+            }
 
-                pos.Y -= 8;
-
-                Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * Main.rand.NextFloat(-0.1f, 0.5f);
-                Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, ai0: Projectile.ai[0] + 1);
+            if (Projectile.timeLeft == MaxTime)
+            {
+                for (int i = 0; i < 10; i++)
+                {
+                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 6);
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.JunglePlants, Scale: 1.3f);
+                    d.velocity = d.velocity * 0.3f + vel;
+                    d.position -= vel * 4;
+                    d.noGravity = true;
+                }
             }
         }
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 10; i++)
             {
-                Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * (Main.rand.NextBool() ? 1 : -1) * Main.rand.NextFloat(0, 7);
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades);
+                Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 3) * Projectile.scale;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.JunglePlants, Scale: 1.3f);
+                d.velocity = d.velocity * 0.3f + vel;
+                d.position -= vel * 4;
+                d.noGravity = true;
             }
         }
         public override bool ShouldUpdatePosition()

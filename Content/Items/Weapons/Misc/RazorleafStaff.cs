@@ -1,5 +1,4 @@
-﻿ 
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+﻿using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -39,15 +38,20 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             int dir = velocity.X.NonZeroSign();
 
-            Vector2 pos = player.Center + dir * Vector2.UnitX * 70;
-            pos = FargoSoulsUtil.FindGround(pos, true);
-            if (MathF.Abs(pos.Y - player.Center.Y) > player.height * 8)
+            position = FargoSoulsUtil.FindGround(player.Center + dir * Vector2.UnitX * 70, true);
+            if (MathF.Abs(position.Y - player.Center.Y) > player.height * 8)
+            {
+                position = player.Center;
+                //velocity = -Vector2.UnitY + Vector2.UnitX * dir * 0.1f;
+                Projectile.NewProjectile(source, position, velocity / 3f, type, damage, knockback, ai2: 1.4f);
                 return false;
+            }
 
-            pos.Y -= 8;
-
-            Vector2 vel = -Vector2.UnitY + Vector2.UnitX * dir * 0.1f;
-            Projectile.NewProjectile(source, pos, vel, type, damage, knockback);
+            Tile t = Framing.GetTileSafely(position.ToTileCoordinates());
+            float slopeOffset = t.IsHalfBlock || t.TopSlope ? -8f : t.BottomSlope ? -16f : 0;
+            position.Y -= 12 + slopeOffset;
+            velocity = -Vector2.UnitY + Vector2.UnitX * dir * 0.1f;
+            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, ai2: 1.4f);
 
             return false;
         }

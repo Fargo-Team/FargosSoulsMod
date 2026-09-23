@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         }
         public override bool? CanDamage()
         {
-            if (HitCounter >= 3)
+            if (HitCounter >= 5)
                 return false;
             return base.CanDamage();
         }

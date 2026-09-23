@@ -344,7 +344,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     {
                         if (Projectile.oldPos[i] == Vector2.Zero) Projectile.oldPos[i] = Projectile.position;
 
-                        path.Add(new Vector3(Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f), 0));
+                        path.Add(new Vector3(Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f) + new Vector2(40, 0).RotatedBy(Projectile.oldRot[i]), 0));
                     }
 
                     var strip = TriangleStripBuilder.BuildStrip(path, width: 120f * SwingVisual, Color.HotPink.MultiplyRGBA(new(SwingVisual, SwingVisual, SwingVisual, SwingVisual)), smoothingSegments: 2, joinStyle: StripJoinStyle.Miter, textured: true);

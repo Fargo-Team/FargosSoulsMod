@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class SoulDust : ModDust
+    public class SoulDust : ModDust
     {
         public override void SetStaticDefaults()
         {

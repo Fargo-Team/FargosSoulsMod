@@ -4527,7 +4527,7 @@ ProspectorEnchant: {
 
 BounshroomInABottle: {
 	// DisplayName: Bounshroom in a Bottle
-	// Tooltip: Allows the holder to double jump
+	// Tooltip: Allows the holder to triple jump
 }
 
 BungusBanner: {
@@ -4539,7 +4539,7 @@ BounshroomInABalloon: {
 	// DisplayName: Bounshroom in a Balloon
 	/* Tooltip:
 		'''
-		Allows the holder to double jump
+		Allows the holder to triple jump
 		Increases jump height
 		''' */
 }
@@ -4548,7 +4548,7 @@ PurpleHorseshoeBalloon: {
 	// DisplayName: Purple Horseshoe Balloon
 	/* Tooltip:
 		'''
-		Allows the holder to double jump
+		Allows the holder to triple jump
 		Increases jump height and negates fall damage
 		''' */
 }

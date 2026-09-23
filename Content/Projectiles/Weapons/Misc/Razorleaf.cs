@@ -49,7 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             if (Projectile.timeLeft == MaxTime - 2 && Projectile.ai[0] < 5)
             {
-                SoundEngine.PlaySound(SoundID.Grass with { Pitch = 0.5f, PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item39 with { PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Grass with { Pitch = 0.5f, PitchVariance = 0.5f, MaxInstances = 5, Volume = 0.8f }, Projectile.Center);
 
                 int dir = Projectile.velocity.X.NonZeroSign();
                 Vector2 pos = Projectile.Bottom + Vector2.UnitX * dir * (20 - Projectile.ai[0] * 3f);

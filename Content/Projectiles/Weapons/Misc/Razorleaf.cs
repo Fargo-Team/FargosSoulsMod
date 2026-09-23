@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         {
             base.SetStaticDefaults();
         }
+        public int HitCounter;
         public static int MaxTime => 50;
         public override void SetDefaults()
         {
@@ -88,6 +89,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 d.position -= vel * 4;
                 d.noGravity = true;
             }
+        }
+        public override bool? CanDamage()
+        {
+            if (HitCounter >= 3)
+                return false;
+            return base.CanDamage();
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            HitCounter++;
         }
         public override bool ShouldUpdatePosition()
         {

@@ -18,8 +18,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 42;
+            Item.width = 36;
+            Item.height = 38;
             Item.accessory = true;
             Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 6);

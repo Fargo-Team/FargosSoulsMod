@@ -42,8 +42,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             float lerper = Math.Min(1, (float)(MaxTime - Projectile.timeLeft) / (MaxTime / 3));
             lerper = Easing.OutBack(lerper);
-
-            //lerper = MathF.Pow(lerper, 0.5f);
             Projectile.scale = Projectile.ai[2] * lerper;
 
             Projectile.width = Projectile.height = (int)(40 * Projectile.scale);

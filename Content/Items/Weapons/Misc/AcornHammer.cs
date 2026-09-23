@@ -1,10 +1,8 @@
-﻿
+﻿using System;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -30,13 +28,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.rare = ItemRarityID.Blue;
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
-            Item.scale = 1f;
-
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.channel = true;
             Item.shoot = ModContent.ProjectileType<AcornHammerProj>();
-            Item.shootSpeed = 1f;
+            Item.shootSpeed = 12f;
         }
     }
 
@@ -64,14 +60,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
             Projectile.penetrate = -1;
-            Projectile.scale = 1f;
             Projectile.DamageType = DamageClass.Melee;
-
             Projectile.ownerHitCheck = true;
         }
         public ref float ItemTime => ref Projectile.ai[0];
         public ref float FreezeTime => ref Projectile.ai[1];
         public ref float SwingRotation => ref Projectile.ai[2];
+        public ref float VisualScale => ref Projectile.localAI[0];
+        public ref float FinalVisualScale => ref Projectile.localAI[1];
         public ref float HitsLeft => ref Projectile.localAI[2];
 
         public bool thrown = false;
@@ -92,6 +88,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public void OnThrowHit()
         {
             hit = true;
+
             if (Projectile.timeLeft > 20)
                 Projectile.timeLeft = 20;
             savedRotation *= -0.6f;
@@ -104,11 +101,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.Center = Projectile.position;
             if (Main.myPlayer == Projectile.owner)
                 Projectile.Damage();
+            Projectile.tileCollide = false;
 
             for (int i = 0; i < 12; i++)
             {
                 Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / 12f).RotatedByRandom(MathHelper.PiOver2 / 40f) * 6f * Projectile.scale;
-                new SmokeCloudParticle(Projectile.Center + vel * 3, vel, Color.SandyBrown * 0.7f, 15, 0.4f, 0.98f).Spawn();
+                new SmokeCloudParticle(Projectile.Center + vel * 3, vel, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 15, 0.4f, 0.98f).Spawn();
             }
 
             Projectile.position -= Projectile.velocity.SafeNormalize(Vector2.Zero) * width;
@@ -117,7 +115,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.velocity *= -0.25f;
             Projectile.velocity.Y -= 4f;
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hitInfo, int damageDone)
         {
@@ -140,11 +137,27 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         }
         public override bool PreAI()
         {
+            if (Main.rand.NextBool(8) && VisualScale >= 1f)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.UnusedBrown, Scale: 0.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale *= 1.7f;
+                }
+            }
+
             if (thrown)
             {
+                if (Projectile.timeLeft < 115)
+                {
+                    if (Projectile.velocity.Y < 30)
+                        Projectile.velocity.Y += 0.5f;
+                    else Projectile.velocity.Y = 30f;
+                }
+
                 savedRotation *= 0.97f;
                 Projectile.rotation += savedRotation * Projectile.spriteDirection;
-                Projectile.velocity.Y += 0.5f;
                 if (Projectile.timeLeft < 20)
                     Projectile.Opacity -= 0.05f;
 
@@ -155,6 +168,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             const int SwingTime = 75;
             float progress = ItemTime / SwingTime;
             progress %= 1;
+            progress = Easing.InQuad(progress);
+
+            if (FinalVisualScale == 0)
+                FinalVisualScale = player.GetAdjustedItemScale(player.HeldItem);
+            if (VisualScale < FinalVisualScale)
+                VisualScale += FinalVisualScale / 8f;
 
             const float prepDuration = 0.1f;
             const float swingDuration = 0.3f;
@@ -198,7 +217,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                     }
                     for (int i = 0; i < 1; i++)
                     {
-                        new SmokeCloudParticle(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Color.SandyBrown * 0.7f, 25, 0.25f, 0.98f).Spawn();
+                        new SmokeCloudParticle(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 25, 0.25f, 0.98f).Spawn();
                     }
                     
                 }
@@ -216,13 +235,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 Projectile.ResetLocalNPCHitImmunity();
                 Projectile.damage = player.GetWeaponDamage(player.HeldItem);
                 Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
-
-              
             }
             else
             {
+                Projectile.Center = Vector2.Lerp(Projectile.Center, player.Center, 0.5f); //to make it aim more accurately to the mouse
                 if (Main.myPlayer == Projectile.owner)
-                    Projectile.velocity = player.DirectionTo(Main.MouseWorld) * 12f;
+                    Projectile.velocity = Projectile.Center.DirectionTo(Main.MouseWorld) * player.HeldItem.shootSpeed;
                 thrown = true;
                 Projectile.timeLeft = 120;
                 Projectile.tileCollide = true;
@@ -254,7 +272,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
-            float offset = 44f * Projectile.scale;
+            float offset = 44f * VisualScale;
             Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
 
             player.ChangeDir(Projectile.direction);
@@ -269,6 +287,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             player.itemAnimation = 2;
 
             return false;
+        }
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 4;
+            height /= 4;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -286,7 +310,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             if (effects != SpriteEffects.None)
                 rotation += MathHelper.PiOver2;
 
-            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, VisualScale, effects, 0);
             return false;
         }
     }

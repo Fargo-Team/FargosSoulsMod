@@ -281,7 +281,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             if (Swinging)
             {
                 SwingProgress += 0.05f;
-                SwingVisual = MathHelper.Lerp(SwingVisual, 1f, 0.2f);
+                SwingVisual = MathHelper.Lerp(SwingVisual, 1f, 0.6f);
             }
             else
             {
@@ -344,18 +344,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     {
                         if (Projectile.oldPos[i] == Vector2.Zero) Projectile.oldPos[i] = Projectile.position;
 
-                        float val = ((float)i * 10.13f) + (SwingTimer * 1.5f);
-
-                        Vector2 pos1 = Projectile.oldPos[i];
-                        Vector2 pos2 = Projectile.position;
-                        if (i > 0) pos2 = Projectile.oldPos[i - 1];
-
-                        float progress = ((float)i / (float)Projectile.oldPos.Length);
-
-                        Vector2 v = new Vector2(Math.Abs((val % 12) - 6) - 3, 0).RotatedBy(pos2.AngleTo(pos1) + MathHelper.PiOver2) * (float)Math.Pow(10 * progress * SwingProgress, 1.5);
-                        v += new Vector2(10 * progress, 0).RotatedBy(Projectile.AngleFrom(Main.player[Projectile.owner].Center));
-
-                        path.Add(new Vector3(Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f) + v, 0));
+                        path.Add(new Vector3(Projectile.oldPos[i] - Main.screenPosition + (Projectile.Size / 2f), 0));
                     }
 
                     var strip = TriangleStripBuilder.BuildStrip(path, width: 120f * SwingVisual, Color.HotPink.MultiplyRGBA(new(SwingVisual, SwingVisual, SwingVisual, SwingVisual)), smoothingSegments: 2, joinStyle: StripJoinStyle.Miter, textured: true);

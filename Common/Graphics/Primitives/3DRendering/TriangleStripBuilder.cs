@@ -1,8 +1,8 @@
 #nullable enable
-using System;
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 
 namespace FargowiltasSouls.Common.Graphics.Primitives;
 
@@ -215,6 +215,43 @@ public static class TriangleStripBuilder
             smoothingCurve,
             widthAttenuation,
             cache);
+    }
+
+    /// <summary>
+    /// Builds a triangle strip mesh along the specified path with a uniform color and a function-defined width curve. <para/>
+    /// </summary>
+    /// <param name="path">The path along which the strip is built.</param>
+    /// <param name="width">The width of the strip.</param>
+    /// <param name="color">The color of the strip.</param>
+    /// <param name="upHint">An optional hint for the up vector.</param>
+    /// <param name="smoothingSegments">The number of segments to use for smoothing.</param>
+    /// <param name="startCap">The style of cap at the start of the strip.</param>
+    /// <param name="endCap">The style of cap at the end of the strip.</param>
+    /// <param name="capSegments">The number of segments to use for each cap.</param>
+    /// <param name="joinStyle">The style of join between segments.</param>
+    /// <param name="widthAttenuation">The style of width attenuation along the strip.</param>
+    /// <param name="smoothingCurve">The curve type for smoothing.</param>
+    /// <returns>A triangle strip mesh.</returns>
+    /// <exception cref="ArgumentNullException"></exception>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
+    public static PrimitiveMesh BuildStrip(IReadOnlyList<Vector3> path, Func<float, float> width, Color color, Vector3? upHint = null, int smoothingSegments = 0, StripCapStyle startCap = StripCapStyle.None, StripCapStyle endCap = StripCapStyle.None, int capSegments = 8, StripJoinStyle joinStyle = StripJoinStyle.Perpendicular, bool textured = true, StripCurveType smoothingCurve = StripCurveType.CatmullRom, StripWidthAttenuation widthAttenuation = StripWidthAttenuation.None)
+    {
+        if (path == null)
+            throw new ArgumentNullException(nameof(path));
+
+        return BuildStripCore(
+            path,
+            _ => color,
+            width,
+            upHint ?? Vector3.UnitZ,
+            smoothingSegments,
+            startCap,
+            endCap,
+            capSegments,
+            joinStyle,
+            textured,
+            smoothingCurve,
+            widthAttenuation);
     }
 
     /// <summary>

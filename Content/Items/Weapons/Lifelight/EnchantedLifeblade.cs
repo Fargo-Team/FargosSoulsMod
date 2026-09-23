@@ -120,10 +120,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
             FreezeTime = 4;
         }
+        const int SwingTime = 100;
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
-            const int SwingTime = 100;
             float progress = ItemTime / SwingTime;
             progress %= 1;
 
@@ -321,9 +321,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
                 var eff = Shaders.Trails.LifebladeTrail.CreateAutoloadPass();
                 eff.Parameters.NoiseTexture = Trails.PixieTrail.Asset.Value;
-                eff.Parameters.Color1 = new Color(100, 58, 98, 255).ToVector4();
-                eff.Parameters.Color2 = new Color(255, 255, 255, 155).ToVector4();
-                eff.Parameters.ColorGlow = new Color(155, 0, 255, 0).ToVector4();
+                eff.Parameters.Color2 = new Color(67, 32, 49, 155).ToVector4();
+                eff.Parameters.Color1 = new Color(30, 19, 57, 55).ToVector4();
+                eff.Parameters.ColorGlow = new Color(0, 0, 47, 0).ToVector4();
                 eff.Parameters.Time = Timer / -20f;
                 eff.Apply();
 
@@ -371,6 +371,23 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 Main.EntitySpriteDraw(Target.Target, Vector2.Zero + off, Target.Target.Bounds, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0);
 
                 Main.spriteBatch.Restart(sb);
+
+                var slashAsset = AdditiveTextures.VerticalSlash.Asset;
+                var flareAsset = AdditiveTextures.LensFlash.Asset;
+
+                float pr = ItemTime / SwingTime;
+                pr %= 1;
+
+                float visual = (SwingVisual - 0.5f) * 1.5f;
+
+                if (SwingVisual > 0.25f)
+                {
+                    Main.EntitySpriteDraw(slashAsset.Value, Projectile.Center - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), slashAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), Projectile.rotation, slashAsset.Size() / 2f, 1.5f, SpriteEffects.None, 0);
+                    Main.EntitySpriteDraw(slashAsset.Value, Projectile.Center - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), slashAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), Projectile.rotation, slashAsset.Size() / 2f, 1.5f, SpriteEffects.FlipVertically, 0);
+
+                    Main.EntitySpriteDraw(flareAsset.Value, Projectile.Center - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), flareAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), 0f, flareAsset.Size() / 2f, 1f, SpriteEffects.FlipVertically, 0);
+                }
+
                 Target.Dispose();
             }
 

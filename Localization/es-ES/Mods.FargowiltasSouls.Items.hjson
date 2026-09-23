@@ -805,8 +805,8 @@ BoxofGizmos: {
 	// DisplayName: Box of Gizmos
 	/* Tooltip:
 		'''
-		Can store up to 12 items with passive effects
-		Boxed accessories continue to grant their passive effects
+		Can store up to 12 items
+		Boxed items count as being in your inventory
 		Use or <right> to open
 		''' */
 	// Contains: "[c/00FFFF:Contains:]"

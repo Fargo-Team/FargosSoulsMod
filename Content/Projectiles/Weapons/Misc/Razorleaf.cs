@@ -10,11 +10,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class Razorleaf : ModProjectile
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.Razorleaf.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
         }
+        public int HitCounter;
         public static int MaxTime => 50;
         public override void SetDefaults()
         {
@@ -88,6 +90,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 d.position -= vel * 4;
                 d.noGravity = true;
             }
+        }
+        public override bool? CanDamage()
+        {
+            if (HitCounter >= 5)
+                return false;
+            return base.CanDamage();
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            HitCounter++;
         }
         public override bool ShouldUpdatePosition()
         {

@@ -14,7 +14,9 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terraria.ModLoader.UI;
 using Terraria.UI;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
@@ -27,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public static int MaxItems => 12;
 
         private static bool IsWhiteListed(int type) => type == ModContent.ItemType<AutoSummoner>();
-        public static bool GizmoApplicable(Item item) => !(item.favorited || (!SoulsItemSets.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)));
+        public static bool GizmoApplicable(Item item) => true; //!(item.favorited || (!SoulsItemSets.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)));
         public bool IsItemGizmoStorable(Item item)
         {
             if (!GizmoApplicable(item))
@@ -250,7 +252,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                     Main.LocalPlayer.mouseInterface = true;
                     if (Main.mouseItem == null || Main.mouseItem.IsAir || BoxofGizmos.GizmoApplicable(Main.mouseItem))
                     {
-                        ItemSlot.Handle(ref _itemArray[_itemIndex]);
+                        ItemSlot.Handle(ref _itemArray[_itemIndex], _itemSlotContext);
                     }
                     Item item = _itemArray[_itemIndex];
                     Main.HoverItem = item.Clone();

@@ -10,6 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class Razorleaf : ModProjectile
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.Razorleaf.KEY;
         public override void SetStaticDefaults()
         {

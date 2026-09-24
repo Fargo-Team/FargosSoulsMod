@@ -1,11 +1,10 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class ElectricWhipDust : ModDust
+    public class ElectricWhipDust : ModDust
     {
         public override void OnSpawn(Dust dust)
         {

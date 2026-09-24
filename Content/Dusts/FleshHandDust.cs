@@ -1,11 +1,10 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class FleshHandDust : ModDust
+    public class FleshHandDust : ModDust
     {
         //this is literally just normal red torch dust but with customdata yeahhhhhhhh
         public override string Texture => null;

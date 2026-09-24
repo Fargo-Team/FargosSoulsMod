@@ -86,6 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
 
         private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.IchorDropletShader.Parameters> IchorShader;
         public override bool PreDraw(ref Color lightColor)
         {
             Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
@@ -110,20 +111,21 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             var maxOpacity = Projectile.Opacity * 1f;
 
             Vector4 shaderColor = new(250, 250, 0, 1);
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.IchorDropletShader");
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("midColor", shaderColor);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("direction", Projectile.velocity.SafeNormalize(Vector2.UnitY));
+            IchorShader ??= ShaderEffect.Projectiles.IchorDropletShader.CreateAutoloadPass();
+            IchorShader.Parameters.radius = radius;
+            IchorShader.Parameters.midColor = shaderColor;
+            IchorShader.Parameters.anchorPoint = auraPos;
+            IchorShader.Parameters.screenPosition = Main.screenPosition;
+            IchorShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            IchorShader.Parameters.maxOpacity = maxOpacity;
+            IchorShader.Parameters.direction = Projectile.velocity.SafeNormalize(Vector2.UnitY);
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, IchorShader.Shader, Main.GameViewMatrix.TransformationMatrix);
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            IchorShader.Apply();
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);

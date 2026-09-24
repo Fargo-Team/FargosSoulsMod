@@ -357,9 +357,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             DrawStyxGazerDeathray(Projectile, drawDistance * swordLerp * Projectile.scale, WidthFunction);
             return false;
         }
-        public static void DrawStyxGazerDeathray(Projectile projectile, float drawDistance, PrimitiveSettings.VertexWidthFunction widthFunction, bool drawHandle = true, bool fadeStart = false)
+        private static Core.WrapperShaderData<ShaderEffect.Trails.PrimitiveBloomShader.Parameters> BloomShader;
+        private static Core.WrapperShaderData<ShaderEffect.Trails.FlameSwordShader.Parameters> FlameShader;
+        public static void DrawStyxGazerDeathray(Projectile projectile, float drawDistance, Func<float, float> widthFunction, bool drawHandle = true, bool fadeStart = false)
         {
-            // This should never happen, but just in case.
+            // This should never happen, but just in case
             if (projectile.velocity == Vector2.Zero)
                 return;
 
@@ -388,8 +390,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             for (int i = 0; i < baseDrawPoints.Length; i++)
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.PrimitiveBloomShader");
-            shader.TrySetParameter("innerGlowIntensity", 0.29f);
+            BloomShader ??= ShaderEffect.Trails.PrimitiveBloomShader.CreateAutoloadPass();
+            BloomShader.Parameters.innerGlowIntensity = 0.29f;
 
             float BloomWidthFunction(float completionRatio)
             {
@@ -403,18 +405,22 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 return darkColor * opacity * 0.4f;
             }
 
-            PrimitiveSettings bloomSettings = new(BloomWidthFunction, BloomColorFunction, Shader: shader);
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, bloomSettings, 42);
+            BloomShader.Apply();
 
-            ManagedShader flameShader = ShaderManager.GetShader("FargowiltasSouls.FlameSwordShader");
-            flameShader.TrySetParameter("localTime", Main.GlobalTimeWrappedHourly);
-            flameShader.TrySetParameter("glowPower", 2.5f);
-            flameShader.TrySetParameter("glowColor", midColor.ToVector4());
-            flameShader.TrySetParameter("edgeFadeThreshold", 0.1f);
-            flameShader.SetTexture(MiscTexturesRegistry.WavyBlotchNoise.Value, 1, SamplerState.LinearWrap);
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, BloomWidthFunction, BloomColorFunction, Vector2.Zero, BloomShader.Shader, 42, BlendState.Additive);
 
-            PrimitiveSettings settings = new(widthFunction, x => projectile.GetAlpha(ColorFunction(x)), _ => Vector2.Zero, Pixelate: false, Shader: flameShader);
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, settings, 35);
+            FlameShader ??= ShaderEffect.Trails.FlameSwordShader.CreateAutoloadPass();
+            FlameShader.Parameters.localTime = Main.GlobalTimeWrappedHourly;
+            FlameShader.Parameters.glowPower = 2.5f;
+            FlameShader.Parameters.glowColor = midColor.ToVector4();
+            FlameShader.Parameters.edgeFadeThreshold = 0.1f;
+
+            Main.graphics.GraphicsDevice.Textures[1] = MiscTexturesRegistry.WavyBlotchNoise.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FlameShader.Apply();
+
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Vector2.Zero, FlameShader.Shader, 35, BlendState.Additive);
 
             /*
             // Set shader parameters. This one takes a fademap and a color.

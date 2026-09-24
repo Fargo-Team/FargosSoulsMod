@@ -135,23 +135,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            //var spriteBatch = Main.spriteBatch;
-
-            //spriteBatch.UseBlendState(BlendState.Additive);
-            //List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
-
-            //ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
-            //Color mainColor = AbomSword.midColor;
-            //shader.TrySetParameter("mainColor", mainColor.ToVector4());
-            //shader.TrySetParameter("laserDirection", Projectile.velocity);
-            //shader.TrySetParameter("screenPosition", Main.screenPosition);
-            //shader.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset.Value, 1, SamplerState.LinearWrap);
-            //shader.SetTexture(FargoTexture.Noise.WavyNoise.Asset.Value, 2, SamplerState.LinearClamp);
-
-            //PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Shader: shader);
-            //PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
-            //Main.spriteBatch.ResetToDefault();
-
             return false;
         }
 

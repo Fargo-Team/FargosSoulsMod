@@ -198,6 +198,9 @@ namespace FargowiltasSouls
 
             return v3.ToArray();
         }
+        /// <summary>
+        /// Render a shader effect trail with the primitive rendering system.
+        /// </summary>
         public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments)
         {
             //Rent a render target lease from Daybreak; make the width and height half screen size. "using" here manages disposal automatically

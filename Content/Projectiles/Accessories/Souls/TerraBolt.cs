@@ -11,12 +11,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class TerraBolt : ModProjectile, IPixelatedPrimitiveRenderer
+    public class TerraBolt : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
@@ -201,10 +202,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
         }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            return false;
-        }
         public float WidthFunction(float completionRatio)
         {
             float baseWidth = Projectile.scale * Projectile.width * 1.3f;
@@ -224,12 +221,22 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Color color = LumUtils.MulticolorLerp((completionRatio + 10f * Main.GlobalTimeWrappedHourly) % 1, LunarColors);
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        private static Core.WrapperShaderData<ShaderEffect.Trails.TerraBoltTrail.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
         {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.TerraBoltTrail");
-            shader.TrySetParameter("baseColor", blackColor);
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
+            Shader ??= ShaderEffect.Trails.TerraBoltTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.baseColor = blackColor.ToVector4();
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+            return false;
         }
     }
 }

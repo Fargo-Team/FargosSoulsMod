@@ -1,12 +1,17 @@
-﻿ 
+﻿
+using Daybreak.Common.Rendering;
+using FargowiltasSouls.Common.Graphics.Primitives;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
 using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
+using static Terraria.NPC.NPCNameFakeLanguageCategoryPassthrough;
 
 namespace FargowiltasSouls
 {
@@ -181,6 +186,56 @@ namespace FargowiltasSouls
             {
                 Main.spriteBatch.ResetToDefault();
             }
+        }
+        public static Vector3[] ToVector3s(Vector2[] v, Vector2 offset)
+        {
+            var v3 = new List<Vector3>();
+            for (int i = 0; i < v.Length; i++)
+            {
+                if (v[i] != Vector2.Zero)
+                    v3.Add(new Vector3(v[i].X - Main.screenPosition.X + offset.X, v[i].Y - Main.screenPosition.Y + offset.Y, 0));
+            }
+
+            return v3.ToArray();
+        }
+        public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments)
+        {
+            //Rent a render target lease from Daybreak; make the width and height half screen size. "using" here manages disposal automatically
+            using var lease = ScreenspaceTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, (w, h) => (w / 2, h / 2));
+
+            //save the spritebatch settings in a variable to restore at the end of the draw
+            Main.spriteBatch.End(out var ss);
+            using (lease.Scope(clearColor: Color.Transparent))
+            {
+                //PointClamp or PointWrap samplerstates used for nearest neighbor scaling
+                //0.5f matrix automatically adjusts draw positions to the right spot on the half-size target
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, null, null, Matrix.CreateScale(0.5f, 0.5f, 1.0f));
+
+                // Actual trail rendering:
+
+                Vector3[] trailPositions = ToVector3s(positions, offset);
+                if (trailPositions.Length < 2)
+                    return;
+
+                Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
+
+                using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(shader, Matrix.Identity, Matrix.Identity, projection);
+                using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, widthFunction, colorFunction,
+                    PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
+                    textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: smoothingSegments);
+                shaderScope.Draw(trailMesh.View);
+
+                // Actual rendering ends
+                // The rest is just pixelation
+
+                Main.spriteBatch.End();
+            }
+            //Main.Transform accounts for the game view level and such automatically
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, null, null, Main.Transform);
+            //Draw the target at 2x scale, effectively making it match the screen again with larger pixel size
+            Main.spriteBatch.Draw(lease.Target, Vector2.Zero, null, Color.White, 0, Vector2.Zero, 2, 0, 0);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(ss);
         }
         public static string EmptyTexture => FargoTexture.Content.Projectiles.Empty.KEY;
 

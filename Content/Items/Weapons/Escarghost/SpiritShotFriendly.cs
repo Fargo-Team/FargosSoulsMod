@@ -141,28 +141,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             return Color.Lerp(Color.HotPink, Color.Transparent, completionRatio) * 0.7f;
         }
         
-        public static Vector3[] ToVector3s(Projectile p)
-        {
-            var v = p.oldPos;
-
-            var v3 = new List<Vector3>();
-            for (int i = 0; i < v.Length; i++)
-            {
-                if (v[i] != Vector2.Zero)
-                    v3.Add(new Vector3(v[i].X - Main.screenPosition.X + p.width / 2, v[i].Y - Main.screenPosition.Y + p.height / 2, 0));
-            }
-
-            return v3.ToArray();
-        }
         private static WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            Vector3[] trailPositions = ToVector3s(Projectile);
-            if (trailPositions.Length < 2)
-                return false;
-
-            Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
-
             Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
             Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
 
@@ -173,11 +154,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(Shader.Shader, Matrix.Identity, Matrix.Identity, projection);
-            using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, WidthFunction, ColorFunction,
-                PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
-                textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: 40);
-            shaderScope.Draw(trailMesh.View);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 40);
             return false;
         }
     }

@@ -375,6 +375,30 @@ namespace FargowiltasSouls.Content.Patreon
             }
         }
 
+        public override void ModifyNursePrice(NPC nurse, int health, bool removeDebuffs, ref int price)
+        {
+            // Remove Nurse's vanilla price scaling
+            if (LizzyDragon)
+            {
+                int vanillaPriceMult = 1;
+                if (NPC.downedGolemBoss)
+                    vanillaPriceMult = 200;
+                else if (NPC.downedPlantBoss)
+                    vanillaPriceMult = 150;
+                else if (NPC.downedMechBossAny)
+                    vanillaPriceMult = 100;
+                else if (Main.hardMode)
+                    vanillaPriceMult = 60;
+                else if (NPC.downedBoss3 || NPC.downedQueenBee)
+                    vanillaPriceMult = 25;
+                else if (NPC.downedBoss2)
+                    vanillaPriceMult = 10;
+                else if (NPC.downedBoss1)
+                    vanillaPriceMult = 3;
+                price /= vanillaPriceMult;
+            }
+        }
+
         public override void ModifyStartingInventory(IReadOnlyDictionary<string, List<Item>> itemsByMod, bool mediumCoreDeath)
         {
             if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))

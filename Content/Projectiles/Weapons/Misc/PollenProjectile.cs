@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.DamageType = DamageClass.Summon;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = 4;
             Projectile.timeLeft = 60;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;

@@ -15,8 +15,8 @@ namespace FargowiltasSouls.Content.Items.Consumables
 
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 20;
+            Item.width = 22;
+            Item.height = 26;
             Item.rare = ModContent.RarityType<EternityRarity>();
             Item.maxStack = Item.CommonMaxStack;
             Item.useStyle = ItemUseStyleID.EatFood;

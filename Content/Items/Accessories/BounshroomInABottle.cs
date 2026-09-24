@@ -1,10 +1,9 @@
+using System.Collections.Generic;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -18,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override string Texture => FargoTexture.Content.Items.Accessories.BounshroomInABottle.KEY;
 
         public override void SetDefaults()
-        {   
+        {
             Item.height = 30;
             Item.width = 22;
             Item.accessory = true;
@@ -29,6 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetJumpState<BounShroomInABottleJump>().Enable();
+            player.GetJumpState<BounShroomInABottleJump2>().Enable();
         }
 
         public override void AddRecipes()
@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
     }
     public class BounShroomInABottleJump : ExtraJump
     {
-        public override Position GetDefaultPosition() => AfterBottleJumps;
+        public override Position GetDefaultPosition() => new After(SandstormInABottle);
 
         public override IEnumerable<Position> GetModdedConstraints() //hover for explanation, leaving here if we want it later
         {
@@ -52,24 +52,53 @@ namespace FargowiltasSouls.Content.Items.Accessories
             }
         }
 
-        public override float GetDurationMultiplier(Player player) => 0.5f;
+        public override void Load() => On_Player.StopExtraJumpInProgress += Doshit;
+
+        public void Doshit(On_Player.orig_StopExtraJumpInProgress orig, Player self)
+        {
+            orig(self);
+        }
+
+        public override float GetDurationMultiplier(Player player) => 1f;
+        public override void UpdateHorizontalSpeeds(Player player)
+        {
+            player.runAcceleration *= 4f;
+            player.maxRunSpeed *= 1f;
+        }
         public override void OnStarted(Player player, ref bool playSound)
         {
             int offsetY = player.height;
             if (player.gravDir == -1f)
                 offsetY = 0;
             playSound = false;
-            SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, player.position);
+
+            SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, player.Center);
 
             offsetY -= 8;
             for (int i = -1; i <= 1; i++)
             {
-                new SmokeCloudParticle(player.position + new Vector2(i * 24, offsetY), Vector2.UnitY * 2.25f, Color.Blue, 80, 0.3f, 1f).Spawn();
-
-                new SmokeCloudParticle(player.position + new Vector2(i * 24, offsetY), Vector2.UnitY * 2.25f, Color.Purple, 80, 0.15f, 1f).Spawn();
+                Vector2 pos = player.Center + new Vector2(i * 24, offsetY);
+                Particle p = new CloudParticle(pos, Vector2.UnitY * 0.5f + Main.rand.NextVector2Circular(0.4f, 0.4f), Color.Lerp(Color.Blue, Color.Violet, 0.4f), 80, 1f * Vector2.One, 0.1f);
+                p.RotationSpeed = Main.rand.NextFloat(0.7f, 1.3f) * p.RotationSpeed / 10f;
+                p.Rotation = Main.rand.NextFloat(3.14f);
+                p.Spawn();
             }
-            
+        }
 
+        public override void ShowVisuals(Player player)
+        {
+            int offsetY = player.gravDir == -1f ? 6 : player.height - 6;
+            Vector2 pos = new(player.position.X, player.position.Y + offsetY);
+            for (int i = 0; i < 4; i++)
+            {
+                Dust dust = Dust.NewDustDirect(pos, player.width, 12, ModContent.DustType<BounshroomDust>(), player.velocity.X * 0.3f, player.velocity.Y * 0.3f, 150, Scale: 1.7f);
+                dust.fadeIn = 1f;
+                dust.velocity *= i < 3 ? 0.1f : 0.6f;
+                dust.velocity += player.velocity * ((i % 2 == 0) ? -0.8f : 0.8f);
+                dust.noGravity = true;
+            }
         }
     }
+
+    public class BounShroomInABottleJump2 : BounShroomInABottleJump { }
 }

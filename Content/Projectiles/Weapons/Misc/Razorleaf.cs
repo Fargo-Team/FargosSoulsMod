@@ -10,25 +10,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class Razorleaf : ModProjectile
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.Razorleaf.KEY;
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-        }
         public static int MaxTime => 50;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 40;
             Projectile.friendly = true;
-            Projectile.hostile = false;
             Projectile.timeLeft = MaxTime;
             Projectile.penetrate = -1;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 15;
-
             Projectile.tileCollide = false;
             Projectile.scale = 0;
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = 15;
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -47,6 +42,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.width = Projectile.height = (int)(40 * Projectile.scale);
             Projectile.Center = Projectile.position + Projectile.velocity * Projectile.height / 2;
 
+            bool isfirstleaf = true;
+            Projectile firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
+            if (firstleaf != null && firstleaf.Alive())
+            {
+                isfirstleaf = false;
+                Projectile.numHits = firstleaf.numHits;
+            }
+
             if (Projectile.timeLeft == MaxTime - 2 && Projectile.ai[0] < 5)
             {
                 SoundEngine.PlaySound(SoundID.Item39 with { PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
@@ -63,15 +66,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     return;
                 pos.Y -= (12f - Projectile.ai[0] * 2.5f) + slopeOffset;
                 Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * 0.2f;
-                Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0] + 1, ai2: Projectile.ai[2] - 0.1f);
+                Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0] + 1, isfirstleaf ? Projectile.whoAmI : firstleaf.whoAmI, ai2: Projectile.ai[2] - 0.1f);
             }
 
             if (Projectile.timeLeft == MaxTime)
             {
                 for (int i = 0; i < 10; i++)
                 {
-                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 6);
-                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.JunglePlants, Scale: 1.3f);
+                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 6) * Projectile.ai[2];
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.JunglePlants, Scale: 1.1f * Projectile.ai[2]);
                     d.velocity = d.velocity * 0.3f + vel;
                     d.position -= vel * 4;
                     d.noGravity = true;
@@ -83,15 +86,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             for (int i = 0; i < 10; i++)
             {
                 Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 3) * Projectile.scale;
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.JunglePlants, Scale: 1.3f);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.JunglePlants, Scale: 0.9f * Projectile.scale);
                 d.velocity = d.velocity * 0.3f + vel;
                 d.position -= vel * 4;
                 d.noGravity = true;
             }
         }
-        public override bool ShouldUpdatePosition()
+        public override bool? CanDamage() => Projectile.numHits >= 10 ? false : base.CanDamage();
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            return false;
+            Projectile firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
+            if (firstleaf != null && firstleaf.Alive())
+            {
+                firstleaf.numHits++;
+            }
         }
+        public override bool ShouldUpdatePosition() => false;
     }
 }

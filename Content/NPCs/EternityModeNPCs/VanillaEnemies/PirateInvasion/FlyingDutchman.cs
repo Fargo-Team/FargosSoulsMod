@@ -909,11 +909,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                     rate += 80;
                     maxSpawns -= 3;
                 }
-                if (FargoWorld.OverloadPirates)
-                {
-                    rate -= 100;
-                    maxSpawns += 16;
-                }
             }
             if (rate < 0) rate = 10;
 

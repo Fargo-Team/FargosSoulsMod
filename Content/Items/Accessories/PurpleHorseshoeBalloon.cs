@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetJumpState<BounShroomInABottleJump>().Enable();
+            player.GetJumpState<BounShroomInABottleJump>().Enable();
             player.jumpBoost = true;
             player.noFallDmg = true;
         }

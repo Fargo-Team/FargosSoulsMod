@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class MoonCurseDust : ModDust
+    public class MoonCurseDust : ModDust
     {
         public override string Texture => null;
         public virtual int Speed => 1;
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Dusts
         }
     }
 
-    internal class MutantFangDust : MoonCurseDust
+    public class MutantFangDust : MoonCurseDust
     {
         //i assume making a dust check if mutant is alive or if the player has a debuff constantly is a bad idea
         //so its just a different dust

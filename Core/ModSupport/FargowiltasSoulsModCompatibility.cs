@@ -222,7 +222,7 @@ namespace FargowiltasSouls
                         ModContent.ItemType<SpawnSack>(),
                         ModContent.ItemType<BrokenSpearhead>()
                     ],
-                    [ModContent.ItemType<AbominationnVoodooDoll>()],
+                    [ModContent.ItemType<MutantsCurse>()],
                     true
                 );
 

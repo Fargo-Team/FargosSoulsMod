@@ -2536,18 +2536,6 @@ TwentyTwoPainting: {
 	Tooltip: «Ком Е. Дия»
 }
 
-AbominationnVoodooDoll: {
-	DisplayName: Кукла вуду Отвратта
-	Tooltip:
-		'''
-		Вызывает Отвратта в ваш город
-		«Ты ужасный человек»
-		'''
-	// the custom spawn message is unused
-	Summon: Мутант разъярён смертью своего брата!
-	Fail: Кукла телепортировалась обратно в ваши руки. Может, не стоит использовать её под землёй...
-}
-
 AbomsCurse: {
 	DisplayName: Проклятие Отвратта
 	Tooltip:
@@ -2563,13 +2551,12 @@ DevisCurse: {
 }
 
 MutantsCurse: {
-	DisplayName: Проклятие Мутанта
-	Tooltip:
+	// DisplayName: Mutant's Curse
+	/* Tooltip:
 		'''
-		Призывает Мутанта
-		Должно быть использовано на поверхности
-		«Так тебе хотя бы не понадобится эта кукла»
-		'''
+		Summons the Mutant
+		Must be used on the surface
+		''' */
 }
 
 SigilOfChampions: {

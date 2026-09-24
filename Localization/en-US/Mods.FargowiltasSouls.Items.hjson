@@ -2508,18 +2508,6 @@ TwentyTwoPainting: {
 	Tooltip: "'Keuhm E. Dee'"
 }
 
-AbominationnVoodooDoll: {
-	DisplayName: Abominationn Voodoo Doll
-	Tooltip:
-		'''
-		Summons Abominationn to your town
-		'You are a terrible person'
-		'''
-	// the custom spawn message is unused
-	Summon: Mutant has been enraged by the death of his brother!
-	Fail: The doll teleports back into your hands. Maybe it shouldn't be used underground...
-}
-
 AbomsCurse: {
 	DisplayName: Abominationn's Curse
 	Tooltip:
@@ -2540,7 +2528,6 @@ MutantsCurse: {
 		'''
 		Summons the Mutant
 		Must be used on the surface
-		'At least this way, you don't need that doll'
 		'''
 }
 

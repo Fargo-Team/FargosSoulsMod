@@ -2648,18 +2648,6 @@ TwentyTwoPainting: {
 	// Tooltip: "'Keuhm E. Dee'"
 }
 
-AbominationnVoodooDoll: {
-	DisplayName: Boneco de Vodu do Abominationn
-	Tooltip:
-		'''
-		Invoca o Abominationn para a sua cidade
-		'Você é uma pessoa muito má.'
-		'''
-	// the custom spawn message is unused
-	Summon: Mutant foi enfurecido pela morte de seu irmão!
-	// Fail: The doll teleports back into your hands. Maybe it shouldn't be used underground...
-}
-
 AbomsCurse: {
 	DisplayName: Maldição do Abominationn
 	/* Tooltip:
@@ -2675,8 +2663,12 @@ DevisCurse: {
 }
 
 MutantsCurse: {
-	DisplayName: Maldição do Mutant
-	Tooltip: "'Pelo menos desta maneira, você não precisa daquele boneco'"
+	// DisplayName: Mutant's Curse
+	/* Tooltip:
+		'''
+		Summons the Mutant
+		Must be used on the surface
+		''' */
 }
 
 SigilOfChampions: {

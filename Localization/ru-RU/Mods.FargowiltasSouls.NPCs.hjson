@@ -152,7 +152,7 @@ MutantBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Киньте [i:FargowiltasSouls/AbominationnVoodooDoll] в лаву, когда Отвратт и Мутант присутствуют в мире.
+		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse]
 		DespawnMessage: Мутант вновь запечатывает свою мощь...
 		KilledAllMessage: Мутант истребил всех, кто попался под руку.
 	}

@@ -152,7 +152,7 @@ MutantBoss: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Arremesse [i:FargowiltasSouls/AbominationnVoodooDoll] em uma poça de lava enquanto Abominationn está vivo na presença de Mutant.
+		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse]
 		DespawnMessage: Mutant sela seu poder mais uma vez...
 		KilledAllMessage: Mutant eviscerou todo mundo sob suas mãos.
 	}

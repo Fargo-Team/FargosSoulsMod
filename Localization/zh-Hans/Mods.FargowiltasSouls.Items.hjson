@@ -2662,18 +2662,6 @@ TwentyTwoPainting: {
 	Tooltip: "'Keuhm E. Dee'"
 }
 
-AbominationnVoodooDoll: {
-	DisplayName: 憎恶巫毒娃娃
-	Tooltip:
-		'''
-		召唤憎恶到你的城镇
-		“你可真是个坏东西”
-		'''
-	// the custom spawn message is unused
-	Summon: 突变体的兄弟死了，突变体被激怒了！
-	Fail: 娃娃传送回了你的手中。也许不应该在地下使用它...
-}
-
 AbomsCurse: {
 	DisplayName: 憎恶诅咒
 	Tooltip: 必须在地表使用
@@ -2685,12 +2673,12 @@ DevisCurse: {
 }
 
 MutantsCurse: {
-	DisplayName: 突变体的诅咒
-	Tooltip:
+	// DisplayName: Mutant's Curse
+	/* Tooltip:
 		'''
-		必须在地表使用
-		“至少不需要用娃娃了”
-		'''
+		Summons the Mutant
+		Must be used on the surface
+		''' */
 }
 
 SigilOfChampions: {

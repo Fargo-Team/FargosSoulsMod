@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             {
                 position = player.Center;
                 //velocity = -Vector2.UnitY + Vector2.UnitX * dir * 0.1f;
-                Projectile.NewProjectile(source, position, velocity / 3f, type, damage, knockback, ai2: 1.4f);
+                Projectile.NewProjectile(source, position, velocity / 3f, type, damage, knockback, ai1: -1, ai2: 1.4f);
                 return false;
             }
 
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             float slopeOffset = t.IsHalfBlock || t.TopSlope ? -8f : t.BottomSlope ? -16f : 0;
             position.Y -= 12 + slopeOffset;
             velocity = -Vector2.UnitY + Vector2.UnitX * dir * 0.1f;
-            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, ai2: 1.4f);
+            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, ai1: -1, ai2: 1.4f);
 
             return false;
         }

@@ -10,12 +10,13 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
-    public class RegurgitatorMass : ModProjectile, IPixelatedPrimitiveRenderer
+    public class RegurgitatorMass : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.RegurgitatorHungry.KEY;
         public override void SetStaticDefaults()
@@ -266,18 +267,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             return Color.Lerp(Color.Lerp(Color.DarkRed, Color.Black, 0.2f), Color.Transparent, completionRatio) * 0.7f;
         }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
         {
             if (HungryAI != 4 && HungryAI != 5)
             {
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoTexture.Noise.HarshNoise.Asset.Value.SetTexture1();
-                PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 14);
-            }
-        }
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
 
-        public override bool PreDraw(ref Color lightColor)
-        {
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.HarshNoise.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 14);
+            }
+
+
             if (HungryAI == 5 && VerletChain != null)
             {
                 Texture2D chain = FargoTexture.Content.Projectiles.Weapons.BossWeapons.FleshHandHungryChain.Asset.Value;

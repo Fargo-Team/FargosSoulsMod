@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
         }
     }
 
-    public class GildedSceptreProj : ModProjectile, IPixelatedPrimitiveRenderer
+    public class GildedSceptreProj : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.GildedSceptreProj.KEY;
         public override void SetStaticDefaults()
@@ -273,10 +273,26 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 4);
         }
         private static readonly Color GlowColor = new(224, 196, 252, 0);
+
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+
             if (Projectile.owner != Main.myPlayer && Triggered == 0)
                 return false;
+
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
             float rot = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
@@ -317,14 +333,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             return Color.Lerp(color, Projectile.GetAlpha(GlowColor with { A = 100 }) * 0.5f, completionRatio);
 
             //return Color.Lerp(GlowColor, Color.Transparent, completionRatio) * 0.7f;
-        }
-
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

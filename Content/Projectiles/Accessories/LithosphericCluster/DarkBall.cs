@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
 {
-    public class DarkBall : LightBall, IPixelatedPrimitiveRenderer
+    public class DarkBall : LightBall
     {
         public override string Texture => FargoTexture.Content.Projectiles.Accessories.LithosphericCluster.DarkBall.KEY;
         public override void SetStaticDefaults()

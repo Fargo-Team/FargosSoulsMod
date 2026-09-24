@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
-    public class TrojanEmber : ModProjectile, IPixelatedPrimitiveRenderer
+    public class TrojanEmber : ModProjectile
     {
         public override void SetStaticDefaults()
         {
@@ -70,8 +70,21 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             }
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
             Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
             Rectangle rectangle = new(Damaging ? 0 : 20, Damaging? 20 * Projectile.frame : 0, 10, 20);
             Vector2 origin = rectangle.Size() / 2f;
@@ -107,12 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public Color ColorFunction(float completionRatio)
         {
             return Color.Lerp(Damaging ? Color.OrangeRed : Color.Transparent, Color.Transparent, completionRatio) * 0.7f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

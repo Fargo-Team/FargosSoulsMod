@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain
 {
-    public class LightBall : ModProjectile, IPixelatedPrimitiveRenderer
+    public class LightBall : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain.LightBall.KEY;
         public override void SetStaticDefaults()
@@ -79,8 +79,25 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRa
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            if (Projectile.velocity != Vector2.Zero)
+            {
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 25);
+            }
+
+
             Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
             int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
@@ -90,14 +107,5 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRa
             return false;
         }
 
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.velocity != Vector2.Zero)
-            {
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoSoulsUtil.SetTexture1(FargoTexture.Trails.FadedStreak.Asset.Value);
-                PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-            }
-        }
     }
 }

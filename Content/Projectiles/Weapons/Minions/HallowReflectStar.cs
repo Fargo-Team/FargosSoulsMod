@@ -6,12 +6,13 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
-    public class HallowReflectStar : ModProjectile, IPixelatedPrimitiveRenderer
+    public class HallowReflectStar : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.SuperStar);
         public override void SetStaticDefaults()
@@ -103,15 +104,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             return Color.Lerp(Color.Silver, Color.Transparent, completionRatio) * 0.7f;
         }
 
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 30);
-        }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 30);
+
             Texture2D glow = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
             Main.EntitySpriteDraw(glow, Projectile.GetDrawPosition(), glow.Bounds, Projectile.GetAlpha(lightColor) * 0.7f, 0, glow.Size() / 2, Projectile.scale / 1.5f, SpriteEffects.None, 0);
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);

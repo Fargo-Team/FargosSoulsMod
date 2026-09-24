@@ -6,14 +6,14 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Will
 {
-    public class WillDashTrail : ModProjectile, IPixelatedPrimitiveRenderer
+    public class WillDashTrail : ModProjectile
     {
-        public PixelationPrimitiveLayer LayerToRenderTo => PixelationPrimitiveLayer.BeforeNPCs;
         public override string Texture => FargoSoulsUtil.EmptyTexture;
         public override void SetStaticDefaults()
         {
@@ -74,8 +74,19 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 behindNPCs.Add(index);
         }
         public static Vector2 Offset(NPC npc) => (npc.rotation + MathHelper.PiOver2).ToRotationVector2() * 25;
+        private static WrapperShaderData<ShaderEffect.Trails.WillChampTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.WillChampTrail.CreateAutoloadPass();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.MagmaStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Shader.Apply();
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
             return false;
         }
 
@@ -96,16 +107,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             if (completionRatio > 0.78f)
                 opacity *= MathF.Pow(1 - ((completionRatio - threshold2) / (1 - threshold2)), 2);
             return Color.Lerp(Color.Goldenrod, Color.Transparent, completionRatio) * 0.4f * opacity * Projectile.Opacity;
-        }
-
-        private static WrapperShaderData<ShaderEffect.Trails.WillChampTrail.Parameters> Shader;
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            //TODO: move to jasper prim system because imogen's shitty ass system can only input ManagedShaders (genius!!!! seriously why)
-            Shader ??= ShaderEffect.Trails.WillChampTrail.CreateAutoloadPass();
-
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Trails.MagmaStreak.Asset.Value;
-            //PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: Shader), 44);
         }
     }
 }

@@ -9,12 +9,13 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
-    public class PhantasmalDeathrayPungent : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class PhantasmalDeathrayPungent : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
         public PhantasmalDeathrayPungent() : base(120) { }
@@ -117,8 +118,37 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             modifiers.DisableCrit();
         }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.LithoDeathray.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+            if (Projectile.hide)
+                return false;
 
-        public override bool PreDraw(ref Color lightColor) => false;
+            Shader ??= ShaderEffect.Trails.LithoDeathray.CreateAutoloadPass();
+
+            Shader.Parameters.mainColor = Color.DarkMagenta.ToVector4();
+            Shader.Parameters.secondColor = Color.White.ToVector4();
+            Shader.Parameters.realopacity = FargoClientConfig.Instance.TransparentFriendlyProjectiles;
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Shader.Apply();
+
+            // Get the laser end position.
+            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1];
+
+            // Create 8 points that span across the draw distance from the projectile center.
+            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 5f;
+            Vector2[] baseDrawPoints = new Vector2[8];
+            for (int i = 0; i < baseDrawPoints.Length; i++)
+                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
+
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 15);
+            return false;
+        }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)
@@ -131,35 +161,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Color color = Color.DarkMagenta;
             color.A = 0;
             return color;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Projectile.hide)
-                return;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.LithoDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1];
-
-            // Create 8 points that span across the draw distance from the projectile center.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 5f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-
-            // Set shader parameters.
-            shader.TrySetParameter("mainColor", Color.DarkMagenta.ToVector4());
-            shader.TrySetParameter("secondColor", Color.White.ToVector4());
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            shader.TrySetParameter("stretchAmount", 0.25f);
-            shader.TrySetParameter("scrollSpeed", 1f);
-            shader.TrySetParameter("uColorFadeScaler", 0.8f);
-            shader.TrySetParameter("useFadeIn", true);
-            shader.TrySetParameter("realopacity", FargoClientConfig.Instance.TransparentFriendlyProjectiles);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 15);
         }
     }
 }

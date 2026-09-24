@@ -201,7 +201,7 @@ namespace FargowiltasSouls
         /// <summary>
         /// Render a shader effect trail with the primitive rendering system.
         /// </summary>
-        public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments)
+        public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments, BlendState? blendState = null)
         {
             //Rent a render target lease from Daybreak; make the width and height half screen size. "using" here manages disposal automatically
             using var lease = ScreenspaceTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, (w, h) => (w / 2, h / 2));
@@ -222,7 +222,7 @@ namespace FargowiltasSouls
 
                 Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
 
-                using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(shader, Matrix.Identity, Matrix.Identity, projection);
+                using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(shader, Matrix.Identity, Matrix.Identity, projection, blendState: blendState);
                 using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, widthFunction, colorFunction,
                     PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
                     textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: smoothingSegments);

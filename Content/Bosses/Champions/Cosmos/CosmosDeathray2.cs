@@ -10,11 +10,12 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
-    public class CosmosDeathray2 : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class CosmosDeathray2 : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public CosmosDeathray2() : base(180, drawDistance: 3600) { }
@@ -101,26 +102,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             target.velocity.X = target.Center.X < Projectile.Center.X ? -15f : 15f;
             target.velocity.Y = -10f;
         }
-
-        public override bool PreDraw(ref Color lightColor) => false;
-
-        public float WidthFunction(float trailInterpolant) => 1.1f * Projectile.width * Projectile.scale / 2;
-
-        public static Color ColorFunction(float trailInterpolant)
-        {
-            Color color = Color.DarkMagenta;
-            color.A = 100;
-            return color;
-        }
-        public Vector2[] offsets = new Vector2[80];
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        private static Core.WrapperShaderData<ShaderEffect.Trails.EridanusDeathray.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
         {
             if (Projectile.hide)
-                return;
+                return false;
 
-            Main.spriteBatch.UseBlendState(BlendState.AlphaBlend);
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.EridanusDeathray");
 
             Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1] * 1.1f;
 
@@ -140,13 +127,31 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 spinny *= MathF.Sin(MathF.Tau * (i % 4) * Main.GlobalTimeWrappedHourly * 60f / 67);
                 baseDrawPoints[i] += offsets[i] + 0.12f * dif * spinny;
             }
-            FargoSoulsUtil.SetTexture1(FargoTexture.Noise.CracksNoise.Asset.Value);
 
-            shader.TrySetParameter("laserDirection", Projectile.velocity.SafeNormalize(Vector2.UnitY));
+            Shader ??= ShaderEffect.Trails.EridanusDeathray.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.laserDirection = Projectile.velocity;
 
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 80);
+            Shader.Apply();
 
-            Main.spriteBatch.ResetToDefault();
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.CracksNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 80, blendState: BlendState.AlphaBlend);
+
+            return false;
         }
+
+        public float WidthFunction(float trailInterpolant) => 1.1f * Projectile.width * Projectile.scale / 2;
+
+        public static Color ColorFunction(float trailInterpolant)
+        {
+            Color color = Color.DarkMagenta;
+            color.A = 100;
+            return color;
+        }
+        public Vector2[] offsets = new Vector2[80];
     }
 }

@@ -928,7 +928,7 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
-                            Vector2 mousePos = reader.ReadVector2();
+                            Vector2 mousePos = reader.ReadPackedVector2();
                             if (Main.netMode == NetmodeID.Server)
                             {
                                 Player player = Main.player[whoAmI];
@@ -936,7 +936,7 @@ namespace FargowiltasSouls
 
                                 ModPacket packet = Instance.GetPacket();
                                 packet.Write((byte)PacketID.SyncLocalMousePosition);
-                                packet.WriteVector2(mousePos);
+                                packet.WritePackedVector2(mousePos);
                                 packet.Write((byte)whoAmI);
                                 packet.Send(-1, whoAmI);
                             }

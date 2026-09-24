@@ -1577,7 +1577,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 ModPacket packet = FargowiltasSouls.Instance.GetPacket();
                 packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                packet.WriteVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
+                packet.WritePackedVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
                 Main.player[fromWho].FargoSouls().MouseSyncTimer = 0;
                 packet.Send();
             }

@@ -1,6 +1,6 @@
-﻿using System;
-using FargowiltasSouls.Common.Utilities;
+﻿using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -43,30 +43,36 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.Center = Projectile.position + Projectile.velocity * Projectile.height / 2;
 
             bool isfirstleaf = true;
-            Projectile firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
-            if (firstleaf != null && firstleaf.Alive())
+            Projectile? firstleaf = null;
+            if (Projectile.owner == Main.myPlayer)
             {
-                isfirstleaf = false;
-                Projectile.numHits = firstleaf.numHits;
+                firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
+                if (firstleaf != null && firstleaf.Alive())
+                {
+                    isfirstleaf = false;
+                    Projectile.numHits = firstleaf.numHits;
+                }
             }
-
             if (Projectile.timeLeft == MaxTime - 2 && Projectile.ai[0] < 5)
             {
                 SoundEngine.PlaySound(SoundID.Item39 with { PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
                 SoundEngine.PlaySound(SoundID.Grass with { Pitch = 0.5f, PitchVariance = 0.5f, MaxInstances = 5, Volume = 0.8f }, Projectile.Center);
 
-                int dir = Projectile.velocity.X.NonZeroSign();
-                Vector2 pos = Projectile.Bottom + Vector2.UnitX * dir * (20 - Projectile.ai[0] * 3f);
-                pos = FargoSoulsUtil.FindGround(pos, true);
+                if (Projectile.owner == Main.myPlayer)
+                {
+                    int dir = Projectile.velocity.X.NonZeroSign();
+                    Vector2 pos = Projectile.Bottom + Vector2.UnitX * dir * (20 - Projectile.ai[0] * 3f);
+                    pos = FargoSoulsUtil.FindGround(pos, true);
 
-                Tile t = Framing.GetTileSafely(pos.ToTileCoordinates());
-                float slopeOffset = t.IsHalfBlock || t.TopSlope ? -8f : t.BottomSlope ? -16f : 0;
+                    Tile t = Framing.GetTileSafely(pos.ToTileCoordinates());
+                    float slopeOffset = t.IsHalfBlock || t.TopSlope ? -8f : t.BottomSlope ? -16f : 0;
 
-                if (MathF.Abs(pos.Y - Projectile.Center.Y) > 16 * 6)
-                    return;
-                pos.Y -= (12f - Projectile.ai[0] * 2.5f) + slopeOffset;
-                Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * 0.2f;
-                Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0] + 1, isfirstleaf ? Projectile.whoAmI : firstleaf.whoAmI, ai2: Projectile.ai[2] - 0.1f);
+                    if (MathF.Abs(pos.Y - Projectile.Center.Y) > 16 * 6)
+                        return;
+                    pos.Y -= (12f - Projectile.ai[0] * 2.5f) + slopeOffset;
+                    Vector2 vel = Projectile.velocity + dir * Vector2.UnitX * 0.2f;
+                    Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, vel, Type, Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0] + 1, isfirstleaf ? Projectile.whoAmI : firstleaf!.whoAmI, ai2: Projectile.ai[2] - 0.1f);
+                }
             }
 
             if (Projectile.timeLeft == MaxTime)

@@ -152,7 +152,7 @@ InstallLightningEffect: {
 }
 
 FreezingLungsKeyEffect: {
-	DisplayName: Морозное заклинание
+	DisplayName: Морозное дыхание
 	Tooltip:
 		'''
 		Выпускает ряд ледяных блоков в сторону вашего курсора

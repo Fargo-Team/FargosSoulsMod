@@ -2,7 +2,6 @@
 sampler uImage1 : register(s1);
 
 float globalTime;
-float baseWidth = 20.4;
 matrix uTransformMatrix;
 
 struct VertexShaderInput
@@ -16,7 +15,7 @@ struct VertexShaderOutput
 {
     float4 Position : SV_POSITION;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 VertexShaderOutput VertexShaderFunction(in VertexShaderInput input)
@@ -24,19 +23,17 @@ VertexShaderOutput VertexShaderFunction(in VertexShaderInput input)
     VertexShaderOutput output;
     output.Position = mul(input.Position, uTransformMatrix);
     output.Color = input.Color;
-    float u = input.TextureCoordinates.x;
-    float width = u < 0.1
-        ? lerp(3.5, baseWidth, smoothstep(0.0, 0.1, u))
-        : lerp(baseWidth, 0.0, smoothstep(0.1, 1.0, u));
-    output.TextureCoordinates = float3(u, (input.TextureCoordinates.y - 0.5) * width, 3 * width);
+    output.TextureCoordinates = input.TextureCoordinates;
     return output;
 }
+
 
 float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
 {
     float4 color = input.Color;
-    float2 coords = input.TextureCoordinates.xy;
-    coords.y = (coords.y - 0.5) / input.TextureCoordinates.z + 0.5;
+    float2 coords = input.TextureCoordinates;
+    
+    coords.y = (coords.y + 0.5) / 2;
     
 	float fadeMapBrightness = tex2D(uImage1, float2(frac(coords.x * 0.7 - globalTime * 1.5), coords.y)).r;
     
@@ -60,6 +57,6 @@ technique Technique1
     pass AutoloadPass
     {
         VertexShader = compile vs_2_0 VertexShaderFunction();
-        PixelShader = compile ps_2_0 PixelShaderFunction();
+        PixelShader = compile ps_3_0 PixelShaderFunction();
     }
 }

@@ -165,7 +165,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 
             Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
             Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.baseWidth = Projectile.scale * Projectile.width * 0.85f;
 
             Shader.Apply();
 
@@ -177,10 +176,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(Shader.Shader, Matrix.Identity, Matrix.Identity, projection);
             using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, WidthFunction, ColorFunction,
                 PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
-                textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: 0);
+                textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: 40);
             shaderScope.Draw(trailMesh.View);
-
-            SanePrimitiveRenderer.DrawMesh(Matrix.Identity, Matrix.Identity, projection, trailMesh.View);
             return false;
         }
     }

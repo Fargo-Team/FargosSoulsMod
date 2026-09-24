@@ -98,13 +98,43 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 d.noGravity = true;
             }
         }
-        public override bool? CanDamage() => Projectile.numHits >= 10 ? false : base.CanDamage();
+        public override bool? CanHitNPC(NPC target)
+        {
+            Projectile firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
+            if (firstleaf != null && firstleaf.Alive() && firstleaf.numHits >= 10)
+            {
+                return false;
+            }
+            return base.CanHitNPC(target);
+        }
+        public override bool CanHitPvp(Player target)
+        {
+            Projectile firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
+            if (firstleaf != null && firstleaf.Alive() && firstleaf.numHits >= 10)
+            {
+                return false;
+            }
+            return base.CanHitPvp(target);
+        }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Projectile firstleaf = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], Type);
             if (firstleaf != null && firstleaf.Alive())
             {
                 firstleaf.numHits++;
+            }
+        }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)FargowiltasSouls.PacketID.IncrementProjectileNumHit);
+                packet.Write((byte)Projectile.owner);
+                packet.Write((short)Projectile.identity);
+                sbyte increment = 1;
+                packet.Write(increment);
+                packet.Send();
             }
         }
         public override bool ShouldUpdatePosition() => false;

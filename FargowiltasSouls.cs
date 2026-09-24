@@ -592,6 +592,7 @@ namespace FargowiltasSouls
             SyncLeaf,
             SyncInvasionMaxProgress,
             SyncBaseballBatHeavyKnockback,
+            IncrementProjectileNumHit,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1166,6 +1167,33 @@ namespace FargowiltasSouls
                             else
                             {
                                 // Don't dot hat
+                            }
+                        }
+                        break;
+                    case PacketID.IncrementProjectileNumHit:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int toClient = reader.ReadByte();
+                                short identity = reader.ReadInt16();
+                                sbyte increment = reader.ReadSByte();
+
+                                ModPacket packet = GetPacket();
+                                packet.Write((byte)PacketID.IncrementProjectileNumHit);
+                                packet.Write(identity);
+                                packet.Write(increment);
+                                packet.Send(toClient);
+                            }
+                            else
+                            {
+                                int identity = reader.ReadInt16();
+                                int increment = reader.ReadSByte();
+
+                                int projIndex = FargoSoulsUtil.GetProjectileByIdentity(Main.myPlayer, identity);
+                                if (projIndex != -1)
+                                {
+                                    Main.projectile[projIndex].numHits += increment;
+                                }
                             }
                         }
                         break;

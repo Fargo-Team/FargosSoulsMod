@@ -71,7 +71,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(4);
             NPC.boss = true;
-
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -238,7 +237,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     break;
 
                 case 1: //acorn sprays
-                    if (++NPC.ai[2] > 35)
+                    if (++NPC.ai[2] > 35 && (WorldSavingSystem.MasochistModeReal || NPC.ai[1] <= 120))
                     {
                         NPC.ai[2] = 0;
                         NPC.ai[3]++;
@@ -294,7 +293,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (++NPC.ai[1] > 120)
+                    if (++NPC.ai[1] > 180)
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -334,7 +333,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                     if (WorldSavingSystem.EternityMode)
                     {
-                        if (++NPC.ai[2] > 60) //spread shot of snowballs
+                        if (++NPC.ai[2] > 60 && NPC.ai[1] <= 150) //spread shot of snowballs
                         {
                             NPC.ai[2] = 40;
 
@@ -366,7 +365,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (++NPC.ai[1] > 150)
+                    if (++NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 150 : 210))
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -381,14 +380,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     goto case 0;
 
                 case 5: //spray squirrels
-                    if (++NPC.ai[2] > 20)
+                    if (++NPC.ai[2] > 20 && NPC.ai[1] <= 180)
                     {
                         NPC.ai[2] = 0;
                         FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromAI(), NPC.Center, ModContent.NPCType<LesserSquirrel>(),
                             velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-20, -10)));
                     }
 
-                    if (++NPC.ai[1] > 180)
+                    if (++NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 180 : 240))
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;

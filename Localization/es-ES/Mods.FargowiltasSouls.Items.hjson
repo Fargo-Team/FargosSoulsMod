@@ -4533,6 +4533,7 @@ LivingWoodLure: {
 	/* Tooltip:
 		'''
 		All fishing rods have 1 extra lure
+		Fishing line will never break, you will instead fish up a junk item
 		'Squirrels only say morning...'
 		''' */
 }

@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -78,6 +78,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                     NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 1, pos.X, pos.Y, 127f);
             }
+
+            if (Projectile.owner == Main.myPlayer)
+            {
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos.ToWorldCoordinates(), Vector2.Zero, ModContent.ProjectileType<GuyThatKillsIceBlocks>(), 0, 0f, Projectile.owner, pos.X, pos.Y);
+            }
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -112,6 +117,39 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
+        }
+    }
+
+    public class GuyThatKillsIceBlocks : ModProjectile
+    {
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.NorthPoleSnowflake);
+
+        public override void SetDefaults()
+        {
+            Projectile.width = 1;
+            Projectile.height = 1;
+            Projectile.friendly = true;
+            Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
+            Projectile.timeLeft = 900;
+        }
+
+        public override bool PreDraw(ref Color lightColor) => false;
+
+        public override void OnKill(int timeLeft)
+        {
+            if (Projectile.owner != Main.myPlayer)
+                return;
+
+            int x = (int)Projectile.ai[0];
+            int y = (int)Projectile.ai[1];
+
+            if (Main.tile[x, y].TileType == 127)
+            {
+                WorldGen.KillTile(x, y);
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                    NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, x, y, 127f);
+            }
         }
     }
 }

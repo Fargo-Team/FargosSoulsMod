@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                             {
                                 if (Projectile.Distance(npc.Center) > 1500f) //give up if too far
                                 {
-                                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000);
+                                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 500);
                                     Projectile.ai[1] = 0f;
                                     Projectile.localAI[1] = 0f;
                                 }
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 }
                 else //forget target
                 {
-                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000);
+                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 500);
                     Projectile.ai[1] = 0f;
                     Projectile.localAI[0] = 0f;
                     Projectile.localAI[1] = 0f;
@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 if (Projectile.localAI[1]++ > 15f)
                 {
-                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000);
+                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 500);
                     Projectile.ai[1] = 0f;
                     Projectile.localAI[0] = 0f;
                     Projectile.localAI[1] = 0f;

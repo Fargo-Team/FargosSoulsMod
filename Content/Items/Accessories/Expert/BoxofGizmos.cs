@@ -188,6 +188,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override void UpdateVanity(Player player) => PassiveEffect(player);
         public override void UpdateAccessory(Player player, bool hideVisual) => PassiveEffect(player);
 
+        public override void HoldItem(Player player)
+        {
+            // fixes the menu instantly closing if it's used when held with cursor instead of hotbar or inventory
+            player.GetModPlayer<GizmoPlayer>().BoxofGizmos = this;
+        }
+
         // UI 
         public GizmoItemSlot SetupSlot(int number, Vector2 position)
         {

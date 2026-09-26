@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                 player.QuickSpawnItem(null, ItemID.ObsidianSkinPotion, 5);
             }
 
-            bool isTerry = player.name.ToLower().Contains("terry");
+            bool isTerry = player.name.ToLower().Contains("terry") && player.name.ToLower().Contains("muse");
             bool isLumina = player.Patreon().Lumina;
             bool isGiftGuy = player.Patreon().giftguy;
 
@@ -78,6 +78,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             {
                 player.QuickSpawnItem(null, ModContent.ItemType<HalfInstavator>());
                 player.QuickSpawnItem(null, ModContent.ItemType<RegalStatue>());
+                player.QuickSpawnItem(null, ItemID.PiggyBank);
                 player.QuickSpawnItem(null, ItemID.PlatinumCoin, 20);
                 player.QuickSpawnItem(null, ItemID.GrapplingHook);
                 player.QuickSpawnItem(null, ItemID.LifeCrystal, 4);

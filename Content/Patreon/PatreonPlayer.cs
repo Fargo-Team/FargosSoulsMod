@@ -45,6 +45,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Caradon;
         public bool threedeadgod;
         public bool giftguy;
+        public bool quax;
 
         public int LuminaPotionStacks;
         #endregion
@@ -131,6 +132,7 @@ namespace FargowiltasSouls.Content.Patreon
             Caradon = false;
             threedeadgod = false;
             giftguy = false;
+            quax = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -306,13 +308,19 @@ namespace FargowiltasSouls.Content.Patreon
                 case "giftguy":
                     giftguy = true;
                     break;
+                case "quax":
+                    quax = true;
+                    Player.maxMinions += 1;
+                    Player.AddBuff(BuffID.Featherfall, 2);
+                    Lighting.AddLight(Player.Center, 1f, 0.4f, 0);
+                    break;
             }
 
             if (nameMessage)
             {
                 nameMessage = false;
                 if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah ||
-                    Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod || giftguy)
+                    Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod || giftguy || quax)
                 {
                     string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                     Main.NewText($"{text}, {Player.name}!");

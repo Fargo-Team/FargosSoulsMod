@@ -133,28 +133,34 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.timeLeft = 0;
             }
 
-            TryTimeStop();
+            TryTimeStop(Main.LocalPlayer);
         }
 
-        void TryTimeStop()
+        void TryTimeStop(Player target, bool skipCollisionCheck = false)
         {
             if (!Main.getGoodWorld)
                 return;
             if (Projectile.hostile && !Projectile.friendly
-                && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost
+                && target.active && !target.dead && !target.ghost
                 && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
                 //final spark spheres
 
                 if (WorldSavingSystem.MasochistModeReal && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5
-                    && Projectile.Colliding(Projectile.Hitbox, Main.LocalPlayer.FargoSouls().GetPrecisionHurtbox()))
+                    && (Projectile.Colliding(Projectile.Hitbox, target.FargoSouls().GetPrecisionHurtbox()) || skipCollisionCheck))
                 {
-                    if (!Main.LocalPlayer.HasBuff(ModContent.BuffType<TimeFrozenBuff>()))
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/ZaWarudo"), Main.LocalPlayer.Center);
-                    Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeFrozenBuff>(), 300);
+                    if (!target.HasBuff(ModContent.BuffType<TimeFrozenBuff>()))
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/ZaWarudo"), target.Center);
+                    target.AddBuff(ModContent.BuffType<TimeFrozenBuff>(), 300);
                 }
             }
+        }
 
+        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        {
+            TryTimeStop(target, true);
+            if (target.HasBuff<TimeFrozenBuff>())
+                modifiers.FinalDamage *= 0.01f;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -166,7 +172,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
 
-            TryTimeStop();
+            TryTimeStop(target, true);
         }
 
         public override void OnKill(int timeleft)

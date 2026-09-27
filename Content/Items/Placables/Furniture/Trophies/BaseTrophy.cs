@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
     }
     public abstract class BaseTrophy : SoulsItem
     {
-        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Trophies/{Name}Tile";
+        public override string Texture => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Trophies/{Name}";
         protected abstract int TileType { get; }
 
         public override void SetDefaults()

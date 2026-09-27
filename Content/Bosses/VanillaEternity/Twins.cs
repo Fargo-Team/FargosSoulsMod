@@ -753,6 +753,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (FargoSoulsUtil.NPCExists(EModeGlobalNPC.spazBoss, NPCID.Spazmatism) is NPC spaz)
             {
+                spaz.realLife = -1;
                 spaz.life = 0;
                 // Setting Retinazer active=false now is important so AnyNPCs checks on Spazmatism's checkDead fail, shared death requires this for their loot logic.
                 npc.active = false;

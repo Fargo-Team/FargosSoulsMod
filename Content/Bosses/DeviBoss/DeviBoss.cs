@@ -1798,25 +1798,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                         }
 
-                        //spawn hitboxes
-                        const int spacing = 80;
-                        Vector2 offset = -Vector2.UnitY.RotatedBy(angle) * spacing;
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            void SpawnAxeHitbox(Vector2 spawnPos)
-                            {
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, Vector2.Zero, ModContent.ProjectileType<DeviAxe>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 2), 0f, Main.myPlayer, NPC.whoAmI, NPC.Distance(spawnPos));
-                            }
-
-                            for (int i = 0; i < 8; i++)
-                                SpawnAxeHitbox(NPC.Center + offset * i);
-                            for (int i = 1; i < 3; i++)
-                            {
-                                SpawnAxeHitbox(NPC.Center + offset * 5 + offset.RotatedBy(-angle * 2) * i);
-                                SpawnAxeHitbox(NPC.Center + offset * 6 + offset.RotatedBy(-angle * 2) * i);
-                            }
-                        }
-
                         if (WorldSavingSystem.MasochistModeReal)
                             Timer += 60;
                     }
@@ -1860,7 +1841,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         {
                             if (Timer == 180) // kill axe and do another
                             {
-                                foreach (Projectile proj in Main.projectile.Where(p => (p.TypeAlive<DeviAxe>() || p.TypeAlive<DeviSparklingLove>()) && p.ai[0] == NPC.whoAmI))
+                                foreach (Projectile proj in Main.projectile.Where(p => p.TypeAlive<DeviSparklingLove>() && p.ai[0] == NPC.whoAmI))
                                 {
                                     proj.Kill();
                                 }
@@ -1893,7 +1874,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 bool masoExtend = WorldSavingSystem.MasochistModeReal && MasoSwingCount == 0;
                 if (Timer == 178 && !masoExtend) // kill axe
                 {
-                    foreach (Projectile proj in Main.projectile.Where(p => (p.TypeAlive<DeviAxe>() || p.TypeAlive<DeviSparklingLove>()) && p.ai[0] == NPC.whoAmI))
+                    foreach (Projectile proj in Main.projectile.Where(p => p.TypeAlive<DeviSparklingLove>() && p.ai[0] == NPC.whoAmI))
                     {
                         proj.timeLeft = 2;
                     }

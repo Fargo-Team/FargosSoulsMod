@@ -456,7 +456,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                         ChangeIndex(index + 1, moveTime);
                     }
                 }
-                else
+                else if (IsHoveringSide() == HoverSide.Left)
                 {
                     // go left
                     if (index > 0)

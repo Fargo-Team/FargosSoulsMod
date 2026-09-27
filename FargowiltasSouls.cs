@@ -87,6 +87,7 @@ namespace FargowiltasSouls
         public static Mod CalamityFables;
         public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
+        public static Mod RecipeBrowser;
 
         /// <summary>
         /// Toggles unfinished contentpieces.
@@ -133,6 +134,8 @@ namespace FargowiltasSouls
         public static bool DrawingTooltips = false;
 
         private static bool MoveDeerclopsChecklistEntry = true;
+        internal static string? RecipeBrowserQueryItemKey = null;
+        internal static ModPlayer? RecipeBrowserPlayer = null;
 
         internal struct TextureBuffer
         {
@@ -169,6 +172,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
             ModLoader.TryGetMod("MagicStorageExtra", out MagicStorageExtra);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
+            ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
 
@@ -346,6 +350,12 @@ namespace FargowiltasSouls
                     // If you want to replace default icon for your mod, then call this. Icon should be 30x30, either way it will be cut.
                     //wikithis.Call("AddWikiTexture", this, ModContent.Request<Texture2D>(pathToIcon));
                     //wikithis.Call(3, this, ModContent.Request<Texture2D>(pathToIcon));
+                }
+
+                if (RecipeBrowser is Mod recipeBrowser)
+                {
+                    RecipeBrowserQueryItemKey = (RecipeBrowser.GetType().GetField("QueryHoveredItemHotKey", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(RecipeBrowser) as ModKeybind)?.FullName;
+                    RecipeBrowser.TryFind("RecipeBrowserPlayer", out RecipeBrowserPlayer);
                 }
 
                 DebuffIDs =

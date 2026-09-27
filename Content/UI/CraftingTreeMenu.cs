@@ -13,6 +13,7 @@ using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -164,7 +165,7 @@ namespace FargowiltasSouls.Content.UI
                     itemSpacing = 80f;
                 float newRadius = itemSpacing / (2f * MathF.Sin(MathHelper.Pi / itemCount));
                 newRadius = MathHelper.Clamp(newRadius, minRadius, maxRadius);
-                    
+
                 return newRadius;
             }
 
@@ -264,7 +265,7 @@ namespace FargowiltasSouls.Content.UI
                             newPositions.Add(pos + offset);
                         }
                     }
-                        
+
                 }
 
                 currentItems = newItems;
@@ -546,6 +547,11 @@ namespace FargowiltasSouls.Content.UI
                 Main.HoverItem = item.Clone();
                 Main.hoverItemName = item.Name;
                 Main.instance.MouseTextHackZoom(string.Empty);
+                if (FargowiltasSouls.RecipeBrowserQueryItemKey is string queryKey && FargowiltasSouls.RecipeBrowserPlayer is ModPlayer recipeBrowserPlayer && Main.mouseLeft && Main.mouseLeftRelease)
+                {
+                    PlayerInput.Triggers.JustPressed.KeyStatus[queryKey] = true;
+                    recipeBrowserPlayer.ProcessTriggers(PlayerInput.Triggers.JustPressed);
+                }
             }
 
 

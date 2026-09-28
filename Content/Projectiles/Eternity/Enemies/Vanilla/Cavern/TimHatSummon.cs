@@ -102,8 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             }
 
 
-            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, Color.LightGreen, 0, origin2, Projectile.scale * 1.3f, flip);
-            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor, 0, origin2, Projectile.scale, flip);
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.LightGreen, 2f, text, true, false);
             return false;
         }
     }

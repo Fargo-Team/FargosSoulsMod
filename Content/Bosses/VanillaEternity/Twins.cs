@@ -1,8 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
@@ -751,6 +749,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.ModifyIncomingHit(npc, ref modifiers);
         }
 
+        public override void OnKill(NPC npc)
+        {
+            if (FargoSoulsUtil.NPCExists(EModeGlobalNPC.spazBoss, NPCID.Spazmatism) is NPC spaz)
+            {
+                spaz.realLife = -1;
+                spaz.life = 0;
+                // Setting Retinazer active=false now is important so AnyNPCs checks on Spazmatism's checkDead fail, shared death requires this for their loot logic.
+                npc.active = false;
+                spaz.checkDead();
+            }
+        }
+
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Vector2 AuraPosition = npc.Center;
@@ -924,10 +934,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             NPC retinazer = FargoSoulsUtil.NPCExists(EModeGlobalNPC.retiBoss, NPCID.Retinazer);
 
-            if (retinazer != null && npc.life > 500)
+            if (retinazer != null)
+            {
                 npc.realLife = retinazer.whoAmI;
-            else
-                npc.realLife = -1;
+                npc.life = retinazer.life;
+                npc.lifeMax = retinazer.lifeMax;
+            }
 
             float modifier = (float)npc.life / npc.lifeMax;
             if (WorldSavingSystem.MasochistModeReal)

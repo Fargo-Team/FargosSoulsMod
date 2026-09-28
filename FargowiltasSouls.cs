@@ -2,18 +2,17 @@
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using Color = Microsoft.Xna.Framework.Color;
+global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
-global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
- 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -87,6 +86,7 @@ namespace FargowiltasSouls
         public static Mod CalamityFables;
         public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
+        public static Mod RecipeBrowser;
 
         /// <summary>
         /// Toggles unfinished contentpieces.
@@ -134,6 +134,9 @@ namespace FargowiltasSouls
 
         private static bool MoveDeerclopsChecklistEntry = true;
 
+        internal static string? RecipeBrowserQueryItemKey = null;
+        internal static ModPlayer? RecipeBrowserPlayer = null;
+
         internal struct TextureBuffer
         {
             public static readonly Dictionary<int, Asset<Texture2D>> NPC = [];
@@ -169,6 +172,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
             ModLoader.TryGetMod("MagicStorageExtra", out MagicStorageExtra);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
+            ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
 
@@ -346,6 +350,12 @@ namespace FargowiltasSouls
                     // If you want to replace default icon for your mod, then call this. Icon should be 30x30, either way it will be cut.
                     //wikithis.Call("AddWikiTexture", this, ModContent.Request<Texture2D>(pathToIcon));
                     //wikithis.Call(3, this, ModContent.Request<Texture2D>(pathToIcon));
+                }
+
+                if (RecipeBrowser is Mod recipeBrowser)
+                {
+                    RecipeBrowserQueryItemKey = (RecipeBrowser.GetType().GetField("QueryHoveredItemHotKey", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(RecipeBrowser) as ModKeybind)?.FullName;
+                    RecipeBrowser.TryFind("RecipeBrowserPlayer", out RecipeBrowserPlayer);
                 }
 
                 DebuffIDs =

@@ -11,6 +11,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
+    [LegacyName("FrigidGemstone")]
+    [LegacyName("FrigidGrasp")]
     public class FreezingLungs : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.FreezingLungs.KEY;

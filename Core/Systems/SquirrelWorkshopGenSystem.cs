@@ -514,6 +514,7 @@ namespace FargowiltasSouls.Core.Systems
                             Item item = new();
                             item.SetDefaults(type);
                             item.stack = stack;
+                            item.Prefix(-1);
                             chest.item[chestItemIndex] = item;
                             chestItemIndex++;
                             if (chestItemIndex >= 40)

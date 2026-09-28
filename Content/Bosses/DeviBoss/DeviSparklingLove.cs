@@ -1,4 +1,5 @@
 ﻿ 
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -28,8 +29,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         const int maxTime = 60 * 10;
         public override void SetDefaults()
         {
-            Projectile.width = 100;
-            Projectile.height = 100;
+            Projectile.width = 16;
+            Projectile.height = 16;
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
@@ -38,11 +39,30 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.aiStyle = -1;
             Projectile.penetrate = -1;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
-        public override bool? CanDamage()
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return false;
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<DeviBoss>());
+            if (npc == null)
+                return false;
+
+            float collisionPoint = 0f;
+            return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(),
+                npc.Center, npc.Center + 1.8f * (Projectile.Center - npc.Center), 16f * Projectile.scale, ref collisionPoint);
+        }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<DeviBoss>());
+            if (npc == null)
+                return;
+
+            target.velocity.X = target.Center.X < npc.Center.X ? -15f : 15f;
+            target.velocity.Y = -10f;
+            target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            target.FargoSouls().HexedInflictor = npc.whoAmI;
         }
 
         public override void AI()

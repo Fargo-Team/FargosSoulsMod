@@ -358,7 +358,15 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     Main.HoverItem = item.Clone();
                     Main.hoverItemName = item.Name;
                     Main.instance.MouseTextHackZoom(string.Empty);
-                    if (FargowiltasSouls.RecipeBrowserQueryItemKey is string queryKey && FargowiltasSouls.RecipeBrowserPlayer is ModPlayer recipeBrowserPlayer && Main.mouseLeft && Main.mouseLeftRelease)
+                }
+            }
+
+            public override void LeftDoubleClick(UIMouseEvent evt)
+            {
+                base.LeftDoubleClick(evt);
+                if (IsHoveringSide() == HoverSide.Center && moveProgress == 0)
+                {
+                    if (FargowiltasSouls.RecipeBrowserQueryItemKey is string queryKey && FargowiltasSouls.RecipeBrowserPlayer is ModPlayer recipeBrowserPlayer)
                     {
                         PlayerInput.Triggers.JustPressed.KeyStatus[queryKey] = true;
                         recipeBrowserPlayer.ProcessTriggers(PlayerInput.Triggers.JustPressed);

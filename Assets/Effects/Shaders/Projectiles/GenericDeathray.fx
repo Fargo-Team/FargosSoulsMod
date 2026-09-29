@@ -4,7 +4,6 @@ sampler uImage2 : register(s2);
 
 float globalTime;
 float3 mainColor;
-matrix uWorldViewProjection;
 
 // These must be set or this will not work properly.
 float stretchAmount;
@@ -12,29 +11,28 @@ float scrollSpeed;
 float uColorFadeScaler;
 bool useFadeIn;
 
+matrix uTransformMatrix;
+
 struct VertexShaderInput
 {
     float4 Position : POSITION0;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 struct VertexShaderOutput
 {
     float4 Position : SV_POSITION;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 VertexShaderOutput VertexShaderFunction(in VertexShaderInput input)
 {
-    VertexShaderOutput output = (VertexShaderOutput) 0;
-    float4 pos = mul(input.Position, uWorldViewProjection);
-    output.Position = pos;
-    
+    VertexShaderOutput output;
+    output.Position = mul(input.Position, uTransformMatrix);
     output.Color = input.Color;
     output.TextureCoordinates = input.TextureCoordinates;
-
     return output;
 }
 
@@ -44,7 +42,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
 {
     float4 color = input.Color;
     float2 coords = input.TextureCoordinates;
-	coords.y = (coords.y - 0.5) / input.TextureCoordinates.z + 0.5;
+    coords.y = (coords.y + 0.5) / 2;
     
 	// Get the fade map pixel.
 	float4 fadeMapColor = tex2D(uImage1, float2(frac(coords.x * stretchAmount - globalTime * scrollSpeed), coords.y));

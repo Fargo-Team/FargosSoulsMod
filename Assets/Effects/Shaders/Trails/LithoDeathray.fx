@@ -6,31 +6,28 @@ float globalTime;
 float realopacity;
 float4 mainColor;
 float4 secondColor;
-matrix uWorldViewProjection;
+matrix uTransformMatrix;
 
 struct VertexShaderInput
 {
     float4 Position : POSITION0;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 struct VertexShaderOutput
 {
     float4 Position : SV_POSITION;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 VertexShaderOutput VertexShaderFunction(in VertexShaderInput input)
 {
-    VertexShaderOutput output = (VertexShaderOutput) 0;
-    float4 pos = mul(input.Position, uWorldViewProjection);
-    output.Position = pos;
-    
+    VertexShaderOutput output;
+    output.Position = mul(input.Position, uTransformMatrix);
     output.Color = input.Color;
     output.TextureCoordinates = input.TextureCoordinates;
-
     return output;
 }
 
@@ -42,8 +39,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
     float waveTime = sin(15.0 * globalTime - 15.2 * coords.x);
     float y = waveTime * 0.3;
 
-    float dy = (coords.y - 0.5) / input.TextureCoordinates.z;
-    coords.y = dy + 0.5;
+    coords.y = (coords.y + 0.5) / 2;
 
     float widthScale = (y + (1.0 - coords.x * 0.25)) * 0.5;
     if (coords.x < 0.15)

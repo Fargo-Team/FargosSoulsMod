@@ -203,7 +203,6 @@ namespace FargowiltasSouls
         /// </summary>
         public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments, BlendState? blendState = null)
         {
-
             Vector3[] trailPositions = ToVector3s(positions, offset);
             if (trailPositions.Length < 2)
                 return;

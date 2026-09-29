@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 40;
+            Item.width = 44;
+            Item.height = 44;
             Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.maxStack = 1;
             Item.useAnimation = 30;

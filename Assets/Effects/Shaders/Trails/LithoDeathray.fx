@@ -45,7 +45,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
     if (coords.x < 0.15)
         widthScale /= sqrt(coords.x / 0.15);
 
-    coords.y = dy * clamp(widthScale, 0.0, 2.0) + 0.5;
+    //coords.y *= clamp(widthScale, 0.0, 2.0);
 
     float4 map1 = tex2D(
         uImage1,

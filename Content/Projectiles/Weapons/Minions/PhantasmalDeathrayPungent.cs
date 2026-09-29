@@ -126,6 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Shader ??= ShaderEffect.Trails.LithoDeathray.CreateAutoloadPass();
 
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             Shader.Parameters.mainColor = Color.DarkMagenta.ToVector4();
             Shader.Parameters.secondColor = Color.White.ToVector4();
             Shader.Parameters.realopacity = FargoClientConfig.Instance.TransparentFriendlyProjectiles;

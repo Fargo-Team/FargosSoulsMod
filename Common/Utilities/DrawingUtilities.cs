@@ -203,19 +203,7 @@ namespace FargowiltasSouls
         /// </summary>
         public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments, BlendState? blendState = null)
         {
-            Vector3[] trailPositions = ToVector3s(positions, offset);
-            if (trailPositions.Length < 2)
-                return;
-
-            Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
-
-            using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(shader, Matrix.Identity, Matrix.Identity, projection, blendState: blendState);
-            using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, widthFunction, colorFunction,
-                PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
-                textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: smoothingSegments);
-            shaderScope.Draw(trailMesh.View);
-
-            /*
+            
             //Rent a render target lease from Daybreak; make the width and height half screen size. "using" here manages disposal automatically
             using var lease = ScreenspaceTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, (w, h) => (w / 2, h / 2));
 
@@ -230,17 +218,16 @@ namespace FargowiltasSouls
                 // Actual trail rendering:
 
                 Vector3[] trailPositions = ToVector3s(positions, offset);
-                if (trailPositions.Length < 2)
-                    return;
+                if (trailPositions.Length >= 2)
+                {
+                    Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
 
-                Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -200f, 200f);
-
-                using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(shader, Matrix.Identity, Matrix.Identity, projection, blendState: blendState);
-                using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, widthFunction, colorFunction,
-                    PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
-                    textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: smoothingSegments);
-                shaderScope.Draw(trailMesh.View);
-
+                    using var shaderScope = SanePrimitiveRenderer.BeginShaderScope(shader, Matrix.Identity, Matrix.Identity, projection, blendState: blendState);
+                    using var trailMesh = TriangleStripBuilder.BuildStripPooled(trailPositions, widthFunction, colorFunction,
+                        PrimitiveMeshCache.Shared, joinStyle: StripJoinStyle.Perpendicular,
+                        textured: true, smoothingCurve: StripCurveType.Linear, smoothingSegments: smoothingSegments);
+                    shaderScope.Draw(trailMesh.View);
+                }
                 // Actual rendering ends
                 // The rest is just pixelation
 
@@ -252,7 +239,7 @@ namespace FargowiltasSouls
             Main.spriteBatch.Draw(lease.Target, Vector2.Zero, null, Color.White, 0, Vector2.Zero, 2, 0, 0);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(ss);
-            */
+            
         }
         public static string EmptyTexture => FargoTexture.Content.Projectiles.Empty.KEY;
 

@@ -123,6 +123,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         {
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedThinGlowStreak.Asset.Value;
 
+            shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             shader.Parameters.mainColor = new Color(240, 220, 240, 0).ToVector3();
             shader.Parameters.stretchAmount = 4;
             shader.Parameters.scrollSpeed = 1f;

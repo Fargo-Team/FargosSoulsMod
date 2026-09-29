@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
@@ -203,7 +204,6 @@ namespace FargowiltasSouls
         /// </summary>
         public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments, BlendState? blendState = null)
         {
-            
             //Rent a render target lease from Daybreak; make the width and height half screen size. "using" here manages disposal automatically
             using var lease = ScreenspaceTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, (w, h) => (w / 2, h / 2));
 

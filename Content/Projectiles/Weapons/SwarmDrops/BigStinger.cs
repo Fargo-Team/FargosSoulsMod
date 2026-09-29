@@ -173,6 +173,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
+
+            float progress = 1 - Projectile.ai[2] / 20f;
+            int num = (int)Math.Round(Projectile.oldPos.Length * progress);
+            Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
+            FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f, Shader.Shader, 25);
+
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Color color25 = Lighting.GetColor((int)(Projectile.position.X + Projectile.width * 0.5) / 16, (int)((Projectile.position.Y + Projectile.height * 0.5) / 16.0));
             Texture2D texture2D3 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -191,18 +199,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Main.EntitySpriteDraw(texture2D3, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color29, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
             return false;
         }
+        public float WidthFunction(float completionRatio)
+        {
+            float baseWidth = Projectile.width * 0.8f;
+            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+        }
+
+        public Color ColorFunction(float completionRatio)
+        {
+            return Color.Lerp(Color.DarkOrange, Color.Orange, completionRatio);
+        }
 
         private static WrapperShaderData<ShaderEffect.Trails.StingerTrail.Parameters> Shader;
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            //todo move to jasper prim system
-            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
-
-            float progress = 1 - Projectile.ai[2] / 20f;
-            int num = (int)Math.Round(Projectile.oldPos.Length * progress);
-            Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-            //PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-        }
     }
 }

@@ -391,6 +391,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
             BloomShader ??= ShaderEffect.Trails.PrimitiveBloomShader.CreateAutoloadPass();
+            BloomShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             BloomShader.Parameters.innerGlowIntensity = 0.29f;
 
             float BloomWidthFunction(float completionRatio)

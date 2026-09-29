@@ -30,7 +30,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
+        {
+            if (equippedItem.wingSlot > -1 && incomingItem.wingSlot > -1)
+                return false;
+            return base.CanAccessoryBeEquippedWith(equippedItem, incomingItem, player);
+        }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();

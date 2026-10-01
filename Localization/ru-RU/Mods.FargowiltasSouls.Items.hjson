@@ -4539,6 +4539,7 @@ LivingWoodLure: {
 	Tooltip:
 		'''
 		Все удочки выпускают ещё 1 крючок
+		Ваша леска не рвётся, но вместо этого вы можете выловить мусор
 		«Белки говорят только „утро“...»
 		'''
 }
@@ -4549,6 +4550,6 @@ AcornHammer: {
 }
 
 RazorleafStaff: {
-	// DisplayName: Razorleaf Staff
+	DisplayName: Посох бритвенных листьев
 	// Tooltip: ""
 }

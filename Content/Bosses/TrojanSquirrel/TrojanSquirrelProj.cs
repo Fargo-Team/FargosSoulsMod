@@ -23,16 +23,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
-
-            Projectile.light = 1;
         }
 
         public override void AI()
         {
-
             if (ContentSamples.ProjectilesByType[Projectile.type].timeLeft == Projectile.timeLeft)
             {
-                Projectile.frame = Main.rand.Next(8);
+                Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
             }
             Projectile.velocity.Y += Projectile.ai[0];
 
@@ -42,13 +39,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (Projectile.frame >= 2 && Projectile.frame <= 5)
                 Projectile.rotation += 0.24f * Projectile.velocity.X.NonZeroSign();
 
-            if (--Projectile.ai[1] <= 0 && !Projectile.tileCollide)
+            if (--Projectile.ai[1] <= 3)
             {
-                if (!Collision.SolidCollision(Projectile.Center, 0, 0))
-                    Projectile.tileCollide = true;
+                Projectile.tileCollide = true;
             }
-
-
 
             if (Projectile.localAI[0] == 0)
                 Projectile.localAI[0] = Main.rand.NextBool() ? 1 : -1;
@@ -56,8 +50,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
-            fallThrough = false;
-
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
@@ -65,8 +57,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             SoundEngine.PlaySound(SoundID.NPCDeath1 with { Volume = 0.2f }, Projectile.Center);
 
-            for (int k = 0; k < 20; k++)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0f, -1f);
+            for (int k = 0; k < 10; k++)
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0f, -2f);
+
+            for (int i = 0; i < 10; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.FoodPiece, newColor: Color.RosyBrown, Scale: 1.5f);
+                d.velocity.Y -= 1;
+                d.noGravity = true;
+                d.velocity *= 1.5f;
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -84,11 +84,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Color color27 = color26 * Projectile.Opacity * 0.75f * 0.5f;
+                Color color27 = color26 * Projectile.Opacity * 0.25f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                float scale = Projectile.scale - (0.1f * System.Math.Abs(i - 1));
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);

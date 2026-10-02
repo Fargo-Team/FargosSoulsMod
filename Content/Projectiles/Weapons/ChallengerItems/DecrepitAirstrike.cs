@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
-    public class DecrepitAirstrike : TrojanAcorn
+    public class DecrepitAirstrike : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
 

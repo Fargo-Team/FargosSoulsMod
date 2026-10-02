@@ -22,8 +22,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Projectile.timeLeft = 600;
 
             Projectile.coldDamage = true;
-
-            Projectile.light = 1;
         }
 
         public override void AI()
@@ -37,8 +35,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void OnKill(int timeLeft)
         {
-            Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<TrojanSnowPile>(), 0, 0, Main.myPlayer);
-            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3] }, Projectile.Center);
+            if (!(Projectile.oldVelocity.X != Projectile.velocity.X || Projectile.oldVelocity.Y < 0))
+            {
+                Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + Vector2.UnitY * 2, Vector2.Zero, ModContent.ProjectileType<TrojanSnowPile>(), 0, 0, Main.myPlayer);
+                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3] }, Projectile.Center);
+            }
             for (int i = 0; i < 5; i++)
             {
                 Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Snow, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1.3f);

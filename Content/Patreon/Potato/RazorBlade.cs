@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -23,6 +24,23 @@ namespace FargowiltasSouls.Content.Patreon.Potato
         public bool Retreating => Projectile.ai[0] == 2 && MathF.Abs(Projectile.velocity.ToRotation() - Projectile.DirectionTo(Main.player[Projectile.owner].Center).ToRotation()) % MathF.Tau < MathF.PI;
         public static readonly SoundStyle RazorContainerTink = new("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") { PitchVariance = 0.25f };
 
+        private static List<int> CanLaunchByType = [];
+        private static List<int> CanLaunchByAIStyle = [];
+
+        public override void SetStaticDefaults()
+        {
+            CanLaunchByType = [
+                ProjectileID.Arkhalis,
+                ProjectileID.Terragrim,
+                ModContent.ProjectileType<SlimeKingSlasherProj>(),
+                ModContent.ProjectileType<EyeleashFlail>()
+            ];
+            CanLaunchByAIStyle = [
+                ProjAIStyleID.Spear,
+                ProjAIStyleID.ShortSword,
+                ProjAIStyleID.Flail
+            ];
+        }
         public override void SetDefaults()
         {
             Projectile.width = 28;
@@ -78,10 +96,9 @@ namespace FargowiltasSouls.Content.Patreon.Potato
 
             Projectile.tileCollide = true;
 
-            for (int i = 0; i < Main.projectile.Length; i++)
+            foreach (Projectile p in Main.ActiveProjectiles)
             {
-                Projectile projectile = Main.projectile[i];
-                if (projectile.active && projectile.Distance(Projectile.Center) < 100 && (projectile.aiStyle == ProjAIStyleID.Spear || projectile.aiStyle == ProjAIStyleID.ShortSword || projectile.aiStyle == ProjAIStyleID.Flail || projectile.type == ModContent.ProjectileType<SlimeKingSlasherProj>() || projectile.type == ModContent.ProjectileType<EyeleashFlail>()))
+                if (p.Distance(Projectile.Center) < 100 && (CanLaunchByType.Contains(p.type) || CanLaunchByAIStyle.Contains(p.aiStyle)))
                 {
                     Launch(player, Projectile);
                 }

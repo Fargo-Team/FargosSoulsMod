@@ -42,10 +42,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         public ref float TelegraphTime => ref Projectile.ai[2];
         public ref float ProjectileCheck => ref Projectile.localAI[0];
         public override bool? CanDamage() => false;
-        public override bool CanHitPlayer(Player target)
-        {
-            return false;
-        }
+        public int DustType => ((int)Variant) switch { 0 => DustID.GemAmethyst, 1 => DustID.GemTopaz, 2 => DustID.GemSapphire, 3 => DustID.GemEmerald, 4 => DustID.GemRuby, 5 => DustID.GemAmber, _ => DustID.GemDiamond };
+        public override bool CanHitPlayer(Player target) => false;
         public override void OnSpawn(IEntitySource source)
         {
             Projectile.scale = 0;
@@ -88,14 +86,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                 else
                     Projectile.Kill();
             }
+
+            Vector2 dir = Vector2.Normalize(Projectile.velocity);
+            Vector2 wandTip = Projectile.Center + dir * Projectile.height * 0.3f;
+            if (ItemTime < TelegraphTime && Projectile.scale >= 1)
+            {
+                Dust d = Dust.NewDustPerfect(wandTip, DustType);
+                d.velocity += dir;
+                d.noGravity = true;
+            }
             if (ItemTime == TelegraphTime) // shot
             {
                 SoundEngine.PlaySound(SoundID.Item43, Projectile.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    Vector2 dir = Vector2.Normalize(Projectile.velocity);
-
-                    int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + dir * Projectile.height * 0.4f, dir * 16, ModContent.ProjectileType<SquirrelMageStaffShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, Variant);
+                    int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), wandTip, dir * 16, ModContent.ProjectileType<SquirrelMageStaffShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, Variant);
                 }
                 
             }

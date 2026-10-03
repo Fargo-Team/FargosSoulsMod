@@ -54,6 +54,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity *= 0.5f;
             }
+
             // obliterate big pixies caught in the deathray's sweep
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
@@ -64,6 +65,12 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     if (Collision.CheckAABBvLineCollision(Projectile.Hitbox.TopLeft(), Projectile.Hitbox.Size(), p.Center,
                         p.Center + p.velocity * p.localAI[1], 22f * p.scale + Projectile.height, ref zero))
                     {
+                        for (int greeble = 0; greeble < 24; greeble++)
+                        {
+                            int d2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz);
+                            Main.dust[d2].noGravity = true;
+                            Main.dust[d2].velocity *= 0.8f;
+                        }
                         SoundEngine.PlaySound(SoundID.NPCDeath7 with { Volume = 0.12f }, Projectile.Center);
                         Projectile.Kill();
                     }

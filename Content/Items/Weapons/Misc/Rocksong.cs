@@ -1,15 +1,8 @@
-﻿using Fargowiltas.Common.Systems.Recipes;
-using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Content.Items.Accessories;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Luminance.Core.Graphics;
+﻿using System;
+using System.Linq;
+using Fargowiltas.Common.Systems.Recipes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -47,10 +40,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override bool CanShoot(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, Item.shoot, Item.damage, Item.knockBack, player.whoAmI);
-            return false;
+            velocity = Vector2.Zero;
+            damage = Item.damage; //continuous scaling requires this
         }
 
         public override void AddRecipes()
@@ -83,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.ignoreWater = true;
             Projectile.DamageType = DamageClass.Magic;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
-
+            Projectile.scale = 0.8f;
             Projectile.ContinuouslyUpdateDamageStats = true;
         }
 
@@ -101,55 +94,49 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             //direction
             Vector2 pcenter = owner.RotatedRelativePoint(owner.MountedCenter);
             Projectile.spriteDirection = Projectile.direction = owner.HorizontalDirectionTo(owner.FargoSouls().GetLocalMousePosition()).NonZeroSign();
-            Projectile.position = pcenter + new Vector2(24f * owner.direction, 0) - Projectile.Size / 2f;
+            Projectile.position = pcenter + new Vector2(20f * owner.direction, 0) - Projectile.Size / 2f;
             Projectile.position = Projectile.position.Floor();
             owner.ChangeDir(Projectile.direction);
             owner.heldProj = Projectile.whoAmI;
             owner.SetDummyItemTime(2);
             owner.itemRotation = Projectile.rotation * Projectile.direction;
-            Vector2 visualCenter = Projectile.Center + new Vector2(-6 * Projectile.direction, 0);
 
             if (Timer <= 0) // proj
             {
-                if (FargoSoulsUtil.HostCheck)
+                bool nearGround = false;
+
+                Vector2 pos = owner.Center;
+                Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
+                tilePos.Y += 1;
+                if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
                 {
-                    bool nearGround = false;
-
-                    Vector2 pos = owner.Center;
-                    Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
-                    tilePos.Y += 1;
-                    if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
+                    pos = tilePos.ToWorldCoordinates();
+                    if (pos.Distance(owner.Center) < 16 * 8)
                     {
-                        pos = tilePos.ToWorldCoordinates();
-                        if (pos.Distance(owner.Center) < 16 * 8)
+                        nearGround = true;
+                    }
+                }
+
+                int amt = nearGround ? 2 : 1;
+                for (int i = 0; i < amt; i++)
+                {
+                    int minBound = !nearGround || i == 0 ? -16 * 4 : 16;
+                    int maxBound = !nearGround || i != 0 ? 16 * 4 : -16;
+                    pos = owner.Center;
+                    bool ground = false;
+                    for (int atp = 0; atp < 50; atp++)
+                    {
+                        pos = owner.Center + Vector2.UnitX * Main.rand.NextFloat(minBound, maxBound);
+                        var pos2 = FargoSoulsUtil.FindGround(pos);
+                        if (Math.Abs(pos2.Y - owner.Center.Y) < 16 * 8)
                         {
-                            nearGround = true;
+                            pos = pos2;
+                            ground = true;
+                            break;
                         }
                     }
 
-                    int amt = nearGround ? 2 : 1;
-                    for (int i = 0; i < amt; i++)
-                    {
-                        int minBound = !nearGround || i == 0 ? -16 * 4 : 16;
-                        int maxBound = !nearGround || i != 0 ? 16 * 4 : -16;
-                        pos = owner.Center;
-                        bool ground = false;
-                        for (int atp = 0; atp < 50; atp++)
-                        {
-                            pos = owner.Center + Vector2.UnitX * Main.rand.NextFloat(minBound, maxBound);
-                            var pos2 = FargoSoulsUtil.FindGround(pos);
-                            if (Math.Abs(pos2.Y - owner.Center.Y) < 16 * 8)
-                            {
-                                pos = pos2;
-                                ground = true;
-                                break;
-                            }
-                                
-                        }
-
-                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos + Vector2.UnitX * 8, -Vector2.UnitY * Main.rand.NextFloat(4.5f, 8.5f), ModContent.ProjectileType<RocksongProj>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: ground.ToInt());
-                        
-                    }
+                    Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos + new Vector2(8, -8), -Vector2.UnitY * Main.rand.NextFloat(4.5f, 8.5f), ModContent.ProjectileType<RocksongProj>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: ground.ToInt());
                 }
             }
 
@@ -274,16 +261,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             if (Projectile.tileCollide) //no pyramid cheesing lolll fuck you lollll
                 Lighting.AddLight(Projectile.Center, 0.4f, 0.4f, 0.4f);  
         }
-        int counter = 0;
         public override bool? CanHitNPC(NPC target)
         {
-            if (counter > 6)
+            if (Projectile.numHits > 6)
                 return false;
             return base.CanHitNPC(target);
-        }
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            counter++;
         }
         public override void OnKill(int timeLeft)
         {
@@ -299,7 +281,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 else d.scale *= 0.7f;
             }
 
-            const int ExplosionDiameter = 120;
+            const int ExplosionDiameter = 40;
 
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = (int)(ExplosionDiameter * Projectile.scale);
@@ -308,9 +290,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             if (Projectile.owner == Main.myPlayer)
                 Projectile.Damage();
 
-            for (int i = 0; i < 24; i++)
+            for (int i = 0; i < 12; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PortalBoltTrail, newColor: Color.White);
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PortalBoltTrail, Alpha: 255, newColor: Color.Gray);
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = Projectile.Center.DirectionTo(Main.dust[d].position) * Main.dust[d].velocity.Length();
             }

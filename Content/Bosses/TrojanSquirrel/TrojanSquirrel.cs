@@ -5,7 +5,6 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;

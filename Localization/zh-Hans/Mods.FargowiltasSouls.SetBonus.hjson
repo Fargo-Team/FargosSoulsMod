@@ -1,14 +1,14 @@
 /* Squirrel:
 	'''
-	Gain charge over time while grounded that increases jump height, lose charge while airborne
-	Increased speed after running in the same direction for 3 seconds
+	Increases jump height, building up the longer you stay grounded
+	Increased movement speed after moving in the same direction for 3 seconds
 	''' */
 /* BrambleBattlemage:
 	'''
-	Your attacks are accompanied by a magic slash, consuming mana and dealing magic damage, once per second
-	Gain mana when you hit enemies with a melee weapon swing
+	Your attacks are accompanied by a magic slash once per second, consuming mana and dealing magic damage
+	Melee weapon swings steal mana
 	Your other mana regeneration is reduced, but increases the closer you are to enemies
-	Halved mana potion effect
+	Halved the mana restoration of mana potions
 	''' */
 Nekomi:
 	'''

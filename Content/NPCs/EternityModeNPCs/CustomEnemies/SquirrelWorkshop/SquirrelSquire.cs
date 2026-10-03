@@ -277,22 +277,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                 StuckTimer = 0;
                             if (NPC.velocity.Y == 0)
                             {
-
-
-                                Point nexterTile = new(tile.X + NPC.direction * 4, tile.Y);
-                                if ((!Main.tile[nextTile].HasTile || !solid(nextTile)) && (Main.tile[nexterTile].HasTile || solid(nexterTile)))
-                                {
-                                    NPC.velocity.Y = -4;
-                                }
-
-                                
+                                Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
                             }
-                            if (stuck && !solid(upTile))
-                            {
-                                NPC.position.Y -= 16;
-                                NPC.velocity.X += NPC.direction * 1f;
-                            }
-
                         }
                         else
                         {
@@ -614,9 +600,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
         {
             Texture2D texture = NPC.GetTexture();
             var spef = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Vector2 pos = NPC.GetDrawPosition();
+            Vector2 pos = NPC.GetDrawPosition() - Vector2.UnitY * 7f;
 
-            if (Animation <= 3 && Animation != 1)
+            if (Animation <= 3)
             {
                 pos.X += NPC.spriteDirection * 10;
             }

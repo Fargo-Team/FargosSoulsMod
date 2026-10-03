@@ -3189,8 +3189,8 @@ Lightslinger: {
 	DisplayName: Lightslinger
 	Tooltip:
 		'''
-		Converts bullets to pixies
-		After hitting 40 pixies, <right> to fire a pixiebomb
+		Converts bullets to life beams
+		After hitting 40 life beams, <right> to fire a bomb
 		25% chance to not consume ammo
 		'''
 }

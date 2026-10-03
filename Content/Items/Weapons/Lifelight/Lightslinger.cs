@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         {
             FargoSoulsPlayer soulsPlayer = player.FargoSouls();
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Items.Weapons.Lifelight.LightslingerBombCooldown.Asset.Value, Color.Pink,
+                CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Bosses.Lifelight.PixieNukeOld.Asset.Value, Color.Pink,
                     () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
             if (player.altFunctionUse == 2)
                 soulsPlayer.LightslingerHitShots = 0;

@@ -1,6 +1,7 @@
 using Fargowiltas.Common.Systems.Collections;
  
 using FargowiltasSouls.Content.Items.BossBags;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -16,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
     public class CrystallineCongregation : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregation.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregationOld.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -66,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class CrystallineCongregationHeld : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregation.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregationOld.KEY;
 
         public override void SetDefaults()
         {
@@ -128,7 +129,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         int spread = 35;
                         Vector2 pos = player.FargoSouls().GetLocalMousePosition() + new Vector2(Main.rand.Next(-spread, spread), Main.rand.Next(-spread, spread));
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<CrystallineCongregationProj>(), Projectile.damage, Projectile.knockBack, player.whoAmI);
-                        SoundEngine.PlaySound(SoundID.NPCHit5 with { Pitch = 0.4f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item101, Projectile.Center);
                         Timer = 0;
                     }
                 }
@@ -166,8 +167,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class CrystallineCongregationProj : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregationProj.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.CrystallineCongregationProjOld.KEY;
 
+        private int rGem = 1;
         public bool home = true;
 
         private bool homingonMouse;
@@ -180,9 +182,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
         public float OrbitOffset;
 
+
+        private int RotDirect = 1;
+
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
+            //Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -227,13 +232,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 Projectile.rotation = Main.rand.Next(100);
                 player = Main.player[Projectile.owner];
                 Projectile.ai[1] = 0;
+                RotDirect = Main.rand.NextBool(2) ? -1 : 1;
+                rGem = Main.rand.Next(1, 9);
             }
             Lighting.AddLight(Projectile.Center, torchID: TorchID.Pink);
             Projectile.alpha -= 17;
-            Projectile.rotation = frameX == 1 ? 0 : Projectile.velocity.ToRotation();
+            //Projectile.rotation = frameX == 1 ? 0 : Projectile.velocity.ToRotation();
+            Projectile.rotation += 0.2f * RotDirect;
             if (Main.rand.NextBool(20))
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BlueFairy, Alpha: 255);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.CrystalPulse2, Alpha: 255);
                 d.velocity /= 2;
                 d.noGravity = true;
             }
@@ -277,7 +285,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     Projectile.ResetLocalNPCHitImmunity();
                     vectorToIdlePosition = Main.MouseWorld - Projectile.Center;
                     speed = 18f;
-                    SoundEngine.PlaySound(SoundID.Item9 with { Volume = 0.4f, Pitch = 0.5f, MaxInstances = 10 }, player.Center);
+                    SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact with { Volume = 0.4f, Pitch = 0.5f, MaxInstances = 10 }, player.Center);
                     Projectile.timeLeft = 60;
                     homingonMouse = true;
                     home = false;
@@ -315,7 +323,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             SoundEngine.PlaySound(SoundID.NPCDeath7, Projectile.Center);
             for (int i = 0; i < 4; i++)
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BlueFairy, Alpha: 255);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.CrystalPulse2, Alpha: 255);
                 d.velocity *= 2;
                 d.velocity -= Projectile.velocity / 12;
                 d.noGravity = true;
@@ -324,8 +332,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;
         public override bool PreDraw(ref Color lightColor)
         {
+            #region new code (unused, waiting for lifelight redesign proper)
+            /*
             Texture2D texture = TextureAssets.Projectile[Type].Value;
-            Rectangle rectangle = new(32 * frameX, 24 * Projectile.frame, 32, 24);
+            Rectangle rectangle = texture.Frame(); //new(32 * frameX, 24 * Projectile.frame, 32, 24);
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = lightColor;
@@ -348,6 +358,33 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Main.spriteBatch.ResetToDefault();
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
+
+            */
+            #endregion
+
+            AtlasTexture texture2D13 = AtlasManager.GetTexture($"FargowiltasSouls.ShardGem{rGem}");
+            int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Vector2 origin2 = rectangle.Size() / 2f;
+
+            Color color26 = lightColor;
+            color26 = Projectile.GetAlpha(color26);
+
+            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            {
+                Color color27 = Color.Purple * Projectile.Opacity * 0.5f;
+                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                Vector2 value4 = Projectile.oldPos[i];
+                float num165 = Projectile.oldRot[i];
+                Utilities.Draw(Main.spriteBatch, texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, new Vector2(Projectile.scale), effects);
+            }
+
+            Utilities.Draw(Main.spriteBatch, texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
+            return false;
+
             return false;
         }
     }

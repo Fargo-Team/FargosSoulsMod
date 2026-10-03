@@ -13,12 +13,12 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
     public class PixieNuke : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieNuke.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieNukeOld.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            Main.projFrames[Type] = 4;
+            //Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -41,11 +41,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public override void AI()
         {
             Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
-            Projectile.rotation = frameX == 0 ? Projectile.velocity.ToRotation() : 0;
+            //Projectile.rotation = frameX == 0 ? Projectile.velocity.ToRotation() : 0;
+            Projectile.rotation += Projectile.velocity.Length() * 0.075f * Math.Sign(Projectile.velocity.X);
             if (Projectile.timeLeft < 20)
             {
                 float interpolant = 1f - (Projectile.timeLeft / 20f);
                 Projectile.position -= Projectile.velocity * interpolant;
+                Projectile.scale = MathHelper.Lerp(Projectile.scale, 3f, 0.1f);
+                /*
                 if (frameX != 2)
                 {
                     frameX = 2;
@@ -58,7 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     if (++Projectile.frame >= Main.projFrames[Type])
                         Projectile.frame = Main.projFrames[Type] - 1;
                 }
-
+                */
                 Projectile.Opacity = MathHelper.Lerp(Projectile.Opacity, 1f, 0.1f);
             }
             else
@@ -142,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
 
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Rectangle rectangle = new(96 * frameX, 98 * Projectile.frame, 96, 98);
+            Rectangle rectangle = texture.Frame(); //new(96 * frameX, 98 * Projectile.frame, 96, 98);
             Vector2 origin2 = rectangle.Size() / 2f;
 
             SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;

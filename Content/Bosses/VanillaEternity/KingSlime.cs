@@ -839,7 +839,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // Render the crown normally without the shader.
             var crownTexture = TextureAssets.Extra[ExtrasID.KingSlimeCrown].Value;
-            var center = npc.IsABestiaryIconDummy ? npc.Bottom - screenPos + new Vector2(212f, 20f) : npc.Center;
+            var center = npc.Center;
 
             var yOffset = (npc.frame.Y / (ksTexture.Height / Main.npcFrameCount[NPCID.KingSlime])) switch
             {
@@ -856,25 +856,28 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             center.Y += npc.gfxOffY - (78f - yOffset) * scale.Y;
 
             float crownUp = 30 * StretchX;
-            spriteBatch.UseBlendState(BlendState.Additive);
-            if (PhaseTwo && P2Visuals < 1)
-                P2Visuals += 0.025f;
-            if (P2Visuals > 0)
-            {
-                for (int j = 0; j < 12; j++)
-                {
-                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * P2Visuals * npc.scale;
-                    Color color = Color.Red;
-
-                    spriteBatch.Draw(crownTexture, center + afterimageOffset - screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
-                }
-            }
-            spriteBatch.ResetToDefault();
-
             if (!npc.IsABestiaryIconDummy)
-                spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+            {
+                spriteBatch.UseBlendState(BlendState.Additive);
+                if (PhaseTwo && P2Visuals < 1)
+                    P2Visuals += 0.025f;
+                if (P2Visuals > 0)
+                {
+                    for (int j = 0; j < 12; j++)
+                    {
+                        Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * P2Visuals * npc.scale;
+                        Color color = Color.Red;
+
+                        spriteBatch.Draw(crownTexture, center + afterimageOffset - screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+                    }
+                }
+                spriteBatch.ResetToDefault();
+            }
+            
+            if (npc.IsABestiaryIconDummy)
+                spriteBatch.Draw(crownTexture, center + Vector2.UnitY * 12, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
             else
-                spriteBatch.Draw(crownTexture, (npc.Top + new Vector2(0, yOffset + npc.gfxOffY) - screenPos) * Main.UIScale, null, drawColor, 0f, crownTexture.Size() / 2f, 1f * Main.UIScale, spriteEffects, 0f);
+                spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
             return false;
         }
 

@@ -64,16 +64,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public float SlashOpacity = 0f;
         public float OutFactor;
         public float ForwardFactor;
-        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifeblade.KEY;
         public static Asset<Texture2D> glowMask;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
+            Main.projFrames[Type] = 5;
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
             ProjectileID.Sets.TrailingMode[Type] = 2;
 
             if (!Main.dedServ)
-                glowMask = FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile_glow.Asset;
+                glowMask = FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifeblade_glow.Asset;
         }
         public override void SetDefaults()
         {
@@ -134,6 +134,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             const float prepEnd = 1 - (2 * swingDuration + pauseDuration);
             const float firstSwingEnd = prepEnd + swingDuration;
             const float pauseEnd = firstSwingEnd + pauseDuration;
+
+            Projectile.Animate(5);
 
             if (FreezeTime > 0)
                 FreezeTime--;

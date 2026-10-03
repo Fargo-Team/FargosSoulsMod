@@ -1,6 +1,7 @@
  
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,9 +16,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class CongregatingPixie : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Lifelight.CongregatingPixie.KEY;
+        public override string Texture => FargoSoulsUtil.EmptyTexture; //FargoTexture.Content.Bosses.Lifelight.CongregatingPixie.KEY;
 
-
+        private int rGem = 1;
         public bool home = true;
 
         public bool homingonPlayer;
@@ -30,12 +31,13 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
         public int frameX = 0;
 
+        private int RotDirect = 1;
 
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            Main.projFrames[Type] = 4;
+            //Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -49,6 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.ignoreWater = true;
             Projectile.alpha = 255;
             Projectile.light = 0.5f;
+            Projectile.scale = 2f;
         }
         public override bool? CanDamage() => Projectile.ai[0] >= 30f ? base.CanDamage() : false;
         public override void AI()
@@ -59,17 +62,29 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 return;
             }
 
+            if (Projectile.ai[0] == 0)
+            {
+                Projectile.rotation = Main.rand.Next(100);
+                RotDirect = Main.rand.NextBool(2) ? -1 : 1;
+                rGem = Main.rand.Next(1, 9);
+            }
+            Projectile.rotation += 0.2f * RotDirect;
+
+            /*
             if (frameX == 0)
                 Projectile.rotation = Projectile.velocity.ToRotation();
             else
                 Projectile.rotation = 0;
+            */
 
+            /*
             if (++Projectile.frameCounter >= 5)
             {
                 Projectile.frameCounter = 0;
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
+            */
 
             if (Projectile.alpha > 0)
             {
@@ -168,9 +183,15 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override bool PreDraw(ref Color lightColor)
         {
+            AtlasTexture texture = AtlasManager.GetTexture($"FargowiltasSouls.ShardGem{rGem}");
+            int height = texture.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            Rectangle rectangle = new(0, height * Projectile.frame, texture.Width, height);
+            Vector2 origin2 = rectangle.Size() / 2f;
+            /*
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle rectangle = new(68 * frameX, 50 * Projectile.frame, 68, 50);
             Vector2 origin2 = rectangle.Size() / 2f;
+            */
 
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
@@ -181,14 +202,16 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Color color27 = Color.Teal * Projectile.Opacity * 0.5f;
+                Color color27 = Color.Pink * Projectile.Opacity * 0.5f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), rectangle, color27, num165, origin2, new Vector2(Projectile.scale), effects);
+                Utilities.Draw(Main.spriteBatch, texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, new Vector2(Projectile.scale), effects);
+                //Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), rectangle, color27, num165, origin2, new Vector2(Projectile.scale), effects);
             }
 
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
+            //Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
+            Utilities.Draw(Main.spriteBatch, texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
             return false;
         }
     }

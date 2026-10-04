@@ -1121,14 +1121,14 @@ namespace FargowiltasSouls.Content.Projectiles
             if (radius <= 0 || timer == 0)
                 return;
 
-            Color darkColor = Color.DarkViolet;
+            Color darkColor = Color.DarkViolet * 0.5f;
             Color mediumColor = Color.Purple;
             Color lightColor2 = Color.Magenta;
 
             Vector2 auraPos = projectile.Center;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
+            var diagonalNoise = FargoTexture.Noise.BlurryPerlinNoise.Asset;
 
             float dist = target.Distance(auraPos);
             float progress = 1f;
@@ -1138,7 +1138,7 @@ namespace FargowiltasSouls.Content.Projectiles
             }
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
-            var maxOpacity = 0.6f * progress * (timer / 60f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
+            var maxOpacity = 0.8f * progress * (timer / 60f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
             Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
             Shader.Parameters.colorMult = 7.35f;
@@ -1184,7 +1184,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (globalProj.AdeptTimer < 0)
                 return;
 
-            float maxScale = 8;
+            float maxScale = 6;
             globalProj.AdeptRadius = 45 * (maxScale - (float)Math.Pow(((globalProj.AdeptTimer - 60) / 21.4f), 2));
 
             if (globalProj.AdeptTimer < 60)
@@ -1195,7 +1195,10 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 if (p.Distance(projectile.Center) <= globalProj.AdeptRadius)
                 {
-                    p.AddBuff(ModContent.BuffType<AdeptBuff>(), 2);
+                    if (p.FargoSouls().AdeptArmor)
+                    p.AddBuff(ModContent.BuffType<AdeptBuffUser>(), 2);
+                    if (p.whoAmI != owner.whoAmI) //two people with the armor set can get both buffs if they want idc
+                        p.AddBuff(ModContent.BuffType<AdeptBuffAllies>(), 2);
                 }
             }
         }
@@ -1306,24 +1309,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         projectile.Kill();
                         player.ownedProjectileCounts[projectile.type] -= 1;
-                    }
-                    break;
-
-                case ProjectileID.RuneBlast:
-                    if (projectile.ai[0] == 1f)
-                    {
-                        if (projectile.localAI[0] == 0f)
-                        {
-                            projectile.localAI[0] = projectile.Center.X;
-                            projectile.localAI[1] = projectile.Center.Y;
-                        }
-                        Vector2 distance = projectile.Center - new Vector2(projectile.localAI[0], projectile.localAI[1]);
-                        if (distance != Vector2.Zero && distance.Length() >= 300f)
-                        {
-                            projectile.velocity = distance.RotatedBy(Math.PI / 2);
-                            projectile.velocity.Normalize();
-                            projectile.velocity *= 8f;
-                        }
                     }
                     break;
 
@@ -1772,17 +1757,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void PostDraw(Projectile projectile, Color lightColor)
         {
-            if (projectile.type == ProjectileID.RuneBlast)
-            {
-                Texture2D texture2D13 = FargoTexture.Content.Projectiles.RuneBlast.Asset.Value;
-                int num156 = texture2D13.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
-                int y3 = num156 * projectile.frame; //ypos of upper left corner of sprite to draw
-                Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-                Vector2 origin2 = rectangle.Size() / 2f;
-                SpriteEffects effects = SpriteEffects.None;
-                Main.EntitySpriteDraw(texture2D13, projectile.Center - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), new Color(255, 255, 255), projectile.rotation, origin2, projectile.scale, effects, 0);
-                Main.EntitySpriteDraw(texture2D13, projectile.Center - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), new Color(255, 255, 255, 0), projectile.rotation, origin2, projectile.scale, effects, 0);
-            }
+
         }
 
         public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)

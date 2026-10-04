@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
 
         public override void UpdateEquip(Player player)
         {
-            player.GetDamage(DamageClass.Generic) += 0.07f;
+            player.GetDamage(DamageClass.Summon) += 0.07f;
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus = Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Adept");
+            player.GetDamage(DamageClass.Summon) += 0.10f;
             player.FargoSouls().AdeptArmor = true;
         }
     }

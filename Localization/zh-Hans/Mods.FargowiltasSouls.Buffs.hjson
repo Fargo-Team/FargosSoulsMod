@@ -747,9 +747,9 @@ DeerSinewBuff: {
 		''' */
 }
 
-AdeptBuff: {
+AdeptBuffAllies: {
 	// DisplayName: Adept Buff
-	// Description: Increased defense and critical chance
+	// Description: Increased defense and critical strike chance
 }
 
 FlonxMountBuff: {
@@ -785,4 +785,9 @@ ShadowAmplifyBuff: {
 HiveDamageBuff: {
 	// DisplayName: Bzzzzzzzz
 	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+AdeptBuffUser: {
+	// DisplayName: Adept Buff User
+	// Description: Mods.FargowiltasSouls.Buffs.AdeptBuffUser.Description
 }

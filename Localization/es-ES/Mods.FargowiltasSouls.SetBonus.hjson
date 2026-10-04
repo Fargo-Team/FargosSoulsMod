@@ -64,6 +64,6 @@
 /* Adept:
 	'''
 	10% increased summon damage
-	Being close to your sentries allows your summon weapons to critically strike
-	Your sentries grant increased defense and critical strike chance to nearby allies
+	Being close to your sentries increases summon tag critical strike chance by 15%
+	Allies close to your sentries instead gain 5 defense and 10% critical strike chance
 	''' */

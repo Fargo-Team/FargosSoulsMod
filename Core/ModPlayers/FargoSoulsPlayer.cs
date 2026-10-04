@@ -170,6 +170,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MouseSyncTimer;
 
         public bool SummonCrits;
+        public float FlatSummonCrit;
 
         public DamageClass StrongestClass = DamageClass.Generic;
         // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
@@ -396,6 +397,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
+            FlatSummonCrit = 0;
             MiningImmunity = false;
 
             //souls

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Patreon.Sam
             TileObjectData.addTile(Type);
             AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
             LocalizedText name = CreateMapEntryName();
-            AddMapEntry(new Color(200, 200, 200), name);
+            AddMapEntry(new Color(119, 105, 79), name);
 
             AdjTiles = [TileID.ClosedDoor];
 

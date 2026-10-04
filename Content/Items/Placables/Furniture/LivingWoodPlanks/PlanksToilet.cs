@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
 
             AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
-            AddMapEntry(new Microsoft.Xna.Framework.Color(200, 200, 200), Language.GetText("MapObject.Toilet"));
+            AddMapEntry(new Color(174, 129, 92), Language.GetText("MapObject.Toilet"));
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
             TileObjectData.newTile.CoordinateHeights = [18];

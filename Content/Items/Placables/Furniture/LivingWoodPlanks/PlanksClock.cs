@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             TileObjectData.addTile(Type);
 
             RegisterItemDrop(ModContent.ItemType<PlanksClock>());
-            AddMapEntry(new Color(200, 200, 200), Language.GetText("ItemName.GrandfatherClock"));
+            AddMapEntry(new Color(174, 129, 92), Language.GetText("ItemName.GrandfatherClock"));
         }
         public override void NearbyEffects(int i, int j, bool closer)
         {

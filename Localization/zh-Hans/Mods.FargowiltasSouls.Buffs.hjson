@@ -748,7 +748,7 @@ DeerSinewBuff: {
 }
 
 AdeptBuffAllies: {
-	// DisplayName: Adept Buff
+	// DisplayName: Adeptity
 	// Description: Increased defense and critical strike chance
 }
 
@@ -788,6 +788,6 @@ HiveDamageBuff: {
 }
 
 AdeptBuffUser: {
-	// DisplayName: Adept Buff User
-	// Description: Mods.FargowiltasSouls.Buffs.AdeptBuffUser.Description
+	// DisplayName: Adeptity
+	// Description: Increased summon critical strike chance
 }

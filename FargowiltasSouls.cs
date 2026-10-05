@@ -163,6 +163,7 @@ namespace FargowiltasSouls
         public override void Load()
         {
             Instance = this;
+            SmallModIcon = icon_small.Asset; //without this, the small icon remains unloaded due to a weird quirk with tmlbuild
             ModLoader.TryGetMod("Fargowiltas", out MutantMod);
             ModLoader.TryGetMod("FargoSeeds", out BOBW);
             ModLoader.TryGetMod("FargowiltasMusic", out MusicMod);

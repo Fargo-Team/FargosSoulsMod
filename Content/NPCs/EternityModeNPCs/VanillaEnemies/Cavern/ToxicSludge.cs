@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void AI(NPC npc)
         {
             base.AI(npc);
-            //EModeGlobalNPC.Aura(npc, 200, BuffID.Poisoned, false, 188);
 
             if (Exploding)
             {
@@ -35,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     if (Timer % 5 > 2.5f) npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.25f, 0.2f);
                     else npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.75f, 0.2f); ;
 
-                    if (Timer >= 30)
+                    if (Timer >= 60)
                     {
                         npc.life = 0;
                         npc.checkDead();

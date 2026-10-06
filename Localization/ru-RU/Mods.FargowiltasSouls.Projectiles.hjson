@@ -3,7 +3,7 @@ AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
 AbomDeathraySmall2.DisplayName: Луч смерти
-AbomFlocko.DisplayName: Супер-флоко
+AbomFlocko.DisplayName: Супер-снежище
 AbomFrostShard.DisplayName: Морозный осколок
 AbomFrostWave.DisplayName: Морозная волна
 AbomReticle.DisplayName: Прицел Отвратта
@@ -37,7 +37,7 @@ Dash.DisplayName: Рывок
 Dash2.DisplayName: Рывок2
 DicerPetal.DisplayName: Лепесток измельчителя
 DicerSpray.DisplayName: Распыление измельчителя
-DicerYoyo.DisplayName: Измельчитель йо-йо
+DicerYoyo.DisplayName: Измельчитель
 DragonBreathProj.DisplayName: Дыхание дракона
 DragonFireball.DisplayName: Огненный шар
 DragonFireballBoom.DisplayName: Огненный шар
@@ -338,7 +338,7 @@ PlanteraTentacle.DisplayName: Цветущее щупальце
 PrimeGuardian.DisplayName: Страж темницы Прайм
 PrimeTrail.DisplayName: След
 PumpkingFlamingScythe.DisplayName: Горящая коса
-QueenFlocko.DisplayName: Супер-флоко
+QueenFlocko.DisplayName: Супер-снежище
 RainbowSlimeSpike.DisplayName: Радужный слизневый шип
 RazorbladeTyphoon.DisplayName: Бритвенный тайфун
 ShadowflamePortal.DisplayName: Портал теневого пламени
@@ -453,8 +453,8 @@ MutantMark1.DisplayName: Призрачная сфера
 MutantMark2.DisplayName: Кристальный лист
 MutantNuke.DisplayName: Ядерыбная ракета
 MutantPillar.DisplayName: Небесная башня
-// MutantQueenGel.DisplayName: Gel Projectile
-// MutantQueenSlime.DisplayName: Queen Slime
+MutantQueenGel.DisplayName: Королевский гель
+MutantQueenSlime.DisplayName: Королева слизней
 MutantReticle.DisplayName: Прицел Мутанта
 MutantReticle2.DisplayName: Прицел Мутанта
 MutantRetirang.DisplayName: Ретиранг
@@ -510,7 +510,7 @@ PumpkinFlame.DisplayName: Пламя
 RainCloud.DisplayName: Дождевое облако
 ShadowBall.DisplayName: Теневой шар
 ShadowEnchantOrb.DisplayName: Сфера тени
-ShroomiteShroom.DisplayName: Гриб
+ShroomiteShroom.DisplayName: Облако спор
 Snowstorm.DisplayName: Вьюга
 SpookyScythe.DisplayName: Коса
 StardustKnife.DisplayName: Нож звёздной пыли
@@ -573,8 +573,8 @@ NanoProbe.DisplayName: Нано Зонд
 PlasmaArrow.DisplayName: Плазменная стрела
 PlasmaProj.DisplayName: Плазменный снаряд
 AbomBlast.DisplayName: Призрачный взрыв
-AbomFlocko2.DisplayName: Супер-флоко
-AbomFlocko3.DisplayName: Супер-флоко
+AbomFlocko2.DisplayName: Супер-снежище
+AbomFlocko3.DisplayName: Супер-снежище
 AbomLaser.DisplayName: Лазер
 EyeleashProjectile.DisplayName: Прислужник привязи
 PenetratorDash.DisplayName: Проникатель
@@ -601,14 +601,14 @@ ShadowOrbProjectile.DisplayName: Сфера Тени
 WillDeathrayBig.DisplayName: Луч смерти Воли
 DeviBossProjectile.DisplayName: Девиантт
 LifelightLifeblade.DisplayName: Зачарованный клинок света
-PixieBomb.DisplayName: Мина жизни
-PixieBombExplosion.DisplayName: Бомба жизни
+PixieBomb.DisplayName: Мина Жизни
+PixieBombExplosion.DisplayName: Бомба Жизни
 LifelightDeathray.DisplayName: Святой луч смерти
-HomingPixie.DisplayName: Самонаводящаяся фея
+HomingPixie.DisplayName: Самонаводящаяся пикси
 NegativeGravityPixie.DisplayName: Крест
-PixieNuke.DisplayName: Бомба жизни
-SmallPixie.DisplayName: Снаряд жизни
-LifeRuneHitbox.DisplayName: Руна жизни
+PixieNuke.DisplayName: Бомба Жизни
+SmallPixie.DisplayName: Снаряд Жизни
+LifeRuneHitbox.DisplayName: Руна Жизни
 LifeSlurp.DisplayName: Самородок
 LifeTpTelegraph.DisplayName: Телепорт телеграф
 LifeWave.DisplayName: Волна жизни
@@ -943,11 +943,11 @@ GoblinSword.DisplayName: Меч
 ChaosBallWarlock.DisplayName: Шар хаоса
 ShadowTentacle.DisplayName: Теневое щупальце
 TentaclePortal.DisplayName: Теневой портал
-// BigCannonball.DisplayName: Big Cannonball
+BigCannonball.DisplayName: Большое ядро
 BorealSnowball.DisplayName: Снежок
 SquirrelScratch.DisplayName: Белка с динамитом
 DynamiteSquirrel.DisplayName: Белка с динамитом
-// Dynamite.DisplayName: Dynamite
+Dynamite.DisplayName: Динамит
 QueenSlimeFlash.DisplayName: Вспышка
 CrystallineCongregationHeld.DisplayName: Кристаллическое скопление
 BloodyGore.DisplayName: Кровавые останки
@@ -956,7 +956,7 @@ HazardCircle.DisplayName: Круг опасности
 SlimeBloodsplosion.DisplayName: Слизневзрыв
 ShadowflameSlash.DisplayName: Разрез теневого пламени
 ShadowflameStab.DisplayName: Тычка теневого пламени
-// BrambleSlash.DisplayName: Magic Slash
+BrambleSlash.DisplayName: Волшебный разрез
 GolemDeathrayBig.DisplayName: Металлический крушитель
 BloodyTeeth.DisplayName: Кровавый зуб
 RuneWizardStaffHeld.DisplayName: Посох рунического пламени
@@ -1004,32 +1004,32 @@ SpiritShotFriendly.DisplayName: Эктоплазма омматофора
 BlenderCounterweight.DisplayName: Блендер
 BlenderCounterweightLoose.DisplayName: Блендер
 ChipmunkAcorn.DisplayName: Жёлудь
-// ApprenticeApparition.DisplayName: Apprentice Apparition
-// TrojanShockwave.DisplayName: Trojan Shockwave
-// GolemShockwave.DisplayName: Golem Shockwave
-// TrojanEmber.DisplayName: Trojan Ember
-// SparkthrowerEmber.DisplayName: Sparkthrower Ember
-// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+ApprenticeApparition.DisplayName: Устройство ученика
+TrojanShockwave.DisplayName: Ударная волна
+GolemShockwave.DisplayName: Ударная волна
+TrojanEmber.DisplayName: Уголёк
+SparkthrowerEmber.DisplayName: Искра
+SparkthrowerHoldout.DisplayName: Искромёт
 // SquirrelMageStaff.DisplayName: Squirrel Mage Staff
 // SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
 // HiveHornet.DisplayName: Hive Hornet
-// CoinProjectile.DisplayName: Coin
-// RocksongHeld.DisplayName: Rocksong Held
-// RocksongProj.DisplayName: Pebble
+CoinProjectile.DisplayName: Монета
+RocksongHeld.DisplayName: Каменная песнь
+RocksongProj.DisplayName: Камешек
 // RocksongProjHostile.DisplayName: Rocksong Proj Hostile
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
 // BeeVisual.DisplayName: Bee Visual
-// Parachute.DisplayName: Parachute
+Parachute.DisplayName: Парашют
 // PirateExplosion.DisplayName: Pirate Explosion
 // LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
 // SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
 // FreezingLungsProjectile.DisplayName: Freezing Lungs Projectile
 // HiveField.DisplayName: Hive Field
-// Cannonball.DisplayName: Cannonball
-// GoldCannonball.DisplayName: Gold Cannonball
-// SilverCannonball.DisplayName: Silver Cannonball
+Cannonball.DisplayName: Пушечное ядро
+GoldCannonball.DisplayName: Золотое ядро
+SilverCannonball.DisplayName: Серебряное ядро
 // GhostCutlass.DisplayName: Ghost Cutlass
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud

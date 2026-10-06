@@ -752,8 +752,8 @@ DeerSinewBuff: {
 }
 
 AdeptBuffAllies: {
-	// DisplayName: Adeptity
-	// Description: Increased defense and critical strike chance
+	DisplayName: Знание
+	Description: Увеличенная защита и шанс критического удара
 }
 
 FlonxMountBuff: {

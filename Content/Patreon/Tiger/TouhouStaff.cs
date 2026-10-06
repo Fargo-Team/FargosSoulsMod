@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                     }
                 }
 
-                if (minionType == -1 && player.altFunctionUse != 2)
+                if (minionType == -1 && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
                 {
                     return false;
                 }

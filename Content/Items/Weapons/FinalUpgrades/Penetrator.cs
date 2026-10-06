@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 Item.useStyle = ItemUseStyleID.Swing;
                 Item.DamageType = DamageClass.Melee;
             }
-            else if (player.altFunctionUse == 2)
+            else if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 if (player.controlUp && player.controlDown)
                 {
@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (forceSwordTimer > 0 || (player.altFunctionUse != 2 && !player.controlUp && !player.controlDown))
+            if (forceSwordTimer > 0 || (player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed && !player.controlUp && !player.controlDown))
             {
                 velocity = new Vector2(velocity.X < 0 ? 1 : -1, -1);
                 velocity.Normalize();
@@ -162,7 +162,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, -Math.Sign(velocity.X));
                 return false;
             }
-            else if (player.altFunctionUse == 2) // Right-click
+            else if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed) // Right-click
             {
                 if (player.controlUp)
                 {

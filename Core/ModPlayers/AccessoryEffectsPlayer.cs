@@ -830,7 +830,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (key != null)
                 preventRightClick = false;
             Player.shieldRaised = (Player.selectedItem != 58 && FargoSoulsUtil.ActuallyClickingInGameplay(Player)
-                && !preventRightClick && holdingKey && Player.altFunctionUse != 2)
+                && !preventRightClick && holdingKey && Player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
                 || (GuardRaised && shieldTimer > 0);
 
             if (Player.shieldRaised)

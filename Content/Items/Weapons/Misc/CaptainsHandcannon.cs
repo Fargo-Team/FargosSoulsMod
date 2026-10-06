@@ -71,9 +71,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             return false;
         }
         public override Vector2? HoldoutOffset() => new Vector2(-3, 0);
-        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == 2 ? 5 : 1;
-        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == 2 ? 5 : 1;
-        public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool() && player.altFunctionUse != 2;
+        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 5 : 1;
+        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 5 : 1;
+        public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool() && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed;
         public override bool AltFunctionUse(Player player) => player.HasAnyItem(ItemID.Cannonball, ItemID.ExplosiveBunny);
         public float RecoilTime;
         public override void UseStyle(Player player, Rectangle heldItemFrame)
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             float recoil = 0.1f;
             player.FargoSouls().CaptainCannonballCounter--;
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 player.FargoSouls().CaptainCannonballCounter = 0;
             }
@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
                 recoil = 0.6f;
             }
-            if (player.altFunctionUse != 2)
+            if (player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 velocity = velocity.RotatedByRandom(MathHelper.ToRadians(15));
                 Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);

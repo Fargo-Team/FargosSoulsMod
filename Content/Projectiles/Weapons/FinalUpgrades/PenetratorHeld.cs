@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.netUpdate = true; //for mp sync
                 Projectile.velocity = player.SafeDirectionTo(Main.MouseWorld) * Projectile.velocity.Length();
 
-                if (player.altFunctionUse != 2) //released right click or switched to left click
+                if (player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed) //released right click or switched to left click
                     Projectile.Kill();
             }
 

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool CanUseItem(Player player)
         {
-            Item.shoot = player.altFunctionUse == 2
+            Item.shoot = player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed
                 ? ModContent.ProjectileType<FishStickWhirlpool>()
                 : ModContent.ProjectileType<FishStickProj>();
 
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.whoAmI == Main.myPlayer && player.altFunctionUse != 2)
+            if (player.whoAmI == Main.myPlayer && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 FishStickProj.ShootSharks(Main.MouseWorld, velocity.Length(), source, damage, knockback);
             }

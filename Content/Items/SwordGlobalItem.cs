@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Items
                 return false;
             if (!SoulConfig.Instance.WeaponReworks)
                 return false;
-            if (player != null && player.altFunctionUse == 2) //right clicks dont count by default
+            if (player != null && player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed) //right clicks dont count by default
                 return false;
             return CountsAsBroadsword(item);
         }

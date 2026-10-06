@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
         public override bool AltFunctionUse(Player player) => true;
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => player.altFunctionUse != 2 && base.CanConsumeAmmo(ammo, player);
+        public override bool CanConsumeAmmo(Item ammo, Player player) => player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed && base.CanConsumeAmmo(ammo, player);
 
         public override bool CanUseItem(Player player)
         {
@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             int held = ModContent.ProjectileType<DesertEagleHoldout>();
             velocity = Vector2.Zero;
 
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 Projectile.NewProjectile(source, position, velocity, held, damage, knockback, player.whoAmI, ai2: -1);
             else Projectile.NewProjectile(source, position, velocity, held, damage, knockback, player.whoAmI, ai2: type);
 

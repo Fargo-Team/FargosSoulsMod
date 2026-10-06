@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            if (Projectile.owner == Main.myPlayer && (!player.controlUseTile || player.altFunctionUse != 2 || player.controlUp && player.controlDown))
+            if (Projectile.owner == Main.myPlayer && (!player.controlUseTile || player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed || player.controlUp && player.controlDown))
             {
                 Projectile.Kill();
                 return;

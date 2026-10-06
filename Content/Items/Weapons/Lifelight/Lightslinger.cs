@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             type = ShotType;
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 damage *= 6;
 
             int direction = Math.Sign(velocity.X);
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override bool AltFunctionUse(Player player) => player.FargoSouls().LightslingerHitShots >= ReqShots;
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 ShotType = ModContent.ProjectileType<LightslingerBomb>();
                 Item.shootSpeed = 12f;
@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Bosses.Lifelight.PixieNukeOld.Asset.Value, Color.Pink,
                     () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 soulsPlayer.LightslingerHitShots = 0;
             else if (soulsPlayer.LightslingerHitShots == ReqShots && player.whoAmI == Main.myPlayer && soulsPlayer.ChargeSoundDelay <= 0)
             {

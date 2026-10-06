@@ -76,18 +76,18 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override bool? UseItem(Player player)
         {
-            if (player.altFunctionUse != 2)
+            if (player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
                 SoundEngine.PlaySound(SoundID.Roar, player.Center);
             if (player.ZoneUndergroundDesert)
             {
-                if (player.altFunctionUse == 2)
+                if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                     PrintChampMessage("Spirit");
                 else
                     FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<SpiritChampion>());
             }
             else if (player.ZoneUnderworldHeight)
             {
-                if (player.altFunctionUse == 2)
+                if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                     PrintChampMessage("Earth");
                 else
                     FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<EarthChampion>());
@@ -96,14 +96,14 @@ namespace FargowiltasSouls.Content.Items.Summons
             {
                 if (player.ZoneSnow)
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Nature");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<NatureChampion>());
                 }
                 else
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Terra");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<TerraChampion>());
@@ -113,28 +113,28 @@ namespace FargowiltasSouls.Content.Items.Summons
             {
                 if (player.ZoneSkyHeight)
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Cosmos");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<CosmosChampion>());
                 }
                 else if (player.ZoneBeach)
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Will");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<WillChampion>());
                 }
                 else if (player.ZoneHallow && Main.dayTime)
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Life");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<LifeChampion>());
                 }
                 else if ((player.ZoneCorrupt || player.ZoneCrimson) && !Main.dayTime) //night
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Shadow");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<ShadowChampion>());
@@ -142,14 +142,14 @@ namespace FargowiltasSouls.Content.Items.Summons
                 else if (!player.ZoneHallow && !player.ZoneCorrupt && !player.ZoneCrimson
                     && !player.ZoneDesert && !player.ZoneSnow && !player.ZoneJungle && Main.dayTime) //purity day
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Timber");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<TimberChampion>());
                 }
                 else //nothing to summon
                 {
-                    if (player.altFunctionUse == 2)
+                    if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Nothing");
                 }
             }

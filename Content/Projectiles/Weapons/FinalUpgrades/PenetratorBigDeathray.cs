@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
             if (Projectile.localAI[0] == maxTime / 2)
             {
-                if (Projectile.owner == Main.myPlayer && !(player.controlUseTile && player.altFunctionUse == 2 && player.HeldItem.type == ModContent.ItemType<Items.Weapons.FinalUpgrades.Penetrator>()))
+                if (Projectile.owner == Main.myPlayer && !(player.controlUseTile && player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed && player.HeldItem.type == ModContent.ItemType<Items.Weapons.FinalUpgrades.Penetrator>()))
                     Projectile.localAI[0] += 1f; //if stop firing, proceed to die
                 else
                     Projectile.localAI[0] -= 1f; //otherwise, stay (also for multiplayer!)

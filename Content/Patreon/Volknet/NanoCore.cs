@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)             //switch phase
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)             //switch phase
             {
                 Item.autoReuse = false;
                 Item.channel = false;
@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
                 Item.channel = true;
             }
 
-            if (player.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && player.altFunctionUse != 2)                //Use ammo
+            if (player.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)                //Use ammo
             {
                 Item.useAmmo = AmmoID.Arrow;
             }
@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
                 player.itemRotation = RotV.ToRotation();
             }
 
-            if (nanoCoreMode == 1 && player.altFunctionUse != 2)                //Use ammo
+            if (nanoCoreMode == 1 && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)                //Use ammo
             {
                 Item.useAmmo = AmmoID.Arrow;
             }
@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.altFunctionUse == 2 && switchCD <= 0)            //switch phase
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed && switchCD <= 0)            //switch phase
             {
                 switchCD = 12;
 

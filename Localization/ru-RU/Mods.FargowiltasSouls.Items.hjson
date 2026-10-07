@@ -4553,3 +4553,18 @@ RazorleafStaff: {
 	DisplayName: Посох бритвенных листьев
 	// Tooltip: ""
 }
+
+ExplorerHat: {
+	// DisplayName: Explorer Hat
+	// Tooltip: ""
+}
+
+ExplorerLeggings: {
+	// DisplayName: Explorer Leggings
+	// Tooltip: ""
+}
+
+ExplorerVest: {
+	// DisplayName: Explorer Vest
+	// Tooltip: ""
+}

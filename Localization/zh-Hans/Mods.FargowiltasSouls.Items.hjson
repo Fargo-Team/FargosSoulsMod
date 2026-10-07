@@ -4667,3 +4667,18 @@ RazorleafStaff: {
 	// DisplayName: Razorleaf Staff
 	// Tooltip: ""
 }
+
+ExplorerHat: {
+	// DisplayName: Explorer Hat
+	// Tooltip: ""
+}
+
+ExplorerLeggings: {
+	// DisplayName: Explorer Leggings
+	// Tooltip: ""
+}
+
+ExplorerVest: {
+	// DisplayName: Explorer Vest
+	// Tooltip: ""
+}

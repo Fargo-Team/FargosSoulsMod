@@ -120,13 +120,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             });
 
         }
-        public static int BaseHP => 2500;
+        public static int BaseHP => 3500;
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
             NPC.lifeMax = BaseHP;
             NPC.defense = 15;
-            NPC.damage = 28;
+            NPC.damage = 30;
             NPC.knockBackResist = 0f;
             NPC.width = 90;
             NPC.height = 150;

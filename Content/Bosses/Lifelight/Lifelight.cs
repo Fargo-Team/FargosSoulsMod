@@ -2,6 +2,7 @@ using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
@@ -249,6 +250,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             NPC.noTileCollide = true;
             NPC.HitSound = SoundID.NPCHit4;
             NPC.DeathSound = SoundID.NPCDeath7;
+            NPC.BossBar = ModContent.GetInstance<LifelightBossBar>();
 
 
             NPC.value = Item.buyPrice(0, 15);

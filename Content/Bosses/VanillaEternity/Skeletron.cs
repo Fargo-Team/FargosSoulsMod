@@ -1573,7 +1573,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (rotDir.X < 0)
                         spef = SpriteEffects.FlipVertically;
                     Main.spriteBatch.Draw(punchTexture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, rot, rect.Size() / 2f, npc.scale, spef, 1);
-                    return;
+                    //return;
                 }
 
                 spef = npc.ai[0] == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -1582,7 +1582,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.ai[0] == -1)
                     effects = npc.rotation >= 2 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-                Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
+                if (!punch)
+                    Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
             }
             else
             {
@@ -1598,18 +1599,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
         }
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
-            return false;
-        }
-
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            if (npc.dontTakeDamage)
-            {
-                Main.spriteBatch.ResetToDefault();
-            }
-        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) => false;
     }
 }

@@ -84,7 +84,6 @@ namespace FargowiltasSouls
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
         public static Mod CalamityFables;
-        public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
         public static Mod RecipeBrowser;
 
@@ -171,7 +170,6 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("MusicDisplay", out MusicDisplay);
             ModLoader.TryGetMod("Redemption", out RedemptionMod);
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
-            ModLoader.TryGetMod("MagicStorageExtra", out MagicStorageExtra);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
             ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 

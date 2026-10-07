@@ -128,14 +128,9 @@ namespace FargowiltasSouls.Content.Items.Misc
                     WorldSavingSystem.ReceivedTerraStorage = true;
                     NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
-                else if (FargowiltasSouls.MagicStorageExtra is Mod mExtra)
+                else // no magic storage, give 2 chests instead
                 {
-                    GiveItem(mExtra, "StorageHeart");
-                    if (isTerry)
-                    {
-                        GiveItem(mExtra, "CraftingAccess");
-                        GiveItem(mExtra, "StorageUnit", 16);
-                    }
+                    player.QuickSpawnItem(null, ItemID.Chest, 2);
 
                     WorldSavingSystem.ReceivedTerraStorage = true;
                     NetMessage.SendData(MessageID.WorldData); //sync world in mp

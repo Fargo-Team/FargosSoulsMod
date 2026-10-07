@@ -64,6 +64,8 @@ namespace FargowiltasSouls
         /// 17.0 = Lunatic Cultist<br />
         /// 18.0 = Moon Lord
         /// </summary>
+        /// 
+        static float highAsFuck = 100000000; // one million
         public Dictionary<string, float> BossChecklistValues = new()
         {
             // pre hm
@@ -87,7 +89,7 @@ namespace FargowiltasSouls
             // endgame
             {"CosmosChampion", 21.2f},
             {"AbomBoss", 22.6f},
-            {"MutantBoss", 25.8f}
+            {"MutantBoss", highAsFuck}
         };
         private void BossChecklistCompatibility()
         {
@@ -374,7 +376,8 @@ namespace FargowiltasSouls
                         ModContent.ItemType<DecrepitAirstrikeRemote>(),
                     ],
                     [ModContent.ItemType<MechLure>()],
-                    false
+                    false,
+                    "Assets/Textures/Content/Bosses/BanishedBaron/BanishedBaron_Still"
                 );
 
                 Add("Boss",
@@ -385,8 +388,8 @@ namespace FargowiltasSouls
                 () => true,
                 [],
                 [ModContent.ItemType<CursedArtifact>()],
-                false
-                //"Content/NPCs/Challengers/CursedCoffin"
+                false,
+                "Assets/Textures/Content/Bosses/CursedCoffin/CursedCoffinInactive"
                 );
 
 

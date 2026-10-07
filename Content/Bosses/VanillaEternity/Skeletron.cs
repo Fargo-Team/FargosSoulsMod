@@ -1540,7 +1540,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     vector5.X += num14 * num16 / 2f;
                     vector5.Y += num15 * num16 / 2f;
                 }
-                else if (rCurrentNPC.active)
+                else if (rCurrentNPC.active && !shouldGhost)
                 {
                     vector5.X += num14 * num16 - 16f;
                     vector5.Y += num15 * num16 - 6f;

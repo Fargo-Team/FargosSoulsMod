@@ -81,14 +81,20 @@ public class ItemColor_Defaults : ModSystem
         #endregion
 
         #region Spears
+
+        RegisterItemColor(Color.Transparent, [ItemID.Spear], false);
+        RegisterItemColor(Color.Blue, [ItemID.Trident], false);
+
         RegisterItemColor(Color.CadetBlue, [ItemID.CobaltNaginata], true);
-        RegisterItemColor(Color.LimeGreen, [ItemID.MythrilHalberd], true);
+        RegisterItemColor(Color.DarkOliveGreen, [ItemID.MythrilHalberd], true);
         RegisterItemColor(Color.Red, [ItemID.AdamantiteGlaive], true);
         RegisterItemColor(Color.Orange, [ItemID.PalladiumPike], true);
         RegisterItemColor(Color.Pink, [ItemID.OrichalcumHalberd], true);
         RegisterItemColor(Color.GhostWhite, [ItemID.TitaniumTrident], true);
 
-        RegisterItemColor(Color.CadetBlue, [ItemID.ObsidianSwordfish], true);
+        RegisterItemColor(Color.LimeGreen, [ItemID.ChlorophytePartisan], true);
+
+        RegisterItemColor(Color.OrangeRed, [ItemID.ObsidianSwordfish], true);
         #endregion
     }
 }

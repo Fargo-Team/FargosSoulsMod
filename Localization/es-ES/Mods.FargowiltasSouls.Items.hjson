@@ -4596,3 +4596,8 @@ SquirrelPawcart: {
 	// DisplayName: Squirrel Pawcart
 	// Tooltip: ""
 }
+
+TrojanSquirrelUnfinished: {
+	// DisplayName: Trojan Squirrel Unfinished
+	// Tooltip: "'hi blast'"
+}

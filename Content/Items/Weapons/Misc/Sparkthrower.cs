@@ -171,7 +171,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
     public class SparkthrowerEmber : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanEmber";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanEmber.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

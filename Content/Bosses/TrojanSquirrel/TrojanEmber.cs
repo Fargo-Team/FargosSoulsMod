@@ -1,5 +1,3 @@
- 
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -12,6 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanEmber : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanEmber.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanAcorn : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanAcorn";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanAcorn.KEY;
 
         public override void SetStaticDefaults()
         {

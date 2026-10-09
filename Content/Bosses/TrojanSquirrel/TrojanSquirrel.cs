@@ -197,13 +197,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
     [AutoloadBossHead]
     public class TrojanSquirrel : TrojanSquirrelPart
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Bosses.KEY;
         public Vector2 bodyOffset { get; private set; }
         public static float BaseWalkSpeed => 4f;
         string TownNPCName;
         bool hasplayedbreaksound;
-
-        public static Asset<Texture2D> ArmTexture;
-        public static Asset<Texture2D> LegTexture;
         public const int LegFrameMax = 7;
         public int LegFrameType;
         public int LegFrameX, LegFrameY;
@@ -227,11 +225,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 PortraitPositionYOverride = 16 * 3
             });
 
-            if (!Main.dedServ)
-            {
-                ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-                LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            }
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -1246,6 +1239,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             }
 
             Texture2D BodyTexture = TextureAssets.Npc[NPC.type].Value;
+            Asset<Texture2D> armTexture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelArms.Asset;
+            Asset<Texture2D> legTexture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelLegs.Asset;
             Rectangle rectangle = new(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 2, NPC.frame.Height);
             Vector2 origin = rectangle.Size() / 2f;
             //Legs
@@ -1288,14 +1283,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 };
                 Rectangle armsFrame = trojanArms.GetFrame(animationType, arms.frame.Height);
                 Rectangle ArmRectangle = new(armsFrame.X, armsFrame.Y, armsFrame.Width / 3, armsFrame.Height);
-                Main.EntitySpriteDraw(ArmTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, ArmRectangle, color, NPC.rotation, origin, NPC.scale * 0.9f, effects, 0);
+                Main.EntitySpriteDraw(armTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, ArmRectangle, color, NPC.rotation, origin, NPC.scale * 0.9f, effects, 0);
             }
 
-            Main.EntitySpriteDraw(LegTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), LegFrameType == (int)LegAnimationType.Walking ? LegRectangleAlt : LegRectangle, color, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(legTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), LegFrameType == (int)LegAnimationType.Walking ? LegRectangleAlt : LegRectangle, color, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
 
             Main.EntitySpriteDraw(BodyTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -25f, NPC.gfxOffY - 43 * NPC.scale) + bodyOffset, rectangle, color, NPC.rotation, origin, NPC.scale, effects, 0);
 
-            Main.EntitySpriteDraw(LegTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), LegRectangle, color, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(legTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), LegRectangle, color, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
 
             return false;
         }
@@ -1373,8 +1368,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public static void LoadHeadIcon()
         {
-            string BodyPath = "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrel_Body_Boss";
-            string HeadPath = "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrel_Head_Boss";
+            string BodyPath = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Body_Boss.KEY;
+            string HeadPath = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Head_Boss.KEY;
             FargowiltasSouls.Instance.AddBossHeadTexture(BodyPath);
             bodyIconIndex = ModContent.GetModBossHeadSlot(BodyPath);
             HeadIconIndex = ModContent.GetModBossHeadSlot(HeadPath);

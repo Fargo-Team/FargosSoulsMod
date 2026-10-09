@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSnowball : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSnowball.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;
@@ -70,6 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
     public class TrojanSnowPile : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSnowPile.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;

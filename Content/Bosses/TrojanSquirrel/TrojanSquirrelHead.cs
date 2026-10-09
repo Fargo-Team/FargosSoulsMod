@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSquirrelHead : TrojanSquirrelLimb
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelHead.KEY;
         public bool ReverseHeadAnimation = false;
 
         public int HeadAnimationType;

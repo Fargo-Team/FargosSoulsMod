@@ -23,11 +23,13 @@ namespace FargowiltasSouls.Content.Items
         {
             On_Player.ApplyAttackCooldown += ApplyAttackCooldown1;
             On_Player.ApplyAttackCooldown_int += ApplyAttackCooldown2;
+            On_Player.ItemCheck_MeleeHitNPCs += ItemCheck_MeleeHitNPCs;
         }
         public override void Unload()
         {
             On_Player.ApplyAttackCooldown -= ApplyAttackCooldown1;
             On_Player.ApplyAttackCooldown_int -= ApplyAttackCooldown2;
+            On_Player.ItemCheck_MeleeHitNPCs -= ItemCheck_MeleeHitNPCs;
         }
         private void ApplyAttackCooldown2(On_Player.orig_ApplyAttackCooldown_int orig, Player self, int frames)
         {
@@ -38,6 +40,11 @@ namespace FargowiltasSouls.Content.Items
         {
             orig(self);
             if (BroadswordRework(self.HeldItem, self)) self.attackCD /= 8;
+        }
+        private void ItemCheck_MeleeHitNPCs(On_Player.orig_ItemCheck_MeleeHitNPCs orig, Player self, Item sItem, Rectangle itemRectangle, int originalDamage, float knockBack)
+        {
+            orig(self, sItem, itemRectangle, originalDamage, knockBack);
+            oldHitbox = itemRectangle;
         }
 
         public Color SlashColor = Color.White;
@@ -105,12 +112,17 @@ namespace FargowiltasSouls.Content.Items
                 new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
             }
         }
-
+        private static Rectangle? oldHitbox = null;
         public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
         {
             if (BroadswordRework(item, player))
             {
                 FargoSoulsPlayer mplayer = player.FargoSouls();
+
+                if (player.itemAnimation == player.itemAnimationMax || player.itemAnimation == 0)
+                {
+                    oldHitbox = null;
+                }
 
                 if (player.itemAnimation == player.itemAnimationMax)
                 {
@@ -174,6 +186,8 @@ namespace FargowiltasSouls.Content.Items
                 player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
                 player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection)) + new Vector2(0, player.gfxOffY);
             }
+            else
+                oldHitbox = null;
         }
 
         public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox)
@@ -190,6 +204,24 @@ namespace FargowiltasSouls.Content.Items
                     noHitbox = true;
             }
         }
+        public override bool? CanMeleeAttackCollideWithNPC(Item item, Rectangle meleeAttackHitbox, Player player, NPC target)
+        {
+            if (BroadswordRework(item, player))
+            {
+                if (oldHitbox.HasValue)
+                {
+                    for (int i = 0; i <= 4; i++)
+                    {
+                        float lerper = i / 4f;
+                        Rectangle rect = new((int)MathHelper.Lerp(oldHitbox.Value.X, meleeAttackHitbox.X, lerper), (int)MathHelper.Lerp(oldHitbox.Value.Y, meleeAttackHitbox.Y, lerper), (int)MathHelper.Lerp(oldHitbox.Value.Width, meleeAttackHitbox.Width, lerper), (int)MathHelper.Lerp(oldHitbox.Value.Height, meleeAttackHitbox.Height, lerper));
+                        if (target.Hitbox.Intersects(rect))
+                            return true;
+                    }
+                }
+            }
+            return base.CanMeleeAttackCollideWithNPC(item, meleeAttackHitbox, player, target);
+        }
+
         public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (BroadswordRework(item, player) && !VanillaShoot)

@@ -281,13 +281,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
         {
             if (ReworkedSpears.Contains(projectile.type))
             {
-                Vector2 pLocation = Main.player[projectile.owner].Center;
+                Vector2 cen = projectile.Center;
+
+                Player Player = Main.player[projectile.owner];
+
+                if (StabGlow)
+                    cen += new Vector2(50, 0).RotatedBy(projectile.velocity.ToRotation());
+
+                Vector2 pLocation = Player.Center;
                 pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
                 Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
-                Rectangle r2 = new Rectangle((int)projectile.Center.X - 20, (int)projectile.Center.Y - 20, 40, 40);
+                Rectangle r2 = new Rectangle((int)cen.X - 20, (int)cen.Y - 20, 40, 40);
 
                 hitbox = Rectangle.Union(r1, r2);
-
             }
             base.ModifyDamageHitbox(projectile, ref hitbox);
         }

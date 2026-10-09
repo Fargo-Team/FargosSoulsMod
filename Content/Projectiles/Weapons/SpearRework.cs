@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -49,6 +50,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                 ProjectileID.ObsidianSwordfish,
                 ProjectileID.Swordfish,
                 ProjectileID.ChlorophytePartisan,
+                ProjectileID.MushroomSpear,
+                ProjectileID.ThunderSpear,
                 ProjectileID.Gungnir,
                 ProjectileID.DarkLance
             ];
@@ -124,7 +127,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                         GlowIntensity = MathHelper.Lerp(GlowIntensity, 1f, 0.1f);
                     }
 
-                    if (StabGlow && projectile.velocity.Length() > 40)
+                    if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f) && Main.rand.NextBool(3))
                     {
                         Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(1f));
                         Dust d = Dust.NewDustDirect(p - new Vector2(10, 10), 20, 20, ModContent.DustType<GlowDust>());
@@ -137,15 +140,53 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
 
                     ReworkedSpearSwing(projectile, ref SwingDirection, ref Rotation, ref Timer, ref Velocity);
 
-                    if (Timer == (int)(Main.player[projectile.owner].itemAnimationMax / 4f))
+                    // spear projectiles for storm spear, chlorophyte partisan, etc
+                    if (Timer == (int)(Main.player[projectile.owner].itemAnimationMax / 4f) + 1)
                     {
-                        GlowIntensity = 1f;
+                        ShootStuffPerSpear(projectile);
 
                         SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.MeleeLight.Asset.WithPitchVariance(0.2f) with { MaxInstances = 5 }, projectile.Center);
                     }
                 }
             }
             base.AI(projectile);
+        }
+        public static void ShootStuffPerSpear(Projectile projectile)
+        {
+            Player player = Main.player[projectile.owner];
+            float outset = projectile.velocity.Length();
+            Vector2 pos = player.Center + new Vector2(outset, 0).RotatedBy(projectile.velocity.ToRotation());
+            float vel = 0f;
+
+            int projectileType = -1;
+            switch (projectile.type)
+            {
+                case ProjectileID.ChlorophytePartisan: projectileType = ProjectileID.SporeCloud; vel = 10f; break;
+                case ProjectileID.ThunderSpear: projectileType = ProjectileID.ThunderSpearShot; vel = 16f; break;
+                case ProjectileID.MushroomSpear: projectileType = ProjectileID.Mushroom; vel = 16f; break;
+                default: break;
+            }
+
+            Vector2 rotVel = Vector2.Zero.DirectionTo(projectile.velocity) * vel;
+
+            if (projectileType != -1)
+            {
+                if (projectile.type != ProjectileID.MushroomSpear)
+                    Projectile.NewProjectile(new EntitySource_ItemUse(player, player.HeldItem), pos, rotVel, projectileType, projectile.damage, projectile.knockBack, projectile.owner);
+                else
+                {
+                    for (int i = 0; i < 360; i += 45)
+                    {
+                        Projectile p = Projectile.NewProjectileDirect(new EntitySource_ItemUse(player, player.HeldItem), pos, rotVel.RotatedBy(MathHelper.ToRadians(i)), projectileType, projectile.damage, projectile.knockBack, projectile.owner);
+                        p.damage = (int)((float)p.damage * 1.5f);
+                        p.penetrate = 3;
+                        p.usesLocalNPCImmunity = false;
+                        p.usesOwnerMeleeHitCD = false;
+                        p.idStaticNPCHitCooldown = 20;
+                        p.usesIDStaticNPCImmunity = true;
+                    }
+                }
+            }
         }
         public static void ReworkedSpearSwing(Projectile projectile, ref float swingDirection, ref float rotation, ref float timer, ref Vector2 velocity)
         {
@@ -237,13 +278,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
 
         public override void ModifyDamageHitbox(Projectile projectile, ref Rectangle hitbox)
         {
-            Vector2 pLocation = Main.player[projectile.owner].Center;
-            pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
-            Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
-            Rectangle r2 = new Rectangle((int)projectile.Center.X - 20, (int)projectile.Center.Y - 20, 40, 40);
+            if (ReworkedSpears.Contains(projectile.type))
+            {
+                Vector2 pLocation = Main.player[projectile.owner].Center;
+                pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
+                Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
+                Rectangle r2 = new Rectangle((int)projectile.Center.X - 20, (int)projectile.Center.Y - 20, 40, 40);
 
-            hitbox = Rectangle.Union(r1, r2);
+                hitbox = Rectangle.Union(r1, r2);
 
+            }
             base.ModifyDamageHitbox(projectile, ref hitbox);
         }
 

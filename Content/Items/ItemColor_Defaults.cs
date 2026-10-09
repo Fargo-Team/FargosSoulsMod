@@ -82,10 +82,12 @@ public class ItemColor_Defaults : ModSystem
 
         #region Spears
 
-        RegisterItemColor(Color.Transparent, [ItemID.Spear], false);
+        RegisterItemColor(Color.Transparent, [ItemID.Spear, ItemID.Swordfish], false);
         RegisterItemColor(Color.Blue, [ItemID.Trident], false);
 
         RegisterItemColor(new(194, 51, 155), [ItemID.DarkLance], true);
+
+        RegisterItemColor(new Color(100, 255, 255), [ItemID.ThunderSpear], true);
 
         RegisterItemColor(Color.CadetBlue, [ItemID.CobaltNaginata], true);
         RegisterItemColor(Color.DarkOliveGreen, [ItemID.MythrilHalberd], true);
@@ -93,6 +95,8 @@ public class ItemColor_Defaults : ModSystem
         RegisterItemColor(Color.Orange, [ItemID.PalladiumPike], true);
         RegisterItemColor(Color.Pink, [ItemID.OrichalcumHalberd], true);
         RegisterItemColor(Color.GhostWhite, [ItemID.TitaniumTrident], true);
+
+        RegisterItemColor(Color.LightBlue, [ItemID.MushroomSpear], true);
 
         RegisterItemColor(new(255, 217, 105), [ItemID.Gungnir], true);
 

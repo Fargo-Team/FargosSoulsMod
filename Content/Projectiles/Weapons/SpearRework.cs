@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                         GlowIntensity = MathHelper.Lerp(GlowIntensity, 1f, 0.1f);
                     }
 
-                    if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f) && Main.rand.NextBool(3))
+                    if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f))
                     {
                         Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(1f));
                         Dust d = Dust.NewDustDirect(p - new Vector2(10, 10), 20, 20, ModContent.DustType<GlowDust>());
@@ -242,7 +242,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             projectile.rotation = Vector2.Zero.AngleTo(velocity);
 
 
-            if (projectile.type == ProjectileID.ObsidianSwordfish)
+            if (projectile.type == ProjectileID.ObsidianSwordfish || projectile.type == ProjectileID.Swordfish)
             {
                 projectile.Center += (projectile.rotation.ToRotationVector2() * 40);
             }
@@ -258,7 +258,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
 
             projectile.velocity = velocity;
 
-            if (projectile.type == ProjectileID.ObsidianSwordfish)
+            if (projectile.type == ProjectileID.ObsidianSwordfish || projectile.type == ProjectileID.Swordfish)
             {
                 projectile.velocity *= 0.5f;
             }

@@ -84,12 +84,12 @@ public class ItemColor_Defaults : ModSystem
 
         RegisterItemColor(Color.Transparent, [ItemID.Spear, ItemID.Trident, ItemID.Swordfish, ItemID.ThunderSpear], false);
 
-        RegisterItemColor(new(194, 51, 155), [ItemID.DarkLance], true);
-
         RegisterItemColor(Color.Transparent, [ItemID.CobaltNaginata, ItemID.MythrilHalberd, ItemID.AdamantiteGlaive], false);
         RegisterItemColor(Color.Transparent, [ItemID.PalladiumPike, ItemID.OrichalcumHalberd, ItemID.TitaniumTrident], false);
 
         RegisterItemColor(Color.Transparent, [ItemID.MushroomSpear], false);
+
+        RegisterItemColor(new(194, 51, 155), [ItemID.DarkLance], true);
 
         RegisterItemColor(new(255, 217, 105), [ItemID.Gungnir], true);
 

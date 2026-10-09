@@ -165,7 +165,6 @@ namespace FargowiltasSouls.Content.Items
                 if (player.itemAnimation == player.itemAnimationMax - (int)(swordSwingPoint * 0.5f * player.itemAnimationMax))
                 {
                     SoundEngine.PlaySound(SwingSound, player.Center);
-                    SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.MeleeHeavy.Asset.WithPitchOffset(1.15f - (float)(item.useAnimation / 24f)) with { MaxInstances = 6 }, player.Center);
                 }
 
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));

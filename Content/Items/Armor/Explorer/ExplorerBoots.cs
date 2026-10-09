@@ -7,9 +7,9 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 {
     [AutoloadEquip(EquipType.Legs)]
-    public class ExplorerLeggings : SoulsItem
+    public class ExplorerBoots : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Armor.Explorer.ExplorerLeggings.KEY;
+        public override string Texture => FargoTexture.Content.Items.Armor.Explorer.ExplorerBoots.KEY;
 
         public override void SetDefaults()
         {
@@ -17,12 +17,12 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 3;
+            Item.defense = 2;
         }
 
         public override void UpdateEquip(Player player)
         {
-
+            player.GetCritChance(DamageClass.Generic) += 2f;
         }
 
         public override void AddRecipes()

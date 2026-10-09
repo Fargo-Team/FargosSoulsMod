@@ -4,6 +4,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -52,6 +53,54 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                 ProjectileID.DarkLance
             ];
 
+        public override void Load()
+        {
+            On_Projectile.AI_019_Spears += SpearChanges;
+        }
+        public override void Unload()
+        {
+            On_Projectile.AI_019_Spears -= SpearChanges;
+        }
+        private void SpearChanges(On_Projectile.orig_AI_019_Spears orig, Projectile projectile)
+        {
+            if (!ReworkedSpears.Contains(projectile.type))
+            {
+                orig(projectile);
+            }
+            else
+            {
+                // yes this is a dumbed-down, switch-statement-less version of vanlla spear AI
+                #region Condensed Vanilla Behavior
+                Player player = Main.player[projectile.owner];
+                player.MatchItemTimeToItemAnimation();
+                player.heldProj = projectile.whoAmI;
+                bool flag = Main.player[projectile.owner].itemAnimation < Main.player[projectile.owner].itemAnimationMax / 3;
+                int itemAnimationMax = player.itemAnimationMax;
+                int itemAnimation = player.itemAnimation;
+                int num = Main.player[projectile.owner].itemAnimationMax / 3;
+                float num12 = MathHelper.Min((float)itemAnimation, (float)num);
+                float num19 = (float)itemAnimation - num12;
+                float num20 = 0f;
+                float num21 = 0f;
+                float num22 = 0f;
+                bool flag2 = false;
+                projectile.direction = Math.Sign(projectile.velocity.X);
+                if (projectile.direction == 0) projectile.direction = 1;
+                projectile.spriteDirection = -projectile.direction;
+                float num23 = (float)(itemAnimationMax - num) - num19;
+                float num24 = (float)num - num12;
+                float num25 = num20 + num21 * num23 - num22 * num24;
+                projectile.position += projectile.velocity * num25;
+
+                projectile.rotation = (float)Math.Atan2(projectile.velocity.Y, projectile.velocity.X) + (float)Math.PI / 2f + (float)Math.PI / 4f;
+                if (projectile.spriteDirection == -1)
+                {
+                    projectile.rotation -= (float)Math.PI / 2f;
+                }
+                #endregion
+            }
+        }
+
         public override void AI(Projectile projectile)
         {
             if (WorldSavingSystem.EternityMode && SoulConfig.Instance.WeaponReworks)
@@ -60,13 +109,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                 {
                     Player Player = Main.player[projectile.owner];
 
-                    if (Timer == 0)
-                    {
-                        int itemType = Main.player[projectile.owner].HeldItem.type;
-                        if (ItemColor_Defaults.AllColors[itemType].Color != null)
-                            StabColor = ItemColor_Defaults.AllColors[itemType].Color.Value;
-                        StabGlow = ItemColor_Defaults.AllColors[itemType].Glow;
-                    }
+                    int itemType = Main.player[projectile.owner].HeldItem.type;
+                    if (ItemColor_Defaults.AllColors[itemType].Color != null)
+                        StabColor = ItemColor_Defaults.AllColors[itemType].Color.Value;
+                    StabGlow = ItemColor_Defaults.AllColors[itemType].Glow;
 
                     if (StabGlow)
                     {
@@ -76,6 +122,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                     if (Timer > Main.player[projectile.owner].itemAnimationMax / 2)
                     {
                         GlowIntensity = MathHelper.Lerp(GlowIntensity, 1f, 0.1f);
+                    }
+
+                    if (StabGlow && projectile.velocity.Length() > 40)
+                    {
+                        Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(1f));
+                        Dust d = Dust.NewDustDirect(p - new Vector2(10, 10), 20, 20, ModContent.DustType<GlowDust>());
+                        d.velocity = Velocity * 0.05f;
+                        d.scale = 1.5f;
+                        d.color = StabColor;
+                        d.noGravity = true;
+                        d.noLightEmittence = true;
                     }
 
                     ReworkedSpearSwing(projectile, ref SwingDirection, ref Rotation, ref Timer, ref Velocity);
@@ -214,7 +271,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
 
                 float scaleUp = Timer * 0.005f;
 
-                float len = TextureAssets.Projectile[projectile.type].Size().Length();
+                var tex = TextureAssets.Projectile[projectile.type];
+
+                float len = tex.Size().Length();
 
                 for (int i = 0; i < 3; i++)
                 {
@@ -224,16 +283,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                     Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
                     rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
                 }
+                Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.velocity.X > 0 ? tex.Width() : 0, 0), projectile.scale, projectile.velocity.X > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+                return false;
             }
             return base.PreDraw(projectile, ref lightColor);
         }
-
         float To010(float input)
         {
             float x = Easing.KeyFloat(input, 0f, 0.5f, 0f, 1f, Easing.InSine);
             x = Easing.KeyFloat(input, 0.5f, 1f, 1f, 0f, Easing.InSine, x);
 
             return x;
+        }
+    }
+
+    public class GlowDust : ModDust
+    {
+        public override string Texture => "FargowiltasSouls/Assets/Textures/Misc/ColorlessDust";
+        public override bool PreDraw(Dust dust)
+        {
+            var Asset = AssetReferences.Assets.Textures.Misc.ColorlessDust.Asset;
+
+            Main.EntitySpriteDraw(Asset.Value, dust.position - Main.screenPosition, Asset.Frame(), dust.color.MultiplyRGBA(new(1f, 1f, 1f, 0f)), dust.rotation, new(3, 3), dust.scale, SpriteEffects.None);
+            return false;
         }
     }
 }

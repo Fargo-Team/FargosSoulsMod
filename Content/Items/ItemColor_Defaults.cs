@@ -85,12 +85,16 @@ public class ItemColor_Defaults : ModSystem
         RegisterItemColor(Color.Transparent, [ItemID.Spear], false);
         RegisterItemColor(Color.Blue, [ItemID.Trident], false);
 
+        RegisterItemColor(new(194, 51, 155), [ItemID.DarkLance], true);
+
         RegisterItemColor(Color.CadetBlue, [ItemID.CobaltNaginata], true);
         RegisterItemColor(Color.DarkOliveGreen, [ItemID.MythrilHalberd], true);
         RegisterItemColor(Color.Red, [ItemID.AdamantiteGlaive], true);
         RegisterItemColor(Color.Orange, [ItemID.PalladiumPike], true);
         RegisterItemColor(Color.Pink, [ItemID.OrichalcumHalberd], true);
         RegisterItemColor(Color.GhostWhite, [ItemID.TitaniumTrident], true);
+
+        RegisterItemColor(new(255, 217, 105), [ItemID.Gungnir], true);
 
         RegisterItemColor(Color.LimeGreen, [ItemID.ChlorophytePartisan], true);
 

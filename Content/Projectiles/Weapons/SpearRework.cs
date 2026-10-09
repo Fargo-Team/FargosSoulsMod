@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -338,18 +339,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             x = Easing.KeyFloat(input, 0.5f, 1f, 1f, 0f, Easing.InSine, x);
 
             return x;
-        }
-    }
-
-    public class GlowDust : ModDust
-    {
-        public override string Texture => "FargowiltasSouls/Assets/Textures/Misc/ColorlessDust";
-        public override bool PreDraw(Dust dust)
-        {
-            var Asset = AssetReferences.Assets.Textures.Misc.ColorlessDust.Asset;
-
-            Main.EntitySpriteDraw(Asset.Value, dust.position - Main.screenPosition, Asset.Frame(), dust.color.MultiplyRGBA(new(1f, 1f, 1f, 0f)), dust.rotation, new(3, 3), dust.scale, SpriteEffects.None);
-            return false;
         }
     }
 }

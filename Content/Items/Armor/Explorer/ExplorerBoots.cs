@@ -7,6 +7,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Explorer
     [AutoloadEquip(EquipType.Legs)]
     public class ExplorerBoots : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Armor.Explorer.ExplorerBoots.KEY;
 
         public override void SetDefaults()

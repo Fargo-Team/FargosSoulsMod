@@ -20,21 +20,20 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 2;
+            Item.defense = 3;
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance(DamageClass.Generic) += 2f;
+            player.GetCritChance(DamageClass.Generic) += 3f;
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 8)
-            .AddIngredient(ItemID.Leather, 3)
-            .AddIngredient(ItemID.AntlionMandible, 3)
-            .AddIngredient(ItemID.ShellPileBlock, 3)
+            .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 12)
+            .AddIngredient(ItemID.AntlionMandible, 4)
+            .AddIngredient(ItemID.ShellPileBlock, 12)
             .AddTile(TileID.Anvils)
 
             .Register();

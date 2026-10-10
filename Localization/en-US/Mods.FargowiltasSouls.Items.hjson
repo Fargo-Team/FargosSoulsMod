@@ -4536,5 +4536,5 @@ ExplorerBoots: {
 
 ExplorerVest: {
 	DisplayName: Explorer Vest
-	Tooltip: 2% increased critical strike chance
+	Tooltip: 3% increased critical strike chance
 }

@@ -29,8 +29,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         {
             CreateRecipe()
             .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 10)
-            .AddIngredient(ItemID.Leather, 4)
-            .AddIngredient(ItemID.AntlionMandible, 4)
+            .AddIngredient(ItemID.Leather, 2)
+            .AddIngredient(ItemID.AntlionMandible, 3)
             .AddIngredient(ItemID.ShellPileBlock, 4)
             .AddTile(TileID.Anvils)
 

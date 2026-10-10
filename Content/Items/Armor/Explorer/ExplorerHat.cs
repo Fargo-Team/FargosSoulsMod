@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 1;
+            Item.defense = 2;
         }
         public override void UpdateEquip(Player player)
         {
@@ -44,14 +44,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = getSetBonusString();
+            player.setBonus = Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Explorer");
             ExplorerSetBonus(player, Item);
         }
 
-        public static string getSetBonusString()
-        {
-            return Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Explorer");
-        }
         public static int threshold => 60 * 5;
         public static void ExplorerSetBonus(Player player, Item item)
         {
@@ -82,10 +78,9 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 12)
-            .AddIngredient(ItemID.Leather, 5)
-            .AddIngredient(ItemID.AntlionMandible, 5)
-            .AddIngredient(ItemID.ShellPileBlock, 5)
+            .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 8)
+            .AddIngredient(ItemID.Leather, 3)
+            .AddIngredient(ItemID.AntlionMandible, 2)
             .AddTile(TileID.Anvils)
 
             .Register();

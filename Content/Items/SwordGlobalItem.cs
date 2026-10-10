@@ -58,7 +58,10 @@ namespace FargowiltasSouls.Content.Items
                 if (!Broadswords.Contains(item.type))
                     Broadswords.Add(item.type);
 
-                SwingSound = SoundID.Item1;
+                SoundStyle sound = item.UseSound.GetValueOrDefault(SoundID.Item1) with { MaxInstances = 6 };
+                if (item.UseSound == SoundID.Item1) sound = sound.WithPitchOffset(1.5f - (float)(item.useAnimation / 24f));
+
+                SwingSound = sound;
                 item.UseSound = null;
 
                 if (ItemColor_Defaults.AllColors.Length > item.type)

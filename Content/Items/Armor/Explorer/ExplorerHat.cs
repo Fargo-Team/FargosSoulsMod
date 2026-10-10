@@ -1,20 +1,10 @@
-﻿using Daybreak.Common.Features.Models;
-using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.UI.Elements;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using System;
+﻿using FargowiltasSouls.Content.UI.Elements;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Squirrel
+namespace FargowiltasSouls.Content.Items.Armor.Explorer
 {
     [AutoloadEquip(EquipType.Head)]
     public class ExplorerHat : SoulsItem

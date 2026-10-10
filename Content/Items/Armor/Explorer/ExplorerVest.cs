@@ -1,11 +1,8 @@
-﻿
-using Fargowiltas.Common.Systems.Recipes;
-using FargowiltasSouls.Content.Items.Materials;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Squirrel
+namespace FargowiltasSouls.Content.Items.Armor.Explorer
 {
     [AutoloadEquip(EquipType.Body)]
     public class ExplorerVest : SoulsItem

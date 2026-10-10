@@ -5,6 +5,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -48,6 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                 ProjectileID.PalladiumPike,
                 ProjectileID.TitaniumTrident,
                 ProjectileID.Trident,
+                ProjectileID.TheRottedFork,
                 ProjectileID.ObsidianSwordfish,
                 ProjectileID.Swordfish,
                 ProjectileID.ChlorophytePartisan,
@@ -67,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
         }
         private void SpearChanges(On_Projectile.orig_AI_019_Spears orig, Projectile projectile)
         {
-            if (!ReworkedSpears.Contains(projectile.type))
+            if (!ReworkedSpears.Contains(projectile.type) || !SpearReworksEnabled)
             {
                 orig(projectile);
             }
@@ -105,9 +107,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             }
         }
 
+        public static bool SpearReworksEnabled => WorldSavingSystem.EternityMode && SoulConfig.Instance.WeaponReworks;
+
         public override void AI(Projectile projectile)
         {
-            if (WorldSavingSystem.EternityMode && SoulConfig.Instance.WeaponReworks)
+            if (SpearReworksEnabled)
             {
                 if (ReworkedSpears.Contains(projectile.type))
                 {

@@ -89,6 +89,8 @@ public class ItemColor_Defaults : ModSystem
 
         RegisterItemColor(Color.Transparent, [ItemID.MushroomSpear], false);
 
+        RegisterItemColor(new(255, 50, 50), [ItemID.TheRottedFork], true);
+
         RegisterItemColor(new(194, 51, 155), [ItemID.DarkLance], true);
 
         RegisterItemColor(new(255, 217, 105), [ItemID.Gungnir], true);

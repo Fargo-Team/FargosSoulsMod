@@ -4631,3 +4631,18 @@ RazorleafStaff: {
 	// DisplayName: Razorleaf Staff
 	// Tooltip: ""
 }
+
+ExplorerHat: {
+	// DisplayName: Explorer Hat
+	// Tooltip: 2% increased critical strike chance
+}
+
+ExplorerBoots: {
+	// DisplayName: Explorer Boots
+	// Tooltip: 2% increased critical strike chance
+}
+
+ExplorerVest: {
+	// DisplayName: Explorer Vest
+	// Tooltip: 2% increased critical strike chance
+}

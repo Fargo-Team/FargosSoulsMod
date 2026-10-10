@@ -38,8 +38,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Item.height = 80;
             Item.damage = 250;
             Item.knockBack = 12f;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.useAnimation = Item.useTime = 100;
+            Item.useStyle = ItemUseStyleID.HiddenAnimation;
+            Item.useAnimation = Item.useTime = 25;
             Item.DamageType = DamageClass.Melee;
             Item.rare = ItemRarityID.LightPurple;
             Item.value = Item.sellPrice(0, 10, 0, 0);
@@ -242,7 +242,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             }
 
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
-            if (player.channel)
+            if (player.channel && !player.WillSwapItemNextUse())
                 manualStop = false;
             bool cancel = player.HeldItem == null || player.CannotUseItems();
             if (cancel || manualStop)
@@ -278,8 +278,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
             Projectile.timeLeft = 2;
             //player.heldProj = Projectile.whoAmI;
-            player.itemTime = 2;
-            player.itemAnimation = 2;
+            player.SetDummyItemTime(player.itemAnimationMax);
 
             float swingProgress1 = (progress - prepEnd) / swingDuration;
             float swingProgress2 = (progress - pauseEnd) / swingDuration;
@@ -302,6 +301,25 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             SwingTimer += SwingVisual;
             Timer++;
             return false;
+        }
+
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            float length = Math.Max(Projectile.width, Projectile.velocity.Length() * 2);
+            float dummy = 0f;
+            Vector2 offset = length * Projectile.rotation.ToRotationVector2();
+            Vector2 end = Projectile.Center;
+            Vector2 tip = Projectile.Center + offset;
+
+            //doing a second check lerped between old and current pos to help it not skip over at higher scale
+            Vector2 oldOffset = length * MathHelper.Lerp(Projectile.rotation, Projectile.oldRot[0], 0.5f).ToRotationVector2();
+            Vector2 oldCenter = Vector2.Lerp(Projectile.position, Projectile.oldPosition, 0.5f) + Projectile.Size / 2f;
+            Vector2 oldEnd = oldCenter;
+            Vector2 oldTip = oldCenter + oldOffset;
+
+            return (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), end, tip, 8f * Projectile.scale, ref dummy) 
+                || Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), oldEnd, oldTip, 8f * Projectile.scale, ref dummy)) 
+                ? true : base.Colliding(projHitbox, targetHitbox);
         }
 
         float SwingVisual = 0f;
@@ -382,10 +400,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
                 if (SwingVisual > 0.25f)
                 {
-                    Main.EntitySpriteDraw(slashAsset.Value, Projectile.oldPos[1] + (Projectile.Size / 2) - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), slashAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), Projectile.oldRot[1], slashAsset.Size() / 2f, 1.5f, SpriteEffects.None, 0);
-                    Main.EntitySpriteDraw(slashAsset.Value, Projectile.oldPos[1] + (Projectile.Size / 2) - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), slashAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), Projectile.oldRot[1], slashAsset.Size() / 2f, 1.5f, SpriteEffects.FlipVertically, 0);
+                    Main.EntitySpriteDraw(slashAsset.Value, Projectile.oldPos[1] + (Projectile.Size / 2) - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), slashAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), Projectile.oldRot[1], slashAsset.Size() / 2f, Projectile.scale * 1.5f, SpriteEffects.None, 0);
+                    Main.EntitySpriteDraw(slashAsset.Value, Projectile.oldPos[1] + (Projectile.Size / 2) - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), slashAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), Projectile.oldRot[1], slashAsset.Size() / 2f, Projectile.scale * 1.5f, SpriteEffects.FlipVertically, 0);
 
-                    Main.EntitySpriteDraw(flareAsset.Value, Projectile.Center - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), flareAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), 0f, flareAsset.Size() / 2f, 1f, SpriteEffects.FlipVertically, 0);
+                    Main.EntitySpriteDraw(flareAsset.Value, Projectile.Center - Main.screenPosition + new Vector2(60, 0).RotatedBy(Projectile.rotation), flareAsset.Frame(), Color.HotPink.MultiplyRGBA(new(visual, visual, visual, 0f)), 0f, flareAsset.Size() / 2f, Projectile.scale, SpriteEffects.FlipVertically, 0);
                 }
 
                 Target.Dispose();

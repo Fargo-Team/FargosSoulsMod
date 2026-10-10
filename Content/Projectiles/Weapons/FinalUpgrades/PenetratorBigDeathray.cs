@@ -69,10 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             if (spear != null)
             {
                 Projectile.timeLeft = 2;
-                float itemrotate = player.direction < 0 ? MathHelper.Pi : 0;
-                if (Math.Abs(player.itemRotation) > Math.PI / 2)
-                    itemrotate = itemrotate == 0 ? MathHelper.Pi : 0;
-                Projectile.velocity = (player.itemRotation + itemrotate).ToRotationVector2();
+                Projectile.velocity = (spear.rotation - MathHelper.ToRadians(135)).ToRotationVector2();
                 Projectile.Center = spear.Center + Main.rand.NextVector2Circular(5, 5);
 
                 Projectile.position += Projectile.velocity * 164 * spear.scale * 0.45f; //offset by part of spear's length (wand)

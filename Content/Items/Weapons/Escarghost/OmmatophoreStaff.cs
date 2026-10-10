@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             {
                 if (AttackCheck == 0)
                 {
-                    bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || !player.CheckMana(player.HeldItem, -1, false);
+                    bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || !player.CheckMana(player.HeldItem, -1, false) || player.WillSwapItemNextUse();
                     if (cancel)
                     {
                         Projectile.Kill();

@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
             if (!player.CannotUseItems())
             {
-                if (player.channel) //holding
+                if (player.channel && !player.WillSwapItemNextUse()) //holding
                 {
                     int count = Main.projectile.Where(p => p.TypeAlive(ModContent.ProjectileType<CrystallineCongregationProj>()) && p.owner == player.whoAmI && p.As<CrystallineCongregationProj>().home).Count();
                     if (Timer++ >= player.itemAnimationMax && count < 30 && player.CheckMana(player.HeldItem, pay: true))
@@ -245,7 +245,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 d.velocity /= 2;
                 d.noGravity = true;
             }
-            Projectile.tileCollide = !player.channel; //dont collide until shot out
+            Projectile.tileCollide = !player.channel || player.WillSwapItemNextUse(); //dont collide until shot out
 
             float itemrotation = player.direction < 0 ? MathHelper.Pi : 0;
             if (Math.Abs(player.itemRotation) > MathHelper.PiOver2)
@@ -270,7 +270,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     Projectile.tileCollide = false;
                     frameX = 1;
                 }
-                if (player.channel || player.whoAmI != Main.myPlayer || !((idlePos - Projectile.Center).Length() < 50)) //homing on player
+                if ((player.channel && !player.WillSwapItemNextUse()) || player.whoAmI != Main.myPlayer || !((idlePos - Projectile.Center).Length() < 50)) //homing on player
                 {
                     vectorToIdlePosition = idlePos - Projectile.Center;
                     speed = 24f;

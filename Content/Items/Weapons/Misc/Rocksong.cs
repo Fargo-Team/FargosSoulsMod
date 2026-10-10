@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             if (Timer >= 30)
             {
-                if (!owner.channel || !owner.CheckMana(owner.HeldItem, -1, true))
+                if (!owner.channel || owner.WillSwapItemNextUse() || !owner.CheckMana(owner.HeldItem, -1, true))
                 {
                     Projectile.Kill();
                     return;

@@ -47,12 +47,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             Vector2 center = player.MountedCenter;
             Projectile.Center = center;
-            Projectile.rotation = Projectile.velocity.ToRotation();
 
             if (++timer > 24)
                 timer = 0;
 
-            if (player.channel)
+            bool inUse = player.channel && !player.WillSwapItemNextUse();
+            if (inUse)
             {
                 Projectile.velocity = Vector2.Lerp(Vector2.Normalize(Projectile.velocity),
                     Vector2.Normalize(Main.MouseWorld - player.MountedCenter), lerp); //slowly move towards direction of cursor
@@ -65,13 +65,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.timeLeft++;
             }
 
-            float extrarotate = Projectile.direction < 0 ? MathHelper.Pi : 0;
+            float extrarotate = Projectile.oldDirection < 0 ? MathHelper.Pi : 0;
             player.itemRotation = Projectile.velocity.ToRotation() + extrarotate;
             player.itemRotation = MathHelper.WrapAngle(player.itemRotation);
             player.ChangeDir(Projectile.direction);
             player.heldProj = Projectile.whoAmI;
-            player.itemTime = 2;
-            player.itemAnimation = 2;
+            player.SetDummyItemTime(2);
+            Projectile.rotation = Projectile.velocity.ToRotation();
 
             Vector2 HoldOffset = new Vector2(30, 0).RotatedBy(Projectile.velocity.ToRotation());
             Projectile.Center += HoldOffset;
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.ai[0] += 1f;
             if (Projectile.ai[0] > halfRangeReduced * 1.1f)
             {
-                if (player.channel && player.HasAmmo(player.inventory[player.selectedItem]))
+                if (inUse && player.HasAmmo(player.inventory[player.selectedItem]))
                     Projectile.ai[0] = halfRangeReduced * 0.9f;
             }
 

@@ -51,10 +51,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.velocity = position.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width));
             }
 
-            if (player.channel && !player.noItems && !player.CCed)
+            if (player.channel && !player.WillSwapItemNextUse() && !player.noItems && !player.CCed)
             {
                 Projectile.timeLeft = 60;
-                player.SetDummyItemTime(player.HeldItem.useTime);
+                player.SetDummyItemTime(player.itemAnimationMax);
                 player.heldProj = Projectile.whoAmI;
 
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                 }
 
-                if (ShootTimer >= player.HeldItem.useTime)
+                if (ShootTimer >= player.itemAnimationMax)
                 {
                     canShoot = true;
                     ShootTimer = 0;
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            Main.player[Projectile.owner].SetDummyItemTime(Main.player[Projectile.owner].HeldItem.useTime);
+            Main.player[Projectile.owner].SetDummyItemTime(Main.player[Projectile.owner].itemAnimationMax);
         }
 
         public override bool PreDraw(ref Color lightColor)

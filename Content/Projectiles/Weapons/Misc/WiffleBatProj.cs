@@ -179,7 +179,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
 
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
-            if (player.channel)
+            if (player.channel && !player.WillSwapItemNextUse())
                 manualStop = false;
             bool cancel = player.HeldItem == null || player.CannotUseItems();
             if (cancel || manualStop)

@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     StuckTimer++;
 
                     Projectile.timeLeft = 60;
-                    if (player.whoAmI == Main.myPlayer && StuckTimer >= 45 && !Main.mouseLeft)
+                    if (player.whoAmI == Main.myPlayer && StuckTimer >= 45 && (!player.channel || player.WillSwapItemNextUse()))
                     {
                         Projectile.Kill();
                         return false;

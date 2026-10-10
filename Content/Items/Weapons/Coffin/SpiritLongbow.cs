@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
             Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 6;
 
-            bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems();
+            bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || player.WillSwapItemNextUse();
             player.heldProj = Projectile.whoAmI;
             player.SetDummyItemTime(2);
             Projectile.timeLeft++;

@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 bool canShoot = Timer == 1f || (Timer < 60 && Timer % 10f == 0f) || Timer == 100;
 
-                if (player.channel && !player.noItems && !player.CCed)
+                if (player.channel && !player.noItems && !player.CCed && !player.WillSwapItemNextUse())
                 {
                     if (Timer == 150f)
                         Projectile.Kill();

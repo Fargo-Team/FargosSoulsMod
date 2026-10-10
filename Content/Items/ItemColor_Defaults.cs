@@ -98,6 +98,9 @@ public class ItemColor_Defaults : ModSystem
         RegisterItemColor(Color.LimeGreen, [ItemID.ChlorophytePartisan], true);
 
         RegisterItemColor(Color.OrangeRed, [ItemID.ObsidianSwordfish], true);
+
+        RegisterItemColor(new(80, 140, 255), [ItemID.NorthPole], true);
+
         #endregion
     }
 }

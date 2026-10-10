@@ -56,7 +56,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                 ProjectileID.MushroomSpear,
                 ProjectileID.ThunderSpear,
                 ProjectileID.Gungnir,
-                ProjectileID.DarkLance
+                ProjectileID.DarkLance,
+                ProjectileID.NorthPoleWeapon
             ];
 
         public override void Load()
@@ -166,9 +167,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
             int projectileType = -1;
             switch (projectile.type)
             {
-                case ProjectileID.ChlorophytePartisan: projectileType = ProjectileID.SporeCloud; vel = 10f; break;
-                case ProjectileID.ThunderSpear: projectileType = ProjectileID.ThunderSpearShot; vel = 16f; break;
+                case ProjectileID.ChlorophytePartisan: projectileType = ProjectileID.SporeCloud; vel = player.HeldItem.shootSpeed; break;
+                case ProjectileID.ThunderSpear: projectileType = ProjectileID.ThunderSpearShot; vel = player.HeldItem.shootSpeed * 4f; break;
                 case ProjectileID.MushroomSpear: projectileType = ProjectileID.Mushroom; vel = 16f; break;
+                case ProjectileID.NorthPoleWeapon: projectileType = ProjectileID.NorthPoleSpear; vel = player.HeldItem.shootSpeed * 2.4f; break;
                 default: break;
             }
 

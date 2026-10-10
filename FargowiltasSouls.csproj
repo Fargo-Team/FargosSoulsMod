@@ -1,4 +1,4 @@
-﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.1.2">
+﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.1.1">
   <Import Project="..\tModLoader.targets" />
   <PropertyGroup>
     <AssemblyName>FargowiltasSouls</AssemblyName>
@@ -50,5 +50,23 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <LocalizationCompile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <AdditionalFiles Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ShaderCompile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
   </ItemGroup>
 </Project>

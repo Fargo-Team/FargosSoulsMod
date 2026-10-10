@@ -1,5 +1,8 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Core;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -10,6 +13,7 @@ using System;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.PlayerDrawLayer;
@@ -58,6 +62,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class HallowEffect : AccessoryEffect
     {
+        private static ParticlePool<HallowEnchantBarrierParticle> barrierPool = new(10, () => new HallowEnchantBarrierParticle());
+
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override int ToggleItemType => ModContent.ItemType<HallowEnchant>();
 
@@ -71,8 +77,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.FargoSouls().HallowRepelTime = duration;
 
             SoundEngine.PlaySound(SoundID.Item72);
-            Particle p = new HallowEnchantBarrier(player.Center, Vector2.Zero, RepelRadius / 160f, duration + 20, player: player, baseOpacity: 0.25f);
-            p.Spawn();
+            //Particle p = new HallowEnchantBarrier(player.Center, Vector2.Zero, RepelRadius / 160f, duration + 20, player: player, baseOpacity: 0.25f);
+            //p.Spawn();
+
+            var particle = barrierPool.RequestParticle();
+            particle.SetBasicInfo(null, 1, 4);
+            particle.SetTypeInfo(player);
+            particle.Lifetime = duration + 20;
+            particle.Opacity = 0.25f;
+            particle.Scale = Vector2.One * RepelRadius / 160f;
+            GlobalParticleSystem.AddParticleToSystem(particle, DrawLayer.AfterPlayers, false);
 
         }
         public override void PostUpdateEquips(Player player)

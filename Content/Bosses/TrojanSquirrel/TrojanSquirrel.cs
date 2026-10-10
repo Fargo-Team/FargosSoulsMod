@@ -219,7 +219,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
-                CustomTexturePath = $"FargowiltasSouls/Content/Bosses/TrojanSquirrel/{Name}_Still",
+                CustomTexturePath = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Still.KEY,
                 Position = new Vector2(16 * 4, 16 * 4),
                 PortraitPositionXOverride = 16 * 1.5f,
                 PortraitPositionYOverride = 16 * 3

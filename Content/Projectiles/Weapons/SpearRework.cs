@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
 
             projectile.Center = player.MountedCenter;
 
-            projectile.rotation = Vector2.Zero.AngleTo(velocity);
+            projectile.rotation = velocity.ToRotation();
 
 
             if (projectile.type == ProjectileID.ObsidianSwordfish || projectile.type == ProjectileID.Swordfish)
@@ -338,7 +338,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
                     Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
                     rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
                 }
-                Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.velocity.X > 0 ? tex.Width() : 0, 0), projectile.scale, projectile.velocity.X > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+                Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.spriteDirection < 0 ? tex.Width() : 0, 0), projectile.scale, projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
                 return false;
             }
             return base.PreDraw(projectile, ref lightColor);

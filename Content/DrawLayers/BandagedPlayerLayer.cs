@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.DrawLayers
             if (modPlayer.MashPressed[0] || modPlayer.MashPressed[1] || modPlayer.MashPressed[2] || modPlayer.MashPressed[3])
                 offset = Main.rand.NextVector2Circular(1, 1);
 
-            DrawData bandage = new DrawData(bandagedPlayer,
-                player.Center + offset - Main.screenPosition,
+            DrawData bandage = new(bandagedPlayer,
+                player.Center + new Vector2(0, player.gfxOffY) + offset - Main.screenPosition,
                 new Rectangle?(bandageFrame),
                 Color.White,
                 drawInfo.drawPlayer.bodyRotation,

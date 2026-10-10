@@ -177,7 +177,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                     for (int j = 0; j < 100; j++)
                                     {
                                         NPC.Bottom = FargoSoulsUtil.FindGround(pos, true) - Vector2.UnitY * 8;
-                                        NPC.position += Main.rand.NextVector2Circular(16, 16);
+                                        NPC.position.X += Main.rand.NextFloat(-16f, 16f);
 
                                         if (i < 50 && !SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[NPC.Top.ToTileCoordinates()].WallType))
                                             continue;
@@ -253,19 +253,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.frame.Height = frameHeight;
         }
 
-        public override bool ModifyCollisionData(Rectangle victimHitbox, ref int immunityCooldownSlot, ref MultipliableFloat damageMultiplier, ref Rectangle npcHitbox)
-        {
-            return base.ModifyCollisionData(victimHitbox, ref immunityCooldownSlot, ref damageMultiplier, ref npcHitbox);
-        }
+        public override bool? CanFallThroughPlatforms() => false;
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture = NPC.GetTexture();
             var spef = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            var pos = NPC.GetDrawPosition();
+            var pos = NPC.GetDrawPosition() - Vector2.UnitY * 5f;
             if (NPC.IsABestiaryIconDummy)
                 Animation = 1;
-            spriteBatch.Draw(texture, pos + new Vector2(0, 0), NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() / 2, new Vector2(NPC.scale * NPC.Opacity, NPC.scale), spef, 0);
+            spriteBatch.Draw(texture, pos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() / 2, new Vector2(NPC.scale * NPC.Opacity, NPC.scale), spef, 0);
             return false;
         }
 

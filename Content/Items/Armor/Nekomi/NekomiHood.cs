@@ -40,6 +40,15 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             player.maxMinions += 1;
         }
 
+        public override void PreUpdateVanitySet(Player player)
+        {
+            if (player.Patreon().Closet && player.FargoSouls().EridanusEmpower)
+            {
+                if (player.ownedProjectileCounts[ModContent.ProjectileType<NekomiDevi>()] <= 0 && Main.myPlayer == player.whoAmI)
+                    Projectile.NewProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), 0, 0f, player.whoAmI, ai2: 1);
+            }
+        }
+
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<NekomiHoodie>() && legs.type == ModContent.ItemType<NekomiLeggings>();

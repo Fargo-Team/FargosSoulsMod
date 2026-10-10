@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             if (!player.CannotUseItems())
             {
-                if (player.channel) //holding
+                if (player.channel && !player.WillSwapItemNextUse()) //holding
                 {
                     Timer++;
                     if (Timer >= player.itemAnimationMax)
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     if (!Released)
                     {
                         Released = true;
-                        if (Count > 4)
+                        if (Count > 4 && !player.WillSwapItemNextUse())
                         {
                             if (AcornCannon.Charge < 5 && player.whoAmI == Main.myPlayer)
                             {

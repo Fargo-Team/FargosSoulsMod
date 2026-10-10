@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             damageClass = DamageClass.Melee;
             tooltipColor = null;
             scaling = null;
-            return (int)(MoltenEffect.BaseDamage(Main.LocalPlayer) * (Main.LocalPlayer.ForceEffect<MoltenEffect>() ? 1.25 : 1.15)); //yes the multiplier somehow applies to aura damage
+            return (int)(MoltenEffect.BaseDamage(Main.LocalPlayer));
         }
     }
     public class MoltenEffect : AccessoryEffect
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static int BaseDamage(Player player)
         {
-            int dmg = player.FargoSouls().ForceEffect<MoltenEnchant>() ? 40 : 20;
+            int dmg = player.FargoSouls().ForceEffect<MoltenEnchant>() ? 40 : 8;
             if (player.HasEffect<NatureEffect>())
                 dmg = 50;
             return (int)(dmg * player.ActualClassDamage(DamageClass.Melee));
@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     {
                         if (npc.Hostile() && !npc.dontTakeDamage)
                         {
-                            if (Vector2.Distance(player.Center, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, player.Center)) <= distance)
+                            if (Vector2.Distance(player.Center, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, player.Center)) <= distance && Collision.CanHitLine(player.Center, 0, 0, npc.Center, 0, 0))
                             {
                                 int dmgRate = 30;//60;
 

@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
         {
             target.AddBuff(BuffID.Venom, 60); //its purple so im legally obligated to do this. u get it
         }
-
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.NatureExplosionTelegraphShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
@@ -65,21 +65,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             Vector4 lColor = Color.Lerp(Color.Violet, Color.Black, 0.5f).ToVector4();
 
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.NatureExplosionTelegraphShader");
-            borderShader.TrySetParameter("darkColor", darkColor);
-            borderShader.TrySetParameter("midColor", midColor);
-            borderShader.TrySetParameter("lightColor", lColor);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= ShaderEffect.Projectiles.NatureExplosionTelegraphShader.CreateAutoloadPass();
+            Shader.Parameters.darkColor = darkColor;
+            Shader.Parameters.midColor = midColor;
+            Shader.Parameters.lightColor = lColor;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

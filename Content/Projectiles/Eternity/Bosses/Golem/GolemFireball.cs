@@ -10,12 +10,13 @@ using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 {
-    public class GolemFireball : ModProjectile, IPixelatedPrimitiveRenderer
+    public class GolemFireball : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.Fireball);
 
@@ -91,15 +92,21 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
             return false;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

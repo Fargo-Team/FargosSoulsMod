@@ -8,12 +8,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
-    public class BaronTuskShrapnel : ModProjectile, IPixelatedPrimitiveRenderer
+    public class BaronTuskShrapnel : ModProjectile
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/BanishedBaron/BaronShrapnel";
         public override void SetStaticDefaults()
@@ -157,18 +158,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             return Color.Lerp(Color.Tan * 0.5f, Color.Brown * 0.5f, completionRatio) * 0.5f * lightLevel;
         }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
         {
             if (Projectile.ai[1] != 1)
             {
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoTexture.Noise.CrustyNoise.Asset.Value.SetTexture1();
-                PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-            }
-        }
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
 
-        public override bool PreDraw(ref Color lightColor)
-        {
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.CrustyNoise.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 25);
+            }
+
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }

@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
                 ModContent.GetInstance<FlameMetaball>().CreateParticle(spawnPos, velocity, scale);
             }
         }
-
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.GolemGeyserShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             float groundOffset = -15f;
@@ -116,16 +116,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             float scaleModifier = 0.02f * MathF.Sin(Main.GlobalTimeWrappedHourly * 10);
 
-            var shader = ShaderManager.GetShader("FargowiltasSouls.GolemGeyserShader");
-            shader.SetTexture(FargoTexture.Noise.HarshNoise.Asset, 1);
-            shader.TrySetParameter("mainColor", Color.White.ToVector4());
-            shader.TrySetParameter("extraColor", color.ToVector4() * 1.25f);
-            shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("direction", Math.Sign(Projectile.velocity.Y));
-            shader.TrySetParameter("opacity", 1);
+            Shader ??= ShaderEffect.Projectiles.GolemGeyserShader.CreateAutoloadPass();
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.HarshNoise.Asset.Value;
+
+            Shader.Parameters.extraColor = color.ToVector4() * 1.25f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.direction = Math.Sign(Projectile.velocity.Y);
+            Shader.Parameters.opacity = 1;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, shader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply(); 
             Main.EntitySpriteDraw(bloom, Projectile.Center + Vector2.UnitY * groundOffset - Main.screenPosition, null, color, 0, bloomOrig, 2 * Projectile.scale + scaleModifier, effects);
             Main.spriteBatch.ResetToDefault();
 

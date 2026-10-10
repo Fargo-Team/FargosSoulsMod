@@ -3,12 +3,13 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class TimberLeafStorm : ModProjectile, IPixelatedPrimitiveRenderer
+    public class TimberLeafStorm : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.TimberLeafStorm.KEY;
         public override void SetStaticDefaults()
@@ -87,15 +88,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             return Color.Lerp(Color.DarkGreen, Color.Transparent, completionRatio) * 0.3f;
         }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
-        }
-
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }

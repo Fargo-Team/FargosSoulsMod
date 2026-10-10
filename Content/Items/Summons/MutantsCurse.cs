@@ -1,7 +1,9 @@
 ﻿ 
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
@@ -48,6 +50,17 @@ namespace FargowiltasSouls.Content.Items.Summons
             FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<MutantBoss>());
             return true;
 
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient<Eridanium>(5)
+                .AddIngredient<AbomEnergy>(5)
+                .AddIngredient(ItemID.LunarBar, 15)
+                .AddTile<LuminiteOmniforgeTile>()
+                // todo: add coal
+                .Register();
+        }
     }
-}
 }

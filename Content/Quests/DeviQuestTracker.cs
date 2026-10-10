@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Quests
                 NewQuest("Tim", TaskSingle("Collect", ItemType<TimsConcoction>(), 1), RewardSingle(ItemID.GoldenCrate, 2)),
                 NewQuest("Mimic", TaskSingle("Hunt", NPCID.Mimic, 1), RewardSingle(ItemID.GoldenCrate, 2)),
                 NewQuest("UndeadMiners", TaskSingle("Hunt", NPCID.UndeadMiner, 3), RewardSingle(ItemID.WoodenCrate, 5)),
-                NewQuest("Escarghost", TaskSingle("Collect",ItemType<FrigidGrasp>(), 1), RewardSingle(ItemID.FrozenCrate, 3)),
+                NewQuest("Escarghost", TaskSingle("Collect",ItemType<FreezingLungs>(), 1), RewardSingle(ItemID.FrozenCrate, 3)),
                 NewQuest("Tyrantlion", TaskSingle("Collect", ItemType<SandsofTime>(), 1), RewardSingle(ItemID.OasisCrate, 3)),
 
                 NewQuest("Wyvern", TaskSingle("Collect", ItemType<WyvernFeather>(), 1), RewardSingle(ItemID.FloatingIslandFishingCrate, 3)),

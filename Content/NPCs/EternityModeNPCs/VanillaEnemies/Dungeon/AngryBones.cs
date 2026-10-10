@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             base.SetDefaults(npc);
             Asset<Texture2D> arm = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon/NPC_{npc.type}_Arm");
-            armTexture = $"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/DungeonNPC_{npc.type}_Arm";
+            armTexture = $"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon/NPC_{npc.type}_Arm";
             swordTexture = $"FargowiltasSouls/Assets/Textures/Content/NPCs/EternityModeNPCs/VanillaEnemies/Dungeon/AngryBonesSpear";
             armSource = new(0, 0, arm.Width(), arm.Height());
             ShoulderOffset = npc.type switch

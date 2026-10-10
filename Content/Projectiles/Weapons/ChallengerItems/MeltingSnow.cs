@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
     public class MeltedSnowPile : TrojanSnowPile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSnowPile";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSnowPile.KEY;
 
         public override void OnSpawn(IEntitySource source)
         {

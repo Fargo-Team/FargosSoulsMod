@@ -2,31 +2,28 @@
 sampler uImage1 : register(s1);
 
 float globalTime;
-matrix uWorldViewProjection;
+matrix uTransformMatrix;
 
 struct VertexShaderInput
 {
     float4 Position : POSITION0;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 struct VertexShaderOutput
 {
     float4 Position : SV_POSITION;
     float4 Color : COLOR0;
-    float3 TextureCoordinates : TEXCOORD0;
+    float2 TextureCoordinates : TEXCOORD0;
 };
 
 VertexShaderOutput VertexShaderFunction(in VertexShaderInput input)
 {
-    VertexShaderOutput output = (VertexShaderOutput) 0;
-    float4 pos = mul(input.Position, uWorldViewProjection);
-    output.Position = pos;
-    
+    VertexShaderOutput output;
+    output.Position = mul(input.Position, uTransformMatrix);
     output.Color = input.Color;
     output.TextureCoordinates = input.TextureCoordinates;
-
     return output;
 }
 
@@ -34,7 +31,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
 {
     float4 color = input.Color;
     float2 coords = input.TextureCoordinates;
-	coords.y = (coords.y - 0.5) / input.TextureCoordinates.z + 0.5;
+    coords.y = (coords.y + 0.5) / 2;
     
     // Get the pixel of the fade map. What coords.x is being multiplied by determines
     // how many times the uImage1 is copied to cover the entirety of the prim. 2, 2

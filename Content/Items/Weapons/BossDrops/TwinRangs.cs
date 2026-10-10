@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2 && player.ownedProjectileCounts[ModContent.ProjectileType<Retirang>()] < 3)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed && player.ownedProjectileCounts[ModContent.ProjectileType<Retirang>()] < 3)
             {
                 Item.shoot = ModContent.ProjectileType<Retirang>();
                 Item.shootSpeed = 10;
@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 damage = (int)(damage * 0.75);
             }

@@ -11,6 +11,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 {
     public class GelatinBouncer : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => "Terraria/Images/NPC_659";
 
         public override void SetStaticDefaults()

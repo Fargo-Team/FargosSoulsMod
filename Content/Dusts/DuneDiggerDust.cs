@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class DuneDiggerDust : ModDust
+    public class DuneDiggerDust : ModDust
     {
         public override string Texture => null;
         public override void OnSpawn(Dust dust)

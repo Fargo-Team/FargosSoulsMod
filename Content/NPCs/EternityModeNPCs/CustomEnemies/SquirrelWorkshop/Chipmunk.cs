@@ -254,8 +254,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             Animation = 0;
                             if (Timer == animTime)
                             {
-                                NPC.velocity.Y = -5;
-                                NPC.velocity.X = -3 * NPC.spriteDirection;
+                                NPC.velocity.Y = -Main.rand.NextFloat(4f, 6f);
+                                NPC.velocity.X = -Main.rand.NextFloat(2f, 3.5f) * NPC.spriteDirection;
                                 NPC.netUpdate = true;
                             }
                             else

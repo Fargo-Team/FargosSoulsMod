@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         public Action<string> SetText;
 
-        public static string BaseTexturePath => "UI/Toggler";
+        public static string BaseTexturePath => "FargowiltasSouls/Assets/Textures/UI/Toggler";
 
         public virtual string Texture => "Extra_Attack_Toggle";
 

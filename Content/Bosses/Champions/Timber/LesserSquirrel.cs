@@ -158,11 +158,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     Main.gore[gore].velocity += new Vector2(1f, 1f).RotatedBy(MathHelper.TwoPi / 4 * j);
                 }
 
+                /*
                 if (!Main.dedServ)
                 {
                     int g = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextFloat(6f) * -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver4), ModContent.Find<ModGore>(Mod.Name, "TrojanSquirrelGore2_2").Type, NPC.scale);
                     Main.gore[g].rotation = Main.rand.NextFloat(MathHelper.TwoPi);
                 }
+                */
             }
         }
     }

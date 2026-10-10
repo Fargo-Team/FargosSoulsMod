@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle StyxCharge = new(SoundsPath + "StyxCharge");
 
         public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
-        public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2 };
+        public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "bigbounshroom", 5) with { Volume = 1.5f, MaxInstances = 2 };
         public static readonly SoundStyle Chimes = new SoundStyle(SoundsPath + "Chimes_", 4) with { Volume = 1f, MaxInstances = 8 };
         public static readonly SoundStyle ChimesBreak = new SoundStyle(SoundsPath + "Chimes_Break", 1) with { Volume = 0.8f, MaxInstances = 2 };
         public static readonly SoundStyle BeeBuzz = new(SoundsPath + "BeeBuzz");
@@ -50,6 +50,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle SlimeSlingingSlash1 = new(WeaponsPath + "SlimeSlingingSlash1");
         public static readonly SoundStyle SlimeSlingingSlash2 = new(WeaponsPath + "SlimeSlingingSlash2");
         public static readonly SoundStyle SlimeSlingingSlash3 = new(WeaponsPath + "SlimeSlingingSlash3");
+        public static readonly SoundStyle HiveHit = new SoundStyle(WeaponsPath + "HiveHit_", 3) with { MaxInstances = 3, Volume = 0.8f, Type = SoundType.Sound };
+        public static readonly SoundStyle CorpseFlowerCough = new SoundStyle(WeaponsPath + "cough", 3) with { PitchVariance = 0.5f };
 
 
         // Trojan

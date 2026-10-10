@@ -98,13 +98,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MonkDashing > 0)
             {
                 MonkDashing--;
-
-                //no loss of height
-                //Player.maxFallSpeed = 0f;
-                //Player.fallStart = (int)(Player.position.Y / 16f);
-                //Player.gravity = 0f;
-                //Player.position.Y = Player.oldPosition.Y;
-
                 if (MonkDashing == 0 && Player.mount.Active)
                 {
                     if (Player.velocity.Length() > Player.mount._data.dashSpeed)
@@ -337,7 +330,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 float stats = 0.08f;
                 if (ForceEffect<GladiatorEnchant>())
                     stats = 0.16f;
-                //player.GetDamage(DamageClass.Generic) += stats;
                 Player.endurance += stats;
                 Player.noKnockback = true;
             }
@@ -371,11 +363,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (AnabasisCellItem != null)
                 AbomWandUpdate();
 
-            /*if (DevianttHeartItem != null)
-            {
-                Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
-            }*/
-
             if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>() && !Player.HasEffect<InstallLightningEffect>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());
 
@@ -402,15 +389,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Particle p = new SparkParticle(Player.Center, vel, color, 1, 30);
                         p.Spawn();
                     }
-                    /*for (int i = 0; i < 30; i++)
-                    {
-                        int dust = DustID.GemTopaz;
-                        if (Player.HasEffect<SupremeDashEffect>())
-                            dust = DustID.Bone;
-                        int d = Dust.NewDust(Player.position, Player.width, Player.height, dust, 0, 0, 0, default, 2.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 4f;
-                    }*/
                 }
             }
             else
@@ -479,15 +457,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.velocity.X.NonZeroSign();
                     p.Spawn();
                 }
-
-                /*
-                if (SupremeDeathbringerFairy)
-                {
-                    DashSpinRotation += 0.6f * Math.Sign(Player.velocity.X == 0 ? Player.direction : Player.velocity.X);
-                    Player.fullRotation = DashSpinRotation;
-                    Player.fullRotationOrigin = Player.Center - Player.position;
-                }
-                */
             }
             else if (DashSpinRotation != 0)
             {
@@ -558,9 +527,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Neurotoxin)
                 DamageOverTime(200, true);
 
-            //if (Anticoagulation)
-            //DamageOverTime(4, true);
-
             if (BleedingOut)
                 DamageOverTime(Main.hardMode ? 80 : 20, true);
 
@@ -627,18 +593,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (minioncount > 0)
                     Player.GetDamage(DamageClass.Generic) += minioncount * 0.02f; // 2% each
             }
-
-
-            /*if (Fused && Math.Abs(Player.velocity.X) < 0.5f)
-            {
-                FusedStandStillTime++;
-                if (FusedStandStillTime >= 60)
-                {
-                    Player.ClearBuff(ModContent.BuffType<FusedBuff>());
-                }
-            }
-            else
-                FusedStandStillTime = 0;*/
 
             if (ToggleRebuildCooldown > 0)
                 ToggleRebuildCooldown--;
@@ -714,24 +668,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (HallowRepelTime > 0 && !Player.HasEffect<HallowEffect>())
                 HallowRepelTime = 0;
-
-            //these are here so that emode minion nerf can properly detect the real set bonuses over in EModePlayer postupdateequips
-            /*if (SquireEnchantActive)
-                Player.setSquireT2 = true;
-            if (ValhallaEnchantActive)
-                Player.setSquireT3 = true;
-
-            if (ApprenticeEnchantActive)
-                Player.setApprenticeT2 = true;
-            if (DarkArtistEnchantActive)
-                Player.setApprenticeT3 = true;
-
-            if (MonkEnchantActive)
-                Player.setMonkT2 = true;
-
-            if (ShinobiEnchantActive)
-                Player.setMonkT3 = true;*/
-
 
             if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
                 WeaponUseTimer = 2;
@@ -907,7 +843,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Rotting)
             {
                 Player.moveSpeed *= 0.9f;
-                //Player.statLifeMax2 -= Player.statLifeMax / 5;
                 Player.statDefense -= 10;
                 Player.endurance -= 0.1f;
                 AttackSpeed -= 0.1f;

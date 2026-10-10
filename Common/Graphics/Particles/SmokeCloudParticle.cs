@@ -55,17 +55,18 @@ namespace FargowiltasSouls.Common.Graphics.Particles
     public sealed class SandParticleRenderer : ManualParticleRenderer<SmokeCloudParticle>
     {
         private static AtlasTexture? texture;
+        private static Core.WrapperShaderData<ShaderEffect.Pixelate.Parameters> Pixelate;
         public override void RenderParticles()
         {
             texture ??= AtlasManager.GetTexture("FargowiltasSouls.SandParticle");
             SpriteBatch spriteBatch = Main.spriteBatch;
 
-            ManagedShader pixShader = ShaderManager.GetShader("FargowiltasSouls.Pixelate");
-            pixShader.TrySetParameter("pixelSize", 0.5f);
-            pixShader.TrySetParameter("textureSize", texture.Size);
+            Pixelate ??= ShaderEffect.Pixelate.CreateAutoloadPass();
+            Pixelate.Parameters.pixelSize = 0.5f;
+            Pixelate.Parameters.textureSize = texture.Size;
 
-            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, pixShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Pixelate.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Pixelate.Apply();
             foreach (var particle in Particles)
             {
                 particle.Draw(spriteBatch);

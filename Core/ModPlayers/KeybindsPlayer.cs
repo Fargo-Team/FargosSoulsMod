@@ -131,12 +131,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #region blocked by stuns
 
-            if (Player.HasEffect<FrigidGraspKeyEffect>())
+            if (Player.HasEffect<FreezingLungsKeyEffect>())
             {
-                Player.IncrementCooldownTowards<FrigidGraspKeyEffect>(-1, 0);
+                Player.IncrementCooldownTowards<FreezingLungsKeyEffect>(-1, 0);
                 if (Player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("FrigidGraspCooldown", FargoTexture.Content.Items.Accessories.Eternity.FrigidGrasp.Asset.Value, Color.LightBlue,
-                        () => Main.LocalPlayer.GetCooldown<FrigidGraspKeyEffect>() / (60f * 20), true, activeFunction: Main.LocalPlayer.HasEffect<FrigidGraspKeyEffect>);
+                    CooldownBarManager.Activate("FreezingLungsCooldown", FargoTexture.Content.Items.Accessories.Eternity.FreezingLungs.Asset.Value, Color.LightBlue,
+                        () => Main.LocalPlayer.GetCooldown<FreezingLungsKeyEffect>() / (60f * 20), true, activeFunction: Main.LocalPlayer.HasEffect<FreezingLungsKeyEffect>, animationFrames: 7);
             }
 
             #endregion

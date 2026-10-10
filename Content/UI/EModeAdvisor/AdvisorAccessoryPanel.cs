@@ -354,10 +354,23 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
                 if (hover == HoverSide.Center && moveProgress == 0)
                 {
-                    Item item = new Item(accs[index]);
+                    Item item = new(accs[index]);
                     Main.HoverItem = item.Clone();
                     Main.hoverItemName = item.Name;
                     Main.instance.MouseTextHackZoom(string.Empty);
+                }
+            }
+
+            public override void LeftDoubleClick(UIMouseEvent evt)
+            {
+                base.LeftDoubleClick(evt);
+                if (IsHoveringSide() == HoverSide.Center && moveProgress == 0)
+                {
+                    if (FargowiltasSouls.RecipeBrowserQueryItemKey is string queryKey && FargowiltasSouls.RecipeBrowserPlayer is ModPlayer recipeBrowserPlayer)
+                    {
+                        PlayerInput.Triggers.JustPressed.KeyStatus[queryKey] = true;
+                        recipeBrowserPlayer.ProcessTriggers(PlayerInput.Triggers.JustPressed);
+                    }
                 }
             }
 
@@ -456,7 +469,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                         ChangeIndex(index + 1, moveTime);
                     }
                 }
-                else
+                else if (IsHoveringSide() == HoverSide.Left)
                 {
                     // go left
                     if (index > 0)

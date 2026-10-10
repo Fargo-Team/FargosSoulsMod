@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            if (Projectile.owner == Main.myPlayer && (!player.controlUseTile || player.altFunctionUse != 2 || player.controlUp && player.controlDown))
+            if (Projectile.owner == Main.myPlayer && (!player.controlUseTile || player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed || player.WillSwapItemNextUse() || player.controlUp && player.controlDown))
             {
                 Projectile.Kill();
                 return;
@@ -44,9 +44,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Vector2 ownerMountedCenter = player.RotatedRelativePoint(player.MountedCenter);
             Projectile.direction = player.direction;
             player.heldProj = Projectile.whoAmI;
-            player.itemTime = 2; //15;
-            player.itemAnimation = 2; //15;
-                                      //player.itemAnimationMax = 15;
+            player.SetDummyItemTime(2);
+
             Projectile.Center = ownerMountedCenter;
             Projectile.timeLeft = 2;
 

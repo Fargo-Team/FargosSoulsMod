@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
             float rate = 0;
             if ((spawnInfo.Player.ZoneDirtLayerHeight || spawnInfo.Player.ZoneRockLayerHeight) && spawnInfo.Player.ZoneGlowshroom)
             {
-                rate = 0.22f;
+                rate = 0.17f;
             }
             return rate;
         }

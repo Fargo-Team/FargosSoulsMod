@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSquirrelArms : TrojanSquirrelLimb
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelArms.KEY;
         int looptimer;
         public bool hasPlayedLoop;
         public int ArmsAnimationType;

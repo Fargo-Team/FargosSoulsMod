@@ -119,11 +119,6 @@ namespace FargowiltasSouls.Core.Toggler
                 modPlayer.TogglesToSync[entry.Key] = entry.Value.ToggleBool;
         }
 
-        /*public Dictionary<string, int> UnpackPosition() => new Dictionary<string, int>() {
-            { "X", TogglerPosition.X },
-            { "Y", TogglerPosition.Y }
-        };*/
-
         public override void SetAll(bool value)
         {
             foreach (Toggle toggle in Toggles.Values)

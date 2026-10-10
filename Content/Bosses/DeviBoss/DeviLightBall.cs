@@ -13,7 +13,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
-    public class DeviLightBall : LightBall, IPixelatedPrimitiveRenderer
+    public class DeviLightBall : LightBall
     {
         public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain.LightBall.KEY;
 

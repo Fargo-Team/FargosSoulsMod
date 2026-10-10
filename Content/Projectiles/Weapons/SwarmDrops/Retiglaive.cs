@@ -8,12 +8,13 @@ using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
-    public class Retiglaive : ModProjectile, IPixelatedPrimitiveRenderer
+    public class Retiglaive : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.Retiglaive.KEY;
         bool empowered = false;
@@ -203,8 +204,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             return true;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            if (DrawTrail)
+            {
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.Techno1Noise.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 25);
+            }
             Texture2D flare2 = MiscTexturesRegistry.BloomFlare.Value;
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
@@ -246,16 +262,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public Color ColorFunction(float completionRatio)
         {
             return Color.Lerp(Color.DarkRed, Color.Red, completionRatio);
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Noise.Techno1Noise.Asset.Value.SetTexture1();
-            if (DrawTrail)
-            {
-                PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-            }
-
         }
     }
 }

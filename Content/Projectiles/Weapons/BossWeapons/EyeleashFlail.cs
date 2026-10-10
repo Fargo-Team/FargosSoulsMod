@@ -396,6 +396,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             return base.Colliding(projHitbox, targetHitbox);
         }
 
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 2;
+            height /= 2;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
 

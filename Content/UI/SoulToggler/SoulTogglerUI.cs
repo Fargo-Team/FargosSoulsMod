@@ -366,35 +366,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                 }
             }
 
-            /*
-            foreach (Header header in LoadedHeaders.OrderBy(h => h.Priority))
-            {
-                SoulTogglerHeader listHeader = new SoulTogglerHeader(header.HeaderDescription, header.Mod.Name, header.Item);
-
-                string[] headerWords = header.GetRawToggleName().Split(' ');
-                IEnumerable<Toggle> headerToggles = toggler.Toggles.Values.Where((toggle) =>
-                {
-                    string[] words = toggle.GetRawToggleName().Split(' ');
-                    return
-                    (effectPlayer.Equipped(toggle.Effect) || alwaysDisplay) &&
-                    toggle.Header == header &&
-                    toggle.Effect.Index != deactivatedMinions.Index &&
-                    (string.IsNullOrEmpty(SearchBar.Input) || SearchMatches(words) || SearchMatches(headerWords));
-                });
-                if (headerToggles.Any())
-                {
-                    if (ForceBuildOpen)
-                        listHeader.InstantOpen();
-                    foreach (Toggle toggle in headerToggles)
-                    {
-                        listHeader.ToggleList.Add(new UIToggle(toggle.Effect, toggle.Mod));
-                    }
-                    headers.Add(listHeader);
-                }
-            }
-            */
-
-
             HeaderList.AddRange(headers);
             InnerPanel.Append(HeaderList);
             InnerPanel.Append(Scrollbar);

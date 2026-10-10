@@ -132,7 +132,6 @@ namespace FargowiltasSouls.Content.Projectiles
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.ShadowBeamHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.InfernoHostileBlast] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.InfernoHostileBolt] = true;
-            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RuneBlast] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.EyeLaser] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.GoldenShowerHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.CursedFlameHostile] = true;
@@ -2317,12 +2316,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         for (int j = 0; j < 12; j++)
                         {
                             Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 1f * projectile.scale;
-                            Color glowColor = Color.White;
+                            Color glowColor = Color.Lerp(Color.White, lightColor, 0.5f);
 
                             Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, projectile.GetAlpha(glowColor) * 0.7f, projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
                         }
                         Main.spriteBatch.ResetToDefault();
-                        Main.EntitySpriteDraw(texture, drawPos, frame, projectile.GetAlpha(Color.White), projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
+                        Main.EntitySpriteDraw(texture, drawPos, frame, projectile.GetAlpha(lightColor), projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
                     }
                     return false;
                 case ProjectileID.CannonballHostile:

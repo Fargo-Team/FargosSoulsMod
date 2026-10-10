@@ -27,7 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SkeletronPrime);
 
-        public int DungeonGuardianStartup;
         public int MemorizedTarget;
 
         public bool FullySpawnedLimbs;
@@ -36,7 +35,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int ProjectileAttackTimer;
         public int RocketTimer;
         public bool DroppedSummon;
-        public bool HasSaidEndure;
         public bool EndSpin;
 
         public int limbTimer = 0; //1.4.4 used npc.ai[3] for managing mechdusa whoAmI, so this has to be moved to own variable
@@ -49,7 +47,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write(DungeonGuardianStartup);
             binaryWriter.Write(MemorizedTarget);
             binaryWriter.Write(limbTimer);
             bitWriter.WriteBit(FullySpawnedLimbs);
@@ -65,7 +62,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            DungeonGuardianStartup = binaryReader.ReadInt32();
             MemorizedTarget = binaryReader.ReadInt32();
             limbTimer = binaryReader.ReadInt32();
             FullySpawnedLimbs = bitReader.ReadBit();
@@ -250,21 +246,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
                 }
-                else if (npc.ai[1] == 2f) //dg phase
-                {
-                    while (npc.buffType[0] != 0)
-                    {
-                        npc.buffImmune[npc.buffType[0]] = true;
-                        npc.DelBuff(0);
-                    }
-
-                    if (!Main.dayTime)
-                    {
-                        npc.position -= npc.velocity * 0.1f;
-                        if (++DungeonGuardianStartup < 120)
-                            npc.position -= npc.velocity * (120 - DungeonGuardianStartup) / 120 * 0.9f;
-                    }
-                }
                 else //not spinning
                 {
                     if (EndSpin) // frame after spin ends
@@ -415,49 +396,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnHitPlayer(npc, target, hurtInfo);
 
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 480);
-        }
-
-        public override bool CheckDead(NPC npc)
-        {
-            if (npc.ai[1] != 2f && WorldSavingSystem.MasochistModeReal)
-            {
-                SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-                npc.life = npc.lifeMax / 630;
-                if (npc.life < 100)
-                    npc.life = 100;
-                if (WorldSavingSystem.SwarmActive && npc.life > 666)
-                    npc.life = 666;
-                npc.defDefense = 9999;
-                npc.defense = 9999;
-                npc.defDamage *= 13;
-                npc.damage *= 13;
-                npc.ai[1] = 2f;
-                npc.netUpdate = true;
-
-                if (!HasSaidEndure)
-                {
-                    HasSaidEndure = true;
-                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.NPCs.EMode.GuardianForm", new Color(175, 75, 255), npc.FullName);
-                }
-
-                if (!WorldSavingSystem.MasochistModeReal)
-                {
-                    for (int i = 0; i < Main.maxNPCs; i++) //kill limbs while going dg
-                    {
-                        if (Main.npc[i].active &&
-                            (Main.npc[i].type == NPCID.PrimeCannon || Main.npc[i].type == NPCID.PrimeLaser || Main.npc[i].type == NPCID.PrimeSaw || Main.npc[i].type == NPCID.PrimeVice)
-                            && Main.npc[i].ai[1] == npc.whoAmI)
-                        {
-                            Main.npc[i].life = 0;
-                            Main.npc[i].HitEffect();
-                            Main.npc[i].checkDead();
-                        }
-                    }
-                }
-                return false;
-            }
-
-            return base.CheckDead(npc);
         }
 
         public override void LoadSprites(NPC npc, bool recolor)

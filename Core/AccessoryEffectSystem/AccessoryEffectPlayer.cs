@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Core;
 
@@ -355,7 +356,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         }
         private delegate void DelegateModifyHurt(Player player, ref Player.HurtModifiers modifiers);
         private static List<AccessoryEffect> HookModifyHurt = AddHook<DelegateModifyHurt>(p => p.ModifyHurt);
-        public override void ModifyHurt(ref Player.HurtModifiers modifiers)/* tModPorter Override ImmuneTo, FreeDodge or ConsumableDodge instead to prevent taking damage */
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             foreach (AccessoryEffect effect in HookModifyHurt)
             {
@@ -372,6 +373,25 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                     effect.OnHurt(Player, info);
             }
         }
+
+        private static readonly int[] LureJunk = [ItemID.OldShoe, ItemID.FishingSeaweed, ItemID.TinCan];
+
+        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+        {
+            if (Player.FargoSouls().LivingWoodLure && Main.rand.NextBool(7))
+            {
+                if (Main.rand.NextBool(8))
+                {
+                    itemDrop = ItemID.JojaCola;
+                }
+                else
+                {
+                    itemDrop = Main.rand.NextFromList(LureJunk);
+                }
+                npcSpawn = -1;
+            }
+        }
+
         private delegate bool DelegatePreKill(Player player, double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource);
         private static List<AccessoryEffect> HookPreKill = AddHook<DelegatePreKill>(p => p.PreKill);
         public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)

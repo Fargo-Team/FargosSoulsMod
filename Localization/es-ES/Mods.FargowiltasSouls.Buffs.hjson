@@ -751,9 +751,9 @@ DeerSinewBuff: {
 		''' */
 }
 
-AdeptBuff: {
-	// DisplayName: Adept Buff
-	// Description: Increased defense and critical chance
+AdeptBuffAllies: {
+	// DisplayName: Adeptity
+	// Description: Increased defense and critical strike chance
 }
 
 FlonxMountBuff: {
@@ -789,4 +789,9 @@ ShadowAmplifyBuff: {
 HiveDamageBuff: {
 	// DisplayName: Bzzzzzzzz
 	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+AdeptBuffUser: {
+	// DisplayName: Adeptity
+	// Description: Increased summon critical strike chance
 }

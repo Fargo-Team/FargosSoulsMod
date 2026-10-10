@@ -70,13 +70,15 @@ namespace FargowiltasSouls.Content.Items.Misc
                 player.QuickSpawnItem(null, ItemID.ObsidianSkinPotion, 5);
             }
 
-            bool isTerry = player.name.ToLower().Contains("terry");
+            bool isTerry = player.name.ToLower().Contains("terry") && player.name.ToLower().Contains("muse");
             bool isLumina = player.Patreon().Lumina;
+            bool isGiftGuy = player.Patreon().giftguy;
 
             if (isTerry)
             {
                 player.QuickSpawnItem(null, ModContent.ItemType<HalfInstavator>());
                 player.QuickSpawnItem(null, ModContent.ItemType<RegalStatue>());
+                player.QuickSpawnItem(null, ItemID.PiggyBank);
                 player.QuickSpawnItem(null, ItemID.PlatinumCoin, 20);
                 player.QuickSpawnItem(null, ItemID.GrapplingHook);
                 player.QuickSpawnItem(null, ItemID.LifeCrystal, 4);
@@ -98,6 +100,19 @@ namespace FargowiltasSouls.Content.Items.Misc
                 player.QuickSpawnItem(null, ItemID.NebulaDye);
             }
 
+            if (isGiftGuy)
+            {
+                player.QuickSpawnItem(null, ItemID.GoldCoin, 10);
+                player.QuickSpawnItem(null, ItemID.MagicLantern);
+                player.QuickSpawnItem(null, ItemID.DirtiestBlock);
+                player.QuickSpawnItem(null, ItemID.MoneyTrough);
+                if (player.difficulty != PlayerDifficultyID.Creative)
+                {
+                    player.QuickSpawnItem(null, ItemID.GrapplingHook);
+                    player.QuickSpawnItem(null, ItemID.CreativeWings);
+                }
+            }
+
             //only give once per world
             if (!WorldSavingSystem.ReceivedTerraStorage)
             {
@@ -113,14 +128,9 @@ namespace FargowiltasSouls.Content.Items.Misc
                     WorldSavingSystem.ReceivedTerraStorage = true;
                     NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
-                else if (FargowiltasSouls.MagicStorageExtra is Mod mExtra)
+                else // no magic storage, give 2 chests instead
                 {
-                    GiveItem(mExtra, "StorageHeart");
-                    if (isTerry)
-                    {
-                        GiveItem(mExtra, "CraftingAccess");
-                        GiveItem(mExtra, "StorageUnit", 16);
-                    }
+                    player.QuickSpawnItem(null, ItemID.Chest, 2);
 
                     WorldSavingSystem.ReceivedTerraStorage = true;
                     NetMessage.SendData(MessageID.WorldData); //sync world in mp

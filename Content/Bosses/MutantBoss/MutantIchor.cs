@@ -13,7 +13,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-    public class MutantIchor : ModProjectile, IPixelatedPrimitiveRenderer
+    public class MutantIchor : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.GoldenShowerHostile);
 
@@ -85,8 +85,23 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             return Color.Lerp(new(250, 250, 0), Color.Transparent, completionRatio) * 0.7f;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.IchorDropletShader.Parameters> IchorShader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 5);
+
+
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float radius = Projectile.width * Projectile.scale / 2;
             var blackTile = TextureAssets.MagicPixel;
@@ -96,32 +111,26 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             var maxOpacity = Projectile.Opacity * 1f;
 
             Vector4 shaderColor = new(250, 250, 0, 1);
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.IchorDropletShader");
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("midColor", shaderColor);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("direction", Projectile.velocity.SafeNormalize(Vector2.UnitY));
+            IchorShader ??= ShaderEffect.Projectiles.IchorDropletShader.CreateAutoloadPass();
+            IchorShader.Parameters.radius = radius;
+            IchorShader.Parameters.midColor = shaderColor;
+            IchorShader.Parameters.anchorPoint = auraPos;
+            IchorShader.Parameters.screenPosition = Main.screenPosition;
+            IchorShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            IchorShader.Parameters.maxOpacity = maxOpacity;
+            IchorShader.Parameters.direction = Projectile.velocity.SafeNormalize(Vector2.UnitY);
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, IchorShader.Shader, Main.GameViewMatrix.TransformationMatrix);
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            IchorShader.Apply();
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
             return false;
-        }
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 5);
         }
     }
 }

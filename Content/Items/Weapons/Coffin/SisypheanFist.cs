@@ -16,8 +16,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
     public class SisypheanFist : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SisypheanFist.KEY;
-        private int delay = 0;
-        private bool LastMouse = false;
 
         public override void SetStaticDefaults()
         {
@@ -31,8 +29,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Item.damage = 70;
             Item.width = 20;
             Item.height = 20;
-            Item.useTime = 30;
-            Item.useAnimation = 20;
+            Item.useTime = 85;
+            Item.useAnimation = 85;
             Item.channel = true;
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.Shoot;
@@ -45,36 +43,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Item.value = Item.sellPrice(0, 2);
         }
 
-        public override void HoldItem(Player player)
-        {
-            if (LastMouse && !Main.mouseLeft && delay == 0)
-            {
-                delay = (int)MathF.Ceiling(85f / player.FargoSouls().CachedAttackSpeed);
-            }
-            if (delay > 0)
-            {
-                delay--;
-            }
-            LastMouse = Main.mouseLeft;
-            base.HoldItem(player);
-        }
-
         public override bool CanUseItem(Player player)
         {
             // Stupid grounded checks
             bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0;
+            bool notPlatforms = !TileID.Sets.Platforms[Framing.GetTileSafely(player.Bottom).TileType] || !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomLeft).TileType] || !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomRight).TileType];
 
-            Tile tile = Framing.GetTileSafely(player.Bottom);
-            Tile tile2 = Framing.GetTileSafely(player.BottomLeft);
-            Tile tile3 = Framing.GetTileSafely(player.BottomRight);
-            bool notPlatforms = !isPlatform(tile.TileType) && !isPlatform(tile2.TileType) && !isPlatform(tile3.TileType);
-
-            return grounded && notPlatforms && delay <= 0 && base.CanUseItem(player);
-
-            static bool isPlatform(int tileType)
-            {
-                return tileType == TileID.Platforms || tileType == TileID.PlanterBox;
-            }
+            return grounded && notPlatforms && base.CanUseItem(player);
         }
 
         public override void AddRecipes()
@@ -87,7 +62,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.SandstoneBoulder.KEY;
         private bool launched = false;
-        private int bounceCount = 0;
 
         public override void SetDefaults()
         {
@@ -102,16 +76,17 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Projectile.penetrate = 10;
         }
 
-        public ref float timer => ref Projectile.ai[0];
-        public ref float rot => ref Projectile.ai[1];
+        public ref float Timer => ref Projectile.ai[0];
+        public ref float Rot => ref Projectile.ai[1];
+        public ref float BounceCount => ref Projectile.ai[2];
 
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
             if (!launched)
             {
-                timer++;
-                if (timer >= 30 && !player.channel && !player.CCed && !player.noItems)
+                Timer++;
+                if (Timer >= 30 && (!player.channel || player.WillSwapItemNextUse()) && !player.CCed && !player.noItems)
                 {
                     if (Projectile.owner == Main.myPlayer)
                     {
@@ -124,25 +99,26 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                     Projectile.hide = false;
                     Projectile.tileCollide = true;
                     Projectile.friendly = true;
-                    timer = 0;
+                    Timer = 0;
+                    player.FargoSouls().NoUsingItems = player.itemAnimationMax;
                     SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.8f }, Projectile.Center);
                     return;
                 }
-                if (timer <= 30)
+                if (Timer <= 30)
                 {
-                    rot = player.direction * (MathHelper.Pi - timer * MathHelper.Pi / 30f);
+                    Rot = player.direction * (MathHelper.Pi - Timer * MathHelper.Pi / 30f);
                     if (Projectile.owner == Main.myPlayer)
                         FargoSoulsUtil.ScreenshakeRumble(0.5f);
                 }
-                Vector2 holdOffset = new Vector2(0f, -25f).RotatedBy(rot);
-                player.itemRotation = rot + MathHelper.Pi;
+                Vector2 holdOffset = new Vector2(0f, -25f).RotatedBy(Rot);
+                player.itemRotation = Rot + MathHelper.Pi;
 
                 player.heldProj = Projectile.whoAmI;
                 player.SetDummyItemTime(2);
                 Projectile.Center = player.Center + holdOffset;
 
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.ThreeQuarters, rot + MathHelper.Pi);
-                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Quarter, rot + MathHelper.Pi);
+                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.ThreeQuarters, Rot + MathHelper.Pi);
+                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Quarter, Rot + MathHelper.Pi);
                 Projectile.direction = player.FargoSouls().LocalMousePosition.DirectionTo(player.Center).X < 0 ? 1 : -1;
                 player.ChangeDir(Projectile.direction);
                 Projectile.spriteDirection = Projectile.direction;
@@ -153,12 +129,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             }
             else
             {
-                if (timer++ < 7)
+                if (Timer++ < 7)
                 {
-                    rot += player.direction * MathHelper.Pi / 7f;
-                    rot = MathHelper.Min(rot, MathHelper.Pi);
-                    player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.ThreeQuarters, rot + MathHelper.Pi);
-                    player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Quarter, rot + MathHelper.Pi);
+                    Rot += player.direction * MathHelper.Pi / 7f;
+                    Rot = MathHelper.Min(Rot, MathHelper.Pi);
+                    player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.ThreeQuarters, Rot + MathHelper.Pi);
+                    player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Quarter, Rot + MathHelper.Pi);
                 }
                 Projectile.velocity.Y += 0.75f;
                 Projectile.rotation += 0.2f;
@@ -176,7 +152,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (bounceCount++ < 2 && oldVelocity.Y > 0 && Math.Abs(Projectile.velocity.Y - oldVelocity.Y) > float.Epsilon) // if hitting ground, bounce, up to twice
+            if (BounceCount++ < 2 && oldVelocity.Y > 0 && Math.Abs(Projectile.velocity.Y - oldVelocity.Y) > float.Epsilon) // if hitting ground, bounce, up to twice
             {
                 Collision.HitTiles(Projectile.position, Projectile.velocity, Projectile.width, Projectile.height);
                 SoundEngine.PlaySound(SoundID.Dig, Projectile.position);

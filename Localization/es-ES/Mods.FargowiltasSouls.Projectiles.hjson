@@ -121,7 +121,7 @@
 // TrojanAcorn.DisplayName: Acorn
 // TrojanHook.DisplayName: Squirrel Hook
 // TrojanSnowball.DisplayName: Snowball
-// TrojanSquirrelProj.DisplayName: Top Hat Squirrel
+// TrojanSquirrelProj.DisplayName: Squirrel
 // CactusMine.DisplayName: Cactus Mine
 // ChampionBee.DisplayName: Bee
 // ChampionBeetle.DisplayName: Beetle
@@ -956,7 +956,7 @@
 // SlimeBloodsplosion.DisplayName: Slime Explosion
 // ShadowflameSlash.DisplayName: Shadowflame Slash
 // ShadowflameStab.DisplayName: Shadowflame Stab
-// BrambleLeaf.DisplayName: Magical Leaf
+// BrambleSlash.DisplayName: Magic Slash
 // GolemDeathrayBig.DisplayName: Metal Crusher
 // BloodyTeeth.DisplayName: Bloody Teeth
 // RuneWizardStaffHeld.DisplayName: Runeflame Staff
@@ -1025,7 +1025,7 @@
 // LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
 // SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
-// FrigidGraspProjectile.DisplayName: Frigid Grasp Projectile
+// FreezingLungsProjectile.DisplayName: Freezing Lungs Projectile
 // HiveField.DisplayName: Hive Field
 // Cannonball.DisplayName: Cannonball
 // GoldCannonball.DisplayName: Gold Cannonball
@@ -1034,3 +1034,6 @@
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
 // SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
+// AcornHammerProj.DisplayName: Acorn Hammer Proj
+// Razorleaf.DisplayName: Razorleaf
+// GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks

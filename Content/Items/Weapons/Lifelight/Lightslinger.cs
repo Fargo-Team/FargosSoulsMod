@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             type = ShotType;
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 damage *= 6;
 
             int direction = Math.Sign(velocity.X);
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override bool AltFunctionUse(Player player) => player.FargoSouls().LightslingerHitShots >= ReqShots;
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 ShotType = ModContent.ProjectileType<LightslingerBomb>();
                 Item.shootSpeed = 12f;
@@ -92,9 +92,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         {
             FargoSoulsPlayer soulsPlayer = player.FargoSouls();
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Items.Weapons.Lifelight.LightslingerBombCooldown.Asset.Value, Color.Pink,
+                CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Bosses.Lifelight.PixieNukeOld.Asset.Value, Color.Pink,
                     () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 soulsPlayer.LightslingerHitShots = 0;
             else if (soulsPlayer.LightslingerHitShots == ReqShots && player.whoAmI == Main.myPlayer && soulsPlayer.ChargeSoundDelay <= 0)
             {
@@ -113,12 +113,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class LightslingerShot : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixieOld.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-            Main.projFrames[Type] = 4;
+            //Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -129,6 +129,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Projectile.extraUpdates = 1;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 600;
+            Projectile.scale = 1.5f; //aaahH!!
         }
 
         const float RotationSpeed = 0.1f;
@@ -218,10 +219,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = TextureAssets.Projectile[Type].Value;
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
             int num156 = TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = texture.Frame(); //new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
             SpriteEffects effects = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically : SpriteEffects.FlipHorizontally;
@@ -234,22 +235,22 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 Vector2 value4 = Vector2.Lerp(Projectile.oldPos[i], Projectile.position, 0.5f);
                 float num165 = Projectile.oldRot[i];
                 float scale = Projectile.scale - (0.1f * (i - 1));
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
+                Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }
 
     public class LightslingerBomb : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieNuke.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.PixieNukeOld.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            Main.projFrames[Type] = 4;
+            //Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -267,7 +268,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override void AI()
         {
             Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
-            Projectile.rotation = frameX == 0 ? Projectile.velocity.ToRotation() : 0;
+            //Projectile.rotation = frameX == 0 ? Projectile.velocity.ToRotation() : 0;
+            Projectile.rotation += Projectile.velocity.Length() * 0.075f * Math.Sign(Projectile.velocity.X);
             if (Projectile.ai[0] == 0)
             {
                 for (int i = 0; i < 18; i++)
@@ -283,6 +285,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             {
                 float interpolant = 1f - (Projectile.timeLeft / 20f);
                 Projectile.position -= Projectile.velocity * interpolant;
+                Projectile.scale = MathHelper.Lerp(Projectile.scale, 3f, 0.1f);
+                /*
                 if (frameX != 2)
                 {
                     frameX = 2;
@@ -295,6 +299,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     if (++Projectile.frame >= Main.projFrames[Type])
                         Projectile.frame = Main.projFrames[Type] - 1;
                 }
+                */
 
                 Projectile.Opacity = MathHelper.Lerp(Projectile.Opacity, 1f, 0.1f);
             }
@@ -360,7 +365,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Vector2 pos = Projectile.Center;
-            Rectangle rect = new(96 * frameX, 98 * Projectile.frame, 96, 98);
+            Rectangle rect = texture.Frame(); //new(96 * frameX, 98 * Projectile.frame, 96, 98);
             Vector2 origin = rect.Size() / 2f;
 
             SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;

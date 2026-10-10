@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             Projectile.aiStyle = -1;
             Projectile.scale = 0.6f;
             Projectile.tileCollide = false;
-            ProjectileID.Sets.DrawScreenCheckFluff[Type] = 2000;
+            ProjectileID.Sets.DrawScreenCheckFluff[Type] = 3000;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             Projectile.hide = true;
@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             Projectile.position.Y += Projectile.height / 2;
             Projectile.timeLeft = 80;
             Projectile.tileCollide = false;
-            //Projectile.hide = true;
+            Projectile.hide = true;
             Projectile.netUpdate = true;
             return false;
         }

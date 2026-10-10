@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+﻿using FargowiltasSouls.Content.Items.Accessories;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using Microsoft.CodeAnalysis;
 using StructureHelper.API;
 using System;
@@ -345,6 +347,68 @@ namespace FargowiltasSouls.Core.Systems
             GenerateFromCore(new(hubPos.X, hubPos.Y), new(size.X, size.Y));
             return true;
         }
+        public static List<(int, int)> GetChestLoot(int specialItemIndex, bool worldGen = true)
+        {
+            var itemsToAdd = new List<(int type, int stack)>();
+
+            // main item
+            int index = specialItemIndex;
+            index %= 6;
+            // surface chest loot + new loot
+            int specialItem = index switch
+            {
+                0 => ModContent.ItemType<AcornHammer>(),
+                1 => ModContent.ItemType<Sparkthrower>(),
+                2 => ModContent.ItemType<RazorleafStaff>(),
+                3 => ItemID.BlandWhip, // tail whip
+                4 => ModContent.ItemType<LivingWoodLure>(),
+                5 => ModContent.ItemType<WoodlandCharm>(),
+                _ => 0
+            };
+
+            itemsToAdd.Add((specialItem, 1));
+            int pulls = 3;
+            var indices = worldGen ? 
+                Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList() :
+                Enumerable.Range(0, 7).OrderBy(_ => Main.rand.Next()).Take(pulls).ToList();
+            
+            for (int j = 0; j < indices.Count; j++)
+            {
+                switch (indices[j])
+                {
+                    case 0: // random herb
+                        int herb = Main.rand.NextFromCollection([ItemID.HerbBag, ItemID.CanOfWorms]);
+                        itemsToAdd.Add((herb, Main.rand.Next(1, 4)));
+                        break;
+                    case 1: // random potion
+                        int pot = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.ShinePotion, ItemID.NightOwlPotion, ItemID.MiningPotion, ItemID.BuilderPotion]);
+                        itemsToAdd.Add((pot, Main.rand.Next(1, 3)));
+                        break;
+                    case 2: // consumables
+                        int con1 = Main.rand.NextFromCollection([ItemID.Glowstick, ItemID.ThrowingKnife, ItemID.Shuriken, ItemID.WoodenArrow]);
+                        int con2 = Main.rand.NextFromCollection([ItemID.Bomb, ItemID.Grenade, ItemID.RecallPotion]);
+                        itemsToAdd.Add((con1, Main.rand.Next(20, 61)));
+                        itemsToAdd.Add((con2, Main.rand.Next(3, 6)));
+                        break;
+                    case 3: // healing pot
+                        itemsToAdd.Add((ItemID.LesserHealingPotion, Main.rand.Next(3, 6)));
+                        break;
+                    case 4: // misc
+                        int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle, ItemID.Acorn]);
+                        itemsToAdd.Add((misc1, Main.rand.Next(10, 31)));
+                        break;
+                    case 5: // money
+                        itemsToAdd.Add((ItemID.SilverCoin, Main.rand.Next(5, 21)));
+                        break;
+                    case 6: // bars
+                        int bar = Main.rand.NextFromCollection([ItemID.CopperBar, ItemID.TinBar]);
+                        itemsToAdd.Add((bar, Main.rand.Next(3, 11)));
+                        break;
+                }
+            }
+
+            return itemsToAdd;
+        }
         public static void GenerateFromCore(Point topLeft, Point size)
         {
             bool Empty(int i, int j) => !Main.tile[i, j].HasTile && (Main.tile[i, j].WallType == WallID.LivingWood || SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[i, j].WallType));
@@ -419,8 +483,8 @@ namespace FargowiltasSouls.Core.Systems
             var rooms = new List<Rectangle>(Rooms);
             rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
 
-            int chests = 8;
-            int specialItems = 4;
+            int chests = 12;
+            int specialItems = 6;
             var specialIndices = Enumerable.Range(0, chests + 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
             for (int j = 0; j < specialIndices.Count; j++)
             {
@@ -442,64 +506,7 @@ namespace FargowiltasSouls.Core.Systems
                     {
                         var chest = Main.chest[c];
 
-                        var itemsToAdd = new List<(int type, int stack)>();
-
-                        // main item
-                        int index = specialIndices[curChest];
-                        // surface chest loot + new loot
-                        int specialItem = index switch
-                        {
-                            0 => ItemID.Spear,
-                            1 => ItemID.Blowpipe,
-                            2 => ItemID.WandofSparking,
-                            3 => ItemID.Aglet,
-                            // acorn mallet
-                            // sparkthrower
-                            // ??
-                            // tail whip
-                            // woodland charm
-                            // livingwood lure
-                            _ => 0
-                        };
-
-                        itemsToAdd.Add((specialItem, 1));
-                        int pulls = 3;
-                        var indices = Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList();
-
-                        for (int j = 0; j < indices.Count; j++)
-                        {
-                            switch (indices[j])
-                            {
-                                case 0: // random herb
-                                    int herb = Main.rand.NextFromCollection([ItemID.HerbBag, ItemID.CanOfWorms]);
-                                    itemsToAdd.Add((herb, Main.rand.Next(1, 4)));
-                                    break;
-                                case 1: // random potion
-                                    int pot = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.ShinePotion, ItemID.NightOwlPotion, ItemID.MiningPotion, ItemID.BuilderPotion]);
-                                    itemsToAdd.Add((pot, Main.rand.Next(1, 3)));
-                                    break;
-                                case 2: // consumables
-                                    int con1 = Main.rand.NextFromCollection([ItemID.Glowstick, ItemID.ThrowingKnife, ItemID.Shuriken, ItemID.WoodenArrow]);
-                                    int con2 = Main.rand.NextFromCollection([ItemID.Bomb, ItemID.Grenade, ItemID.RecallPotion]);
-                                    itemsToAdd.Add((con1, Main.rand.Next(20, 61)));
-                                    itemsToAdd.Add((con2, Main.rand.Next(3, 6)));
-                                    break;
-                                case 3: // healing pot
-                                    itemsToAdd.Add((ItemID.LesserHealingPotion, Main.rand.Next(3, 6)));
-                                    break;
-                                case 4: // misc
-                                    int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle, ItemID.Acorn]);
-                                    itemsToAdd.Add((misc1, Main.rand.Next(10, 31)));
-                                    break;
-                                case 5: // money
-                                    itemsToAdd.Add((ItemID.SilverCoin, Main.rand.Next(5, 21)));
-                                    break;
-                                case 6: // bars
-                                    int bar = Main.rand.NextFromCollection([ItemID.CopperBar, ItemID.TinBar]);
-                                    itemsToAdd.Add((bar, Main.rand.Next(3, 11)));
-                                    break;
-                            }
-                        }
+                        var itemsToAdd = GetChestLoot(specialIndices[curChest]);
 
                         int chestItemIndex = 0;
                         foreach (var (type, stack) in itemsToAdd)
@@ -507,6 +514,7 @@ namespace FargowiltasSouls.Core.Systems
                             Item item = new();
                             item.SetDefaults(type);
                             item.stack = stack;
+                            item.Prefix(-1);
                             chest.item[chestItemIndex] = item;
                             chestItemIndex++;
                             if (chestItemIndex >= 40)

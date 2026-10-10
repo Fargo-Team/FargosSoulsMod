@@ -112,7 +112,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         ReleaseHungry = 0;
                         HungryCounter = 0;
                         ReleaseState = false;
-                        player.channel = true;
+                        if (!player.WillSwapItemNextUse())
+                            player.channel = true;
                     }
                 }
                 else if (player.channel) //holding

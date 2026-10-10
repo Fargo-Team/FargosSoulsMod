@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 Item.shoot = ModContent.ProjectileType<Retiglaive>();
                 Item.shootSpeed = 15f;

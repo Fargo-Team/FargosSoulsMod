@@ -2,18 +2,17 @@
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using Color = Microsoft.Xna.Framework.Color;
+global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
-global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
- 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -85,8 +84,8 @@ namespace FargowiltasSouls
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
         public static Mod CalamityFables;
-        public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
+        public static Mod RecipeBrowser;
 
         /// <summary>
         /// Toggles unfinished contentpieces.
@@ -134,6 +133,9 @@ namespace FargowiltasSouls
 
         private static bool MoveDeerclopsChecklistEntry = true;
 
+        internal static string? RecipeBrowserQueryItemKey = null;
+        internal static ModPlayer? RecipeBrowserPlayer = null;
+
         internal struct TextureBuffer
         {
             public static readonly Dictionary<int, Asset<Texture2D>> NPC = [];
@@ -160,16 +162,16 @@ namespace FargowiltasSouls
         public override void Load()
         {
             Instance = this;
+            SmallModIcon = icon_small.Asset; //without this, the small icon remains unloaded due to a weird quirk with tmlbuild
             ModLoader.TryGetMod("Fargowiltas", out MutantMod);
             ModLoader.TryGetMod("FargoSeeds", out BOBW);
             ModLoader.TryGetMod("FargowiltasMusic", out MusicMod);
             ModLoader.TryGetMod("FargowiltasCrossmod", out SoulsDLC);
-            //ModLoader.TryGetMod("CalamityMod", out CalamityMod); replaced with Fargowiltas.Fargowiltas.CalamityMod
             ModLoader.TryGetMod("MusicDisplay", out MusicDisplay);
             ModLoader.TryGetMod("Redemption", out RedemptionMod);
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
-            ModLoader.TryGetMod("MagicStorageExtra", out MagicStorageExtra);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
+            ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
 
@@ -200,25 +202,13 @@ namespace FargowiltasSouls
 
             Filters.Scene["CrystalDestructionVortex2"] = new Filter(new ScreenShaderData("FilterCrystalDestructionVortex").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
 
-            //FreezeKey = KeybindLoader.RegisterKeybind(this, "Freeze", "P");
-            //GoldKey = KeybindLoader.RegisterKeybind(this, "Gold", "O");
-            //SmokeBombKey = KeybindLoader.RegisterKeybind(this, "SmokeBomb", "I");
-            //SpecialDashKey = KeybindLoader.RegisterKeybind(this, "SpecialDash", "C");
-            //BombKey = KeybindLoader.RegisterKeybind(this, "Bomb", "Z");
             PrecisionSealKey = KeybindLoader.RegisterKeybind(this, "PrecisionSeal", "LeftShift");
-            //MagicalBulbKey = KeybindLoader.RegisterKeybind(this, "MagicalBulb", "N");
-            //FrigidSpellKey = KeybindLoader.RegisterKeybind(this, "FrigidSpell", "U");
-            //DebuffInstallKey = KeybindLoader.RegisterKeybind(this, "DebuffInstall", "Y");
-            //AmmoCycleKey = KeybindLoader.RegisterKeybind(this, "AmmoCycle", "L");
-
             ActiveSkill1Key = KeybindLoader.RegisterKeybind(this, "ActiveSkill1", "Z");
             ActiveSkill2Key = KeybindLoader.RegisterKeybind(this, "ActiveSkill2", "X");
             ActiveSkill3Key = KeybindLoader.RegisterKeybind(this, "ActiveSkill3", "C");
-            //ActiveSkill4Key = KeybindLoader.RegisterKeybind(this, "ActiveSkill4", "V");
             ActiveSkillMenuKey = KeybindLoader.RegisterKeybind(this, "ActiveSkillMenu", "N");
             SoulToggleKey = KeybindLoader.RegisterKeybind(this, "EffectToggle", ".");
 
-            ToggleLoader.Load();
             FargoUIManager.LoadUI();
             AdvisorCategoryManager.SetupCategories();
 
@@ -232,16 +222,6 @@ namespace FargowiltasSouls
                 Ref<Effect> lcRef = new(Assets.Request<Effect>("Assets/Effects/Armor/LifeChampionShader", AssetRequestMode.ImmediateLoad).Value);
                 Ref<Effect> wcRef = new(Assets.Request<Effect>("Assets/Effects/Armor/WillChampionShader", AssetRequestMode.ImmediateLoad).Value);
                 Ref<Effect> gaiaRef = new(Assets.Request<Effect>("Assets/Effects/Armor/GaiaShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> textRef = new(Assets.Request<Effect>("Assets/Effects/TextShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> invertRef = new(Assets.Request<Effect>("Assets/Effects/Invert", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> finalSparkRef = new(Assets.Request<Effect>("Assets/Effects/FinalSpark", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> mutantDeathrayRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/MutantFinalDeathrayShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> willDeathrayRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/WillDeathrayShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> willBigDeathrayRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/WillBigDeathrayShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> deviBigDeathrayRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/DeviTouhouDeathrayShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> deviRingRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/DeviRingShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> genericDeathrayRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/GenericDeathrayShader", AssetRequestMode.ImmediateLoad).Value);
-                //Ref<Effect> blobTrailRef = new(Assets.Request<Effect>("Assets/Effects/PrimitiveShaders/BlobTrailShader", AssetRequestMode.ImmediateLoad).Value);
 
                 //loading shaders from refs
                 GameShaders.Misc["LCWingShader"] = new MiscShaderData(lcRef, "LCWings");
@@ -261,38 +241,16 @@ namespace FargowiltasSouls
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].UseImage1(Assets.Request<Texture2D>("Assets/Textures/EModeResprites/QueenSlimePalettes/EternityKingSlime"));
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].UseImage2("Images/Extra_" + 179);
 
-                //GameShaders.Misc["PulseUpwards"] = new MiscShaderData(textRef, "PulseUpwards");
-                //GameShaders.Misc["PulseDiagonal"] = new MiscShaderData(textRef, "PulseDiagonal");
-                //GameShaders.Misc["PulseCircle"] = new MiscShaderData(textRef, "PulseCircle");
-                //GameShaders.Misc["FargowiltasSouls:MutantDeathray"] = new MiscShaderData(mutantDeathrayRef, "TrailPass");
-                //GameShaders.Misc["FargowiltasSouls:WillDeathray"] = new MiscShaderData(willDeathrayRef, "TrailPass");
-                //GameShaders.Misc["FargowiltasSouls:WillBigDeathray"] = new MiscShaderData(willBigDeathrayRef, "TrailPass");
-                //GameShaders.Misc["FargowiltasSouls:DeviBigDeathray"] = new MiscShaderData(deviBigDeathrayRef, "TrailPass");
-                //GameShaders.Misc["FargowiltasSouls:DeviRing"] = new MiscShaderData(deviRingRef, "TrailPass");
-                //GameShaders.Misc["FargowiltasSouls:GenericDeathray"] = new MiscShaderData(genericDeathrayRef, "TrailPass");
-                //GameShaders.Misc["FargowiltasSouls:BlobTrail"] = new MiscShaderData(blobTrailRef, "TrailPass");
-
-                //Filters.Scene["FargowiltasSouls:FinalSpark"] = new Filter(new FinalSparkShader(finalSparkRef, "FinalSpark"), EffectPriority.High);
-                //Filters.Scene["FargowiltasSouls:Invert"] = new Filter(new TimeStopShader(invertRef, "Main"), EffectPriority.VeryHigh);
-
                 Filters.Scene["FargowiltasSouls:Solar"] = new Filter(Filters.Scene["MonolithSolar"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Vortex"] = new Filter(Filters.Scene["MonolithVortex"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Nebula"] = new Filter(Filters.Scene["MonolithNebula"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Stardust"] = new Filter(Filters.Scene["MonolithStardust"].GetShader(), EffectPriority.Medium);
-
-                //Filters.Scene["Shockwave"] = new Filter(new ScreenShaderData(shockwaveRef, "Shockwave"), EffectPriority.VeryHigh);
-                //Filters.Scene["Shockwave"].Load();
-
                 #endregion shaders
             }
-
-            //            PatreonMiscMethods.Load(this);
         }
 
         public override void Unload()
         {
-            //NPC.LunarShieldPowerMax = NPC.downedMoonlord ? 50 : 100;
-
             static void RestoreSprites(Dictionary<int, Asset<Texture2D>> buffer, Asset<Texture2D>[] original)
             {
                 foreach (KeyValuePair<int, Asset<Texture2D>> pair in buffer)
@@ -333,22 +291,12 @@ namespace FargowiltasSouls
 
             ToggleLoader.Unload();
 
-            //FreezeKey = null;
-            //GoldKey = null;
-            //SmokeBombKey = null;
-            //SpecialDashKey = null;
-            //BombKey = null;
             SoulToggleKey = null;
             PrecisionSealKey = null;
-            //MagicalBulbKey = null;
-            //FrigidSpellKey = null;
-            //DebuffInstallKey = null;
-            //AmmoCycleKey = null;
 
             ActiveSkill1Key = null;
             ActiveSkill2Key = null;
             ActiveSkill3Key = null;
-            //ActiveSkill4Key = null;
             ActiveSkillMenuKey = null;
 
             DebuffIDs?.Clear();
@@ -365,80 +313,6 @@ namespace FargowiltasSouls
         public static void DropDevianttsGift(Player player)
         {
             Item.NewItem(null, player.Center, ModContent.ItemType<DevianttStarterBag>());
-            /*
-            Item.NewItem(null, player.Center, ItemID.SilverPickaxe);
-            Item.NewItem(null, player.Center, ItemID.SilverAxe);
-            Item.NewItem(null, player.Center, ItemID.SilverHammer);
-
-            Item.NewItem(null, player.Center, ItemID.WaterCandle);
-
-            Item.NewItem(null, player.Center, ItemID.Torch, 200);
-            Item.NewItem(null, player.Center, ItemID.LesserHealingPotion, 15);
-            Item.NewItem(null, player.Center, ItemID.RecallPotion, 15);
-            if (Main.netMode != NetmodeID.SinglePlayer)
-                Item.NewItem(null, player.Center, ItemID.WormholePotion, 15);
-
-            //Item.NewItem(null, player.Center, ModContent.ItemType<DevianttsSundial>());
-            Item.NewItem(null, player.Center, ModContent.ItemType<EternityAdvisor>());
-            Item.NewItem(null, player.Center, ModContent.ItemType<EnchantedTree>());
-
-            void GiveItem(string modName, string itemName, int amount = 1)
-            {
-                if (ModContent.TryFind(modName, itemName, out ModItem modItem))
-                    Item.NewItem(null, player.Center, modItem.Type, amount);
-            }
-
-            GiveItem("Fargowiltas", "AutoHouse", 2);
-            GiveItem("Fargowiltas", "MiniInstaBridge", 2);
-
-            Item.NewItem(null, player.Center, ModContent.ItemType<EurusSock>());
-            Item.NewItem(null, player.Center, ModContent.ItemType<PuffInABottle>());
-            Item.NewItem(null, player.Center, ItemID.BugNet);
-            Item.NewItem(null, player.Center, ItemID.Squirrel);
-
-            if (Main.zenithWorld || Main.remixWorld)
-            {
-                Item.NewItem(null, player.Center, ItemID.ObsidianSkinPotion, 5);
-            }
-
-            bool isTerry = player.name.ToLower().Contains("terry");
-
-            if (isTerry)
-            {
-                GiveItem("Fargowiltas", "HalfInstavator");
-                GiveItem("Fargowiltas", "RegalStatue");
-                Item.NewItem(null, player.Center, ItemID.PlatinumCoin);
-                Item.NewItem(null, player.Center, ItemID.GrapplingHook);
-                Item.NewItem(null, player.Center, ItemID.LifeCrystal, 4);
-                Item.NewItem(null, player.Center, ItemID.ManaCrystal, 2);
-                Item.NewItem(null, player.Center, ModContent.ItemType<SandsofTime>());
-            }
-
-            //only give once per world
-            if (!WorldSavingSystem.ReceivedTerraStorage)
-            {
-                int units = isTerry ? 16 : 4;
-                if (ModLoader.TryGetMod("MagicStorage", out Mod _))
-                {
-                    GiveItem("MagicStorage", "StorageHeart");
-                    GiveItem("MagicStorage", "CraftingAccess");
-                    GiveItem("MagicStorage", "StorageUnit", units);
-
-                    WorldSavingSystem.ReceivedTerraStorage = true;
-                    if (Main.netMode != NetmodeID.SinglePlayer)
-                        NetMessage.SendData(MessageID.WorldData); //sync world in mp
-                }
-                else if (ModLoader.TryGetMod("MagicStorageExtra", out Mod _))
-                {
-                    GiveItem("MagicStorageExtra", "StorageHeart");
-                    GiveItem("MagicStorageExtra", "CraftingAccess");
-                    GiveItem("MagicStorageExtra", "StorageUnit", units);
-
-                    WorldSavingSystem.ReceivedTerraStorage = true;
-                    if (Main.netMode != NetmodeID.SinglePlayer)
-                        NetMessage.SendData(MessageID.WorldData); //sync world in mp
-                }
-            }*/
         }
 
         //bool sheet
@@ -477,6 +351,12 @@ namespace FargowiltasSouls
                     //wikithis.Call(3, this, ModContent.Request<Texture2D>(pathToIcon));
                 }
 
+                if (RecipeBrowser is Mod recipeBrowser)
+                {
+                    RecipeBrowserQueryItemKey = (RecipeBrowser.GetType().GetField("QueryHoveredItemHotKey", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(RecipeBrowser) as ModKeybind)?.FullName;
+                    RecipeBrowser.TryFind("RecipeBrowserPlayer", out RecipeBrowserPlayer);
+                }
+
                 DebuffIDs =
                 [
                     BuffID.Bleeding,
@@ -499,9 +379,6 @@ namespace FargowiltasSouls
                     BuffID.Ichor,
                     BuffID.Venom,
                     BuffID.Blackout,
-                    //BuffID.ChaosState
-                    //BuffID.ManaSickness
-                    //BuffID.Wet,
                     BuffID.Slimed,
                     BuffID.Electrified,
                     BuffID.MoonLeech,
@@ -536,10 +413,8 @@ namespace FargowiltasSouls
                     ModContent.BuffType<JammedBuff>(),
                     ModContent.BuffType<BoneFractureBuff>(),
                     ModContent.BuffType<LightningRodBuff>(),
-                    //ModContent.BuffType<LowGroundBuff>(),
                     ModContent.BuffType<MarkedforDeathBuff>(),
                     ModContent.BuffType<MidasBuff>(),
-                    //ModContent.BuffType<PoweroftheCosmosBuff>(),
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<OceanicSealBuff>(),
                     ModContent.BuffType<OiledBuff>(),
@@ -563,7 +438,6 @@ namespace FargowiltasSouls
                 ];
                 DefenseReducingDebuffs =
                 [
-                    //BuffID.Tipsy,
                     BuffID.Weak,
                     BuffID.BrokenArmor,
                     BuffID.Ichor,
@@ -585,42 +459,6 @@ namespace FargowiltasSouls
                 BossChecklistCompatibility();
 
                 RedemptionSupport.MakeCalls();
-
-                //Mod bossHealthBar = ModLoader.GetMod("FKBossHealthBar");
-                //if (bossHealthBar != null)
-                //{
-                //    //bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<BabyGuardian>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<TimberChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<TimberChampionHead>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<EarthChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<LifeChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<WillChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<ShadowChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<SpiritChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<TerraChampion>());
-                //    bossHealthBar.Call("RegisterHealthBarMini", ModContent.NPCType<NatureChampion>());
-
-                //    bossHealthBar.Call("hbStart");
-                //    bossHealthBar.Call("hbSetColours", new Color(1f, 1f, 1f), new Color(1f, 1f, 0.5f), new Color(1f, 0f, 0f));
-                //    bossHealthBar.Call("hbFinishSingle", ModContent.NPCType<CosmosChampion>());
-
-                //    bossHealthBar.Call("hbStart");
-                //    bossHealthBar.Call("hbSetColours", new Color(1f, 0f, 1f), new Color(1f, 0.2f, 0.6f), new Color(1f, 0f, 0f));
-                //    bossHealthBar.Call("hbFinishSingle", ModContent.NPCType<DeviBoss>());
-
-                //    bossHealthBar.Call("RegisterDD2HealthBar", ModContent.NPCType<AbomBoss>());
-
-                //    bossHealthBar.Call("hbStart");
-                //    bossHealthBar.Call("hbSetColours", new Color(55, 255, 191), new Color(0f, 1f, 0f), new Color(0f, 0.5f, 1f));
-                //    //bossHealthBar.Call("hbSetBossHeadTexture", GetTexture("Content/NPCs/MutantBoss/MutantBoss_Head_Boss"));
-                //    bossHealthBar.Call("hbSetTexture",
-                //        bossHealthBar.GetTexture("UI/MoonLordBarStart"), null,
-                //        bossHealthBar.GetTexture("UI/MoonLordBarEnd"), null);
-                //    bossHealthBar.Call("hbSetTextureExpert",
-                //        bossHealthBar.GetTexture("UI/MoonLordBarStart_Exp"), null,
-                //        bossHealthBar.GetTexture("UI/MoonLordBarEnd_Exp"), null);
-                //    bossHealthBar.Call("hbFinishSingle", ModContent.NPCType<MutantBoss>());
-                //}
 
                 MutantModCalls();
                 BoBWCalls();
@@ -644,7 +482,6 @@ namespace FargowiltasSouls
             fargos.Call("AddSummon", 11.49f, "FargowiltasSouls", "CrystallineEffigy", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight]), Item.buyPrice(0, 45));
             fargos.Call("AddSummon", 18.009f, "FargowiltasSouls", "SigilOfChampions", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion]), Item.buyPrice(5));
             fargos.Call("AddSummon", 18.01f, "FargowiltasSouls", "AbomsCurse", new Func<bool>(() => WorldSavingSystem.DownedAbom), Item.buyPrice(10));
-            //fargos.Call("AddSummon", 18.01f, "FargowiltasSouls", "TruffleWormEX", () => WorldSavingSystem.downedFishronEX, Item.buyPrice(10));
             fargos.Call("AddSummon", 18.02f, "FargowiltasSouls", "MutantsCurse", new Func<bool>(() => WorldSavingSystem.DownedMutant), Item.buyPrice(20));
 
             //stat sheet
@@ -733,7 +570,6 @@ namespace FargowiltasSouls
             RequestPearlwoodStar,
             SyncCultistDamageCounterToServer,
             RequestDeviGift,
-            //SyncEModeNPC,
             SpawnFishronEX,
             SyncFishronEXLife,
             SyncTogglesOnJoin,
@@ -742,7 +578,6 @@ namespace FargowiltasSouls
             SyncActiveSkill,
             SyncCanPlayMaso,
             SyncNanoCoreMode,
-            //SpawnBossTryFromNPC,
             HealNPC,
             SyncSnatcherGrab,
             SyncCursedSpiritGrab,
@@ -766,6 +601,7 @@ namespace FargowiltasSouls
             SyncLeaf,
             SyncInvasionMaxProgress,
             SyncBaseballBatHeavyKnockback,
+            IncrementProjectileNumHit,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -805,24 +641,6 @@ namespace FargowiltasSouls
                             DropDevianttsGift(player);
                         }
                         break;
-
-
-                    //case PacketID.SyncEModeNPC: // New maso sync
-                    //    {
-                    //        int npcToSync = reader.ReadInt32();
-                    //        int npcType = reader.ReadInt32();
-                    //        int bytesLength = reader.ReadInt32();
-                    //        //Logger.Debug($"got {npcToSync} {npcType}, real is {Main.npc[npcToSync].active} {Main.npc[npcToSync].type}");
-                    //        if (Main.npc[npcToSync].active && Main.npc[npcToSync].type == npcType)
-                    //        {
-                    //            Main.npc[npcToSync].GetGlobalNPC<NewEModeGlobalNPC>().NetRecieve(reader);
-                    //        }
-                    //        else if (bytesLength > 0) //in case of desync between client/server, just clear the rest of the message from the buffer
-                    //        {
-                    //            reader.ReadBytes(bytesLength);
-                    //        }
-                    //    }
-                    //    break;
 
                     case PacketID.SpawnFishronEX: //server side spawning fishron EX
                         if (Main.netMode == NetmodeID.Server)
@@ -898,16 +716,6 @@ namespace FargowiltasSouls
                             player.GetModPlayer<NanoPlayer>().NanoCoreMode = reader.ReadInt32();
                         }
                         break;
-
-                    //case PacketID.SpawnBossTryFromNPC:
-                    //    if (Main.netMode == NetmodeID.Server)
-                    //    {
-                    //        int p = reader.ReadInt32();
-                    //        int originalType = reader.ReadInt32();
-                    //        int bossType = reader.ReadInt32();
-                    //        FargoSoulsUtil.SpawnBossTryFromNPC(p, originalType, bossType);
-                    //    }
-                    //    break;
 
                     case PacketID.HealNPC:
                         {
@@ -1129,7 +937,7 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
-                            Vector2 mousePos = reader.ReadVector2();
+                            Vector2 mousePos = reader.ReadPackedVector2();
                             if (Main.netMode == NetmodeID.Server)
                             {
                                 Player player = Main.player[whoAmI];
@@ -1137,7 +945,7 @@ namespace FargowiltasSouls
 
                                 ModPacket packet = Instance.GetPacket();
                                 packet.Write((byte)PacketID.SyncLocalMousePosition);
-                                packet.WriteVector2(mousePos);
+                                packet.WritePackedVector2(mousePos);
                                 packet.Write((byte)whoAmI);
                                 packet.Send(-1, whoAmI);
                             }
@@ -1371,6 +1179,33 @@ namespace FargowiltasSouls
                             }
                         }
                         break;
+                    case PacketID.IncrementProjectileNumHit:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int toClient = reader.ReadByte();
+                                short identity = reader.ReadInt16();
+                                sbyte increment = reader.ReadSByte();
+
+                                ModPacket packet = GetPacket();
+                                packet.Write((byte)PacketID.IncrementProjectileNumHit);
+                                packet.Write(identity);
+                                packet.Write(increment);
+                                packet.Send(toClient);
+                            }
+                            else
+                            {
+                                int identity = reader.ReadInt16();
+                                int increment = reader.ReadSByte();
+
+                                int projIndex = FargoSoulsUtil.GetProjectileByIdentity(Main.myPlayer, identity);
+                                if (projIndex != -1)
+                                {
+                                    Main.projectile[projIndex].numHits += increment;
+                                }
+                            }
+                        }
+                        break;
                     default:
                         break;
                 }
@@ -1407,7 +1242,7 @@ namespace FargowiltasSouls
         public static TitleLinkButton MakeSimpleButton(string textKey, string linkUrl, int horizontalFrameIndex)
         {
             //yummy vanilla code 
-            Asset<Texture2D> val = FargoTexture.UI.TitleLinkButtons.Asset;
+            Asset<Texture2D> val = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/UI/TitleLinkButtons", AssetRequestMode.ImmediateLoad);
             Rectangle value = val.Frame(4, 2, horizontalFrameIndex);
             Rectangle value2 = val.Frame(4, 2, horizontalFrameIndex, 1);
             value.Width--;

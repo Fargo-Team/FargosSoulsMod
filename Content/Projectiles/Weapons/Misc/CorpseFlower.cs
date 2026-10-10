@@ -6,6 +6,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using FargowiltasSouls.Assets.Sounds;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
@@ -147,7 +148,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             else d.scale *= 0.6f;
                             d.velocity += velocity / 3f;
                         }
-                        SoundEngine.PlaySound(SoundID.Item66 with { Pitch = 1.5f, Volume = 0.6f }, Projectile.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.CorpseFlowerCough with { Volume = 0.22f });
                     }
 
                     if (Projectile.frame >= 4)

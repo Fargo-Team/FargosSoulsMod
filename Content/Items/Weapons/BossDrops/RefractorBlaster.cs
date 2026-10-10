@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Player player = Main.player[Projectile.owner];
             player.heldProj = Projectile.whoAmI;
 
-            if (player.HeldItem?.type != ModContent.ItemType<RefractorBlaster>())
+            if (player.HeldItem.type != ModContent.ItemType<RefractorBlaster>())
                 Projectile.Kill();
 
             if (!player.Alive())
@@ -102,10 +102,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRot);
             Projectile.Center = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, armRot).Floor();
 
-            if (player.channel)
+            bool inUse = player.channel && !player.WillSwapItemNextUse();
+            if (inUse)
                 player.SetDummyItemTime(24);
 
-            if (player.channel && player.CheckMana(player.HeldItem))
+            if (inUse && player.CheckMana(player.HeldItem))
             {
                 chargeTimer++;
                 if (!reachedMaxCharge)
@@ -126,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    if (player.channel && Projectile.ai[1] % 4 == 0)
+                    if (inUse && Projectile.ai[1] % 4 == 0)
                     {
                         if (!player.CheckMana(player.HeldItem, pay: true))
                             continue;
@@ -137,7 +138,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
                         Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), position, newVelocity, ModContent.ProjectileType<PrimeLaser>(), Projectile.damage, Projectile.knockBack, player.whoAmI, 0, 1);
                     }
                 }
-                if (player.channel && Projectile.ai[1] % 6 == 0)
+                if (inUse && Projectile.ai[1] % 6 == 0)
                 {
                     SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, Projectile.Center);
                 }
@@ -154,7 +155,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             SpriteEffects effect = player.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             Vector2 offset = new(0);
-            if (player.channel)
+            if (player.channel && !player.WillSwapItemNextUse())
                 offset = new(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
 
             Vector2 position = Projectile.Center - Main.screenPosition;

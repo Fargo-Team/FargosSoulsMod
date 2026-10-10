@@ -43,7 +43,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool DroppedSummon;
         public bool SpawnedArms;
-        public bool HasSaidEndure;
         public bool FirstCycle;
 
         bool Skipped = false;
@@ -193,7 +192,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
             }
 
-            if (Phase == 4 || Main.IsItDay()) // dg phase
+            if (Main.IsItDay()) // dg
             {
                 noArms = true;
             }
@@ -584,39 +583,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float markiplier = GetDR(npc);
             npc.lifeRegen = (int)(npc.lifeRegen * markiplier);
             damage = (int)(damage * markiplier);
-        }
-
-        public override bool CheckDead(NPC npc)
-        {
-            if (npc.ai[1] != 2f && WorldSavingSystem.MasochistModeReal)
-            {
-                SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-
-                npc.life = npc.lifeMax / 176;
-                if (npc.life < 50)
-                    npc.life = 50;
-
-                if (WorldSavingSystem.SwarmActive && npc.life > 333)
-                    npc.life = 333;
-
-                npc.defense = 9999;
-                npc.damage = npc.defDamage * 15;
-
-                npc.ai[1] = 2f;
-                npc.netUpdate = true;
-                NetSync(npc);
-
-                if (!HasSaidEndure)
-                {
-                    HasSaidEndure = true;
-                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.NPCs.EMode.GuardianForm", new Color(175, 75, 255), npc.FullName);
-                }
-
-                Phase = 4;
-                return false;
-            }
-
-            return base.CheckDead(npc);
         }
 
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
@@ -1574,7 +1540,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     vector5.X += num14 * num16 / 2f;
                     vector5.Y += num15 * num16 / 2f;
                 }
-                else if (rCurrentNPC.active)
+                else if (rCurrentNPC.active && !shouldGhost)
                 {
                     vector5.X += num14 * num16 - 16f;
                     vector5.Y += num15 * num16 - 6f;
@@ -1607,7 +1573,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (rotDir.X < 0)
                         spef = SpriteEffects.FlipVertically;
                     Main.spriteBatch.Draw(punchTexture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, rot, rect.Size() / 2f, npc.scale, spef, 1);
-                    return;
+                    //return;
                 }
 
                 spef = npc.ai[0] == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -1616,7 +1582,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.ai[0] == -1)
                     effects = npc.rotation >= 2 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-                Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
+                if (!punch)
+                    Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
             }
             else
             {
@@ -1632,18 +1599,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
         }
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
-            return false;
-        }
-
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            if (npc.dontTakeDamage)
-            {
-                Main.spriteBatch.ResetToDefault();
-            }
-        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) => false;
     }
 }

@@ -1,0 +1,90 @@
+﻿using FargowiltasSouls.Content.UI.Elements;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Armor.Explorer
+{
+    [AutoloadEquip(EquipType.Head)]
+    public class ExplorerHat : SoulsItem
+    {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override string Texture => FargoTexture.Content.Items.Armor.Explorer.ExplorerHat.KEY;
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
+        }
+
+        public override void SetDefaults()
+        {
+            Item.width = 18;
+            Item.height = 18;
+            Item.rare = ItemRarityID.Blue;
+            Item.value = Item.sellPrice(0, 0, 50);
+            Item.defense = 2;
+        }
+        public override void UpdateEquip(Player player)
+        {
+            player.GetArmorPenetration(DamageClass.Generic) += 2;
+        }
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return body.type == ModContent.ItemType<ExplorerVest>() && legs.type == ModContent.ItemType<ExplorerBoots>();
+        }
+
+        public override void UpdateArmorSet(Player player)
+        {
+            player.setBonus = Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Explorer");
+            ExplorerSetBonus(player, Item);
+        }
+
+        public static int threshold => 60 * 5;
+        public static void ExplorerSetBonus(Player player, Item item)
+        {
+            int hurtTimer = player.FargoSouls().TimeSinceHurt;
+            player.GetModPlayer<ExplorerPlayer>().SetBonus = true;
+
+            if (hurtTimer < threshold)
+            {
+                if (player.whoAmI == Main.myPlayer)
+                    CooldownBarManager.Activate("ExplorerTimer", FargoTexture.Content.Items.Armor.Explorer.ExplorerHat.Asset.Value, Color.SandyBrown,
+                    () => (float)Main.LocalPlayer.FargoSouls().TimeSinceHurt / threshold, activeFunction: () => Main.LocalPlayer.GetModPlayer<ExplorerPlayer>().SetBonus, displayAtFull: false);
+            }
+
+            if (hurtTimer >= threshold)
+            {
+                player.pickSpeed -= 0.2f; // 20% pick speed
+
+                float mult = 1.15f; // movespeed
+                player.maxRunSpeed *= mult;
+                player.accRunSpeed *= mult;
+                player.runAcceleration *= mult;
+                player.runSlowdown *= mult;
+
+                player.lifeRegen += 2; // band of regen is +2
+            }
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+            .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 8)
+            .AddIngredient(ItemID.Leather, 3)
+            .AddIngredient(ItemID.AntlionMandible, 2)
+            .AddTile(TileID.Anvils)
+
+            .Register();
+        }
+    }
+    public class ExplorerPlayer : ModPlayer
+    {
+        public bool SetBonus;
+
+
+        public override void ResetEffects()
+        {
+            SetBonus = false;
+        }
+    }
+}

@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSquirrelHead : TrojanSquirrelLimb
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelHead.KEY;
         public bool ReverseHeadAnimation = false;
 
         public int HeadAnimationType;
@@ -182,9 +183,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             SoundEngine.PlaySound(SoundID.Item61, ShootCenter);
 
 
-                            for (int i = 0; i < 50; i++)
+                            for (int i = 0; i < 30; i++)
                             {
-                                Vector2 pos = body.Center + NPC.direction * Vector2.UnitX * dist * i;
+                                Vector2 pos = body.Center + NPC.direction * Vector2.UnitX * dist * i * 1.66f;
                                 if (Math.Abs(pos.X - safe1) < safeSize || Math.Abs(pos.X - safe2) < safeSize)
                                     continue;
                                 ShootSquirrelAt(pos);

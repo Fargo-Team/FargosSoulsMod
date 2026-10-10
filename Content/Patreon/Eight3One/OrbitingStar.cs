@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿using Fargowiltas;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -53,6 +54,11 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
+            if (FargoUtils.AnyBossAlive() && !player.FargoSouls().BossAliveLastFrame)
+            {
+                Projectile.Kill();
+                return;
+            }
             if (player != null && player.Alive() && player.HasEffect<StargazerEffect>())
             {
                 int starCount = 1;

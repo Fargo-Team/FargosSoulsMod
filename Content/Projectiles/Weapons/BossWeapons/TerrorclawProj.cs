@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -189,7 +190,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
 
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
-            if (player.channel)
+            if (player.channel && !player.WillSwapItemNextUse())
                 manualStop = false;
             bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem, -1, false);
             if (cancel || manualStop)
@@ -301,7 +302,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Main.EntitySpriteDraw(texture, pos, new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
             return false;
         }
-
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override void PostDraw(Color lightColor)
         {
             if (Swinging)
@@ -330,9 +331,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     float rot = MathHelper.Lerp(Projectile.rotation, oldRot, (float)j / positions.Length);
                     positions[j] = Projectile.Center + rot.ToRotationVector2() * dist;
                 }
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-                PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
+
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(positions, WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, Vector2.Zero, Shader.Shader, 44);
             }
         }
     }

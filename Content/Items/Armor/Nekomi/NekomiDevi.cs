@@ -12,6 +12,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     {
         public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DevianttSoul.KEY;
 
+        private bool IsVanity => Projectile.ai[2] == 1f;
+
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -45,6 +47,33 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         public override void AI()
         {
             Projectile.scale = 1;
+
+            if (IsVanity)
+            {
+                EquipTexture head = EquipLoader.GetEquipTexture(EquipType.Head, Main.player[Projectile.owner].head);
+                bool nekomiVanity = head != null && head.IsVanitySet(Main.player[Projectile.owner].head, Main.player[Projectile.owner].body, Main.player[Projectile.owner].legs);
+                if (!(Main.player[Projectile.owner].Patreon().Closet && Main.player[Projectile.owner].FargoSouls().EridanusEmpower && nekomiVanity))
+                {
+                    Projectile.Kill();
+                    return;
+                }
+
+                Projectile.timeLeft = 2;
+                Projectile.direction = Projectile.spriteDirection = -Main.player[Projectile.owner].direction;
+                Vector2 targetPos = Main.player[Projectile.owner].Center + new Vector2(150 * Projectile.direction, -50);
+
+                if (Projectile.Distance(targetPos) > 30)
+                    Movement(targetPos, 0.6f);
+
+                if (++Projectile.frameCounter > 4)
+                {
+                    Projectile.frameCounter = 0;
+                    if (++Projectile.frame >= 4)
+                        Projectile.frame = 0;
+                }
+
+                return;
+            }
 
             if (++Projectile.ai[0] == 50) //spawn axe
             {
@@ -148,10 +177,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
 

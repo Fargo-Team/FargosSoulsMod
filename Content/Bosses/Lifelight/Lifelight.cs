@@ -2,6 +2,7 @@ using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
@@ -26,6 +27,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Effects;
@@ -37,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
 
     [AutoloadBossHead]
-    public class Lifelight : ModNPC, IPixelatedPrimitiveRenderer
+    public class Lifelight : ModNPC
     {
         #region Variables
         public override string Texture => FargoTexture.Content.Bosses.Lifelight.Lifelight_Bosses.KEY;
@@ -248,6 +250,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             NPC.noTileCollide = true;
             NPC.HitSound = SoundID.NPCHit4;
             NPC.DeathSound = SoundID.NPCDeath7;
+            NPC.BossBar = ModContent.GetInstance<LifelightBossBar>();
 
 
             NPC.value = Item.buyPrice(0, 15);
@@ -2303,8 +2306,23 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             public float Rotation;
         }
         List<Rune> PostdrawRunes = [];
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (RuneFormation == Formations.Shield)
+            {
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(NPC.oldPos, WidthFunction, ColorFunction, NPC.Size / 2, Shader.Shader, 44);
+            }
             const float ChunkRotationSpeed = MathHelper.TwoPi * (1f / 360);
 
             Vector2 drawCenter = NPC.Center - screenPos;
@@ -2654,15 +2672,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 _ => Color.Lerp(Color.DeepPink, Color.Cyan, timer - 2)
             };
             return Color.Lerp(color, Color.Transparent, completionRatio * FormationLerp) * 0.7f;
-        }
-        public PixelationPrimitiveLayer LayerToRenderTo => PixelationPrimitiveLayer.BeforeNPCs;
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (RuneFormation != Formations.Shield)
-                return;
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoSoulsUtil.SetTexture1(FargoTexture.Trails.FadedStreak.Asset.Value);
-            PrimitiveRenderer.RenderTrail(NPC.oldPos, new(WidthFunction, ColorFunction, _ => NPC.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
 
         public override void FindFrame(int frameHeight)

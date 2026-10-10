@@ -64,6 +64,8 @@ namespace FargowiltasSouls
         /// 17.0 = Lunatic Cultist<br />
         /// 18.0 = Moon Lord
         /// </summary>
+        /// 
+        static float highAsFuck = 100000000; // one million
         public Dictionary<string, float> BossChecklistValues = new()
         {
             // pre hm
@@ -87,7 +89,7 @@ namespace FargowiltasSouls
             // endgame
             {"CosmosChampion", 21.2f},
             {"AbomBoss", 22.6f},
-            {"MutantBoss", 25.8f}
+            {"MutantBoss", highAsFuck}
         };
         private void BossChecklistCompatibility()
         {
@@ -222,7 +224,7 @@ namespace FargowiltasSouls
                         ModContent.ItemType<SpawnSack>(),
                         ModContent.ItemType<BrokenSpearhead>()
                     ],
-                    [ModContent.ItemType<AbominationnVoodooDoll>()],
+                    [ModContent.ItemType<MutantsCurse>()],
                     true
                 );
 
@@ -339,7 +341,7 @@ namespace FargowiltasSouls
                     ],
                     [ModContent.ItemType<SquirrelCoatofArms>()],
                     false,
-                    "Content/Bosses/TrojanSquirrel/TrojanSquirrel_Still"
+                    "Assets/Textures/Content/Bosses/TrojanSquirrel/TrojanSquirrel_Still"
                 );
                 Add("Boss",
                     "Lifelight",
@@ -374,7 +376,8 @@ namespace FargowiltasSouls
                         ModContent.ItemType<DecrepitAirstrikeRemote>(),
                     ],
                     [ModContent.ItemType<MechLure>()],
-                    false
+                    false,
+                    "Assets/Textures/Content/Bosses/BanishedBaron/BanishedBaron_Still"
                 );
 
                 Add("Boss",
@@ -385,8 +388,8 @@ namespace FargowiltasSouls
                 () => true,
                 [],
                 [ModContent.ItemType<CursedArtifact>()],
-                false
-                //"Content/NPCs/Challengers/CursedCoffin"
+                false,
+                "Assets/Textures/Content/Bosses/CursedCoffin/CursedCoffinInactive"
                 );
 
 
@@ -399,7 +402,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedEscarghost,
                     () => true,
                     [
-                        ModContent.ItemType<FrigidGrasp>(),
+                        ModContent.ItemType<FreezingLungs>(),
                         ModContent.ItemType<OmmatophoreStaff>(),
                     ],
                     [ModContent.ItemType<WeatherBalloon>()],

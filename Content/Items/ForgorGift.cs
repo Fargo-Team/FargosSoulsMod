@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items
 
         public override bool? UseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 FargoSoulsPlayer modPlayer = player.FargoSouls();
                 modPlayer.MutantsPactSlot = false;

@@ -1,8 +1,4 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
 using System.IO;
@@ -12,7 +8,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
@@ -50,20 +45,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void AI()
         {
-            Player player = Main.player[Projectile.owner];
-
-            Projectile hive = Main.projectile[FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, MathHelper.Clamp(HiveLocation, 0, Main.maxProjectiles - 1), ModContent.ProjectileType<HiveSentry>())];
+            Projectile hive = Main.projectile[FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, HiveLocation, ModContent.ProjectileType<HiveSentry>())];
             if (!hive.active)
+            {
+                hive.Kill();
                 Projectile.Kill();
+            }
 
             Projectile.Animate(2);
             float distance = Vector2.Distance(Main.player[Projectile.owner].Center, Projectile.Center);
             if (distance > 4000)
             {
+                hive.Kill();
                 Projectile.Kill();
             }
         }
-
         public override void OnSpawn(IEntitySource source)
         {
             Vector2 offset = new Vector2(-4, 55);

@@ -1,16 +1,15 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Patreon.Duck
 {
     public class ScientificRailgun : PatreonModItem
     {
+        public Item? Ammo = null;
         public override void SetDefaults()
         {
             Item.damage = 880;
@@ -69,15 +68,19 @@ namespace FargowiltasSouls.Content.Patreon.Duck
             int damage = ammoToUse == null ? 0 : ammoToUse.damage; //tries to find the highest damage because foreach reads from right to left??
             bool hasChosen = false;
 
-            if (weapon.type != this.Type || ammoToUse != null)
+            if (weapon.type != Type || ammoToUse != null)
+            {
                 return orig(self, weapon);
+            }
             else
             {
+                ScientificRailgun railgun = (weapon.ModItem as ScientificRailgun)!;
+                railgun.Ammo = null;
                 foreach (Item ammo in self.bank.item)
                 {
                     if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
                     {
-                        ammoToUse = ammo;
+                        railgun.Ammo = ammo;
                         damage = ammo.damage;
                         hasChosen = true;
                     }
@@ -89,7 +92,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
                     {
                         if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
                         {
-                            ammoToUse = ammo;
+                            railgun.Ammo = ammo;
                             damage = ammo.damage;
                             hasChosen = true;
                         }
@@ -102,7 +105,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
                     {
                         if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
                         {
-                            ammoToUse = ammo;
+                            railgun.Ammo = ammo;
                             damage = ammo.damage;
                             hasChosen = true;
                         }
@@ -115,14 +118,14 @@ namespace FargowiltasSouls.Content.Patreon.Duck
                     {
                         if (ammo.stack > 0 && ItemLoader.CanChooseAmmo(weapon, ammo, self) && ammo.damage > damage)
                         {
-                            ammoToUse = ammo;
+                            railgun.Ammo = ammo;
                             damage = ammo.damage;
                             hasChosen = true;
                         }
                     }
                 }
 
-                return ammoToUse;
+                return railgun.Ammo!;
             }
         }
     }

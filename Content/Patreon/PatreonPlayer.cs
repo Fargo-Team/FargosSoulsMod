@@ -22,6 +22,8 @@ namespace FargowiltasSouls.Content.Patreon
 {
     public class PatreonPlayer : ModPlayer
     {
+        public bool nameMessage;
+
         #region Name Effects
         public bool Gittle;
         public bool Sasha;
@@ -41,6 +43,9 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Lumina;
         public bool xolr;
         public bool Caradon;
+        public bool threedeadgod;
+        public bool giftguy;
+        public bool quax;
 
         public int LuminaPotionStacks;
         #endregion
@@ -125,6 +130,9 @@ namespace FargowiltasSouls.Content.Patreon
             Lumina = false;
             xolr = false;
             Caradon = false;
+            threedeadgod = false;
+            giftguy = false;
+            quax = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -132,11 +140,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon)
-            {
-                string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
-                Main.NewText($"{text}, {Player.name}!");
-            }
+            nameMessage = true;
         }
 
         public override void PostUpdateMiscEffects()
@@ -256,7 +260,7 @@ namespace FargowiltasSouls.Content.Patreon
                     Caradon = true;
 
                     Player.GetDamage(DamageClass.Generic) += 0.15f;
-                    Player.GetCritChance(DamageClass.Generic) += 0.15f;
+                    Player.GetCritChance(DamageClass.Generic) += 15;
                     Player.endurance += 0.15f;
                     Player.GetArmorPenetration(DamageClass.Generic) += 10f;
                     Player.fishingSkill += 20;
@@ -268,7 +272,59 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.pStone = true;
                     Player.shinyStone = true;
                     Player.ammoCost80 = true;
+                    if (NPC.downedSlimeKing || NPC.downedBoss1)
+                    {
+                        Player.accDivingHelm = true;
+                        Player.accFlipper = true;
+                    }
+                    if (Main.hardMode)
+                    {
+                        Player.accRunSpeed = Math.Max(Player.accRunSpeed, 6.75f);
+                        Player.rocketBoots = Player.vanityRocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
+                        Player.moveSpeed += 0.08f;
+                        Player.iceSkate = true;
+                        Player.waterWalk = true;
+                        Player.fireWalk = true;
+                        Player.lavaMax += 420;
+                        Player.lavaRose = true;
+                    }
+                    if (NPC.downedPlantBoss)
+                    {
+                        Player.discountEquipped = true;
+                        Player.hasLuckyCoin = true;
+                        Player.goldRing = true;
+                    }
                     break;
+                case "3deadgod":
+                    threedeadgod = true;
+
+                    Player.GetDamage(DamageClass.Generic) -= 0.2f;
+                    Player.GetCritChance(DamageClass.Generic) -= 20;
+                    Player.statDefense -= 15;
+                    Player.endurance -= 0.1f;
+                    Player.manaCost += 0.2f;
+                    Player.GetAttackSpeed(DamageClass.Melee) -= 0.15f;
+                    break;
+                case "giftguy":
+                    giftguy = true;
+                    break;
+                case "quax":
+                    quax = true;
+                    Player.maxMinions += 1;
+                    Player.AddBuff(BuffID.Featherfall, 2);
+                    Lighting.AddLight(Player.Center, 1f, 0.4f, 0);
+                    break;
+            }
+
+            if (nameMessage)
+            {
+                nameMessage = false;
+                if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah ||
+                    Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod || giftguy || quax)
+                {
+                    string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
+                    Main.NewText($"{text}, {Player.name}!");
+                }
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -324,6 +380,30 @@ namespace FargowiltasSouls.Content.Patreon
                     int index = Main.rand.Next(FargowiltasSouls.DebuffIDs.Count);
                     Player.AddBuff(FargowiltasSouls.DebuffIDs[index], 600);
                 }
+            }
+        }
+
+        public override void ModifyNursePrice(NPC nurse, int health, bool removeDebuffs, ref int price)
+        {
+            // Remove Nurse's vanilla price scaling
+            if (LizzyDragon)
+            {
+                int vanillaPriceMult = 1;
+                if (NPC.downedGolemBoss)
+                    vanillaPriceMult = 200;
+                else if (NPC.downedPlantBoss)
+                    vanillaPriceMult = 150;
+                else if (NPC.downedMechBossAny)
+                    vanillaPriceMult = 100;
+                else if (Main.hardMode)
+                    vanillaPriceMult = 60;
+                else if (NPC.downedBoss3 || NPC.downedQueenBee)
+                    vanillaPriceMult = 25;
+                else if (NPC.downedBoss2)
+                    vanillaPriceMult = 10;
+                else if (NPC.downedBoss1)
+                    vanillaPriceMult = 3;
+                price /= vanillaPriceMult;
             }
         }
 

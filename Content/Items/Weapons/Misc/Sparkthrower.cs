@@ -52,15 +52,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             return false;
         }
-
-        public override void AddRecipes()
-        {
-            Recipe.Create(Type)
-                .AddIngredient<GizmoParts>(2)
-                .AddIngredient<Planks>(15)
-                .AddTile(TileID.Anvils)
-                .Register();           
-        }
     }
 
     public class SparkthrowerHoldout : ModProjectile
@@ -102,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             float armRot = Projectile.rotation - (Projectile.direction == -1 ? -MathHelper.PiOver2 : MathHelper.PiOver2);
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRot);
 
-            if (player.channel)
+            if (player.channel && !player.WillSwapItemNextUse())
             {
                 Projectile.localAI[0] = 0;
                 player.SetDummyItemTime(8);
@@ -180,7 +171,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
     public class SparkthrowerEmber : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanEmber";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanEmber.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

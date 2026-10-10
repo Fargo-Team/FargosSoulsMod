@@ -170,6 +170,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MouseSyncTimer;
 
         public bool SummonCrits;
+        public float FlatSummonCrit;
 
         public DamageClass StrongestClass = DamageClass.Generic;
         // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
@@ -396,6 +397,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
+            FlatSummonCrit = 0;
             MiningImmunity = false;
 
             //souls
@@ -490,6 +492,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!Player.dead)
                 PrecisionSeal = false;
             GelicWingsItem = null;
+
+            //other
+            LivingWoodLure = false;
 
             Ambrosia = false;
             SpecialDash = false;
@@ -1574,7 +1579,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 ModPacket packet = FargowiltasSouls.Instance.GetPacket();
                 packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                packet.WriteVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
+                packet.WritePackedVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
                 Main.player[fromWho].FargoSouls().MouseSyncTimer = 0;
                 packet.Send();
             }

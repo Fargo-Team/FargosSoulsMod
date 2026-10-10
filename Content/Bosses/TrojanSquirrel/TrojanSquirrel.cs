@@ -5,7 +5,6 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;
@@ -198,13 +197,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
     [AutoloadBossHead]
     public class TrojanSquirrel : TrojanSquirrelPart
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Bosses.KEY;
         public Vector2 bodyOffset { get; private set; }
         public static float BaseWalkSpeed => 4f;
         string TownNPCName;
         bool hasplayedbreaksound;
-
-        public static Asset<Texture2D> ArmTexture;
-        public static Asset<Texture2D> LegTexture;
         public const int LegFrameMax = 7;
         public int LegFrameType;
         public int LegFrameX, LegFrameY;
@@ -228,11 +225,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 PortraitPositionYOverride = 16 * 3
             });
 
-            if (!Main.dedServ)
-            {
-                ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-                LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            }
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -369,7 +361,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         float speed = Main.rand.NextFloat(4, 24);
                         Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                         Vector2 pos = NPC.Bottom - Vector2.UnitY * 10;
-                        Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.98f);
+                        Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 90, 0.75f, 0.98f);
                         p.Spawn();
                     }
                     Jumping = false;
@@ -482,17 +474,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 LegFrameType = (int)LegAnimationType.Preparing;
 
-                for (int i = 0; i < 80; i++)
+                for (int i = 0; i < 60; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Smoke, NPC.velocity.X, NPC.velocity.Y, 50, default, 4f);
-                    Main.dust[d].velocity.Y -= 1.5f;
-                    Main.dust[d].velocity *= 1.5f;
-                    Main.dust[d].noGravity = true;
+                    Rectangle area = NPC.Hitbox;
+                    area.Inflate(30, 30);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(area);
+                    Particle p = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
+                    p.Spawn();
                 }
-
-                FargoSoulsUtil.GrossVanillaDodgeDust(NPC);
-
-                //SoundEngine.PlaySound(SoundID.Roar, Main.player[NPC.target].Center);
             }
 
             Player player = Main.player[NPC.target];
@@ -642,7 +631,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         
                             Vector2 pos = NPC.Bottom - Vector2.UnitY * 15;
                         
-                            Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
+                            Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 60, 0.3f, 1f);
                             p.Spawn();
                         }
                         
@@ -836,7 +825,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 float speed = Main.rand.NextFloat(1, 2);
                                 Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                                 Vector2 pos = NPC.Bottom - Vector2.UnitY * 10 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * NPC.width * 0.7f;
-                                Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 160, 0.65f, 0.98f);
+                                Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 160, 0.65f, 0.98f);
                                 p.Spawn();
                             }
 
@@ -899,7 +888,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 if (Main.rand.NextBool(6))
                 {
-                    Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height)), NPC.velocity * 0.9f - Vector2.UnitY * 6, Color.Gray, 50, 0.3f, 1f);
+                    Vector2 smokepos = Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height));
+                    Lighting l;
+                    Particle p = new SmokeCloudParticle(smokepos, NPC.velocity * 0.9f - Vector2.UnitY * 6, Lighting.GetColor(smokepos.ToTileCoordinates(), Color.Gray), 50, 0.3f, 1f);
                     p.Spawn();
                 }
             }
@@ -929,14 +920,17 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (WorldSavingSystem.EternityMode)
             {
-
                 bool wasImmune = NPC.dontTakeDamage;
                 NPC.dontTakeDamage = NPC.life < NPC.lifeMax / 2 && (head != null || arms != null);
 
                 if (wasImmune != NPC.dontTakeDamage)
                 {
-                    for (int i = 0; i < 6; i++)
-                        ExplodeDust(NPC.position + new Vector2(Main.rand.Next(NPC.width), Main.rand.Next(NPC.height)));
+                    for (int i = 0; i < 20; i++)
+                    {
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
+                        Particle p = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
+                        p.Spawn();
+                    }
                 }
             }
             else
@@ -992,54 +986,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (Main.rand.NextBool(smokeAmount) && head == null)
             {
-                
-                Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 1f);
+                Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Gray), 50, 0.5f, 1f);
                 p.Spawn();
-                p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Black, 50, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
+                p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Black), 50, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
                 p.Spawn();
             }
 
             if (Main.rand.NextBool(3) && arms == null && head != null)
             {
-                Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Color.Gray * 3f, 50, 0.25f, 1f);
+                Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Gray * 3f), 50, 0.25f, 1f);
                 p.Spawn();
-                p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Color.Black, 25, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
+                p = new SmokeParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Black), 25, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
                 p.Spawn();
-            }
-        }
-
-        private void ExplodeDust(Vector2 center)
-        {
-
-
-            const int width = 32;
-            const int height = 32;
-
-            Vector2 pos = center - new Vector2(width, height) / 2f;
-
-            for (int i = 0; i < 20; i++)
-            {
-                int dust = Dust.NewDust(pos, width, height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 15; i++)
-            {
-                int dust = Dust.NewDust(pos, width, height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-
-                dust = Dust.NewDust(pos, width, height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
-            }
-
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 3; j++)
-            {
-                int gore = Gore.NewGore(NPC.GetSource_FromThis(), center, default, Main.rand.Next(61, 64));
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
             }
         }
 
@@ -1281,6 +1239,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             }
 
             Texture2D BodyTexture = TextureAssets.Npc[NPC.type].Value;
+            Asset<Texture2D> armTexture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelArms.Asset;
+            Asset<Texture2D> legTexture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelLegs.Asset;
             Rectangle rectangle = new(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 2, NPC.frame.Height);
             Vector2 origin = rectangle.Size() / 2f;
             //Legs
@@ -1323,14 +1283,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 };
                 Rectangle armsFrame = trojanArms.GetFrame(animationType, arms.frame.Height);
                 Rectangle ArmRectangle = new(armsFrame.X, armsFrame.Y, armsFrame.Width / 3, armsFrame.Height);
-                Main.EntitySpriteDraw(ArmTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, ArmRectangle, color, NPC.rotation, origin, NPC.scale * 0.9f, effects, 0);
+                Main.EntitySpriteDraw(armTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, ArmRectangle, color, NPC.rotation, origin, NPC.scale * 0.9f, effects, 0);
             }
 
-            Main.EntitySpriteDraw(LegTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), LegFrameType == (int)LegAnimationType.Walking ? LegRectangleAlt : LegRectangle, color, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(legTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), LegFrameType == (int)LegAnimationType.Walking ? LegRectangleAlt : LegRectangle, color, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
 
             Main.EntitySpriteDraw(BodyTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -25f, NPC.gfxOffY - 43 * NPC.scale) + bodyOffset, rectangle, color, NPC.rotation, origin, NPC.scale, effects, 0);
 
-            Main.EntitySpriteDraw(LegTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), LegRectangle, color, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(legTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), LegRectangle, color, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
 
             return false;
         }
@@ -1392,7 +1352,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             ));
             rule.OnSuccess(ItemDropRule.Common(ItemID.SquirrelHook, 3));
             rule.OnSuccess(ItemDropRule.Common(ItemID.Acorn, 1, 15, 25));
-            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<WoodlandCharm>()));
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<LumberJaxe>(), 10));
 
             npcLoot.Add(rule);
@@ -1409,8 +1368,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public static void LoadHeadIcon()
         {
-            string BodyPath = "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrel_Body_Boss";
-            string HeadPath = "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrel_Head_Boss";
+            string BodyPath = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Body_Boss.KEY;
+            string HeadPath = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrel_Head_Boss.KEY;
             FargowiltasSouls.Instance.AddBossHeadTexture(BodyPath);
             bodyIconIndex = ModContent.GetModBossHeadSlot(BodyPath);
             HeadIconIndex = ModContent.GetModBossHeadSlot(HeadPath);

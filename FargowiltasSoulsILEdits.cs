@@ -2,10 +2,9 @@ using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
+using FargowiltasSouls.Content.Patreon.Duck;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
-using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using System;
 using System.Linq;
@@ -14,6 +13,7 @@ using Terraria.GameContent.Generation;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.UI;
 using static FargowiltasSouls.ILEditUtils_Souls;
 namespace FargowiltasSouls
 {
@@ -165,6 +165,16 @@ namespace FargowiltasSouls
                 FargowiltasSouls.Instance.Logger.Info("Successfully clamped minimum Living Tree structure amount to 1");
             }
             return treeCount;
+        }
+        public static int TweakAmmoCounterDisplay(Item item, int ammo)
+        {
+            if (item.useAmmo > 0 && item.ModItem is ScientificRailgun railgun)
+            {
+                if (railgun.Ammo == null)
+                    return ammo;
+                ammo += railgun.Ammo.stack;
+            }
+            return ammo;
         }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
@@ -332,6 +342,25 @@ namespace FargowiltasSouls
             cursor.Remove();
         }
     }
+    internal sealed class Kill_Plantera_Seed_Homing_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.AI_001 += KillPlanteraSeedHoming;
+        public static void KillPlanteraSeedHoming(ILContext il)
+        {
+            // Remove Plantera's seed slight homing in Eternity Mode.
+            var cursor = new ILCursor(il);
+            // Thankfully this is the only instance of checking Main.expertMode in the entire method.
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchCall<Main>("get_expertMode")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Plantera seed homing IL edit failed.");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), il);
+                return;
+            }
+            // Emit a delegate checking for Eternity Mode being disabled, then AND with the previous Expert Mode value.
+            cursor.EmitDelegate<Func<bool>>(() => !WorldSavingSystem.EternityMode);
+            cursor.Emit(OpCodes.And);
+        }
+    }
     internal sealed class Projectile_AI_026_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.AI_026 += Projectile_AI_026_IL;
@@ -341,7 +370,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(207))) // ownerMinionAttackTargetNPC2
             {
                 FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(207)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldarg_0);
@@ -351,7 +379,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStloc(227)))
             {
                 FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(227)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldloc_S, (byte)227);
@@ -361,7 +388,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoPrev(MoveType.Before, i => i.MatchLdcR4(0f)))
             {
                 FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(0f)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             if (!cursor.TryGotoPrev(MoveType.After, i => i.MatchLdcR4(50f)))
@@ -406,7 +432,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStfld<Projectile>("shouldFallThrough")))
             {
                 FargowiltasSouls.Instance.Logger.Warn("AI 067 ILEdit failed MatchStfld<Projectile>(\"shouldFallThrough\")");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldarg_0);
@@ -423,13 +448,11 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchLdfld<Player>("yoyoString"))) // This runs directly under AI_099_1(), therefore the first yoyo string argument is conveniently the last relevant range mod
             {
                 FargowiltasSouls.Instance.Logger.Warn("Yoyo range modification 1 failure on MatchLdfld<Player>('yoyoString')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdarg0())) // Use this for your own benefit in the next delegate and compensate for it later
             {
                 FargowiltasSouls.Instance.Logger.Warn("Yoyo range modification 1 failure on MatchLdarg0()");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.EmitDelegate(GetYoyoRangeMultFromProjectile); // Calc yoyo range mult to be used
@@ -449,19 +472,16 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("yoyoString"))) // Go all the way down to the yoyo string section
             {
                 FargowiltasSouls.Instance.Logger.Warn("Yoyo range modification 2 failure on MatchLdfld<Player>('yoyoString')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStloc(5))) // Skip to the end of yoyo string buff
             {
                 FargowiltasSouls.Instance.Logger.Warn("Yoyo range modification 2 failure on MatchStloc(5)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdloc(5))) // Use the readily existing yoyo range num from next instruction for your own benefit
             {
                 FargowiltasSouls.Instance.Logger.Warn("Yoyo range modification 2 failure on MatchLdloc(5)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldarg_0); // Get the projectile instance to be used on the delegate
@@ -481,7 +501,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(29))) // move just before the instruction which sets final projectile velocity
             {
                 FargowiltasSouls.Instance.Logger.Warn("Flameburst Sentry AI edit failure on finding stloc.s(29)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.EmitLdloc2(); // Get the starting position for the projectile
@@ -498,7 +517,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStfld<Player>("nebulaCD")))
             {
                 FargowiltasSouls.Instance.Logger.Warn("Nebula armor CD nerf failure on MatchStfld<Player>('nebulaCD')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldarg_0);
@@ -506,7 +524,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Projectile>("arrow"))) // Go directly after the Projectile.arrow check
             {
                 FargowiltasSouls.Instance.Logger.Warn("Phantasm Arrow Rain fix failure on MatchLdfld<Projectile>('arrow')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldarg_0); // Get Projectile instance
@@ -523,7 +540,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc3())) // ownerMinionAttackTargetNPC
             {
                 FargowiltasSouls.Instance.Logger.Warn("Minion_FindTargetInRange ILEdit failure on MatchStloc3()");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
             cursor.Emit(OpCodes.Ldarg_0);
@@ -616,7 +632,6 @@ namespace FargowiltasSouls
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcI4(0))) // Important to fool the previous label
             {
                 FargowiltasSouls.Instance.Logger.Warn("Living Tree structure pity ILEdit failure on MatchLdcI4(0)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
 
@@ -625,6 +640,24 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Stloc_2);
 
             cursor.Emit(OpCodes.Ldc_I4_0); // Important to fool the previous label
+        }
+    }
+    internal sealed class UI_ItemSlot_Draw_ItemArray_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_ItemSlot.Draw_SpriteBatch_ItemArray_int_int_Vector2_Color += UI_ItemSlot_Draw_ItemArray_IL;
+        public static void UI_ItemSlot_Draw_ItemArray_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchLdfld<Item>("fishingPole")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("UI_ItemSlot_Draw_ItemArray ILEdit failure on MatchLdfld<Item>(\"fishingPole\")");
+                return;
+            }
+            cursor.Emit(OpCodes.Ldloc, 31);
+            cursor.EmitDelegate(TweakAmmoCounterDisplay);
+            cursor.Emit(OpCodes.Stloc, 31);
+            cursor.Emit(OpCodes.Ldloc_1); // Resupply the item variable
         }
     }
 }

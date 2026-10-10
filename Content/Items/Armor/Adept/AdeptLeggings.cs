@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
             Item.height = 18;
             Item.rare = ItemRarityID.Orange;
             Item.value = Item.sellPrice(0, 0, 80);
-            Item.defense = 6;
+            Item.defense = 5;
         }
 
         public override void UpdateEquip(Player player)

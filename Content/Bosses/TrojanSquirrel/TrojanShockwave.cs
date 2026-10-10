@@ -6,7 +6,7 @@ using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Escarghost
+namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanShockwave : ModProjectile
     {
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         public override void SetDefaults()
         {
             Projectile.width = 100;
-            Projectile.height = 64;
+            Projectile.height = 100;
             Projectile.friendly = false;
             Projectile.hostile = true;
             Projectile.ignoreWater = false;
@@ -25,19 +25,17 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
         public override void OnKill(int timeLeft)
         {
+            Rectangle area = Projectile.Hitbox;
+            area.Inflate(0, -32);
             for (int i = 0; i < 45; i++)
             {
-                Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                new SmokeCloudParticle(pos, vel, Main.rand.NextBool(3) ? Color.PaleGoldenrod : Color.OrangeRed, 60, 0.3f, 1f).Spawn();
-
-                
+                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(area), vel, Main.rand.NextBool(3) ? Color.PaleGoldenrod : Color.OrangeRed, 60, 0.3f, 1f).Spawn();
             }
             for (int i = 0; i < 22; i++)
             {
-                Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                new SmokeParticle(pos, vel, Color.Black, 40, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true).Spawn();
+                new SmokeParticle(Main.rand.NextVector2FromRectangle(area), vel, Color.Black, 40, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true).Spawn();
             }
 
             if (Projectile.ai[0] == 0)

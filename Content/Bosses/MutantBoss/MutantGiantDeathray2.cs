@@ -213,16 +213,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 const float cap = 100000.0f;
                 float modifier = (float)Math.Min(Math.Pow(tempHits, 2), cap);
-                if (modifier < 0)
-                {
-                    hits--;
-                    modifier = 100000.0f;
-                }
                 return modifier;
             }
             else
             {
-                return hits / 90f;
+                return 0.01f;
             }
         }
 

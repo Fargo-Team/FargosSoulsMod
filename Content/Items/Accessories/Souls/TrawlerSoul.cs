@@ -111,7 +111,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.autoJump = true;
             player.jumpSpeedBoost += 1.6f;
             player.extraFall += 10;
-            player.spikedBoots += 2;
+            if (player.AddEffect<SupersonicClimbing>(item))
+                player.spikedBoots = 2;
         }
 
         public override void AddRecipes()

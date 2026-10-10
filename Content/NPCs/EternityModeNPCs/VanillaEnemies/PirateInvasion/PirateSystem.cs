@@ -7,6 +7,7 @@ using System;
 using System.Reflection;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -30,7 +31,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                     
                 }
                 Main.invasionProgressMax = maxInvasionProgress;
-                if (NPC.FindFirstNPC(NPCID.PirateShip) is int ship && ship == -1 && (float)Main.invasionProgress / Main.invasionProgressMax < 0.8f)
+                bool journeyModeStopsSpawn = true;
+                foreach (Player player in Main.ActivePlayers)
+                {
+                    if (!CreativePowerManager.Instance.GetPower<CreativePowers.SpawnRateSliderPerPlayerPower>().GetShouldDisableSpawnsFor(player.whoAmI))
+                    {
+                        journeyModeStopsSpawn = false;
+                        break;
+                    }
+                }
+                if (NPC.FindFirstNPC(NPCID.PirateShip) is int ship && ship == -1 && (float)Main.invasionProgress / Main.invasionProgressMax < 0.8f && !journeyModeStopsSpawn)
                 {
                     NPC.NewNPC(new EntitySource_BossSpawn(Main.player[0]), Main.invasionX > Main.spawnTileX ? (Main.maxTilesX - 40) * 16  : 40 * 16, (int)(Main.spawnTileY - 100) * 16, NPCID.PirateShip, 0, 1);
                 }
@@ -46,7 +56,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         //Main.StartInvasion(InvasionID.PirateInvasion);
                     }
                 }
-                else if (ship == -1 && !NPC.AnyNPCs(NPCID.PirateCaptain))
+                else if (ship == -1 && !NPC.AnyNPCs(NPCID.PirateCaptain) && !journeyModeStopsSpawn)
                 {
                     Main.invasionSize = 0;
                     Main.invasionProgress = Main.invasionProgressMax;

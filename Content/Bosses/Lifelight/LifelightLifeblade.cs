@@ -17,17 +17,17 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
     {
         private float rotspeed = 0;
 
-        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifeblade.KEY;
 
         public static Asset<Texture2D> glowMask;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
+            Main.projFrames[Projectile.type] = 5;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
 
             if (!Main.dedServ)
-                glowMask = FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifebladeProjectile_glow.Asset;
+                glowMask = FargoTexture.Content.Items.Weapons.Lifelight.EnchantedLifeblade_glow.Asset;
         }
         public override void SetDefaults()
         {

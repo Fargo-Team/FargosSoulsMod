@@ -1,11 +1,9 @@
+using System;
 using Fargowiltas.Common.Systems.Collections;
- 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -91,7 +89,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
         private const int chargeMax = 4;
         public ref float charge => ref Projectile.ai[0];
-        public ref float soundTimer => ref Projectile.ai[1];
         public override bool? CanDamage() => false;
 
         public override bool PreAI()
@@ -105,17 +102,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
-            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 14;
+            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 6;
 
-
-            bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems();
-
+            bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || player.WillSwapItemNextUse();
+            player.heldProj = Projectile.whoAmI;
+            player.SetDummyItemTime(2);
+            Projectile.timeLeft++;
             if (charge < chargeMax)
             {
-                player.heldProj = Projectile.whoAmI;
-                player.SetDummyItemTime(2);
-                Projectile.timeLeft++;
-
                 Projectile.rotation = rot + MathHelper.Pi;
 
                 Projectile.direction = player.FargoSouls().GetLocalMousePosition().DirectionTo(player.Center).X < 0 ? 1 : -1;
@@ -138,23 +132,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 if (charge <= chargeMax)
                 {
                     charge += player.FargoSouls().CachedAttackSpeed / 18f;
-                }
-
-                if (charge < chargeMax && charge > chargeMax - 1 / 30f * 1.5f)
-                {
-                    for (int i = 0; i < 5; i++)
-                    {
-                        Particle p = new SmallSparkle(Projectile.Center, player.velocity - Projectile.rotation.ToRotationVector2().RotatedByRandom(MathHelper.Pi * 0.1f) * Main.rand.NextFloat(4f, 7f), Color.Magenta, Main.rand.NextFloat(0.25f, 0.75f), 20);
-                        p.Spawn();
-                    }
-
-                    SoundEngine.PlaySound(SoundID.MaxMana, player.Center);
-                }
-
-
-                if (soundTimer-- == 0)
-                {
-                    soundTimer = 10;
                 }
             }
             else

@@ -805,8 +805,8 @@ BoxofGizmos: {
 	DisplayName: Box of Gizmos
 	Tooltip:
 		'''
-		Can store up to 12 items with passive effects
-		Boxed accessories continue to grant their passive effects
+		Can store up to 12 items
+		Boxed items count as being in your inventory
 		Use or <right> to open
 		'''
 	Contains: "[c/00FFFF:Contains:]"
@@ -963,7 +963,7 @@ WillForce: {
 		'''
 }
 
-AbominableWand: {
+AnabasisCell: {
 	DisplayName: Anabasis Cell
 	Tooltip:
 		'''
@@ -1025,7 +1025,7 @@ BionomicCluster: {
 	VanityTooltip: "[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive"
 	RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FrigidGrasp] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
+		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FreezingLungs] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
 		[i:FargowiltasSouls/NymphsPerfume] Attacks produce lifestealing hearts occasionally
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
@@ -1206,12 +1206,12 @@ EurusSock: {
 	Tooltip: The wearer can run kinda fast
 }
 
-FrigidGrasp: {
-	DisplayName: Frigid Grasp
+FreezingLungs: {
+	DisplayName: Freezing Lungs
 	Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'I... I don't know that spell'
+		'Feels worse than drinking water after a mint gum'
 		'''
 }
 
@@ -2508,18 +2508,6 @@ TwentyTwoPainting: {
 	Tooltip: "'Keuhm E. Dee'"
 }
 
-AbominationnVoodooDoll: {
-	DisplayName: Abominationn Voodoo Doll
-	Tooltip:
-		'''
-		Summons Abominationn to your town
-		'You are a terrible person'
-		'''
-	// the custom spawn message is unused
-	Summon: Mutant has been enraged by the death of his brother!
-	Fail: The doll teleports back into your hands. Maybe it shouldn't be used underground...
-}
-
 AbomsCurse: {
 	DisplayName: Abominationn's Curse
 	Tooltip:
@@ -2540,7 +2528,6 @@ MutantsCurse: {
 		'''
 		Summons the Mutant
 		Must be used on the surface
-		'At least this way, you don't need that doll'
 		'''
 }
 
@@ -3202,8 +3189,8 @@ Lightslinger: {
 	DisplayName: Lightslinger
 	Tooltip:
 		'''
-		Converts bullets to pixies
-		After hitting 40 pixies, <right> to fire a pixiebomb
+		Converts bullets to life beams
+		After hitting 40 life beams, <right> to fire a bomb
 		25% chance to not consume ammo
 		'''
 }
@@ -4424,7 +4411,7 @@ ProspectorEnchant: {
 
 BounshroomInABottle: {
 	DisplayName: Bounshroom in a Bottle
-	Tooltip: Allows the holder to double jump
+	Tooltip: Allows the holder to triple jump
 }
 
 BungusBanner: {
@@ -4436,7 +4423,7 @@ BounshroomInABalloon: {
 	DisplayName: Bounshroom in a Balloon
 	Tooltip:
 		'''
-		Allows the holder to double jump
+		Allows the holder to triple jump
 		Increases jump height
 		'''
 }
@@ -4445,7 +4432,7 @@ PurpleHorseshoeBalloon: {
 	DisplayName: Purple Horseshoe Balloon
 	Tooltip:
 		'''
-		Allows the holder to double jump
+		Allows the holder to triple jump
 		Increases jump height and negates fall damage
 		'''
 }
@@ -4515,4 +4502,39 @@ DeathBloom: {
 		Summons a corpse flower to cough out pollen at nearby enemies
 		'Only plastic flowers never die'
 		'''
+}
+
+LivingWoodLure: {
+	DisplayName: Living Wood Lure
+	Tooltip:
+		'''
+		All fishing rods have 1 extra lure
+		Fishing line will never break, you will instead fish up a junk item
+		'Squirrels only say morning...'
+		'''
+}
+
+AcornHammer: {
+	DisplayName: Acorn Hammer
+	Tooltip: ""
+}
+
+RazorleafStaff: {
+	DisplayName: Razorleaf Staff
+	Tooltip: ""
+}
+
+ExplorerHat: {
+	DisplayName: Explorer Hat
+	Tooltip: +2 armor penetration
+}
+
+ExplorerBoots: {
+	DisplayName: Explorer Boots
+	Tooltip: Increases knockback by 20%
+}
+
+ExplorerVest: {
+	DisplayName: Explorer Vest
+	Tooltip: Increases knockback by 20%
 }

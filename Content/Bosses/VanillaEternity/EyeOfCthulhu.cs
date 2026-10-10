@@ -680,30 +680,34 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             int prepTime = 45;
             int startupTime = 90;
+            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 20 : 30;
+            int delayBetweenProjAndDashTime = WorldSavingSystem.MasochistModeReal ? 0 : 50;
             int dashTime = 20;
             int dashes = 4;
             int endTime = 40;
             NPC npc = NPC;
 
-            if (Timer <= prepTime + startupTime - 20)
+            if (Timer <= prepTime + startupTime + delayBetweenProjAndDashTime - telegraphTime)
             {
                 targetCenter = Target.Center;
             }
-            if (Timer == prepTime + startupTime - 20)
+            if (Timer == prepTime + startupTime + delayBetweenProjAndDashTime - telegraphTime)
             {
                 if (npc.HasValidTarget) //1.6.1 change: telegraph with spectral EoC clone
                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<SpectralEoC>(), 0, 0, Main.myPlayer, Timer + 20, npc.target);
             }
             Timer++;
-            if (Timer < prepTime + startupTime) // positioning
+            if (Timer < prepTime + startupTime + delayBetweenProjAndDashTime) // positioning
             {
                 DefaultRotation(direction: NPC.DirectionTo(targetCenter - Vector2.UnitY * 180f), rotLerp: 0.22f);
 
-                Vector2 startPos = targetCenter - NPC.HorizontalDirectionTo(targetCenter) * Vector2.UnitX * 400 - Vector2.UnitY * 400;
+                // in emode, align for dash to pass directly over a stationary player instead of avoiding them
+                float horizOffset = WorldSavingSystem.MasochistModeReal ? 400 : 400 + 160;
+                Vector2 startPos = targetCenter - NPC.HorizontalDirectionTo(targetCenter) * Vector2.UnitX * horizOffset - Vector2.UnitY * 400;
                 float speed = 2f;
                 Movement(startPos, maxSpeed: 32, speedMultiplier: speed);
 
-                if (Timer >= prepTime)
+                if (Timer >= prepTime && Timer < prepTime + startupTime + delayBetweenProjAndDashTime)
                 {
                     int freq = 24;
                     if (Timer % freq == 0 && Timer < prepTime + startupTime - freq)
@@ -737,10 +741,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
             }
-            else if (Timer < prepTime + startupTime + dashTime * dashes - 8) // dashes
+            else if (Timer < prepTime + startupTime + delayBetweenProjAndDashTime + dashTime * dashes - 8) // dashes
             {
                 NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
-                float dashTimer = Timer - prepTime - startupTime;
+                float dashTimer = Timer - prepTime - startupTime - delayBetweenProjAndDashTime;
                 int dash = (int)(dashTimer / dashTime);
                 dashTimer %= dashTime;
                 if (dashTimer == 0)
@@ -764,7 +768,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 DefaultRotation(rotLerp: 0.22f);
                 Movement(Target.Center + Target.DirectionTo(NPC.Center) * 400, speedMultiplier: 1.4f);
 
-                if (Timer >= prepTime + startupTime + dashTime * dashes + endTime)
+                if (Timer >= prepTime + startupTime + delayBetweenProjAndDashTime + dashTime * dashes + endTime)
                 {
                     FinalPhaseAttackCounter++;
                     if (FinalPhaseAttackCounter >= 3)

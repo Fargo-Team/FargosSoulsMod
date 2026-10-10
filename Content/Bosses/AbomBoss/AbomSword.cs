@@ -24,6 +24,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public float timer;
         public bool spawnedHandle;
         public float swordLerp;
+        public bool Swinging;
 
         public static int positionTime => 20;
         public static int startTime => 10;
@@ -37,6 +38,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public static int Length => 950;
 
         Vector2 cachedRotation = Vector2.Zero;
+        public Vector2 OldCenter;
+        public Vector2 OldVelocity;
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -50,6 +53,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void AI()
         {
             base.AI();
+
+            OldCenter = Projectile.Center;
+            OldVelocity = Projectile.velocity;
 
             bool slashing = false;
             bool noFire = false;
@@ -108,6 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 float slashModifier = 0.05f * 1.05f * 1.4f;
 
                 Projectile.spriteDirection = abom.spriteDirection;
+                Swinging = false;
 
                 if (timer == slashStart)
                 {
@@ -149,6 +156,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         slashing = true;
                     }
 
+                    Swinging = true;
+
                     cachedRotation = rotation.ToRotationVector2();
                 }
                 else if (timer < windbackStart2)
@@ -166,6 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 }
                 else if (timer < slashEnd2)
                 {
+
                     float progress = (timer - slashStart2) / (slashEnd2 - slashStart2);
                     float rotFactor = MathHelper.PiOver2 * slashModifier;
                     float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
@@ -180,6 +190,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         SoundEngine.PlaySound(SoundID.Item60 with { Pitch = -1f }, Projectile.Center);
                         SoundEngine.PlaySound(FargosSoundRegistry.GeminiSpaz with { Pitch = -0.7f }, Projectile.Center);
                     }
+
+                    Swinging = true;
 
                     if (progress > 0.2f && progress < 0.75f)
                     {
@@ -286,9 +298,31 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 spawnedHandle = true;
             }
         }
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            var ret = base.Colliding(projHitbox, targetHitbox);
+            if (!ret.HasValue || !ret.Value)
+            {
+                int iter = 20;
+                for (int i = 0; i < iter; i++)
+                {
+                    float lerp = (float)i / iter;
+                    Vector2 center = Vector2.Lerp(OldCenter, Projectile.Center, lerp);
+                    Vector2 vel = Vector2.Lerp(OldVelocity, Projectile.velocity, lerp);
+
+                    float num6 = 0f;
+                    if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), center, Projectile.Center + vel * Projectile.localAI[1] * 1.15f, 22f * Projectile.scale * hitboxModifier, ref num6))
+                    {
+                        return true;
+                    }
+                }
+                
+            }
+            return ret;
+        }
         public override bool? CanDamage()
         {
-            if (swordLerp <= 0 || Projectile.scale < 1)
+            if (swordLerp <= 0 || Projectile.scale < 1 || !Swinging)
                 return false;
             return base.CanDamage();
         }
@@ -323,9 +357,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             DrawStyxGazerDeathray(Projectile, drawDistance * swordLerp * Projectile.scale, WidthFunction);
             return false;
         }
-        public static void DrawStyxGazerDeathray(Projectile projectile, float drawDistance, PrimitiveSettings.VertexWidthFunction widthFunction, bool drawHandle = true, bool fadeStart = false)
+        private static Core.WrapperShaderData<ShaderEffect.Trails.PrimitiveBloomShader.Parameters> BloomShader;
+        private static Core.WrapperShaderData<ShaderEffect.Trails.FlameSwordShader.Parameters> FlameShader;
+        public static void DrawStyxGazerDeathray(Projectile projectile, float drawDistance, Func<float, float> widthFunction, bool drawHandle = true, bool fadeStart = false)
         {
-            // This should never happen, but just in case.
+            // This should never happen, but just in case
             if (projectile.velocity == Vector2.Zero)
                 return;
 
@@ -354,8 +390,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             for (int i = 0; i < baseDrawPoints.Length; i++)
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.PrimitiveBloomShader");
-            shader.TrySetParameter("innerGlowIntensity", 0.29f);
+            BloomShader ??= ShaderEffect.Trails.PrimitiveBloomShader.CreateAutoloadPass();
+            BloomShader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            BloomShader.Parameters.innerGlowIntensity = 0.29f;
 
             float BloomWidthFunction(float completionRatio)
             {
@@ -369,18 +406,22 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 return darkColor * opacity * 0.4f;
             }
 
-            PrimitiveSettings bloomSettings = new(BloomWidthFunction, BloomColorFunction, Shader: shader);
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, bloomSettings, 42);
+            BloomShader.Apply();
 
-            ManagedShader flameShader = ShaderManager.GetShader("FargowiltasSouls.FlameSwordShader");
-            flameShader.TrySetParameter("localTime", Main.GlobalTimeWrappedHourly);
-            flameShader.TrySetParameter("glowPower", 2.5f);
-            flameShader.TrySetParameter("glowColor", midColor.ToVector4());
-            flameShader.TrySetParameter("edgeFadeThreshold", 0.1f);
-            flameShader.SetTexture(MiscTexturesRegistry.WavyBlotchNoise.Value, 1, SamplerState.LinearWrap);
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, BloomWidthFunction, BloomColorFunction, Vector2.Zero, BloomShader.Shader, 42, BlendState.Additive);
 
-            PrimitiveSettings settings = new(widthFunction, x => projectile.GetAlpha(ColorFunction(x)), _ => Vector2.Zero, Pixelate: false, Shader: flameShader);
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, settings, 35);
+            FlameShader ??= ShaderEffect.Trails.FlameSwordShader.CreateAutoloadPass();
+            FlameShader.Parameters.localTime = Main.GlobalTimeWrappedHourly;
+            FlameShader.Parameters.glowPower = 2.5f;
+            FlameShader.Parameters.glowColor = midColor.ToVector4();
+            FlameShader.Parameters.edgeFadeThreshold = 0.1f;
+
+            Main.graphics.GraphicsDevice.Textures[1] = MiscTexturesRegistry.WavyBlotchNoise.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FlameShader.Apply();
+
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Vector2.Zero, FlameShader.Shader, 35, BlendState.Additive);
 
             /*
             // Set shader parameters. This one takes a fademap and a color.

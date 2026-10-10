@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Explorer
         }
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance(DamageClass.Generic) += 2f;
+            player.GetArmorPenetration(DamageClass.Generic) += 2;
         }
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {

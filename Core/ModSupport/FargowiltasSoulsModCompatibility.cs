@@ -341,7 +341,7 @@ namespace FargowiltasSouls
                     ],
                     [ModContent.ItemType<SquirrelCoatofArms>()],
                     false,
-                    "Content/Bosses/TrojanSquirrel/TrojanSquirrel_Still"
+                    "Assets/Textures/Content/Bosses/TrojanSquirrel/TrojanSquirrel_Still"
                 );
                 Add("Boss",
                     "Lifelight",

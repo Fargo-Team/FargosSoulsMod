@@ -755,6 +755,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public void StateReset(bool randomize = true)
         {
+            NPC.TargetClosest();
             Timer = 0;
             AI2 = 0;
             NPC.netUpdate = true;

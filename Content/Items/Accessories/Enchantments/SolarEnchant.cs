@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     () => Main.LocalPlayer.GetCooldown<SolarFlareEffect>() / Cooldown, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
 
             player.endurance += 0.2f * player.GetCooldown<SolarFlareEffect>() / Cooldown;
-            if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem)
+            if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem && modPlayer.WeaponUseTimer > 0)
             {
                 if (player.IncrementCooldownTowards<SolarFlareEffect>(1f, Cooldown) && !Main.dedServ && player.GetCooldown<SolarFlareEffect>() == Cooldown)
                 {

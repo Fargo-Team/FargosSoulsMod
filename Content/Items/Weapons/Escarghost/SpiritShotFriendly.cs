@@ -1,11 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Primitives;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -84,6 +80,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Projectile.ai[1] -= 10;
+            for (int i = 0; i < 6; i++)
+            {
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.HallowedTorch, Alpha: 255, Scale: 2f);
+                d.velocity += Projectile.velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(0.2f, 1.6f);
+                d.noGravity = true;
+                d.noLightEmittence = true;
+            }
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

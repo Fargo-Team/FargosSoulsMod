@@ -17,6 +17,43 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items
 {
+    public class VanillaSwordSlashChanges : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+        public int tL = -1;
+        public List<int> AffectedProjectileTypes = [
+            ProjectileID.NightsEdge,
+            ProjectileID.TrueNightsEdge,
+            ProjectileID.Excalibur,
+            ProjectileID.TrueExcalibur,
+            ProjectileID.TerraBlade2
+            ];
+        public override bool PreAI(Projectile projectile)
+        {
+            if (!WorldSavingSystem.EternityMode)
+                return base.PreAI(projectile);
+            if (!SoulConfig.Instance.WeaponReworks)
+                return base.PreAI(projectile);
+
+            if (AffectedProjectileTypes.Contains(projectile.type))
+            {
+                if (tL == -1)
+                    tL = projectile.timeLeft;
+
+                Player player = Main.player[projectile.owner];
+                if (projectile.timeLeft > tL - 18)
+                    projectile.extraUpdates = 1;
+                else projectile.extraUpdates = 0;
+
+                if (projectile.type != ProjectileID.NightsEdge && projectile.type != ProjectileID.TrueNightsEdge)
+                projectile.ai[0] = (float)(player.direction * (int)player.FargoSouls().swingDirection);
+
+                projectile.spriteDirection = projectile.direction = player.direction * player.FargoSouls().swingDirection;
+            }
+
+            return base.PreAI(projectile);
+        }
+    }
     public partial class SwordGlobalItem : GlobalItem
     {
         public override void Load()

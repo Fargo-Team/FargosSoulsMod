@@ -15,7 +15,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     public class Rocksong : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Rocksong.KEY;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
             Item.damage = 15;

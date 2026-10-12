@@ -14,7 +14,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.EaterStaff.KEY;
         public override bool IsLoadingEnabled(Mod mod) => false;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
             Item.mana = 10;

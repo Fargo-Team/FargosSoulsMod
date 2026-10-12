@@ -4555,16 +4555,16 @@ RazorleafStaff: {
 }
 
 ExplorerHat: {
-	// DisplayName: Explorer Hat
-	// Tooltip: +2 armor penetration
+	DisplayName: Шляпа исследователя
+	Tooltip: Увеличивает пробивание брони на 2 единицы
 }
 
 ExplorerBoots: {
-	// DisplayName: Explorer Boots
-	// Tooltip: Increases knockback by 20%
+	DisplayName: Ботинки исследователя
+	Tooltip: Увеличивают отбрасывание ваших атак 20%
 }
 
 ExplorerVest: {
-	// DisplayName: Explorer Vest
-	// Tooltip: Increases knockback by 20%
+	DisplayName: Жилет исследователя
+	Tooltip: Увеличивает отбрасывание ваших атак 20%
 }

@@ -98,6 +98,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             if (p != null) //the old comment here said the null propagation broke tmod building??? so just leaving it even if thats not real anymore
                 p.GetGlobalProjectile<DesertEagleGlobalProjectile>().EagleShot = true;
 
+            int i = Gore.NewGore(source, position + velocity, new Vector2(-1 * player.direction, -3).RotatedBy(velocity.ToRotation()), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
+            Main.gore[i].timeLeft = 5;
+
             OldItemRotation = (float)Math.Atan2(velocity.Y * player.direction, velocity.X * player.direction) - player.fullRotation;
             RecoilTime = 1f;
 

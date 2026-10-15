@@ -824,7 +824,7 @@ namespace FargowiltasSouls
         internal override object SafeProcess(params object[] argsWithoutCommand)
         {
             int id = (int)argsWithoutCommand[0];
-            if (id < ItemID.None) //|| id >= ItemID.Count)
+            if (id < ItemID.None || id >= ItemLoader.ItemCount)
             {
                 Debug.Assert(false, $"Mod Call Error ({this}): Invalid Item ID argument");
                 Mod.Logger.Error($"Mod Call Error ({this}): Invalid Item ID argument");

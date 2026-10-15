@@ -112,3 +112,8 @@ MutantAchievement: {
 	FriendlyName: Monstrosity
 	Description: Defeat the Mutant, the eldest and strongest of the three siblings.
 }
+
+SoulOfEternityAchievement: {
+	FriendlyName: Soul Of Eternity Achievement
+	Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
+}

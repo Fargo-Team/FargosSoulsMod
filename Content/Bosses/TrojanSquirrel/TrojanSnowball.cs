@@ -37,8 +37,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override void OnKill(int timeLeft)
         {
             if (!(Projectile.oldVelocity.X != Projectile.velocity.X || Projectile.oldVelocity.Y < 0))
-            {
-                Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + Vector2.UnitY * 2, Vector2.Zero, ModContent.ProjectileType<TrojanSnowPile>(), 0, 0, Main.myPlayer);
+            {   
+                if (Projectile.owner == Main.myPlayer)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + Vector2.UnitY * 2, Vector2.Zero, ModContent.ProjectileType<TrojanSnowPile>(), 0, 0, Main.myPlayer);
+                }
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3] }, Projectile.Center);
             }
             for (int i = 0; i < 5; i++)

@@ -112,6 +112,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (doAttack)
                         {
                             Vector2 pos = ShootCenter;
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon, pos);
 
                             const float gravity = 0.2f;
                             float time = 100f;
@@ -126,7 +127,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                 {
-                                    SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon, pos);
                                     Vector2 rand = Main.rand.NextVector2Square(-0.45f, 0.75f);
                                     rand.X += NPC.direction * (i - 2) * 0.7f;
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance + rand,

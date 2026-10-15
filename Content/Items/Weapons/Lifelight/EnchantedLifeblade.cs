@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 5));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.BonusAttackSpeedMultiplier[Item.type] = 0.25f;
-
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
             FargoItemSets.HardmodeSacrifice[Type] = true;
             FargoItemSets.SacrificeCountDefault[Type] = 1;
         }

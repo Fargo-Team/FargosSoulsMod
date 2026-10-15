@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
         }
 
         public override void SetDefaults()

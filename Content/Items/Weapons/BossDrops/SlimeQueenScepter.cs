@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1;
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
         }
 
         public override void SetDefaults()

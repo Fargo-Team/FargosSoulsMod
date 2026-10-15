@@ -1,14 +1,12 @@
-using Fargowiltas.Common.Systems.Collections;
- 
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.BossBags;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.BossBags;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -28,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             Item.staff[Type] = true;
-
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
             FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
 

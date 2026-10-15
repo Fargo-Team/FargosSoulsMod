@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;
-
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
             FargoItemSets.HardmodeSacrifice[Type] = true;
             FargoItemSets.SacrificeCountDefault[Type] = 1;
         }

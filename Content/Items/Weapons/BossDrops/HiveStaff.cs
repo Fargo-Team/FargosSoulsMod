@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<TheSmallSting>();
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
         }
         public override void SetDefaults()
         {

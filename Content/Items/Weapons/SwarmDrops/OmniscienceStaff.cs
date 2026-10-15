@@ -20,7 +20,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.OmniscienceStaff.KEY;
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
+            ItemID.Sets.StaffMinionSlotsRequired[Type] = 2;
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
         }
 
         public override void SetDefaults()

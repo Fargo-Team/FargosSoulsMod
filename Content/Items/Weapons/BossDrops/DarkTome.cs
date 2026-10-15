@@ -11,6 +11,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     public class DarkTome : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.DarkTome.KEY;
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public int timer;
         public bool lastItemUse;
         public override void SetDefaults()

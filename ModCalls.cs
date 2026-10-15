@@ -695,7 +695,7 @@ namespace FargowiltasSouls
         {
             int enemyID = (int)argsWithoutCommand[0];
             int count = (int)argsWithoutCommand[1];
-            if (enemyID < NPCID.None || enemyID >= NPCID.Count)
+            if (enemyID < NPCID.None || enemyID >= NPCLoader.NPCCount)
             {
                 Debug.Assert(false, $"Mod Call Error ({this}): Invalid NPC ID argument");
                 Mod.Logger.Error($"Mod Call Error ({this}): Invalid NPC ID argument");
@@ -744,7 +744,7 @@ namespace FargowiltasSouls
         {
             int collectID = (int)argsWithoutCommand[0];
             int count = (int)argsWithoutCommand[1];
-            if (collectID < ItemID.None || collectID >= ItemID.Count)
+            if (collectID < ItemID.None || collectID >= ItemLoader.ItemCount)
             {
                 Debug.Assert(false, $"Mod Call Error ({this}): Invalid Item ID argument");
                 Mod.Logger.Error($"Mod Call Error ({this}): Invalid Item ID argument");
@@ -793,7 +793,7 @@ namespace FargowiltasSouls
             int id = (int)argsWithoutCommand[0];
             int stack = (int)argsWithoutCommand[1];
 
-            if (id < ItemID.None || id >= ItemID.Count)
+            if (id < ItemID.None || id >= ItemLoader.ItemCount)
             {
                 Debug.Assert(false, $"Mod Call Error ({this}): Invalid Item ID argument");
                 Mod.Logger.Error($"Mod Call Error ({this}): Invalid Item ID argument");

@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
@@ -34,9 +33,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
             Projectile.timeLeft = 360;
             Projectile.hide = true;
-
-            Projectile.light = 0.5f;
-
             Projectile.Opacity = 0f;
         }
 
@@ -126,11 +122,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 50; i++)
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            for (int i = 0; i < 25; i++)
             {
-                Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, recolor ? DustID.RedTorch : DustID.DungeonSpirit);
+                d.noGravity = true;
+                d.velocity += Projectile.velocity / 2f;
+                d.velocity.Y -= 2f;
             }
         }
 
@@ -151,7 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             Rectangle rectangle = new(46 * (int)frame, frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

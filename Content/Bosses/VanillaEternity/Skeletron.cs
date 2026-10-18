@@ -1,5 +1,4 @@
 using Daybreak.Common.Mathematics;
- 
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -192,6 +191,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
             }
 
+            if (BabyGuardianTimer <= 28 && BabyGuardianTimer != 0)
+                frameCounter++;
+            else
+            {
+                currentFrame = 0;
+                frameCounter = 0;
+            }
+
             if (Main.IsItDay()) // dg
             {
                 noArms = true;
@@ -374,14 +381,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         DGSpeedRampup++;
                 }
                 
-            }
-
-            if (BabyGuardianTimer <= 28 && BabyGuardianTimer != 0)
-                frameCounter++;
-            else
-            {
-                currentFrame = 0;
-                frameCounter = 0;
             }
 
             return result;

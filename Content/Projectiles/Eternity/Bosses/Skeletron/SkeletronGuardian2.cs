@@ -1,11 +1,12 @@
-﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using System.Collections.Generic;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -31,12 +32,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
-
             Projectile.timeLeft = 360;
             Projectile.hide = true;
-
-            Projectile.light = 0.5f;
-
             Projectile.Opacity = 0f;
         }
         public override void OnSpawn(IEntitySource source)
@@ -92,11 +89,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 50; i++)
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            for (int i = 0; i < 25; i++)
             {
-                Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, recolor ? DustID.RedTorch : DustID.DungeonSpirit);
+                d.noGravity = true;
+                d.velocity += Projectile.velocity / 2f;
+                d.velocity.Y -= 2f;
             }
         }
 
@@ -107,19 +106,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor =
-                SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-
-            var tex = "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
-            Texture2D texture = recolor ? ModContent.Request<Texture2D>(tex + "_Recolor").Value : ModContent.Request<Texture2D>(tex).Value;
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            Texture2D texture = recolor ? ModContent.Request<Texture2D>(Texture + "_Recolor").Value : TextureAssets.Projectile[Type].Value;
             var drawPos = Projectile.GetDrawPosition();
-
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;
             Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
+            if (Projectile.ai[1] == 1)
+                drawPos += (Vector2.UnitY * (sizeY / 6f) * Projectile.spriteDirection).RotatedBy(Projectile.rotation);
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

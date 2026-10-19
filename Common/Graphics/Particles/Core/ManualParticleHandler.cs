@@ -1,0 +1,105 @@
+﻿// Based on Luminance's ManualParticleRenderer class.
+// License: https://github.com/LucilleKarma/Luminance/blob/main/LICENSE
+// Full notice in this project's LICENSE.md file.
+
+using FargowiltasSouls.Common.Graphics.Layering;
+using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
+using Terraria;
+using Terraria.Graphics.Renderers;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Common.Graphics.Particles.Core;
+
+public interface IManualParticleHandler
+{
+    Dictionary<DrawLayer, List<IParticle>> ParticlesByDrawLayer { get; }
+
+    void RegisterHandler();
+
+    void AddParticle(IParticle particle, DrawLayer drawLayer);
+
+    void UpdateParticles();
+
+    int CountActiveParticles();
+
+    void DrawParticles(SpriteBatch spriteBatch, DrawLayer layer, ref ParticleRendererSettings settings);
+}
+
+public abstract class ManualParticleHandler<TParticleType> : ModType, IManualParticleHandler where TParticleType : class, IParticle
+{
+    protected Dictionary<DrawLayer, List<IParticle>> _particlesByDrawLayer = [];
+    public Dictionary<DrawLayer, List<IParticle>> ParticlesByDrawLayer { get => _particlesByDrawLayer; }
+
+    protected sealed override void Register() => ModTypeLookup<ManualParticleHandler<TParticleType>>.Register(this);
+
+    public sealed override void SetupContent() => SetStaticDefaults();
+
+    public void RegisterHandler() => GlobalParticleSystem.RegisterManualHandler<TParticleType>(this);
+
+    public void AddParticle(IParticle particle, DrawLayer drawLayer)
+    {
+        if (!_particlesByDrawLayer.TryGetValue(drawLayer, out var collection))
+        {
+            collection = [];
+            _particlesByDrawLayer[drawLayer] = collection;
+        }
+        collection.Add(particle);
+    }
+
+    public int CountActiveParticles()
+    {
+        int total = 0;
+        foreach (var keyValuePair in _particlesByDrawLayer)
+        {
+            if (keyValuePair.Value != null && keyValuePair.Value.Count > 0)
+            {
+                total += keyValuePair.Value.Count;
+            }
+        }
+
+        return total;
+    }
+
+    public virtual void UpdateParticles()
+    {
+        foreach (var keyValuePair in _particlesByDrawLayer)
+        {
+            if (keyValuePair.Value != null && keyValuePair.Value.Count > 0)
+            {
+                for (int i = 0; i < keyValuePair.Value.Count; i++)
+                {
+                    if (keyValuePair.Value[i].ShouldBeRemovedFromRenderer)
+                    {
+                        if (keyValuePair.Value[i] is IPooledParticle pooledParticle)
+                            pooledParticle.RestInPool();
+                        keyValuePair.Value.RemoveAt(i);
+                        i--;
+                    }
+                    else
+                    {
+                        ParticleRendererSettings dummy = new() { AnchorPosition = -Main.screenPosition };
+                        keyValuePair.Value[i].Update(ref dummy);
+                    }
+                }
+            }
+        }
+    }
+
+    public virtual void DrawParticles(SpriteBatch spriteBatch, DrawLayer layer, ref ParticleRendererSettings settings)
+    {
+        if (_particlesByDrawLayer.TryGetValue(layer, out var collection))
+        {
+            if (collection.Count > 0)
+            {
+                for (int i = 0; i < collection.Count; i++)
+                {
+                    if (!collection[i].ShouldBeRemovedFromRenderer)
+                    {
+                        collection[i].Draw(ref settings, spriteBatch);
+                    }
+                }
+            }
+        }
+    }
+}

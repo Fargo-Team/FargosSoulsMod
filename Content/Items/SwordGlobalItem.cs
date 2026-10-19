@@ -1,5 +1,7 @@
 ﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Core;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
@@ -12,6 +14,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -19,6 +22,8 @@ namespace FargowiltasSouls.Content.Items
 {
     public partial class SwordGlobalItem : GlobalItem
     {
+        private static ParticlePool<BroadswordSlashParticle> broadswordSlashPool = new(25, () => new BroadswordSlashParticle());
+
         public override void Load()
         {
             On_Player.ApplyAttackCooldown += ApplyAttackCooldown1;
@@ -109,7 +114,9 @@ namespace FargowiltasSouls.Content.Items
 
             if (BroadswordRework(item, player))
             {
-                new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
+                BroadswordSlashParticle slashParticle = broadswordSlashPool.RequestParticle();
+                slashParticle.SetTypeInfo(player, SlashColor, SlashGlow);
+                GlobalParticleSystem.AddParticleToSystem(slashParticle, Common.Graphics.Layering.DrawLayer.AfterPlayers, true);
             }
         }
         private static Rectangle? oldHitbox = null;

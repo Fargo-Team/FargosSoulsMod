@@ -63,15 +63,31 @@ namespace FargowiltasSouls.Content.Items
 
         public override void Load()
         {
+            On_Player.ItemCheck_StartActualUse += ItemCheck_StartActualUse;
             On_Player.ApplyAttackCooldown += ApplyAttackCooldown1;
             On_Player.ApplyAttackCooldown_int += ApplyAttackCooldown2;
             On_Player.ItemCheck_MeleeHitNPCs += ItemCheck_MeleeHitNPCs;
         }
         public override void Unload()
         {
+            On_Player.ItemCheck_StartActualUse -= ItemCheck_StartActualUse;
             On_Player.ApplyAttackCooldown -= ApplyAttackCooldown1;
             On_Player.ApplyAttackCooldown_int -= ApplyAttackCooldown2;
             On_Player.ItemCheck_MeleeHitNPCs -= ItemCheck_MeleeHitNPCs;
+        }
+        private static void ItemCheck_StartActualUse(On_Player.orig_ItemCheck_StartActualUse orig, Player self, Item sItem)
+        {
+            if (BroadswordRework(sItem, self))
+            {
+                var sound = sItem.UseSound;
+
+                sItem.UseSound = null;
+                orig(self, sItem);
+                sItem.UseSound = sound;
+
+                return;
+            }
+            orig(self, sItem);
         }
         private void ApplyAttackCooldown2(On_Player.orig_ApplyAttackCooldown_int orig, Player self, int frames)
         {
@@ -104,7 +120,7 @@ namespace FargowiltasSouls.Content.Items
                 if (item.UseSound == SoundID.Item1) sound = sound.WithPitchOffset(1.5f - (float)(item.useAnimation / 24f));
 
                 SwingSound = sound;
-                item.UseSound = null;
+                //item.UseSound = null;
 
                 if (ItemColor_Defaults.AllColors.Length > item.type)
                 {

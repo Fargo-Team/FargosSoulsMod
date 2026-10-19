@@ -17,16 +17,6 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons
 {
-    public class SpearItemHook : GlobalItem
-    {
-        public override bool InstancePerEntity => true;
-        public override void SetDefaults(Item item)
-        {
-            base.SetDefaults(item);
-            if (SpearRework.ReworkedSpears.Contains(item.type))
-                item.UseSound = null;
-        }
-    }
     public class SpearRework : GlobalProjectile
     {
         public Color StabColor = Color.White;
@@ -63,97 +53,109 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
         public override void Load()
         {
             On_Projectile.AI_019_Spears += SpearChanges;
+            On_Player.ItemCheck_StartActualUse += ItemCheck_StartActualUse;
         }
         public override void Unload()
         {
             On_Projectile.AI_019_Spears -= SpearChanges;
+            On_Player.ItemCheck_StartActualUse -= ItemCheck_StartActualUse;
+        }
+        private static void ItemCheck_StartActualUse(On_Player.orig_ItemCheck_StartActualUse orig, Player self, Item sItem)
+        {
+            if (Reworked(sItem.shoot))
+            {
+                var sound = sItem.UseSound;
+
+                sItem.UseSound = null;
+                orig(self, sItem);
+                sItem.UseSound = sound;
+
+                return;
+            }
+            orig(self, sItem);
         }
         private void SpearChanges(On_Projectile.orig_AI_019_Spears orig, Projectile projectile)
         {
-            if (!ReworkedSpears.Contains(projectile.type) || !SpearReworksEnabled)
+            if (!Reworked(projectile.type))
             {
                 orig(projectile);
+                return;
             }
-            else
+
+            // yes this is a dumbed-down, switch-statement-less version of vanlla spear AI
+            #region Condensed Vanilla Behavior
+            Player player = Main.player[projectile.owner];
+            player.MatchItemTimeToItemAnimation();
+            player.heldProj = projectile.whoAmI;
+            bool flag = Main.player[projectile.owner].itemAnimation < Main.player[projectile.owner].itemAnimationMax / 3;
+            int itemAnimationMax = player.itemAnimationMax;
+            int itemAnimation = player.itemAnimation;
+            int num = Main.player[projectile.owner].itemAnimationMax / 3;
+            float num12 = MathHelper.Min((float)itemAnimation, (float)num);
+            float num19 = (float)itemAnimation - num12;
+            float num20 = 0f;
+            float num21 = 0f;
+            float num22 = 0f;
+            bool flag2 = false;
+            projectile.direction = Math.Sign(projectile.velocity.X);
+            if (projectile.direction == 0) projectile.direction = 1;
+            projectile.spriteDirection = -projectile.direction;
+            float num23 = (float)(itemAnimationMax - num) - num19;
+            float num24 = (float)num - num12;
+            float num25 = num20 + num21 * num23 - num22 * num24;
+            projectile.position += projectile.velocity * num25;
+
+            projectile.rotation = (float)Math.Atan2(projectile.velocity.Y, projectile.velocity.X) + (float)Math.PI / 2f + (float)Math.PI / 4f;
+            if (projectile.spriteDirection == -1)
             {
-                // yes this is a dumbed-down, switch-statement-less version of vanlla spear AI
-                #region Condensed Vanilla Behavior
-                Player player = Main.player[projectile.owner];
-                player.MatchItemTimeToItemAnimation();
-                player.heldProj = projectile.whoAmI;
-                bool flag = Main.player[projectile.owner].itemAnimation < Main.player[projectile.owner].itemAnimationMax / 3;
-                int itemAnimationMax = player.itemAnimationMax;
-                int itemAnimation = player.itemAnimation;
-                int num = Main.player[projectile.owner].itemAnimationMax / 3;
-                float num12 = MathHelper.Min((float)itemAnimation, (float)num);
-                float num19 = (float)itemAnimation - num12;
-                float num20 = 0f;
-                float num21 = 0f;
-                float num22 = 0f;
-                bool flag2 = false;
-                projectile.direction = Math.Sign(projectile.velocity.X);
-                if (projectile.direction == 0) projectile.direction = 1;
-                projectile.spriteDirection = -projectile.direction;
-                float num23 = (float)(itemAnimationMax - num) - num19;
-                float num24 = (float)num - num12;
-                float num25 = num20 + num21 * num23 - num22 * num24;
-                projectile.position += projectile.velocity * num25;
-
-                projectile.rotation = (float)Math.Atan2(projectile.velocity.Y, projectile.velocity.X) + (float)Math.PI / 2f + (float)Math.PI / 4f;
-                if (projectile.spriteDirection == -1)
-                {
-                    projectile.rotation -= (float)Math.PI / 2f;
-                }
-                #endregion
+                projectile.rotation -= (float)Math.PI / 2f;
             }
+            #endregion
         }
-
+        public static bool Reworked(int spearType) => spearType > 0 && SpearReworksEnabled && ReworkedSpears.Contains(spearType);
         public static bool SpearReworksEnabled => WorldSavingSystem.EternityMode && SoulConfig.Instance.WeaponReworks;
 
         public override void AI(Projectile projectile)
         {
-            if (SpearReworksEnabled)
+            if (!Reworked(projectile.type))
+                return;
+
+            Player Player = Main.player[projectile.owner];
+
+            int itemType = Main.player[projectile.owner].HeldItem.type;
+            if (ItemColor_Defaults.AllColors[itemType].Color != null)
+                StabColor = ItemColor_Defaults.AllColors[itemType].Color.Value;
+            StabGlow = ItemColor_Defaults.AllColors[itemType].Glow;
+
+            if (StabGlow)
             {
-                if (ReworkedSpears.Contains(projectile.type))
-                {
-                    Player Player = Main.player[projectile.owner];
+                Lighting.AddLight(Player.Center + new Vector2(projectile.velocity.Length() / 2f, 0).RotatedBy(projectile.velocity.ToRotation()), StabColor.ToVector3() * To010(Timer / Player.itemAnimationMax) * 0.5f);
+            }
 
-                    int itemType = Main.player[projectile.owner].HeldItem.type;
-                    if (ItemColor_Defaults.AllColors[itemType].Color != null)
-                        StabColor = ItemColor_Defaults.AllColors[itemType].Color.Value;
-                    StabGlow = ItemColor_Defaults.AllColors[itemType].Glow;
+            if (Timer > Main.player[projectile.owner].itemAnimationMax / 2)
+            {
+                GlowIntensity = MathHelper.Lerp(GlowIntensity, 1f, 0.1f);
+            }
 
-                    if (StabGlow)
-                    {
-                        Lighting.AddLight(Player.Center + new Vector2(projectile.velocity.Length() / 2f, 0).RotatedBy(projectile.velocity.ToRotation()), StabColor.ToVector3() * To010(Timer / Player.itemAnimationMax) * 0.5f);
-                    }
+            if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f))
+            {
+                Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(1f));
+                Dust d = Dust.NewDustDirect(p - new Vector2(10, 10), 20, 20, ModContent.DustType<GlowDust>());
+                d.velocity = Velocity * 0.05f;
+                d.scale = 1.5f;
+                d.color = StabColor;
+                d.noGravity = true;
+                d.noLightEmittence = true;
+            }
 
-                    if (Timer > Main.player[projectile.owner].itemAnimationMax / 2)
-                    {
-                        GlowIntensity = MathHelper.Lerp(GlowIntensity, 1f, 0.1f);
-                    }
+            ReworkedSpearSwing(projectile, ref SwingDirection, ref Rotation, ref Timer, ref Velocity);
 
-                    if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f))
-                    {
-                        Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(1f));
-                        Dust d = Dust.NewDustDirect(p - new Vector2(10, 10), 20, 20, ModContent.DustType<GlowDust>());
-                        d.velocity = Velocity * 0.05f;
-                        d.scale = 1.5f;
-                        d.color = StabColor;
-                        d.noGravity = true;
-                        d.noLightEmittence = true;
-                    }
+            // spear projectiles for storm spear, chlorophyte partisan, etc
+            if (Timer == (int)(Main.player[projectile.owner].itemAnimationMax / 4f) + 1)
+            {
+                ShootStuffPerSpear(projectile);
 
-                    ReworkedSpearSwing(projectile, ref SwingDirection, ref Rotation, ref Timer, ref Velocity);
-
-                    // spear projectiles for storm spear, chlorophyte partisan, etc
-                    if (Timer == (int)(Main.player[projectile.owner].itemAnimationMax / 4f) + 1)
-                    {
-                        ShootStuffPerSpear(projectile);
-
-                        SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.MeleeLight.Asset.WithPitchVariance(0.2f) with { MaxInstances = 5 }, projectile.Center);
-                    }
-                }
+                SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.MeleeLight.Asset.WithPitchVariance(0.2f) with { MaxInstances = 5 }, projectile.Center);
             }
             base.AI(projectile);
         }
@@ -285,65 +287,63 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
 
         public override void ModifyDamageHitbox(Projectile projectile, ref Rectangle hitbox)
         {
-            if (ReworkedSpears.Contains(projectile.type))
-            {
-                Vector2 cen = projectile.Center;
+            if (!Reworked(projectile.type))
+                return;
 
-                Player Player = Main.player[projectile.owner];
+            Vector2 cen = projectile.Center;
 
-                if (StabGlow)
-                    cen += new Vector2(50, 0).RotatedBy(projectile.velocity.ToRotation());
+            Player Player = Main.player[projectile.owner];
 
-                Vector2 pLocation = Player.Center;
-                pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
-                Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
-                Rectangle r2 = new Rectangle((int)cen.X - 20, (int)cen.Y - 20, 40, 40);
+            if (StabGlow)
+                cen += new Vector2(50, 0).RotatedBy(projectile.velocity.ToRotation());
 
-                hitbox = Rectangle.Union(r1, r2);
-            }
-            base.ModifyDamageHitbox(projectile, ref hitbox);
+            Vector2 pLocation = Player.Center;
+            pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
+            Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
+            Rectangle r2 = new Rectangle((int)cen.X - 20, (int)cen.Y - 20, 40, 40);
+
+            hitbox = Rectangle.Union(r1, r2);
         }
 
         float GlowIntensity = 0f;
 
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
-            if (ReworkedSpears.Contains(projectile.type))
+            if (!Reworked(projectile.type))
+                return base.PreDraw(projectile, ref lightColor);
+
+            Player Player = Main.player[projectile.owner];
+
+            var Extra98 = TextureAssets.Extra[ExtrasID.SharpTears];
+
+            float rot = projectile.velocity.ToRotation();
+            float itemScale = Player.GetAdjustedItemScale(Player.HeldItem);
+
+            Vector2 outset = new Vector2(1, 0).RotatedBy(projectile.velocity.ToRotation());
+
+            float amt = (Timer / Player.itemAnimationMax);
+            float to010 = To010(amt);
+
+            Color c = StabColor.MultiplyRGBA(new(1f, 1f, 1f, 0f)).MultiplyRGBA(StabGlow ? Color.White : lightColor).MultiplyRGBA(new Color(to010, to010, to010, to010));
+
+            Vector2 sc = new Vector2(1f, 2.5f);
+
+            float scaleUp = Timer * 0.005f;
+
+            var tex = TextureAssets.Projectile[projectile.type];
+
+            float len = tex.Size().Length();
+
+            for (int i = 0; i < 3; i++)
             {
-                Player Player = Main.player[projectile.owner];
+                Main.EntitySpriteDraw(Extra98.Value, Player.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, len * (0.25f + (0.25f * i)), len, Easing.Linear)), Extra98.Frame(), c,
+                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.5f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None);
 
-                var Extra98 = TextureAssets.Extra[98];
-
-                float rot = projectile.velocity.ToRotation();
-                float itemScale = Player.GetAdjustedItemScale(Player.HeldItem);
-
-                Vector2 outset = new Vector2(1, 0).RotatedBy(projectile.velocity.ToRotation());
-
-                float amt = (Timer / Player.itemAnimationMax);
-                float to010 = To010(amt);
-
-                Color c = StabColor.MultiplyRGBA(new(1f, 1f, 1f, 0f)).MultiplyRGBA(StabGlow ? Color.White : lightColor).MultiplyRGBA(new Color(to010, to010, to010, to010));
-
-                Vector2 sc = new Vector2(1f, 2.5f);
-
-                float scaleUp = Timer * 0.005f;
-
-                var tex = TextureAssets.Projectile[projectile.type];
-
-                float len = tex.Size().Length();
-
-                for (int i = 0; i < 3; i++)
-                {
-                    Main.EntitySpriteDraw(Extra98.Value, Player.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, len * (0.25f + (0.25f * i)), len, Easing.Linear)), Extra98.Frame(), c,
-                    rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.5f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None);
-
-                    Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
-                    rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
-                }
-                Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.spriteDirection < 0 ? tex.Width() : 0, 0), projectile.scale, projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
-                return false;
+                Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
+                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
             }
-            return base.PreDraw(projectile, ref lightColor);
+            Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.spriteDirection < 0 ? tex.Width() : 0, 0), projectile.scale, projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+            return false;
         }
         float To010(float input)
         {

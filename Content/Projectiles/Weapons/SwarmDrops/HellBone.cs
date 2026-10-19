@@ -10,25 +10,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class HellBone : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_21";
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinRandomStuff.KEY;
 
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 11;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 10;
-            Projectile.height = 10;
+            Projectile.width = 20;
+            Projectile.height = 20;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.penetrate = -1;
-            Projectile.scale = 2f;
             Projectile.timeLeft = 120;
             Projectile.extraUpdates = 1;
+            Projectile.frame = 8;
 
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 8;
@@ -77,9 +78,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 4; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width / 2, Projectile.height / 2, DustID.Bone, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 1.5f);
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 1.5f);
                 Main.dust[d].noGravity = true;
             }
         }

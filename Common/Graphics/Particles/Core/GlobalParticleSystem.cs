@@ -2,6 +2,7 @@
 using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -40,6 +41,36 @@ public class GlobalParticleSystem : ModSystem
         On_Main.UpdateParticleSystems -= UpdateParticleSystems;
         DrawAtLayerSystem.OnPrepareDraw -= PrepareTargets;
         DrawAtLayerSystem.OnDrawLayer -= DrawTargets;
+    }
+
+    public override void OnWorldLoad()
+    {
+        if (RegularParticleRenderersByLayer.Count > 0)
+        {
+            foreach (var handler in RegularParticleRenderersByLayer.Values)
+                handler.Clear();
+        }
+
+        if (PixelatedParticleRenderersByLayer.Count > 0)
+        {
+            foreach (var handler in PixelatedParticleRenderersByLayer.Values)
+                handler.Clear();
+        }
+    }
+
+    public override void OnWorldUnload()
+    {
+        if (RegularParticleRenderersByLayer.Count > 0)
+        {
+            foreach (var handler in RegularParticleRenderersByLayer.Values)
+                handler.Clear();
+        }
+
+        if (PixelatedParticleRenderersByLayer.Count > 0)
+        {
+            foreach (var handler in PixelatedParticleRenderersByLayer.Values)
+                handler.Clear();
+        }
     }
 
     internal static void RegisterManualHandler<TParticleType>(IManualParticleHandler manualParticleHandler) where TParticleType : class, IParticle
@@ -103,7 +134,7 @@ public class GlobalParticleSystem : ModSystem
     /// <summary>
     /// Whether or not the particle limit for the global system has been reached
     /// </summary>
-    public static bool HasLimitBeenReached() => totalActiveParticleCount >= 4000;
+    public static bool HasLimitBeenReached() => totalActiveParticleCount >= ClientConfig.Instance.ParticleLimit;
 
     private void UpdateParticleSystems(On_Main.orig_UpdateParticleSystems orig, Main self)
     {

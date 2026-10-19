@@ -2,68 +2,79 @@ ClientConfig: {
 	DisplayName: Client Config
 
 	Headers: {
-		Maso: Eternity Mode
+		Maso: "[i:FargowiltasSouls/EternityAdvisor] Eternity Mode"
 		Patreon: "[i:FargowiltasSouls/RoombaPet] [c/ffffff:Patreon Items]"
+		Graphics: "[i:FragmentStardust] Graphics"
+		UI: "[i:LaserRuler] UI"
+		Misc: "[i:WhitePearl] Miscellaneous"
 	}
 
 	ItemDisabledTooltip: {
 		Label: Disabled Effect Tooltip
-		Tooltip: Items with any effects disabled by the Effect Toggler have a tooltip line for this.
+		Tooltip: Items with any effects disabled by the Effect Toggler have a tooltip line for this
 	}
 
 	ItemBalanceTooltip: {
 		Label: Item Change Tooltips
-		Tooltip: Items that are changed in Eternity Mode have a tooltip line explaining the change.
+		Tooltip: Items that are changed in Eternity Mode have a tooltip line explaining the change
 	}
 
 	RainbowHealThreshold: {
 		Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] Automatic Heal Threshold (%)"
-		Tooltip: ""
+		Tooltip: Adjusts the automatic healing threshold when using Concetrated Rainbow Matter
 	}
 
 	PrecisionSealIsHold: {
 		Label: "[i:FargowiltasSouls/PrecisionSeal] Precision Seal Key must be held"
-		Tooltip: If false, precision mode is instead toggled with the key.
+		Tooltip: If false, precision mode is instead toggled with the key
 	}
 
 	EternityMutantX: {
 		Label: Eternity Mode inventory icon X position
-		Tooltip: ""
+		Tooltip: The x-position of the Eternity Mode toggle icon in the inventory
 	}
 
 	EternityMutantY: {
 		Label: Eternity Mode inventory icon Y position
-		Tooltip: ""
+		Tooltip: The y-position of the Eternity Mode toggle icon in the inventory
 	}
 
 	CooldownBars: {
 		Label: Cooldown Bars
-		Tooltip: ""
+		Tooltip: Whether or not the custom Cooldown Bars UI should be displayed or not
 	}
 
 	CooldownBarsX: {
 		Label: Cooldown Bars X
-		Tooltip: ""
+		Tooltip: The x-position of the Cooldown Bars UI
 	}
 
 	CooldownBarsY: {
 		Label: Cooldown Bars Y
-		Tooltip: ""
+		Tooltip: The y-position of the Cooldown Bars UI
 	}
 
 	ActiveSkillMenuX: {
 		Label: Skill Menu X
-		Tooltip: Measured from the right side of the screen.
+		Tooltip:
+			'''
+			The x-position of the Active Kill Menu UI
+			Measured from the right side of the screen
+			'''
 	}
 
 	ActiveSkillMenuY: {
 		Label: Skill Menu Y
-		Tooltip: ""
+		Tooltip: The y-position of the Active Skill Menu UI
 	}
 
 	PhotosensitivityMode: {
 		Label: Photosensitivity Mode
-		Tooltip: ""
+		Tooltip:
+			'''
+			Disables or reduces the intensity of certain graphical effects
+			Enable if you are experiencing any issues with visual intensity
+			'''
 	}
 
 	WikiNotification: {
@@ -74,6 +85,34 @@ ClientConfig: {
 	CooldownBarInformationStyle: {
 		Label: Cooldown Bar Information
 		Tooltip: Determines what extra information is displayed on the Cooldown Bars
+	}
+
+	ParticleLimit: {
+		Label: Particle Limit
+		Tooltip:
+			'''
+			Controls how many custom particles can exist at once in the world
+			Adjust this if you are experiencing performance issues
+			[c/FF232C:Lowering this value too much will cause affect gameplay, like making certain enemy attacks unnoticeable]
+			'''
+	}
+
+	ScreenshakeStrength: {
+		Label: Screenshake Strength
+		Tooltip:
+			'''
+			Controls how strong the mod's screenshaking effects are
+			Adjust this if you are experiencing issues regarding motion and/or visual intensity
+			'''
+	}
+
+	AllowCameraEffects: {
+		Label: Allow Camera Effects
+		Tooltip:
+			'''
+			Whether or not camera effects are allowed to occur, such as camera pans and zooming in
+			[c/FF232C:Note that this will not affect screenshaking]
+			'''
 	}
 }
 

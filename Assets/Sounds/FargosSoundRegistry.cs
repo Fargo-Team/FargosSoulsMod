@@ -149,6 +149,10 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle ElectricOrbShot = new(SoundsPath + "VanillaEternity/Mechs/ElectricOrbShot");
         public static readonly SoundStyle TwinsDeathray = new(SoundsPath + "VanillaEternity/Mechs/TwinsDeathray");
 
+        // Skeletron
+        public static readonly SoundStyle SkeletronClinging = new(SoundsPath + "VanillaEternity/Skeletron/SkeletronClinging");
+        public static readonly SoundStyle SkeletronDash = new(SoundsPath + "VanillaEternity/Skeletron/SkeletronDash");
+
         // WoF
         public static readonly SoundStyle WoFSuck = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFSuck");
         public static readonly SoundStyle WoFScreech = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFScreech");

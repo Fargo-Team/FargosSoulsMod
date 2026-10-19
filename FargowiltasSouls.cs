@@ -308,7 +308,7 @@ namespace FargowiltasSouls
 
         }
 
-        public override object Call(params object[] args) => ModCallManager.ProcessAllModCalls(this, args); // Our mod calls can be found in ModCalls.cs.
+        public override object Call(params object[] args) => SoulsModCalls.HandleModCall(args); // Our mod calls can be found in ModCalls.cs.
 
         public static void DropDevianttsGift(Player player)
         {
@@ -418,7 +418,6 @@ namespace FargowiltasSouls
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<OceanicSealBuff>(),
                     ModContent.BuffType<OiledBuff>(),
-                    ModContent.BuffType<RushJobBuff>(),
                     ModContent.BuffType<ReverseManaFlowBuff>(),
                     ModContent.BuffType<RottingBuff>(),
                     ModContent.BuffType<ShadowflameBuff>(),

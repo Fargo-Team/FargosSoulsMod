@@ -4,6 +4,9 @@ ClientConfig: {
 	Headers: {
 		Maso: 永恒模式
 		Patreon: "[i:FargowiltasSouls/RoombaPet] [c/ffffff:捐赠者物品]"
+		// Graphics: "[i:FragmentStardust] Graphics"
+		// UI: "[i:LaserRuler] UI"
+		// Misc: "[i:WhitePearl] Miscellaneous"
 	}
 
 	ItemDisabledTooltip: {
@@ -13,7 +16,7 @@ ClientConfig: {
 
 	ItemBalanceTooltip: {
 		// Label: Item Change Tooltips
-		// Tooltip: Items that are changed in Eternity Mode have a tooltip line explaining the change.
+		// Tooltip: Items that are changed in Eternity Mode have a tooltip line explaining the change
 	}
 
 	RainbowHealThreshold: {
@@ -74,6 +77,34 @@ ClientConfig: {
 	CooldownBarInformationStyle: {
 		// Label: Cooldown Bar Information
 		// Tooltip: Determines what extra information is displayed on the Cooldown Bars
+	}
+
+	ParticleLimit: {
+		// Label: Particle Limit
+		/* Tooltip:
+			'''
+			Controls how many custom particles can exist at once in the world
+			Adjust this if you are experiencing performance issues
+			[c/FF232C:Lowering this value too much will cause affect gameplay, like making certain enemy attacks unnoticeable]
+			''' */
+	}
+
+	ScreenshakeStrength: {
+		// Label: Screenshake Strength
+		/* Tooltip:
+			'''
+			Controls how strong the mod's screenshaking effects are
+			Adjust this if you are experiencing issues regarding motion and/or visual intensity
+			''' */
+	}
+
+	AllowCameraEffects: {
+		// Label: Allow Camera Effects
+		/* Tooltip:
+			'''
+			Whether or not camera effects are allowed to occur, such as camera pans and zooming in
+			[c/FF232C:Note that this will not affect screenshaking]
+			''' */
 	}
 }
 

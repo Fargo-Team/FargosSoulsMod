@@ -11,6 +11,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Misc.DeathBloom.KEY;
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
             Item.width = 30;

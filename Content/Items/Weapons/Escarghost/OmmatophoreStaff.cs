@@ -15,10 +15,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
-            Item.damage = 28;
+            Item.damage = 38;
             Item.DamageType = DamageClass.Magic;
             Item.width = 40;
             Item.height = 44;
@@ -34,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             Item.channel = true;
             Item.shoot = ModContent.ProjectileType<OmmatophoreStaffProj>();
             Item.shootSpeed = 1f;
-            Item.mana = 10;
+            Item.mana = 20;
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)

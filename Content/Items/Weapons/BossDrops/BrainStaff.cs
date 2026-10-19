@@ -12,7 +12,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     public class BrainStaff : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.BrainStaff.KEY;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
             Item.damage = 12;

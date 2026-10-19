@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.NPCs;
- 
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;

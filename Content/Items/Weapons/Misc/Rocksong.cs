@@ -15,10 +15,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     public class Rocksong : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Rocksong.KEY;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
-            Item.damage = 15;
+            Item.damage = 18;
             Item.DamageType = DamageClass.Magic;
             Item.width = 38;
             Item.height = 46;
@@ -253,7 +256,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             if (Main.rand.NextBool(3))
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.WhiteTorch);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.ShimmerTorch);
                 d.noGravity = true;
                 d.noLight = true;
             }
@@ -292,7 +295,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             for (int i = 0; i < 12; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PortalBoltTrail, Alpha: 255, newColor: Color.Gray);
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PortalBoltTrail, Alpha: 255, newColor: Color.Purple);
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = Projectile.Center.DirectionTo(Main.dust[d].position) * Main.dust[d].velocity.Length();
             }
@@ -306,7 +309,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(Color.SlateGray, Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(Color.MediumPurple, Color.Transparent, completionRatio) * 0.7f;
         }
         private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
@@ -324,7 +327,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
 
 
-            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.SlateGray * 0.8f, 2f);
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.MediumPurple * 0.8f, 2f);
             return false;
         }
 

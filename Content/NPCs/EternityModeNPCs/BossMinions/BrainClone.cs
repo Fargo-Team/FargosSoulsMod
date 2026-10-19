@@ -35,10 +35,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.knockBackResist = 0f;
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
-
             NPC.Opacity = 0;
-
-
         }
 
         public ref float Side => ref NPC.ai[0];
@@ -72,8 +69,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 NPC.DelBuff(0);
             }
 
-            Lighting.AddLight(NPC.Center, new Vector3(1, 1, 1));
-
             if (NPC.Opacity < 0.7f)
                 NPC.Opacity += 0.1f;
             else
@@ -82,8 +77,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.target = brain.target;
             NPC.damage = brain.damage;
             NPC.defDamage = brain.defDamage;
-            NPC.defense = brain.defense;
-            NPC.defDefense = brain.defDefense;
             NPC.life = brain.life;
             NPC.lifeMax = brain.lifeMax;
             NPC.knockBackResist = 0;
@@ -161,34 +154,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             }
         }
 
-        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
-        {
-            modifiers.Null();
-        }
-
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            if (NPC.life <= 0)
-            {
-                //SoundEngine.PlaySound(NPC.DeathSound, NPC.Center);
-                for (int i = 0; i < 40; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2.5f;
-                    Main.dust[d].scale += 0.5f;
-                }
-            }
-        }
-
-        public override bool CheckActive()
-        {
-            return false;
-        }
+        public override bool CheckActive() => false;
 
         public override bool CheckDead()
         {
-            NPC.FargoSouls().Needled = false;
-
             NPC brain = FargoSoulsUtil.NPCExists(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu);
             if (brain.Alive())
             {
@@ -198,11 +167,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             return false;
         }
 
-        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
-        {
-            return false;
-        }
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) => false;
 
+        public override Color? GetAlpha(Color drawColor) => Color.Lerp(drawColor, Color.White, 0.25f);
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (!Terraria.GameContent.TextureAssets.Npc[NPCID.BrainofCthulhu].IsLoaded)

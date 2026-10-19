@@ -112,3 +112,8 @@ MutantAchievement: {
 	FriendlyName: Ужас
 	Description: Победите Мутанта — старшего, самого сильного из трёх собратьев.
 }
+
+SoulOfEternityAchievement: {
+	// FriendlyName: Soul Of Eternity Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
+}

@@ -1,0 +1,51 @@
+﻿using FargowiltasSouls.Common.Graphics.Layering;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+
+namespace FargowiltasSouls.Common.Graphics.Particles.Emitters;
+
+public static class SparkParticleEmitter
+{
+    private static Asset<Texture2D> SparkParticleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.SparkParticle.Asset;
+
+    public static void SpawnSpark(ParticleSpawnSettings settings, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
+    {
+        FadeInOutParticle particle = GlobalParticlePools.FadeInOutParticlePool.RequestParticle();
+        particle.SetBasicInfo(SparkParticleTexture);
+        particle.MapSpawnSettings(settings);
+        particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+
+        particle.NormalizedFadeInTime = 0.5f;
+        particle.NormalizedFadeOutTime = 0.5f;
+        particle.VelocityMultiplier = new Vector2(0.95f);
+        particle.ScaleMultiplier = new Vector2(0.95f);
+        particle.RotateTowardsVelocity = true;
+        particle.RotationOffset = MathHelper.PiOver2;
+
+        GlobalParticleSystem.AddParticleToSystem(particle, drawLayer, pixelated);
+    }
+
+    public static void SpawnSparkWthBloom(ParticleSpawnSettings settings, Color? bloomColor = null, float bloomOpacity = 0.2f, Vector2? bloomScale = null, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
+    {
+        FadeInOutBackglowParticle particle = GlobalParticlePools.FadeInOutBackglowParticlePool.RequestParticle();
+        particle.SetBasicInfo(SparkParticleTexture);
+        particle.MapSpawnSettings(settings);
+        particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+
+        particle.NormalizedFadeInTime = 0.01f;
+        particle.NormalizedFadeOutTime = 0.02f;
+        particle.VelocityMultiplier = new Vector2(0.95f);
+        particle.ScaleMultiplier = new Vector2(0.95f);
+        particle.BackingBloomDrawColor = bloomColor ?? Color.White;
+        particle.BackingBloomOpacity = bloomOpacity;
+        particle.BackingBloomScale = bloomScale ?? Vector2.One * 0.2f;
+        particle.RotateTowardsVelocity = true;
+        particle.RotationOffset = MathHelper.PiOver2;
+
+        GlobalParticleSystem.AddParticleToSystem(particle, drawLayer, pixelated);
+    }
+}

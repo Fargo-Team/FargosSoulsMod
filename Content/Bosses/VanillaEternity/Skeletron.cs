@@ -1,5 +1,5 @@
 using Daybreak.Common.Mathematics;
- 
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -192,6 +192,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
             }
 
+            if (BabyGuardianTimer <= 28 && BabyGuardianTimer != 0)
+                frameCounter++;
+            else
+            {
+                currentFrame = 0;
+                frameCounter = 0;
+            }
+
             if (Main.IsItDay()) // dg
             {
                 noArms = true;
@@ -249,7 +257,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     else if (timer == dashStart)
                     {
-                        SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.SkeletronDash, npc.Center);
                         VelocityOverride = npc.velocity;
                     }
                     else if (timer <= dashStart + dashWindup)
@@ -259,6 +267,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else if (timer <= dashStart + dashWindup + dashTime)
                     {
                         VelocityOverride += npc.DirectionTo(Target.Center) * 1.25f;
+                        var metaball = ModContent.GetInstance<SkeletronMetaball>();
+
+                        for (int i = 0; i < 4; i++)
+                        {
+                            Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
+                            metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f), NPC.width * 0.8f);
+                        }
 
                         int freq = 10;
                         if (timer % freq == 0)
@@ -286,7 +301,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (P1State == 0 && npc.ai[2] < 350) // skip the last one for fairer transition
                     {
 
-                        SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.SkeletronClinging, npc.Center);
 
                         SprayHomingBabies(npc);
                     }
@@ -339,7 +354,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else
                         {
-                            SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.SkeletronClinging, npc.Center);
 
                             BigHeartFan(npc);
 
@@ -374,14 +389,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         DGSpeedRampup++;
                 }
                 
-            }
-
-            if (BabyGuardianTimer <= 28 && BabyGuardianTimer != 0)
-                frameCounter++;
-            else
-            {
-                currentFrame = 0;
-                frameCounter = 0;
             }
 
             return result;
@@ -700,7 +707,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (Phase == 3 && P1Timer % 240 == 180)
             {
-                SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.SkeletronClinging, NPC.Center);
                 BigHeartFan(NPC);
             }
 
@@ -724,7 +731,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (Phase == 3 && P1Timer == hoverTime / 2)
                 {
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.SkeletronClinging, NPC.Center);
                     SprayHomingBabies(NPC);
                 }
                 var idealPos = Target.Center + Target.DirectionTo(NPC.Center) * 400; // tweak number
@@ -752,7 +759,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (Phase == 3 && P1Timer % 240 == 180)
             {
-                SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.SkeletronClinging, NPC.Center);
                 BigHeartFan(NPC);
             }
 
@@ -786,7 +793,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (Phase == 3 && P1Timer == 60)
                 {
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.SkeletronClinging, NPC.Center);
                     BigHeartFan(NPC);
                 }
 
@@ -1131,6 +1138,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     if (Timer == LungeWindup)
                     {
+                        SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing with { Pitch = 0.4f}, npc.Center);
                         storedVel = npc.SafeDirectionTo(player.Center) * 17.75f;
                         float mod = WorldSavingSystem.MasochistModeReal ? 0.3f : 0.5f; // compensate for both hands punching
                         head.velocity += storedVel * mod;
@@ -1313,6 +1321,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         storedVel = Vector2.UnitX * npc.HorizontalDirectionTo(player.Center) * 30;
                         head.velocity += storedVel / 2;
+                        SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing, npc.Center);
                     }
                     if (Timer > LungeWindup + 10 && Timer <= LungeWindup + 30)
                     {
@@ -1396,6 +1405,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (AI_Timer == prepTime)
                 {
                     storedVel = Vector2.UnitY * 30;
+                    SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing with { Pitch = -0.5f}, npc.Center);
                 }
                 if (AI_Timer > prepTime)
                 {

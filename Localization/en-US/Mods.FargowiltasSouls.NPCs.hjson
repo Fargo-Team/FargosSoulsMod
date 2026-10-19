@@ -5,7 +5,7 @@ AbomBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/AbomsCurse]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/AbomsCurse].
 		DespawnMessage: Abominationn sees no worthy opponent...
 		KilledAllMessage: Abominationn has destroyed everyone.
 	}
@@ -18,7 +18,7 @@ TrojanSquirrel: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/SquirrelCoatofArms]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/SquirrelCoatofArms].
 		DespawnMessage: Trojan Squirrel returns to its squirrel clan...
 	}
 }
@@ -152,7 +152,7 @@ MutantBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse].
 		DespawnMessage: Mutant seals its power once more...
 		KilledAllMessage: Mutant has eviscerated everyone under its hands.
 	}
@@ -277,7 +277,7 @@ DeviBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/DevisCurse]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/DevisCurse].
 		DespawnMessage: Deviantt bores of the battle...
 		KilledAllMessage: Deviantt is satisfied with its show of love.
 	}
@@ -409,7 +409,7 @@ Tyrantlion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
-		SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony]
+		SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony].
 		DespawnMessage: Tyrantlion burrows back into the sand...
 		KilledAllMessage: Tyrantlion has protected its colony.
 	}
@@ -432,7 +432,7 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch]
+		SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch].
 		DespawnMessage: Escarghost vanishes between the mist..
 		KilledAllMessage: Escarghost has led all to be lost in the mist.
 	}

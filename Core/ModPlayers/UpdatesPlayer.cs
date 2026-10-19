@@ -1,6 +1,7 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -669,7 +670,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (HallowRepelTime > 0 && !Player.HasEffect<HallowEffect>())
                 HallowRepelTime = 0;
 
-            if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
+            if (Player.channel && Player.HeldItem != null && Player.HeldItem.IsWeaponWithDamageClass(false) && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
                 WeaponUseTimer = 2;
             if (--WeaponUseTimer < 0)
                 WeaponUseTimer = 0;

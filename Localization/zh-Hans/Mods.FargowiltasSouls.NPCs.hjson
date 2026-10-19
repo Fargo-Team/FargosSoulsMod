@@ -152,7 +152,7 @@ MutantBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse]
+		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse].
 		DespawnMessage: 突变体再次将自己的力量封印起来……
 		KilledAllMessage: 突变体肃清了他周围的每一个生灵。
 	}
@@ -448,7 +448,7 @@ Tyrantlion: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony]
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony].
 		// DespawnMessage: Tyrantlion burrows back into the sand...
 		// KilledAllMessage: Tyrantlion has protected its colony.
 	}
@@ -471,7 +471,7 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch]
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch].
 		// DespawnMessage: Escarghost vanishes between the mist..
 		// KilledAllMessage: Escarghost has led all to be lost in the mist.
 	}

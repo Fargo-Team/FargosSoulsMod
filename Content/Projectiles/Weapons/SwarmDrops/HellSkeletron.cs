@@ -1,8 +1,7 @@
- 
+using System;
 using FargowiltasSouls.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.tileCollide = true;
             Projectile.timeLeft = 120;
             Projectile.extraUpdates = 1;
-            Projectile.scale = 1.25f;
+            //Projectile.scale = 1.25f;
             Projectile.hide = true;
 
             Projectile.usesIDStaticNPCImmunity = true;
@@ -50,17 +49,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            //target.immune[Projectile.owner] = 8;
             target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 60);
         }
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 4; i++)
             {
-                Vector2 pos = Projectile.position;
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Bone, 0, 0, 100, default, 1.5f);
-                Main.dust[dust].noGravity = true;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 1.5f);
+                Main.dust[d].noGravity = true;
             }
         }
 

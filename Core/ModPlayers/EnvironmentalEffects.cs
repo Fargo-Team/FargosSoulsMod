@@ -83,11 +83,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //certain enemies go crazy
             }
 
-            if (Player.ZoneCorrupt && !fargoSoulsPlayer.PureHeart)
-            {
-                FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Darkness, 2);
-            }
-
             if (Player.ZoneHallow)
             {
                 HallowedIlluminated(); //pheart prevents dr reduction

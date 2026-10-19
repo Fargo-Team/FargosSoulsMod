@@ -5,7 +5,7 @@ AbomBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/AbomsCurse]
+		SpawnInfo: Используйте [i:FargowiltasSouls/AbomsCurse].
 		DespawnMessage: Отвратт не смог найти достойного соперника...
 		KilledAllMessage: Отвратт уничтожил всех до единого.
 	}
@@ -18,7 +18,7 @@ TrojanSquirrel: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SquirrelCoatofArms]
+		SpawnInfo: Используйте [i:FargowiltasSouls/SquirrelCoatofArms].
 		DespawnMessage: Троянская белка возвращается к своему беличьему клану...
 	}
 }
@@ -31,7 +31,7 @@ CosmosChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в космосе.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в космосе.
 		DespawnMessage: Эридан, чемпион Космоса возвращается к звёздам...
 		KilledAllMessage: Эридан, чемпион Космоса поверг всех врагов.
 	}
@@ -42,7 +42,7 @@ EarthChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.EarthChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в преисподней.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в преисподней.
 		DespawnMessage: Чемпион Земли скрывается под магмой...
 	}
 }
@@ -56,7 +56,7 @@ LifeChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в освящении днём.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в освящении днём.
 		DespawnMessage: Чемпион Жизни угасает...
 	}
 }
@@ -66,7 +66,7 @@ NatureChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в снежном биоме под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в снежном биоме под землёй.
 		DespawnMessage: Чемпион Природы вновь впадает в спячку...
 	}
 }
@@ -78,7 +78,7 @@ ShadowChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.ShadowChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в порче или багрянце ночью.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в порче или багрянце ночью.
 		DespawnMessage: Чемпион Смерти растворяется во тьме...
 	}
 }
@@ -90,7 +90,7 @@ SpiritChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.SpiritChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в пустыне под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в пустыне под землёй.
 		DespawnMessage: Чемпион Духа исчезает в пустыне...
 	}
 }
@@ -102,7 +102,7 @@ TerraChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TerraChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] под землёй.
 		DespawnMessage: Чемпион Терры исчезает в пещерах...
 	}
 }
@@ -115,7 +115,7 @@ TimberChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] на поверхности днём.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] на поверхности днём.
 		DespawnMessage: Чемпион Дерева возвращается к своему беличьему клану...
 	}
 }
@@ -127,7 +127,7 @@ WillChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.WillChampion.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/SigilOfChampions] в океане.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в океане.
 		DespawnMessage: Чемпион Воли возвращается в глубины...
 	}
 }
@@ -152,7 +152,7 @@ MutantBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/MutantsCurse].
+		SpawnInfo: Используйте [i:FargowiltasSouls/MutantsCurse].
 		DespawnMessage: Мутант вновь запечатывает свою мощь...
 		KilledAllMessage: Мутант истребил всех, кто попался под руку.
 	}
@@ -277,7 +277,7 @@ DeviBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/DevisCurse]
+		SpawnInfo: Используйте [i:FargowiltasSouls/DevisCurse].
 		DespawnMessage: Девиантт наскучила эта битва...
 		KilledAllMessage: Девиантт довольна своим шоу любви.
 	}
@@ -303,7 +303,7 @@ Lifelight: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/CrystallineEffigy] в освящении днём.
+		SpawnInfo: Используйте [i:FargowiltasSouls/CrystallineEffigy] в освящении днём.
 		DespawnMessage: Жизнесвет угасает...
 	}
 
@@ -315,7 +315,7 @@ BanishedBaron: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
-		SpawnInfo: Призывается при использовании [i:FargowiltasSouls/MechLure] под водой в океане.
+		SpawnInfo: Используйте [i:FargowiltasSouls/MechLure] под водой в океане.
 		DespawnMessage: Бранный Барон опускается глубже на дно...
 	}
 
@@ -392,7 +392,7 @@ UnconsciousDeviantt: {
 
 ReleasedMutant: {
 	DisplayName: ???
-	Chat: *зевок* ...кто посмел меня разбудить? Какой большой слизень-монстр? ...ты про мою кровать? Ай, неважно. Потом новую найду.
+	Chat: *зевок* ...кто посмел меня разбудить? Какой большой слизень-монстр? ...ты про мою кровать? Ай, забудь. Потом новую найду.
 	TalkToHim: Кто ты?
 	Introduction: Ты обо мне уже знаешь. А ты кто такой? Не надо имён. Надо знать, сколько денег ты потратишь на то, чем я торгую.
 }
@@ -409,7 +409,7 @@ Tyrantlion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
-		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/ForbiddenScarab]песчаной бури или при использовании [i:FargowiltasSouls/PortableAntColony]
+		SpawnInfo: Подождите какое-то время в [i:Fargowiltas/ForbiddenScarab]песчаной буре или используйте [i:FargowiltasSouls/PortableAntColony].
 		DespawnMessage: Муравьиный лев-тиран закапывается обратно в песок...
 		KilledAllMessage: Муравьиный лев-тиран защитил свою колонию.
 	}
@@ -432,7 +432,7 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]метели или при использовании [i:FargowiltasSouls/SlimyBranch]
+		SpawnInfo: Подождите какое-то время в [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]метели или используйте [i:FargowiltasSouls/SlimyBranch].
 		DespawnMessage: Эскардух пропадает в тумане...
 		KilledAllMessage: Эскардух увёл всех в непроглядный туман.
 	}
@@ -447,4 +447,4 @@ Chipmunk.DisplayName: Бурундук
 SquirrelSquire.DisplayName: Белка-оруженосец
 Bungus.DisplayName: Прыгрибок
 SquirrelMage.DisplayName: Белка-маг
-// Beehive.DisplayName: Beehive
+Beehive.DisplayName: Улей

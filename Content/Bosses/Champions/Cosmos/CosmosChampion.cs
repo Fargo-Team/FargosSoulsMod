@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;

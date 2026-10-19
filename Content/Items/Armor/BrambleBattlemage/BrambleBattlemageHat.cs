@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
                     }
 
                     //non-reworked spears or other melee held styles that need to be dictated by global iframes
-                    if (projectile.aiStyle == ProjAIStyleID.Spear && (!SpearRework.ReworkedSpears.Contains(projectile.type) || !WorldSavingSystem.EternityMode || !SoulConfig.Instance.WeaponReworks)
+                    if (projectile.aiStyle == ProjAIStyleID.Spear && !SpearRework.Reworked(projectile.type)
                         || projectile.aiStyle == ProjAIStyleID.Drill || projectile.aiStyle == ProjAIStyleID.Yoyo)
                         useSpeed = Math.Min(10f, useSpeed);
                 }

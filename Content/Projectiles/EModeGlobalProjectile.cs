@@ -1534,7 +1534,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (SpearRework.ReworkedSpears.Contains(projectile.type) && PerformSafetyChecks(projectile, SourceItemType, out _, "SpearRework"))
+            if (SpearRework.Reworked(projectile.type) && PerformSafetyChecks(projectile, SourceItemType, out _, "SpearRework"))
             {
                 modifiers.SourceDamage *= 1.5f;
             }

@@ -20,21 +20,74 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items
 {
+    public class VanillaSwordSlashChanges : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+        public int tL = -1;
+        public List<int> AffectedProjectileTypes = [
+            ProjectileID.NightsEdge,
+            ProjectileID.TrueNightsEdge,
+            ProjectileID.Excalibur,
+            ProjectileID.TrueExcalibur,
+            ProjectileID.TerraBlade2
+            ];
+        public override bool PreAI(Projectile projectile)
+        {
+            if (!WorldSavingSystem.EternityMode)
+                return base.PreAI(projectile);
+            if (!SoulConfig.Instance.WeaponReworks)
+                return base.PreAI(projectile);
+
+            if (AffectedProjectileTypes.Contains(projectile.type))
+            {
+                if (tL == -1)
+                    tL = projectile.timeLeft;
+
+                Player player = Main.player[projectile.owner];
+                if (projectile.timeLeft > tL - 18)
+                    projectile.extraUpdates = 1;
+                else projectile.extraUpdates = 0;
+
+                if (projectile.type != ProjectileID.NightsEdge && projectile.type != ProjectileID.TrueNightsEdge)
+                projectile.ai[0] = (float)(player.direction * (int)player.FargoSouls().swingDirection);
+
+                projectile.spriteDirection = projectile.direction = player.direction * player.FargoSouls().swingDirection;
+            }
+
+            return base.PreAI(projectile);
+        }
+    }
     public partial class SwordGlobalItem : GlobalItem
     {
         private static ParticlePool<BroadswordSlashParticle> broadswordSlashPool = new(25, () => new BroadswordSlashParticle());
 
         public override void Load()
         {
+            On_Player.ItemCheck_StartActualUse += ItemCheck_StartActualUse;
             On_Player.ApplyAttackCooldown += ApplyAttackCooldown1;
             On_Player.ApplyAttackCooldown_int += ApplyAttackCooldown2;
             On_Player.ItemCheck_MeleeHitNPCs += ItemCheck_MeleeHitNPCs;
         }
         public override void Unload()
         {
+            On_Player.ItemCheck_StartActualUse -= ItemCheck_StartActualUse;
             On_Player.ApplyAttackCooldown -= ApplyAttackCooldown1;
             On_Player.ApplyAttackCooldown_int -= ApplyAttackCooldown2;
             On_Player.ItemCheck_MeleeHitNPCs -= ItemCheck_MeleeHitNPCs;
+        }
+        private static void ItemCheck_StartActualUse(On_Player.orig_ItemCheck_StartActualUse orig, Player self, Item sItem)
+        {
+            if (BroadswordRework(sItem, self))
+            {
+                var sound = sItem.UseSound;
+
+                sItem.UseSound = null;
+                orig(self, sItem);
+                sItem.UseSound = sound;
+
+                return;
+            }
+            orig(self, sItem);
         }
         private void ApplyAttackCooldown2(On_Player.orig_ApplyAttackCooldown_int orig, Player self, int frames)
         {
@@ -67,14 +120,14 @@ namespace FargowiltasSouls.Content.Items
                 if (item.UseSound == SoundID.Item1) sound = sound.WithPitchOffset(1.5f - (float)(item.useAnimation / 24f));
 
                 SwingSound = sound;
-                item.UseSound = null;
+                //item.UseSound = null;
 
-                if (SwordGlobalItem_Defaults.AllCustomSlashes.Length > item.type)
+                if (ItemColor_Defaults.AllColors.Length > item.type)
                 {
-                    if (SwordGlobalItem_Defaults.AllCustomSlashes[item.type].Color.HasValue)
+                    if (ItemColor_Defaults.AllColors[item.type].Color.HasValue)
                     {
-                        SlashColor = SwordGlobalItem_Defaults.AllCustomSlashes[item.type].Color.GetValueOrDefault(Color.White);
-                        SlashGlow = SwordGlobalItem_Defaults.AllCustomSlashes[item.type].Glow;
+                        SlashColor = ItemColor_Defaults.AllColors[item.type].Color.GetValueOrDefault(Color.White);
+                        SlashGlow = ItemColor_Defaults.AllColors[item.type].Glow;
                     }
                 }
             }
@@ -206,7 +259,7 @@ namespace FargowiltasSouls.Content.Items
                 hitbox = new Rectangle(0, 0, itemWidth, itemWidth);
                 hitbox.Inflate(itemWidth / 7, itemWidth / 7);
                 hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(mplayer.useRotation + player.itemRotation) - hitbox.Size() / 2).ToPoint();
-                
+
                 if (player.itemAnimation < player.itemAnimationMax - 10)
                     noHitbox = true;
             }
@@ -235,8 +288,93 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            SwordGlobalItem_Defaults.NewShootLogic(out bool shoot, item, player, source, position, velocity, type, damage, knockback);
+            NewShootLogic(out bool shoot, item, player, source, position, velocity, type, damage, knockback);
             return shoot && base.Shoot(item, player, source, position, velocity, type, damage, knockback);
         }
+        public static void NewShootLogic(out bool shoot, Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            if (SwordGlobalItem.BroadswordRework(item, player))
+            {
+                shoot = false;
+                switch (item.type)
+                {
+                    case ItemID.LightsBane:
+                        {
+                            Vector2 vector54 = new Vector2(player.direction, player.gravDir * 4f).SafeNormalize(Vector2.UnitY).RotatedBy(player.FargoSouls().useRotation + (Main.rand.NextFloatDirection() * 0.5f));
+                            Vector2 searchCenter = player.MountedCenter + new Vector2(70, -20 * player.direction).RotatedBy(player.FargoSouls().useRotation) + vector54 * -10f;
+                            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(searchCenter, 50f));
+                            if (target != null && target.Alive())
+                                searchCenter = target.Center + Main.rand.NextVector2Circular(target.width / 2, target.height / 2);
+                            else searchCenter += Main.rand.NextVector2Circular(20f, 20f);
+
+                            float ai8 = 1f;
+                            if (Main.rand.Next(100) < player.ActualClassCrit(DamageClass.Melee))
+                            {
+                                ai8 = 2f;
+                                damage *= 2;
+                            }
+
+                            Projectile.NewProjectile(player.GetSource_ItemUse_WithPotentialAmmo(item, item.useAmmo), searchCenter, vector54 * 0.001f, type, (int)(damage * 0.5f), knockback, player.whoAmI, ai8);
+                            NetMessage.SendData(MessageID.PlayerControls, -1, -1, null, player.whoAmI);
+                            break;
+                        }
+
+                    case ItemID.BladeofGrass:
+                        {
+                            Vector2 vector55 = player.MountedCenter + new Vector2(70f, -40f).RotatedBy(player.FargoSouls().useRotation + MathHelper.ToRadians(player.FargoSouls().useDirection == 1 ? 15 : 30)) * player.gravDir;
+                            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(vector55, 150f));
+                            if (target != null && target.Alive())
+                                vector55 = Main.rand.NextVector2FromRectangle(target.Hitbox);
+                            else vector55 += Main.rand.NextVector2Circular(20f, 20f);
+
+                            Vector2 vector56 = player.Center + new Vector2(Main.rand.NextFloatDirection() * player.width / 2f, player.height / 2) * player.gravDir;
+                            Vector2 v6 = vector55 - vector56;
+                            float num175 = (MathHelper.Pi + MathHelper.TwoPi * Main.rand.NextFloat() * 1.5f) * (-player.direction * player.gravDir);
+                            int num176 = 60;
+                            float num177 = num175 / (float)num176;
+                            float num178 = 16f;
+                            float num179 = v6.Length();
+                            if (Math.Abs(num177) >= 0.17f)
+                                num177 *= 0.7f;
+
+                            Vector2 vector57 = Vector2.UnitX * num178;
+                            Vector2 v7 = vector57;
+                            int num180 = 0;
+                            while (v7.Length() < num179 && num180 < num176)
+                            {
+                                num180++;
+                                v7 += vector57;
+                                vector57 = vector57.RotatedBy(num177);
+                            }
+
+                            float num181 = v7.ToRotation();
+                            Vector2 spinningpoint2 = v6.SafeNormalize(Vector2.UnitY).RotatedBy(0f - num181 - num177) * num178;
+                            if (num180 == num176)
+                                spinningpoint2 = new Vector2(1, 0f).RotatedBy(player.FargoSouls().useRotation) * num178;
+
+                            if (target == null || !target.Alive())
+                            {
+                                vector56.Y -= player.gravDir * 24f;
+                                spinningpoint2 = spinningpoint2.RotatedBy(player.direction * player.gravDir * MathHelper.TwoPi * 0.14f);
+                            }
+
+                            Projectile.NewProjectile(player.GetSource_ItemUse_WithPotentialAmmo(item, item.useAmmo), vector56, spinningpoint2, type, (int)(damage * 0.25f), knockback, player.whoAmI, num177, num180);
+                            break;
+                        }
+
+                    case ItemID.DD2SquireBetsySword:
+                        {
+                            velocity = velocity.Length() * player.DirectionTo(Main.MouseWorld);
+                            position = player.RotatedRelativePoint(player.MountedCenter) + velocity;
+                            Projectile.NewProjectile(player.GetSource_ItemUse_WithPotentialAmmo(item, item.useAmmo), position, velocity, type, damage, knockback, player.whoAmI);
+                            break;
+                        }
+
+                    default: shoot = true; break;
+                }
+            }
+            else shoot = true;
+        }
     }
+
 }

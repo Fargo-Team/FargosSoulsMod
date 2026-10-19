@@ -1,7 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Core;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;

@@ -12,7 +12,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Common.Graphics.Particles.Core;
+namespace FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 
 public class GlobalParticleSystem : ModSystem
 {

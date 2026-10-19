@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Core;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles;

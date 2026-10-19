@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Layering;
-using FargowiltasSouls.Common.Graphics.Particles.Core;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;

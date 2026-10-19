@@ -3,7 +3,7 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.Graphics.Renderers;
 
-namespace FargowiltasSouls.Common.Graphics.Particles.Core;
+namespace FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 
 public abstract class BaseParticle : IPooledParticle, IParticle
 {

@@ -1,6 +1,6 @@
 ﻿using Daybreak.Common.Rendering;
 using FargowiltasSouls.Common.Graphics.Layering;
-using FargowiltasSouls.Common.Graphics.Particles.Core;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

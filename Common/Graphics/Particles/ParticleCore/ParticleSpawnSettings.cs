@@ -1,4 +1,4 @@
-﻿namespace FargowiltasSouls.Common.Graphics.Particles.Core;
+﻿namespace FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 
 public struct ParticleSpawnSettings
 {

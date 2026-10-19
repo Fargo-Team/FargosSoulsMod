@@ -1,10 +1,9 @@
-﻿ 
+﻿
+using System;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -58,7 +57,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                 Projectile.Center = Projectile.position;
                 Projectile.Opacity = 0f;
 
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath19 with { Pitch = -0.5f, MaxInstances = 10 }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item110 with { Pitch = -0.3f, MaxInstances = 10 }, Projectile.Center);
 
                 float radius = Projectile.width;
                 float intensity = 0.33f;

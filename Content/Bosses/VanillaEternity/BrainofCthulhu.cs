@@ -179,11 +179,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (PhaseTwo)
             {
-                Lighting.AddLight(npc.Center, (Color.White * 1f).ToVector3());
                 npc.dontTakeDamage = false;
                 npc.knockBackResist = 0;
-
-                // Main.LocalPlayer.AddBuff(BuffID.Confused, 2);
 
                 if (ConfusionCooldown > 0)
                     ConfusionCooldown--;
@@ -364,6 +361,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 FargoSoulsUtil.AddDebuffFixedDuration(player, BuffID.Confused, dashTime - confusionTime);
                                 SoundEngine.PlaySound(SoundID.NPCDeath17, Main.LocalPlayer.Center);
 
+                                if (FargoSoulsUtil.HostCheck)
+                                    Projectile.NewProjectile(npc.GetSource_FromAI(), player.Center - Vector2.UnitY * 16f, Vector2.Zero, ProjectileID.BrainOfConfusion, 0, 0);
+
                                 for (int i = 0; i < 24; i++)
                                 {
                                     Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
@@ -487,6 +487,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 float i = (Timer - projStart) / freq;
                                 i = (int)i;
+                                SoundEngine.PlaySound(SoundID.Item17 with { Pitch = 0.3f, MaxInstances = 5}, npc.Center);
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     int side = Timer % (2 * freq) == 0 ? 1 : -1;
@@ -808,6 +809,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override Color? GetAlpha(NPC npc, Color drawColor)
         {
+            drawColor = Color.Lerp(drawColor, Color.White, 0.25f);
             if (!ManuallyDrawing)
                 drawColor *= WorldSavingSystem.MasochistModeReal ? (1 - CloneFade) : 0;
             drawColor *= npc.Opacity;
@@ -815,7 +817,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-
             Asset<Texture2D> texture = TextureAssets.Npc[npc.type];
             ManuallyDrawing = true;
             Color color = npc.GetAlpha(drawColor);
@@ -989,8 +990,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return result;
 
             npc.Opacity = brain.Opacity;
-
-            Lighting.AddLight(npc.Center, (Color.White * 1f).ToVector3());
 
             int teleportTime = BrainofCthulhu.TeleportTime;
             float indexFrac = 0f;
@@ -1197,6 +1196,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.active = false;
             return false;
         }
+        public override Color? GetAlpha(NPC npc, Color drawColor) => npc.IsABestiaryIconDummy ? null : Color.Lerp(drawColor, Color.White, 0.25f);
 
         public override void LoadSprites(NPC npc, bool recolor)
         {

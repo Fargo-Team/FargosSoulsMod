@@ -107,6 +107,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC.deerclopsBoss = npc.whoAmI;
             EModeGlobalNPC.deerBoss = npc.whoAmI;
 
+            // npc.wet doesn't get updated if an NPC has tile collision disabled, so just constantly set it false
+            // This fixes friendly bees not homing in on it
+            npc.wet = false;
+
             const int MaxBerserkTime = 600;
 
             BerserkSpeedupTimer -= 1;

@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.hide = false;
             }
 
-            Projectile.rotation += 1f * Math.Sign(Projectile.velocity.X);
+            Projectile.rotation += 0.25f * Math.Sign(Projectile.velocity.X);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

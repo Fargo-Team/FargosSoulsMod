@@ -4568,3 +4568,12 @@ ExplorerVest: {
 	DisplayName: Жилет исследователя
 	Tooltip: Увеличивает отбрасывание ваших атак 20%
 }
+
+Beel: {
+	// DisplayName: Beel
+	/* Tooltip:
+		'''
+		Briefly charges electric energy off hooked blocks
+		Douses you in honey and jolts enemies after charging
+		''' */
+}

@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.penetrate = -1;
-            Projectile.scale = 1.3f;
+            Projectile.scale = 1.15f;
             Projectile.frame = 1;
 
             Projectile.usesIDStaticNPCImmunity = true;
@@ -84,6 +84,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath52 with { Volume = 0.5f, Pitch = 0.2f }, Projectile.Center);
+            for (int i = 0; i < 12; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.DungeonSpirit, Scale: 1.6f);
+                d.noGravity = true;
+                d.velocity += Projectile.velocity;
+            }
         }
 
         public override Color? GetAlpha(Color lightColor)

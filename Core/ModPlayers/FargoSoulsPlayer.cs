@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
+using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
@@ -1548,6 +1549,16 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.statLife > Player.statLifeMax2)
                 Player.statLife = Player.statLifeMax2;
             Player.HealEffect(amount);
+        }
+
+        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+        {
+            //~6% chance, remember that honey fishing is also slow
+            if (attempt.inHoney && attempt.veryrare && Main.rand.NextBool(3) && !attempt.crate)
+            {
+                itemDrop = ModContent.ItemType<Beel>();
+                return;
+            }
         }
 
         public override void CopyClientState(ModPlayer clientClone)

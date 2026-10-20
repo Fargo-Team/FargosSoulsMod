@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.hide = false;
             }
 
-            Projectile.rotation += 0.4f * Math.Sign(Projectile.velocity.X);
+            Projectile.rotation += 0.25f * Math.Sign(Projectile.velocity.X);
 
             var metaball = ModContent.GetInstance<HellZoneMetaball>();
             Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.height / 3f);

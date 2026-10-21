@@ -1,11 +1,9 @@
-﻿ 
-using FargowiltasSouls.Content.Items;
+﻿using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
 {
     public class DarkBall : LightBall
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Accessories.LithosphericCluster.DarkBall.KEY;
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.LithosphericLantern.DarkBall.KEY;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -67,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
                             {
                                 for (int i = 0; i < Main.maxProjectiles; i++)
                                 {
-                                    if (Main.projectile[i].type == ModContent.ProjectileType<LithosphericLanternMinion>() && Main.projectile[i].owner == p.whoAmI && Main.projectile[i].active)
+                                    if (Main.projectile[i].type == ModContent.ProjectileType<GloomingLantern>() && Main.projectile[i].owner == p.whoAmI && Main.projectile[i].active)
                                     {
                                         Main.projectile[i].localAI[0] += 30; //charge
                                         break;

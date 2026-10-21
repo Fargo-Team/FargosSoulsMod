@@ -126,7 +126,7 @@ DeerclawpsEffect: След из шипов при рывке
 TimsConcoctionEffect: Смесь Тима
 NymphPerfumeEffect: Атаки создают сердца
 SqueakEffect: Игрушка-пищалка при уроне
-// LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericCluster.DisplayName}"
+// LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericLantern.DisplayName}"
 PungentMinion: Прислужник-кусок плоти
 WretchedPouchEffect: Теневое пламя несчастья
 DreadShellEffect: Парирование панциря ужаса

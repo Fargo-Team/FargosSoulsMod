@@ -218,7 +218,7 @@ namespace FargowiltasSouls.Core.Systems
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyShellphone", group);
 
             //any litho lantern for the same reason as above
-            group = new RecipeGroup(() => AnyItem("LithosphericCluster"), ModContent.ItemType<LithosphericCluster>(), ModContent.ItemType<LithosphericClusterInactive>());
+            group = new RecipeGroup(() => AnyItem("LithosphericLantern"), ModContent.ItemType<LithosphericLantern>(), ModContent.ItemType<LithosphericLanternInactive>());
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyLithosphericLantern", group);
 
             // any gem

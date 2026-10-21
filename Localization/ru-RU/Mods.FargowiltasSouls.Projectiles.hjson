@@ -402,7 +402,7 @@ OpticRetinazer.DisplayName: Ретиназер
 OpticSpazmatism.DisplayName: Спазматизм
 PalmTreeSentry.DisplayName: Пальма
 PhantasmalBoltTrueEye.DisplayName: Призрачный снаряд
-PhantasmalDeathrayPungent.DisplayName: Святой луч смерти
+// ShadowflameBeam.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: Призрачный луч смерти
 PhantasmalRing.DisplayName: Призрачное кольцо
 PhantasmalRing2.DisplayName: Призрачное кольцо
@@ -670,7 +670,7 @@ ObsidianExplosion.DisplayName: Обсидиановый взрыв
 DeviGuardianHarmless.DisplayName: Страж Деви безобидный
 MagmawJaw.DisplayName: Челюсть Магможора
 MagmawHand.DisplayName: Рука Магможора
-LithosphericLanternMinion.DisplayName: Мрачный фонарь
+// GloomingLantern.DisplayName: Glooming Lantern
 RainLightning.DisplayName: Дождевая молния
 PlanteraTooth.DisplayName: Зуб Плантеры
 PlanteraRitual.DisplayName: Ритуал Плантеры

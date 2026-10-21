@@ -402,7 +402,7 @@ OpticRetinazer.DisplayName: Retinaser
 OpticSpazmatism.DisplayName: Spazmatismo
 PalmTreeSentry.DisplayName: Palmeira
 PhantasmalBoltTrueEye.DisplayName: Raio Fantasmagórico
-PhantasmalDeathrayPungent.DisplayName: Raio da Morte Divino
+// ShadowflameBeam.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: Raio da Morte Fantasmagórico
 PhantasmalRing.DisplayName: Anel Fantasmagórico
 PhantasmalRing2.DisplayName: Anel Fantasmagórico
@@ -670,7 +670,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-// LithosphericLanternMinion.DisplayName: Glooming Lantern
+// GloomingLantern.DisplayName: Glooming Lantern
 // RainLightning.DisplayName: Rain Lightning
 // PlanteraTooth.DisplayName: Plantera Tooth
 // PlanteraRitual.DisplayName: Plantera Ritual

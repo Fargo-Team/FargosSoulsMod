@@ -1,11 +1,9 @@
-﻿using Fargowiltas.Common.Systems.Collections;
- 
+﻿using System.Collections.Generic;
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -14,9 +12,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
-    public class LithosphericCluster : SoulsItem
+    [LegacyName("LumpOfFlesh")]
+    public class LithosphericLantern : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericCluster.KEY;
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericLantern.KEY;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<DreadShellEffect>()];
         public override bool Eternity => true;
@@ -91,13 +90,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool AltFunctionUse(Player player)
         {
             SoundEngine.PlaySound(SoundID.Grab);
-            player.ReplaceItem(Item, ModContent.ItemType<LithosphericClusterInactive>());
+            player.ReplaceItem(Item, ModContent.ItemType<LithosphericLanternInactive>());
             return false;
         }
         public override bool CanRightClick() => true;
         public override void RightClick(Player player)
         {
-            player.ReplaceItem(Item, ModContent.ItemType<LithosphericClusterInactive>());
+            player.ReplaceItem(Item, ModContent.ItemType<LithosphericLanternInactive>());
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -107,9 +106,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             return LithosphericEffect.BaseDamage(Main.LocalPlayer);
         }
     }
-    public class LithosphericClusterInactive : SoulsItem
+    public class LithosphericLanternInactive : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericClusterInactive.KEY;
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericLanternInactive.KEY;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<DreadShellEffect>()];
         public override bool Eternity => true;
@@ -133,21 +132,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            LithosphericCluster.ActiveEffect(player, Item);
+            LithosphericLantern.ActiveEffect(player, Item);
         }
         public override bool? UseItem(Player player) => true;
 
         public override bool AltFunctionUse(Player player)
         {
             SoundEngine.PlaySound(SoundID.Grab);
-            player.ReplaceItem(Item, ModContent.ItemType<LithosphericCluster>());
+            player.ReplaceItem(Item, ModContent.ItemType<LithosphericLantern>());
             return false;
         }
 
         public override bool CanRightClick() => true;
         public override void RightClick(Player player)
         {
-            player.ReplaceItem(Item, ModContent.ItemType<LithosphericCluster>());
+            player.ReplaceItem(Item, ModContent.ItemType<LithosphericLantern>());
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -160,7 +159,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     public class LithosphericEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        public override int ToggleItemType => ModContent.ItemType<LithosphericCluster>();
+        public override int ToggleItemType => ModContent.ItemType<LithosphericLantern>();
         public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().SoulofTheMaster ? 300 : 70);
     }
 }

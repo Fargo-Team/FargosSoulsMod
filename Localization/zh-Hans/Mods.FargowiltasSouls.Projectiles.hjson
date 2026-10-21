@@ -402,7 +402,7 @@ OpticRetinazer.DisplayName: 激光眼
 OpticSpazmatism.DisplayName: 魔焰眼
 PalmTreeSentry.DisplayName: 棕榈树
 PhantasmalBoltTrueEye.DisplayName: 幻影矢
-PhantasmalDeathrayPungent.DisplayName: 神圣死亡射线
+// ShadowflameBeam.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: 幻影死亡射线
 PhantasmalRing.DisplayName: 幻影之环
 PhantasmalRing2.DisplayName: 幻影之环
@@ -670,7 +670,7 @@ ObsidianExplosion.DisplayName: 黑曜石爆炸
 DeviGuardianHarmless.DisplayName: 宝宝守卫者
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-// LithosphericLanternMinion.DisplayName: Glooming Lantern
+// GloomingLantern.DisplayName: Glooming Lantern
 RainLightning.DisplayName: 闪电弧
 PlanteraTooth.DisplayName: 世纪之花牙齿
 PlanteraRitual.DisplayName: 世纪之花结界

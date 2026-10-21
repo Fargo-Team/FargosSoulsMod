@@ -18,8 +18,8 @@ namespace FargowiltasSouls.Content.Buffs.Minions
         public override void Update(Player player, ref int buffIndex)
         {
             player.FargoSouls().PungentEyeballMinion = true;
-            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<LithosphericLanternMinion>()] < 1)
-                Projectile.NewProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<LithosphericLanternMinion>(), 0, 0f, player.whoAmI);
+            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<GloomingLantern>()] < 1)
+                Projectile.NewProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<GloomingLantern>(), 0, 0f, player.whoAmI);
         }
     }
 }

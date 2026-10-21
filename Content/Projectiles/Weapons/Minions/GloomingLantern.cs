@@ -1,4 +1,3 @@
- 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Assets;
@@ -12,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
-    public class LithosphericLanternMinion : ModProjectile
+    public class GloomingLantern : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.LithosphericLanternMinion.KEY;
         public override void SetStaticDefaults()
@@ -72,7 +71,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 if (Projectile.owner == Main.myPlayer)
                 {
                     Projectile.netUpdate = true;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitX.RotatedBy(Projectile.rotation), ModContent.ProjectileType<PhantasmalDeathrayPungent>(), LithosphericEffect.BaseDamage(player), Projectile.knockBack * 2, Projectile.owner, Projectile.identity);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitX.RotatedBy(Projectile.rotation), ModContent.ProjectileType<ShadowflameBeam>(), LithosphericEffect.BaseDamage(player), Projectile.knockBack * 2, Projectile.owner, Projectile.identity);
                 }
             }
 
@@ -88,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     Projectile.localAI[0] += 1f * player.FargoSouls().CachedAttackSpeed;
                     if (player.whoAmI == Main.myPlayer && !player.FargoSouls().SoulofTheMaster)
-                        CooldownBarManager.Activate("LithosphericMinionCharge", FargoTexture.Content.Items.Accessories.Eternity.LithosphericCluster.Asset.Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
+                        CooldownBarManager.Activate("LithosphericMinionCharge", FargoTexture.Content.Items.Accessories.Eternity.LithosphericLantern.Asset.Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
                 }
                 if (Projectile.localAI[0] == chargeTime)
                 {
@@ -109,10 +108,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     if (Projectile.owner == Main.myPlayer)
                     {
                         Projectile.netUpdate = true;
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitX.RotatedBy(Projectile.rotation), ModContent.ProjectileType<PhantasmalDeathrayPungent>(), LithosphericEffect.BaseDamage(player), Projectile.knockBack * 2, Projectile.owner, Projectile.identity);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitX.RotatedBy(Projectile.rotation), ModContent.ProjectileType<ShadowflameBeam>(), LithosphericEffect.BaseDamage(player), Projectile.knockBack * 2, Projectile.owner, Projectile.identity);
                     }
                 }
-                else if (Projectile.localAI[1] >= 0 && Projectile.localAI[0] >= 60 && player.ownedProjectileCounts[ModContent.ProjectileType<PhantasmalDeathrayPungent>()] < 1)
+                else if (Projectile.localAI[1] >= 0 && Projectile.localAI[0] >= 60 && player.ownedProjectileCounts[ModContent.ProjectileType<ShadowflameBeam>()] < 1)
                 {
                     float timeMult = Projectile.localAI[0] / chargeTime;
                     timeMult = (int)(120 * MathHelper.Clamp(timeMult, 0, 1));

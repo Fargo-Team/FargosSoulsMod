@@ -1,12 +1,10 @@
-﻿using Fargowiltas.Common.Configs;
+﻿using System;
+using System.Collections.Generic;
+using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -15,10 +13,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
-    public class PhantasmalDeathrayPungent : BaseDeathray
+    public class ShadowflameBeam : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
-        public PhantasmalDeathrayPungent() : base(120) { }
+        public ShadowflameBeam() : base(120) { }
 
         public override void SetStaticDefaults()
         {
@@ -45,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[0], ModContent.ProjectileType<LithosphericLanternMinion>());
+            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[0], ModContent.ProjectileType<GloomingLantern>());
             if (byIdentity != -1)
             {
                 Projectile.Center = Main.projectile[byIdentity].Center + Vector2.UnitX.RotatedBy(Main.projectile[byIdentity].rotation) * 10f;

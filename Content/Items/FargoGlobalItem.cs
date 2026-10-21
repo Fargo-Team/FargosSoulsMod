@@ -182,8 +182,8 @@ namespace FargowiltasSouls.Content.Items
             ModContent.ItemType<BionomicCluster>(),
             ModContent.ItemType<DubiousCircuitry>(),
             ModContent.ItemType<PureHeart>(),
-            ModContent.ItemType<LithosphericCluster>(),
-            ModContent.ItemType<LithosphericClusterInactive>(),
+            ModContent.ItemType<LithosphericLantern>(),
+            ModContent.ItemType<LithosphericLanternInactive>(),
             ModContent.ItemType<VerdantDoomsayerMask>(),
             ModContent.ItemType<MarkoftheMaster>()
         ];

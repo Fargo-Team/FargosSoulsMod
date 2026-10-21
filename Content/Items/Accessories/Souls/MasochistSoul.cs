@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public static void PassiveEffect(Player player, Item item)
         {
             BionomicCluster.PassiveEffect(player, item);
-            LithosphericCluster.PassiveEffect(player, item);
+            LithosphericLantern.PassiveEffect(player, item);
 
             player.AddEffect<AmmoCycleEffect>(item);
             player.AddEffect<ChalicePotionEffect>(item);
@@ -76,10 +76,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
 
             BionomicCluster.PassiveEffect(player, Item);
-            LithosphericCluster.PassiveEffect(player, Item);
+            LithosphericLantern.PassiveEffect(player, Item);
 
             BionomicCluster.ActiveEffect(player, Item);
-            LithosphericCluster.ActiveEffect(player, Item);
+            LithosphericLantern.ActiveEffect(player, Item);
 
             fargoPlayer.SoulofTheMaster = true;
 

@@ -352,9 +352,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), FargoSoulsUtil.SecondsToFrames(30));
             }
 
-            if (!GaiaSet)
-                GaiaOffense = false;
-
             if (!EridanusSet)
                 EridanusEmpower = false;
 

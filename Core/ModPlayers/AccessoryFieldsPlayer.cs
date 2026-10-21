@@ -16,8 +16,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool EridanusSet;
         public bool EridanusEmpower;
         public int EridanusTimer;
-        public bool GaiaSet;
-        public bool GaiaOffense;
         #endregion
 
         #region minions

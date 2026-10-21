@@ -345,7 +345,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             EridanusSet = false;
             BrambleArmor = false;
             AdeptArmor = false;
-            GaiaSet = false;
 
             SquirrelMinion = false;
             SoulMinion = false;
@@ -1290,18 +1289,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
         {
-            if (GaiaOffense) //set armor and accessory shaders to gaia shader if set bonus is triggered
-            {
-                int gaiaShader = GameShaders.Armor.GetShaderIdFromItemId(ModContent.ItemType<GaiaDye>());
-                drawInfo.cBody = gaiaShader;
-                drawInfo.cHead = gaiaShader;
-                drawInfo.cLegs = gaiaShader;
-                drawInfo.cWings = gaiaShader;
-                drawInfo.cHandOn = gaiaShader;
-                drawInfo.cHandOff = gaiaShader;
-                drawInfo.cShoe = gaiaShader;
-            }
-
             if (GuardRaised)
             {
                 drawInfo.drawPlayer.shieldRaised = true;

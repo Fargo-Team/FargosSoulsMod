@@ -16,6 +16,58 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
     {
         public override string Texture => FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet.KEY;
 
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Player player = drawInfo.drawPlayer;
+            player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
+
+            if (gp.GaiaOffense)
+            {
+                if (gp.GaiaFrameX != 1 && ++gp.GaiaFrameCounter >= 7)
+                {
+                    gp.GaiaFrameCounter = 0;
+                    if (++gp.GaiaFrameY > 10)
+                    {
+                        gp.GaiaFrameY = 0;
+                        gp.GaiaFrameX = 1;
+                        gp.GaiaFrameCounter = 0;
+                    }
+                }
+            }
+            else
+            {
+                if (gp.GaiaFrameX == 1)
+                {
+                    if (++gp.GaiaFrameCounter >= 7)
+                    {
+                        gp.GaiaFrameCounter = 0;
+                        if (++gp.GaiaFrameY > 10)
+                        {
+                            gp.GaiaFrameY = 0;
+                            gp.GaiaFrameX = 0;
+                            gp.GaiaFrameCounter = 0;
+                        }
+                    }
+                }
+            }
+
+            Rectangle hatRect = new(50 * gp.GaiaFrameX, 36 * gp.GaiaFrameY, 50, 36);
+            Vector2 origin = hatRect.Size() / 2f;
+
+            float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * player.gravDir;
+            Vector2 offset = new Vector2(1 * -player.direction, (player.gravDir == -1 ? 21.5f : -10.5f) + (int)yOffset);
+            drawInfo.DrawDataCache.Add(drawData with { position = drawData.position + offset, sourceRect = hatRect, origin = origin });
+
+            Texture2D glow = FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet_Head_Glow.Asset.Value;
+            drawInfo.DrawDataCache.Add(drawData with { texture = glow, position = drawData.position + offset, sourceRect = hatRect, origin = origin });
+            return false;
+        }
+
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Head.Sets.DrawHead[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head)] = false;
+        }
+
         public override void SetDefaults()
         {
             Item.width = 18;
@@ -40,16 +92,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             return body.type == ModContent.ItemType<GaiaPlate>() && legs.type == ModContent.ItemType<GaiaGreaves>();
         }
 
-        public override void ArmorSetShadows(Player player)
-        {
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            if (fargoPlayer.GaiaOffense)
-            {
-                player.armorEffectDrawOutlinesForbidden = true;
-                player.armorEffectDrawShadow = true;
-            }
-        }
-
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus = getSetBonusString();
@@ -63,14 +105,15 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         }
         public static void GaiaSetBonusKey(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.GaiaSet)
+            player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
+            if (gp.GaiaSet && gp.GaiaFrameY == 0)
             {
-                modPlayer.GaiaOffense = !modPlayer.GaiaOffense;
+                gp.GaiaOffense = !gp.GaiaOffense;
 
-                if (modPlayer.GaiaOffense)
+                if (gp.GaiaOffense)
                     SoundEngine.PlaySound(SoundID.Item4, player.Center);
 
+                /*
                 Vector2 baseVel = Vector2.UnitX.RotatedByRandom(2 * Math.PI);
                 const int max = 36; //make some indicator dusts
                 for (int i = 0; i < max; i++)
@@ -83,14 +126,15 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                     Main.dust[d].noGravity = true;
                     Main.dust[d].velocity = vector7;
                 }
+                */
             }
         }
         public static void GaiaSetBonus(Player player)
         {
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            fargoPlayer.GaiaSet = true;
+            player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
+            gp.GaiaSet = true;
 
-            if (fargoPlayer.GaiaOffense)
+            if (gp.GaiaOffense)
             {
                 DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();
                 player.GetDamage(damageClass) += 0.30f;
@@ -99,7 +143,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                 player.statDefense -= 20;
                 player.statLifeMax2 -= player.statLifeMax / 10;
                 player.endurance -= 0.15f;
-                Lighting.AddLight(player.Center, new Vector3(1, 1, 1));
+                Lighting.AddLight(player.Center, new Vector3(1, 0, 0));
+                /*
                 if (Main.rand.NextBool(3)) //visual dust
                 {
                     int type = Main.rand.NextBool() ? 107 : 110;
@@ -112,6 +157,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                         Main.dust[dust].noGravity = false;
                     }
                 }
+                */
             }
         }
 
@@ -128,48 +174,23 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         }
     }
 
-    public class GaiaHelmetDrawLayer : PlayerDrawLayer
+    public class GaiaModPlayer : ModPlayer
     {
-        public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.Head);
+        public bool GaiaSet;
+        public bool GaiaOffense;
 
-        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
+        public int GaiaFrameCounter;
+        public int GaiaFrameY, GaiaFrameX;
+
+        public override void ResetEffects()
         {
-            Player player = drawInfo.drawPlayer;
-            if (drawInfo.shadow != 0)
-                return false;
-
-            if (player.head != EquipLoader.GetEquipSlot(Mod, "GaiaHelmet", EquipType.Head))
-                return false;
-
-            return true;
+            GaiaSet = false;
         }
 
-        public override bool IsHeadLayer => true;
-
-        protected override void Draw(ref PlayerDrawSet drawInfo)
+        public override void PostUpdateEquips()
         {
-            Player drawPlayer = drawInfo.drawPlayer;
-
-            Rectangle bodyFrame = drawInfo.drawPlayer.bodyFrame;
-
-            Vector2 Position = drawInfo.helmetOffset +
-                new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) +
-                (float)(drawInfo.drawPlayer.width / 2)),
-                (int)(drawInfo.Position.Y - Main.screenPosition.Y +
-                (float)drawInfo.drawPlayer.height -
-                (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
-                drawInfo.drawPlayer.headPosition +
-                drawInfo.headVect +
-                new Vector2(-2 * drawPlayer.direction, drawPlayer.gravDir == 1 ? -11 : 22) +
-                Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
-
-            Texture2D helmetTexture = FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet.Asset.Value;
-
-
-            DrawData item = new DrawData(helmetTexture, Position, helmetTexture.Frame(), drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, helmetTexture.Frame().Size() / 2f, 1f, drawInfo.playerEffect);
-            item.shader = drawInfo.cHead;
-            drawInfo.DrawDataCache.Add(item);
-            return;
+            if (!GaiaSet)
+                GaiaOffense = false;
         }
     }
 }

@@ -402,7 +402,7 @@ OpticRetinazer.DisplayName: Ретиназер
 OpticSpazmatism.DisplayName: Спазматизм
 PalmTreeSentry.DisplayName: Пальма
 PhantasmalBoltTrueEye.DisplayName: Призрачный снаряд
-// ShadowflameBeam.DisplayName: Shadowflame Beam
+ShadowflameBeam.DisplayName: Луч теневого пламени
 PhantasmalDeathrayTrueEye.DisplayName: Призрачный луч смерти
 PhantasmalRing.DisplayName: Призрачное кольцо
 PhantasmalRing2.DisplayName: Призрачное кольцо
@@ -670,7 +670,7 @@ ObsidianExplosion.DisplayName: Обсидиановый взрыв
 DeviGuardianHarmless.DisplayName: Страж Деви безобидный
 MagmawJaw.DisplayName: Челюсть Магможора
 MagmawHand.DisplayName: Рука Магможора
-// GloomingLantern.DisplayName: Glooming Lantern
+GloomingLantern.DisplayName: Мрачный фонарь
 RainLightning.DisplayName: Дождевая молния
 PlanteraTooth.DisplayName: Зуб Плантеры
 PlanteraRitual.DisplayName: Ритуал Плантеры
@@ -1010,32 +1010,32 @@ GolemShockwave.DisplayName: Ударная волна
 TrojanEmber.DisplayName: Уголёк
 SparkthrowerEmber.DisplayName: Искра
 SparkthrowerHoldout.DisplayName: Искромёт
-// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
-// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
-// HiveHornet.DisplayName: Hive Hornet
+SquirrelMageStaff.DisplayName: Посох белки-мага
+SquirrelMageStaffShot.DisplayName: Выстрел белки-мага
+HiveHornet.DisplayName: Оса
 CoinProjectile.DisplayName: Монета
 RocksongHeld.DisplayName: Каменная песнь
 RocksongProj.DisplayName: Камешек
-// RocksongProjHostile.DisplayName: Rocksong
-// RockSlam.DisplayName: Rock Slam
-// BeeField.DisplayName: Bee Field
-// BeeVisual.DisplayName: Bee Visual
+RocksongProjHostile.DisplayName: Каменная песнь
+RockSlam.DisplayName: Ударная волна
+BeeField.DisplayName: Поле
+BeeVisual.DisplayName: Пчёлы
 Parachute.DisplayName: Парашют
-// PirateExplosion.DisplayName: Pirate Explosion
-// LaunchedNPC.DisplayName: Launched NPC
-// PirateDebris.DisplayName: Pirate Debris
-// SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
-// FreezingLungsProjectile.DisplayName: Freezing Lungs
-// HiveField.DisplayName: Hive Field
+PirateExplosion.DisplayName: Взрыв
+LaunchedNPC.DisplayName: Запущенный человек
+PirateDebris.DisplayName: Обломки
+SlimyShieldExplosion.DisplayName: Слизневый взрыв
+FreezingLungsProjectile.DisplayName: Морозное дыхание
+HiveField.DisplayName: Поле
 Cannonball.DisplayName: Пушечное ядро
 GoldCannonball.DisplayName: Золотое ядро
 SilverCannonball.DisplayName: Серебряное ядро
-// GhostCutlass.DisplayName: Ghost Cutlass
-// CorpseFlower.DisplayName: Corpse Flower
-// PollenProjectile.DisplayName: Pollen Cloud
-// SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
-// AcornHammerProj.DisplayName: Acorn Hammer
-// Razorleaf.DisplayName: Razorleaf
-// GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
-// BeelProjectile.DisplayName: Beel
-// HoneyLightning.DisplayName: Honey Jolt
+GhostCutlass.DisplayName: Призрачная сабля
+CorpseFlower.DisplayName: Завядший цветок
+PollenProjectile.DisplayName: Облако пыльцы
+SpazmatismFlameThrower.DisplayName: Проклятый огнемёт
+AcornHammerProj.DisplayName: Желудёвый молот
+Razorleaf.DisplayName: Острый лист
+GuyThatKillsIceBlocks.DisplayName: Парень Что Убивает Лед Блоки
+BeelProjectile.DisplayName: Медовый угорь
+HoneyLightning.DisplayName: Медовая молния

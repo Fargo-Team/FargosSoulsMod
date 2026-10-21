@@ -1016,7 +1016,7 @@ SparkthrowerHoldout.DisplayName: Искромёт
 CoinProjectile.DisplayName: Монета
 RocksongHeld.DisplayName: Каменная песнь
 RocksongProj.DisplayName: Камешек
-// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RocksongProjHostile.DisplayName: Rocksong
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
 // BeeVisual.DisplayName: Bee Visual
@@ -1025,7 +1025,7 @@ Parachute.DisplayName: Парашют
 // LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
 // SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
-// FreezingLungsProjectile.DisplayName: Freezing Lungs Projectile
+// FreezingLungsProjectile.DisplayName: Freezing Lungs
 // HiveField.DisplayName: Hive Field
 Cannonball.DisplayName: Пушечное ядро
 GoldCannonball.DisplayName: Золотое ядро
@@ -1034,8 +1034,8 @@ SilverCannonball.DisplayName: Серебряное ядро
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
 // SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
-// AcornHammerProj.DisplayName: Acorn Hammer Proj
+// AcornHammerProj.DisplayName: Acorn Hammer
 // Razorleaf.DisplayName: Razorleaf
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
-// BeelProjectile.DisplayName: Beel Projectile
-// HoneyLightning.DisplayName: Honey Lightning
+// BeelProjectile.DisplayName: Beel
+// HoneyLightning.DisplayName: Honey Jolt

@@ -1014,9 +1014,9 @@
 // SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
 // HiveHornet.DisplayName: Hive Hornet
 // CoinProjectile.DisplayName: Coin
-// RocksongHeld.DisplayName: Rocksong Held
+// RocksongHeld.DisplayName: Rocksong
 // RocksongProj.DisplayName: Pebble
-// RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+// RocksongProjHostile.DisplayName: Rocksong
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
 // BeeVisual.DisplayName: Bee Visual
@@ -1025,7 +1025,7 @@
 // LaunchedNPC.DisplayName: Launched NPC
 // PirateDebris.DisplayName: Pirate Debris
 // SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
-// FreezingLungsProjectile.DisplayName: Freezing Lungs Projectile
+// FreezingLungsProjectile.DisplayName: Freezing Lungs
 // HiveField.DisplayName: Hive Field
 // Cannonball.DisplayName: Cannonball
 // GoldCannonball.DisplayName: Gold Cannonball
@@ -1034,8 +1034,8 @@
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
 // SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
-// AcornHammerProj.DisplayName: Acorn Hammer Proj
+// AcornHammerProj.DisplayName: Acorn Hammer
 // Razorleaf.DisplayName: Razorleaf
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
-// BeelProjectile.DisplayName: Beel Projectile
-// HoneyLightning.DisplayName: Honey Lightning
+// BeelProjectile.DisplayName: Beel
+// HoneyLightning.DisplayName: Honey Jolt

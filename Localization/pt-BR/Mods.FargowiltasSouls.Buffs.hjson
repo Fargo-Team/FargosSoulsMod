@@ -795,3 +795,8 @@ AdeptBuffUser: {
 	// DisplayName: Adeptity
 	// Description: Increased summon critical strike chance
 }
+
+SkewerBleed: {
+	// DisplayName: Skewer Bleed
+	// Description: Mods.FargowiltasSouls.Buffs.SkewerBleed.Description
+}

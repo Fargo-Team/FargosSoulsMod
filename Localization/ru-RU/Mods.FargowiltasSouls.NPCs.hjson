@@ -66,7 +66,7 @@ NatureChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
-		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в снежном биоме под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в тундре под землёй.
 		DespawnMessage: Чемпион Природы вновь впадает в спячку...
 	}
 }

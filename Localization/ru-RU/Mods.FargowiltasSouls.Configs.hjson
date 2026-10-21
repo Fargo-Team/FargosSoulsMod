@@ -2,61 +2,61 @@ ClientConfig: {
 	DisplayName: Конфигурация: сторона клиента
 
 	Headers: {
-		Maso: Режим Вечность
+		Maso: "[i:FargowiltasSouls/EternityAdvisor] Режим Вечность"
 		Patreon: "[i:FargowiltasSouls/RoombaPet] [c/ffffff:Предметы Патреона]"
-		// Graphics: "[i:FragmentStardust] Graphics"
-		// UI: "[i:LaserRuler] UI"
-		// Misc: "[i:WhitePearl] Miscellaneous"
+		Graphics: "[i:FragmentStardust] Графика"
+		UI: "[i:LaserRuler] Интерфейс"
+		Misc: "[i:WhitePearl] Прочее"
 	}
 
 	ItemDisabledTooltip: {
 		Label: Описание о выключенном эффекте
-		Tooltip: У предметов с любыми эффектами, выключенными в переключателе, в описании будет строчка об этом.
+		Tooltip: У предметов с любыми эффектами, выключенными в переключателе, в описании будет строчка об этом
 	}
 
 	ItemBalanceTooltip: {
 		Label: Изменения хар-тик в описаниях предметов
-		Tooltip: У предметов с изменениями от режима Вечность в описании будет строчка, описывающая их.
+		Tooltip: У предметов с изменениями от режима Вечность в описании будет строчка, описывающая их
 	}
 
 	RainbowHealThreshold: {
 		Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] Максимум здоровья для автоматического лечения (%)"
-		Tooltip: ""
+		Tooltip: Определяет, на каком уровне здоровья сконцентрированная радужная масса будет лечить вас
 	}
 
 	PrecisionSealIsHold: {
 		Label: "[i:FargowiltasSouls/PrecisionSeal] Кнопка печати точности должна быть зажата"
-		Tooltip: Если выключена, кнопка печати точности будет переключать режим точности.
+		Tooltip: Если выключена, кнопка печати точности будет переключать режим точности
 	}
 
 	EternityMutantX: {
-		Label: Позиция иконки режима Вечность в инвентаре по X
+		Label: Положение иконки режима Вечность в инвентаре по X
 		Tooltip: ""
 	}
 
 	EternityMutantY: {
-		Label: Позиция иконки режима Вечность в инвентаре по Y
+		Label: Положение иконки режима Вечность в инвентаре по Y
 		Tooltip: ""
 	}
 
 	CooldownBars: {
 		Label: Шкалы перезарядки
-		Tooltip: ""
+		Tooltip: Определяет, будут ли показываться шкалы перезарядки
 	}
 
 	CooldownBarsX: {
-		Label: Позиция шкал перезарядки по X
+		Label: Положение шкал перезарядки по X
 		Tooltip: ""
 	}
 
 	CooldownBarsY: {
-		Label: Позиция шкал перезарядки по Y
+		Label: Положение шкал перезарядки по Y
 		Tooltip: ""
 	}
 
 	ActiveSkillMenuX: {
 		Label: Положение меню умений по X
-		Tooltip: Отсчёт идёт от правой границы экрана.
+		Tooltip: Отсчёт идёт от правой границы экрана
 	}
 
 	ActiveSkillMenuY: {
@@ -66,45 +66,49 @@ ClientConfig: {
 
 	PhotosensitivityMode: {
 		Label: Режим светочувствительности
-		Tooltip: ""
+		Tooltip:
+			'''
+			Отключает или уменьшает интенсивнось некоторых эффектов
+			Включите эту настройку, если у вас есть светочувствительность
+			'''
 	}
 
 	WikiNotification: {
 		Label: Сообщение о вики
-		Tooltip: При заходе в мир в чате будет появляться сообщение о вики.
+		Tooltip: При заходе в мир в чате будет появляться сообщение о вики
 	}
 
 	CooldownBarInformationStyle: {
 		Label: Информация на шкалах перезарядки
-		Tooltip: Определяет, какую доп. информацию показывать на шкалах перезарядки.
+		Tooltip: Определяет, какую доп. информацию показывать на шкалах перезарядки
 	}
 
 	ParticleLimit: {
-		// Label: Particle Limit
-		/* Tooltip:
+		Label: Лимит частиц
+		Tooltip:
 			'''
-			Controls how many custom particles can exist at once in the world
-			Adjust this if you are experiencing performance issues
-			[c/FF232C:Lowering this value too much will cause affect gameplay, like making certain enemy attacks unnoticeable]
-			''' */
+			Определяет, сколько частиц может одновременно существовать в мире
+			Измените значение, если у вас возникают проблемы с производительностью
+			[c/FF232C:Не выставляйте значение слишком низким, иначе это может сделать некоторые атаки невидимыми]
+			'''
 	}
 
 	ScreenshakeStrength: {
-		// Label: Screenshake Strength
-		/* Tooltip:
+		Label: Сила тряски экрана
+		Tooltip:
 			'''
-			Controls how strong the mod's screenshaking effects are
-			Adjust this if you are experiencing issues regarding motion and/or visual intensity
-			''' */
+			Определяет, как сильно трясёт экран во время некоторых событий
+			Измените значение, если у вас возникают трудности с восприятием
+			'''
 	}
 
 	AllowCameraEffects: {
-		// Label: Allow Camera Effects
-		/* Tooltip:
+		Label: Разрешить эффекты камеры
+		Tooltip:
 			'''
-			Whether or not camera effects are allowed to occur, such as camera pans and zooming in
-			[c/FF232C:Note that this will not affect screenshaking]
-			''' */
+			Определяет, могут ли некоторые события перехватывать контроль камеры и её зум
+			[c/FF232C:Эта настройка не влияет на тряску экрана]
+			'''
 	}
 }
 
@@ -128,7 +132,7 @@ SoulConfig: {
 
 	ForcedFilters: {
 		Label: Включать настройку качества волн (игнорирует настройки игры)
-		Tooltip: Необходимо для корректной работы некоторых визуальных эффектов.
+		Tooltip: Необходимо для корректной работы некоторых визуальных эффектов
 	}
 
 	BossRecolors: {
@@ -228,7 +232,7 @@ SoulConfig: {
 
 	MultiplayerRespawnPrevention: {
 		Label: Возрождения в мультиплеере
-		Tooltip: Позволяет выбрать режим, в котором многократное возрождение при битвах с боссами в мультиплеере будет отключено.
+		Tooltip: Позволяет выбрать режим, в котором многократное возрождение при битвах с боссами в мультиплеере будет отключено
 	}
 
 	PatreonDragon: {

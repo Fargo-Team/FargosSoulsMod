@@ -388,7 +388,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             if (i == 0)
                             {
                                 scale.Y /= 1.6f;
-                                offset = (emptyspace + height) / height * 12 * Vector2.UnitX.RotatedBy(rotation);
+                                offset = (emptyspace + height) / height * 13 * Projectile.scale * Vector2.UnitX.RotatedBy(rotation);
                             }
                             scale.Y *= ((emptyspace + height) / height) + .01f;
                         }
@@ -397,7 +397,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             float height = chain.Height * Projectile.scale;
                             float emptyspace = VerletChain[i].Position.Distance(VerletChain[i - 1].Position) - height;
                             scale.Y /= 1.3f;
-                            offset = (emptyspace + height) / height * -12 * Vector2.UnitX.RotatedBy(rotation);
+                            offset = (emptyspace + height) / height * -3 * Projectile.scale * Vector2.UnitX.RotatedBy(rotation);
                             scale.Y *= ((emptyspace + height) / height) + .01f;
                         }
 

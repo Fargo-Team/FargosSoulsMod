@@ -78,6 +78,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.hide = true;
             Projectile.ignoreWater = true;
             Projectile.DamageType = DamageClass.Magic;
+            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
             Projectile.scale = 0.8f;
             Projectile.ContinuouslyUpdateDamageStats = true;
@@ -85,13 +86,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override bool? CanDamage() => false;
         public ref float Timer => ref Projectile.ai[0];
-        public override void AI()
+        public override bool PreAI()
         {
             Player owner = Main.player[Projectile.owner];
             if (owner == null || !owner.Alive() || owner.CannotUseItems())
             {
                 Projectile.Kill();
-                return;
+                return false;
             }
 
             //direction
@@ -150,11 +151,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 if (!owner.channel || owner.WillSwapItemNextUse() || !owner.CheckMana(owner.HeldItem, -1, true))
                 {
                     Projectile.Kill();
-                    return;
+                    return false;
                 }
-                    
+
                 Timer = 0;
             }
+            return false;
         }
 
         public override bool PreDraw(ref Color lightColor)

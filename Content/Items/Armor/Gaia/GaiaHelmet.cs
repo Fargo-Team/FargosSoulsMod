@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             drawInfo.DrawDataCache.Add(drawData with { position = drawData.position + offset, sourceRect = hatRect, origin = origin });
 
             Texture2D glow = FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet_Head_Glow.Asset.Value;
-            drawInfo.DrawDataCache.Add(drawData with { texture = glow, position = drawData.position + offset, sourceRect = hatRect, origin = origin });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glow, position = drawData.position + offset, sourceRect = hatRect, color = Color.White, origin = origin });
             return false;
         }
 

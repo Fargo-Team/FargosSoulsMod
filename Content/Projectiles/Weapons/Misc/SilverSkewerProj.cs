@@ -316,10 +316,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            Projectile.tileCollide = false;
-            Projectile.position += oldVelocity;
-            ThrowState = 5;
-            Projectile.netUpdate = true;
+            if (ThrowState == 1)
+            {
+                Projectile.tileCollide = false;
+                Projectile.position += oldVelocity;
+                ThrowState = 5;
+                Projectile.netUpdate = true;
+            }
             return false;
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

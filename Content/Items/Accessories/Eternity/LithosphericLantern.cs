@@ -13,6 +13,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     [LegacyName("LumpOfFlesh")]
+    [LegacyName("LithosphericCluster")]
     public class LithosphericLantern : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.LithosphericLantern.KEY;

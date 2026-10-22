@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             Player player = drawInfo.drawPlayer;
 
-            Vector2 drawPosition = drawData.position + new Vector2(0, -7) * player.Directions;
+            Vector2 drawPosition = drawData.position + new Vector2(0, -8) * player.Directions;
 
             Rectangle frame = new(0, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width, wingTexture.Height / frameCount);
             DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)

@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Player player = drawInfo.drawPlayer;
 
-            Vector2 drawPosition = drawData.position + new Vector2(0, -7) * player.Directions;
+            Vector2 drawPosition = drawData.position + new Vector2(0, -8) * player.Directions;
 
             if (Main.gameMenu || player.mount.Active)
                 player.FargoSouls().wingFrameX = 1;

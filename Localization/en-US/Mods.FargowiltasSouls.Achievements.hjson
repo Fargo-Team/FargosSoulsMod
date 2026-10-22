@@ -114,8 +114,8 @@ MutantAchievement: {
 }
 
 SoulOfEternityAchievement: {
-	FriendlyName: Soul Of Eternity Achievement
-	Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
+	FriendlyName: Apotheosis
+	Description: Coalesce the Soul of Eternity.
 }
 
 FarceAchievement: {

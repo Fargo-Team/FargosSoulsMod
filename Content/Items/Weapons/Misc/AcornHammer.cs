@@ -57,7 +57,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            //Projectile.light = 2f;
             Projectile.friendly = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
@@ -69,7 +68,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public ref float FreezeTime => ref Projectile.ai[1];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float VisualScale => ref Projectile.localAI[0];
-        public ref float FinalVisualScale => ref Projectile.localAI[1];
         public ref float HitsLeft => ref Projectile.localAI[2];
 
         public bool thrown = false;
@@ -172,10 +170,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             progress %= 1;
             progress = Easing.InQuad(progress);
 
-            if (FinalVisualScale == 0)
-                FinalVisualScale = player.GetAdjustedItemScale(player.HeldItem);
-            if (VisualScale < FinalVisualScale)
-                VisualScale += FinalVisualScale / 8f;
+            if (VisualScale < 1f)
+                VisualScale += 1f / 8f;
 
             const float prepDuration = 0.1f;
             const float swingDuration = 0.3f;
@@ -274,7 +270,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
-            float offset = 44f * VisualScale;
+            float offset = 44f * VisualScale * Projectile.scale;
             Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
 
             player.ChangeDir(Projectile.direction);
@@ -312,7 +308,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             if (effects != SpriteEffects.None)
                 rotation += MathHelper.PiOver2;
 
-            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, VisualScale, effects, 0);
+            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, VisualScale * Projectile.scale, effects, 0);
             return false;
         }
     }

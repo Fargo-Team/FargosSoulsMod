@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void SetDefaults()
         {
-            Item.damage = 22;
+            Item.damage = 26;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.useAnimation = 30;
             Item.useTime = 30;

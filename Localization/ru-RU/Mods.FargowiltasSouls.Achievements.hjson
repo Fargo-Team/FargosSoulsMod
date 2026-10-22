@@ -117,3 +117,8 @@ SoulOfEternityAchievement: {
 	// FriendlyName: Soul Of Eternity Achievement
 	// Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
 }
+
+FarceAchievement: {
+	// FriendlyName: Farce Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.FarceAchievement.Description
+}

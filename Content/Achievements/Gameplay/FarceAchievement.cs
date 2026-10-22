@@ -1,0 +1,68 @@
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Terraria;
+using Terraria.GameContent.Achievements;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Achievements.Gameplay
+{
+    public class FarceAchievement : ModAchievement
+    {
+        public override string TextureName => FargoTexture.Content.Achievements.GameplayAchievements.KEY;
+
+        public override int Index => 3;
+
+        public CustomFlagCondition Condition { get; private set; }
+
+        public override void SetStaticDefaults()
+        {
+            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
+
+            Condition = AddCondition("FarceAchievementCondition");
+        }
+
+        public override Position GetDefaultPosition() => new Before("CHAMPION_OF_TERRARIA");
+    }
+
+    public class FarceGlobalItem : GlobalItem
+    {
+        public static int[] EquippedEnchantArray = ItemID.Sets.Factory.CreateIntSet();
+        public override void UpdateAccessory(Item item, Player player, bool hideVisual)
+        {
+            var farce = ModContent.GetInstance<FarceAchievement>();
+            if (!farce.Condition.IsCompleted) // break if achievement is already obtained
+            {
+                if (item.ModItem is BaseEnchant)
+                {
+                    int forceID = BaseEnchant.Force[item.type];
+                    int[] enchants = BaseForce.Enchants[forceID];
+                    int forceLength = enchants.Length - 1;
+                    if (enchants.Contains(item.type))
+                        EquippedEnchantArray[forceID]++;
+
+                    //now, why, on God's beautiful green earth, would you do that..
+                    if (EquippedEnchantArray[forceID] >= forceLength)
+                        farce.Condition.Complete();
+                    
+                }
+            }
+        }
+    }
+
+    public class FarceModPlayer : ModPlayer
+    {   
+        public override void ResetEffects()
+        {
+            for (int i = 0; i < FarceGlobalItem.EquippedEnchantArray.Length - 1; i++)
+                FarceGlobalItem.EquippedEnchantArray[i] = 0;
+        }
+    }
+}

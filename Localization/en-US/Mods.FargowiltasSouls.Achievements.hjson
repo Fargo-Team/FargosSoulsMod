@@ -117,3 +117,11 @@ SoulOfEternityAchievement: {
 	FriendlyName: Soul Of Eternity Achievement
 	Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
 }
+
+FarceAchievement: {
+	FriendlyName: Farce
+	Description: 
+	'''
+	Equip a force's worth of Enchantments at once to show your commitment to the elements!
+	'''
+}

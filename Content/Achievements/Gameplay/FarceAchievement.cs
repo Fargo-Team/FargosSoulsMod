@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
                 {
                     int forceID = BaseEnchant.Force[item.type];
                     int[] enchants = BaseForce.Enchants[forceID];
-                    int forceLength = enchants.Length - 1;
+                    int forceLength = enchants.Length;
                     if (enchants.Contains(item.type))
                         EquippedEnchantArray[forceID]++;
 

@@ -4,6 +4,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     [AutoloadEquip(EquipType.Wings)]
     public class LifeForce : BaseForce
-    {
+    {   
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -106,9 +107,58 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             }
         }
 
+        public override bool WingUpdate(Player player, bool inUse)
+        {
+            if (inUse)
+            {
+                int frameCount = 11;
+                if (++player.wingFrameCounter >= 3)
+                {
+                    player.wingFrameCounter = 0;
+                    if (++player.wingFrame >= frameCount)
+                    {
+                        player.wingFrame = 0;
+                    }
+
+                }
+
+            }
+            else
+            {
+                player.wingFrameCounter = 0;
+                player.wingFrame = 0;
+                if (player.velocity.Y != 0)
+                {
+                    player.wingFrame = 1;
+                }
+            }
+            return true;
+        }
+
         public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
         {
             spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
+            return false;
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Texture2D wingTexture = drawData.texture;
+            Texture2D glow = FargoTexture.Content.Items.Accessories.Forces.LifeForce_WingsGlow.Asset.Value;
+
+            int frameCount = 11;
+
+            Player player = drawInfo.drawPlayer;
+
+            Vector2 drawPosition = drawData.position + new Vector2(0, -7) * player.Directions;
+
+            Rectangle frame = new(0, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width, wingTexture.Height / frameCount);
+            DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
+            {
+                shader = drawInfo.cWings
+            };
+            drawInfo.DrawDataCache.Add(data);
+            drawInfo.DrawDataCache.Add(data with { texture = glow, color = player.GetImmuneAlpha(Color.White, drawInfo.shadow) });
             return false;
         }
     }

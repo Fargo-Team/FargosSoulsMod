@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class TrueEyeBuff : ModBuff
     {
-        public override string Texture => FargoTexture.Content.Buffs.Minions.TrueEyesBuff.KEY;
+        public override string Texture => FargoTexture.Content.Buffs.Minions.TrueEyeBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

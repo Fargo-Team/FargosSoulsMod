@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void AI() //vanilla code echprimebegone
         {
             if (++Projectile.localAI[1] < 45 * 3
-                && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
+                && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<Eridanus>())
                 && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
             {
                 float rotation = Projectile.velocity.ToRotation();
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            if (NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
+            if (NPC.AnyNPCs(ModContent.NPCType<Eridanus>()))
             {
                 modifiers.ScalingArmorPenetration += 0.25f;
             }

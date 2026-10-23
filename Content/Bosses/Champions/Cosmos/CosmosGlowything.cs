@@ -8,6 +8,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosGlowything : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosGlowything.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 18;

@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Sky
         {
             const float increment = 0.01f;
             CosmosMonolithPlayer p = Main.LocalPlayer.GetModPlayer<CosmosMonolithPlayer>();
-            bool enable = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()) || p.cosmosMonolith > 0;
+            bool enable = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<Eridanus>()) || p.cosmosMonolith > 0;
             if (enable)
             {
                 intensity += increment;
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Sky
             if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
                 return;
 
-            NPC eridanus = FargoSoulsUtil.NPCExists(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>());
+            NPC eridanus = FargoSoulsUtil.NPCExists(EModeGlobalNPC.championBoss, ModContent.NPCType<Eridanus>());
             Vector2 position = eridanus != null ? eridanus.Center : Main.LocalPlayer.Center;
             float radius = 4500;
             Vector2 auraPos = position;

@@ -197,7 +197,7 @@ WillChampionEntry: {
 }
 
 EridanusEntry: {
-	EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
+	EntryName: "{$Mods.FargowiltasSouls.NPCs.Eridanus.DisplayName}"
 	DeviTip: ""
 	SummonMethod: ""
 }

@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void AI()
         {
-            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<CosmosChampion>());
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<Eridanus>());
             if (npc == null || npc.ai[0] != 11)
             {
                 Projectile.Kill();

@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Core.Systems
             ShadowChampion,
             SpiritChampion,
             WillChampion,
+            // Eridanus
             CosmosChampion,
             TrojanSquirrel,
             Lifelight,

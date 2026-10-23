@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class CosmosForceMoon : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosMoon";
+        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosMoon.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

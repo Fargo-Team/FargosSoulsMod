@@ -9,11 +9,11 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
     {
         public override void SetStaticDefaults()
         {
-            OverrideSummonMethodText = "Mods.FargowiltasSouls.NPCs.CosmosChampion.BossChecklistIntegration.SpawnInfo";
+            OverrideSummonMethodText = "Mods.FargowiltasSouls.NPCs.Eridanus.BossChecklistIntegration.SpawnInfo";
         }
 
         public override float Priority => PriorityID("Eridanus");
-        public override int NPCType => ModContent.NPCType<CosmosChampion>();
+        public override int NPCType => ModContent.NPCType<Eridanus>();
 
         public override bool IsDowned() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion];
         public override bool UnlockCondition() => NPC.downedMoonlord;

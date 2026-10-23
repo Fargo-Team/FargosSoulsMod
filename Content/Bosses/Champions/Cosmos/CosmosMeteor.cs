@@ -17,6 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosMeteor : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosMeteor.KEY;
         private bool spawned;
         public override void SetStaticDefaults()
         {
@@ -99,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            if (NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
+            if (NPC.AnyNPCs(ModContent.NPCType<Eridanus>()))
             {
                 modifiers.ScalingArmorPenetration += 0.25f;
             }

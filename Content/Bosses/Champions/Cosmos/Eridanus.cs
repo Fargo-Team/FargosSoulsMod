@@ -36,11 +36,12 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     [AutoloadBossHead]
-    public class CosmosChampion : ModNPC
+    [LegacyName("CosmosChampion")]
+    public class Eridanus : ModNPC
     {
         bool hitChildren;
         float epicMe;
-
+        public override string Texture => FargoTexture.Content.Bosses.Eridanus.Eridanus_Boss.KEY;
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[NPC.type] = 9;
@@ -1810,8 +1811,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             Texture2D npcTex = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
 
-            Texture2D npcGlow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosChampion_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Texture2D npcGlow2 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosChampion_Glow2", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D npcGlow = FargoTexture.Content.Bosses.Eridanus.Eridanus_Glow.Asset.Value;
+            Texture2D npcGlow2 = FargoTexture.Content.Bosses.Eridanus.Eridanus_Glow2.Asset.Value;
             Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;

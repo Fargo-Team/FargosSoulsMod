@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TerrariaSoulMoon : CosmosForceMoon
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosMoon";
+        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosMoon.KEY;
         public ref float NPCID => ref Projectile.ai[1];
         public override void AI()
         {

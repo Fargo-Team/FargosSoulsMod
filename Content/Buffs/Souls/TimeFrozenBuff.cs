@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             if (!Main.dedServ && player.whoAmI == Main.myPlayer)
             {
                 ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
-                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<Eridanus>())
                         && Main.npc[EModeGlobalNPC.championBoss].ai[0] == 15)
                 {
                     filter.SetFocusPosition(Main.npc[EModeGlobalNPC.championBoss].Center);

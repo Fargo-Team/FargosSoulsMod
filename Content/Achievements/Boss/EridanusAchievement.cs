@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Achievements.Boss
         {
             Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Slayer);
 
-            AddNPCKilledCondition(ModContent.NPCType<CosmosChampion>());
+            AddNPCKilledCondition(ModContent.NPCType<Eridanus>());
         }
 
         public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");

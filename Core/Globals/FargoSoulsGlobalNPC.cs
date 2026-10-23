@@ -1064,7 +1064,7 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (npc.type == ModContent.NPCType<Deviantt>() && NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
+            if (npc.type == ModContent.NPCType<Deviantt>() && NPC.AnyNPCs(ModContent.NPCType<Eridanus>()))
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<WalkingRick>());
 
             if (npc.boss && !WorldSavingSystem.DownedAnyBoss)

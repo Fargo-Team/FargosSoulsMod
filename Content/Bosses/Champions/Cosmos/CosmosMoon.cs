@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosMoon : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosMoon.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
@@ -77,7 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             }
             else
             {
-                NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<CosmosChampion>());
+                NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<Eridanus>());
                 if (npc != null)
                 {
                     Projectile.timeLeft = 600;

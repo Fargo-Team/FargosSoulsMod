@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         private const float maxSize = 1000f;
         private const float minSize = 700f;
 
-        public CosmosRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<CosmosChampion>()) { }
+        public CosmosRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<Eridanus>()) { }
 
         public override void SetStaticDefaults()
         {

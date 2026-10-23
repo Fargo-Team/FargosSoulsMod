@@ -87,7 +87,7 @@ namespace FargowiltasSouls
             {"SpiritChampion", 19.4f},
             {"WillChampion", 19.45f},
             // endgame
-            {"CosmosChampion", 21.2f},
+            {"Eridanus", 21.2f},
             {"AbomBoss", 22.6f},
             {"MutantBoss", highAsFuck}
         };
@@ -312,8 +312,8 @@ namespace FargowiltasSouls
                 );
                 */
                 Add("Boss",
-                    "CosmosChampion",
-                    [ModContent.NPCType<CosmosChampion>()],
+                    "Eridanus",
+                    [ModContent.NPCType<Eridanus>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion],
                     () => true,
                     new List<int>(BaseForce.EnchantsIn<CosmoForce>()).Append(ModContent.TryFind("FargowiltasMusic", "EridanusMusicBox", out ModItem box5) ? box5.Type : ItemID.MusicBox).ToList(),

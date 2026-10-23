@@ -43,6 +43,8 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
                 if (item.ModItem is BaseEnchant)
                 {
                     int forceID = BaseEnchant.Force[item.type];
+                    if (forceID == -1)
+                        return;
                     int[] enchants = BaseForce.Enchants[forceID];
                     int forceLength = enchants.Length;
                     if (enchants.Contains(item.type))

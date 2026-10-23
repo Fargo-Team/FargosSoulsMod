@@ -1233,8 +1233,7 @@ ChaliceofTheMoon: {
 		Grants immunity to Curse of the Moon
 		Power of the Cosmos benefits you regardless of class
 		Grants most standard potion and station buffs (works from inventory or vanity slots)
-		Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons the True Eyes of Cthulhu to protect you
+		Summons an Eternal Eye to protect you
 		'Consume it'
 		''' */
 	// VanityTooltip: Grants most standard potion and station buffs
@@ -1243,8 +1242,7 @@ ChaliceofTheMoon: {
 		Grants immunity to Curse of the Moon
 		Power of the Cosmos benefits you regardless of class
 		Grants most standard potion and station buffs (works from inventory or vanity slots)
-		Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons the True Eyes of Cthulhu to protect you
+		Summons an Eternal Eye to protect you
 		'Consume it'
 		[c/ADD8E6:Ironskin, Regeneration, Swiftness, Mana Regeneration, Magic Power, Ammo Reservation, Archery,] 
 		[c/ADD8E6:Builder, Crate, Endurance, Fishing, Gills, Lucky, Heartreach, Lifeforce, Mining, Obsidian Skin,] 
@@ -1295,8 +1293,7 @@ MarkoftheMaster: {
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
-		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		[i:FargowiltasSouls/ChaliceofTheMoon][i:FargowiltasSouls/SaucerControlConsole] Summons a powerful Eternal Eye to protect you
 		'The penultimate symbol, it strikes cold against your body'
 		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
@@ -1308,8 +1305,7 @@ MarkoftheMaster: {
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
-		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		[i:FargowiltasSouls/ChaliceofTheMoon][i:FargowiltasSouls/SaucerControlConsole] Summons a powerful Eternal Eye to protect you
 		'The penultimate symbol, it strikes cold against your body'
 		''' */
 }
@@ -1843,8 +1839,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/MarkoftheMaster] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/MarkoftheMaster] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
-		[i:FargowiltasSouls/MarkoftheMaster] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericLantern] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/MarkoftheMaster] an ammo-shooting saucer and the True Eyes of Cthulhu
+		[i:FargowiltasSouls/MarkoftheMaster] Summons a superpowered Eternal Eye to protect you
 		'Embrace mastery, embrace eternity'
 		''' */
 	/* VanityTooltip:

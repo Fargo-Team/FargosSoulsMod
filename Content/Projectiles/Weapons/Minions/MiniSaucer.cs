@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         ref float PlayerHitTimer => ref Projectile.localAI[0];
         ref float PlayerHitCooldown => ref Projectile.ai[0];
         ref float FunnyHoverMovement => ref Projectile.ai[1];
-        ref float HitTarget => ref Projectile.localAI[1];
+        public int HitTarget = -1;
         ref float AttackTimer => ref Projectile.localAI[2];
         private bool hoverleft;
         private bool reposition;
@@ -86,13 +86,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (player.active && !player.dead && player.FargoSouls().MiniSaucer)
                 Projectile.timeLeft = 2;
 
-            for (int i = 0; i < Main.maxNPCs; i++)
-            {
-                if (Main.npc[i].whoAmI == HitTarget && HitTarget != 0 && Main.npc[i].CanBeChasedBy())
-                {
-                    target = Main.npc[i];
-                }
-            }
+            if (HitTarget.IsWithinBounds(Main.maxNPCs) && Main.npc[HitTarget] is NPC npc && npc.active && npc.CanBeChasedBy())
+                target = npc;
+
 
             if (target != null && PlayerHitTimer > 0 && switcher != 4)
             {

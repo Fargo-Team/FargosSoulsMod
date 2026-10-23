@@ -26,11 +26,11 @@ TrojanSquirrel: {
 TrojanSquirrelArms.DisplayName: Esquilo de Tróia
 TrojanSquirrelHead.DisplayName: Esquilo de Tróia
 
-Eridanus: {
+CosmosChampion: {
 	DisplayName: Campeão do Cosmos
 
 	BossChecklistIntegration: {
-		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Eridanus.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no espaço.
 		DespawnMessage: Eridanus, Campeão do Cosmos retorna às estrelas...
 		KilledAllMessage: Eridanus, Campeão do Cosmos matou todos os inimigos.

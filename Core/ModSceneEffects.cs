@@ -214,7 +214,7 @@ namespace FargowiltasSouls.Core
         public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
         public override float GetWeight(Player player) => 0.517f;
     }
-    internal class EridanusSceneEffect : ModSceneEffect
+    internal class CosmosChampionSceneEffect : ModSceneEffect
     {
         public override int Music
         {

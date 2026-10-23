@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override bool CanUseItem(Player player)
         {
             List<int> bosses = new([
-                ModContent.NPCType<Eridanus>(),
+                ModContent.NPCType<CosmosChampion>(),
                 ModContent.NPCType<EarthChampion>(),
                 ModContent.NPCType<LifeChampion>(),
                 ModContent.NPCType<NatureChampion>(),
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Items.Summons
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Cosmos");
                     else
-                        FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<Eridanus>());
+                        FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<CosmosChampion>());
                 }
                 else if (player.ZoneBeach)
                 {

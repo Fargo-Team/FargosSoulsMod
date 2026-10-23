@@ -185,13 +185,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), drawColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             Main.spriteBatch.UseBlendState(BlendState.Additive);
-
-            Texture2D glowTexture = ModContent.Request<Texture2D>(textureString + "Glow").Value;
-            Rectangle glowRect = new(0, 0, glowTexture.Width, glowTexture.Height);
-            float glowScale = 1.12f * Projectile.scale * (large ? 1.5f : 1f);
             for (int i = 0; i < 3; i++)
             {
+                Texture2D glowTexture = ModContent.Request<Texture2D>(textureString + "Glow").Value;
                 Vector2 offset = normalizedVel * (i - 1) * 4;
+                float glowScale = 1.12f * Projectile.scale * (large ? 1.5f : 1f);
+                Rectangle glowRect = new(0, 0, glowTexture.Width, glowTexture.Height);
                 Main.EntitySpriteDraw(glowTexture, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowRect, OrangeColor with { A = 160 } * Projectile.Opacity * 0.8f, normalizedVel.ToRotation() + MathHelper.PiOver2, glowTexture.Size() / 2, glowScale, effects, 0f);
             }
             Main.spriteBatch.ResetToDefault();

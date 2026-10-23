@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
 
             int ai0 = (int)Projectile.ai[0];
-            if (ai0 > -1 && ai0 < Main.maxNPCs && Main.npc[ai0].active && Main.npc[ai0].type == ModContent.NPCType<Eridanus>()
+            if (ai0 > -1 && ai0 < Main.maxNPCs && Main.npc[ai0].active && Main.npc[ai0].type == ModContent.NPCType<CosmosChampion>()
                 && !(WorldSavingSystem.EternityMode && Main.npc[ai0].localAI[2] != 0)) //owned by eridanus, who ISNT in emode p2
             {
                 if (FargoSoulsUtil.HostCheck)
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            if (NPC.AnyNPCs(ModContent.NPCType<Eridanus>()))
+            if (NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
             {
                 modifiers.ScalingArmorPenetration += 0.25f;
             }

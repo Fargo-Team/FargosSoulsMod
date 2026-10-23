@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Main.dust[index].position -= Vector2.One * 4f;
             Main.dust[index].scale = 0.8f;
 
-            if (WorldSavingSystem.EternityMode && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<Eridanus>()))
+            if (WorldSavingSystem.EternityMode && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()))
             {
                 float rotation = Projectile.velocity.ToRotation();
                 Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;

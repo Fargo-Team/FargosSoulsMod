@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 {
     public class MoonLordMoon : CosmosMoon
     {
-        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosMoon.KEY;
+        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosMoon";
 
         public override void SetStaticDefaults()
         {

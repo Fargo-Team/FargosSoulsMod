@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 48;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
-        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosMeteor.KEY;
+        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosMeteor";
         public override void SetDefaults()
         {
             base.SetDefaults();

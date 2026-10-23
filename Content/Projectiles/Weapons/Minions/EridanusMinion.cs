@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class EridanusMinion : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Eridanus.Eridanus_Boss.KEY;
+        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosChampion";
 
         public int drawTrailOffset;
 
@@ -306,8 +306,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D projTex = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D glowTex = FargoTexture.Content.Bosses.Eridanus.Eridanus_Glow.Asset.Value;
-            Texture2D glowerTex = FargoTexture.Content.Bosses.Eridanus.Eridanus_Glow2.Asset.Value;
+            Texture2D glowTex = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosChampion_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glowerTex = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosChampion_Glow2", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int size = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = size * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, projTex.Width, size);

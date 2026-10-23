@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosSphere : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Eridanus.CosmosSphere.KEY;
+
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     Projectile.netUpdate = true;
                 }
 
-                NPC eridanus = FargoSoulsUtil.NPCExists(EModeGlobalNPC.championBoss, ModContent.NPCType<Eridanus>());
+                NPC eridanus = FargoSoulsUtil.NPCExists(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>());
                 if (Projectile.ai[1] > 0 && eridanus != null && eridanus.HasValidTarget)
                 {
                     float modifier = Projectile.ai[1] / 60f;
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int i = 0; i < 3; i++)
             {
-                Texture2D glowTexture = FargoTexture.Content.Bosses.Eridanus.CosmosSphereGlow.Asset.Value;
+                Texture2D glowTexture = ModContent.Request<Texture2D>(Texture + "Glow").Value;
                 Vector2 offset = normalizedVel * (i - 1) * 4;
                 float glowScale = 1.12f * Projectile.scale;
                 Rectangle glowRect = new(0, 0, glowTexture.Width, glowTexture.Height);

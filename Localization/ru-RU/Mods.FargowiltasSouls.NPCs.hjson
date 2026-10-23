@@ -26,11 +26,11 @@ TrojanSquirrel: {
 TrojanSquirrelArms.DisplayName: Троянская белка
 TrojanSquirrelHead.DisplayName: Троянская белка
 
-Eridanus: {
+CosmosChampion: {
 	DisplayName: Эридан, чемпион Космоса
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.Eridanus.DisplayName}"
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
 		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в космосе.
 		DespawnMessage: Эридан, чемпион Космоса возвращается к звёздам...
 		KilledAllMessage: Эридан, чемпион Космоса поверг всех врагов.

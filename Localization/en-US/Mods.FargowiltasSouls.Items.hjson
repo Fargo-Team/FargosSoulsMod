@@ -197,7 +197,7 @@ EbonwoodEnchant: {
 		Corruption grants you up to 10% damage reduction and 3 flat extra damage
 		'Untapped potential'
 		'''
-	WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
+	WizardEffect: Corrupting range increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {
@@ -547,7 +547,7 @@ ShadewoodEnchant: {
 		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
 		'''
-	WizardEffect: Aura size and blood damage increased, causes an additional ichor puncture
+	WizardEffect: Siphoning range and blood damage increased, causes an additional ichor puncture
 }
 
 ShadowEnchant: {

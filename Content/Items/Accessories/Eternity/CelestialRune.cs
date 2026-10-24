@@ -36,13 +36,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Player player = Main.LocalPlayer;
             damageClass = GetRuneClassDamage(player);
-
             int damage = (int)(CelestialRuneAttacks.BaseDamage(Main.LocalPlayer) * player.ActualClassDamage(damageClass));
-            if (damageClass == DamageClass.Summon)
+            if (damageClass.CountsAsClass(DamageClass.Summon))
                 damage /= (int)player.ActualClassDamage(DamageClass.Summon);
-            if (damageClass == DamageClass.Ranged)
+            if (damageClass.CountsAsClass(DamageClass.Ranged))
                 damage *= 2;
-            if (damageClass == DamageClass.Magic)
+            if (damageClass.CountsAsClass(DamageClass.Magic))
                 damage = (int)(damage * 0.66f);
 
             tooltipColor = null;
@@ -50,16 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             return damage;
         }
         public static DamageClass GetRuneClassDamage(Player player)
-        {
-            DamageClass damageClass = DamageClass.Generic;
-            if (player.HeldItem.IsWeaponWithDamageClass() && (player.HeldItem.DamageType == DamageClass.Melee || player.HeldItem.DamageType == DamageClass.Ranged || player.HeldItem.DamageType == DamageClass.Magic || player.HeldItem.DamageType == DamageClass.Summon))
-                damageClass = player.HeldItem.DamageType;
-            if (player.HeldItem.DamageType == DamageClass.MeleeNoSpeed)
-                damageClass = DamageClass.Melee;
-            if (player.HeldItem.DamageType == DamageClass.SummonMeleeSpeed)
-                damageClass = DamageClass.Summon;
-            return damageClass;
-        }
+            => player.HeldItem.IsWeaponWithDamageClass() ? player.HeldItem.DamageType : DamageClass.Generic;
     }
 
     public class CelestialRuneAttacks : AccessoryEffect

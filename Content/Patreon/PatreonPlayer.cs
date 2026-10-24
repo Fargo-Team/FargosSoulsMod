@@ -525,7 +525,7 @@ namespace FargowiltasSouls.Content.Patreon
             }
             if (Eight3One && Main.rand.NextBool(20))
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 60);
-            if (AubreyFlower && item.DamageType == DamageClass.Melee)
+            if (AubreyFlower && item.CountsAsClass<MeleeDamageClass>())
                 target.AddBuff(BuffID.Wet, 60 * Main.rand.Next(5, 11));
             if (Ariyah)
                 target.AddBuff(BuffID.GelBalloonBuff, 120);
@@ -544,7 +544,7 @@ namespace FargowiltasSouls.Content.Patreon
             }
             if (Eight3One && Main.rand.NextBool(20))
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 60);
-            if (AubreyFlower && proj.DamageType == DamageClass.Melee)
+            if (AubreyFlower && proj.DamageType.CountsAsClass(DamageClass.Melee))
                 target.AddBuff(BuffID.Wet, 60 * Main.rand.Next(5, 11));
 
             if (Ariyah)
@@ -708,9 +708,9 @@ namespace FargowiltasSouls.Content.Patreon
         private static Color afterimageColor = default; //what is being drawn actively
         private static Color afterimageColor1 = default; //saved color 1
         private static Color afterimageColor2 = default; //saved color 2
-        private List<float> afterimageRotations;
-        private List<Vector2> afterimagePositions;
-        private List<Vector2> afterimageOrigins;
+        private List<float> afterimageRotations = [];
+        private List<Vector2> afterimagePositions = [];
+        private List<Vector2> afterimageOrigins = [];
         private const int MaxAfterimageLength = 20; //Total maximum length, no individual effect can go above it
         private int numAfterImages;
         private static int afterImageInterval = 1;

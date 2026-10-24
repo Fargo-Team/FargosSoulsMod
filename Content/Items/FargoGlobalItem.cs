@@ -435,7 +435,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            if (player.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            if (player.CanSummonsCrit() && item.CountsAsClass<SummonDamageClass>())
             {
                 //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
                 //probably not the best way to do this but it works

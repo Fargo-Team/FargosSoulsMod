@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 DoesNotAffectHuntressType.Add(projectile.type); // fix vanilla jank
             }
         }
-        public void ModifyProjectileSize(Projectile projectile, Player player, IEntitySource source)
+        public void ModifyProjectileSize(Projectile projectile, Player player, IEntitySource? source)
         {
             float scale = 1f;
             if (player.HasEffect<TungstenEffect>())
@@ -439,7 +439,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 }
             }
 
-            switch (projectile.type)
+            switch (projectile!.type)
             {
                 case ProjectileID.DD2ExplosiveTrapT3Explosion:
                     {
@@ -1110,7 +1110,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return base.PreDraw(projectile, ref lightColor);
         }
 
-        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters>? Shader;
         public static void AdeptDraw(Projectile projectile, ref Color lightColor)
         {
             if (!projectile.Alive() || !projectile.sentry)
@@ -1203,7 +1203,7 @@ namespace FargowiltasSouls.Content.Projectiles
             }
         }
 
-        public static List<Projectile> SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
+        public static List<Projectile>? SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
         {
             if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
@@ -1252,7 +1252,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return projList;
         }
 
-        public static Projectile SpawnSingleBobber(Projectile projectile, float angleOffset)
+        public static Projectile? SpawnSingleBobber(Projectile projectile, float angleOffset)
         {
             if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
@@ -1470,12 +1470,12 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (CirnoBurst > 0)
             {
-                CirnoBurst -= 1f / projectile.MaxUpdates;
-                if (CirnoBurst <= 0 && Main.myPlayer == projectile.owner)
-                {
-                    Vector2 vel = Main.rand.NextVector2Unit() * Math.Max(projectile.velocity.Length(), 8f);
-                    Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, vel, ModContent.ProjectileType<FrostShardFriendly>(), projectile.damage, 2f, projectile.owner);
-                }
+                    CirnoBurst -= 1f / projectile.MaxUpdates;
+                    if (CirnoBurst <= 0 && Main.myPlayer == projectile.owner)
+                    {
+                        Vector2 vel = Main.rand.NextVector2Unit() * Math.Max(projectile.velocity.Length(), 8f);
+                        Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, vel, ModContent.ProjectileType<FrostShardFriendly>(), projectile.damage, 2f, projectile.owner);
+                    }
                 projectile.Kill();
             }
 
@@ -1603,7 +1603,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 modifiers.SetCrit();
             }
-            if (projectile.type == ProjectileID.TitaniumStormShard && projectile.DamageType == DamageClass.Melee)
+            if (projectile.type == ProjectileID.TitaniumStormShard && projectile.DamageType.CountsAsClass(DamageClass.Melee))
             {
                 modifiers.DisableCrit();
             }

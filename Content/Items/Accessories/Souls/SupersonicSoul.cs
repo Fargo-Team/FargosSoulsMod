@@ -181,7 +181,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public static void AddDash(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.HasDash = true;
             modPlayer.FargoDash = DashManager.DashType.Supersonic;
         }
 

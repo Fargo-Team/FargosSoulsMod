@@ -393,18 +393,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int NoUsingItems;
 
-        public bool HasDash;
-        private DashType fargoDash;
-        public DashType FargoDash
-        {
-            get => fargoDash;
-            set
-            {
-                fargoDash = value;
-                if (value != DashType.None)
-                    HasDash = true;
-            }
-        }
+        public bool HasDash => FargoDash != DashType.None || Player.dashType > 0;
+        public DashType FargoDash { get; set; }
 
         public bool XolrDashActive;
 

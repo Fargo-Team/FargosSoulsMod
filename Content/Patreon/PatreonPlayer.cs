@@ -448,7 +448,6 @@ namespace FargowiltasSouls.Content.Patreon
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.FargoDash = DashManager.DashType.Crystal;
             modPlayer.CrystalAssassinDiagonal = true;
-            modPlayer.HasDash = true;
         }
 
         public static void Xolr_CheckBaseDash(Player player)

@@ -84,7 +84,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.mount.Active)
             {
                 modPlayer.FargoDash = DashManager.DashType.Valhalla;
-                modPlayer.HasDash = true;
                 if (player.dashDelay == 0 && modPlayer.DashCD == 0 && modPlayer.IsDashingTimer == 0)
                 {
                     if (Fargowiltas.Fargowiltas.DashKey.Current)

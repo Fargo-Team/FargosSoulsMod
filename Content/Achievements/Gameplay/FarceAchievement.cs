@@ -63,8 +63,9 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
     {   
         public override void ResetEffects()
         {
-            for (int i = 0; i < FarceGlobalItem.EquippedEnchantArray.Length - 1; i++)
-                FarceGlobalItem.EquippedEnchantArray[i] = 0;
+            foreach (KeyValuePair<int, int[]> pair in BaseForce.Enchants)
+                for (int j = 0; j < pair.Value.Length; j++)
+                    FarceGlobalItem.EquippedEnchantArray[BaseEnchant.Force[pair.Value[j]]] = 0;
         }
     }
 }

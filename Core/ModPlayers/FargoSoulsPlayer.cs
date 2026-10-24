@@ -322,7 +322,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ResetEffects()
         {
-            HasDash = false;
             FargoDash = DashType.None;
 
             AttackSpeed = 1f;

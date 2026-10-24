@@ -239,7 +239,6 @@ public class ShadowForceDashEffect : AccessoryEffect
     public static void AddDash(Player player)
     {
         FargoSoulsPlayer modPlayer = player.FargoSouls();
-        modPlayer.HasDash = true;
         modPlayer.FargoDash = DashManager.DashType.Shadow;
     }
     public static void ShadowDash(Player player, int dir)

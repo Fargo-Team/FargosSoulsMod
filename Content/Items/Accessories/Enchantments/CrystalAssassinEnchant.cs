@@ -68,7 +68,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             modPlayer.FargoDash = DashManager.DashType.Crystal;
             if (player.HasEffect<CrystalDiagonalDash>())
                 modPlayer.CrystalAssassinDiagonal = true;
-            modPlayer.HasDash = true;
         }
         public static void CrystalDash(Player player, int direction)
         {

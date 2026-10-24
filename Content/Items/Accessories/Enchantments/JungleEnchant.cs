@@ -65,7 +65,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.HasDash)
                 return;
-            modPlayer.HasDash = true;
             modPlayer.FargoDash = DashManager.DashType.Jungle;
         }
         public static void JungleDash(Player player, int direction)

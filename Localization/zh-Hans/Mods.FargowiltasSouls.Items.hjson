@@ -1936,7 +1936,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/BionomicCluster] Use to save your position, granting the ability to teleport to it from the map, you respawn faster
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
-		[i:FargowiltasSouls/GuttedHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
+		[i:FargowiltasSouls/PureHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
 		[i:FargowiltasSouls/LithosphericLantern] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/MarkoftheMaster] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%

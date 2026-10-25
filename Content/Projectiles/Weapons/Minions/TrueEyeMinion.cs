@@ -40,7 +40,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public int HitTarget = -1;
         ref float AttackTimer => ref Projectile.localAI[2];
 
-        public Vector2 EyeCenter => Projectile.Center - Vector2.UnitY * 7;
+        public Vector2 EyeCenter 
+        { 
+            get 
+            {
+                int offset = -7;
+                if (Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player p && p.Alive() && p.FargoSouls().SoulofTheMaster)
+                    offset = 2;
+                return Projectile.Center + Vector2.UnitY * offset;
+            } 
+        }
+       
 
         public override void AI()
         {
@@ -119,11 +129,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            var text = Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player p && p.Alive() && p.FargoSouls().SoulofTheMaster ? FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyeMinion2.Asset : FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyeMinion.Asset;
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: text.Value);
 
             var tex = FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyePupil2.Asset;
 
             Main.EntitySpriteDraw(tex.Value, EyeCenter + Projectile.velocity - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY, null, Color.White, 0f, tex.Value.Size() / 2, Projectile.scale, SpriteEffects.None, 0f);
+
             return false;
         }
     }

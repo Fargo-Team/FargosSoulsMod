@@ -1,7 +1,10 @@
 ﻿ 
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Minions
@@ -13,6 +16,15 @@ namespace FargowiltasSouls.Content.Buffs.Minions
         {
             Main.buffNoTimeDisplay[Type] = true;
             Main.buffNoSave[Type] = true;
+        }
+        public override bool PreDraw(SpriteBatch spriteBatch, int buffIndex, ref BuffDrawParams drawParams)
+        {
+            if (Main.LocalPlayer.FargoSouls().SoulofTheMaster)
+            {
+                Texture2D tex = FargoTexture.Content.Buffs.Minions.TrueEyeBuff2.Asset.Value;
+                drawParams.Texture = tex;
+            }
+            return base.PreDraw(spriteBatch, buffIndex, ref drawParams);
         }
         public override void Update(Player player, ref int buffIndex)
         {

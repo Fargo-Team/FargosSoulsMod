@@ -798,6 +798,6 @@ SkewerBleed: {
 }
 
 TrueEyeBuff: {
-	// DisplayName: True Eye Buff
-	// Description: Mods.FargowiltasSouls.Buffs.TrueEyeBuff.Description
+	// DisplayName: Eternal Eye
+	// Description: The Eternal Eye will protect you
 }

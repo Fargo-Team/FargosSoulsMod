@@ -114,11 +114,11 @@ MutantAchievement: {
 }
 
 SoulOfEternityAchievement: {
-	// FriendlyName: Apotheosis
-	// Description: Coalesce the Soul of Eternity.
+	FriendlyName: Апофеоз
+	Description: Создайте Душу Вечности.
 }
 
 FarceAchievement: {
-	// FriendlyName: Farce
-	// Description: Equip all of a Force's constituent Enchantments at once to show your commitment to the elements!
+	FriendlyName: Артефарс
+	Description: Наденьте сразу все зачарования, содержащиеся в одном любом артефакте, чтобы доказать свою преданность элементам!
 }

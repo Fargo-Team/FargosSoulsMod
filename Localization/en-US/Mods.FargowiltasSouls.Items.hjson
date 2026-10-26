@@ -126,7 +126,7 @@ ChlorophyteEnchant: {
 		[i:213] Increases alchemy plant collection
 		'The jungle's essence crystallizes around you'
 		'''
-	WizardEffect: Increased poison damage and mediocre dash speed
+	WizardEffect: Increased poison damage and jungle dash speed
 }
 
 CobaltEnchant: {
@@ -309,7 +309,7 @@ JungleEnchant: {
 		[i:213] Increases alchemy plant collection
 		'The wrath of the jungle dwells within'
 		'''
-	WizardEffect: Increased poison damage, range, and weak dash speed
+	WizardEffect: Increased poison damage, range, and jungle dash speed
 }
 
 LeadEnchant: {

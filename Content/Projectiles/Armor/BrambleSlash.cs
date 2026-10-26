@@ -1,7 +1,4 @@
- 
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -49,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
 
             if (Main.rand.NextBool(3))
             {
-                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
+                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.JungleGrass, Alpha: Math.Max(Projectile.alpha, 100), Scale: 0.8f);
                 l.noGravity = true;
                 l.velocity = Projectile.velocity * 0.5f;
             }
@@ -65,13 +62,13 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
         {
             if (Projectile.ai[2] < 20)
                 Projectile.ai[2] = 20;
-            Projectile.velocity *= 0;
+            Projectile.velocity = Projectile.oldVelocity * 0.33f;
+            Projectile.tileCollide = false;
             return false;
         }
         public override void OnKill(int timeLeft)
         {
-            //SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
-            for (int d = 0; d < 7; d++)
+            for (int d = 0; d < 0; d++)
             {
                 Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
                 l.noGravity = true;

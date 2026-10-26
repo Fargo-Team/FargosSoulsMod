@@ -1,4 +1,8 @@
-using Fargowiltas.Content.Items.Misc;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
@@ -29,12 +33,6 @@ using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -44,7 +42,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -68,6 +65,9 @@ namespace FargowiltasSouls.Core.Globals
         public bool LeadPoison;
         public bool LeadPoisonSpread;
         public bool Needled;
+        public bool NaturePoison;
+        public bool ChlorophyteSpored;
+        public int NaturePoisonDamage;
         public bool SolarFlare;
         public bool TimeFrozen;
         public bool SoulBurn;
@@ -134,10 +134,7 @@ namespace FargowiltasSouls.Core.Globals
         public bool? IsABestiaryPreview = null;
         public bool BestiaryHovered = false;
         #endregion
-        public override void Load()
-        {
-            //On_NPC.SetDefaults += PostSetDefaults;
-        }
+
         public override void Unload()
         {
             base.Unload();
@@ -152,6 +149,8 @@ namespace FargowiltasSouls.Core.Globals
             Rotting = false;
             LeadPoison = false;
             LeadPoisonSpread = false;
+            NaturePoison = false;
+            ChlorophyteSpored = false;
             SolarFlare = false;
             SoulBurn = false;
             SoulBurnMarked = false;
@@ -206,6 +205,7 @@ namespace FargowiltasSouls.Core.Globals
             binaryWriter.Write7BitEncodedInt(HeavyKnockbackDamage);
             binaryWriter.Write((byte)HeavyKnockbackTimer);
             binaryWriter.Write((byte)HeavyKnockbackPlayer);
+            binaryWriter.Write7BitEncodedInt(NaturePoisonDamage);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
@@ -213,6 +213,7 @@ namespace FargowiltasSouls.Core.Globals
             HeavyKnockbackDamage = binaryReader.Read7BitEncodedInt();
             HeavyKnockbackTimer = binaryReader.ReadByte();
             HeavyKnockbackPlayer = binaryReader.ReadByte();
+            NaturePoisonDamage = binaryReader.Read7BitEncodedInt();
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
@@ -377,6 +378,27 @@ namespace FargowiltasSouls.Core.Globals
                 }
                 drawColor.R = (byte)(drawColor.R * 0.6f);
                 drawColor.G = (byte)(drawColor.G * 0.75f);
+            }
+
+            if (NaturePoison || ChlorophyteSpored)
+            {
+                if (Main.rand.NextBool(8))
+                {
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ChlorophyteSpored ? DustID.ChlorophyteWeapon : DustID.DryadsWard, Alpha: 100, Scale: 0.2f);
+                    d.noGravity = true;
+                    d.fadeIn = 1f;
+                    d.velocity *= 0.2f;
+                }
+                drawColor.R = (byte)(drawColor.R * 0.7f);
+                drawColor.B = (byte)(drawColor.B * 0.9f);
+
+                //use chloroSpore visuals from 1.4.5 instead when thats real
+                if (ChlorophyteSpored && Main.rand.NextBool(40))
+                {
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.JungleSpore, Scale: 0.7f);
+                    d.fadeIn = 1.75f;
+                    d.noGravity = true;
+                }
             }
 
             if (Rotting)
@@ -643,15 +665,6 @@ namespace FargowiltasSouls.Core.Globals
             }
 
         }
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
-        }
-        public override Color? GetAlpha(NPC npc, Color drawColor)
-        {
-
-            return null;
-        }
 
         public override void UpdateLifeRegen(NPC npc, ref int damage)
         {
@@ -701,6 +714,26 @@ namespace FargowiltasSouls.Core.Globals
                     damage = (int)(dot / 10f);
             }
 
+            if (NaturePoison)
+            {
+                if (npc.lifeRegen > 0)
+                    npc.lifeRegen = 0;
+
+                npc.lifeRegen -= 24 + NaturePoisonDamage;
+                if (damage < 4 + (int)Math.Round(NaturePoisonDamage / 3f))
+                    damage = 4 + (int)Math.Round(NaturePoisonDamage / 3f);
+            }
+
+            if (ChlorophyteSpored)
+            {
+                if (npc.lifeRegen > 0)
+                    npc.lifeRegen = 0;
+
+                npc.lifeRegen -= 120 + NaturePoisonDamage;
+                if (damage < 30 + (int)Math.Round(NaturePoisonDamage / 3f))
+                    damage = 30 + (int)Math.Round(NaturePoisonDamage / 3f);
+                Main.NewText(npc.lifeRegen / 2f);
+            }
 
             //50 dps
             if (SolarFlare)

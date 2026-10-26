@@ -276,7 +276,13 @@ namespace FargowiltasSouls
 
         internal static void JungleHerbDrop(On_WorldGen.orig_KillTile_GetItemDrops orig, int x, int y, Tile tileCache, out int dropItem, out int dropItemStack, out int secondaryItem, out int secondaryItemStack, bool includeLargeObjectDrops)
         {
-            Player tileplayer = Main.player[Player.FindClosest(new Vector2(x, y) * 16f, 16, 16)];
+            Player tileplayer = WorldGen.GetPlayerForTile(x, y);
+            if (tileplayer.HeldItem.type is ItemID.StaffofRegrowth or ItemID.AcornAxe)
+            {
+                orig(x, y, tileCache, out dropItem, out dropItemStack, out secondaryItem, out secondaryItemStack, includeLargeObjectDrops);
+                return;
+            }
+
             if (tileplayer.HasEffect<JungleHerbEffect>() && (tileCache.TileType == TileID.MatureHerbs || tileCache.TileType == TileID.BloomingHerbs))
             {
                 int num = tileCache.TileFrameX / 18;

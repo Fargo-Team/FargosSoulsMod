@@ -319,7 +319,7 @@ JungleEnchant: {
 		Toque duas vezes em uma direção
 		'A ira da selva que reside por dentro'
 		'''
-	// WizardEffect: Increased dash speed and spore damage
+	// WizardEffect: Increased poison damage, range, and weak dash speed
 }
 
 LeadEnchant: {

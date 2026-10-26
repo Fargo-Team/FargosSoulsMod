@@ -15,7 +15,6 @@ using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
-using static Daybreak.Common.Features.Hooks.ModifyItemDrawBasics;
 
 namespace FargowiltasSouls.Core.Systems
 {

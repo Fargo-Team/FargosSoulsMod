@@ -283,9 +283,15 @@ namespace FargowiltasSouls.Core.Systems
             GenerateRoom(pathEntrance, entrancePos, rect);
 
             int chasm = WorldGen.genRand.Next(60, 80);
+           
+            int minChasm = (int)(GenVars.worldSurfaceHigh + 25);
+            if (entrancePos.Y + size.Y + chasm < minChasm)
+                chasm = minChasm - size.Y - entrancePos.Y;
+
             int nextSwitch = WorldGen.genRand.Next(6, 10);
 
             MaxHeight = entrancePos.Y + size.Y + 30;
+            MaxHeight = MathF.Max(MaxHeight, (float)GenVars.worldSurfaceHigh + 10);
 
 
             for (int chasmY = 0; chasmY < chasm; chasmY++)
@@ -335,6 +341,13 @@ namespace FargowiltasSouls.Core.Systems
             for (int z = 0; z < tempRoomPaths.Length; z++)
             {
                 tempRoomPaths[z] = tempRoomPaths[z].Replace(".shstruct", "");
+            }
+
+            if (!WorldGen.genRand.NextBool(20))
+            {
+                var roomList = tempRoomPaths.ToList();
+                roomList.RemoveAll(i => i.Contains("ForgottenTree"));
+                tempRoomPaths = [.. roomList];
             }
 
             var dict = GetStructureEntrances(tempRoomPaths);

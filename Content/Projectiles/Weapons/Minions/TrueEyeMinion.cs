@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            Main.projFrames[Type] = 4;
+            Main.projFrames[Type] = 8;
         }
 
         public override void SetDefaults()
@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 int offset = -7;
                 if (Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player p && p.Alive() && p.FargoSouls().SoulofTheMaster)
-                    offset = 2;
+                    offset = 6;
                 return Projectile.Center + Vector2.UnitY * offset;
             } 
         }
@@ -111,7 +111,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (PlayerHitCooldown > 0)
                 PlayerHitCooldown--;
 
-            Projectile.Animate(8);
+            int frameCount = player.FargoSouls().SoulofTheMaster ? 8 : 4;
+            Projectile.Animate(8, frames: frameCount);
         }
         // Velocity vector is used to position pupil
         // Offset is dif between projectile position and target
@@ -129,8 +130,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool PreDraw(ref Color lightColor)
         {
-            var text = Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player p && p.Alive() && p.FargoSouls().SoulofTheMaster ? FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyeMinion2.Asset : FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyeMinion.Asset;
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: text.Value);
+            bool soul = Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player p && p.Alive() && p.FargoSouls().SoulofTheMaster;
+            var texture = soul ? FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyeMinion2.Asset.Value : FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyeMinion.Asset.Value;
+            int frameCount = soul ? 8 : 4;
+            int sizeY = texture.Height / frameCount; //ypos of lower right corner of sprite to draw
+            int frameY = Projectile.frame * sizeY;
+            var rectangle = new Rectangle(0, frameY, texture.Width, sizeY);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: texture, frame: rectangle);
 
             var tex = FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyePupil2.Asset;
 

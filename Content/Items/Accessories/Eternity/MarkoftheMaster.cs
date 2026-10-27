@@ -16,7 +16,6 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     [LegacyName("HeartoftheMasochist")]
-    [AutoloadEquip(EquipType.Front, EquipType.Back)]
     public class MarkoftheMaster : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.MarkoftheMaster.KEY;

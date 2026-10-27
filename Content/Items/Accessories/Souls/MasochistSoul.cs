@@ -16,7 +16,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Front, EquipType.Back, EquipType.Shield)]
+    [AutoloadEquip(EquipType.Shield)]
     public class MasochistSoul : BaseSoul
     {
         public override float DrawScaleMultiplier => 1.35f;

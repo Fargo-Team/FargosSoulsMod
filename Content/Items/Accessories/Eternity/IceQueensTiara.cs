@@ -12,6 +12,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     [AutoloadEquip(EquipType.Face)]
+    [LegacyName("IceQueensCrown", "IceQueensShield")]
     public class IceQueensTiara : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.IceQueensTiara.KEY;

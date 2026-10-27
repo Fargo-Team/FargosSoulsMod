@@ -1306,7 +1306,7 @@ MarkoftheMaster: {
 	Tooltip:
 		'''
 		Даёт иммунитет к различным ослаблениям (удерживайте [c/FF3399:{0}] для полного списка)
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 5%
+		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensTiara] сопротивление урону на 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий (работает в инвентаре и слотах для украшений)
 		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
 		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
@@ -1317,10 +1317,10 @@ MarkoftheMaster: {
 	VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий"
 	RuminateTooltip:
 		'''
-		Даёт иммунитет к [i:FargowiltasSouls/IceQueensShield] «Заморозке», [i:FargowiltasSouls/SaucerControlConsole] «Искажению», «Нестабильности»,
+		Даёт иммунитет к [i:FargowiltasSouls/IceQueensTiara] «Заморозке», [i:FargowiltasSouls/SaucerControlConsole] «Искажению», «Нестабильности»,
 		[i:FargowiltasSouls/BetsysHeart] «Слюням», «Иссушённому оружию», «Иссушённой броне», [i:FargowiltasSouls/MutantAntibodies] «Океаническому терзанию», ослаблениям воды,
 		[i:FargowiltasSouls/PrecisionSeal] «Поражению» и [i:FargowiltasSouls/ChaliceofTheMoon] «Проклятию луны»
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 5%
+		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensTiara] сопротивление урону на 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий (работает в инвентаре и слотах для украшений)
 		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
 		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
@@ -1331,13 +1331,13 @@ MarkoftheMaster: {
 }
 
 IceQueensTiara: {
-	// DisplayName: Ice Queen's Tiara
-	/* Tooltip:
+	DisplayName: Щит ледяной королевы
+	Tooltip:
 		'''
-		Grants immunity to Frozen
-		Increases damage reduction by 5%
-		'Must.. not.. lick it..'
-		''' */
+		Даёт иммунитет к «Заморозке»
+		Увеличивает сопротивление урону на 5%
+		«Только... не... лизать...»
+		'''
 }
 
 LihzahrdTreasureBox: {

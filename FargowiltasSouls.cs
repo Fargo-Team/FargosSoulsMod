@@ -62,6 +62,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -174,6 +175,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
+            AbomBoss.LoadHeadIcon();
 
             List<TitleLinkButton> titleLinks = fargoTitleLinks;
             titleLinks.Add(MakeSimpleButton("TitleLinks.Discord", "https://discord.gg/fargo", 0));

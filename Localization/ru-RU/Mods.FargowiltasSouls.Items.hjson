@@ -1330,14 +1330,14 @@ MarkoftheMaster: {
 		'''
 }
 
-IceQueensShield: {
-	DisplayName: Щит ледяной королевы
-	Tooltip:
+IceQueensTiara: {
+	// DisplayName: Ice Queen's Tiara
+	/* Tooltip:
 		'''
-		Даёт иммунитет к «Заморозке»
-		Увеличивает сопротивление урону на 5%
-		«Только... не... лизать...»
-		'''
+		Grants immunity to Frozen
+		Increases damage reduction by 5%
+		'Must.. not.. lick it..'
+		''' */
 }
 
 LihzahrdTreasureBox: {

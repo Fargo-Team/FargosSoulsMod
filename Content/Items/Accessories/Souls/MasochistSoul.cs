@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<BulbRegenEffect>(Item);
 
             //ice queen's crown
-            IceQueensShield.AddEffects(player, Item);
+            IceQueensTiara.AddEffects(player, Item);
 
             //lihzahrd treasure
             player.buffImmune[ModContent.BuffType<DaybrokenBuff>()] = true;

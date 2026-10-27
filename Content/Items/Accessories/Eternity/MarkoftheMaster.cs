@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             //ice queen's crown
             player.buffImmune[BuffID.Frozen] = true;
-            IceQueensShield.AddEffects(player, Item);
+            IceQueensTiara.AddEffects(player, Item);
 
             //saucer control console
             player.buffImmune[BuffID.VortexDebuff] = true;
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             CreateRecipe()
 
             .AddIngredient<PumpkingsCape>()
-            .AddIngredient<IceQueensShield>()
+            .AddIngredient<IceQueensTiara>()
             .AddIngredient<SaucerControlConsole>()
             .AddIngredient<BetsysHeart>()
             .AddIngredient<MutantAntibodies>()

@@ -2,7 +2,9 @@
 
 public struct ParticleSpawnSettings
 {
-    public Vector2? SpawnPosition;
+    public required Vector2 SpawnPosition;
+    
+    public required int Lifetime;
 
     public Vector2? Velocity;
 
@@ -13,8 +15,6 @@ public struct ParticleSpawnSettings
     public float? Rotation;
 
     public float? Opacity;
-
-    public int? Lifetime;
 
     public bool? DrawAdditively;
 

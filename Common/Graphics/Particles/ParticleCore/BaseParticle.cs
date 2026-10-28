@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 
 public abstract class BaseParticle : IPooledParticle, IParticle
 {
-    public Vector2 Position;
+    public required Vector2 Position;
     public Vector2 StoredPosition;
     public Vector2 Velocity;
     public Color DrawColor;
@@ -109,13 +109,13 @@ public abstract class BaseParticle : IPooledParticle, IParticle
 
     public void MapSpawnSettings(ParticleSpawnSettings settings)
     {
-        Position = settings.SpawnPosition ?? Vector2.Zero;
+        Position = settings.SpawnPosition;
         Velocity = settings.Velocity ?? Vector2.Zero;
         DrawColor = settings.DrawColor ?? Color.White;
         Scale = settings.Scale ?? Vector2.One;
         Rotation = settings.Rotation ?? 0f;
-        Opacity = settings.Rotation ?? 1f;
-        Lifetime = settings.Lifetime ?? 0;
+        Opacity = settings.Opacity ?? 1f;
+        Lifetime = settings.Lifetime;
         ShouldDrawAdditively = settings.DrawAdditively ?? false;
         ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
     }

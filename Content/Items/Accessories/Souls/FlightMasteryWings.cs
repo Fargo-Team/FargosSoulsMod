@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 player.FargoSouls().wingFrameX = 1;
 
             Rectangle frame = new((wingTexture.Width / 2) * player.FargoSouls().wingFrameX, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width / 2, wingTexture.Height / frameCount);
-            DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
+            DrawData data = new(wingTexture, drawPosition.Floor(), frame, Color.White * (1 - drawInfo.shadow), drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
             {
                 shader = drawInfo.cWings
             };

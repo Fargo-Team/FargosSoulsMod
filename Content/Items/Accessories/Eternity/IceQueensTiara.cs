@@ -11,10 +11,11 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
-    //[AutoloadEquip(EquipType.Face)]
-    public class IceQueensShield : SoulsItem
+    [AutoloadEquip(EquipType.Face)]
+    [LegacyName("IceQueensCrown", "IceQueensShield")]
+    public class IceQueensTiara : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.IceQueensShield.KEY;
+        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.IceQueensTiara.KEY;
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<IceShieldEffect>()];
@@ -54,9 +55,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
-        public override int ToggleItemType => ModContent.ItemType<IceQueensShield>();
+        public override int ToggleItemType => ModContent.ItemType<IceQueensTiara>();
         public static int CD => 60 * 10;
-        public static int BaseDamage(Player player) => (int)(330 * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => (int)(player.GetTotalDamage(DamageClass.Magic).ApplyTo(330));
         public override void PostUpdateEquips(Player player)
         {
             player.IncrementCooldownTowards<IceShieldEffect>(-1, 0);

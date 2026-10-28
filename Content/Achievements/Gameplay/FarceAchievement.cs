@@ -1,13 +1,10 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
+using Terraria.Achievements;
 using Terraria.GameContent.Achievements;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -20,11 +17,11 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
 
         public override int Index => 3;
 
-        public CustomFlagCondition Condition { get; private set; }
+        public CustomFlagCondition Condition { get; private set; } = new(string.Empty);
 
         public override void SetStaticDefaults()
         {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
+            Achievement.SetCategory(AchievementCategory.Challenger);
 
             Condition = AddCondition("FarceAchievementCondition");
         }
@@ -37,6 +34,8 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
         public static int[] EquippedEnchantArray = ItemID.Sets.Factory.CreateIntSet();
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
+            if (player.whoAmI != Main.myPlayer)
+                return;
             var farce = ModContent.GetInstance<FarceAchievement>();
             if (!farce.Condition.IsCompleted) // break if achievement is already obtained
             {
@@ -53,18 +52,21 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
                     //now, why, on God's beautiful green earth, would you do that..
                     if (EquippedEnchantArray[forceID] >= forceLength)
                         farce.Condition.Complete();
-                    
+
                 }
             }
         }
     }
 
     public class FarceModPlayer : ModPlayer
-    {   
+    {
         public override void ResetEffects()
         {
-            for (int i = 0; i < FarceGlobalItem.EquippedEnchantArray.Length - 1; i++)
-                FarceGlobalItem.EquippedEnchantArray[i] = 0;
+            if (Player.whoAmI != Main.myPlayer)
+                return;
+            foreach (KeyValuePair<int, int[]> pair in BaseForce.Enchants)
+                for (int j = 0; j < pair.Value.Length; j++)
+                    FarceGlobalItem.EquippedEnchantArray[BaseEnchant.Force[pair.Value[j]]] = 0;
         }
     }
 }

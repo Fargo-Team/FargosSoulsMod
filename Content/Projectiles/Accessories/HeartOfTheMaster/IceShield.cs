@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             Player player = Main.player[Projectile.owner];
             player.SetCooldown<IceShieldEffect>(IceShieldEffect.CD);
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("IceQueenCooldown", FargoTexture.Content.Items.Accessories.Eternity.IceQueensShield.Asset.Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / IceShieldEffect.CD, activeFunction: player.HasEffect<IceShieldEffect>);
+                CooldownBarManager.Activate("IceQueenCooldown", FargoTexture.Content.Items.Accessories.Eternity.IceQueensTiara.Asset.Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / IceShieldEffect.CD, activeFunction: player.HasEffect<IceShieldEffect>);
         }
 
         public override bool? CanDamage()

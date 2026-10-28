@@ -58,8 +58,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.HasDash || player.mount.Active)
                 return;
-
-            modPlayer.HasDash = true;
+                
             modPlayer.FargoDash = DashManager.DashType.DeerSinew;
             modPlayer.DeerSinewNerf = true;
             player.AddBuff(ModContent.BuffType<DeerSinewBuff>(), 2);

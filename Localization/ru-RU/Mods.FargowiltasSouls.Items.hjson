@@ -197,7 +197,7 @@ EbonwoodEnchant: {
 		Порча даёт вам до 3 ед. фиксированного урона и 10% сопротивления урону
 		«Нераскрытый потенциал»
 		'''
-	WizardEffect: Размер ауры увеличен, порог фикс. урона и сопротивления урону увеличена до 10 единиц и 18% соответственно
+	WizardEffect: Дальность высасывания увеличена, порог фикс. урона и сопротивления урону увеличена до 10 единиц и 18% соответственно
 }
 
 ForbiddenEnchant: {
@@ -553,7 +553,7 @@ ShadewoodEnchant: {
 		из которых позже выплёскивается наносящая урон кровь
 		«На удивление чистое»
 		'''
-	WizardEffect: Размер ауры и урон крови увеличены, удары также создают ихорные раны
+	WizardEffect: Дальность высасывания и урон крови увеличены, удары также создают ихорные раны
 }
 
 ShadowEnchant: {
@@ -1306,7 +1306,7 @@ MarkoftheMaster: {
 	Tooltip:
 		'''
 		Даёт иммунитет к различным ослаблениям (удерживайте [c/FF3399:{0}] для полного списка)
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 5%
+		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensTiara] сопротивление урону на 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий (работает в инвентаре и слотах для украшений)
 		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
 		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
@@ -1317,10 +1317,10 @@ MarkoftheMaster: {
 	VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий"
 	RuminateTooltip:
 		'''
-		Даёт иммунитет к [i:FargowiltasSouls/IceQueensShield] «Заморозке», [i:FargowiltasSouls/SaucerControlConsole] «Искажению», «Нестабильности»,
+		Даёт иммунитет к [i:FargowiltasSouls/IceQueensTiara] «Заморозке», [i:FargowiltasSouls/SaucerControlConsole] «Искажению», «Нестабильности»,
 		[i:FargowiltasSouls/BetsysHeart] «Слюням», «Иссушённому оружию», «Иссушённой броне», [i:FargowiltasSouls/MutantAntibodies] «Океаническому терзанию», ослаблениям воды,
 		[i:FargowiltasSouls/PrecisionSeal] «Поражению» и [i:FargowiltasSouls/ChaliceofTheMoon] «Проклятию луны»
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 5%
+		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensTiara] сопротивление урону на 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий (работает в инвентаре и слотах для украшений)
 		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
 		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
@@ -1330,7 +1330,7 @@ MarkoftheMaster: {
 		'''
 }
 
-IceQueensShield: {
+IceQueensTiara: {
 	DisplayName: Щит ледяной королевы
 	Tooltip:
 		'''
@@ -4530,7 +4530,7 @@ DeathBloom: {
 		'''
 		{$CommonItemTooltip.Sentry}
 		Призывает завянувший цветок, кашляющий пыльцой на врагов поблизости
-		«Только пластмассовые цветы не вянут»
+		«Только искусственные цветы не вянут»
 		'''
 }
 

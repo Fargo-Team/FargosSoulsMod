@@ -593,7 +593,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (WorldSavingSystem.EternityMode)
                             SpawnHammers(200, MathHelper.PiOver4);
                         if (WorldSavingSystem.MasochistModeReal)
-                            SpawnHammers(300, 0);
+                            SpawnHammers(275, 0);
                     }
                 }
                 else if (Timer > 90)
@@ -819,7 +819,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     NPC.position += (player.position - player.oldPosition) / 2f;
 
                     if (WorldSavingSystem.MasochistModeReal)
-                        Movement(targetPos, 0.8f, 24);
+                        Movement(targetPos, 0.8f, Phase > 1 ? 21 : 24);
                     else
                         Movement(targetPos, 0.4f, 18);
                 }
@@ -1390,7 +1390,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 float acceleration = -speed.Length() / 90;
 
                                 int damage = Phase > 1 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3) : FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
-                                float rotation = WorldSavingSystem.MasochistModeReal ? MathHelper.ToRadians(Main.rand.NextFloat(-20, 20)) : 0;
+                                float rotation = WorldSavingSystem.MasochistModeReal ? MathHelper.ToRadians(Main.rand.NextFloat(-10, 10)) : 0;
 
                                 if (FargoSoulsUtil.HostCheck)
                                 {
@@ -1495,7 +1495,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             float acceleration = -speed.Length() / 90;
 
                             int damage = Phase > 1 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3) : FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
-                            float rotation = WorldSavingSystem.MasochistModeReal ? MathHelper.ToRadians(Main.rand.NextFloat(-20, 20)) : 0;
+                            float rotation = WorldSavingSystem.MasochistModeReal ? MathHelper.ToRadians(Main.rand.NextFloat(-15, 15)) : 0;
 
                             if (WorldSavingSystem.EternityMode && DirectionRandom > 0)
                                 rotation += MathHelper.PiOver4 * (Main.rand.NextBool() ? -1 : 1);
@@ -1663,7 +1663,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (FargoSoulsUtil.HostCheck)
                         {
                             const int max = 12;
-                            int damage = Phase > 1 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3) : FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
+                            int damage = FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
                             for (int i = 0; i < max; i++)
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, 6f * NPC.SafeDirectionTo(player.Center).RotatedBy(2 * Math.PI / max * i),
@@ -1671,7 +1671,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             }
                         }
                     }
-
+                    
                     if (++PulseCounter < 4) //medusa warning
                     {
                         NPC.netUpdate = true;

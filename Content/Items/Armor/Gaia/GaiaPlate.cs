@@ -29,14 +29,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                 Texture2D capeOffense = FargoTexture.Content.Items.Armor.Gaia.GaiaPlate_Back_Offense.Asset.Value;
 
                 drawInfo.DrawDataCache.Add(drawData);
-                drawInfo.DrawDataCache.Add(drawData with { texture = capeOffense, color = Color.White * interpolant });
+                drawInfo.DrawDataCache.Add(drawData with { texture = capeOffense, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White * interpolant, drawInfo.shadow) });
             }
             if (methodName == "DrawCompositeArmorPiece")
             {
                 Texture2D bodyOffense = FargoTexture.Content.Items.Armor.Gaia.GaiaPlate_Body_Offense.Asset.Value;
 
                 drawInfo.DrawDataCache.Add(drawData);
-                drawInfo.DrawDataCache.Add(drawData with { texture = bodyOffense, color = Color.White * interpolant });
+                drawInfo.DrawDataCache.Add(drawData with { texture = bodyOffense, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White * interpolant, drawInfo.shadow) });
             }
             return false;
         }

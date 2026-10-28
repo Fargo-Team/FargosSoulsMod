@@ -145,6 +145,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             Projectile.extraUpdates = 2;
             Projectile.timeLeft = 120 * Projectile.MaxUpdates;
             Projectile.penetrate = -1;
+            Projectile.Opacity = 0.7f;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;

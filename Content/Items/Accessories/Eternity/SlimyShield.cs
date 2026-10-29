@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             float mult = player.oldPosition.Y - player.position.Y;
             float maxdist = 128;
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && n.Distance(player.Bottom) < maxdist))
+            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && n.Distance(player.Bottom) < maxdist && Collision.CanHit(player.position + Vector2.UnitY * player.gfxOffY, player.width, player.height, n.position, n.width, n.height)))
             {
                 if (n.knockBackResist > 0f)
                 {

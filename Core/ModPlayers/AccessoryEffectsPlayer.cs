@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     Falling = false;
 
-                    if (Player.gravDir > 0)
+                    if (Player.gravDir > 0 && Player.HasEffect<SlimyShieldEffect>())
                     {
                         SlimyShieldEffect.SlimyShieldBurst(Player);
                     }

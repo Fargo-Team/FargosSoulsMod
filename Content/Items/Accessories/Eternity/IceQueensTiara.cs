@@ -20,6 +20,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<IceShieldEffect>()];
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Face.Sets.OverrideHelmet[Item.faceSlot] = true;
+        }
 
         public override void SetDefaults()
         {

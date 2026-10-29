@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 17));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ArmorIDs.Face.Sets.OverrideHelmet[Item.faceSlot] = true;
 
             if (!Main.dedServ)
                 glowTexture = FargoTexture.Content.Items.Accessories.Souls.ConjuristsSoul_FaceGlow.Asset;

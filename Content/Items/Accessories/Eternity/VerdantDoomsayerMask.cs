@@ -21,6 +21,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DiveEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>()];
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Face.Sets.DrawInFaceHeadLayer[Item.faceSlot] = true;
+        }
+
 
         public override void SetDefaults()
         {

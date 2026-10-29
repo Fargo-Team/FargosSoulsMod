@@ -19,6 +19,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<BulbKeyEffect>()];
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Face.Sets.DrawInFaceFlowerLayer[Item.faceSlot] = true;
+        }
+
 
         public override void SetDefaults()
         {

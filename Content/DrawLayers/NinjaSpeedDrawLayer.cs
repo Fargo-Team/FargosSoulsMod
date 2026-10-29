@@ -1,7 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -22,7 +21,7 @@ namespace FargowiltasSouls.Content.DrawLayers
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer == null)
                 return false;
-            if (!player.HasEffectEnchant<NinjaEffect>())
+            if (!player.HasEffectEnchant<NinjaEffect>() || !player.TryGetModPlayer(out NinjaShurikenPlayer ninja) || !ninja.NinjaVisual)
                 return false;
 
             if (NinjaEffect.PlayerCanHaveBuff(player) && DrawTime < 15)
@@ -51,7 +50,7 @@ namespace FargowiltasSouls.Content.DrawLayers
             Vector2 origin2 = rectangle.Size() / 2f;
 
             //float opacity = 0.4f + (-0.4f * drawInfo.drawPlayer.velocity.Length() / (drawPlayer.FargoSouls().ShadowForce ? 8f : 5f));
-            float opacity = 0.4f;
+            float opacity = 0.15f;
             opacity *= Math.Min((int)DrawTime / 15f, 1);
             DrawData data = new(texture, drawPos, rectangle, Color.Black * opacity, 0f, origin2, scale, SpriteEffects.None, 0);
             drawInfo.DrawDataCache.Add(data);

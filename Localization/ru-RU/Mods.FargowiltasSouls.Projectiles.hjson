@@ -1014,6 +1014,7 @@ SquirrelMageStaff.DisplayName: Посох белки-мага
 SquirrelMageStaffShot.DisplayName: Выстрел белки-мага
 HiveHornet.DisplayName: Оса
 CoinProjectile.DisplayName: Монета
+// NinjaShuriken.DisplayName: Ninja Shuriken
 RocksongHeld.DisplayName: Каменная песнь
 RocksongProj.DisplayName: Камешек
 RocksongProjHostile.DisplayName: Каменная песнь

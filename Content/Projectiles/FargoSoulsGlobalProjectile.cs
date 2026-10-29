@@ -561,29 +561,6 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player)
-                || player.FargoSouls().IsDashingTimer > 0))
-                && ItemSource
-                && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
-                && projectile.DamageType != DamageClass.Default
-                && projectile.whoAmI != player.heldProj
-                && projectile.aiStyle != ProjAIStyleID.NightsEdge // fancy sword swings like excalibur
-                && !projectile.minion && !projectile.sentry
-                && !ProjectileID.Sets.IsAWhip[projectile.type]
-                && !ProjectileID.Sets.NoMeleeSpeedVelocityScaling[projectile.type]
-                && projectile.type != ProjectileID.WireKite
-                && projectile.type != ModContent.ProjectileType<Retiglaive>()
-                && projectile.aiStyle != ProjAIStyleID.Spear)
-            {
-                projectile.velocity = projectile.velocity.LengthSquared() < 484 ? (projectile.velocity * 2).ClampLength(0f, 22f) : projectile.velocity;
-                projectile.knockBack *= 2;
-
-                if (modPlayer.NinjaDecrementCD <= 0)
-                {
-                    player.IncrementCooldownTowards<NinjaEffect>(-1, 0);
-                    modPlayer.NinjaDecrementCD = FargoSoulsPlayer.NinjaDecrementMaxCD;
-                }
-            }
 
             if (projectile.bobber && CanSplit && source is EntitySource_ItemUse)
             {
@@ -1376,13 +1353,6 @@ namespace FargowiltasSouls.Content.Projectiles
             if (MushroomBounceCD > 0)
             {
                 MushroomBounceCD--;
-            }
-
-            if (projectile.friendly && projectile.aiStyle == ProjAIStyleID.Yoyo && player.HasEffect<NinjaEffect>() && NinjaEffect.PlayerCanHaveBuff(player))
-            {
-                Vector2 nextPos = projectile.position + projectile.velocity;
-                if (!Collision.SolidCollision(nextPos, projectile.width, projectile.height))
-                    projectile.position = nextPos;
             }
         }
 

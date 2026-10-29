@@ -87,9 +87,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;
 
-        public int NinjaDecrementCD;
-        public static int NinjaDecrementMaxCD = 20;
-
         public Item PlatinumEffect;
         public bool PlatinumVisual;
         public float MythrilTimer;

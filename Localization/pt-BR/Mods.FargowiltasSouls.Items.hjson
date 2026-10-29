@@ -423,11 +423,12 @@ NinjaEnchant: {
 	// DisplayName: Ninja Enchantment
 	/* Tooltip:
 		'''
-		While standing still, gain up to 5 stealth
-		Your attacks consume 1 stealth, gaining 2x velocity and knockback, and +16% critical strike chance
+		Generate up to 3 shurikens over time
+		Moving slow increases generation speed
+		Attack to throw stored shurikens
 		'Wait for when the moment is right'
 		''' */
-	// WizardEffect: Crit chance increased to 30%, maximum player speed where effect activates increased
+	// WizardEffect: Shuriken damage, velocity and generation increased
 }
 
 ObsidianEnchant: {

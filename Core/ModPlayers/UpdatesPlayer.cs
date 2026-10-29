@@ -632,12 +632,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (TinCrit > 0 && !Player.HasEffect<TinEffect>())
                 TinCrit = 0;
 
-            if (!Player.HasEffect<NinjaEffect>())
-                Player.SetCooldown<NinjaEffect>(0);
-
-            if (NinjaDecrementCD > 0)
-                NinjaDecrementCD--;
-
             if (!Player.HasEffect<ShadewoodEffect>())
                 Player.SetCooldown<ShadewoodEffect>(0);
 

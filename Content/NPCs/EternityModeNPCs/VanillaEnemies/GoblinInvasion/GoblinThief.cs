@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             bool upShoulder = ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12));
             int time = npc.GetGlobalNPC<Goblins>().BuffedTime;
             if (time > 0)
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 DrawSwordGlow(npc, spriteBatch, Color.Lerp(new(0, 0, 0, 0), new Color(50, 0, 100), time / 60f), upShoulder);
             }
 
-            DrawSwordArm(npc, spriteBatch, drawColor, upShoulder: upShoulder);
+            DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), upShoulder: upShoulder);
             return false;
         }
         public override bool SafePreAI(NPC npc)

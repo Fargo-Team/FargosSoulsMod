@@ -627,9 +627,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     drawPos.Y += 3f; // Eliminate gap between it and the ground
                     rotation = npc.direction * -0.7f; // Make it tilt
                 }
-                Color color = FargoSoulsUtil.GetNPCColor(npc, npc.Center, false);
                 SpriteEffects effects = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                spriteBatch.Draw(texture, drawPos, npc.frame, color, rotation, origin, npc.scale, effects, 0);
+                spriteBatch.Draw(texture, drawPos, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), rotation, origin, npc.scale, effects, 0);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

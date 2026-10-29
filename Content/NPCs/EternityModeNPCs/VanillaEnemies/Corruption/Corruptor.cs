@@ -94,9 +94,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corrupti
             Origin += Vector2.UnitX.RotatedBy((npc.rotation + JawRot));
             Origin -= Vector2.UnitY.RotatedBy((npc.rotation + JawRot) - 2);
 
-            spriteBatch.Draw(Eater, position, npc.frame, drawColor, npc.rotation, npc.frame.Size() / 2, npc.scale, SpriteEffects.None, 0f);
-            spriteBatch.Draw(Jaw, position, null, drawColor, JawRot + npc.rotation, Origin, npc.scale, SpriteEffects.None, 0f);
-            spriteBatch.Draw(Jaw, position, null, drawColor, -JawRot + npc.rotation, Origin, npc.scale, SpriteEffects.FlipHorizontally, 0f);
+            spriteBatch.Draw(Eater, position, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(Jaw, position, null, npc.GetNPCColorTintedByBuffs(drawColor), JawRot + npc.rotation, Origin, npc.scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(Jaw, position, null, npc.GetNPCColorTintedByBuffs(drawColor), -JawRot + npc.rotation, Origin, npc.scale, SpriteEffects.FlipHorizontally, 0f);
             return npc.IsABestiaryIconDummy && base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }

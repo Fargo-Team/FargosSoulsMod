@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 int frameNumber = npc.frame.Y / npc.frame.Height;
                 Rectangle frame = new(0, walk.Height() / Main.npcFrameCount[npc.type] * frameNumber, walk.Width(), walk.Height() / Main.npcFrameCount[npc.type]);
                 SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                spriteBatch.Draw(walk.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+                spriteBatch.Draw(walk.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             }else if (State == 1)
             {
                 int frameHeight = barrelEquip.Height() / 13;
@@ -88,14 +88,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 int frameNumber = (int)(AttackTimer / (float)EquipAnimTime * 13);
                 Rectangle frame = new(0, frameHeight * frameNumber, barrelEquip.Width(), frameHeight);
                 SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                spriteBatch.Draw(barrelEquip.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frameHeight * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+                spriteBatch.Draw(barrelEquip.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frameHeight * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             }
             else if (State == 2)
             {
                 int frameNumber = npc.frame.Y / npc.frame.Height;
                 Rectangle frame = new(0, barrelWalk.Height() / Main.npcFrameCount[npc.type] * frameNumber, barrelWalk.Width(), barrelWalk.Height() / Main.npcFrameCount[npc.type]);
                 SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                spriteBatch.Draw(barrelWalk.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+                spriteBatch.Draw(barrelWalk.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             }
             return false;
         }

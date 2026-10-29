@@ -156,12 +156,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                 if (StretchX > 0)
                     scale.X *= 1 - StretchX * 0.42f;
 
-                //because npc.color is not included in drawcolor??
-                Color lightColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
-                float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                drawColor = npc.color * lightLevel;
-
-                var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+                var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
                 drawData.Draw(spriteBatch);
                 return false;
             }

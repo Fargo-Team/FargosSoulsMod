@@ -89,15 +89,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             int[] upframes = [7, 8, 9, 14, 15, 16];
             if (ParrotMode || Attack == Attacks.WaitingForParrot || (Attack == Attacks.LaunchForParrot && AttackTimer > 20))
             {
-                DrawArm(npc, spriteBatch, ModContent.Request<Texture2D>(armTexture), new Rectangle(0, 0, 14, 10), drawColor, MathHelper.ToRadians(-60), npc.scale, new Vector2(12, 3), upShoulder: upframes.Contains(frame), new Vector2(-8,5));
+                DrawArm(npc, spriteBatch, ModContent.Request<Texture2D>(armTexture), new Rectangle(0, 0, 14, 10), npc.GetNPCColorTintedByBuffs(drawColor), MathHelper.ToRadians(-60), npc.scale, new Vector2(12, 3), upShoulder: upframes.Contains(frame), new Vector2(-8,5));
             }
             if (!(Attack == Attacks.SwapWeapon && AttackTimer > 10 && AttackTimer < 30))
-                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, drawColor, npc.rotation, source.Size() / 2 + new Vector2(0,6), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, source.Size() / 2 + new Vector2(0,6), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             
-            DrawSwordArm(npc, spriteBatch, drawColor, upShoulder:upframes.Contains(frame));
+            DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), upShoulder:upframes.Contains(frame));
             if (Attack == Attacks.SwapWeapon && AttackTimer > 10 && AttackTimer < 30)
             {
-                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, drawColor, npc.rotation, source.Size() / 2 + new Vector2(0, 6), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, source.Size() / 2 + new Vector2(0, 6), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             }
             return false;
         }

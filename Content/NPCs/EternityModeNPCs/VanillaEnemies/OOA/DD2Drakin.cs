@@ -126,9 +126,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             {
                 float scale = (120 * t - (t * t)) / (2 * 720);
                 float opacity = 1 - (scale / 2.5f);
-                Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size / 2, frame, drawColor * opacity, npc.rotation, frame.Size() / 2, npc.scale * scale, flip);
+                Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size / 2, frame, npc.GetNPCColorTintedByBuffs(drawColor) * opacity, npc.rotation, frame.Size() / 2, npc.scale * scale, flip);
             }
-            Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size / 2, frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, flip);
+            Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size / 2, frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, flip);
             return false;
         }
     }

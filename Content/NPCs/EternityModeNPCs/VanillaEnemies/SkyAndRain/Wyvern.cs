@@ -227,7 +227,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 npc.spriteDirection = head.spriteDirection;
             }
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
-            Main.EntitySpriteDraw(t.Value, npc.Center - Main.screenPosition, null, drawColor, npc.rotation, t.Size() / 2 + new Vector2(0, 14), npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
+            Main.EntitySpriteDraw(t.Value, npc.Center - Main.screenPosition, null, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, t.Size() / 2 + new Vector2(0, 14), npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
             return false;
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }

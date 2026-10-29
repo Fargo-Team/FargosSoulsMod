@@ -649,7 +649,12 @@ namespace FargowiltasSouls.Content.Patreon
             base.HideDrawLayers(drawInfo);
 
             if (WolfDashing) //dont draw player during dash
-                drawInfo.DrawDataCache.Clear();
+            {
+                foreach (var layer in PlayerDrawLayerLoader.Layers)
+                {
+                    layer.Hide();
+                }
+            }
         }
 
         public override void MeleeEffects(Item item, Rectangle hitbox)

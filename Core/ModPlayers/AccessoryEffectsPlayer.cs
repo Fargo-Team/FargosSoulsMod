@@ -90,15 +90,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     Falling = false;
 
-                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
+                    if (Player.gravDir > 0)
                     {
-
-                        if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
-                            Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center, Vector2.Zero, ModContent.ProjectileType<SlimyShieldExplosion>(), SlimyShieldEffect.BaseDamage(Player), 14f, Main.myPlayer);
-                            Player.SetCooldown<SlimyShieldEffect>(20);
-                        }
+                        SlimyShieldEffect.SlimyShieldBurst(Player);
                     }
                 }
             }

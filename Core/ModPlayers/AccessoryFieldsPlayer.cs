@@ -205,7 +205,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region eternity items
 
         // supreme deathbringer fairy
-        public Item SlimyShieldItem;
         public bool OnGround;
         public bool Falling;
         public bool BerserkedFromAgitation = false;

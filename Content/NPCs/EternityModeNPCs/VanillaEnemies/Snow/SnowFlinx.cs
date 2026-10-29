@@ -88,7 +88,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     State = 0;
                     AttackTimer = 0;
                 }
-                else Collision.StepUp(ref npc.position, ref npc.velocity, npc.width, npc.height, ref npc.stepSpeed, ref npc.gfxOffY);
+                else if (npc.collideY) 
+                    Collision.StepUp(ref npc.position, ref npc.velocity, npc.width, npc.height, ref npc.stepSpeed, ref npc.gfxOffY);
                 npc.velocity.X = Math.Clamp(npc.velocity.X, -8, 8);
                 npc.velocity.Y = Math.Clamp(npc.velocity.Y, -16, 16);
                 return false;

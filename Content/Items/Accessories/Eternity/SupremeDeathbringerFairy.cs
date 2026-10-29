@@ -48,11 +48,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<SlimeFallEffect>(Item);
             player.AddEffect<PlatformFallthroughEffect>(Item);
 
-            //if (player.AddEffect<SlimyShieldEffect>(Item))
-            //{
-            //    player.FargoSouls().SlimyShieldItem = Item;
-            //}
-
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
             player.AddEffect<LensDashBoost>(Item);

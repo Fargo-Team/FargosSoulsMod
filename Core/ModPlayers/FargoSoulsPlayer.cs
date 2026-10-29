@@ -436,7 +436,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             ForceEffects?.Clear();
 
             //maso
-            SlimyShieldItem = null;
             RottingHeartItem = null;
             NecromanticBrewItem = null;
             DeerSinewNerf = false;

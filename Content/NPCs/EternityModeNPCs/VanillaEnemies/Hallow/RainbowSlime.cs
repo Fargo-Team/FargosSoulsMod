@@ -297,7 +297,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 for (int i = traillength; i > 0; i--)
                 {
                     Vector2 drawpos = npc.oldPos[i] + npcorigin;
-                    if (drawpos != npcorigin)
+                    if (drawpos != npcorigin && i != NPCID.Sets.TrailCacheLength[npc.type] - 1)
                     {
                         Vector2 prevpos = npc.oldPos[i - 1] + npcorigin;
                         float rot = (prevpos - drawpos).ToRotation() - (float)Math.PI / 2f;

@@ -301,7 +301,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                         NPC.rotation = 0;
                         NPC.ai[1] = 3;
                     }
-                    else
+                    else if (NPC.collideY)
                         Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
                 }
                 else if (NPC.ai[1] == 3)

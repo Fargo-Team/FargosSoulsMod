@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                 if (StretchX > 0)
                     scale.X *= 1 - StretchX * 0.42f;
 
-                var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+                var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, npc.GetColor(npc.GetNPCColorTintedByBuffs(drawColor)), npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
                 drawData.Draw(spriteBatch);
                 return false;
             }

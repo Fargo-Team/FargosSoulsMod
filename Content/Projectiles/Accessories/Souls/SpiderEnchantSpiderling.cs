@@ -119,6 +119,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             float junk = 0f;
+            if (Projectile.velocity.Y == 0f)
             Collision.StepUp(ref Projectile.position, ref Projectile.velocity, Projectile.width, Projectile.height, ref junk, ref Projectile.gfxOffY);
 
             //animation

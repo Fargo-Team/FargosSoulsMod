@@ -1597,8 +1597,8 @@ SlimyShield: {
 		Grants immunity to Slimed
 		Increases fall speed
 		Hold down to fall through platforms without stopping
-		When you land after a jump, cause a slime explosion with heavy knockback
-		Explosion inflicts Slimed, increasing fire debuff damage by 10 per second
+		Falling onto the ground causes heavy knockback and damage to nearby enemies, inflicting Slimed
+		Slimed increases fire debuff damage by 10 per second
 		'It wobbles with every movement'
 		'''
 }

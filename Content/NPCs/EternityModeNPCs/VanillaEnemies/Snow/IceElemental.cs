@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 Rectangle frame = new(0, 0, texture.Width, texture.Height);
                 Vector2 drawpos = npc.Center - screenPos + Main.rand.NextVector2CircularEdge(1, 1);
                 float rot = npc.rotation + (AttackTimer - 180) * npc.spriteDirection;
-                Main.EntitySpriteDraw(texture, drawpos, frame, drawColor * 0.7f, rot, frame.Size() / 2f, npc.scale * 0.8f * scale, flip);
+                Main.EntitySpriteDraw(texture, drawpos, frame, npc.GetNPCColorTintedByBuffs(drawColor * 0.7f), rot, frame.Size() / 2f, npc.scale * 0.8f * scale, flip);
 
                 return false;
             }

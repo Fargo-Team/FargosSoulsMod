@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 Texture2D texture = TextureAssets.Npc[NPCID.ToxicSludge].Value;
                 SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 Color color = Color.Lerp(drawColor, Color.Red, (float)Timer / 60f);
-                spriteBatch.Draw(texture, npc.Center - Main.screenPosition, npc.frame, color * npc.Opacity, npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0f);
+                spriteBatch.Draw(texture, npc.Center - Main.screenPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0f);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

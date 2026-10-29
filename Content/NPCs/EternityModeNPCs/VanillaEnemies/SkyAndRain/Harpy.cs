@@ -298,7 +298,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 funnyRot = funnyRot / 5;
                 origin = source.Size() / 2 + new Vector2(4 * npc.spriteDirection, 32);
             }
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(0, treePerch ? 28 : 0), source, drawColor, rotation + funnyRot, origin, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(0, treePerch ? 28 : 0), source, npc.GetNPCColorTintedByBuffs(drawColor), rotation + funnyRot, origin, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             return false;
         }
         public override void OnHitByAnything(NPC npc, Player player, NPC.HitInfo hit, int damageDone)

@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
             }
 
             //using cooldown as the spin float between stars since it needs to be synced between all stars
-            player.IncrementCooldownTowards<StargazerEffect>(0.05f, MathHelper.Pi);
+            player.IncrementCooldownTowards<StargazerEffect>(0.04f, MathHelper.Pi);
             if (player.GetCooldown<StargazerEffect>() >= MathHelper.Pi)
             {
                 player.SetCooldown<StargazerEffect>(-MathHelper.Pi);
@@ -73,15 +73,16 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
 
         public static void StargazerSpawnStars(Player player, int healLife)
         {
-            int totalStars = Math.Min((healLife / 50) + 1, 10); //capped at 10
+            int starCap = 8;
+            int totalStars = Math.Min(Math.Max(healLife / 50, 1), starCap);
             int currentStars = 0;
             foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == ModContent.ProjectileType<OrbitingStar>() && p.owner == player.whoAmI))
             {
                 currentStars++;
                 p.ai[1] = 60;
             }
-            if (currentStars + totalStars > 10)
-                totalStars = Math.Max(10 - currentStars, 0);
+            if (currentStars + totalStars > starCap)
+                totalStars = Math.Max(starCap - currentStars, 0);
 
             for (int i = 0; i < totalStars; i++)
             {

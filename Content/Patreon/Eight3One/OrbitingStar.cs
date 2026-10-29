@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
             Projectile.timeLeft = 30;
             Projectile.alpha = 255;
             Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 60;
+            Projectile.idStaticNPCHitCooldown = 40;
         }
 
         public override bool? CanCutTiles() => false;
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                         p.ai[0]++;
                 }
 
-                float distanceFromPlayer = 80;
+                float distanceFromPlayer = 100;
                 float rotation = player.GetCooldown<StargazerEffect>() + MathHelper.Lerp(0, MathHelper.TwoPi, Projectile.ai[0] / starCount);
                 Vector2 offset = new Vector2(distanceFromPlayer, 0f).RotatedBy(rotation);
                 Vector2 oldCenter = Projectile.Center - offset;
@@ -113,7 +113,6 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                     StarIframes--;
                 if (VisualHitTimer > 0 && Projectile.IsFinalExtraUpdate())
                     VisualHitTimer--;
-                Projectile.frameCounter++;
 
                 if (StarIframes <= 0)
                 {
@@ -129,7 +128,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                         for (int i = 0; i < 12; i++)
                             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Enchanted_Pink, Alpha: 150, Scale: 0.8f);
                         x.Kill();
-                        StarIframes = 60;
+                        StarIframes = 40;
                         VisualHitTimer = 20;
                         break;
                     }
@@ -151,7 +150,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
 
                     foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == ModContent.ProjectileType<OrbitingStar>() && p.owner == player.whoAmI))
                     {
-                        p.ai[1] = 60;
+                        p.ai[1] = 40;
                     }
 
                     Projectile.Kill();
@@ -170,7 +169,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                 SoundEngine.PlaySound(SoundID.Item50 with { Pitch = -0.5f }, Projectile.Center);
                 SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact, Projectile.Center);
             }
-            StarIframes = 60;
+            StarIframes = 40;
             VisualHitTimer = 20;
         }
 

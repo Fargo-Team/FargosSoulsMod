@@ -81,12 +81,12 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region maso acc
         public void OnLandingEffects()
         {
-            if (Falling) //landing
+            if (Falling)
             {
                 if (Player.velocity.Y < 0f)
                     Falling = false;
 
-                if (Player.velocity.Y == 0f)
+                if (Player.velocity.Y == 0f) //landing
                 {
                     Falling = false;
 
@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-            else if (Player.velocity.Y > 3f)
+            else if (Player.velocity.Y > 6f)
             {
                 Falling = true;
             }

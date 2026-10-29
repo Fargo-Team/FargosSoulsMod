@@ -6,6 +6,7 @@ using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -92,6 +93,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     d.velocity.Y -= 0.6f;
                     d.scale *= 0.7f;
                 }
+                d.shader = GameShaders.Armor.GetSecondaryShader(player.cShield, player);
             }
             SoundEngine.PlaySound(SoundID.SplashWeak, player.Bottom);
 

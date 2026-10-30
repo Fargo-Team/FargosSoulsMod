@@ -38,7 +38,8 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.OnFire3, 600);
+            if (Main.player[Projectile.owner].FargoSouls().LihzahrdTreasureBoxItem != null)
+                target.AddBuff(BuffID.OnFire3, 600);
         }
 
         public override void OnKill(int timeLeft)

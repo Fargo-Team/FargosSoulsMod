@@ -881,7 +881,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Type = 180;
             if (ShouldOverrideDust && Type is DustID.SparkForLightDisc)
             {
-                Type = DustID.IceTorch;
+                Type = DustID.DungeonSpirit;
                 Position = -Position; // fuck off
             }
                 

@@ -49,35 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
 
         public override void AI()
         {
-            if (!spawned)
-            {
-                spawned = true;
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
 
-                for (int i = 0; i < 10; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                        Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                    Main.dust[dust].velocity *= 1.4f;
-                }
-
-                for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                        Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 7f;
-                    dust = Dust.NewDust(Projectile.position, Projectile.width,
-                        Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                    Main.dust[dust].velocity *= 3f;
-                }
-
-                float scaleFactor9 = 0.5f;
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
-            }
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity) //bouncy

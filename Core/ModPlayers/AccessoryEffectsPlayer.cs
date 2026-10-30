@@ -1,5 +1,7 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Buffs;
@@ -14,20 +16,14 @@ using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
 using FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -121,7 +117,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 var tilePos = pos.ToTileCoordinates();
                 Projectile.NewProjectile(Player.GetSource_EffectItem<FreezingLungsKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FreezingLungsProjectile>(), FreezingLungsKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
             }
-            
+
         }
 
 
@@ -385,11 +381,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                if (Player.velocity.Y < 0f || Player.mount.Active || (Player.controlJump && !Player.controlDown))
+                if (Player.velocity.Y < 0f || Player.grapCount > 0 || Player.mount.Active || (Player.controlJump && !Player.controlDown))
                 {
                     GroundPound = 0;
                 }
-                else if (Player.velocity.Y == 0f && Player.oldVelocity.Y == 0f)
+                else if (Player.velocity.Y == 0f)
                 {
                     int x = (int)Player.Center.X / 16;
                     int y = (int)(Player.position.Y + Player.height + 8) / 16;
@@ -403,12 +399,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                             if (!Main.dedServ)
                                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
-                            Player.SetImmuneTimeForAllTypes(Player.longInvince ? 90 : 60);
+                            Player.SetImmuneTimeForAllTypes(Player.longInvince ? 30 : 20);
 
                             if (Player.whoAmI == Main.myPlayer)
                             {
                                 //explosion
-                                Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(), 0, 0f, Player.whoAmI);
                                 int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), LihzahrdGroundPound.BaseDamage(Player) * 3, 9f, Player.whoAmI);
                                 if (p != Main.maxProjectiles)
                                     Main.projectile[p].DamageType = DamageClass.Melee;
@@ -458,9 +453,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     GroundPound++;
                     for (int i = 0; i < 5; i++)
                     {
-                        int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Torch, Scale: 1.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 0.2f;
+                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.OrangeTorch, Scale: 1.25f);
+                        d.noGravity = true;
+                        d.velocity.X = (Player.Center.X - d.position.X) / Main.rand.Next(12, 14);
+                        d.velocity.Y = -Player.velocity.Y / 3;
                     }
                 }
             }
@@ -691,7 +687,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                     if (ForceEffect<SilverEnchant>())
                         damageBlockCap = damageBlockCap == higherCap ? highererCap : higherCap;
-                    
+
                     int sheet = perfectParry ? 1 : 0; // which parry vfx sprite sheet to use
                     Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer, sheet);
                 }

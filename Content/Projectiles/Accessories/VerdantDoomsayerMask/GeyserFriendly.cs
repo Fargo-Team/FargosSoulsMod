@@ -18,10 +18,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.aiStyle = 0;
+            Projectile.extraUpdates = 1;
             //AIType = ProjectileID.GeyserTrap;
 
             Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 20;
+            Projectile.idStaticNPCHitCooldown = 12;
         }
 
         //hell yeah vanilla code because i dont know how else to reduce the dust spam hell yeah

@@ -387,37 +387,41 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
                 else if (Player.velocity.Y == 0f)
                 {
-                    int x = (int)Player.Center.X / 16;
-                    int y = (int)(Player.position.Y + Player.height + 8) / 16;
-                    if (x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY
-                        && Main.tile[x, y] != null && Main.tile[x, y].HasUnactuatedTile && Main.tileSolid[Main.tile[x, y].TileType])
+                    GroundPound = 0;
+
+                    if (Player.HasEffect<LihzahrdBoulders>())
                     {
-                        GroundPound = 0;
+                        if (!Main.dedServ)
+                            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
-                        if (Player.HasEffect<LihzahrdBoulders>())
+                        Player.SetImmuneTimeForAllTypes(Player.longInvince ? 30 : 20);
+
+                        if (Player.whoAmI == Main.myPlayer)
                         {
-                            if (!Main.dedServ)
-                                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                            //explosion
+                            int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), LihzahrdGroundPound.BaseDamage(Player) * 3, 9f, Player.whoAmI);
+                            if (p != Main.maxProjectiles)
+                                Main.projectile[p].DamageType = DamageClass.Melee;
 
-                            Player.SetImmuneTimeForAllTypes(Player.longInvince ? 30 : 20);
-
-                            if (Player.whoAmI == Main.myPlayer)
+                            //boulders
+                            for (int i = -5; i <= 5; i += 2)
                             {
-                                //explosion
-                                int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), LihzahrdGroundPound.BaseDamage(Player) * 3, 9f, Player.whoAmI);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].DamageType = DamageClass.Melee;
-
-                                //boulders
-                                for (int i = -5; i <= 5; i += 2)
+                                int b = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, -10f * Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 6 * i),
+                                    ProjectileID.BoulderStaffOfEarth, LihzahrdGroundPound.BaseDamage(Player), 7.5f, Player.whoAmI);
+                                if (b != Main.maxProjectiles)
                                 {
-                                    int b = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, -10f * Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 6 * i),
-                                        ModContent.ProjectileType<LihzahrdBoulderFriendly>(), LihzahrdGroundPound.BaseDamage(Player), 7.5f, Player.whoAmI);
-                                    if (b != Main.maxProjectiles)
-                                        Main.projectile[b].DamageType = DamageClass.Melee;
+                                    Main.projectile[b].DamageType = DamageClass.Melee;
+                                    Main.projectile[b].usesIDStaticNPCImmunity = true;
+                                    Main.projectile[b].idStaticNPCHitCooldown = 20;
                                 }
+                            }
 
-                                //geysers
+                            //geysers
+                            int x = (int)Player.Center.X / 16;
+                            int y = (int)(Player.position.Y + Player.height + 8) / 16;
+                            if (x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY
+                                && Main.tile[x, y] != null && Main.tile[x, y].HasUnactuatedTile && Main.tileSolid[Main.tile[x, y].TileType])
+                            {
                                 y -= 2;
                                 for (int i = -3; i <= 3; i++)
                                 {
@@ -440,7 +444,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                             }
                         }
                     }
-
                 }
                 else
                 {

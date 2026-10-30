@@ -1,5 +1,4 @@
-﻿
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -27,7 +26,6 @@ namespace FargowiltasSouls.Content.Projectiles
             Projectile.penetrate = -1;
             Projectile.timeLeft = 2;
             Projectile.tileCollide = false;
-            Projectile.light = 0.75f;
             Projectile.ignoreWater = true;
             Projectile.extraUpdates = 1;
             AIType = ProjectileID.Bullet;
@@ -36,6 +34,11 @@ namespace FargowiltasSouls.Content.Projectiles
             Projectile.idStaticNPCHitCooldown = 10;
 
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            target.AddBuff(BuffID.OnFire3, 600);
         }
 
         public override void OnKill(int timeLeft)
@@ -63,9 +66,9 @@ namespace FargowiltasSouls.Content.Projectiles
 
             for (int i = 0; i < 200; i++)
             {
-                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SolarFlare, Scale: 2.5f);
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SolarFlare, Scale: 2f);
                 d.noGravity = true;
-                d.velocity = Main.rand.NextVector2Circular(30, 30);
+                d.velocity = Main.rand.NextVector2CircularEdge(30, 30) * Main.rand.NextFloat(0.6f, 1f);
                 d.customData = 0;
             }
         }

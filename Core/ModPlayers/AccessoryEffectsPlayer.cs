@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.velocity.Y < 0f)
                     Falling = false;
 
-                if (Player.velocity.Y == 0f) //landing
+                if (Player.velocity.Y == 0f && Player.grapCount == 0f) //landing
                 {
                     Falling = false;
 

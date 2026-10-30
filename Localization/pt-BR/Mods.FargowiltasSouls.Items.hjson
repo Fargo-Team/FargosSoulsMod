@@ -4373,7 +4373,7 @@ StargazersSpectacles: {
 	// DisplayName: Stargazer's Spectacles
 	/* Tooltip:
 		'''
-		Drinking healing potions generates up to 10 reflective stars
+		Drinking healing potions generates up to 8 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
 		Stars can endure twice of the used healing potion's life in damage before shattering

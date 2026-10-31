@@ -347,6 +347,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Souls.TerrariaExplosion.KEY;
 
-        public override Color? GetAlpha(Color lightColor) => lightColor * 0.5f;
+        public override Color? GetAlpha(Color lightColor) => lightColor * 1f;
     }
 }

@@ -1012,7 +1012,7 @@ BetsysHeart: {
 }
 
 BionomicCluster: {
-	// DisplayName: Bionomic Cluster
+	// DisplayName: Bionomic Concoction
 	/* Tooltip:
 		'''
 		Grants immunity to various environmental debuffs (hold [c/FF3399:{0}] to view all)

@@ -1012,7 +1012,7 @@ BetsysHeart: {
 }
 
 BionomicCluster: {
-	DisplayName: Bionomic Cluster
+	DisplayName: Biotonic
 	Tooltip:
 		'''
 		Grants immunity to various environmental debuffs (hold [c/FF3399:{0}] to view all)
@@ -1021,7 +1021,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
-		'A glimpse of Terraria's beauty'
+		'It glimmers with prismatic hues'
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive"
 	RuminateTooltip:
@@ -1032,7 +1032,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
-		'A glimpse of Terraria's beauty'
+		'It glimmers with prismatic hues'
 		'''
 }
 

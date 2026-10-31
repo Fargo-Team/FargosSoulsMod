@@ -282,19 +282,19 @@ public class GlobalParticleSystem : ModSystem
 
 public static class GlobalParticlePools
 {
-    public static ParticlePool<GenericParticle> GenericParticlePool = new(400, () => new GenericParticle() { Position = Vector2.Zero, Lifetime = 1});
+    public static ParticlePool<GenericParticle> GenericParticlePool = new(400, () => new GenericParticle());
 
-    public static ParticlePool<GenericBackglowParticle> GenericBackglowParticlePool = new(400, () => new GenericBackglowParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<GenericBackglowParticle> GenericBackglowParticlePool = new(400, () => new GenericBackglowParticle());
 
-    public static ParticlePool<FadeInOutParticle> FadeInOutParticlePool = new(300, () => new FadeInOutParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<FadeInOutParticle> FadeInOutParticlePool = new(300, () => new FadeInOutParticle());
 
-    public static ParticlePool<FadeInOutBackglowParticle> FadeInOutBackglowParticlePool = new(300, () => new FadeInOutBackglowParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<FadeInOutBackglowParticle> FadeInOutBackglowParticlePool = new(300, () => new FadeInOutBackglowParticle());
 
-    public static ParticlePool<ScaleUpDownParticle> ScaleUpDownParticlePool = new(300, () => new ScaleUpDownParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<ScaleUpDownParticle> ScaleUpDownParticlePool = new(300, () => new ScaleUpDownParticle());
 
-    public static ParticlePool<ScaleUpDownBackglowParticle> ScaleUpDownBackglowParticlePool = new(300, () => new ScaleUpDownBackglowParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<ScaleUpDownBackglowParticle> ScaleUpDownBackglowParticlePool = new(300, () => new ScaleUpDownBackglowParticle());
 
-    public static ParticlePool<SmokeParticle> SmokeParticlePool = new(300, () => new SmokeParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<SmokeParticle> SmokeParticlePool = new(300, () => new SmokeParticle());
 
-    public static ParticlePool<SmokeParticle> BlendingSmokeParticlePool = new(300, () => new BlendingSmokeParticle() { Position = Vector2.Zero, Lifetime = 1 });
+    public static ParticlePool<SmokeParticle> BlendingSmokeParticlePool = new(300, () => new BlendingSmokeParticle());
 }

@@ -346,7 +346,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class TerrariaExplosion : ObsidianExplosion
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Souls.TerrariaExplosion.KEY;
-
-        public override Color? GetAlpha(Color lightColor) => lightColor * 1f;
     }
 }

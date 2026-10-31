@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items
     }
     public partial class SwordGlobalItem : GlobalItem
     {
-        private static ParticlePool<BroadswordSlashParticle> broadswordSlashPool = new(25, () => new BroadswordSlashParticle() { Position = Vector2.Zero, Lifetime = 1 });
+        private static ParticlePool<BroadswordSlashParticle> broadswordSlashPool = new(25, () => new BroadswordSlashParticle());
 
         public override void Load()
         {

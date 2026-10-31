@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class HallowEffect : AccessoryEffect
     {
-        private static ParticlePool<HallowEnchantBarrierParticle> barrierPool = new(10, () => new HallowEnchantBarrierParticle() { Position = Vector2.Zero, Lifetime = 1 });
+        private static ParticlePool<HallowEnchantBarrierParticle> barrierPool = new(10, () => new HallowEnchantBarrierParticle());
 
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override int ToggleItemType => ModContent.ItemType<HallowEnchant>();

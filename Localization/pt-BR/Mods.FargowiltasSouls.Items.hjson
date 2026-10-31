@@ -200,7 +200,7 @@ EbonwoodEnchant: {
 		Qualquer projétil que causaria menos que 10 de dano a você é destruído
 		'Potencial inexplorado'
 		'''
-	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
+	// WizardEffect: Corrupting range increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {
@@ -423,11 +423,12 @@ NinjaEnchant: {
 	// DisplayName: Ninja Enchantment
 	/* Tooltip:
 		'''
-		While standing still, gain up to 5 stealth
-		Your attacks consume 1 stealth, gaining 2x velocity and knockback, and +16% critical strike chance
+		Generate up to 3 shurikens over time
+		Moving slow increases generation speed
+		Attack to throw stored shurikens
 		'Wait for when the moment is right'
 		''' */
-	// WizardEffect: Crit chance increased to 30%, maximum player speed where effect activates increased
+	// WizardEffect: Shuriken damage, velocity and generation increased
 }
 
 ObsidianEnchant: {
@@ -554,7 +555,7 @@ ShadewoodEnchant: {
 		Inimigos atacados enquanto Sangrando espalham sangue que causa dano
 		'Surpreendentemente limpo'
 		'''
-	// WizardEffect: Aura size and blood damage increased, causes an additional ichor puncture
+	// WizardEffect: Siphoning range and blood damage increased, causes an additional ichor puncture
 }
 
 ShadowEnchant: {
@@ -1080,7 +1081,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
-		'A glimpse of Terraria's beauty'
+		'It glimmers with prismatic hues'
 		''' */
 }
 
@@ -1349,7 +1350,7 @@ MarkoftheMaster: {
 	/* Tooltip:
 		'''
 		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
-		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 5%
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensTiara] damage reduction by 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
@@ -1359,9 +1360,9 @@ MarkoftheMaster: {
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/IceQueensShield] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
+		Grants immunity to [i:FargowiltasSouls/IceQueensTiara] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
 		[i:FargowiltasSouls/MutantAntibodies] Oceanic Maul, water debuffs, [i:FargowiltasSouls/PrecisionSeal] Smite, and [i:FargowiltasSouls/ChaliceofTheMoon] Curse of the Moon
-		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 5%
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensTiara] damage reduction by 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
@@ -1370,16 +1371,14 @@ MarkoftheMaster: {
 		''' */
 }
 
-IceQueensShield: {
-	DisplayName: Coroa da Rainha de Gelo
-	Tooltip:
+IceQueensTiara: {
+	// DisplayName: Ice Queen's Tiara
+	/* Tooltip:
 		'''
-		Oferece imunidade a Hipotermia
-		Auimenta a redução de danos em 5%
-		Você congela tudo quando atingido, mas sofrer acertos consecutivos acumula penalidades na sua redução de danos
-		Os efeitos de acerto não serão ativados quando atingido por 1 de dano
-		'O símbolo real de um inimigo derrotado'
-		'''
+		Grants immunity to Frozen
+		Increases damage reduction by 5%
+		'Must.. not.. lick it..'
+		''' */
 }
 
 LihzahrdTreasureBox: {
@@ -4369,7 +4368,7 @@ StargazersSpectacles: {
 	// DisplayName: Stargazer's Spectacles
 	/* Tooltip:
 		'''
-		Drinking healing potions generates up to 10 reflective stars
+		Drinking healing potions generates up to 8 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
 		Stars can endure twice of the used healing potion's life in damage before shattering

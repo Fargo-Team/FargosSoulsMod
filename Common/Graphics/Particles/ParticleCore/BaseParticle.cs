@@ -91,7 +91,7 @@ public abstract class BaseParticle : IPooledParticle, IParticle
         Rotation = 0f;
         Scale = Vector2.One;
         Direction = 0;
-        Lifetime = 0;
+        Lifetime = 1;
         Time = 0;
         FrameX = 0;
         FrameY = 0;
@@ -109,13 +109,14 @@ public abstract class BaseParticle : IPooledParticle, IParticle
 
     public void MapSpawnSettings(ParticleSpawnSettings settings)
     {
-        Position = settings.SpawnPosition ?? Vector2.Zero;
+        Position = settings.SpawnPosition;
+        Lifetime = settings.Lifetime;
+
         Velocity = settings.Velocity ?? Vector2.Zero;
         DrawColor = settings.DrawColor ?? Color.White;
         Scale = settings.Scale ?? Vector2.One;
         Rotation = settings.Rotation ?? 0f;
-        Opacity = settings.Rotation ?? 1f;
-        Lifetime = settings.Lifetime ?? 0;
+        Opacity = settings.Opacity ?? 1f;
         ShouldDrawAdditively = settings.DrawAdditively ?? false;
         ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
     }

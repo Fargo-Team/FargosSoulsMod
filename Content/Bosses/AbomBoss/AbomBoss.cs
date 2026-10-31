@@ -43,6 +43,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     [AutoloadBossHead]
     public class AbomBoss : ModNPC
     {
+        public override string Texture => FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Bosses.KEY;
         public bool playerInvulTriggered;
         private bool droppedSummon = false;
         public int ritualProj, ringProj, spriteProj, ritualProjMaso, ritualProjFTW;
@@ -1690,6 +1691,32 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
+        }
+
+        public static int normal, intermediate, unenthused;
+
+        public static void LoadHeadIcon()
+        {
+            string normalPath = FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Head_Boss.KEY;
+            string intermediatePath = FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Head_Boss_Intermediate.KEY;
+            string unenthusedPath = FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Head_Boss_Unenthused.KEY;
+            FargowiltasSouls.Instance.AddBossHeadTexture(intermediatePath);
+            FargowiltasSouls.Instance.AddBossHeadTexture(unenthusedPath);
+            normal = ModContent.GetModBossHeadSlot(normalPath);
+            intermediate = ModContent.GetModBossHeadSlot(intermediatePath);
+            unenthused = ModContent.GetModBossHeadSlot(unenthusedPath);
+        }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            if (NPC.GetLifePercent() <= .2f)
+                index = unenthused;
+            else if (NPC.GetLifePercent() <= .66f) //phase 2
+                index = intermediate;
+            else
+                index = normal;
+
+            base.BossHeadSlot(ref index);
         }
 
         public override void FindFrame(int frameHeight)

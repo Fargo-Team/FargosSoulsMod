@@ -405,9 +405,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #region dashes
 
-            if (Player.dashType != 0)
-                HasDash = true;
-
             if (PrecisionSealNoDashNoJump)
             {
                 Player.dashType = 0;
@@ -415,7 +412,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 JungleJumping = false;
                 DashCD = 2;
                 IsDashingTimer = 0;
-                HasDash = false;
+                FargoDash = DashManager.DashType.None;
+                Player.dashType = 0;
                 Player.dashDelay = 10;
 
                 if (fastFallCD < 2)
@@ -633,12 +631,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (TinCrit > 0 && !Player.HasEffect<TinEffect>())
                 TinCrit = 0;
-
-            if (!Player.HasEffect<NinjaEffect>())
-                Player.SetCooldown<NinjaEffect>(0);
-
-            if (NinjaDecrementCD > 0)
-                NinjaDecrementCD--;
 
             if (!Player.HasEffect<ShadewoodEffect>())
                 Player.SetCooldown<ShadewoodEffect>(0);

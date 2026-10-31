@@ -53,9 +53,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             int frameNumber = npc.frame.Y / 60;
             Rectangle frame = new(0, armless.Height() / Main.npcFrameCount[npc.type] * frameNumber, armless.Width(), armless.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, 60 * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, 60 * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             int[] upframes = [3, 4, 5, 10, 11, 12];
-            DrawSwordArm(npc, spriteBatch, drawColor, 0, upShoulder: upframes.Contains(frameNumber));
+            DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), 0, upShoulder: upframes.Contains(frameNumber));
             
             
             return false;

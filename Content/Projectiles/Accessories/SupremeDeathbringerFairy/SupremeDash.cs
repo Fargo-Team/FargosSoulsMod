@@ -1,5 +1,4 @@
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Microsoft.Xna.Framework;
@@ -85,8 +84,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 if (FargoSoulsUtil.HostCheck)
                     SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f }, Projectile.Center);
                 player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
-
-                Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<SlimyShieldExplosion>(), SlimyShieldEffect.BaseDamage(player), 20f, Main.myPlayer);
             }
         }
 

@@ -114,6 +114,11 @@ MutantAchievement: {
 }
 
 SoulOfEternityAchievement: {
-	FriendlyName: Soul Of Eternity Achievement
-	Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
+	FriendlyName: Apotheosis
+	Description: Coalesce the Soul of Eternity.
+}
+
+FarceAchievement: {
+	FriendlyName: Farce
+	Description: Equip all of a Force's constituent Enchantments at once to show your commitment to the elements!
 }

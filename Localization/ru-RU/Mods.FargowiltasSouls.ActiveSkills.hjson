@@ -23,8 +23,7 @@ SupremeDashEffect: {
 	DisplayName: Свирепый рывок
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/QueenStinger] Короткий рывок на кулаке скелета в сторону вашего курсора
-		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Удары кулаком вызывают слизневый взрыв и отбрасывают врагов и вас
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield][i:FargowiltasSouls/QueenStinger] Короткий рывок на кулаке скелета в сторону вашего курсора, отбрасывающий врагов
 		[i:FargowiltasSouls/AgitatingLens] Попадания кулаком вводят вас в свирепость, что ненадолго увеличивает вашу скорость атаки, но заставляет вас неконтролируемо двигаться
 		'''
 }

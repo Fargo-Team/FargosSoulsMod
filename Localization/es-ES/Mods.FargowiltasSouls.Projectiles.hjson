@@ -210,8 +210,8 @@
 // DeviDeathraySmall.DisplayName: Love Ray
 // DeviLightBeam.DisplayName: Light Ray
 // GolemBeam.DisplayName: Metal Crusher
-// PhantasmalDeathrayML.DisplayName: Phantasmal Deathray II
-// PhantasmalDeathrayMLSmall.DisplayName: Phantasmal Deathray II
+// StardustDeathrayML.DisplayName: Phantasmal Deathray II
+// StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 // PhantasmalDeathrayWOF.DisplayName: Divine Deathray
 // PhantasmalDeathrayWOFS.DisplayName: Divine Deathray
 // DeviAxe.DisplayName: Sparkling Love
@@ -1014,6 +1014,7 @@
 // SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
 // HiveHornet.DisplayName: Hive Hornet
 // CoinProjectile.DisplayName: Coin
+// NinjaShuriken.DisplayName: Ninja Shuriken
 // RocksongHeld.DisplayName: Rocksong
 // RocksongProj.DisplayName: Pebble
 // RocksongProjHostile.DisplayName: Rocksong
@@ -1039,5 +1040,7 @@
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 // BeelProjectile.DisplayName: Beel
 // HoneyLightning.DisplayName: Honey Jolt
+// TerrariaExplosion.DisplayName: Terra Bolt
+// MoonLordSphereRing.DisplayName: Phantasmal Sphere
 // TrueEyeMinion.DisplayName: Eternal Eye
 // PhantasmalEyeShot.DisplayName: Eternal Eye Shot

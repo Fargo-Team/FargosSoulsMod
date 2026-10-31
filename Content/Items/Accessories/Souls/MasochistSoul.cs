@@ -16,7 +16,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Front, EquipType.Back, EquipType.Shield)]
+    [AutoloadEquip(EquipType.Shield)]
     public class MasochistSoul : BaseSoul
     {
         public override float DrawScaleMultiplier => 1.35f;
@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<BulbRegenEffect>(Item);
 
             //ice queen's crown
-            IceQueensShield.AddEffects(player, Item);
+            IceQueensTiara.AddEffects(player, Item);
 
             //lihzahrd treasure
             player.buffImmune[ModContent.BuffType<DaybrokenBuff>()] = true;

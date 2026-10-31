@@ -187,7 +187,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 TungstenNeverAffectProjStyle.Contains(projectile.aiStyle);
         }
 
-        public static float TungstenIncreaseProjSize(Projectile projectile, FargoSoulsPlayer modPlayer, IEntitySource source)
+        public static float TungstenIncreaseProjSize(Projectile projectile, FargoSoulsPlayer modPlayer, IEntitySource? source)
         {
             if (TungstenNeverAffectsProj(projectile) || !projectile.DamageType.CountsAsClass(DamageClass.Melee))
                 return 0f;

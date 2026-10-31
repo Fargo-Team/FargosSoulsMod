@@ -322,7 +322,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ResetEffects()
         {
-            HasDash = false;
             FargoDash = DashType.None;
 
             AttackSpeed = 1f;
@@ -437,7 +436,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             ForceEffects?.Clear();
 
             //maso
-            SlimyShieldItem = null;
             RottingHeartItem = null;
             NecromanticBrewItem = null;
             DeerSinewNerf = false;
@@ -714,25 +712,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         internal List<int> prevDyes = null;
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
-            {
-                if (Player.IncrementCooldownTowards<NinjaEffect>(-1, 0))
-                {
-                    //velocity *= 2f;
-                    //knockback *= 2f;
-                    NinjaDecrementCD = NinjaDecrementMaxCD;
-                }
-            }
+            
         }
         public override void ModifyWeaponCrit(Item item, ref float crit)
         {
-            if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
-            {
-                if (Player.GetCooldown<NinjaEffect>() >= 1)
-                {
-                    crit += Player.ForceEffect<NinjaEffect>() ? 30 : 16;
-                }
-            }
+            
         }
         public override float UseSpeedMultiplier(Item item)
         {

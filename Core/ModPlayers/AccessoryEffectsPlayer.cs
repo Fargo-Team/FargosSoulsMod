@@ -1,5 +1,7 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Buffs;
@@ -14,20 +16,14 @@ using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
 using FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -81,28 +77,22 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region maso acc
         public void OnLandingEffects()
         {
-            if (Falling) //landing
+            if (Falling)
             {
                 if (Player.velocity.Y < 0f)
                     Falling = false;
 
-                if (Player.velocity.Y == 0f)
+                if (Player.velocity.Y == 0f && Player.grapCount == 0f) //landing
                 {
                     Falling = false;
 
-                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
+                    if (Player.gravDir > 0 && Player.HasEffect<SlimyShieldEffect>())
                     {
-
-                        if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
-                            Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center, Vector2.Zero, ModContent.ProjectileType<SlimyShieldExplosion>(), SlimyShieldEffect.BaseDamage(Player), 14f, Main.myPlayer);
-                            Player.SetCooldown<SlimyShieldEffect>(20);
-                        }
+                        SlimyShieldEffect.SlimyShieldBurst(Player);
                     }
                 }
             }
-            else if (Player.velocity.Y > 3f)
+            else if (Player.velocity.Y > 6f)
             {
                 Falling = true;
             }
@@ -127,7 +117,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 var tilePos = pos.ToTileCoordinates();
                 Projectile.NewProjectile(Player.GetSource_EffectItem<FreezingLungsKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FreezingLungsProjectile>(), FreezingLungsKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
             }
-            
+
         }
 
 
@@ -391,44 +381,47 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                if (Player.velocity.Y < 0f || Player.mount.Active || (Player.controlJump && !Player.controlDown))
+                if (Player.velocity.Y < 0f || Player.grapCount > 0 || Player.mount.Active || (Player.controlJump && !Player.controlDown))
                 {
                     GroundPound = 0;
                 }
-                else if (Player.velocity.Y == 0f && Player.oldVelocity.Y == 0f)
+                else if (Player.velocity.Y == 0f)
                 {
-                    int x = (int)Player.Center.X / 16;
-                    int y = (int)(Player.position.Y + Player.height + 8) / 16;
-                    if (x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY
-                        && Main.tile[x, y] != null && Main.tile[x, y].HasUnactuatedTile && Main.tileSolid[Main.tile[x, y].TileType])
+                    GroundPound = 0;
+
+                    if (Player.HasEffect<LihzahrdBoulders>())
                     {
-                        GroundPound = 0;
+                        if (!Main.dedServ)
+                            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
-                        if (Player.HasEffect<LihzahrdBoulders>())
+                        Player.SetImmuneTimeForAllTypes(Player.longInvince ? 30 : 20);
+
+                        if (Player.whoAmI == Main.myPlayer)
                         {
-                            if (!Main.dedServ)
-                                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                            //explosion
+                            int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), LihzahrdGroundPound.BaseDamage(Player) * 3, 9f, Player.whoAmI);
+                            if (p != Main.maxProjectiles)
+                                Main.projectile[p].DamageType = DamageClass.Melee;
 
-                            Player.SetImmuneTimeForAllTypes(Player.longInvince ? 90 : 60);
-
-                            if (Player.whoAmI == Main.myPlayer)
+                            //boulders
+                            for (int i = -5; i <= 5; i += 2)
                             {
-                                //explosion
-                                Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(), 0, 0f, Player.whoAmI);
-                                int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), LihzahrdGroundPound.BaseDamage(Player) * 3, 9f, Player.whoAmI);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].DamageType = DamageClass.Melee;
-
-                                //boulders
-                                for (int i = -5; i <= 5; i += 2)
+                                int b = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, -10f * Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 6 * i),
+                                    ProjectileID.BoulderStaffOfEarth, LihzahrdGroundPound.BaseDamage(Player), 7.5f, Player.whoAmI);
+                                if (b != Main.maxProjectiles)
                                 {
-                                    int b = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, -10f * Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 6 * i),
-                                        ModContent.ProjectileType<LihzahrdBoulderFriendly>(), LihzahrdGroundPound.BaseDamage(Player), 7.5f, Player.whoAmI);
-                                    if (b != Main.maxProjectiles)
-                                        Main.projectile[b].DamageType = DamageClass.Melee;
+                                    Main.projectile[b].DamageType = DamageClass.Melee;
+                                    Main.projectile[b].usesIDStaticNPCImmunity = true;
+                                    Main.projectile[b].idStaticNPCHitCooldown = 20;
                                 }
+                            }
 
-                                //geysers
+                            //geysers
+                            int x = (int)Player.Center.X / 16;
+                            int y = (int)(Player.position.Y + Player.height + 8) / 16;
+                            if (x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY
+                                && Main.tile[x, y] != null && Main.tile[x, y].HasUnactuatedTile && Main.tileSolid[Main.tile[x, y].TileType])
+                            {
                                 y -= 2;
                                 for (int i = -3; i <= 3; i++)
                                 {
@@ -451,7 +444,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                             }
                         }
                     }
-
                 }
                 else
                 {
@@ -464,9 +456,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     GroundPound++;
                     for (int i = 0; i < 5; i++)
                     {
-                        int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Torch, Scale: 1.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 0.2f;
+                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.OrangeTorch, Scale: 1.25f);
+                        d.noGravity = true;
+                        d.velocity.X = (Player.Center.X - d.position.X) / Main.rand.Next(12, 14);
+                        d.velocity.Y = -Player.velocity.Y / 3;
                     }
                 }
             }
@@ -697,7 +690,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                     if (ForceEffect<SilverEnchant>())
                         damageBlockCap = damageBlockCap == higherCap ? highererCap : higherCap;
-                    
+
                     int sheet = perfectParry ? 1 : 0; // which parry vfx sprite sheet to use
                     Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer, sheet);
                 }

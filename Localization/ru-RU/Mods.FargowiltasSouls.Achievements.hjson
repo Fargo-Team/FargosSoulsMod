@@ -114,6 +114,11 @@ MutantAchievement: {
 }
 
 SoulOfEternityAchievement: {
-	// FriendlyName: Soul Of Eternity Achievement
-	// Description: Mods.FargowiltasSouls.Achievements.SoulOfEternityAchievement.Description
+	FriendlyName: Апофеоз
+	Description: Создайте Душу Вечности.
+}
+
+FarceAchievement: {
+	FriendlyName: Артефарс
+	Description: Наденьте сразу все зачарования, содержащиеся в одном любом артефакте, чтобы доказать свою преданность элементам!
 }

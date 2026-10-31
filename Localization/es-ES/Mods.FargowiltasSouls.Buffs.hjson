@@ -620,22 +620,22 @@ MushroomPowerBuff: {
 }
 
 SolarBuff: {
-	// DisplayName: Solar Buff
+	// DisplayName: Solar Empowerment
 	// Description: 5% reduced damage
 }
 
 VortexBuff: {
-	// DisplayName: Vortex Buff
+	// DisplayName: Vortex Empowerment
 	// Description: 15% increased critical strike chance
 }
 
 NebulaBuff: {
-	// DisplayName: Nebula Buff
+	// DisplayName: Nebula Empowerment
 	// Description: Increased life regeneration
 }
 
 StardustBuff: {
-	// DisplayName: Stardust Buff
+	// DisplayName: Stardust Empowerment
 	// Description: 15% increased damage
 }
 

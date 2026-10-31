@@ -210,8 +210,8 @@ DeviDeathray.DisplayName: Луч любви
 DeviDeathraySmall.DisplayName: Луч любви
 DeviLightBeam.DisplayName: Луч света
 GolemBeam.DisplayName: Металлический крушитель
-PhantasmalDeathrayML.DisplayName: Призрачный луч смерти II
-PhantasmalDeathrayMLSmall.DisplayName: Призрачный луч смерти II
+StardustDeathrayML.DisplayName: Фантазматический луч смерти II
+StardustDeathrayMLSmall.DisplayName: Фантазматический луч смерти  II
 PhantasmalDeathrayWOF.DisplayName: Святой луч смерти
 PhantasmalDeathrayWOFS.DisplayName: Святой луч смерти
 DeviAxe.DisplayName: Сверкающая любовь
@@ -330,9 +330,9 @@ MoonLordSunBlast.DisplayName: Солнечный взрыв
 MoonLordVortex.DisplayName: Вихрь
 MothWave.DisplayName: Волна мотылька
 MothronZenith.DisplayName: Зенит
-PhantasmalBolt2.DisplayName: Призрачный снаряд
-PhantasmalSphereDeathray.DisplayName: Призрачный луч смерти
-PhantasmalSphereRing.DisplayName: Призрачная сфера
+PhantasmalBolt2.DisplayName: Фантазматический снаряд
+PhantasmalSphereDeathray.DisplayName: Фантазматический луч смерти
+PhantasmalSphereRing.DisplayName: Фантазматическая сфера
 PlanteraCrystalLeafRing.DisplayName: Спора Плантеры
 PlanteraTentacle.DisplayName: Цветущее щупальце
 PrimeGuardian.DisplayName: Страж темницы Прайм
@@ -401,12 +401,12 @@ OpticElectricOrb.DisplayName: Ихорная сфера
 OpticRetinazer.DisplayName: Ретиназер
 OpticSpazmatism.DisplayName: Спазматизм
 PalmTreeSentry.DisplayName: Пальма
-PhantasmalBoltTrueEye.DisplayName: Призрачный снаряд
+PhantasmalBoltTrueEye.DisplayName: Фантазматический снаряд
 ShadowflameBeam.DisplayName: Луч теневого пламени
-PhantasmalDeathrayTrueEye.DisplayName: Призрачный луч смерти
-PhantasmalRing.DisplayName: Призрачное кольцо
-PhantasmalRing2.DisplayName: Призрачное кольцо
-PhantasmalSphereTrueEye.DisplayName: Призрачная сфера
+PhantasmalDeathrayTrueEye.DisplayName: Фантазматический луч смерти
+PhantasmalRing.DisplayName: Фантазматическое кольцо
+PhantasmalRing2.DisplayName: Фантазматическое кольцо
+PhantasmalSphereTrueEye.DisplayName: Фантазматическая сфера
 PlanterasChild.DisplayName: Дитя Плантеры
 PoisonSeedPlanterasChild.DisplayName: Ядовитое семя
 Probe1.DisplayName: Зонд
@@ -414,7 +414,7 @@ Probe2.DisplayName: Зонд
 ProbeLaser.DisplayName: Лазер зонда
 PungentEyeball.DisplayName: Мрачный фонарь
 RainbowSlime.DisplayName: Радужный слизень
-RingDeathray.DisplayName: Призрачный луч смерти
+RingDeathray.DisplayName: Фантазматический луч смерти
 SaucerDeathray.DisplayName: Луч тарелки
 SaucerLaser.DisplayName: Лазер
 SaucerRocket.DisplayName: Ракета
@@ -1014,6 +1014,7 @@ SquirrelMageStaff.DisplayName: Посох белки-мага
 SquirrelMageStaffShot.DisplayName: Выстрел белки-мага
 HiveHornet.DisplayName: Оса
 CoinProjectile.DisplayName: Монета
+NinjaShuriken.DisplayName: Сюрикен
 RocksongHeld.DisplayName: Каменная песнь
 RocksongProj.DisplayName: Камешек
 RocksongProjHostile.DisplayName: Каменная песнь
@@ -1031,13 +1032,15 @@ Cannonball.DisplayName: Пушечное ядро
 GoldCannonball.DisplayName: Золотое ядро
 SilverCannonball.DisplayName: Серебряное ядро
 GhostCutlass.DisplayName: Призрачная сабля
-CorpseFlower.DisplayName: Завядший цветок
+CorpseFlower.DisplayName: Завянувший цветок
 PollenProjectile.DisplayName: Облако пыльцы
 SpazmatismFlameThrower.DisplayName: Проклятый огнемёт
 AcornHammerProj.DisplayName: Желудёвый молот
 Razorleaf.DisplayName: Острый лист
-GuyThatKillsIceBlocks.DisplayName: Парень Что Убивает Лед Блоки
+GuyThatKillsIceBlocks.DisplayName: Парень что убивает ледяные блоки
 BeelProjectile.DisplayName: Медовый угорь
 HoneyLightning.DisplayName: Медовая молния
+TerrariaExplosion.DisplayName: Терра-луч
+MoonLordSphereRing.DisplayName: Фантазматическая сфера
 // TrueEyeMinion.DisplayName: Eternal Eye
 // PhantasmalEyeShot.DisplayName: Eternal Eye Shot

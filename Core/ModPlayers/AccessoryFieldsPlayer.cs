@@ -87,9 +87,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;
 
-        public int NinjaDecrementCD;
-        public static int NinjaDecrementMaxCD = 20;
-
         public Item PlatinumEffect;
         public bool PlatinumVisual;
         public float MythrilTimer;
@@ -208,7 +205,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region eternity items
 
         // supreme deathbringer fairy
-        public Item SlimyShieldItem;
         public bool OnGround;
         public bool Falling;
         public bool BerserkedFromAgitation = false;
@@ -394,18 +390,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int NoUsingItems;
 
-        public bool HasDash;
-        private DashType fargoDash;
-        public DashType FargoDash
-        {
-            get => fargoDash;
-            set
-            {
-                fargoDash = value;
-                if (value != DashType.None)
-                    HasDash = true;
-            }
-        }
+        public bool HasDash => FargoDash != DashType.None || Player.dashType > 0;
+        public DashType FargoDash { get; set; }
 
         public bool XolrDashActive;
 

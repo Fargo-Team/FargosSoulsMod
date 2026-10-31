@@ -5,8 +5,8 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -73,13 +73,12 @@ namespace FargowiltasSouls //lets everything access it without using
         /// </summary>
         public static bool TryFindTooltipLine(this List<TooltipLine> tooltips, string tooltipName, string tooltipMod, out TooltipLine tooltipLine)
         {
-            tooltipLine = tooltips.FirstOrDefault(line => line.Name == tooltipName && line.Mod == tooltipMod);
-
+            tooltipLine = tooltips.FirstOrDefault(line => line.Name == tooltipName && line.Mod == tooltipMod)!;
             return tooltipLine != null;
         }
 
         private static readonly FieldInfo _damageFieldHitInfo =
-            typeof(NPC.HitInfo).GetField("_damage", BindingFlags.Instance | BindingFlags.NonPublic);
+            typeof(NPC.HitInfo).GetField("_damage", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
         public static void Null(ref this NPC.HitInfo hitInfo)
         {
@@ -106,7 +105,7 @@ namespace FargowiltasSouls //lets everything access it without using
         }
 
         private static readonly FieldInfo _damageFieldHurtInfo =
-            typeof(Player.HurtInfo).GetField("_damage", BindingFlags.Instance | BindingFlags.NonPublic);
+            typeof(Player.HurtInfo).GetField("_damage", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
         public static void Null(ref this Player.HurtInfo hurtInfo)
         {
@@ -172,7 +171,7 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static Texture2D GetTexture(this NPC npc) => TextureAssets.Npc[npc.type].Value;
         public static Texture2D GetTexture(this Projectile projectile) => TextureAssets.Projectile[projectile.type].Value;
-        public static Vector2 GetDrawPosition(this NPC npc) => npc.Center - (npc.IsABestiaryIconDummy? Vector2.Zero : Main.screenPosition) + Vector2.UnitY * npc.gfxOffY;
+        public static Vector2 GetDrawPosition(this NPC npc) => npc.Center - (npc.IsABestiaryIconDummy ? Vector2.Zero : Main.screenPosition) + Vector2.UnitY * npc.gfxOffY;
         public static Vector2 GetDrawPosition(this Projectile projectile) => projectile.Center - Main.screenPosition + Vector2.UnitY * projectile.gfxOffY;
         public static Rectangle GetDefaultFrame(this Projectile projectile)
         {
@@ -197,7 +196,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 return false;
             }
             hovered = npc.FargoSouls().BestiaryHovered;
-            bool value = npc.FargoSouls().IsABestiaryPreview.Value;
+            bool value = npc.FargoSouls().IsABestiaryPreview!.Value;
             return !value ^ preview;
         }
 
@@ -299,6 +298,7 @@ namespace FargowiltasSouls //lets everything access it without using
         public static void SetSourceNPC(this Projectile projectile, NPC npc)
             => projectile.GetGlobalProjectile<A_SourceNPCGlobalProjectile>().sourceNPC = npc;
 
+        [Obsolete("Use GetTotalDamage().ApplyTo()")]
         public static float ActualClassDamage(this Player player, DamageClass damageClass)
             => player.GetTotalDamage(damageClass).Additive * player.GetTotalDamage(damageClass).Multiplicative;
         public static bool IsWeapon(this Item item, bool allowTools = true)
@@ -331,7 +331,7 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="damageClass"></param>
         /// <returns></returns>
         public static float ActualClassCrit(this Player player, DamageClass damageClass)
-            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.CanSummonsCrit())
+            => (damageClass.CountsAsClass<SummonDamageClass>()) && !(player.CanSummonsCrit())
             ? 0
             : player.GetTotalCritChance(damageClass);
 
@@ -394,10 +394,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 player.dashDelay = 10;
         }
 
-        public static bool CountsAsClass(this DamageClass damageClass, DamageClass intendedClass)
-        {
-            return damageClass == intendedClass || damageClass.GetEffectInheritance(intendedClass);
-        }
+
 
         public static DamageClass ProcessDamageTypeFromHeldItem(this Player player)
         {

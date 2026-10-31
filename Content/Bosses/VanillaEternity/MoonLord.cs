@@ -1,6 +1,7 @@
- 
+using System;
+using System.IO;
+using System.Linq;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -13,9 +14,6 @@ using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics.Effects;
@@ -329,7 +327,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 int damage = 40;
                                 float rotation = 2f * (float)Math.PI / max;
                                 Vector2 vel = Vector2.UnitY * speed;
-                                int type = ModContent.ProjectileType<MutantSphereRing>();
+                                int type = ModContent.ProjectileType<MoonLordSphereRing>();
                                 for (int i = 0; i < max; i++)
                                 {
                                     vel = vel.RotatedBy(rotation);
@@ -427,25 +425,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (++AttackMemory == 10)
                             {
                                 if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), Main.npc[(int)npc.localAI[0]].Center, Main.npc[(int)npc.localAI[0]].SafeDirectionTo(player.Center), ModContent.ProjectileType<PhantasmalDeathrayMLSmall>(),
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), Main.npc[(int)npc.localAI[0]].Center, Main.npc[(int)npc.localAI[0]].SafeDirectionTo(player.Center), ModContent.ProjectileType<StardustDeathrayMLSmall>(),
                                         40, 0f, Main.myPlayer, baseRotation * Main.rand.NextFloat(0.9f, 1.1f), npc.localAI[0]);
                             }
                             else if (AttackMemory == 20)
                             {
                                 if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), Main.npc[(int)npc.localAI[1]].Center, Main.npc[(int)npc.localAI[2]].SafeDirectionTo(player.Center), ModContent.ProjectileType<PhantasmalDeathrayMLSmall>(),
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), Main.npc[(int)npc.localAI[1]].Center, Main.npc[(int)npc.localAI[2]].SafeDirectionTo(player.Center), ModContent.ProjectileType<StardustDeathrayMLSmall>(),
                                         40, 0f, Main.myPlayer, -baseRotation * Main.rand.NextFloat(0.9f, 1.1f), npc.localAI[1]);
                             }
                             else if (AttackMemory == 30)
                             {
                                 if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), Main.npc[(int)npc.localAI[2]].Center, Main.npc[(int)npc.localAI[1]].SafeDirectionTo(player.Center), ModContent.ProjectileType<PhantasmalDeathrayMLSmall>(),
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), Main.npc[(int)npc.localAI[2]].Center, Main.npc[(int)npc.localAI[1]].SafeDirectionTo(player.Center), ModContent.ProjectileType<StardustDeathrayMLSmall>(),
                                         40, 0f, Main.myPlayer, baseRotation * Main.rand.NextFloat(0.9f, 1.1f), npc.localAI[2]);
                             }
                             else if (AttackMemory == 40)
                             {
                                 if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.SafeDirectionTo(player.Center), ModContent.ProjectileType<PhantasmalDeathrayMLSmall>(),
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.SafeDirectionTo(player.Center), ModContent.ProjectileType<StardustDeathrayMLSmall>(),
                                         40, 0f, Main.myPlayer, -baseRotation * Main.rand.NextFloat(0.9f, 1.1f), npc.whoAmI);
                             }
                         }
@@ -491,7 +489,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     int damage = 40;
                                     float rotation = 2f * (float)Math.PI / max;
                                     Vector2 vel = Vector2.UnitY * speed;
-                                    int type = ModContent.ProjectileType<MutantSphereRing>();
+                                    int type = ModContent.ProjectileType<MoonLordSphereRing>();
                                     for (int i = 0; i < max; i++)
                                     {
                                         vel = vel.RotatedBy(rotation);

@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
             return false;
         }
 

@@ -1,4 +1,6 @@
- 
+
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -35,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.penetrate = -1;
 
-            Projectile.scale = 0.75f;
+            Projectile.scale = 1f;
             Projectile.alpha = 255;
 
             Projectile.FargoSouls().DeletionImmuneRank = 1;
@@ -97,13 +99,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
                     for (int i = 0; i < 10; i++)
                     {
-                        if (!Main.rand.NextBool(4))
+                        if (!Main.rand.NextBool(3))
                         {
                             float f = Main.rand.NextFloat() * MathHelper.TwoPi;
                             float num2 = Main.rand.NextFloat();
-                            Dust dust = Dust.NewDustPerfect(dustTarget + f.ToRotationVector2() * (110 * 4f + 110 * num2 * 8f), DustID.AmberBolt, (f - MathHelper.Pi).ToRotationVector2() * (10f * 4f + 8f * num2 * 8f));
-                            dust.scale = 3.2f;
-                            dust.noGravity = true;
+                            Vector2 vel = (f - MathHelper.Pi).ToRotationVector2() * (10f * 4f + 8f * num2 * 8f);
+                            ParticleSpawnSettings p = new() { SpawnPosition = dustTarget + f.ToRotationVector2() * (110 * 4f + 110 * num2 * 8f), Velocity = vel * 0.6f, DrawColor = Color.Lerp(Color.White, Color.Orange, 0.5f) * 0.7f, Lifetime = 40, AdjustToLightColor = true, Scale = new(1f, 2f), Rotation = vel.ToRotation() + MathHelper.PiOver2, Opacity = Projectile.Opacity};
+                            SparkParticleEmitter.SpawnSparkWthBloom(p, Color.Yellow, 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
+
+                            //ParticleSpawnSettings p = new() { SpawnPosition = dustTarget + f.ToRotationVector2() * (110 * 4f + 110 * num2 * 8f), Velocity = vel * 0.3f, DrawColor = Color.Lerp(Color.White, Color.Orange, 0.5f) * Projectile.Opacity, Lifetime = 40, AdjustToLightColor = true, Scale = new(0.5f, 0.5f), Rotation = vel.ToRotation() + MathHelper.PiOver2, Opacity = Projectile.Opacity };
+                            //BloomParticleEmitter.SpawnScalingBloom(p, pixelated: true, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
                         }
                     }
                 }
@@ -114,11 +119,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             }
             else if (Projectile.localAI[0] == 120) //launch at player
             {
-                //d = (v+0)*t/2
-                //v = d*2/t
                 Projectile.velocity = (Main.player[core.target].Center - Projectile.Center) * 2f / 90f;
-                //0 = v+a*t
-                //a = -v/t
                 Projectile.localAI[1] = Projectile.velocity.Length() / 90f;
 
                 Projectile.timeLeft = 91;
@@ -133,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             }
 
             Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
-            Projectile.scale = Main.rand.NextFloat(0.95f, 1.05f);
+            //Projectile.scale = Main.rand.NextFloat(0.95f, 1.05f);
         }
         public override void OnKill(int timeLeft)
         {

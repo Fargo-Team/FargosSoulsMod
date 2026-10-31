@@ -15,7 +15,6 @@ using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
-using static Daybreak.Common.Features.Hooks.ModifyItemDrawBasics;
 
 namespace FargowiltasSouls.Core.Systems
 {
@@ -283,9 +282,15 @@ namespace FargowiltasSouls.Core.Systems
             GenerateRoom(pathEntrance, entrancePos, rect);
 
             int chasm = WorldGen.genRand.Next(60, 80);
+           
+            int minChasm = (int)(GenVars.worldSurfaceHigh + 25);
+            if (entrancePos.Y + size.Y + chasm < minChasm)
+                chasm = minChasm - size.Y - entrancePos.Y;
+
             int nextSwitch = WorldGen.genRand.Next(6, 10);
 
             MaxHeight = entrancePos.Y + size.Y + 30;
+            MaxHeight = MathF.Max(MaxHeight, (float)GenVars.worldSurfaceHigh + 10);
 
 
             for (int chasmY = 0; chasmY < chasm; chasmY++)
@@ -335,6 +340,13 @@ namespace FargowiltasSouls.Core.Systems
             for (int z = 0; z < tempRoomPaths.Length; z++)
             {
                 tempRoomPaths[z] = tempRoomPaths[z].Replace(".shstruct", "");
+            }
+
+            if (!WorldGen.genRand.NextBool(20))
+            {
+                var roomList = tempRoomPaths.ToList();
+                roomList.RemoveAll(i => i.Contains("ForgottenTree"));
+                tempRoomPaths = [.. roomList];
             }
 
             var dict = GetStructureEntrances(tempRoomPaths);
@@ -837,6 +849,7 @@ namespace FargowiltasSouls.Core.Systems
                 EntranceDirection.Down => new(0, 1),
                 _ => new(0, 0)
             };
+            bool sideways = direction is EntranceDirection.Left or EntranceDirection.Right;
             // sideways is forward flipped
             Point side = new(forward.Y, forward.X);
 
@@ -849,7 +862,8 @@ namespace FargowiltasSouls.Core.Systems
                     Point16 pos = new(origin.X + i * forward.X + j * side.X, origin.Y + i * forward.Y + j * side.Y);
                     WorldGen.KillTile(pos.X, pos.Y, noItem: true);
                     WorldGen.KillWall(pos.X, pos.Y);
-                    if (Math.Abs(j) <= 1 && open) // chute
+                    bool condition = !sideways ? Math.Abs(j) <= 1 : j <= -1 && j >= 2;
+                    if (condition && open) // chute
                     {
                         WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
 
@@ -998,7 +1012,8 @@ namespace FargowiltasSouls.Core.Systems
         #endregion
         private static bool IsEntrance(StructureHelper.Models.StructureData data, byte[] tileData, byte[] wallData, int x, int y, int dx, int dy)
         {
-            for (int i = -2; i <= 2; i++)
+            int max = dy != 0 ? 3 : 2;
+            for (int i = -2; i <= max; i++)
             {
                 int checkX = x + dx * i;
                 int checkY = y + dy * i;
@@ -1013,7 +1028,7 @@ namespace FargowiltasSouls.Core.Systems
                 ushort tileType = BitConverter.ToUInt16(tileData, index * 2);
                 //ushort wallType = BitConverter.ToUInt16(wallData, index * 2);
 
-                if (i == -2 || i == 2)
+                if (i == -2 || i == max)
                 {
                     if (tileType <= 0)
                         return false;

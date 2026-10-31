@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, glowColor: Color.BlueViolet, glowRadius: 2f);
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, glowColor: Color.LightGreen, glowRadius: 0.5f);
             return false;
         }
 

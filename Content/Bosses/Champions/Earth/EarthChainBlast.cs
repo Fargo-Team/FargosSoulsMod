@@ -109,15 +109,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 2; ++i)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, new Color(), 1.5f);
-            if (Main.rand.NextBool(8))
-            {
-                int i2 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + new Vector2(Projectile.width * Main.rand.Next(100) / 100f, Projectile.height * Main.rand.Next(100) / 100f) - Vector2.One * 10f, new Vector2(), Main.rand.Next(61, 64), 1f);
-                Main.gore[i2].velocity *= 0.3f;
-                Main.gore[i2].velocity.X += Main.rand.Next(-10, 11) * 0.05f;
-                Main.gore[i2].velocity.Y += Main.rand.Next(-10, 11) * 0.05f;
-            }
+
         }
 
         public override Color? GetAlpha(Color lightColor)

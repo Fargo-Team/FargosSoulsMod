@@ -9,6 +9,7 @@ using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Effects;
+using Terraria.Graphics.Light;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Sky
@@ -83,7 +84,7 @@ namespace FargowiltasSouls.Content.Sky
         {
             if (maxDepth < 0 || minDepth >= 0)
                 return;
-
+            Lighting.Mode = LightMode.Color;
             Vector2 anchorPoint = Vector2.Zero;
             int devi = EModeGlobalNPC.deviBoss;
             if (Main.IsNPCActiveAndOneOfTypes(devi, ModContent.NPCType<DeviBoss>()))

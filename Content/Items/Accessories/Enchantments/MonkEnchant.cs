@@ -72,7 +72,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.FargoDash = DashManager.DashType.Monk;
-            modPlayer.HasDash = true;
 
             if (player.dashDelay == 1)
             {

@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(targetPoint).ToRotationVector2() * 45, 0.14f);
                     if (Projectile.Hitbox.Intersects(npc.Hitbox))
                     {
-                        SoundEngine.PlaySound(SoundID.NPCHit2, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.NPCHit2 with { Pitch = -0.1f, Volume = 0.7f}, Projectile.Center);
                         Projectile.ai[1] = 40;
                         Projectile.velocity = Projectile.AngleTo(restingPos).ToRotationVector2() * 10;
                     }

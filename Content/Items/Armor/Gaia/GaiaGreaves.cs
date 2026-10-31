@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             Player player = drawInfo.drawPlayer;
             player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
 
             Texture2D offenseGlow = FargoTexture.Content.Items.Armor.Gaia.GaiaGreaves_Legs_Offense.Asset.Value;
 

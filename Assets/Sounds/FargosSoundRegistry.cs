@@ -36,6 +36,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle ZaWarudo = new(AccessoriesPath + "ZaWarudo");
         public static readonly SoundStyle ChargeSound = new SoundStyle(AccessoriesPath + "ChargeSound") with { Volume = 0.5f };
         public static readonly SoundStyle SDFPunchHit = new SoundStyle(AccessoriesPath + "SDFPunchHit");
+        public static readonly SoundStyle ShurikenGenerate = new SoundStyle(AccessoriesPath + "shurikengenerate");
+        public static readonly SoundStyle ShurikenThrow = new SoundStyle(AccessoriesPath + "shurikenthrow");
 
         // weapons
         public static readonly SoundStyle DiffractorStart = new(WeaponsPath + "DiffractorStart");

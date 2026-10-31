@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             Texture2D glow = ModContent.Request<Texture2D>(equipTexture.Texture + "Glow", AssetRequestMode.ImmediateLoad).Value;
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = Color.White });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
             return false;
         }
 

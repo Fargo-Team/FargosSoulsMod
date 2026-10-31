@@ -1,6 +1,7 @@
 ﻿global using FargowiltasSouls.Core.ModPlayers;
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
+global using static FargowiltasSouls.Core.AssetReferences;
 global using Color = Microsoft.Xna.Framework.Color;
 global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
@@ -9,7 +10,6 @@ global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
-global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
@@ -41,7 +41,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.ModCalls;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
@@ -62,6 +61,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -174,6 +174,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
+            AbomBoss.LoadHeadIcon();
 
             List<TitleLinkButton> titleLinks = fargoTitleLinks;
             titleLinks.Add(MakeSimpleButton("TitleLinks.Discord", "https://discord.gg/fargo", 0));

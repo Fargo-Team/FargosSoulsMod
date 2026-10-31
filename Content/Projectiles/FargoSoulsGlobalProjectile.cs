@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 DoesNotAffectHuntressType.Add(projectile.type); // fix vanilla jank
             }
         }
-        public void ModifyProjectileSize(Projectile projectile, Player player, IEntitySource source)
+        public void ModifyProjectileSize(Projectile projectile, Player player, IEntitySource? source)
         {
             float scale = 1f;
             if (player.HasEffect<TungstenEffect>())
@@ -439,7 +439,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 }
             }
 
-            switch (projectile.type)
+            switch (projectile!.type)
             {
                 case ProjectileID.DD2ExplosiveTrapT3Explosion:
                     {
@@ -560,29 +560,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 && !DoesNotAffectHuntressType.Contains(projectile.type))
             {
                 HuntressProj = 1;
-            }
-            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player)
-                || player.FargoSouls().IsDashingTimer > 0))
-                && ItemSource
-                && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
-                && projectile.DamageType != DamageClass.Default
-                && projectile.whoAmI != player.heldProj
-                && projectile.aiStyle != ProjAIStyleID.NightsEdge // fancy sword swings like excalibur
-                && !projectile.minion && !projectile.sentry
-                && !ProjectileID.Sets.IsAWhip[projectile.type]
-                && !ProjectileID.Sets.NoMeleeSpeedVelocityScaling[projectile.type]
-                && projectile.type != ProjectileID.WireKite
-                && projectile.type != ModContent.ProjectileType<Retiglaive>()
-                && projectile.aiStyle != ProjAIStyleID.Spear)
-            {
-                projectile.velocity = projectile.velocity.LengthSquared() < 484 ? (projectile.velocity * 2).ClampLength(0f, 22f) : projectile.velocity;
-                projectile.knockBack *= 2;
-
-                if (modPlayer.NinjaDecrementCD <= 0)
-                {
-                    player.IncrementCooldownTowards<NinjaEffect>(-1, 0);
-                    modPlayer.NinjaDecrementCD = FargoSoulsPlayer.NinjaDecrementMaxCD;
-                }
             }
 
             if (projectile.bobber && CanSplit && source is EntitySource_ItemUse)
@@ -1110,7 +1087,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return base.PreDraw(projectile, ref lightColor);
         }
 
-        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters>? Shader;
         public static void AdeptDraw(Projectile projectile, ref Color lightColor)
         {
             if (!projectile.Alive() || !projectile.sentry)
@@ -1203,7 +1180,7 @@ namespace FargowiltasSouls.Content.Projectiles
             }
         }
 
-        public static List<Projectile> SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
+        public static List<Projectile>? SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
         {
             if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
@@ -1252,7 +1229,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return projList;
         }
 
-        public static Projectile SpawnSingleBobber(Projectile projectile, float angleOffset)
+        public static Projectile? SpawnSingleBobber(Projectile projectile, float angleOffset)
         {
             if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
@@ -1377,13 +1354,6 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 MushroomBounceCD--;
             }
-
-            if (projectile.friendly && projectile.aiStyle == ProjAIStyleID.Yoyo && player.HasEffect<NinjaEffect>() && NinjaEffect.PlayerCanHaveBuff(player))
-            {
-                Vector2 nextPos = projectile.position + projectile.velocity;
-                if (!Collision.SolidCollision(nextPos, projectile.width, projectile.height))
-                    projectile.position = nextPos;
-            }
         }
 
         public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
@@ -1470,12 +1440,12 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (CirnoBurst > 0)
             {
-                CirnoBurst -= 1f / projectile.MaxUpdates;
-                if (CirnoBurst <= 0 && Main.myPlayer == projectile.owner)
-                {
-                    Vector2 vel = Main.rand.NextVector2Unit() * Math.Max(projectile.velocity.Length(), 8f);
-                    Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, vel, ModContent.ProjectileType<FrostShardFriendly>(), projectile.damage, 2f, projectile.owner);
-                }
+                    CirnoBurst -= 1f / projectile.MaxUpdates;
+                    if (CirnoBurst <= 0 && Main.myPlayer == projectile.owner)
+                    {
+                        Vector2 vel = Main.rand.NextVector2Unit() * Math.Max(projectile.velocity.Length(), 8f);
+                        Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, vel, ModContent.ProjectileType<FrostShardFriendly>(), projectile.damage, 2f, projectile.owner);
+                    }
                 projectile.Kill();
             }
 
@@ -1603,7 +1573,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 modifiers.SetCrit();
             }
-            if (projectile.type == ProjectileID.TitaniumStormShard && projectile.DamageType == DamageClass.Melee)
+            if (projectile.type == ProjectileID.TitaniumStormShard && projectile.DamageType.CountsAsClass(DamageClass.Melee))
             {
                 modifiers.DisableCrit();
             }

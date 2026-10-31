@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 17));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ArmorIDs.Face.Sets.OverrideHelmet[Item.faceSlot] = true;
 
             if (!Main.dedServ)
                 glowTexture = FargoTexture.Content.Items.Accessories.Souls.ConjuristsSoul_FaceGlow.Asset;
@@ -29,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
             return false;
         }
 

@@ -798,12 +798,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                         sizeFactor = segment.Position.Distance(VerletChain[i - 1].Position) / (vine.Height() - 2);
                     }
 
-                    Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, null, segmentColor, rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(npc.scale, sizeFactor), SpriteEffects.None);
+                    Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, null, npc.GetNPCColorTintedByBuffs(segmentColor), rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(npc.scale, sizeFactor), SpriteEffects.None);
                 }
 
 
             Color bushLight = Lighting.GetColor(OriginPoint.ToTileCoordinates());
-            spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, bushLight, 0, bush.Size() / 2, 1, Side == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 1);
+            spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, npc.GetNPCColorTintedByBuffs(bushLight), 0, bush.Size() / 2, 1, Side == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 1);
             if (EatingState != EatingStates.None)
             {
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
@@ -815,12 +815,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             if (npc.type != NPCID.AngryTrapper)
             {
-                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(-8, 0).RotatedBy(npc.rotation + Math.PI), Eye, drawColor, npc.rotation + MathHelper.Pi, OriginEye, 1, SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(-8, 0).RotatedBy(npc.rotation + Math.PI), Eye, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation + MathHelper.Pi, OriginEye, 1, SpriteEffects.None, 1);
             }
             Vector2 jawOffset = Vector2.Zero;
             if (npc.type == NPCID.Clinger) jawOffset = new Vector2(-10, 10);
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawLeft, drawColor, npc.rotation - MathHelper.Lerp(0, MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginLeft, 1, SpriteEffects.None, 1);
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, -jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawRight, drawColor, npc.rotation - MathHelper.Lerp(0, -MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginRight, 1, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawLeft, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation - MathHelper.Lerp(0, MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginLeft, 1, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, -jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawRight, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation - MathHelper.Lerp(0, -MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginRight, 1, SpriteEffects.None, 1);
 
             return false;
 

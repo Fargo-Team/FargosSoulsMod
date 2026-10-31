@@ -8,10 +8,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
-    public class PhantasmalDeathrayMLSmall : BaseDeathray
+    public class StardustDeathrayMLSmall : BaseDeathray
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayML.KEY;
-        public PhantasmalDeathrayMLSmall() : base(90) { }
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.StardustDeathrayML.KEY;
+        public StardustDeathrayMLSmall() : base(90) { }
         public override bool? CanDamage()
         {
             return false;
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<PhantasmalDeathrayML>(),
+                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<StardustDeathrayML>(),
                         Projectile.damage, Projectile.knockBack, Projectile.owner, 0, Projectile.ai[1]);
                 }
 

@@ -210,8 +210,8 @@ DeviDeathray.DisplayName: Raio do Amor
 DeviDeathraySmall.DisplayName: Raio do Amor
 DeviLightBeam.DisplayName: Raio de Luz
 GolemBeam.DisplayName: Raio da Morte Ardente
-PhantasmalDeathrayML.DisplayName: Raio da Morte Fantasmagórico II
-PhantasmalDeathrayMLSmall.DisplayName: Raio da Morte Fantasmagórico II
+// StardustDeathrayML.DisplayName: Phantasmal Deathray II
+// StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: Raio da Morte Divino
 PhantasmalDeathrayWOFS.DisplayName: Raio da Morte Divino
 DeviAxe.DisplayName: Amor Cintilante
@@ -1040,4 +1040,5 @@ PlasmaProj.DisplayName: Raio de Plasma
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 // BeelProjectile.DisplayName: Beel
 // HoneyLightning.DisplayName: Honey Jolt
-// TerrariaExplosion.DisplayName: Terraria Explosion
+// TerrariaExplosion.DisplayName: Terra Bolt
+// MoonLordSphereRing.DisplayName: Phantasmal Sphere

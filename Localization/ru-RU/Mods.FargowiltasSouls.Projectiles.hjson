@@ -210,8 +210,8 @@ DeviDeathray.DisplayName: Луч любви
 DeviDeathraySmall.DisplayName: Луч любви
 DeviLightBeam.DisplayName: Луч света
 GolemBeam.DisplayName: Металлический крушитель
-PhantasmalDeathrayML.DisplayName: Призрачный луч смерти II
-PhantasmalDeathrayMLSmall.DisplayName: Призрачный луч смерти II
+// StardustDeathrayML.DisplayName: Phantasmal Deathray II
+// StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: Святой луч смерти
 PhantasmalDeathrayWOFS.DisplayName: Святой луч смерти
 DeviAxe.DisplayName: Сверкающая любовь
@@ -1040,4 +1040,5 @@ Razorleaf.DisplayName: Острый лист
 GuyThatKillsIceBlocks.DisplayName: Парень что убивает ледяные блоки
 BeelProjectile.DisplayName: Медовый угорь
 HoneyLightning.DisplayName: Медовая молния
-// TerrariaExplosion.DisplayName: Terraria Explosion
+// TerrariaExplosion.DisplayName: Terra Bolt
+// MoonLordSphereRing.DisplayName: Phantasmal Sphere

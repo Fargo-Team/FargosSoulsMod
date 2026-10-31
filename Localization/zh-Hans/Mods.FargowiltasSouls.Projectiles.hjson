@@ -210,8 +210,8 @@ DeviDeathray.DisplayName: 爱之光
 DeviDeathraySmall.DisplayName: 爱之光
 DeviLightBeam.DisplayName: 光束
 GolemBeam.DisplayName: 烈焰死亡射线
-PhantasmalDeathrayML.DisplayName: 幻影死亡射线II型
-PhantasmalDeathrayMLSmall.DisplayName: 幻影死亡射线II型
+// StardustDeathrayML.DisplayName: Phantasmal Deathray II
+// StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: 神圣死亡射线
 PhantasmalDeathrayWOFS.DisplayName: 神圣死亡射线
 DeviAxe.DisplayName: 闪闪发光的爱
@@ -1040,4 +1040,5 @@ EmpressRitual.DisplayName: 女皇结界
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 // BeelProjectile.DisplayName: Beel
 // HoneyLightning.DisplayName: Honey Jolt
-// TerrariaExplosion.DisplayName: Terraria Explosion
+// TerrariaExplosion.DisplayName: Terra Bolt
+// MoonLordSphereRing.DisplayName: Phantasmal Sphere

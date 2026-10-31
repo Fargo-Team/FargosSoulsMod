@@ -210,8 +210,8 @@ DeviDeathray.DisplayName: Love Ray
 DeviDeathraySmall.DisplayName: Love Ray
 DeviLightBeam.DisplayName: Light Ray
 GolemBeam.DisplayName: Metal Crusher
-PhantasmalDeathrayML.DisplayName: Phantasmal Deathray II
-PhantasmalDeathrayMLSmall.DisplayName: Phantasmal Deathray II
+StardustDeathrayML.DisplayName: Phantasmal Deathray II
+StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: Divine Deathray
 PhantasmalDeathrayWOFS.DisplayName: Divine Deathray
 DeviAxe.DisplayName: Sparkling Love
@@ -1040,4 +1040,5 @@ Razorleaf.DisplayName: Razorleaf
 GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 BeelProjectile.DisplayName: Beel
 HoneyLightning.DisplayName: Honey Jolt
-TerrariaExplosion.DisplayName: Terraria Explosion
+TerrariaExplosion.DisplayName: Terra Bolt
+MoonLordSphereRing.DisplayName: Phantasmal Sphere

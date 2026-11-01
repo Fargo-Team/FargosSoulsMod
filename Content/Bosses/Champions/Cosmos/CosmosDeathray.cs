@@ -1,13 +1,9 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using System;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -138,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
             hasHit = true;
         }
-        private static Core.WrapperShaderData<ShaderEffect.Trails.EridanusDeathray.Parameters> Shader;
+        /*private static Core.WrapperShaderData<ShaderEffect.Trails.EridanusDeathray.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             if (Projectile.hide)
@@ -193,6 +189,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             color.A = 100;
             return color;
         }
-        public Vector2[] offsets = new Vector2[80];
+        public Vector2[] offsets = new Vector2[80];*/
     }
 }

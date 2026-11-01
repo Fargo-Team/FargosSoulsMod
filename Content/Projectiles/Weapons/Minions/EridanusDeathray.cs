@@ -1,10 +1,8 @@
-﻿ 
+﻿using System;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -140,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
         }
 
-        public float WidthFunction(float trailInterpolant) => Projectile.width * Projectile.scale / 2;
+        /*public float WidthFunction(float trailInterpolant) => Projectile.width * Projectile.scale / 2;
 
         public static Color ColorFunction(float trailInterpolant)
         {
@@ -183,6 +181,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             FargoSoulsUtil.RenderTrail(baseDrawPoints, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 80, blendState: BlendState.AlphaBlend);
             return base.PreDraw(ref lightColor);
-        }
+        }*/
     }
 }

@@ -1,6 +1,5 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

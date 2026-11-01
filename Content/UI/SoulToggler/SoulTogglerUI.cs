@@ -290,14 +290,10 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                     hasExtraJumps = true;
             }
 
-            var deactivatedMinions = AccessoryEffectLoader.GetEffect<MinionsDeactivatedEffect>();
-
             // settings
             List<SoulTogglerSetting> settings = [];
             settings.Add(new ToggleTabsSetting(ToggleTabs));
-            if (effectPlayer.EquippedEffects[deactivatedMinions.Index])
-                settings.Add(new ToggleGalacticMinions(deactivatedMinions));
-            else if (hasMinions)
+            if (hasMinions)
                 settings.Add(new ToggleMinions());
             if (hasExtraAttacks)
                 settings.Add(new ToggleExtraAttacks());
@@ -332,7 +328,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
             IEnumerable<Header> LoadedHeaders = ToggleLoader.LoadedHeaders;
 
-            var deactivatedMinions = AccessoryEffectLoader.GetEffect<MinionsDeactivatedEffect>();
 
             List<SoulTogglerHeader> headers = [];
 
@@ -351,7 +346,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                     (effectPlayer.Equipped(toggle.Effect) || alwaysDisplay) &&
                     toggle.Effect.HasToggle &&
                     effectPlayer.EffectItems[toggle.Effect.Index]?.type == item.type &&
-                    toggle.Effect.Index != deactivatedMinions.Index &&
                     (string.IsNullOrEmpty(SearchBar.Input) || SearchMatches(words) || SearchMatches(headerWords));
                 });
                 if (headerToggles.Any())

@@ -422,10 +422,11 @@ namespace FargowiltasSouls //lets everything access it without using
 
             if (++proj.frameCounter >= ticksPerFrame)
             {
-                if (++proj.frame >= startFrame + frames)
-                    proj.frame = startFrame;
+                proj.frame++;
                 proj.frameCounter = 0;
             }
+            if (proj.frame >= startFrame + frames)
+                proj.frame = startFrame;
         }
 
         public static Rectangle ToWorldCoords(this Rectangle rectangle) => new(rectangle.X * 16, rectangle.Y * 16, rectangle.Width * 16, rectangle.Height * 16);

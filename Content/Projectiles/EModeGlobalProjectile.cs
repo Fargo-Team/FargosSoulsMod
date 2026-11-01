@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Fargowiltas.Content.Projectiles;
  
 using FargowiltasSouls.Common.Graphics.Metaballs;
@@ -25,13 +29,10 @@ using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -1434,12 +1435,10 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public static void MoonLordTrail(Projectile projectile, int width = 32)
         {
-            if (projectile.velocity.Length() > 2f)
-            {
-
-            }
             float opacity = MathHelper.Lerp(0f, 0.5f, Math.Min(projectile.velocity.Length(), 6f) / 6f);
-            ParticleSpawnSettings p = new() { SpawnPosition = projectile.Center, DrawColor = Color.Lerp(Color.Cyan, Color.LightGreen, 0.5f) * opacity, Lifetime = 8, Scale = new(width / 150f) };
+            Vector2 scale = new(width / 150f, projectile.velocity.Length() / width);
+            float rot = projectile.type != ProjectileID.PhantasmalSphere ? projectile.velocity.ToRotation() + MathHelper.PiOver2 : (projectile.oldPosition - projectile.position).ToRotation();
+            ParticleSpawnSettings p = new() { SpawnPosition = projectile.Center, DrawColor = Color.Lerp(Color.Cyan, Color.LightGreen, 0.5f) * opacity, Lifetime = 8, Scale = scale, Rotation = rot};
             BloomParticleEmitter.SpawnFadingBloom(p, pixelated: true, fadeInRatio: 0.01f, fadeOutRatio: 0.1f);
             /*var metaball = ModContent.GetInstance<MoonLordMetaball>();
             Vector2 pos = Vector2.Lerp(Main.rand.NextVector2FromRectangle(projectile.Hitbox), projectile.Center, 0.7f);

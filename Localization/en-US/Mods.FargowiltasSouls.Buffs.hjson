@@ -800,3 +800,8 @@ SkewerBleed: {
 	DisplayName: Skewer Bleed
 	Description: Mods.FargowiltasSouls.Buffs.SkewerBleed.Description
 }
+
+TrueEyeBuff: {
+	DisplayName: Eternal Eye
+	Description: The Eternal Eye will protect you
+}

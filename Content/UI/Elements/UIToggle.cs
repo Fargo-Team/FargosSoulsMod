@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             bool disabledByMinos = Effect.MinionEffect && modPlayer.GalacticMinionsDeactivated;
-            bool disabledByPresence = modPlayer.MutantPresence && (Effect.MutantsPresenceAffects || Effect.MinionEffect);
+            bool disabledByPresence = modPlayer.MutantPresence && (Effect.MutantsPresenceAffects);
             bool disabledByMinionToggle = Effect.MinionEffect && modPlayer.Toggler_MinionsDisabled;
             bool disabledByAttackToggle = Effect.ExtraAttackEffect && modPlayer.Toggler_ExtraAttacksDisabled;
             bool disabledByJumpToggle = Effect.ExtraJumpEffect && player.wingTimeMax > 0 && modPlayer.Toggler_ExtraJumpsDisabled;

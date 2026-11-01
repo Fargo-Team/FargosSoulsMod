@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class MasterBeam : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.NatureDeathray.KEY;
-        public MasterBeam() : base(20, drawDistance: 3600) { }
+        public MasterBeam() : base(15, drawDistance: 3600) { }
 
         public override void SetStaticDefaults()
         {
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
-            behindProjectiles.Add(index);
+            behindNPCs.Add(index);
         }
 
         public override void AI()
@@ -58,12 +58,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (target.IsWithinBounds(Main.maxNPCs) && Main.npc[target] is NPC npc && npc.Alive() && npc.CanBeChasedBy(Projectile))
             {
                 Projectile.velocity = Vector2.Normalize(npc.Center - Projectile.Center);
+                Projectile.ai[2] = Projectile.Distance(npc.Center);
             }
             if (Projectile.localAI[0] == 0f)
             {
                 Vector2 spawnPos = Projectile.Center;
-                SoundEngine.PlaySound(SoundID.Item130 with { Volume = 0.8f, Pitch = 0.5f}, spawnPos);
-                SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Volume = 0.6f, Pitch = 0.5f }, spawnPos);
+                SoundEngine.PlaySound(SoundID.Item130 with { Volume = 0.6f, Pitch = 0.5f}, spawnPos);
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Volume = 0.4f, Pitch = 0.5f }, spawnPos);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;
@@ -85,6 +86,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //Collision.LaserScan(samplingPoint, Projectile.velocity, num806 * Projectile.scale, 3000f, array3);
             for (int i = 0; i < array3.Length; i++)
                 array3[i] = Projectile.ai[0] == 0f ? 6000f : 3000f;
+            for (int i = 0; i < array3.Length; i++)
+            {
+                if (array3[i] > Projectile.ai[2])
+                    array3[i] = Projectile.ai[2];
+            }
             float num807 = 0f;
             int num3;
             for (int num808 = 0; num808 < array3.Length; num808 = num3 + 1)
@@ -104,7 +110,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Shader ??= ShaderEffect.Trails.LithoDeathray.CreateAutoloadPass();
 
-            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly / 1.5f;
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             Shader.Parameters.mainColor = Color.Violet.ToVector4();
             Shader.Parameters.secondColor = Color.Cyan.ToVector4();
             Shader.Parameters.realopacity = FargoClientConfig.Instance.TransparentFriendlyProjectiles;
@@ -128,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             FargoSoulsUtil.RenderTrail(baseDrawPoints, WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 15);
             return false;
         }
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 0.75f;
+        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 0.6f;
 
         public static Color ColorFunction(float _) => Color.DarkSlateBlue with { A = 255 };
     }

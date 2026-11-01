@@ -4521,8 +4521,8 @@ AcornHammer: {
 }
 
 RazorleafStaff: {
-	DisplayName: Razorleaf Staff
-	Tooltip: ""
+	DisplayName: Razorleaf
+	Tooltip: "Summons razor sharp leaves from the ground"
 }
 
 ExplorerHat: {

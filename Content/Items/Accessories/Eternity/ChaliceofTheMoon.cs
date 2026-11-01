@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             damageClass = DamageClass.Summon;
             tooltipColor = null;
             scaling = null;
-            return (int)(MasoTrueEyeMinion.BaseDamage(Main.LocalPlayer) * Main.LocalPlayer.ActualClassDamage(DamageClass.Summon));
+            return (int)Main.LocalPlayer.GetTotalDamage(DamageClass.Summon).ApplyTo(MasoTrueEyeMinion.BaseDamage());
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
@@ -149,9 +149,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<ChaliceofTheMoon>();
 
         public override bool MinionEffect => true;
-        public static int BaseDamage(Player player) => 300;
-        public static int MarkDamage(Player player) => 400;
-        public static int SoulDamage(Player player) => 1200;
+        public static int BaseDamage() => 80;
+        public static int MarkDamage() => 120;
+        public static int SoulDamage() => 1200;
         public override void PostUpdateEquips(Player player)
         {
             player.AddBuff(ModContent.BuffType<TrueEyeBuff>(), 2);

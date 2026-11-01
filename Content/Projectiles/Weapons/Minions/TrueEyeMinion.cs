@@ -1,11 +1,9 @@
- 
+using System;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,9 +15,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = 8;
         }
 
@@ -33,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
+            Projectile.minion = true;
         }
 
         ref float PlayerHitTimer => ref Projectile.localAI[0];
@@ -57,19 +56,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Player player = Main.player[Projectile.owner];
             NPC target = null;
 
-            int damage = (int)(MasoTrueEyeMinion.BaseDamage(player) * player.ActualClassDamage(DamageClass.Summon));
+            Projectile.originalDamage = player.FargoSouls().SoulofTheMaster ? MasoTrueEyeMinion.SoulDamage() : player.FargoSouls().HeartofTheMaster ? MasoTrueEyeMinion.MarkDamage() : MasoTrueEyeMinion.BaseDamage();
 
-            if (player.FargoSouls().HeartofTheMaster)
-                damage = (int)(MasoTrueEyeMinion.MarkDamage(player) * player.ActualClassDamage(DamageClass.Summon));
-
+            int hitCD = 100;
             if (player.FargoSouls().SoulofTheMaster)
-                damage = (int)(MasoTrueEyeMinion.SoulDamage(player) * player.ActualClassDamage(DamageClass.Summon));
-
-            float shotspeed = 14;
-
-            int hitCD = 60;
-            if (player.FargoSouls().SoulofTheMaster)
-                hitCD = 24;
+                hitCD = 80;
 
             if (player.active && !player.dead && player.FargoSouls().TrueEye)
                 Projectile.timeLeft = 2;
@@ -84,17 +75,40 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 PlayerHitTimer--;
                 AttackTimer++;
 
-                if (AttackTimer >= hitCD)
+                if (player.FargoSouls().SoulofTheMaster)
                 {
-                    Projectile.netUpdate = true;
-                    AttackTimer = 0;
-
-                    if (FargoSoulsUtil.HostCheck)
+                    if (AttackTimer >= hitCD)
                     {
-                        Vector2 pos = EyeCenter + Projectile.velocity;
-                        Vector2 vel = pos.DirectionTo(target.Center);
-                        vel *= shotspeed;
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, vel, ModContent.ProjectileType<PhantasmalEyeShot>(), damage, 1f, Projectile.owner, ai0: target.whoAmI, ai2: player.FargoSouls().HeartofTheMaster.ToInt());
+                        AttackTimer = 0;
+                        Projectile.netUpdate = true;
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            Vector2 pos = EyeCenter + Projectile.velocity;
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, pos.DirectionTo(target.Center), ModContent.ProjectileType<MasterBeam>(), Projectile.damage, 1f, Projectile.owner, Projectile.identity, target.whoAmI);
+                        }
+                    }
+                }
+                else
+                {
+                    if (AttackTimer == hitCD || AttackTimer >= hitCD + 6)
+                    {
+                        if (AttackTimer >= hitCD + 6)
+                        {
+                            AttackTimer = 0;
+                            Projectile.netUpdate = true;
+                        }
+
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            for (int i = -1; i <= 1; i++)
+                            {
+                                Vector2 pos = EyeCenter + Projectile.velocity;
+                                Vector2 vel = pos.DirectionTo(target.Center).RotatedBy(MathHelper.Pi / 4f * i);
+                                vel *= 2;
+                                vel = vel.RotatedBy(AttackTimer == hitCD ? 0.05f : -0.05f);
+                                Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos + vel * 3, vel, ModContent.ProjectileType<PhantasmalEyeShot>(), Projectile.damage, 1f, Projectile.owner, ai0: target.whoAmI, ai2: player.FargoSouls().HeartofTheMaster.ToInt());
+                            }
+                        }
                     }
                 }
 
@@ -113,6 +127,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             int frameCount = player.FargoSouls().SoulofTheMaster ? 8 : 4;
             Projectile.Animate(8, frames: frameCount);
+
+            Vector3 v3_ = new Vector3(0.5f, 0.9f, 1f);
+            DelegateMethods.v3_1 = v3_;
+            Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * 6f, 10f, DelegateMethods.CastLightOpen);
+            Utils.PlotTileLine(Projectile.Left, Projectile.Right, 10f, DelegateMethods.CastLightOpen);
+            Utils.PlotTileLine(player.Center, player.Center + player.velocity * 6f, 20f, DelegateMethods.CastLightOpen);
+            Utils.PlotTileLine(player.Left, player.Right, 20f, DelegateMethods.CastLightOpen);
         }
         // Velocity vector is used to position pupil
         // Offset is dif between projectile position and target

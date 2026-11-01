@@ -4551,7 +4551,7 @@ AcornHammer: {
 
 RazorleafStaff: {
 	DisplayName: Посох бритвенных листьев
-	// Tooltip: ""
+	// Tooltip: Summons razor sharp leaves from the ground
 }
 
 ExplorerHat: {

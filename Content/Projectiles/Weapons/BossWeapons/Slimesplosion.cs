@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.Slimesplosion.KEY;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 5;
+            Main.projFrames[Type] = 6;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
         }

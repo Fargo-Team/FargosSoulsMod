@@ -4522,7 +4522,7 @@ AcornHammer: {
 
 RazorleafStaff: {
 	DisplayName: Razorleaf
-	Tooltip: "Summons razor sharp leaves from the ground"
+	Tooltip: Summons razor sharp leaves from the ground
 }
 
 ExplorerHat: {

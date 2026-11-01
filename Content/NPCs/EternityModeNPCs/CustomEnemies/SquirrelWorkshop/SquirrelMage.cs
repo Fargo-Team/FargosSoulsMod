@@ -1,6 +1,7 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
@@ -38,15 +39,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             //NPC.aiStyle = NPCAIStyleID.Fighter;
 
             NPC.knockBackResist = 1f;
-            NPC.lifeMax = 38;
+            NPC.lifeMax = 38; 
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
 
             NPC.npcSlots = 1;
 
             Banner = Type;
-            //BannerItem = ModContent.ItemType<WendidogBanner>();
-            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            BannerItem = ModContent.ItemType<SquirrelMageBanner>();
             SpawnModBiomes = [ModContent.GetInstance<SquirrelWorkshopBiome>().Type]; 
         }
 
@@ -231,10 +231,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             else // speen
             {
                 if (Frame >= frameCount - 1 && NPC.frameCounter >= AnimationSpeed) // back to idle at end of anim
-                {
-                    Frame = 0;
-                    Animation = 0;
-                    NPC.frameCounter = 0;
+                {   
+                    if (!NPC.IsABestiaryIconDummy)
+                    {
+                        Frame = 0;
+                        Animation = 0;
+                        NPC.frameCounter = 0;
+                    }
                 }
             }
 
@@ -245,7 +248,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             }
 
             if (Frame >= frameCount)
-                Frame = 0;
+                Frame = NPC.IsABestiaryIconDummy? frameCount - 1 : 0;
 
             NPC.spriteDirection = NPC.direction;
             NPC.frame.Y = frameHeight * Frame;

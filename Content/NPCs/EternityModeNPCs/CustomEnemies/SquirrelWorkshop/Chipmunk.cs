@@ -1,6 +1,7 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
@@ -46,8 +47,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
             NPC.hide = true;
 
             Banner = Type;
-            //BannerItem = ModContent.ItemType<WendidogBanner>();
-            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            BannerItem = ModContent.ItemType<ChipmunkBanner>();
             SpawnModBiomes = [ModContent.GetInstance<SquirrelWorkshopBiome>().Type];
         }
 

@@ -4548,3 +4548,27 @@ Beel: {
 		Douses you in honey and jolts enemies after charging
 		'''
 }
+
+ChipmunkBanner: {
+	DisplayName: Chipmunk Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Chipmunk"
+}
+
+SquirrelBruteBanner: {
+	DisplayName: Squirrel Brute Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Brute"
+}
+
+SquirrelSquireBanner: {
+	DisplayName: Squirrel Squire Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Squire"
+}
+
+SquirrelMageBanner: {
+	DisplayName: Squirrel Mage Banner
+	Tooltip:
+		'''
+		{$CommonItemTooltip.BannerBonus}Squirrel Mage
+		{$CycleStyle}
+		'''
+}

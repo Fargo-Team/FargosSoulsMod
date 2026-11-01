@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Materials;
@@ -204,6 +205,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
         }
         public override void PostUpdateEquips()
         {
+            if ((FargoUtils.AnyBossAlive() && !Player.FargoSouls().BossAliveLastFrame) || !StyxCharge)
+            {
+                StyxMeter = 0;
+                StyxTimer = 0;
+            }
             if (StyxCharge)
             {
                 Player.accDreamCatcher = true; //dps counter is on
@@ -241,11 +247,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
                 {
                     StyxTimer = 0;
                 }
-            }
-            else
-            {
-                StyxMeter = 0;
-                StyxTimer = 0;
             }
         }
 

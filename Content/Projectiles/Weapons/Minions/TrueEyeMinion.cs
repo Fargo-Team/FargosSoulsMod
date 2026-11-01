@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (PlayerHitTimer > 0 && HitTarget.IsWithinBounds(Main.maxNPCs) && Main.npc[HitTarget] is NPC npc && npc.active && npc.CanBeChasedBy())
                 target = npc;
 
-            target ??= Projectile.FindTargetWithinRange(1200, true);
+            target ??= Projectile.FindTargetWithinRange(1200);
 
             if (target != null)
             {

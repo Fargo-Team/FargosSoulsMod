@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             BloomParticleEmitter.SpawnFadingBloom(p, pixelated: false, fadeInRatio: 0.01f, fadeOutRatio: 0.1f);
         }
 
-        public override bool? CanDamage() => Projectile.Opacity >= 1f ? base.CanDamage() : false;
+        public override bool? CanDamage() => Projectile.Opacity >= 0.5f ? base.CanDamage() : false;
         public override Color? GetAlpha(Color lightColor) => new Color(200, 200, 200, 25) * Projectile.Opacity;
         public override bool PreDraw(ref Color lightColor)
         {

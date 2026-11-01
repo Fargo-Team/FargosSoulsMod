@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool MinionEffect => true;
         public static int BaseDamage() => 80;
         public static int MarkDamage() => 160;
-        public static int SoulDamage() => 1200;
+        public static int SoulDamage() => 2000;
         public override void PostUpdateEquips(Player player)
         {
             player.AddBuff(ModContent.BuffType<TrueEyeBuff>(), 2);

@@ -1,8 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using Fargowiltas.Common.Configs;
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -11,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class MasterBeam : BaseDeathray
     {
@@ -35,12 +34,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.FargoSouls().CanSplit = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
-            Projectile.hide = true;
-        }
-
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-        {
-            behindNPCs.Add(index);
         }
 
         public override void AI()
@@ -105,8 +98,26 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.position -= Projectile.velocity;
         }
 
+        public override void Load()
+        {
+            DrawAtLayerSystem.OnBeforeNPCs += StartDrawFunc;
+        }
+
         private static Core.WrapperShaderData<ShaderEffect.Trails.LithoDeathray.Parameters> Shader;
-        public override bool PreDraw(ref Color lightColor)
+        public static void StartDrawFunc()
+        {
+            foreach (var p in Main.ActiveProjectiles)
+            {
+                if (p.ModProjectile is MasterBeam m)
+                {
+                    Main.spriteBatch.Begin();
+                    m.DrawFunc();
+                    Main.spriteBatch.End();
+                }
+            }
+        }
+
+        public void DrawFunc()
         {
             Shader ??= ShaderEffect.Trails.LithoDeathray.CreateAutoloadPass();
 
@@ -132,10 +143,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
             FargoSoulsUtil.RenderTrail(baseDrawPoints, WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 15);
-            return false;
         }
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 0.6f;
 
+        public override bool PreDraw(ref Color lightColor) => false;
+
+        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 0.6f;
         public static Color ColorFunction(float _) => Color.DarkSlateBlue with { A = 255 };
     }
 }

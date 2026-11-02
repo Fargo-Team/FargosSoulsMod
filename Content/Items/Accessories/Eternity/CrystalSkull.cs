@@ -54,7 +54,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 20);
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().SoulofTheMaster)
+            if (player.FargoSouls().SoulofTheMaster)
+                return;
+
+            if (!player.HasEffect<LithosphericEffect>())
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.CrystalSkullBuff>(), 5);
             else
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.LithosphericLanternBuff>(), 5);

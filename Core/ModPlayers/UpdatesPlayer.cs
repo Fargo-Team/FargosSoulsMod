@@ -1,4 +1,6 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.DevianttNPC;
@@ -13,6 +15,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Coffin;
@@ -25,8 +28,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -36,6 +37,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
+using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {

@@ -48,8 +48,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => 45;
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasBuff<SouloftheMasochistBuff>())
-                player.AddBuff(ModContent.BuffType<SkeletronArmsBuff>(), 2);
+            player.AddBuff(ModContent.BuffType<SkeletronArmsBuff>(), 2);
         }
     }
 }

@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //saucer control console
             player.buffImmune[BuffID.VortexDebuff] = true;
             player.buffImmune[ModContent.BuffType<UnstableBuff>()] = true;
-            player.AddEffect<UfoMinionEffect>(Item);
+            //player.AddEffect<UfoMinionEffect>(Item);
             player.AddEffect<AmmoCycleEffect>(Item);
 
             //betsy's heart
@@ -102,7 +102,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
             fargoPlayer.ChaliceofTheMoonItem = Item;
-            MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //precision seal
             player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;

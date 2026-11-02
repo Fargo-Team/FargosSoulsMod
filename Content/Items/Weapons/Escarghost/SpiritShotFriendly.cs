@@ -8,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
+namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
 {
     public class SpiritShotFriendly : ModProjectile
     {

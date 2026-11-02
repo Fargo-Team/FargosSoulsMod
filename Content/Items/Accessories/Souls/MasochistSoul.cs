@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             fargoPlayer.SoulofTheMaster = true;
 
-            player.AddBuff(ModContent.BuffType<SouloftheMasochistBuff>(), 2);
+            player.AddEffect<MasoTrueEyeMinion>(Item);
 
             //stat modifiers
             DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();
@@ -207,7 +207,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //player.buffImmune[BuffID.ChaosState] = true;
             fargoPlayer.ChaliceofTheMoonItem = Item;
             player.AddEffect<ChalicePotionEffect>(Item);
-            MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //heart of master
             fargoPlayer.HeartofTheMaster = true;

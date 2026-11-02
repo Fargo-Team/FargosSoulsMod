@@ -460,7 +460,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             MutantAntibodies = false;
             ChaliceofTheMoonItem = null;
             LunarCultist = false;
-            TrueEyes = false;
             AnabasisCellItem = null;
             SoulofTheMaster = false;
             HeartofTheMaster = false;
@@ -470,6 +469,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             RainbowSlime = false;
             SkeletronArms = false;
             MiniSaucer = false;
+            TrueEye = false;
             SupremeDeathbringerFairy = false;
             GodEaterImbue = false;
             MutantSetBonusItem = null;

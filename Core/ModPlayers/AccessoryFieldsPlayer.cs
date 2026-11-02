@@ -250,9 +250,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BetsyDashing;
         public bool MutantAntibodies;
         public Item ChaliceofTheMoonItem;
-        public bool TrueEyes;
+        public bool TrueEye;
         public bool HeartofTheMaster;
         public bool MiniSaucer;
+
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;
 

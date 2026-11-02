@@ -255,7 +255,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Texture2D slashTexture = FargoTexture.Content.Projectiles.Weapons.BossWeapons.SlimeKingSlasherProjSlash.Asset.Value;
             Vector2 slashOrigin = slashTexture.Size() / 2f;
             Rectangle rectangle2 = slashTexture.Bounds;
-            Main.EntitySpriteDraw(slashTexture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle2), Projectile.GetAlpha(lightColor) * SlashOpacity, rotation, slashOrigin, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(slashTexture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle2), Projectile.GetAlpha(lightColor) * SlashOpacity, rotation, slashOrigin, Projectile.scale * 0.8f, effects, 0);
 
             Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
             return false;

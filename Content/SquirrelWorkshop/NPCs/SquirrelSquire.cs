@@ -1,11 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,12 +19,12 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop
+namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 {
     public class SquirrelSquire : ModNPC
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop.SquirrelSquire.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.NPCs.SquirrelSquire.KEY;
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 12;

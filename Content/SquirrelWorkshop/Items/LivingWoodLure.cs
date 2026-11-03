@@ -1,15 +1,16 @@
 ﻿using Fargowiltas.Content.Items.Misc;
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class LivingWoodLure : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoTexture.Content.Items.Accessories.LivingWoodLure.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.LivingWoodLure.KEY;
 
         public override void SetDefaults()
         {

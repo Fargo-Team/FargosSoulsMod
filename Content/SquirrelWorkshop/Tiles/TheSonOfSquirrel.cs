@@ -1,4 +1,5 @@
-﻿ 
+﻿using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -6,30 +7,30 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
-    public class SquirrelBlueprint : SoulsItem
+    public class TheSonOfSquirrel : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.SquirrelBlueprint.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TheSonOfSquirrel.KEY;
         public override void SetDefaults()
         {
-            Item.DefaultToPlaceableTile(ModContent.TileType<SquirrelBlueprintTile>());
+            Item.DefaultToPlaceableTile(ModContent.TileType<TheSonOfSquirrelTile>());
             Item.value = Item.sellPrice(0, 0, 10);
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 6)
-                .AddIngredient(ItemID.Silk, 12)
+                .AddIngredient(ModContent.ItemType<Planks>(), 4)
+                .AddIngredient(ItemID.Silk, 6)
                 .AddTile(TileID.Sawmill)
                 .Register();
         }
     }
 
-    public class SquirrelBlueprintTile : ModTile
+    public class TheSonOfSquirrelTile : ModTile
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.SquirrelBlueprintTile.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TheSonOfSquirrelTile.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -39,10 +40,10 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
             TileID.Sets.DisableSmartCursor[Type] = true;
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
-            TileObjectData.newTile.Width = 4;
-            TileObjectData.newTile.Height = 6;
+            TileObjectData.newTile.Width = 3;
+            TileObjectData.newTile.Height = 4;
             TileObjectData.newTile.Origin = new(1, 2);
-            TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16, 16, 16];
+            TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16];
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.StyleWrapLimit = 36;
             TileObjectData.addTile(Type);

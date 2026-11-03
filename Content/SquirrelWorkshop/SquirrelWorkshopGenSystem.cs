@@ -1,6 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Accessories;
-using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
+﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+using FargowiltasSouls.Content.SquirrelWorkshop.Items;
 using Microsoft.CodeAnalysis;
 using StructureHelper.API;
 using System;
@@ -16,7 +15,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace FargowiltasSouls.Core.Systems
+namespace FargowiltasSouls.Content.SquirrelWorkshop
 {
     public class SquirrelWorkshopGenSystem : ModSystem
     {

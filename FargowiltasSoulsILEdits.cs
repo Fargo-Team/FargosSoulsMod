@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Patreon.Duck;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using MonoMod.Cil;

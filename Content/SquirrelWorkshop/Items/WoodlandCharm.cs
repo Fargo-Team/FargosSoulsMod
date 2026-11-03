@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Common.Systems;
- 
 using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections;
@@ -13,12 +13,12 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace FargowiltasSouls.Content.Items.Accessories
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     [LegacyName("SquirrelCharm")]
     public class WoodlandCharm : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.WoodlandCharm.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.WoodlandCharm.KEY;
 
         public override void SetStaticDefaults()
         {

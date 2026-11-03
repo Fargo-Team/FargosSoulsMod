@@ -1,5 +1,4 @@
-﻿ 
-using Luminance.Core.Graphics;
+﻿using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -8,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
 {
     public class SquirrelMageStaffShot : ModProjectile
     {

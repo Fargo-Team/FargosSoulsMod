@@ -1,4 +1,4 @@
-﻿ 
+﻿using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -12,11 +12,11 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using static Terraria.GameContent.Drawing.TileDrawing;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
     public class Tent : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Tent.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.Tent.KEY;
 
         public override void SetDefaults()
         {
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
     }
     public class TentTile : ModTile
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.TentTile.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             SpriteBatch spriteBatch = Main.spriteBatch;
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
             spriteBatch.Draw(
-                FargoTexture.Content.Items.Placables.Furniture.TentTile.Asset.Value,
+                FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -87,19 +87,19 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (frame.X / 18 == 0)
             {
                 spriteBatch.Draw(
-                    FargoTexture.Content.Items.Placables.Furniture.TentTile.Asset.Value,
+                    FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     frame,
                     color, 0f, default, 1f, spriteEffects, 0f);
 
                 spriteBatch.Draw(
-                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
+                    FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     frame,
                     color, 0f, default, 1f, spriteEffects, 0f);
 
                 spriteBatch.Draw(
-                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
+                    FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Front.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     frame,
                     color, 0f, default, 1f, spriteEffects, 0f);
@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerLeft)
             {
                 spriteBatch.Draw(
-                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
+                    FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerCenter)
             {
                 spriteBatch.Draw(
-                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
+                    FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerRight)
             {
                 spriteBatch.Draw(
-                    FargoTexture.Content.Items.Placables.Furniture.TentTile_Wood.Asset.Value,
+                    FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Wood.Asset.Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerLeft)
             {
                 spriteBatch.Draw(
-                FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
+                FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Front.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76),
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerCenter)
             {
                 spriteBatch.Draw(
-                FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
+                FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Front.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76),
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
@@ -187,7 +187,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (PlayerRight)
             {
                 spriteBatch.Draw(
-                FargoTexture.Content.Items.Placables.Furniture.TentTile_Front.Asset.Value,
+                FargoTexture.Content.SquirrelWorkshop.Tiles.TentTile_Front.Asset.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76),
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);

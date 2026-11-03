@@ -1,4 +1,5 @@
-﻿ 
+﻿using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -6,11 +7,11 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
     public class MyPrecious : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.MyPrecious.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.MyPrecious.KEY;
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<MyPreciousTile>());
@@ -20,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 4)
+                .AddIngredient(ModContent.ItemType<Planks>(), 4)
                 .AddIngredient(ItemID.Silk, 6)
                 .AddIngredient(ItemID.GemTreeDiamondSeed)
                 .AddTile(TileID.Sawmill)
@@ -30,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 
     public class MyPreciousTile : ModTile
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.MyPreciousTile.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.MyPreciousTile.KEY;
 
         public override void SetStaticDefaults()
         {

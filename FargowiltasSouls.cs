@@ -62,6 +62,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -162,7 +163,6 @@ namespace FargowiltasSouls
         public override void Load()
         {
             Instance = this;
-            SmallModIcon = icon_small.Asset; //without this, the small icon remains unloaded due to a weird quirk with tmlbuild
             ModLoader.TryGetMod("Fargowiltas", out MutantMod);
             ModLoader.TryGetMod("FargoSeeds", out BOBW);
             ModLoader.TryGetMod("FargowiltasMusic", out MusicMod);

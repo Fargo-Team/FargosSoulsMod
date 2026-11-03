@@ -1,6 +1,7 @@
 ﻿using System;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,12 +9,12 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Misc
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class AcornHammer : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.AcornHammer.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.AcornHammer.KEY;
 
         public override void SetDefaults()
         {
@@ -43,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
-        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.AcornHammer.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.AcornHammer.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 1;

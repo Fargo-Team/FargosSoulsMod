@@ -1,10 +1,9 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -18,12 +17,12 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop
+namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 {
     public class Chipmunk : ModNPC
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop.Chipmunk.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.NPCs.Chipmunk.KEY;
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 8;

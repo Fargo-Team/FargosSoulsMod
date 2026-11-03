@@ -1,5 +1,4 @@
-﻿ 
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +7,7 @@ using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.WorldGeneration.SquirrelWorkshop;
+namespace FargowiltasSouls.Content.SquirrelWorkshop;
 
 public class SquirrelWorkshopBiome : ModBiome
 {

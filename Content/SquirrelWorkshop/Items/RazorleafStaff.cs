@@ -9,11 +9,11 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-namespace FargowiltasSouls.Content.Items.Weapons.Misc
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class RazorleafStaff : ModItem
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.RazorleafStaff.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.RazorleafStaff.KEY;
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     public class Razorleaf : ModProjectile
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.Razorleaf.KEY;
+        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.Razorleaf.KEY;
         public static int MaxTime => 50;
         public override void SetDefaults()
         {

@@ -51,7 +51,7 @@ public class SmokeParticle : BaseParticle
         }
 
         if (FadeToGray)
-            DrawColor = Color.Lerp(DrawColor, Color.White, 0.055f);
+            DrawColor = Color.Lerp(DrawColor, Color.White, 0.025f);
 
         if (LifetimeColors != null && LifetimeColors.Length > 0)
         {
@@ -66,7 +66,7 @@ public class SmokeParticle : BaseParticle
     public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
     {
         Vector2 drawPosition = Position + settings.AnchorPosition;
-        float opacity = Utils.GetLerpValue(0, 0.02f, LifetimeCompletionRatio, true) * Utils.GetLerpValue(1f, 0.4f, LifetimeCompletionRatio, true);
+        float opacity = Utils.GetLerpValue(0, 0.02f, LifetimeCompletionRatio, true) * Utils.GetLerpValue(1f, 0.4f, LifetimeCompletionRatio, true) * 0.75f;
         int horizontalFrame = (int)MathF.Round(MathHelper.Lerp(0f, 2f, LifetimeCompletionRatio));
         int width = 28;
         int height = 28;

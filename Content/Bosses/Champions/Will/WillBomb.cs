@@ -1,11 +1,12 @@
-using FargowiltasSouls.Assets.Particles;
+using System;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -131,8 +132,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 vel *= 4f;
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
                 offset /= 10;
-                Particle p = new SmokeParticle(Projectile.Center + offset, vel, Color.Gold, smokeDuration, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau), false);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center + offset, Velocity = vel, DrawColor = Color.Gold, Lifetime = smokeDuration, Scale = new(2f) };
+                SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.1f, rotationOffset: Main.rand.NextFloat(MathF.Tau));
             }
         }
 

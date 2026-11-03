@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Assets.Particles;
- 
+﻿using System;
+using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -119,8 +120,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             bool primed = Timer >= 36;
             Color color = Color.Lerp(Color.DarkGreen, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
-            int lifetime = Main.rand.Next(20, 50);
-            new SmokeParticle(Projectile.Center, Vector2.One.RotatedByRandom(MathHelper.Pi) + Projectile.velocity / 5, color, lifetime, Timer >= 36 ? 1.2f : 0.6f, 0.01f, Main.rand.NextFloat(MathF.Tau)).Spawn();
+            ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = Vector2.One.RotatedByRandom(MathHelper.Pi) + Projectile.velocity / 5, DrawColor = color, Lifetime = Main.rand.Next(20, 50), Scale = new(Timer >= 36 ? 1.2f : 0.6f) };
+            SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.02f, rotationOffset: Main.rand.NextFloat(MathF.Tau));
             SoundEngine.PlaySound(primed ? SoundID.Item45 : SoundID.Item118, Projectile.Center);
 
             for (int i = 0; i < 8; i++)

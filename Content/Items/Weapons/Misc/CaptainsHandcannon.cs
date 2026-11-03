@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas;
 using FargowiltasSouls.Assets.Particles;
- 
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -105,8 +106,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
                 for (int i = 0; i < 5; i++)
                 {
-                    SmokeParticle p = new(position, velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1) + player.velocity, new Color(10,10,10), 30, 0.5f, 0.01f, 0);
-                    p.Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = position, Velocity = velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1) + player.velocity, DrawColor = new(70, 70, 70), Lifetime = 30, Scale = new(1f) };
+                    SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.02f);
                 }
                 player.FargoSouls().CaptainCannonballCounter = 20;
                 if (Main.rand.NextBool())

@@ -1,14 +1,16 @@
-﻿using FargowiltasSouls.Assets.Particles;
+﻿using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -92,8 +94,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     Vector2 dir = new(Main.rand.NextFloat(-18, 22), Main.rand.NextFloat(-4, -22));
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
                     float offset = -MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f;
-                    Particle p = new SmokeParticle(player.Center, player.velocity * 0.7f + dir, color, Main.rand.Next(40, 80), Main.rand.NextFloat(0.4f, 0.8f), Main.rand.NextFloat(0.04f, 0.08f), offset, false);
-                    p.Spawn();
+                    ParticleSpawnSettings s = new() { SpawnPosition = player.Center, Velocity = player.velocity * 0.7f + dir, DrawColor = color, Lifetime = Main.rand.Next(40, 80), Scale = new(Main.rand.NextFloat(0.8f, 1.6f)) };
+                    SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: Main.rand.NextFloat(0.08f, 0.16f), rotationOffset: offset);
                 }
             }
         }

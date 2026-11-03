@@ -97,7 +97,7 @@ public abstract class BaseParticle : IPooledParticle, IParticle
         FrameY = 0;
         MaxHorizontalFrames = 1;
         MaxVerticalFrames = 1;
-        ShouldAdjustToLightingColor = false;
+        ShouldAdjustToLightingColor = true;
         ShouldDrawAdditively = false;
     }
 
@@ -118,7 +118,7 @@ public abstract class BaseParticle : IPooledParticle, IParticle
         Rotation = settings.Rotation ?? 0f;
         Opacity = settings.Opacity ?? 1f;
         ShouldDrawAdditively = settings.DrawAdditively ?? false;
-        ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
+        ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? true;
     }
 
     protected Color AdjustDrawColorToLightingColor(Color color)

@@ -1,11 +1,13 @@
+using System;
+using System.IO;
 using Fargowiltas.Content.Items.Weapons;
 using Fargowiltas.Content.NPCs.SquirrelNPC;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Pets;
@@ -19,10 +21,6 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.IO;
-using System.Linq;
-using System.Net.NetworkInformation;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -326,7 +324,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             bool onPlatforms = false;
             for (int i = (int)NPC.position.X; i <= NPC.position.X + NPC.width; i += 16)
             {
-                if (Framing.GetTileSafely(new Vector2(i, NPC.Bottom.Y + 2)).TileType == TileID.Platforms)
+                if (TileID.Sets.Platforms[Framing.GetTileSafely(new Vector2(i, NPC.Bottom.Y + 2)).TileType] || Framing.GetTileSafely(new Vector2(i, NPC.Bottom.Y + 2)).TileType == TileID.PlanterBox)
                 {
                     onPlatforms = true;
                     break;
@@ -988,16 +986,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             {
                 Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Gray), 50, 0.5f, 1f);
                 p.Spawn();
-                p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Black), 50, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
-                p.Spawn();
+                ParticleSpawnSettings s = new() { SpawnPosition = headsmokepos, Velocity = new(0, Main.rand.Next(-10, -5)), DrawColor = Color.Black, Lifetime = 50, Scale = new(1.6f) };
+                SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
             }
 
             if (Main.rand.NextBool(3) && arms == null && head != null)
             {
                 Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Gray * 3f), 50, 0.25f, 1f);
                 p.Spawn();
-                p = new SmokeParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Black), 25, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
-                p.Spawn();
+                ParticleSpawnSettings s = new() { SpawnPosition = armsmokepos, Velocity = new(0, Main.rand.Next(-3, 0)), DrawColor = Color.Black, Lifetime = 25, Scale = new(1.6f) };
+                SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
             }
         }
 

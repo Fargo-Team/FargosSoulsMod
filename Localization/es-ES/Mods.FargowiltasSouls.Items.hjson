@@ -4591,3 +4591,8 @@ SquirrelMageBanner: {
 		{$CycleStyle}
 		''' */
 }
+
+SquirrelPawcart: {
+	// DisplayName: Squirrel Pawcart
+	// Tooltip: ""
+}

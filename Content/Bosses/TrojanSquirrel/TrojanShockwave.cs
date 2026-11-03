@@ -1,8 +1,9 @@
-using FargowiltasSouls.Assets.Particles;
+using System;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -35,7 +36,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             for (int i = 0; i < 22; i++)
             {
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                new SmokeParticle(Main.rand.NextVector2FromRectangle(area), vel, Color.Black, 40, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true).Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(area), Velocity = vel, DrawColor = Color.Black, Lifetime = 40, Scale = new(1.6f) };
+                SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
             }
 
             if (Projectile.ai[0] == 0)

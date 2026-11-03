@@ -1,12 +1,11 @@
-using FargowiltasSouls.Assets.Particles;
- 
+using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -65,9 +64,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (Main.rand.NextBool(6))
             {
                 float rot = Main.rand.NextFloat(MathF.Tau);
-                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.Gray, 50, 0.3f, 0.05f, rot);
-                p.Position -= new Vector2(-28, -28).RotatedBy(p.Rotation + rot);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = -Projectile.velocity, DrawColor = Color.Gray, Lifetime = 50, Scale = new(0.6f) } ;
+                SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.1f, rotationOffset: rot);
             }
         }
 

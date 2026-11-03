@@ -1,9 +1,9 @@
-﻿using FargowiltasSouls.Assets.Particles;
- 
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -66,8 +66,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (Main.rand.NextBool(2))
             {
-                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.Gray, 72, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau));
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Projectile.velocity, DrawColor = Color.Gray, Lifetime = 72, Scale = new(2f) };
+                SmokeParticleEmitter.SpawnSmoke(p, true, scaleChangeRate: 0.1f, rotationOffset: Main.rand.NextFloat(MathF.Tau));
             }
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)

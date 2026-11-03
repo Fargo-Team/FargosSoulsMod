@@ -1,20 +1,23 @@
-﻿using FargowiltasSouls.Assets.Particles;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FargowiltasSouls.Assets.Particles;
+ 
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
@@ -70,8 +73,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
                 for (int i = 0; i < 15; i++)
                 {
-                    SmokeParticle p = new(Projectile.Center, new Microsoft.Xna.Framework.Vector2(0, 5).RotatedByRandom(MathHelper.ToRadians(360)) * Main.rand.NextFloat(0.5f, 1), new Color(10, 10, 10), 30, 0.5f, 0.01f, 0);
-                    p.Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = new Vector2(0, 5).RotatedByRandom(MathHelper.ToRadians(360)) * Main.rand.NextFloat(0.5f, 1), DrawColor = new(70, 70, 70), Lifetime = 30, Scale = new(1f) };
+                    SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.02f);
                 }
             }
         }
@@ -103,10 +106,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 Projectile.position += oldVelocity * 0.5f;
                 Projectile.penetrate = -1;
                 if (Projectile.oldVelocity.X < 0) Projectile.velocity.X = -0.01f; //for knockback
-                for (int i = 0; i< 5; i++)
+                for (int i = 0; i < 5; i++)
                 {
-                    SmokeParticle p = new(Projectile.Center, -oldVelocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f,1), Color.Black, 30, 0.5f, 0.1f, 0);
-                    p.Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = -oldVelocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1), DrawColor = new(50, 50, 50), Lifetime = 30, Scale = new(1f) };
+                    SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.2f);
                 }
                 return false;
             }

@@ -1,9 +1,13 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Fargowiltas;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -22,7 +26,6 @@ using FargowiltasSouls.Content.Items.Armor.Eridanus;
 using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
-using FargowiltasSouls.Content.Items.Dyes;
 using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Patreon;
@@ -37,9 +40,6 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -1106,17 +1106,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (TwinsInstall)
             {
-                if (Main.rand.NextBool(1) && drawInfo.shadow == 0f && !Main.gamePaused)
+                if (drawInfo.shadow == 0f && !Main.gamePaused)
                 {
-                    bool windleft = Main.windSpeedCurrent < 0;
-                    Vector2 spawnpos = Player.Top + new Vector2(windleft ? -10 : 10, 0);
+                    Vector2 spawnpos = Player.MountedCenter - Vector2.UnitY * 10f;
                     Vector2 dir = new(Main.rand.NextFloat(0, 2), Main.rand.NextFloat(-18, -22));
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat());
-                    float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
-                    Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
-                    if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
-                        p.Velocity.X += Main.windSpeedCurrent * 5;
-                    p.Spawn();
+                    ParticleSpawnSettings s = new() { SpawnPosition = spawnpos, Velocity = Player.velocity * 0.7f + dir, DrawColor = color, Lifetime = 50, Scale = new(Main.rand.NextFloat(0.8f, 1.6f)) };
+                    SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
                 }
             }
         }

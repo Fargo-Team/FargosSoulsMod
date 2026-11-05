@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             if (Timer > 10)
                 Projectile.tileCollide = true;
-            if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height) && Projectile.velocity.Y > 0)
             {
                 Timer++;
                 if (Timer == 1)

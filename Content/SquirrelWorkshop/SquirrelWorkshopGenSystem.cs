@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 return;
             progress.Message = Language.GetTextValue("Mods.FargowiltasSouls.UI.SquirrelWorkshopGen");
 
-            string path = "Content/WorldGeneration/SquirrelWorkshop/";
+            string path = "Content/SquirrelWorkshop/";
             Mod mod = FargowiltasSouls.Instance;
 
             int attempts = 150000;
@@ -219,7 +219,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         }
         public static bool GenerateWorkshop(int i, int j, bool lenient = false)
         {
-            string path = "Content/WorldGeneration/SquirrelWorkshop/";
+            string path = "Content/SquirrelWorkshop/";
             Mod mod = FargowiltasSouls.Instance;
 
             string pathEntrance = path + "Entrance1";
@@ -334,7 +334,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
             // GET DIRECTION DICT
 
-            string roomsDirectory = "Content/WorldGeneration/SquirrelWorkshop/Rooms";
+            string roomsDirectory = "Content/SquirrelWorkshop/Rooms";
             string[] tempRoomPaths = FargowiltasSouls.Instance.GetFileNames().Where(x => x.StartsWith(roomsDirectory + "/") && x.EndsWith(".shstruct")).ToArray();
             for (int z = 0; z < tempRoomPaths.Length; z++)
             {

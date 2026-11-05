@@ -4607,3 +4607,8 @@ TailWhip: {
 		This bonus quickly fades while not striking
 		''' */
 }
+
+TrojanSquirrelUnfinished: {
+	// DisplayName: Trojan Squirrel Unfinished
+	// Tooltip: "'hi blast'"
+}

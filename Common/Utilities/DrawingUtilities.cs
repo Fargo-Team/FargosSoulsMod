@@ -204,8 +204,8 @@ namespace FargowiltasSouls
         /// </summary>
         public static void RenderTrail(Vector2[] positions, Func<float, float> widthFunction, Func<float, Color>  colorFunction, Vector2 offset, Effect shader, int smoothingSegments, BlendState? blendState = null)
         {
-            //Rent a render target lease from Daybreak; make the width and height half screen size. "using" here manages disposal automatically
-            using var lease = ScreenspaceTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, (w, h) => (w / 2, h / 2));
+            //Rent a render target lease
+            using var lease = RenderTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, Main.graphics.GraphicsDevice.PresentationParameters.BackBufferWidth / 2, Main.graphics.GraphicsDevice.PresentationParameters.BackBufferHeight / 2);
 
             //save the spritebatch settings in a variable to restore at the end of the draw
             Main.spriteBatch.End(out var ss);

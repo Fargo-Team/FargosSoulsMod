@@ -21,7 +21,9 @@ StatSheet: {
 Biomes.SquirrelWorkshop: Squirrel Workshop
 Standard: Standard Mode
 Eternity: Eternity Mode
+EternityShort: Eternity
 Masochist: Masochist Mode
+MasochistShort: Masochist
 EternityEnabled: Eternity Mode is enabled
 MasochistEnabled: Masochist Mode is enabled
 EternityDisabled: Eternity Mode is disabled

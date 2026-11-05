@@ -21,7 +21,9 @@ StatSheet: {
 // Biomes.SquirrelWorkshop: Squirrel Workshop
 Standard: 标准模式
 Eternity: 永恒模式
+// EternityShort: Eternity
 Masochist: 受虐模式
+// MasochistShort: Masochist
 EternityEnabled: 永恒模式已开启
 MasochistEnabled: 受虐模式已开启
 EternityDisabled: 永恒模式已关闭

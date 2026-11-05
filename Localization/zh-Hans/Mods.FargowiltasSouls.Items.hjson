@@ -4714,3 +4714,14 @@ SquirrelPawcart: {
 	// DisplayName: Squirrel Pawcart
 	// Tooltip: ""
 }
+
+TailWhip: {
+	// DisplayName: Tail Whip
+	/* Tooltip:
+		'''
+		1 summon tag damage
+		{$CommonItemTooltip.Whips}
+		Summon tag damage increases with each subsequent strike, up to 7
+		This bonus quickly fades while not striking
+		''' */
+}

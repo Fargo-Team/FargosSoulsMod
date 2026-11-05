@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void OnKill(int timeLeft)
         {
             bool primed = Timer >= 36;
-            Color color = Color.Lerp(Color.DarkGreen, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
+            Color color = Color.Lerp(Color.Lime, new(70, 70, 70), Main.rand.NextFloat(0.3f, 0.7f));
             ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = Vector2.One.RotatedByRandom(MathHelper.Pi) + Projectile.velocity / 5, DrawColor = color, Lifetime = Main.rand.Next(20, 50), Scale = new(Timer >= 36 ? 1.2f : 0.6f) };
             SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.02f, rotationOffset: Main.rand.NextFloat(MathF.Tau));
             SoundEngine.PlaySound(primed ? SoundID.Item45 : SoundID.Item118, Projectile.Center);

@@ -801,3 +801,8 @@ TrueEyeBuff: {
 	// DisplayName: Eternal Eye
 	// Description: The Eternal Eye will protect you
 }
+
+TailWhipDebuff: {
+	// DisplayName: Tail Whip Debuff
+	// Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
+}

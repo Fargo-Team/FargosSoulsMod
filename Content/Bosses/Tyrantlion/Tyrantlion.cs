@@ -1155,7 +1155,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
 
             HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
-            spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
+            spriteBatch.Draw(TyrantlionHead.Value, drawPos + new Vector2(1 * NPC.direction, 0), HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
 
 
             // ARMS POST DRAW

@@ -1,9 +1,15 @@
-using Fargowiltas.Content.Items.Misc;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -30,11 +36,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -44,7 +45,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -583,13 +583,18 @@ namespace FargowiltasSouls.Core.Globals
 
             if (Smite)
             {
-                if (!Main.rand.NextBool(4))
+                if (Main.rand.NextBool(8))
                 {
-                    Color color = Main.DiscoColor;
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.GemDiamond, 0.0f, 0.0f, 100, color, 2.5f);
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].noGravity = true;
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox) + npc.velocity;
+                    Color c = Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
+
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
+                    SparkParticleEmitter.SpawnSparkWthBloom(p, bloomScale: new(0.375f, 0.75f));
                 }
+                Lighting.AddLight(npc.Center, TorchID.Ichor);
+                drawColor.B = (byte)(drawColor.B * 0.66f);
+                drawColor.G = (byte)(drawColor.G * 0.9f);
+
             }
 
             if (Anticoagulation)

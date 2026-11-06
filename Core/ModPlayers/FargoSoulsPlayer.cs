@@ -908,14 +908,16 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Smite)
             {
-                if (drawInfo.shadow == 0f)
+                if (Player.miscCounter % 8 == 0 && drawInfo.shadow == 0f)
                 {
-                    Color color = Main.DiscoColor;
-                    int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.GemDiamond, 0.0f, 0.0f, 100, color, 1f);
-                    Main.dust[index2].velocity *= 2f;
-                    Main.dust[index2].noGravity = true;
-                    drawInfo.DustCache.Add(index2);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
+                    Color c = Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
+
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
+                    SparkParticleEmitter.SpawnSparkWthBloom(p, bloomScale: new(0.375f, 0.75f));
                 }
+                fullBright = true;
+                Lighting.AddLight(Player.Center, TorchID.Ichor);
             }
 
             if (Anticoagulation || BloodDrinker)

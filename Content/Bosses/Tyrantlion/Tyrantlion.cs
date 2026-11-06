@@ -1091,7 +1091,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 if (!n.IsABestiaryIconDummy && n.ModNPC is Tyrantlion t)
                 {
-                    Main.spriteBatch.Begin();
+                    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
                     t.DrawFunc(Main.spriteBatch, Main.screenPosition);
                     Main.spriteBatch.End();
                 }

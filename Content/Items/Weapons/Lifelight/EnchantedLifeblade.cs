@@ -1,14 +1,16 @@
+using System;
+using System.Collections.Generic;
 using Daybreak.Common.Rendering;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Primitives;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -109,12 +111,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             if (hit.Damage > 2)
             {
                 SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.LifebladeHit.Asset.WithPitchVariance(0.6f).WithVolumeScale(0.45f), Projectile.Center);
-                for (int j = -1; j <= 1; j += 2)
+                for (int i = 0; i <= 8; i++)
                 {
-                    for (int i = 0; i <= 4; i++)
-                    {
-                        new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(8, 8), Color.DeepPink, 0.25f, 45, true).Spawn();
-                    }
+                    ParticleSpawnSettings p = new() { SpawnPosition = target.Center, Velocity = Projectile.velocity / 2 + Main.rand.NextVector2Circular(8, 8), DrawColor = Color.DeepPink, Lifetime = 45, Scale = new Vector2(0.33f, 1f) * 0.5f };
+                    SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
+                    SparkParticleEmitter.SpawnGravitySpark(p with { DrawColor = Color.White * 0.5f}, 0.33f);
                 }
             }
 
@@ -360,7 +361,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
                 using (Target.Scope(clearColor: Color.Transparent))
                 {
-                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, null, Main.Rasterizer, eff.Shader);
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, null, Main.Rasterizer, eff.Shader, Main.GameViewMatrix.ZoomMatrix);
                     var world = Matrix.Identity;
                     var view = Matrix.Identity;
                     var projection = Matrix.CreateOrthographicOffCenter(

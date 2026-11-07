@@ -1,6 +1,11 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -14,9 +19,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -219,8 +221,8 @@ namespace FargowiltasSouls.Core.Globals
                     Vector2 pos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
                     Vector2 vel = Main.rand.NextVector2CircularEdge(5, 5) * Main.rand.NextFloat(0.8f, 1.2f);
                     float scale = Main.rand.NextFloat(0.4f, 0.8f);
-                    Particle p = new RectangleParticle(pos, vel, Color.DarkCyan, scale / 4, Main.rand.Next(20, 30), Main.rand.NextBool());
-                    p.Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = vel, DrawColor = Color.DarkCyan, Lifetime = Main.rand.Next(20, 30), Scale = new(scale) };
+                    SparkParticleEmitter.SpawnGravitySpark(p, Main.rand.NextBool() ? 0 : 0.33f);
                 }
                 if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item27 with { Pitch = 0.8f, MaxInstances = 1 }, npc.Center);
             }

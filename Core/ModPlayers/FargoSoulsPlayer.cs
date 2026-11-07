@@ -1139,7 +1139,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
                     Vector2 dir = Main.rand.NextVector2Circular(20, 15);
-                    new RectangleParticle(Player.Center + dir, Player.velocity * 0.7f + dir, Color.Teal, Main.rand.NextFloat(0.1f, 0.25f), 50, true).Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = Player.Center + dir, Velocity = Player.velocity * 0.7f + dir, DrawColor = Color.Teal, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.4f, 1f) };
+                    SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                 }
             }
 
@@ -1158,7 +1159,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void MeleeEffects(Item item, Rectangle hitbox)
         {
-            if (!item.noMelee && !item.noUseGraphic)
+            if (!item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing)
             {
                 FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Vector2.UnitX * Player.direction);
             }

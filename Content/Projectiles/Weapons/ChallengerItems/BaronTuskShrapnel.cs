@@ -1,11 +1,10 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
+﻿using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -76,7 +75,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronHit with { Volume = 0.6f, PitchVariance = 0.4f }, Projectile.Center);
                     for (int i = 0; i <= 4; i++)
                     {
-                        new RectangleParticle(target.Center, -Projectile.oldVelocity + Main.rand.NextVector2Circular(10, 10), Color.DarkRed, 0.25f, 45, true, false).Spawn();
+                        ParticleSpawnSettings p = new() { SpawnPosition = target.Center, Velocity = -Projectile.oldVelocity + Main.rand.NextVector2Circular(10, 10), DrawColor = Color.DarkRed, Lifetime = 45, Scale = new Vector2(0.33f, 1f), AdjustToLightColor = true };
+                        SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                     }
                 }
             }

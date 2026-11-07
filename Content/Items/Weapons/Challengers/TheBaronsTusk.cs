@@ -1,13 +1,13 @@
-﻿using Fargowiltas.Common.Systems.Collections;
- 
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -100,7 +100,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                         proj.ai[1] = 2;
                         for (int i = 0; i <= 4; i++)
                         {
-                            new RectangleParticle(target.Center, proj.rotation.ToRotationVector2() * 15 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, 0.25f, 45, true, false).Spawn();
+                            ParticleSpawnSettings p = new() { SpawnPosition = target.Center, Velocity = proj.rotation.ToRotationVector2() * 15 + Main.rand.NextVector2Circular(5, 5), DrawColor = Color.DarkRed, Lifetime = 45, Scale = new Vector2(0.33f, 1f), AdjustToLightColor = true};
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                         }
                         proj.netUpdate = true;
                     }

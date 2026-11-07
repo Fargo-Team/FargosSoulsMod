@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
@@ -6,9 +11,6 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -104,10 +106,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     {
                         for (int i = 0; i <= 4; i++)
                         {
-                            Vector2 vel = Main.rand.NextFloat(8f, 16f) * j * Vector2.UnitX.RotatedBy(MathHelper.PiOver4 / 2 * i * -j).RotatedByRandom(MathHelper.PiOver4);
-                            Particle c = new RectangleParticle(npc.Bottom, vel, Color.DarkRed, 0.25f, 40, true);
-                            c.Spawn();
-                            c.Velocity.Y -= 5;
+                            Vector2 vel = Main.rand.NextFloat(8f, 16f) * j * Vector2.UnitX.RotatedBy(MathHelper.PiOver4 / 2 * i * -j).RotatedByRandom(MathHelper.PiOver4) - Vector2.UnitY * 5;
+                            ParticleSpawnSettings p = new() { SpawnPosition = npc.Bottom, Velocity = vel, DrawColor = Color.DarkRed, Lifetime = 40, Scale = new Vector2(0.33f, 1f)};
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                         }
                     }
                     if (FargoSoulsUtil.HostCheck && npc.HasValidTarget)
@@ -150,8 +151,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         for (int i = 0; i < 5; i++)
                         {
                             Vector2 vel = Main.rand.NextFloat(8f, 16f) * -npc.direction * Vector2.UnitX.RotatedBy(MathHelper.PiOver4 * npc.direction).RotatedByRandom(MathHelper.PiOver4);
-                            Particle c = new RectangleParticle(npc.direction == 1 ? npc.BottomLeft : npc.BottomRight, vel, Color.DarkRed, 0.25f, 40, true);
-                            c.Spawn();
+                            ParticleSpawnSettings p = new() { SpawnPosition = npc.direction == 1 ? npc.BottomLeft : npc.BottomRight, Velocity = vel, DrawColor = Color.DarkRed, Lifetime = 40, Scale = new Vector2(0.33f, 1f) };
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                         }
                     }
                 }
@@ -172,8 +173,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         {
                             int dir = Math.Sign(npc.velocity.X);
                             Vector2 evel = 3f * npc.velocity.X * Vector2.UnitX.RotatedBy(-MathHelper.PiOver4 * dir).RotatedByRandom(MathHelper.PiOver4);
-                            Particle e = new RectangleParticle(dir == 1 ? npc.BottomRight : npc.BottomLeft, evel, Color.DarkRed, 0.25f, 40, true);
-                            e.Spawn();
+                            ParticleSpawnSettings p = new() { SpawnPosition = dir == 1 ? npc.BottomRight : npc.BottomLeft, Velocity = evel, DrawColor = Color.DarkRed, Lifetime = 40, Scale = new Vector2(0.33f, 1f) };
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                         }
                     }
                     if (npc.direction != npc.oldDirection) Jumps++;

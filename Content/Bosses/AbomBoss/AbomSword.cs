@@ -1,6 +1,8 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -8,7 +10,6 @@ using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -271,8 +272,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
                             vel *= Main.rand.NextFloat(6, 12f);
                             vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
-                            Particle p = new RectangleParticle(spawnPos, vel, Color.OrangeRed, Main.rand.NextFloat(0.2f, 0.4f), Main.rand.Next(20, 40), true, true, Color.Yellow);
-                            p.Spawn();
+                            ParticleSpawnSettings p = new() { SpawnPosition = spawnPos, Velocity = vel, DrawColor = Color.OrangeRed, Lifetime = Main.rand.Next(20, 40), Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.8f, 1.6f) };
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
+                            SparkParticleEmitter.SpawnGravitySpark(p with { DrawColor = Color.Yellow * 0.5f }, 0.33f);
                         }
                     }
                     float smoke = 20 * swordLerp;

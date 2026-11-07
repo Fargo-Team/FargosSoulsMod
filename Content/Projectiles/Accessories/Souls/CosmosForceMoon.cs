@@ -16,9 +16,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class CosmosForceMoon : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosMoon";
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CosmoForceMoon.KEY;
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -61,9 +62,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public override void AI()
         {
             Projectile.Opacity = MathHelper.Lerp(Projectile.Opacity, 1f, 0.1f);
-            Projectile.scale = MathHelper.Lerp(Projectile.scale, 0.2f, 0.1f);
+            Projectile.scale = MathHelper.Lerp(Projectile.scale, 1f, 0.1f);
             Projectile.width = 150;
             Projectile.height = 150;
+            Projectile.frame = (int)FragmentType;
 
             if (Projectile.localAI[0] == 0)
             {
@@ -71,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                 SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
 
-                Projectile.rotation = Main.rand.NextFloat(MathF.Tau);
+                //Projectile.rotation = Main.rand.NextFloat(MathF.Tau);
             }
             if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
             {
@@ -121,16 +123,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
             else
             {
+                Projectile.rotation += 0.3f;
                 Projectile.extraUpdates = 1;
                 Projectile.Opacity = 1;
-                Projectile.scale = 0.2f;
+                Projectile.scale = 1f;
                 Projectile.tileCollide = true;
                 Projectile.velocity *= 1.06f;
                 Projectile.velocity = Projectile.velocity.ClampLength(0, 20f);
             }
-
-
-            Projectile.rotation += 0.04f;
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

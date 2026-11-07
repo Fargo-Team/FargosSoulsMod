@@ -264,6 +264,11 @@ namespace FargowiltasSouls.Content.NPCs
             }
         }
 
+        public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height);
+        }
+
         int frame;
         public override void FindFrame(int frameHeight)
         {
@@ -274,12 +279,10 @@ namespace FargowiltasSouls.Content.NPCs
         {
             Texture2D texture = TextureAssets.Npc[Type].Value;
             Vector2 position = NPC.Center - screenPos + new Vector2(0, NPC.gfxOffY);
-            Rectangle rect = NPC.frame;
+            Rectangle rect = new(NPC.direction == 1 ? 72 : 0, NPC.frame.Y, 72, NPC.frame.Height);
             Vector2 origin = rect.Size() / 2f;
 
-            SpriteEffects sprite = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-            spriteBatch.Draw(texture, position, rect, drawColor, NPC.rotation, origin, NPC.scale, sprite, 0);
+            spriteBatch.Draw(texture, position, rect, drawColor, NPC.rotation, origin, NPC.scale, SpriteEffects.None, 0);
             return false;
         }
     }

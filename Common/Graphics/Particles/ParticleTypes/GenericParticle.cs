@@ -14,6 +14,7 @@ public class GenericParticle : BaseParticle
     public Vector2? ScaleIncrement;
     public float? OpacityIncrement;
     public float? RotationIncrement;
+    public float? VelocityRotationIncrement;
 
     public Vector2? VelocityMultiplier;
     public Vector2? ScaleMultiplier;
@@ -40,6 +41,7 @@ public class GenericParticle : BaseParticle
         ScaleIncrement = null;
         OpacityIncrement = null;
         RotationIncrement = null;
+        VelocityRotationIncrement = null;
 
         VelocityMultiplier = null;
         ScaleMultiplier = null;
@@ -68,6 +70,8 @@ public class GenericParticle : BaseParticle
             Opacity += OpacityIncrement.Value;
         if (RotationIncrement.HasValue)
             Rotation += RotationIncrement.Value + rotationOffset;
+        if (VelocityRotationIncrement.HasValue)
+            Velocity = Velocity.RotatedBy(VelocityRotationIncrement.Value);
 
         // Multipliers.
         if (VelocityMultiplier.HasValue)

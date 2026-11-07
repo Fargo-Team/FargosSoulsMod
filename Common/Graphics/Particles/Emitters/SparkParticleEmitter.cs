@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles.Emitters;
 
 public static class SparkParticleEmitter
 {
-    private static Asset<Texture2D> SparkParticleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.SparkParticle.Asset;
+    public static Asset<Texture2D> SparkParticleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.SparkParticle.Asset;
 
     public static void SpawnSpark(ParticleSpawnSettings settings, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
     {

@@ -1,18 +1,17 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Reflection;
 using Daybreak.Common.Rendering;
 using FargowiltasSouls.Common.Graphics.Primitives;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using static Terraria.NPC.NPCNameFakeLanguageCategoryPassthrough;
 
 namespace FargowiltasSouls
 {
@@ -267,5 +266,7 @@ namespace FargowiltasSouls
         }
 
         public static float MonitorResScale(Texture2D texture) => MonitorResOffset(texture).X;
+
+        public static bool EModeRespritesActive => WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
     }
 }

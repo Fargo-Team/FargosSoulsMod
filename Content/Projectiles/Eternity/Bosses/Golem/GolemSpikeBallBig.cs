@@ -44,43 +44,28 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-
-            MakeDust();
+            for (int i = 0; i < 20; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Stone, Scale: Projectile.scale);
+                if (!Main.rand.NextBool(3))
+                    d.scale *= 0.7f;
+                else d.noGravity = true;
+            }
         }
 
         private void MakeDust()
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
 
-            for (int i = 0; i < 15; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
             for (int i = 0; i < 10; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, recolor ? 180 : DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                    Projectile.height, recolor ? DustID.DungeonSpirit : DustID.Torch, 0f, 0f, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, recolor ? 180 : DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                    Projectile.height, recolor ? DustID.DungeonSpirit : DustID.Torch, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 3f;
-            }
-
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 4; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
-                    default,
-                    Main.rand.Next(61, 64));
-
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
             }
         }
 

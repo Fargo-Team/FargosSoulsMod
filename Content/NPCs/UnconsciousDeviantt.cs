@@ -147,7 +147,6 @@ namespace FargowiltasSouls.Content.NPCs
                         NPC.ai[1] = MathHelper.Clamp(NPC.ai[1] + 0.008f, 0, 1);
                         NPC.velocity.X += 0.15f * NPC.direction;
                         NPC.position.Y += 32 * NPC.ai[1];
-                        Main.NewText(NPC.velocity.Y);
                         //NPC.rotation = 15 * NPC.direction;
                         NPC.netUpdate = true;
 

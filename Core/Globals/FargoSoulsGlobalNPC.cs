@@ -732,7 +732,6 @@ namespace FargowiltasSouls.Core.Globals
                 npc.lifeRegen -= 120 + NaturePoisonDamage;
                 if (damage < 30 + (int)Math.Round(NaturePoisonDamage / 3f))
                     damage = 30 + (int)Math.Round(NaturePoisonDamage / 3f);
-                Main.NewText(npc.lifeRegen / 2f);
             }
 
             //50 dps

@@ -131,7 +131,7 @@ ChlorophyteEnchant: {
 		Toque duas vezes em uma direção
 		'A essência da selva se cristaliza ao seu redor'
 		'''
-	// WizardEffect: Increased dash speed and energy damage
+	// WizardEffect: Increased poison damage and jungle dash speed
 }
 
 CobaltEnchant: {
@@ -319,7 +319,7 @@ JungleEnchant: {
 		Toque duas vezes em uma direção
 		'A ira da selva que reside por dentro'
 		'''
-	// WizardEffect: Increased poison damage, range, and weak dash speed
+	// WizardEffect: Increased poison damage, range, and jungle dash speed
 }
 
 LeadEnchant: {

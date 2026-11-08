@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Distance(player.Center) < range))
                 {
                     SoundEngine.PlaySound(SoundID.Grass, target.Center);
-                    SoundEngine.PlaySound(SoundID.Item4 with { Pitch = -0.3f, MaxInstances = 1 }, target.Center);
+                    SoundEngine.PlaySound(SoundID.Item43 with { Pitch = 0.5f, MaxInstances = 1 }, target.Center);
                     target.AddBuff(ModContent.BuffType<NaturePoison>(), 600);
 
                     int wizdmg = player.ForceEffect<JungleDashEffect>() ? 24 : 0;
@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Distance(player.Center) < range))
                 {
                     SoundEngine.PlaySound(SoundID.Grass, target.Center);
-                    SoundEngine.PlaySound(SoundID.Item4 with { Pitch = -0.3f, MaxInstances = 1 }, target.Center);
+                    SoundEngine.PlaySound(SoundID.Item43 with { Pitch = 0.5f, MaxInstances = 1 }, target.Center);
                     target.AddBuff(ModContent.BuffType<ChlorophyteSpored>(), 600);
 
                     int wizdmg = player.ForceEffect<JungleDashEffect>() ? 120 : 0;

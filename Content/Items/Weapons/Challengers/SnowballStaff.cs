@@ -21,12 +21,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
         public override void SetDefaults()
         {
-            Item.damage = 14;
+            Item.damage = 12;
             Item.DamageType = DamageClass.Magic;
             Item.width = 40;
             Item.height = 40;
-            Item.useTime = 29;
-            Item.useAnimation = 29;
+            Item.useTime = 36;
+            Item.useAnimation = 36;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 1f;
             Item.value = Item.sellPrice(0, 0, 50);
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.shootSpeed = 9;
             Item.UseSound = SoundID.Item43;
             Item.noMelee = true;
-            Item.mana = 7;
+            Item.mana = 9;
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

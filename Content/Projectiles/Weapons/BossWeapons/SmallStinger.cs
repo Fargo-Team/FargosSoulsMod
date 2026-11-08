@@ -1,11 +1,13 @@
 ﻿ 
+using System;
+using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -123,10 +125,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 15; i++)
+            for (int i = 0; i < 10; i++)
             {
-                Particle p = new RectangleParticle(Projectile.Center, Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), Color.Yellow, Main.rand.NextFloat(0.1f, 0.25f), 50, true);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), DrawColor = Color.Yellow, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.3f, 0.75f) };
+                SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
             }
             SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
         }

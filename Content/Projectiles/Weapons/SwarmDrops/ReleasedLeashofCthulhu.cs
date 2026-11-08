@@ -1,9 +1,11 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -121,7 +123,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         for (int i = 0; i <= 4; i++)
                         {
-                            new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 10 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.4f, 45, true).Spawn();
+                            ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Projectile.velocity / 10 + Main.rand.NextVector2Circular(25, 25), DrawColor = Color.DarkRed, Lifetime = 45, Scale = new Vector2(0.33f, 1f) * 1.6f };
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                         }
                     }
                     Projectile.Kill();
@@ -137,7 +140,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 {
                     for (int i = 0; i <= 4; i++)
                     {
-                        new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.4f, 45, true).Spawn();
+                        ParticleSpawnSettings p = new() { SpawnPosition = target.Center, Velocity = Projectile.velocity / 2 + Main.rand.NextVector2Circular(25, 25), DrawColor = Color.DarkRed, Lifetime = 45, Scale = new Vector2(0.33f, 1f) * 1.6f };
+                        SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                     }
                 }
             }

@@ -1,12 +1,12 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.BossBars;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
-using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;

@@ -1,4 +1,4 @@
-﻿ 
+﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;

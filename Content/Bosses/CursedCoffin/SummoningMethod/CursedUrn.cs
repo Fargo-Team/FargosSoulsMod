@@ -1,11 +1,11 @@
-using Fargowiltas.Content.Items.Summons.Abom;
- 
+﻿using Fargowiltas.Content.Items.Summons.Abom;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Armor;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -14,11 +14,49 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture
+namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 {
+    public class CursedUrn : SoulsItem
+    {
+        public override bool IsLoadingEnabled(Mod mod) => true;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.SummoningMethod.CursedUrn.KEY;
+        public override void SetStaticDefaults()
+        {
+            Item.ResearchUnlockCount = 5;
+        }
+        public override void SetDefaults()
+        {
+            Item.width = 20;
+            Item.height = 20;
+            Item.rare = ItemRarityID.Blue;
+            Item.maxStack = Item.CommonMaxStack;
+            Item.useTurn = true;
+            Item.autoReuse = true;
+            Item.useAnimation = 15;
+            Item.useTime = 15;
+            Item.useStyle = ItemUseStyleID.Swing;
+            Item.consumable = true;
+            Item.value = Item.sellPrice(0, 0, 50);
+
+            Item.createTile = ModContent.TileType<CursedUrnTile>();
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+            .AddIngredient(ItemID.ClayBlock, 100)
+            .AddIngredient(ItemID.FossilOre, 25)
+            .AddIngredient(ItemID.Topaz, 10)
+            .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 10)
+            .AddTile(TileID.DemonAltar)
+            //.DisableDecraft()
+            .Register();
+        }
+    }
+
     public class CursedUrnTile : ModTile
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.CursedUrnTile.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.SummoningMethod.CursedUrnTile.KEY;
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
@@ -62,7 +100,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         }
         public override bool RightClick(int i, int j)
         {
-
             return SpawnSoul(i, j);
         }
         public bool SpawnSoul(int i, int j)
@@ -95,7 +132,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             }
             if (animate)
             {
-                int frameSpeed = 8;
+                int frameSpeed = 12;
                 int frames = 4;
                 animationTimer++;
                 animationTimer %= (frames * frameSpeed);
@@ -107,10 +144,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             {
                 frameYOffset = 0;
             }
-        }
-        public override void AnimateTile(ref int frame, ref int frameCounter)
-        {
-
         }
         public override bool IsTileSpelunkable(int i, int j) => true;
         public override bool CanExplode(int i, int j) => false;

@@ -4,6 +4,7 @@ using System.Linq;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.BossBags;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,11 +15,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Coffin
+namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
 {
     public class GildedSceptre : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.GildedSceptre.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.GildedSceptre.KEY;
         private int delay = 0;
         private bool lastLMouse = false;
         public override void SetStaticDefaults()
@@ -165,7 +166,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class GildedSceptreProj : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.GildedSceptreProj.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.GildedSceptreProj.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;

@@ -1,5 +1,4 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -17,7 +16,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.CursedCoffin
+namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 {
     //[AutoloadBossHead]
     public class VagrantSoul : ModNPC

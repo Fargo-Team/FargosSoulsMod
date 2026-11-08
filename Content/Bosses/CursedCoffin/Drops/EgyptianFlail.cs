@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
@@ -13,11 +13,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Coffin
+namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
 {
     public class EgyptianFlail : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.EgyptianFlail.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.EgyptianFlail.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class EgyptianFlailProjectile : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.EgyptianFlailProjectile.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.EgyptianFlailProjectile.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.IsAWhip[Type] = true;
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                     WhipExplosion(target);
                     modPlayer.EgyptianFlailCD = EgyptianFlail.maxCooldown;
                     if (player.whoAmI == Main.myPlayer)
-                        CooldownBarManager.Activate("NekhakhaCooldown", FargoTexture.Content.Items.Weapons.Coffin.EgyptianFlail.Asset.Value, Color.DarkMagenta,
+                        CooldownBarManager.Activate("NekhakhaCooldown", FargoTexture.Content.Bosses.CursedCoffin.Drops.EgyptianFlail.Asset.Value, Color.DarkMagenta,
                             () => 1 - (float)modPlayer.EgyptianFlailCD / EgyptianFlail.maxCooldown, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<EgyptianFlail>());
                 }
             }
@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
     public class NekhakhaExplosion : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Coffin.NekhakhaExplosion.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.NekhakhaExplosion.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

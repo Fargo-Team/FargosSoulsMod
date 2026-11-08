@@ -291,7 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         VelocityOverride = Vector2.Lerp(VelocityOverride, npc.DirectionTo(Target.Center) * 6.5f, 0.067f);
                         if (lerp >= 1)
                             VelocityOverride = Vector2.Zero;
-                    }
+                    } 
 
                 }
 

@@ -121,12 +121,12 @@ ChlorophyteEnchant: {
 		Позволяет делать средний рывок (можно перекрыть другими рывками)
 		Для этого дважды нажмите кнопку направления
 		Уменьшает задержку между рывками для всех рывков
-		Все ваши рывки выпускают энергетические лучи во врагов
-		Урон лучей увеличивается со скоростью вашего рывка
+		Все ваши рывки надолго заражают врагов спорами
+		Урон спор увеличивается со скоростью вашего рывка
 		[i:213] Увеличивает количество собираемых растений
 		«Эссенция джунглей кристаллизуется вокруг вас»
 		'''
-	WizardEffect: Скорость рывка и урон лучей увеличены
+	WizardEffect: Скорость рывка джунглей и урон спор увеличены
 }
 
 CobaltEnchant: {
@@ -306,12 +306,12 @@ JungleEnchant: {
 		'''
 		Позволяет делать короткий рывок (можно перекрыть другими рывками)
 		Для этого дважды нажмите кнопку направления
-		Все ваши рывки выпускают наносящие урон споры
-		Урон спор увеличивается со скоростью рывка
+		Все ваши рывки надолго отравляют врагов
+		Урон отравления увеличивается со скоростью рывка
 		[i:213] Увеличивает количество собираемых растений
 		«Гнев джунглей обитает внутри»
 		'''
-	WizardEffect: Скорость рывка и урон спор увеличены
+	WizardEffect: Скорость рывка джунглей и урон и дальность яда увеличены
 }
 
 LeadEnchant: {
@@ -790,8 +790,7 @@ WoodEnchant: {
 	Tooltip:
 		'''
 		Записи в бестиарии и счётчик для знамений заполняются в два раза быстрее
-		Вы получаете скидку в магазине, размер которой зависит от заполнения бестиария
-		Скидка действует в инвентаре и слотах украшений
+		Вы получаете скидку в магазинах, размер которой зависит от заполнения бестиария (работает в инвентаре и слотах украшений)
 		Текущая скидка: {0}%
 		«Торговцы ненавидят этот трюк»
 		'''
@@ -2736,7 +2735,7 @@ KamikazeSquirrelStaff: {
 	DisplayName: Посох белки с динамитом
 	Tooltip:
 		'''
-		Призывает импровизированную белку, сражающуюся за вас
+		Призывает импровизирующую белку, сражающуюся за вас
 		«Не оставляйте их без присмотра...»
 		'''
 }
@@ -2753,7 +2752,7 @@ AcornCannon: {
 }
 
 SnowballStaff: {
-	DisplayName: Таёжный посох
+	DisplayName: Северный посох
 	Tooltip:
 		'''
 		Создаёт тающий снег, который оставляет кучки снега
@@ -4579,43 +4578,43 @@ Beel: {
 }
 
 ChipmunkBanner: {
-	// DisplayName: Chipmunk Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Chipmunk"
+	DisplayName: Знамя бурундука
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Бурундук"
 }
 
 SquirrelBruteBanner: {
-	// DisplayName: Squirrel Brute Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Brute"
+	DisplayName: Знамя белки-вышибалы
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Белка-вышибала"
 }
 
 SquirrelSquireBanner: {
-	// DisplayName: Squirrel Squire Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Squire"
+	DisplayName: Знамя белки-оруженосца
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка оруженосец"
 }
 
 SquirrelMageBanner: {
-	// DisplayName: Squirrel Mage Banner
-	/* Tooltip:
+	DisplayName: Знамя белки-мага
+	Tooltip:
 		'''
-		{$CommonItemTooltip.BannerBonus}Squirrel Mage
+		{$CommonItemTooltip.BannerBonus}Белка-маг
 		{$CycleStyle}
-		''' */
+		'''
 }
 
 SquirrelPawcart: {
-	// DisplayName: Squirrel Pawcart
+	DisplayName: Беличья дрезина
 	// Tooltip: ""
 }
 
 TailWhip: {
-	// DisplayName: Tail Whip
-	/* Tooltip:
+	DisplayName: Хвостохлыст
+	Tooltip:
 		'''
-		1 summon tag damage
+		Накладывает метку, увеличивающую призывательный урон на 1 единицу
 		{$CommonItemTooltip.Whips}
-		Summon tag damage increases with each subsequent strike, up to 7
-		This bonus quickly fades while not striking
-		''' */
+		Урон метки увеличивается с каждым успешным попаданием до 7 единиц максимум
+		Этот бонус быстро пропадает пока вы не атакуете
+		'''
 }
 
 TrojanSquirrelUnfinished: {

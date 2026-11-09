@@ -757,12 +757,12 @@ AdeptBuffAllies: {
 }
 
 FlonxMountBuff: {
-	DisplayName: Бафф наездного флонкса
+	DisplayName: Наездный флонкс
 	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
 }
 
 DestroyerWhipDebuff: {
-	DisplayName: Дебафф хлыста уничтожителя
+	DisplayName: Уничтожитель
 	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
 }
 
@@ -792,8 +792,8 @@ HiveDamageBuff: {
 }
 
 AdeptBuffUser: {
-	// DisplayName: Adeptity
-	// Description: Increased summon critical strike chance
+	DisplayName: Знание
+	Description: Шанс критического призывательного удара увеличен
 }
 
 SkewerBleed: {
@@ -812,8 +812,8 @@ ChlorophyteSpored: {
 }
 
 TrueEyeBuff: {
-	// DisplayName: Eternal Eye
-	// Description: The Eternal Eye will protect you
+	DisplayName: Глаз Вечности
+	Description: Глаз Вечности защищает вас
 }
 
 TailWhipDebuff: {

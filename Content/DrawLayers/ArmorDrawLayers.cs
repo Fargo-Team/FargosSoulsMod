@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.DrawLayers
 
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
 
-            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -2 : 2, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
+            Vector2 shoulderPosition = new Vector2(-1 * player.direction, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoTexture.Content.Items.Armor.Squirrel.SquirrelTail.Asset.Value;
             Rectangle rect = new(0, texture.Height / 4 * fargoplayer.ArmorTailFrame, texture.Width, texture.Height / 4);
 

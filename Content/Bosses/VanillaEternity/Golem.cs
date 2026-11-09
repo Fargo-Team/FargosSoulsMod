@@ -4,7 +4,6 @@ using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem;
@@ -12,6 +11,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -500,7 +500,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
         {
-            if (SwordGlobalItem.CountsAsBroadsword(item)) // fix issue with true melee hit cooldown for Golem Fist
+            if (SwordRework.CountsAsBroadsword(item)) // fix issue with true melee hit cooldown for Golem Fist
                 return false;
             return base.CanBeHitByItem(npc, player, item);
         }

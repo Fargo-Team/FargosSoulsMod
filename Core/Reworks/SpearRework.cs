@@ -15,7 +15,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons
+namespace FargowiltasSouls.Core.Reworks
 {
     public class SpearRework : GlobalProjectile
     {

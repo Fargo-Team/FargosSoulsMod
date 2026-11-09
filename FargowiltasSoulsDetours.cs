@@ -18,6 +18,7 @@ using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Ionic.Zlib;
 using Luminance.Core.Hooking;
@@ -478,7 +479,7 @@ namespace FargowiltasSouls
 
         private void InterruptShoot(On_Player.orig_ItemCheck_Shoot orig, Player self, int i, Item sItem, int weaponDamage)
         {
-            if (SwordGlobalItem.BroadswordRework(sItem, self) && sItem.TryGetGlobalItem(out SwordGlobalItem sword) && !sword.VanillaShoot)
+            if (SwordRework.BroadswordRework(sItem, self) && sItem.TryGetGlobalItem(out SwordRework sword) && !sword.VanillaShoot)
             {
                 self.FargoSouls().shouldShoot = true;
                 return;

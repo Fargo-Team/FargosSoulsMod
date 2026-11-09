@@ -18,7 +18,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
@@ -39,6 +38,7 @@ using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -1520,7 +1520,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
+            if (SwordRework.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
             {
                 PlayerDrawLayers.HeldItem.Hide();
             }

@@ -3,6 +3,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -18,7 +19,7 @@ using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items
+namespace FargowiltasSouls.Core.Reworks
 {
     public class VanillaSwordSlashChanges : GlobalProjectile
     {
@@ -57,7 +58,7 @@ namespace FargowiltasSouls.Content.Items
             return base.PreAI(projectile);
         }
     }
-    public partial class SwordGlobalItem : GlobalItem
+    public partial class SwordRework : GlobalItem
     {
         private static ParticlePool<BroadswordSlashParticle> broadswordSlashPool = new(25, () => new BroadswordSlashParticle());
 
@@ -293,7 +294,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public static void NewShootLogic(out bool shoot, Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (SwordGlobalItem.BroadswordRework(item, player))
+            if (SwordRework.BroadswordRework(item, player))
             {
                 shoot = false;
                 switch (item.type)

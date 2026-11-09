@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Weapons;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
@@ -785,7 +785,7 @@ namespace FargowiltasSouls.Content.Items
                     }
                 }
             }
-            if (SwordGlobalItem.BroadswordRework(item))
+            if (SwordRework.BroadswordRework(item))
             {
                 ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
             }

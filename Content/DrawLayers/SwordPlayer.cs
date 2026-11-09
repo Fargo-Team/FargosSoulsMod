@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Core.Reworks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -13,7 +14,7 @@ namespace FargowiltasSouls.Content.DrawLayers
     {
         public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
         {
-            return SwordGlobalItem.BroadswordRework(drawInfo.drawPlayer.HeldItem, drawInfo.drawPlayer) && drawInfo.drawPlayer.ItemAnimationActive;
+            return SwordRework.BroadswordRework(drawInfo.drawPlayer.HeldItem, drawInfo.drawPlayer) && drawInfo.drawPlayer.ItemAnimationActive;
         }
         public override Position GetDefaultPosition() => new Between(Terraria.DataStructures.PlayerDrawLayers.SolarShield, Terraria.DataStructures.PlayerDrawLayers.ArmOverItem);
 

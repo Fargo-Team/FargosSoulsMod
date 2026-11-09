@@ -1,8 +1,8 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
-using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;

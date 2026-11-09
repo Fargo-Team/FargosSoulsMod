@@ -63,6 +63,7 @@ using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.SquirrelWorkshop;
+using Fargowiltas.Assets.Textures;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -513,7 +514,7 @@ namespace FargowiltasSouls
             if (LoadWIP)
             {
                 Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, "FargowiltasSouls/Assets/Textures/Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
+                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, true, setWorkshop, true, 10f);
             }
         }
 

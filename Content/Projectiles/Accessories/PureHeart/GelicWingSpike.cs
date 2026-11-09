@@ -15,13 +15,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.QueenSlimeMinionBlueSpike];
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.QueenSlimeMinionBlueSpike];
         }
 
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.QueenSlimeMinionBlueSpike);
             AIType = ProjectileID.QueenSlimeMinionBlueSpike;
+            Projectile.scale  = 1;
             Projectile.tileCollide = true;
             Projectile.hostile = false;
             Projectile.friendly = true;
@@ -45,7 +46,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Player player = Main.player[Main.myPlayer];
             if (Projectile.ai[2] == 1)
             {
                 Texture2D pureSpikeTexture = FargoTexture.Content.Projectiles.Accessories.PureHeart.PureHeartCrystal_Spike.Asset.Value;

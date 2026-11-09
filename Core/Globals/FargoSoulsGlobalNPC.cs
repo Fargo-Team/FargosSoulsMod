@@ -729,7 +729,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (npc.lifeRegen > 0)
                     npc.lifeRegen = 0;
 
-                npc.lifeRegen -= 120 + NaturePoisonDamage;
+                npc.lifeRegen -= 90 + NaturePoisonDamage;
                 if (damage < 30 + (int)Math.Round(NaturePoisonDamage / 3f))
                     damage = 30 + (int)Math.Round(NaturePoisonDamage / 3f);
             }

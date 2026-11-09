@@ -128,6 +128,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     {
                         Gore l = Gore.NewGoreDirect(player.GetSource_EffectItem<JungleSporesEffect>(), Main.rand.NextVector2FromRectangle(target.Hitbox), new(400, 0), GoreID.TreeLeaf_Jungle);
                         l.alpha = 100;
+                        l.timeLeft = 1;
 
                         Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.JungleSpore, Alpha: 100, Scale: 2f);
                         d.noGravity = true;

@@ -1,8 +1,10 @@
+using Fargowiltas.Common.Systems;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -108,7 +110,22 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         {
             return true;
         }
-
+        public override void HoldItem(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer)
+            {
+                if (CoffinArena.StructureSize == Point16.Zero)
+                {
+                    string arenaPath = "Content/WorldGeneration/CoffinArena";
+                    Mod mod = FargowiltasSouls.Instance;
+                    CoffinArena.StructureSize = StructureHelper.API.Generator.GetStructureDimensions(arenaPath, mod);
+                }
+                Vector2 mouse = Main.MouseWorld;
+                mouse.Y = MathF.Floor(mouse.Y / 16) * 16;
+                InstaVisual.DrawOrigin drawOrigin = InstaVisual.DrawOrigin.Top;
+                InstaVisual.DrawInstaVisual(player, mouse, CoffinArena.StructureSize.ToVector2(), drawOrigin);
+            }
+        }
         public override bool? UseItem(Player player)
         {
             Point topCenter = Main.MouseWorld.ToTileCoordinates();

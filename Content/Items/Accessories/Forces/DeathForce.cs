@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
+            if (hitInfo.Damage > 2 && modPlayer.AncientShadowCounter >= 0)
             {
                 if (modPlayer.AncientShadowCounter < 4)
                     modPlayer.AncientShadowCounter = 4;

@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosNebulaBlaze : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_634";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -23,15 +23,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.aiStyle = -1;
             Projectile.timeLeft = 120 * 3;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
 
             Projectile.extraUpdates = 2;
-            Projectile.scale = 1.5f;
             CooldownSlot = ImmunityCooldownID.Bosses;
 
             if (WorldSavingSystem.MasochistModeReal)

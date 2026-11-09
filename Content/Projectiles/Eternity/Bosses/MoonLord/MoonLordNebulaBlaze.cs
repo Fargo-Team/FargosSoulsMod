@@ -6,28 +6,27 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class MoonLordNebulaBlaze : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_634";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.aiStyle = -1;
             Projectile.timeLeft = 1200 * 3;
             Projectile.tileCollide = false;
             Projectile.hostile = true;
 
             Projectile.extraUpdates = 2;
-            Projectile.scale = 1.5f;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 

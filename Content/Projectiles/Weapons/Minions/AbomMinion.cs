@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     {
                         float rotation = MathHelper.Pi * AbomMinionStyxGazer.Direction;
                         AbomMinionStyxGazer.Direction *= -1;
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(player.Center).RotatedBy(rotation * 0.6f),
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(npc.Center).RotatedBy(rotation * 0.6f),
                             ModContent.ProjectileType<AbomMinionStyxGazer>(), Projectile.damage, 0f, Main.myPlayer, Projectile.whoAmI, rotation / 60 * 2);
                     }
                 }

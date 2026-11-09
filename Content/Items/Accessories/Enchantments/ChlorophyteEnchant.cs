@@ -47,13 +47,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Generic;
-            tooltipColor = null;
-            scaling = null;
-            return JungleSporesEffect.BaseDamage(Main.LocalPlayer, true);
-        }
     }
     public class JungleDashCooldownEffect : AccessoryEffect
     {

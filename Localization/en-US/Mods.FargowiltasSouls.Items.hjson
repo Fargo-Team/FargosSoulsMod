@@ -121,12 +121,12 @@ ChlorophyteEnchant: {
 		Grants a mediocre dash, overriden by other equipped dashes
 		Double tap a direction
 		Reduced delay after dashing for all dashes
-		All your dashes fire energy beams at nearby enemies
-		Energy beam damage scales with dash speed
+		All dashes inflict nearby enemies with spores for a long duration
+		Spore damage scales with dash speed
 		[i:213] Increases alchemy plant collection
 		'The jungle's essence crystallizes around you'
 		'''
-	WizardEffect: Increased dash speed and energy damage
+	WizardEffect: Increased poison damage and jungle dash speed
 }
 
 CobaltEnchant: {
@@ -304,12 +304,12 @@ JungleEnchant: {
 		'''
 		Grants a weak dash, overriden by other equipped dashes
 		Double tap a direction
-		All your dashes emit damaging spores
-		Spore damage scales with dash speed
+		All dashes poison nearby enemies for a long duration
+		Poison damage scales with dash speed
 		[i:213] Increases alchemy plant collection
 		'The wrath of the jungle dwells within'
 		'''
-	WizardEffect: Increased dash speed and spore damage
+	WizardEffect: Increased poison damage, range, and jungle dash speed
 }
 
 LeadEnchant: {

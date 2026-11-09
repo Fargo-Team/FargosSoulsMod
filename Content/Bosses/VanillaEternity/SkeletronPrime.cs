@@ -1,3 +1,8 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -8,12 +13,9 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -114,13 +116,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 AttackTimer++;
                 Player player = Main.player[npc.target];
                 if (AttackTimer == 5)
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.PrimeInhale, npc.Center);
                 if (AttackTimer < 60)
                 {
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, player.Center + player.DirectionTo(npc.Center) * 450, npc.velocity, 1f, 1f);
                 }
                 if (AttackTimer > 60 && AttackTimer < 90)
                 {
+                    if (AttackTimer == 70)
+                        SoundEngine.PlaySound(FargosSoundRegistry.GenericDash, npc.Center);
+
                     npc.velocity += npc.DirectionTo(player.Center) * 0.8f;
                 }
                 if (AttackTimer > 90)
@@ -132,6 +137,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     AttackTimer = 0;
                     SpecialAttack = false;
                 }
+                npc.rotation = npc.velocity.X / 15f;
+
                 return false;
             }
 
@@ -552,7 +559,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
 
                     if (headEmode.AttackTimer == 75)
-                        SoundEngine.PlaySound(SoundID.Item18 with { Volume = 1.25f }, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Item18, npc.Center);
                     if (headEmode.AttackTimer < 90)
                         npc.velocity += toPlayer * 2f;
                     else
@@ -689,7 +696,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (npc.ai[2] == 140)
                     {
-                        SoundEngine.PlaySound(SoundID.Item15 with { Volume = 1.5f }, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Item15, npc.Center);
 
                         if (FargoSoulsUtil.HostCheck)
                         {
@@ -704,7 +711,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else if (npc.ai[2] == 180)
                 {
-                    SoundEngine.PlaySound(SoundID.Item18 with { Volume = 1.25f }, npc.Center);
+                    SoundEngine.PlaySound(SoundID.Item18, npc.Center);
                     npc.velocity = npc.SafeDirectionTo(Main.player[npc.target].Center) * 20f;
                     IdleOffsetX *= -1;
                     IdleOffsetY *= -1;
@@ -958,7 +965,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             else if (AttackTimer == 90)
                             {
-                                SoundEngine.PlaySound(SoundID.Item18 with { Volume = 1.25f }, npc.Center);
+                                SoundEngine.PlaySound(SoundID.Item18, npc.Center);
                                 npc.velocity = npc.SafeDirectionTo(Main.player[npc.target].Center) * (npc.dontTakeDamage ? 20f : 25f);
                                 npc.rotation = npc.velocity.ToRotation() - (float)Math.PI / 2;
 
@@ -996,7 +1003,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             else if (AttackTimer == 90) //slash down
                             {
-                                SoundEngine.PlaySound(SoundID.Item1 with { Volume = 1.25f, Pitch = 0.5f }, npc.Center);
+                                SoundEngine.PlaySound(SoundID.Item1 with { Pitch = 0.5f }, npc.Center);
                                 Vector2 vel = Main.player[npc.target].Center - npc.Center;
                                 vel.Y += Math.Abs(vel.X) * 0.25f;
                                 vel.X *= 0.75f;
@@ -1146,7 +1153,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         vector7.X += num21 * num23 - 16f;
                         vector7.Y += num22 * num23 - 6f;
-                        var p = new SmokeCloudParticle(vector7 + Vector2.UnitX * Main.rand.Next(0, 30) + Vector2.UnitY * Main.rand.NextFloat(0, 10), new(num21 * 0.01f, num22 * 0.01f), Color.WhiteSmoke, 20, 0.2f, 1f);
+                        Vector2 pos = vector7 + Vector2.UnitX * Main.rand.Next(0, 30) + Vector2.UnitY * Main.rand.NextFloat(0, 10);
+                        var p = new SmokeCloudParticle(pos, new(num21 * 0.01f, num22 * 0.01f), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 20, 0.2f, 1f);
                         p.Spawn();
                     }
                 }

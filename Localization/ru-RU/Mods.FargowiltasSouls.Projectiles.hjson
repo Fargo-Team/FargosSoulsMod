@@ -1042,7 +1042,7 @@ BeelProjectile.DisplayName: Медовый угорь
 HoneyLightning.DisplayName: Медовая молния
 TerrariaExplosion.DisplayName: Терра-луч
 MoonLordSphereRing.DisplayName: Фантазматическая сфера
-// TrueEyeMinion.DisplayName: Eternal Eye
-// PhantasmalEyeShot.DisplayName: Eternal Eye
-// MasterBeam.DisplayName: Master Beam
-// TailWhipProj.DisplayName: Tail Whip
+TrueEyeMinion.DisplayName: Глаз Вечности
+PhantasmalEyeShot.DisplayName: Глаз Вечности
+MasterBeam.DisplayName: Луч Властителя
+TailWhipProj.DisplayName: Хвостохлыст

@@ -1,10 +1,12 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System;
+using System.Linq;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -47,13 +49,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Generic;
-            tooltipColor = null;
-            scaling = null;
-            return JungleSporesEffect.BaseDamage(Main.LocalPlayer, false);
-        }
     }
     public class JungleDashEffect : AccessoryEffect
     {
@@ -72,10 +67,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool force = player.ForceEffect<JungleDashEffect>();
             float dashSpeed = 9f;
-            if (modPlayer.ChlorophyteEnchantActive || force)
-                dashSpeed = 12f;
-            if (modPlayer.ChlorophyteEnchantActive && force)
-                dashSpeed = 15f;
+            if (!modPlayer.ChlorophyteEnchantActive)
+                dashSpeed = force ? 15f : 9f;
+            else dashSpeed = force ? 20f : 12f;
             player.velocity.X = dashSpeed * direction;
             if (modPlayer.IsDashingTimer < 10)
                 modPlayer.IsDashingTimer = 10;
@@ -88,73 +82,83 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
         public override int ToggleItemType => ModContent.ItemType<JungleEnchant>();
-        public static int BaseDamage(Player player, bool chloro)
+        public static void JungleAttack(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            bool force = player.ForceEffect<JungleDashEffect>();
-            float dmg;
-            if (!chloro) // jungle
-            {
-                dmg = force ? 35f : 10f;
-            }
-            else // chloro
-            {
-                dmg = force ? 80f : 40f;
-            }
-            return (int)(dmg * player.ActualClassDamage(DamageClass.Generic));
-        }
-        public static void JungleAttack(Player player, Vector2 pos)
-        {
-            if (!(player.whoAmI == Main.myPlayer && player.timeSinceLastDashStarted % 5 == 0))
-                return;
-
             var modPlayer = player.FargoSouls();
+            if (modPlayer.ChlorophyteEnchantActive || player.ForceEffect<JungleDashEffect>())
+            {
+                if (Main.rand.NextBool(4))
+                {
+                    Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.JungleSpore, Alpha: 100, Scale: 1.5f);
+                    d.noLight = true;
+                    d.noGravity = true;
+                    d.velocity -= player.velocity ;
+                }
+            }
+
+            if (!(player.whoAmI == Main.myPlayer && player.timeSinceLastDashStarted == 1))
+                return;
 
             if (player.HasEffect<NatureEffect>())
             {
-                modPlayer.SnowEnchantBuildup += 1;
+                modPlayer.SnowEnchantBuildup += 10;
             }
             if (!player.HasEffectEnchant<JungleSporesEffect>())
                 return;
 
+            //wave visual
+            Projectile.NewProjectileDirect(player.GetSource_EffectItem<JungleSporesEffect>(), player.Center, new(-player.velocity.X / 2f, 0), ModContent.ProjectileType<BrambleSlash>(), 0, 0, player.whoAmI, ai2: 10f)?.Opacity = 0.8f;
+
             if (!modPlayer.ChlorophyteEnchantActive) // jungle
             {
-                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item62 with { Volume = 0.5f }, player.Center);
-                int damage = BaseDamage(player, false);
-                damage = (int)(damage * Math.Max(1, player.velocity.Length() / 9f));
-                for (int i = -1; i <= 1; i++)
+                float range = player.ForceEffect<JungleDashEffect>() ? 500f : 200f;
+                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Distance(player.Center) < range))
                 {
-                    Vector2 dir = -player.velocity.SafeNormalize(Vector2.UnitX * -player.direction).RotatedBy(i * MathHelper.PiOver2 * 0.4f);
+                    SoundEngine.PlaySound(SoundID.Grass, target.Center);
+                    SoundEngine.PlaySound(SoundID.Item43 with { Pitch = 0.5f, MaxInstances = 1 }, target.Center);
+                    target.AddBuff(ModContent.BuffType<NaturePoison>(), 600);
 
-                    Projectile p = Projectile.NewProjectileDirect(player.GetSource_EffectItem<JungleSporesEffect>(), Main.rand.NextVector2FromRectangle(player.Hitbox) - dir * player.width / 2, dir * 5.5f, ProjectileID.SporeCloud, damage, 0f);
-                    if (p != null)
+                    int wizdmg = player.ForceEffect<JungleDashEffect>() ? 24 : 0;
+                    if (modPlayer.FargoDash != DashManager.DashType.Jungle) //additional incentive to use a different dash
+                        target.FargoSouls().NaturePoisonDamage = (int)Math.Round(Math.Min(Math.Abs(player.velocity.X / 2f), 24f)) + wizdmg;
+                    else target.FargoSouls().NaturePoisonDamage = wizdmg;
+                    target.netUpdate = true;
+
+                    for (int i = 0; i < 12; i++)
                     {
-                        p.penetrate = 2;
-                        p.usesIDStaticNPCImmunity = true;
-                        p.idStaticNPCHitCooldown = 10;
-                        p.FargoSouls().noInteractionWithNPCImmunityFrames = true;
-                        p.velocity = p.velocity.RotatedByRandom(MathHelper.PiOver4 / 4);
-                        p.velocity *= Main.rand.NextFloat(0.8f, 1.2f);
-                        p.DamageType = DamageClass.Generic;
+                        Gore l = Gore.NewGoreDirect(player.GetSource_EffectItem<JungleSporesEffect>(), Main.rand.NextVector2FromRectangle(target.Hitbox), new(400, 0), GoreID.TreeLeaf_Jungle);
+                        l.alpha = 100;
+                        l.timeLeft = 1;
+
+                        Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.JungleSpore, Alpha: 100, Scale: 2f);
+                        d.noGravity = true;
+                        d.velocity *= 2f;
                     }
                 }
             }
             else // chloro
             {
-                if (player.miscCounter % 8 != 0)
-                    return;
-                int damage = BaseDamage(player, true);
-                damage = (int)(damage * Math.Max(1, player.velocity.Length() / 9f));
-
-
-                int maxDistance = 500;
-                NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(player.Center, maxDistance, true));
-                if (target.Alive())
+                float range = 500f;
+                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Distance(player.Center) < range))
                 {
-                    Projectile p = Projectile.NewProjectileDirect(player.GetSource_EffectItem<JungleSporesEffect>(), player.Center, 10 * player.SafeDirectionTo(target.Center), ProjectileID.CrystalLeafShot, damage, 1f);
-                    if (p != null)
+                    SoundEngine.PlaySound(SoundID.Grass, target.Center);
+                    SoundEngine.PlaySound(SoundID.Item43 with { Pitch = 0.5f, MaxInstances = 1 }, target.Center);
+                    target.AddBuff(ModContent.BuffType<ChlorophyteSpored>(), 600);
+
+                    int wizdmg = player.ForceEffect<JungleDashEffect>() ? 120 : 0;
+                    if (modPlayer.FargoDash != DashManager.DashType.Jungle) //additional incentive to use a different dash
+                        target.FargoSouls().NaturePoisonDamage = (int)Math.Round(Math.Min(Math.Abs(player.velocity.X * 2f), 96f)) + wizdmg;
+                    else target.FargoSouls().NaturePoisonDamage = wizdmg;
+                    target.netUpdate = true;
+
+                    for (int i = 0; i < 12; i++)
                     {
-                        p.DamageType = DamageClass.Generic;
+                        Gore l = Gore.NewGoreDirect(player.GetSource_EffectItem<JungleSporesEffect>(), Main.rand.NextVector2FromRectangle(target.Hitbox), new(400, 0), GoreID.TreeLeaf_Jungle);
+                        l.alpha = 100;
+
+                        Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.JungleSpore, Alpha: 100, Scale: 2f);
+                        d.noGravity = true;
+                        d.velocity *= 2f;
                     }
                 }
             }

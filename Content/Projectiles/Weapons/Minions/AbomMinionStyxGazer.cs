@@ -37,6 +37,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.extraUpdates = 2;
             Projectile.hide = true;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
         }
         public ref float TelegraphTimer => ref Projectile.ai[2];
         public ref float RotationTimer => ref Projectile.localAI[2];
@@ -48,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             //the important part
             Projectile minion = FargoSoulsUtil.ProjectileExists(Projectile.ai[0], ModContent.ProjectileType<AbomMinion>());
-            NPC npc = Main.npc[(int)Projectile.ai[0]];
+            NPC npc = Main.npc[(int)minion.ai[0]];
             if (minion != null && minion.Alive() && npc != null)
             {
                 float toTarget = minion.DirectionTo(npc.Center).ToRotation();
@@ -68,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     RotationTimer++;
                     Rotation = MathHelper.SmoothStep(toTarget + idleRot, toTarget - idleRot, MathF.Pow(RotationTimer / maxTime, 0.5f));
 
-                    float fadeout = 5;
+                    float fadeout = 15;
                     if (RotationTimer >= maxTime - fadeout)
                         Projectile.Opacity = 1 - (RotationTimer - (maxTime - fadeout)) / fadeout;
 
@@ -95,11 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.ToRadians(Projectile.direction < 0 ? 135 : 45);
         }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            Color color = Color.White * Projectile.Opacity * 0.75f;
-            return color;
-        }
+        public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity * 0.75f;
 
         public override bool PreDraw(ref Color lightColor)
         {

@@ -798,7 +798,17 @@ AdeptBuffUser: {
 
 SkewerBleed: {
 	DisplayName: Skewer Bleed
-	Description: Mods.FargowiltasSouls.Buffs.SkewerBleed.Description
+	Description: Bleeding Out
+}
+
+NaturePoison: {
+	DisplayName: Nature Poison
+	Description: Mods.FargowiltasSouls.Buffs.NaturePoison.Description
+}
+
+ChlorophyteSpored: {
+	DisplayName: Chlorophyte Spored
+	Description: Mods.FargowiltasSouls.Buffs.ChlorophyteSpored.Description
 }
 
 TrueEyeBuff: {

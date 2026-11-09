@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -10,13 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class NebulaShot : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_634";
-
-        private static readonly int[] choices =
-                [
-                                                            3453,
-                                                            3454
-                ];
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -69,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             int total = player.FargoSouls().ForceEffect<NebulaEnchant>() ? 2 : 1;
             for (int j = 0; j < total; j++)
             {
-                int boosterType = Utils.SelectRandom(Main.rand, choices);
+                int boosterType = Main.rand.NextBool() ? 3453 : 3454;
                 int n = Item.NewItem(player.GetSource_OpenItem(boosterType), (int)target.position.X, (int)target.position.Y, target.width, target.height, boosterType, 1, false, 0, false, false);
 
                 if (Main.netMode == NetmodeID.MultiplayerClient)

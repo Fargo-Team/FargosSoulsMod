@@ -65,8 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             // Dartist
             modPlayer.ApprenticeEnchantActive = true;
             modPlayer.DarkArtistEnchantActive = true;
-            if (!player.AddEffect<ApprenticeSupport>(Item) && player.HasEffect<ShadowForceTendrilEffect>())
-                modPlayer.AncientShadowCounter += 3f / 60;
+            player.AddEffect<ApprenticeSupport>(Item);
 
             // Necro
             player.AddEffect<NecroEffect>(Item);
@@ -119,7 +118,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DeathForce>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)(260 * player.ActualClassDamage(DamageClass.Generic));
+        public static int BaseDamage(Player player) => (int)player.GetTotalDamage(DamageClass.Generic).ApplyTo(260);
         public override void PostUpdateEquips(Player player)
         {
 
@@ -157,7 +156,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
                 float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
                 if (mult < 4)
-                    return;
+                    mult = 4;
 
                 player.SetCooldown<AncientShadowBolt>(600);
 
@@ -174,6 +173,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceTendrilEffect>(), player.Center, dir * 48, ModContent.ProjectileType<ShadowTendril>(),
                         damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side);
                 }
+
+                modPlayer.AncientShadowCounter = 0;
             }
         }
     }
@@ -279,16 +280,12 @@ public class ShadowForceDashEffect : AccessoryEffect
                 boom2.Spawn();
             }
 
-            //int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<ShadowDash>(), (int)(3600 * player.ActualClassDamage(DamageClass.Melee)), 3, player.whoAmI);
-            //if (Main.netMode == NetmodeID.MultiplayerClient)
-            //    NetMessage.SendData(MessageID.SyncProjectile, number: proj);
-
             if (player.HasEffect<SpookyEffect>())
             {
                 float melee = player.ActualClassDamage(DamageClass.Melee);
                 float summon = player.ActualClassDamage(DamageClass.Summon);
                 int scytheDmg = (int)(2800 * (((melee + summon - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
-                int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai2: 10);
+                int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai0: 1, ai2: 10);
                 if (proj.IsWithinBounds(Main.maxProjectiles))
                     Main.projectile[proj].DamageType = DamageClass.Generic;
                 if (Main.netMode == NetmodeID.MultiplayerClient)

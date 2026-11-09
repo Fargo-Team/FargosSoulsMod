@@ -27,6 +27,7 @@ public static class SparkParticleEmitter
         particle.ScaleMultiplier = new Vector2(0.95f);
         particle.RotateTowardsVelocity = true;
         particle.RotationOffset = MathHelper.PiOver2;
+        particle.Rotation = particle.Velocity.ToRotation() + particle.RotationOffset.Value;
 
         GlobalParticleSystem.AddParticleToSystem(particle, drawLayer, pixelated);
     }
@@ -48,6 +49,7 @@ public static class SparkParticleEmitter
         particle.BackingBloomScale = bloomScale ?? Vector2.One * 0.2f;
         particle.RotateTowardsVelocity = true;
         particle.RotationOffset = MathHelper.PiOver2;
+        particle.Rotation = particle.Velocity.ToRotation() + particle.RotationOffset.Value;
 
         GlobalParticleSystem.AddParticleToSystem(particle, drawLayer, pixelated);
     }

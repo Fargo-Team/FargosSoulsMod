@@ -28,7 +28,6 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             Main.debuff[Type] = true;
             Main.buffNoSave[Type] = true;
             BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-            BuffID.Sets.GrantImmunityWith[Type] = [BuffID.Venom];
         }
 
         public override void Update(NPC npc, ref int buffIndex)

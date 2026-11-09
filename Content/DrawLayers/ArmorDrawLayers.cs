@@ -103,7 +103,8 @@ namespace FargowiltasSouls.Content.DrawLayers
             if (player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
                 shoulderPosition.Y += -2 * player.gravDir;
 
-            if (!player.isDisplayDollOrInanimate && (player.velocity != Vector2.Zero || !player.ItemTimeIsZero))
+            
+            if (!player.isDisplayDollOrInanimate && (player.velocity != Vector2.Zero && player.velocity.Y == 0))
             {
                 if (!Main.gamePaused && ++fargoplayer.ArmorTailFrameCounter >= 5)
                 {
@@ -205,8 +206,6 @@ namespace FargowiltasSouls.Content.DrawLayers
             Player player = drawInfo.drawPlayer;
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
 
-            Rectangle bodyFrame = drawInfo.drawPlayer.bodyFrame;
-
             Vector2 Position = drawInfo.legsOffset +
                 new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) +
                 (float)(drawInfo.drawPlayer.width / 2)),
@@ -215,7 +214,7 @@ namespace FargowiltasSouls.Content.DrawLayers
                 (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
                 drawInfo.drawPlayer.legPosition +
                 drawInfo.legVect +
-                new Vector2(player.direction == -1 ? 0 : 0, player.gravDir == 1 ? -12 : -16)
+                new Vector2(player.direction == -1 ? 0 : 0, player.gravDir == 1 ? -16 : -12)
                 + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height] * player.gravDir;
 
             if (!player.isDisplayDollOrInanimate)

@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             {
                 if (Projectile.Distance(ritual.Center) > 1600f) //bounce off arena walls
                 {
-                    if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState != MoonLord.ClassState.Magic)
+                    if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState != Content.Bosses.VanillaEternity.MoonLord.ClassState.Magic)
                     {
                         Projectile.Kill();
                         return;

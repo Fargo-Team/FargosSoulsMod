@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<FreezingLungs>();
-        public static int BaseDamage(Player player) => (int)(30 * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => (int)player.GetTotalDamage(DamageClass.Magic).ApplyTo(30);
         public override void ActiveSkillHeld(Player player, bool stunned)
         {
             if (stunned)

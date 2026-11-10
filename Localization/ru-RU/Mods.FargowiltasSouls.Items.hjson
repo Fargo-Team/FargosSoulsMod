@@ -4584,7 +4584,7 @@ ChipmunkBanner: {
 
 SquirrelBruteBanner: {
 	DisplayName: Знамя белки-вышибалы
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Белка-вышибала"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Brute"
 }
 
 SquirrelSquireBanner: {

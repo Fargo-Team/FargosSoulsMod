@@ -45,22 +45,40 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void AI()
         {
             Lighting.AddLight(Projectile.Center, 0.56f, 0f, 0.35f);
+            float num1 = 50f;
+            float num2 = 3f;
+            Projectile.localAI[0] += num2;
+            if (Projectile.localAI[0] > (double)num1)
+                Projectile.localAI[0] = num1;
         }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.Red;
-        }
+        public override Color? GetAlpha(Color lightColor) => Color.White;
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Vector2 scale = new(1f, 0.5f + Projectile.velocity.Length() / 5);
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, scale, SpriteEffects.None, 0);
+            Texture2D text = FargoTexture.Content.Projectiles.Weapons.BossWeapons.PrimeLaser.Asset.Value;
+            Color color25 = Color.White;
+            float num150 = (text.Width - Projectile.width) * 0.5f + Projectile.width * 0.5f;
+            Rectangle value7 = new((int)Main.screenPosition.X - 500, (int)Main.screenPosition.Y - 500, Main.screenWidth + 1000, Main.screenHeight + 1000);
+            if (Projectile.getRect().Intersects(value7))
+            {
+                Vector2 value8 = new(Projectile.position.X - Main.screenPosition.X + num150, Projectile.position.Y - Main.screenPosition.Y + Projectile.height / 2 + Projectile.gfxOffY);
+                float num176 = 50f;
+                float scaleFactor = 3f;
+                int num43;
+                for (int num177 = 1; num177 <= (int)Projectile.localAI[0]; num177 = num43 + 1)
+                {
+                    Vector2 value9 = Vector2.Normalize(Projectile.velocity) * num177 * scaleFactor;
+                    Color color32 = Projectile.GetAlpha(color25);
+                    color32 *= (num176 - num177) / num176;
+                    color32.A = 0;
+                    SpriteBatch arg_7727_0 = Main.spriteBatch;
+                    Vector2 arg_7727_2 = value8 - value9;
+                    Rectangle? sourceRectangle2 = null;
+                    arg_7727_0.Draw(text, arg_7727_2, sourceRectangle2, color32, Projectile.rotation, new Vector2(num150, Projectile.height / 2), Projectile.scale * (Projectile.ai[0] == 1 ? 2f : 1f), SpriteEffects.None, 0);
+                    num43 = num177;
+                }
+            }
             return false;
         }
     }

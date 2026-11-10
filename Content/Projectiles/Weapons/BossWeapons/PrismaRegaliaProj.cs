@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("PrismaRegaliaCharge", FargoTexture.Content.Items.Weapons.BossDrops.PrismaRegalia.Asset.Value, Color.DeepPink,
-                        () => Projectile.ai[2] / maxCharge, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<PrismaRegalia>());
+                        () => Projectile.ai[2] / maxCharge, new(-2, -2), true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<PrismaRegalia>());
                 if (chargeLevel == (int)maxCharge - 1 && player.whoAmI == Main.myPlayer)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, Projectile.Center + Projectile.velocity * Projectile.Size.Length() / 2);

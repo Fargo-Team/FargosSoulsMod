@@ -103,12 +103,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 string ench = player.HasEffect<FrostEffect>() ? "FrostEnchant" : "SnowEnchant";
                 CooldownBarManager.Activate("SnowEnchantCharge", ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Items/Accessories/Enchantments/" + ench).Value, Color.Lerp(Color.Snow, Color.LightBlue, 0.5f),
-                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), true, 60 * 10, activeFunction: () => player.HasEffect<SnowEffect>());
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), default, true, 60 * 10, activeFunction: () => player.HasEffect<SnowEffect>());
             }
             else
             {
                 CooldownBarManager.Activate("NatureSporeCharge", FargoTexture.Content.Items.Accessories.Forces.NatureForce.Asset.Value, Color.LimeGreen,
-                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), true, 60 * 10, activeFunction: () => Main.LocalPlayer.HasEffect<NatureEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), default, true, 60 * 10, activeFunction: () => Main.LocalPlayer.HasEffect<NatureEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
             }
 
             player.IncrementCooldown<SnowEffect>(1);

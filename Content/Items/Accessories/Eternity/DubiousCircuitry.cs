@@ -88,12 +88,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     public class InstallLightningEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
+        public override int ToggleItemType => ModContent.ItemType<DubiousCircuitry>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffect<InstallLightningEffect>();
-        public static int BaseDamage(Player player) => (int)(FargoSoulsUtil.HighestDamageTypeScaling(player, 400));
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 400);
         public override void PostUpdateEquips(Player player)
         {
-            player.IncrementCooldownTowards<RemoteLightningEffect>(-1, 0);
+            if (player.IncrementCooldownTowards<RemoteLightningEffect>(-1, 0))
+                CooldownBarManager.Activate("RemoteCD", FargoTexture.Content.Items.Accessories.Eternity.RemoteControl.Asset.Value, Color.Lerp(Color.Gray, Color.DarkOliveGreen, 0.25f), () => Main.LocalPlayer.GetCooldown<RemoteLightningEffect>() / (720f / 2), new(0, -8), activeFunction: () => player.HasEffect<InstallLightningEffect>());
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
@@ -106,7 +107,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 Projectile.NewProjectile(GetSource_EffectItem(player), pos, Vector2.Zero, ModContent.ProjectileType<RemoteScanTelegraph>(), BaseDamage(player), 0f, Main.myPlayer, 0, angle, 1000);
             }
             player.SetCooldown<RemoteLightningEffect>(720 / 2);
-            CooldownBarManager.Activate("RemoteCD", FargoTexture.Content.Items.Accessories.Eternity.RemoteControl.Asset.Value, Color.Lerp(Color.Gray, Color.DarkOliveGreen, 0.25f), () => Main.LocalPlayer.GetCooldown<RemoteLightningEffect>() / (720f / 2), activeFunction: null);
         }
     }
 }

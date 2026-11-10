@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 velocity = dir * 24f;
                 Vector2 position = Projectile.Center + new Vector2(12, Projectile.direction > 0 ? 14 : -14).RotatedBy(Projectile.rotation) + dir * Projectile.width * 0.62f;
 
-                ShootTimer += player.FargoSouls().CachedAttackSpeed;
+                ShootTimer++;
                 if (canShoot)
                 {
                     canShoot = false;
@@ -106,6 +106,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 {
                     canShoot = true;
                     ShootTimer = 0;
+                    player.ApplyItemAnimation(player.HeldItem);
                 }
             }
             else

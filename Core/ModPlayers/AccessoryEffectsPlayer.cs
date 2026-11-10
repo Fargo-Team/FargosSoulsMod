@@ -149,9 +149,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Player.immuneTime = Math.Max(Player.immuneTime, 2);
                         Player.hurtCooldowns[0] = Math.Max(Player.hurtCooldowns[0], 2);
                         Player.hurtCooldowns[1] = Math.Max(Player.hurtCooldowns[1], 2);
-
-                        CooldownBarManager.Activate("SpecialDashCooldown", FargoTexture.Content.Items.Accessories.Eternity.BetsysHeart.Asset.Value, Color.OrangeRed,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(5), activeFunction: () => BetsysHeartItem != null);
                     }
                     else if (player.HasEffect<SupremeDashEffect>() && type == 1)
                     {
@@ -159,9 +156,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 25;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<SupremeDash>(), SupremeDashEffect.BaseDamage(player) * 3, 6f, Player.whoAmI);
-
-                        CooldownBarManager.Activate("SpecialDashCooldown", FargoTexture.Content.Items.Accessories.Eternity.SupremeDeathbringerFairy.Asset.Value, Color.LightGray,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
                     else if (player.HasEffect<SpecialDashEffect>() && type == 0)
                     {
@@ -169,9 +163,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 20;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<BeeDash>(), (int)(44 * Player.ActualClassDamage(DamageClass.Melee)), 6f, Player.whoAmI);
-
-                        CooldownBarManager.Activate("SpecialDashCooldown", FargoTexture.Content.Items.Accessories.Eternity.QueenStinger.Asset.Value, Color.Yellow,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
                     Player.AddBuff(ModContent.BuffType<BetsyDashBuff>(), 20);
                 }
@@ -722,19 +713,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     shieldCD -= (int)(shieldCD * 0.2f * (parries - 1));
                 }
                 ShieldCooldownMax = shieldCD;
-
-                if (pumpkingEffect)
-                {
-                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Eternity.PumpkingsCape.Asset.Value, new Color(30, 0, 60), () => 1 - shieldCD / (float)(invul + extrashieldCD), activeFunction: () => pumpkingEffect);
-                }
-                else if (dreadEffect)
-                {
-                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Eternity.DreadShell.Asset.Value, Color.DarkRed, () => 1 - shieldCD / (float)(invul + extrashieldCD), activeFunction: () => dreadEffect);
-                }
-                else
-                {
-                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Enchantments.SilverEnchant.Asset.Value, Color.Gray, () => 1 - shieldCD / (float)(invul + extrashieldCD), activeFunction: () => silverEffect);
-                }
 
                 if (perfectParry)
                 {

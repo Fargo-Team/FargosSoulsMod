@@ -117,9 +117,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                 {
                     WhipExplosion(target);
                     modPlayer.EgyptianFlailCD = EgyptianFlail.maxCooldown;
-                    if (player.whoAmI == Main.myPlayer)
-                        CooldownBarManager.Activate("NekhakhaCooldown", FargoTexture.Content.Bosses.CursedCoffin.Drops.EgyptianFlail.Asset.Value, Color.DarkMagenta,
-                            () => 1 - (float)modPlayer.EgyptianFlailCD / EgyptianFlail.maxCooldown, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<EgyptianFlail>());
                 }
             }
 

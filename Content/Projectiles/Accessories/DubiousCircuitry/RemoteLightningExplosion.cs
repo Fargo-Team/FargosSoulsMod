@@ -43,14 +43,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             modifiers.SourceDamage *= 0f;
-            if (target.HasEffect<RemoteControlDR>() && !target.HasBuff<SuperchargedBuff>())
+            if (target.HasEffect<RemoteControlDR>() && RemoteControlDR.LightningCanHitPlayer(target, Projectile))
             {
                 modifiers.Knockback *= 0f;
                 modifiers.DisableSound();
             }
-            //doing it like this bc scaled projectile damage doesnt work?
-            if (target.FargoSouls().DubiousCircuitry) // no damage if dubious, DoT instead
+
+            if (target.FargoSouls().DubiousCircuitry) // 1 damage if dubious, DoT instead
                 return;
+
+            //doing it like this bc scaled projectile damage doesnt work?
             if (Main.masterMode) modifiers.SourceDamage.Flat += 270;
             else if (Main.expertMode) modifiers.SourceDamage.Flat += 180;
             else modifiers.SourceDamage.Flat += 120;

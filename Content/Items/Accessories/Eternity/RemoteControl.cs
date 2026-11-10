@@ -1,4 +1,7 @@
 ﻿ 
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs;
@@ -13,11 +16,9 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -63,15 +64,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         private static readonly int[] ElectricAttacks =
         [
             ModContent.ProjectileType<RainExplosion>(),
+            ModContent.ProjectileType<RainLightning>(),
             ModContent.ProjectileType<RemoteLightning>(),
             ModContent.ProjectileType<RemoteLightningExplosion>()
         ];
         public static bool ElectricAttack(Projectile projectile, Player player)
         {
-            if (player.HasBuff<SuperchargedBuff>())
+            if (!LightningCanHitPlayer(player, projectile))
                 return false;
 
             if (ElectricAttacks.Contains(projectile.type))
+                return true;
+            return false;
+        }
+        public static bool LightningCanHitPlayer(Player player, Projectile projectile)
+        {
+            bool safe = player.creativeGodMode || PlayerLoader.CanBeHitByProjectile(player, projectile) == false || PlayerLoader.ImmuneTo(player, PlayerDeathReason.ByProjectile(player.whoAmI, projectile.identity), ImmunityCooldownID.WrongBugNet, false) == true;
+            if (!safe && player.HasEffect<RemoteControlDR>() && (!player.HasBuff<SuperchargedBuff>() || player.HasEffect<InstallLightningEffect>()))
                 return true;
             return false;
         }
@@ -138,7 +147,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => (int)(FargoSoulsUtil.HighestDamageTypeScaling(player, 800));
         public override void PostUpdateEquips(Player player)
         {
-            player.IncrementCooldownTowards<RemoteLightningEffect>(-1, 0);
+            if (player.IncrementCooldownTowards<RemoteLightningEffect>(-1, 0))
+                CooldownBarManager.Activate("RemoteCD", FargoTexture.Content.Items.Accessories.Eternity.RemoteControl.Asset.Value, Color.Lerp(Color.Gray, Color.DarkOliveGreen, 0.25f), () => Main.LocalPlayer.GetCooldown<RemoteLightningEffect>() / 720f, activeFunction: () => player.HasEffect<RemoteLightningEffect>());
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
@@ -151,7 +161,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 Projectile.NewProjectile(GetSource_EffectItem(player), pos, Vector2.Zero, ModContent.ProjectileType<RemoteScanTelegraph>(), BaseDamage(player), 0f, Main.myPlayer, 0, angle, 1000);
             }
             player.SetCooldown<RemoteLightningEffect>(720);
-            CooldownBarManager.Activate("RemoteCD", FargoTexture.Content.Items.Accessories.Eternity.RemoteControl.Asset.Value, Color.Lerp(Color.Gray, Color.DarkOliveGreen, 0.25f), () => Main.LocalPlayer.GetCooldown<RemoteLightningEffect>() / 720f, activeFunction: null);
         }
     }
 }

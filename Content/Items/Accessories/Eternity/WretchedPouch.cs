@@ -81,16 +81,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 }
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("WretchedPouchCharge", FargoTexture.Content.Items.Accessories.Eternity.WretchedPouch.Asset.Value, Color.DarkMagenta,
-                        () => Main.LocalPlayer.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime, true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
+                        () => Main.LocalPlayer.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime, new(1, -4), true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
             }
             else
             {
                 // maximum charge: 8 seconds
                 float charge = player.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime;
-                if (charge < 0.2f)
-                    return;
                 charge = MathHelper.Clamp(charge, 0, 1);
                 player.SetCooldown<WretchedPouchEffect>(0);
+                if (charge < 0.2f)
+                    return;
 
                 if (player.whoAmI == Main.myPlayer)
                 {

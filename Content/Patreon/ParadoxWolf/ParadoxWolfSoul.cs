@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Patreon.ParadoxWolf
             {
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("ParadoxCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Patreon/ParadoxWolf/ParadoxWolfSoul").Value, Color.DarkRed,
-                        () => (float)player.GetCooldown<ParadoxWolfEffect>() / 180f, activeFunction: player.HasEffect<ParadoxWolfEffect>);
+                        () => (float)player.GetCooldown<ParadoxWolfEffect>() / 180f, new(0, 3), activeFunction: player.HasEffect<ParadoxWolfEffect>);
                 player.IncrementCooldown<ParadoxWolfEffect>(-1);
 
                 return;

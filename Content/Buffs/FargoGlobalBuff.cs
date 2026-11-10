@@ -64,6 +64,7 @@ namespace FargowiltasSouls.Content.Buffs
             BuffID.Cursed,
             BuffID.ChaosState,
             ModContent.BuffType<FusedBuff>(),
+            ModContent.BuffType<TwinsInstallBuff>(),
             ModContent.BuffType<TimeFrozenBuff>(),
             ModContent.BuffType<StunnedBuff>()
         ];

@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 farg.EarthAdamantiteCharge = 0;
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("EarthForceCharge", FargoTexture.Content.Items.Accessories.Forces.EarthForce.Asset.Value, MythrilEnchant.NameColor,
-                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, true, activeFunction: () => player.HasEffect<EarthForceEffect>());
+                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, new(-1, 1), true, activeFunction: () => player.HasEffect<EarthForceEffect>());
 
             float lerper = GetEarthForceLerpValue(player);
             //player.GetDamage(DamageClass.Generic) *= MathHelper.Lerp(1, 0.3f, lerper);

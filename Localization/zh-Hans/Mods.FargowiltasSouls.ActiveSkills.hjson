@@ -143,7 +143,7 @@ InstallLightningEffect: {
 	/* Tooltip:
 		'''
 		Rain lightning on the cursor, dealing massive damage to enemies
-		Getting hit by your lightning infuses you for 10 seconds
+		Getting hit by your lightning deals 1 damage and infuses you for 10 seconds
 		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
 		6 second cooldown
 		''' */

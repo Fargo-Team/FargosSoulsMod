@@ -126,9 +126,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.whoAmI == Main.myPlayer)
             {
                 if (player.HasEffect<PumpkingsCapeEffect>())
-                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Eternity.PumpkingsCape.Asset.Value, Color.Lerp(Color.LightGoldenrodYellow, Color.OrangeRed, 0.5f), () => (float)Main.LocalPlayer.FargoSouls().shieldCD / cooldown, activeFunction: () => player.HasEffect<PumpkingsCapeEffect>());
+                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Eternity.PumpkingsCape.Asset.Value, Color.Lerp(Color.LightGoldenrodYellow, Color.OrangeRed, 0.5f), () => (float)Main.LocalPlayer.FargoSouls().shieldCD / cooldown, new(1, 2), activeFunction: () => player.HasEffect<PumpkingsCapeEffect>());
                 else if (player.HasEffect<DreadShellEffect>())
-                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Eternity.DreadShell.Asset.Value, Color.DarkRed, () => (float)Main.LocalPlayer.FargoSouls().shieldCD / cooldown, activeFunction: () => player.HasEffect<DreadShellEffect>());
+                    CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Eternity.DreadShell.Asset.Value, Color.DarkRed, () => (float)Main.LocalPlayer.FargoSouls().shieldCD / cooldown, new(1, -2), activeFunction: () => player.HasEffect<DreadShellEffect>());
                 else CooldownBarManager.Activate("ParryCooldown", FargoTexture.Content.Items.Accessories.Enchantments.SilverEnchant.Asset.Value, Color.Gray, () => (float)Main.LocalPlayer.FargoSouls().shieldCD / cooldown, activeFunction: () => player.HasEffect<SilverEffect>());
             }
         }

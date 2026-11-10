@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             FargoSoulsPlayer soulsPlayer = player.FargoSouls();
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("LightslingerCharge", FargoTexture.Content.Bosses.Lifelight.PixieNukeOld.Asset.Value, Color.Pink,
-                    () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
+                    () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, new(1, 3), true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
             if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 soulsPlayer.LightslingerHitShots = 0;
             else if (soulsPlayer.LightslingerHitShots == ReqShots && player.whoAmI == Main.myPlayer && soulsPlayer.ChargeSoundDelay <= 0)
@@ -129,7 +129,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Projectile.extraUpdates = 1;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 600;
-            Projectile.scale = 1.5f; //aaahH!!
         }
 
         const float RotationSpeed = 0.1f;

@@ -1,13 +1,11 @@
-﻿using Fargowiltas;
+﻿using System;
+using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -145,7 +143,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
             if (player.whoAmI == Main.myPlayer)
             {
-                CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, true, 0, () => np.NekomiSet);
+                CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, new(1, 4), true, 0, () => np.NekomiSet);
 
                 if (np.NekomiMeter >= maxMeter)
                     np.NekomiAttackReadyTimer = SuperAttackMaxWindow;

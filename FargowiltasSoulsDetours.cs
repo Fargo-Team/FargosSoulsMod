@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Common.Collections;
+﻿using System;
+using System.Linq;
+using System.Reflection;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -14,22 +17,16 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
-using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
-using Ionic.Zlib;
-using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
 using ReLogic.Content;
 using ReLogic.Graphics;
-using System;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -885,7 +882,7 @@ namespace FargowiltasSouls
         {
             var value = orig(self, damageSource, Damage, hitDirection, out info, pvp, quiet, cooldownCounter, dodgeable, armorPenetration, scalingArmorPenetration, knockback);
             int proj = damageSource.SourceProjectileType;
-            if ((proj == ModContent.ProjectileType<RemoteLightning>() || proj == ModContent.ProjectileType<RemoteLightningExplosion>()) && cooldownCounter == ImmunityCooldownID.WrongBugNet && self.HasEffect<RemoteControlDR>() && !self.HasBuff<SuperchargedBuff>())
+            if ((proj == ModContent.ProjectileType<RemoteLightning>() || proj == ModContent.ProjectileType<RemoteLightningExplosion>()) && cooldownCounter == ImmunityCooldownID.WrongBugNet && self.HasEffect<RemoteControlDR>() && (!self.HasBuff<SuperchargedBuff>() || self.HasEffect<InstallLightningEffect>()))
             {
                 int general = 0; //ImmunityCooldownID.General
                 int boss = ImmunityCooldownID.Bosses;

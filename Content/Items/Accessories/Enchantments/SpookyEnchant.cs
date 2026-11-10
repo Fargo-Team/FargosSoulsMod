@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             int cd = wiz ? 8 : 12;
             player.SetCooldown<SpookyEffect>(cd * 60);
             CooldownBarManager.Activate("SpookyEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.SpookyEnchant.Asset.Value, new(100, 78, 116),
-                () => Main.LocalPlayer.GetCooldown<SpookyEffect>() / (cd * 60f), true, activeFunction: player.HasEffect<SpookyEffect>);
+                () => Main.LocalPlayer.GetCooldown<SpookyEffect>() / (cd * 60f), default, true, activeFunction: player.HasEffect<SpookyEffect>);
         }
     }
 }

@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoTexture.Content.Items.Accessories.Enchantments.AncientShadowEnchant.Asset.Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 10), true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
+                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 10), default, true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {

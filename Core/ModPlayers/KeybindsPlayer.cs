@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.IncrementCooldownTowards<FreezingLungsKeyEffect>(-1, 0);
                 if (Player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("FreezingLungsCooldown", FargoTexture.Content.Items.Accessories.Eternity.FreezingLungs.Asset.Value, Color.LightBlue,
-                        () => Main.LocalPlayer.GetCooldown<FreezingLungsKeyEffect>() / (60f * 20), true, activeFunction: Main.LocalPlayer.HasEffect<FreezingLungsKeyEffect>, animationFrames: 7);
+                        () => Main.LocalPlayer.GetCooldown<FreezingLungsKeyEffect>() / (60f * 20), new(0, 2), true, activeFunction: Main.LocalPlayer.HasEffect<FreezingLungsKeyEffect>, animationFrames: 7);
             }
 
             #endregion

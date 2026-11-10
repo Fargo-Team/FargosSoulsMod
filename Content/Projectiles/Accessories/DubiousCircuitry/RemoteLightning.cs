@@ -1,10 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -30,10 +27,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
         {
             if (Projectile.tileCollide == false && Projectile.timeLeft < 295 * (Projectile.MaxUpdates - 1)) // account for base timeLeft
                 Projectile.tileCollide = true;
-            Player player = Main.player[Main.myPlayer];
-            int distance = (int)Projectile.Distance(player.Center);
-            bool safe = player.creativeGodMode || PlayerLoader.CanBeHitByProjectile(player, Projectile) == false || PlayerLoader.ImmuneTo(player, PlayerDeathReason.ByProjectile(player.whoAmI, Projectile.identity), ImmunityCooldownID.WrongBugNet, false) == true;
-            if (distance < 60 && !safe && player.HasEffect<RemoteControlDR>() && !player.HasBuff<SuperchargedBuff>())
+            Player player = Main.player[Player.FindClosest(Projectile.position, Projectile.width, Projectile.height)];
+            if (Projectile.Distance(player.Center) < 60 && RemoteControlDR.LightningCanHitPlayer(player, Projectile) && Projectile.velocity != Vector2.Zero)
                 Projectile.velocity = Projectile.SafeDirectionTo(player.Center) * 20f;
             return base.PreAI();
         }
@@ -44,12 +39,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            //info.Damage /= 2;
             target.AddBuff(BuffID.Electrified, 120);
             SoundEngine.PlaySound(SoundID.Item62);
             if (FargoSoulsUtil.HostCheck)
                 Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RemoteLightningExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
             Projectile.velocity = Vector2.Zero;
+            Projectile.netUpdate = true;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
@@ -71,14 +66,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             modifiers.SourceDamage *= 0f;
-            if (target.HasEffect<RemoteControlDR>() && !target.HasBuff<SuperchargedBuff>())
+            if (target.HasEffect<RemoteControlDR>() && RemoteControlDR.LightningCanHitPlayer(target, Projectile))
             {
                 modifiers.Knockback *= 0f;
                 modifiers.DisableSound();
             }
-            //doing it like this bc scaled projectile damage doesnt work?
-            if (target.FargoSouls().DubiousCircuitry) // no damage if dubious, DoT instead
+
+            if (target.FargoSouls().DubiousCircuitry) // 1 damage if dubious, DoT instead
                 return;
+
+            //doing it like this bc scaled projectile damage doesnt work?
             if (Main.masterMode) modifiers.SourceDamage.Flat += 270;
             else if (Main.expertMode) modifiers.SourceDamage.Flat += 180;
             else modifiers.SourceDamage.Flat += 120;

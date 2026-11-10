@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SolarEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.SolarEnchant.Asset.Value, SolarEnchant.NameColor,
-                    () => Main.LocalPlayer.GetCooldown<SolarFlareEffect>() / Cooldown, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
+                    () => Main.LocalPlayer.GetCooldown<SolarFlareEffect>() / Cooldown, default, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
 
             player.endurance += 0.2f * player.GetCooldown<SolarFlareEffect>() / Cooldown;
             if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem && modPlayer.WeaponUseTimer > 0)

@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Explorer
             {
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("ExplorerTimer", FargoTexture.Content.Items.Armor.Explorer.ExplorerHat.Asset.Value, Color.SandyBrown,
-                    () => (float)Main.LocalPlayer.FargoSouls().TimeSinceHurt / threshold, activeFunction: () => Main.LocalPlayer.GetModPlayer<ExplorerPlayer>().SetBonus, displayAtFull: false);
+                    () => (float)Main.LocalPlayer.FargoSouls().TimeSinceHurt / threshold, new(1, 8), activeFunction: () => Main.LocalPlayer.GetModPlayer<ExplorerPlayer>().SetBonus, displayAtFull: false);
             }
 
             if (hurtTimer >= threshold)

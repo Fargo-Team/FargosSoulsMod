@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 Charges = 0;
             }
             if (Charges > 0 && player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("RoseTintedVisorCharge", FargoTexture.Content.Items.Weapons.Challengers.RoseTintedVisor.Asset.Value, Color.Pink, () => (float)Charges / 6f, true, 60, () => Main.LocalPlayer.HeldItem == Item);
+                CooldownBarManager.Activate("RoseTintedVisorCharge", FargoTexture.Content.Items.Weapons.Challengers.RoseTintedVisor.Asset.Value, Color.Pink, () => (float)Charges / 6f, new(0, 5), true, 60, () => Main.LocalPlayer.HeldItem == Item);
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

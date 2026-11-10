@@ -20,6 +20,7 @@ public static class BloomParticleEmitter
         particle.SetBasicInfo(baseTexture: BloomCircleTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedScaleUpTime = scaleUpRatio;
         particle.NormalizedScaleDownTime = scaleDownRatio;
@@ -35,6 +36,7 @@ public static class BloomParticleEmitter
         particle.SetBasicInfo(BloomCircleTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedFadeInTime = fadeInRatio;
         particle.NormalizedFadeOutTime = fadeOutRatio;
@@ -49,6 +51,7 @@ public static class BloomParticleEmitter
         particle.SetBasicInfo(LightBallTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedScaleUpTime = scaleUpRatio;
         particle.NormalizedScaleDownTime = scaleDownRatio;
@@ -67,6 +70,7 @@ public static class BloomParticleEmitter
         particle.SetBasicInfo(LightBallTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedFadeInTime = fadeInRatio;
         particle.NormalizedFadeOutTime = fadeOutRatio;

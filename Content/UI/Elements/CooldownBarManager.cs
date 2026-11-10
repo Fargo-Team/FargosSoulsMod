@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         {
             FargoUIManager.Open<CooldownBarManager>();
         }
-        public static void Activate(string nameKey, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull = false, int fadeDelay = 0, Func<bool> activeFunction = null, int animationFrames = 1)
+        public static void Activate(string nameKey, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, Vector2 itemOffset = default, bool displayAtFull = false, int fadeDelay = 0, Func<bool> activeFunction = null, int animationFrames = 1)
         {
             if (!ClientConfig.Instance.CooldownBars)
                 return;
@@ -57,6 +57,7 @@ namespace FargowiltasSouls.Content.UI.Elements
 
                 freeBar.NameKey = nameKey;
                 freeBar.ItemTexture = itemTexture;
+                freeBar.ItemOffset = itemOffset;
                 freeBar.FillColor = fillColor;
                 freeBar.FillRatio = fillRatio;
                 freeBar.DisplayAtFull = displayAtFull;
@@ -66,7 +67,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
             else
             {
-                UICooldownBar newBar = new(nameKey, cooldownBar, cooldownFill, ticks, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
+                UICooldownBar newBar = new(nameKey, cooldownBar, cooldownFill, ticks, itemTexture, fillColor, fillRatio, itemOffset, displayAtFull, fadeDelay, activeFunction, animationFrames);
                 int nY = i;
                 newBar.Left.Set(x, 0);
                 newBar.Top.Set(y + nY * (SpaceBetweenBars + BarHeight), 0);

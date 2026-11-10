@@ -83,7 +83,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             int ai0 = (int)Projectile.ai[0];
             Vector2 offset = new Vector2(120, 0).RotatedBy(Projectile.ai[1]);
-            Projectile.Center = Main.npc[ai0].Center + offset;
+            if (Main.npc[ai0].Alive() && Main.npc[ai0].type == ModContent.NPCType<CosmosChampion>())
+                Projectile.Center = Main.npc[ai0].Center + offset;
             Projectile.ai[1] -= 0.17f;
             Projectile.rotation = Projectile.ai[1];
 

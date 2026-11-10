@@ -96,17 +96,23 @@ namespace FargowiltasSouls.Content.Items.Misc
             float chainRotation = directionToPlayer.ToRotation() - MathHelper.PiOver2;
             float distanceToPlayer = directionToPlayer.Length();
 
-            while (distanceToPlayer > 20f && !float.IsNaN(distanceToPlayer))
+            //this is normally a while check in vanilla code, changed to a loop bc i got tired of my game freezing after hooking for no reason???
+            //nothing about this code was different from regular vanilla hooks??????????????????????????????????????????
+            for (int i = 0; i < 300; i++)
             {
-                directionToPlayer /= distanceToPlayer;
-                directionToPlayer *= chainTexture.Height();
+                if (distanceToPlayer > 20f && !float.IsNaN(distanceToPlayer))
+                {
+                    directionToPlayer /= distanceToPlayer;
+                    directionToPlayer *= chainTexture.Height();
 
-                pos += directionToPlayer;
-                directionToPlayer = playerCenter - pos;
-                distanceToPlayer = directionToPlayer.Length();
+                    pos += directionToPlayer;
+                    directionToPlayer = playerCenter - pos;
+                    distanceToPlayer = directionToPlayer.Length();
 
-                Color drawColor = Lighting.GetColor(pos.ToTileCoordinates());
-                Main.EntitySpriteDraw(chainTexture.Value, pos - Main.screenPosition, chainTexture.Value.Bounds, drawColor, chainRotation, chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+                    Color drawColor = Lighting.GetColor(pos.ToTileCoordinates());
+                    Main.EntitySpriteDraw(chainTexture.Value, pos - Main.screenPosition, chainTexture.Value.Bounds, drawColor, chainRotation, chainTexture.Size() * 0.5f, 1f, SpriteEffects.None, 0);
+                }
+                else break;
             }
             return false;
         }

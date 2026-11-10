@@ -1817,9 +1817,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (target.buffType[i] == BuffID.BetsysCurse && target.buffTime[i] == 600)
                             {
-                                if (projectile.FargoSouls().ApprenticeSupportProjectile)
-                                    target.buffTime[i] = 30;
-                                else target.buffTime[i] = 300;
+                                target.buffTime[i] = 300;
                             }
                         }
                     }

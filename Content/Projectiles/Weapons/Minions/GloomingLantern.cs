@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     Projectile.localAI[0] += 1f * player.FargoSouls().CachedAttackSpeed;
                     if (player.whoAmI == Main.myPlayer && !player.FargoSouls().SoulofTheMaster)
-                        CooldownBarManager.Activate("LithosphericMinionCharge", FargoTexture.Content.Items.Accessories.Eternity.LithosphericLantern.Asset.Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
+                        CooldownBarManager.Activate("LithosphericMinionCharge", FargoTexture.Content.Items.Accessories.Eternity.LithosphericLantern.Asset.Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, new(1, -6), displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
                 }
                 if (Projectile.localAI[0] == chargeTime)
                 {

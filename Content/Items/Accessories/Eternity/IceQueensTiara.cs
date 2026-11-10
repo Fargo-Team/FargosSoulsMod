@@ -1,6 +1,7 @@
 ﻿ 
 using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -64,7 +65,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => (int)(player.GetTotalDamage(DamageClass.Magic).ApplyTo(330));
         public override void PostUpdateEquips(Player player)
         {
-            player.IncrementCooldownTowards<IceShieldEffect>(-1, 0);
+            if (player.IncrementCooldownTowards<IceShieldEffect>(-1, 0) && player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("IceQueenCooldown", FargoTexture.Content.Items.Accessories.Eternity.IceQueensTiara.Asset.Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / CD, new(1, 6), activeFunction: player.HasEffect<IceShieldEffect>);
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {

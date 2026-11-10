@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (wiz)
                 buildup *= 1.5f;
             modPlayer.BeetleCharge += buildup / 2000f;
-            CooldownBarManager.Activate("BeetleEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.BeetleEnchant.Asset.Value, new(109, 92, 133), () => (modPlayer.Beetles + modPlayer.BeetleCharge) / beetleCap, true, activeFunction: player.HasEffect<BeetleEffect>);
+            CooldownBarManager.Activate("BeetleEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.BeetleEnchant.Asset.Value, new(109, 92, 133), () => (modPlayer.Beetles + modPlayer.BeetleCharge) / beetleCap, default, true, activeFunction: player.HasEffect<BeetleEffect>);
             if (modPlayer.BeetleCharge > 1)
             {
                 modPlayer.BeetleCharge = 0;

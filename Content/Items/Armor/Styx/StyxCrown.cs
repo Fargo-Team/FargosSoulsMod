@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
 
             if (player.whoAmI == Main.myPlayer)
             {
-                CooldownBarManager.Activate("StyxCrownGraze", FargoTexture.Content.Items.Armor.Styx.StyxCrown.Asset.Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, true, 0, () => sp.StyxSet);
+                CooldownBarManager.Activate("StyxCrownGraze", FargoTexture.Content.Items.Armor.Styx.StyxCrown.Asset.Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, new(2, 5), true, 0, () => sp.StyxSet);
 
                 if (sp.StyxMeter >= maxMeter)
                     sp.StyxAttackReadyTimer = SuperAttackMaxWindow;

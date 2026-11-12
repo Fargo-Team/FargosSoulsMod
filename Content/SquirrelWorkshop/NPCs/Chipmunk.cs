@@ -1,9 +1,9 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using FargowiltasSouls.Content.SquirrelWorkshop;
+using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -71,10 +71,10 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             if (NPC.CountNPCS(Type) > 2)
                 return 0;
             float rate = 0;
-            var walls = SquirrelWorkshopUnsafeWalls.Types;
-            int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
-            int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
-            if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+
+            var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
+            Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
+            if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
                 rate = 0.34f;
 
             return rate;

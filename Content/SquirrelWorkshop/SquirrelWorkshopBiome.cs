@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,9 +24,30 @@ public class SquirrelWorkshopBiome : ModBiome
 
     //public override int Music => base.Music;
 
+    public override SceneEffectPriority Priority => SceneEffectPriority.BiomeHigh;
+
     public override bool IsBiomeActive(Player player)
     {
-        return base.IsBiomeActive(player);
+        // check each room rectangle for player hitbox
+        foreach (Rectangle rect in SquirrelWorkshopGenSystem.SquirrelWorkshopRooms)
+        {
+            // inflate rectangle a bit so detection works properly.
+            Rectangle trueRect = rect with { X = rect.X * 16, Y = rect.Y * 16, Width = rect.Width * 16, Height = rect.Height * 16 };
+            if (trueRect.Intersects(player.Hitbox))
+                return true;
+            
+        }
+        
+        return false;
+    }
+
+    public static bool NPCInBiome(Vector2 spawnPosition)
+    {
+        var walls = SquirrelWorkshopUnsafeWalls.Types;
+        int type = Main.tile[spawnPosition.ToTileCoordinates()].WallType;
+        if (walls.Contains(type))
+            return true;
+        return false;
     }
 }
 

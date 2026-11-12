@@ -1,10 +1,10 @@
-﻿ 
+﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
     public class SquirrelWorkshopUnsafeWalls : ModSystem
     {

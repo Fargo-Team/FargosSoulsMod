@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.SquirrelWorkshop.Items;
+using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using Microsoft.CodeAnalysis;
 using StructureHelper.API;
 using System;
@@ -13,6 +14,7 @@ using Terraria.ID;
 using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.SquirrelWorkshop
@@ -29,7 +31,21 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
         public static bool ShouldGenerate = true;
         public static bool GeneratedWorkshop = false;
-        public static List<Rectangle> Rooms = [];
+
+        internal static List<Rectangle> _rooms = [];
+        public static List<Rectangle> SquirrelWorkshopRooms = [];
+
+        public override void SaveWorldData(TagCompound tag)
+        {
+            tag["SquirrelWorkshopRooms"] = SquirrelWorkshopRooms;
+        }
+        public override void LoadWorldData(TagCompound tag)
+        {
+            if (tag.TryGet("SquirrelWorkshopRooms", out List<Rectangle> list))
+            {
+                SquirrelWorkshopRooms = list;
+            }
+        }
         public override void PreWorldGen()
         {
             GeneratedWorkshop = false;
@@ -199,7 +215,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         {
             Generator.GenerateStructure(path, pos, FargowiltasSouls.Instance);
 
-            Rooms.Add(rect);
+            _rooms.Add(rect);
+
+            // do not add tree to valid rooms list.
+            if (path != "Content/SquirrelWorkshop/Entrance1")
+                SquirrelWorkshopRooms.Add(rect);
 
             if (GenVars.structures != null)
                 GenVars.structures.AddProtectedStructure(rect);
@@ -351,7 +371,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             var dict = GetStructureEntrances(tempRoomPaths);
 
             // start at left entrance and go
-            Rooms = [];
+            _rooms = [];
             count = 0;
             roomPaths = tempRoomPaths; //[roomsDirectory + "/Squirrel_Workshop_fightLRUD", roomsDirectory + "/Squirrel_Workshop_FightLR"];
             roomEntrances = dict;
@@ -491,7 +511,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 TryGenerateDeadEnd(location.Position, location.Direction, location.PreviousRoom);
             }
 
-            var rooms = new List<Rectangle>(Rooms);
+            var rooms = new List<Rectangle>(_rooms);
             rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
 
             int chests = 12;
@@ -506,7 +526,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             {
                 for (int i = 0; i < 10000; i++)
                 {
-                    var room = WorldGen.genRand.NextFromCollection(Rooms);
+                    var room = WorldGen.genRand.NextFromCollection(_rooms);
                     Point p = WorldGen.genRand.NextVector2FromRectangle(room).ToPoint();
 
                     p = FargoSoulsUtil.FindGround(p);

@@ -283,11 +283,10 @@ IronEnchant: {
 	DisplayName: Iron Enchantment
 	Tooltip:
 		'''
-		Item grab range affects pickup items such as Hearts, Mana Stars and Nebula Boosters
+		Increased odds for great reforges (works from inventory or vanity slots)
+		Increases item grab range (works from inventory or vanity slots)
+		When equipped, item grab range also affects pickup items such as Hearts, Mana Stars and Nebula Boosters
 		Picking up an item or pickup increases damage reduction by 14% for 5 seconds
-		Following effects also work passively from inventory or vanity slots:
-		    Your reforges always grant a great prefix for +50% cost
-		    Increases item grab range
 		'Strike while the iron is hot'
 		'''
 	VanityTooltip:

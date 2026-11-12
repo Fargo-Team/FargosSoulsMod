@@ -391,7 +391,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 0 => ModContent.ItemType<AcornHammer>(),
                 1 => ModContent.ItemType<Sparkthrower>(),
                 2 => ModContent.ItemType<RazorleafStaff>(),
-                3 => ItemID.BlandWhip, // tail whip
+                3 => ModContent.ItemType<TailWhip>(),
                 4 => ModContent.ItemType<LivingWoodLure>(),
                 5 => ModContent.ItemType<WoodlandCharm>(),
                 _ => 0

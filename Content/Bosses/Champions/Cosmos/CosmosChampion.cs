@@ -1513,6 +1513,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 const int arcLength = 120;
                 for (int i = 0; i < circumference; i += arcLength)
                 {
+
                     float angle = i / radius;
                     if (angle > 2 * Math.PI - MathHelper.WrapAngle(MathHelper.ToRadians(safeRange)))
                         continue;
@@ -1520,10 +1521,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     float spawnOffset = radius;// + Main.rand.NextFloat(-16, 16);
                     Vector2 spawnPos = player.Center + spawnOffset * Vector2.UnitX.RotatedBy(angle + NPC.localAI[0]);
                     Vector2 attackVel = speed * player.DirectionFrom(spawnPos);
-                    Vector2 spawnVel = (spawnPos - NPC.Center) / 9f;
+                    Vector2 startPos = Vector2.Lerp(spawnPos, player.Center, 0.1f);
+                    Vector2 spawnVel = (spawnPos - startPos) / 9f;
                     float ai0 = player.Distance(spawnPos) / speed + 40;
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), startPos, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
                 }
             }
             else //scatter
@@ -1536,10 +1538,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     float distance = ai0 + NPC.ai[3] * offset;
                     Vector2 spawnPos = player.Center + distance * Vector2.UnitX.RotatedBy(2 * Math.PI / max * i + rotationOffset);
                     Vector2 attackVel = speed * player.DirectionFrom(spawnPos);// distance * player.DirectionFrom(spawnPos) / ai0;
-                    Vector2 spawnVel = (spawnPos - NPC.Center) / 9f;
+                    Vector2 startPos = Vector2.Lerp(spawnPos, player.Center, 0.1f);
+                    Vector2 spawnVel = (spawnPos - startPos) / 9f;
                     ai0 = distance / speed + 40;
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), startPos, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
                 }
             }
         }

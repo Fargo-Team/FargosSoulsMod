@@ -531,7 +531,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         else //stardust
                         {
                             NPC.ai[3] = 0;
-                            //type = 135;
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 const int max = 18;
@@ -1719,9 +1718,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     else if (NPC.ai[1] > 150 && NPC.ai[3] > -1)
                     {
                         if (NPC.ai[2] < 4 && NPC.ai[3] > 0)
-                            NPC.frame.Y = frameHeight * PunchFrame;
+                            NPC.frame.Y = frameHeight * HandsUpFrame1;
                         else
-                            NPC.frame.Y = frameHeight * HandsBackFrame;
+                            NPC.frame.Y = frameHeight * HandsUpFrame2;
                     }
                     break;
 

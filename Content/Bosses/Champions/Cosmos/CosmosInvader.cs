@@ -36,14 +36,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override bool CanHitPlayer(Player target)
         {
-            return target.hurtCooldowns[1] == 0;
+            return target.hurtCooldowns[1] == 0 && base.CanHitPlayer(target);
         }
 
         public override bool PreAI()
         {
             if (Main.rand.NextBool(3))
             {
-                int index2 = Dust.NewDust(Projectile.position + new Vector2(-10, 10), Projectile.width + 20, Projectile.height + 20, DustID.DungeonSpirit, 0.0f, 0.0f, 0, new Color(), 2.7f);
+                int index2 = Dust.NewDust(Projectile.position + new Vector2(-10, 10), Projectile.width + 20, Projectile.height + 20, DustID.DungeonSpirit, 0.0f, 0.0f, 0, new Color(), 2f);
                 Main.dust[index2].noGravity = true;
                 Dust dust = Main.dust[index2];
                 dust.position = Projectile.Center + new Vector2(4f, 0).RotatedByRandom(MathHelper.TwoPi);
@@ -54,65 +54,23 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (!spawned)
             {
                 spawned = true;
-                Projectile.frame = Main.rand.Next(4);
                 Projectile.scale = 0f;
-
+                SoundEngine.PlaySound(SoundID.NPCDeath7, Projectile.Center);
                 Projectile.timeLeft = (int)Projectile.ai[0];
             }
-            return true;
+            return base.PreAI();
         }
 
         public override void AI()
         {
             Projectile.velocity *= 1 + Projectile.ai[1];
-
             Projectile.rotation = MathHelper.Lerp(Projectile.rotation, 0f, 0.1f);
-
-            if (++Projectile.frameCounter >= 4)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Projectile.type])
-                    Projectile.frame = 0;
-            }
-
             Projectile.localAI[0]++;
         }
 
         public override void OnKill(int timeLeft) //vanilla explosion code echhhhhhhhhhh
         {
-            Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = 80;
-            Projectile.Center = Projectile.position;
-            SoundEngine.PlaySound(SoundID.Item25 with { Volume = 0.5f, Pitch = 0 }, Projectile.Center);
-            for (int index1 = 0; index1 < 2; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Main.dust[index2].position = Projectile.Center + Vector2.UnitY.RotatedByRandom(3.14159274101257) * (float)Main.rand.NextDouble() * Projectile.width / 2f;
-            }
-            for (int index1 = 0; index1 < 5; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.BubbleBurst_Blue, 0.0f, 0.0f, 200, new Color(), 3.7f);
-                Main.dust[index2].position = Projectile.Center + Vector2.UnitY.RotatedByRandom(3.14159274101257) * (float)Main.rand.NextDouble() * Projectile.width / 2f;
-                Main.dust[index2].noGravity = true;
-                Dust dust = Main.dust[index2];
-                dust.velocity *= 3f;
-            }
-            for (int index1 = 0; index1 < 5; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.DungeonSpirit, 0.0f, 0.0f, 0, new Color(), 2.7f);
-                Main.dust[index2].position = Projectile.Center + Vector2.UnitX.RotatedByRandom(3.14159274101257).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2()) * Projectile.width / 2f;
-                Main.dust[index2].noGravity = true;
-                Dust dust = Main.dust[index2];
-                dust.velocity *= 3f;
-            }
-            for (int index1 = 0; index1 < 2; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 0, new Color(), 1.5f);
-                Main.dust[index2].position = Projectile.Center + Vector2.UnitX.RotatedByRandom(3.14159274101257).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2()) * Projectile.width / 2f;
-                Main.dust[index2].noGravity = true;
-                Dust dust = Main.dust[index2];
-                dust.velocity *= 3f;
-            }
+
         }
 
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
@@ -147,9 +105,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 for (float i = 0; i < 3; i++)
                     Main.EntitySpriteDraw(tex2.Value, Projectile.Center - Main.screenPosition + Offset, tex2.Frame(), new Color(20, 40, 100, 0), Projectile.velocity.ToRotation() + MathHelper.PiOver2, new(65, 30), new Vector2((0.1f + (i * 0.1f)), (1f + (i * 0.33f)) * (Projectile.velocity.Length() / 12f)) * new Vector2(0.5f, (float)(1f + (Math.Sin((GlobalTimer.Value / 20f) + (i / 4f)) * 0.2f))), SpriteEffects.None);
 
+            float rot = Projectile.timeLeft - Projectile.ai[0] > -10 ? MathHelper.Lerp(MathHelper.Pi, 0, (Projectile.timeLeft - Projectile.ai[0]) / -10f) : 0;
             for (float i = 0; i < 3; i++)
-                Main.EntitySpriteDraw(tex.Value, Projectile.Center - Main.screenPosition + Offset, tex.Frame(), Color.Gray.MultiplyRGBA(new(Projectile.scale, Projectile.scale, Projectile.scale, Projectile.scale)).MultiplyRGBA(new(0.3f, 0.3f, 0.5f, 0f)), 0f, tex.Frame().Size() / 2f, (1f + ((0.3f + (float)(Math.Sin(GlobalTimer.Value / 50f) * 0.15f)) * i)) * sc, SpriteEffects.None);
-            Main.EntitySpriteDraw(tex.Value, Projectile.Center - Main.screenPosition + Offset, tex.Frame(), Color.White.MultiplyRGBA(new(Projectile.scale, Projectile.scale, Projectile.scale, Projectile.scale)), 0f, tex.Frame().Size() / 2f, sc, SpriteEffects.None);
+                Main.EntitySpriteDraw(tex.Value, Projectile.Center - Main.screenPosition + Offset, tex.Frame(), Color.Gray.MultiplyRGBA(new(Projectile.scale, Projectile.scale, Projectile.scale, Projectile.scale)).MultiplyRGBA(new(0.3f, 0.3f, 0.5f, 0f)), rot, tex.Frame().Size() / 2f, (1f + ((0.3f + (float)(Math.Sin(GlobalTimer.Value / 50f) * 0.15f)) * i)) * sc, SpriteEffects.None);
+            Main.EntitySpriteDraw(tex.Value, Projectile.Center - Main.screenPosition + Offset, tex.Frame(), Color.White.MultiplyRGBA(new(Projectile.scale, Projectile.scale, Projectile.scale, Projectile.scale)), rot, tex.Frame().Size() / 2f, sc, SpriteEffects.None);
 
             return false;
         }

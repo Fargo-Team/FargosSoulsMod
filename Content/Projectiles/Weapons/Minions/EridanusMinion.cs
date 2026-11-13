@@ -94,24 +94,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                                 float length = player.Distance(npc.Center) - 300;
                                 if (length > 300)
                                     length = 300;
+                                if (length < -50)
+                                    length = -50;
                                 Vector2 home = player.Center + player.SafeDirectionTo(npc.Center) * length;
                                 Projectile.Center = Vector2.Lerp(Projectile.Center, home, 0.15f);
                                 Projectile.velocity *= 0.8f;
 
-                                if (++Projectile.localAI[0] > 5) //spam close range fists
+                                if (++Projectile.localAI[0] > 8) //close range fists
                                 {
                                     Projectile.localAI[0] = 0;
                                     if (Main.myPlayer == Projectile.owner && player.HeldItem.CountsAsClass(DamageClass.Melee))
                                     {
-                                        const float maxRange = 700;
-                                        int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.SafeDirectionTo(npc.Center) * 40, 16f * Projectile.SafeDirectionTo(npc.Center).RotatedByRandom(MathHelper.ToRadians(15)),
-                                            ModContent.ProjectileType<EridanusFist>(), (int)(Projectile.originalDamage * Main.player[Projectile.owner].GetDamage(DamageClass.Melee).Additive / 3), Projectile.knockBack / 2, Main.myPlayer, maxRange);
-                                        if (p != Main.maxProjectiles)
-                                            Main.projectile[p].CritChance = (int)player.ActualClassCrit(DamageClass.Melee);
+                                        int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.SafeDirectionTo(npc.Center) * 60, 16f * Projectile.SafeDirectionTo(npc.Center).RotatedByRandom(MathHelper.ToRadians(8)),
+                                            ModContent.ProjectileType<EridanusFist>(), (int)(Projectile.originalDamage * Main.player[Projectile.owner].GetDamage(DamageClass.Melee).Additive / 1.5f), Projectile.knockBack / 2, Main.myPlayer);
                                     }
                                 }
 
-                                Projectile.frame = player.HeldItem.CountsAsClass(DamageClass.Melee) ? 6 : 5;
+                                Projectile.frame = player.HeldItem.CountsAsClass(DamageClass.Melee) && Projectile.localAI[0] >= 4 ? 6 : 5;
                                 Projectile.rotation = Projectile.SafeDirectionTo(npc.Center).ToRotation();
                                 if (Projectile.spriteDirection < 0)
                                     Projectile.rotation += (float)Math.PI;
@@ -131,10 +130,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                                     Projectile.localAI[0] = 0;
                                     if (Main.myPlayer == Projectile.owner && player.HeldItem.CountsAsClass(DamageClass.Ranged))
                                     {
-                                        int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 12f * Projectile.SafeDirectionTo(npc.Center), ModContent.ProjectileType<EridanusBullet>(),
+                                        Vector2 vel = 20f * Projectile.SafeDirectionTo(npc.Center);
+                                        int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<EridanusBullet>(),
                                             (int)(Projectile.originalDamage * Main.player[Projectile.owner].GetDamage(DamageClass.Ranged).Additive * 1.5f), Projectile.knockBack * 2, Main.myPlayer, npc.whoAmI);
-                                        if (p != Main.maxProjectiles)
-                                            Main.projectile[p].CritChance = (int)player.ActualClassCrit(DamageClass.Ranged);
                                     }
                                 }
 
@@ -174,15 +172,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                                             Vector2 spawnPos = Projectile.Center;
                                             spawnPos.X += Main.rand.NextFloat(-250, 250);
                                             spawnPos.Y -= 600f;
-
-                                            Vector2 vel = 10f * npc.DirectionFrom(spawnPos);
-
+                                            Vector2 vel = 20f * npc.DirectionFrom(spawnPos);
                                             spawnPos += npc.velocity * Main.rand.NextFloat(10f);
-
-                                            int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, vel, ProjectileID.LunarFlare,
-                                                (int)(Projectile.originalDamage * player.GetDamage(DamageClass.Magic).Additive / 2), Projectile.knockBack / 2, Main.myPlayer, 0, npc.Center.Y);
-                                            if (p != Main.maxProjectiles)
-                                                Main.projectile[p].CritChance = (int)player.ActualClassCrit(DamageClass.Magic);
+                                            int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, vel, ModContent.ProjectileType<EridanusMeteor>(),
+                                                (int)(Projectile.originalDamage * player.GetDamage(DamageClass.Magic).Additive / 2), Projectile.knockBack / 2, Main.myPlayer);
                                         }
                                     }
                                 }
@@ -210,10 +203,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                                     Projectile.localAI[0] = 0;
                                     if (Main.myPlayer == Projectile.owner && !playerIsAttacking)
                                     {
-                                        int modifier = Math.Sign(Projectile.Center.Y - npc.Center.Y);
-                                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + 3000 * Projectile.DirectionFrom(npc.Center) * modifier,
-                                            Projectile.SafeDirectionTo(npc.Center) * modifier, ModContent.ProjectileType<EridanusDeathray>(),
-                                            Projectile.damage, Projectile.knockBack / 4, Main.myPlayer);
+                                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center - 60 * Projectile.DirectionFrom(npc.Center),
+                                            Projectile.SafeDirectionTo(npc.Center), ModContent.ProjectileType<EridanusDeathray>(),
+                                            Projectile.damage, Projectile.knockBack / 4, Main.myPlayer, ai1: npc.whoAmI);
                                     }
                                 }
 
@@ -299,7 +291,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity.Y = cap * Math.Sign(Projectile.velocity.Y);
         }
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
+        public override bool? CanDamage() => false;
 
         public override bool? CanCutTiles() => false;
 

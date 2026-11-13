@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             else if (Projectile.ai[0] <= 90)
             {
                 Projectile.scale = (Projectile.ai[0] - 50) / 40 * maxScale;
-                Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
+                Projectile.alpha = 0;// 255 - (int)(255 * Projectile.scale / maxScale);
                 Projectile.rotation = Projectile.rotation - 0.1570796f;
 
                 if (Main.rand.NextBool())
@@ -279,14 +279,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Black * Projectile.Opacity, -Projectile.rotation, origin2, Projectile.scale * 1.25f, SpriteEffects.FlipHorizontally, 0);
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-
-
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float radius = texture2D13.Width * Projectile.scale / 2;
             var blackTile = TextureAssets.MagicPixel;

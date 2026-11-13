@@ -509,7 +509,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         else if (NPC.ai[3] == 2) //nebula
                         {
                             NPC.ai[3]++;
-                            //type = 242;
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 for (int j = -1; j <= 1; j++) //to both sides
@@ -1171,7 +1170,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                     if (NPC.ai[1] > 60)
                     {
-                        if (++NPC.ai[3] == 3)
+                        if (++NPC.ai[3] == 4)
                         {
                             SoundEngine.PlaySound(SoundID.Item20, NPC.Center);
 
@@ -1197,7 +1196,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 }
                             }
                         }
-                        else if (NPC.ai[3] > 6)
+                        else if (NPC.ai[3] > 8)
                         {
                             NPC.ai[3] = 0;
                         }

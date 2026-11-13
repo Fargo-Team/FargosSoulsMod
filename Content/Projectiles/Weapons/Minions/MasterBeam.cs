@@ -56,8 +56,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.localAI[0] == 0f)
             {
                 Vector2 spawnPos = Projectile.Center;
-                SoundEngine.PlaySound(SoundID.Item130 with { Volume = 0.6f, Pitch = 0.5f}, spawnPos);
-                SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Volume = 0.4f, Pitch = 0.5f }, spawnPos);
+                //SoundEngine.PlaySound(SoundID.Item130 with { Volume = 0.6f, Pitch = 0.5f}, spawnPos);
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Volume = 0.2f, Pitch = 0.5f }, spawnPos);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;

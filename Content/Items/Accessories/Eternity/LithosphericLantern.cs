@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //SkullCharm.PassiveEffects(player, item);
             //DreadShell.PassiveEffects(player, item);
         }
-        public static void ActiveEffect(Player player, Item item)
+        public static void ActiveEffect(Player player, Item item, bool minions = true)
         {
             PassiveEffect(player, item);
             player.AddEffect<LithosphericEffect>(item);
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             WyvernFeather.ActiveEffects(player, item);
             //RunicCandle.ActiveEffects(player, item);
             WretchedPouch.ActiveEffects(player, item);
-            CrystalSkull.ActiveEffects(player, item, false);
+            CrystalSkull.ActiveEffects(player, item, false, minions);
             DreadShell.ActiveEffects(player, item);
         }
 

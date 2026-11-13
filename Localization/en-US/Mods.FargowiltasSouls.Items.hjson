@@ -291,7 +291,7 @@ IronEnchant: {
 		'''
 	VanityTooltip:
 		'''
-		Your reforges always grant a great prefix for +50% cost
+		Increased odds for great reforges
 		Increases item grab range
 		'''
 	WizardEffect: Increases grab range, increases damage reduction to 28%

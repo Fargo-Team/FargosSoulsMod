@@ -21,9 +21,9 @@ StatSheet: {
 Biomes.SquirrelWorkshop: Беличья мастерская
 Standard: Обычный режим
 Eternity: Режим Вечность
-// EternityShort: Eternity
+EternityShort: Вечность
 Masochist: Режим Мазохиста
-// MasochistShort: Masochist
+MasochistShort: Мазохист
 EternityEnabled: Включён режим Вечность
 MasochistEnabled: Включён режим Мазохиста
 EternityDisabled: Режим Вечность выключен

@@ -2633,7 +2633,7 @@ WalkingRick: {
 
 TophatSquirrelBanner: {
 	DisplayName: Bandeira do Esquilo com Cartola
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Top Hat Squirrel"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.TophatSquirrelCritter.DisplayName}"
 }
 
 TwentyTwoPainting: {
@@ -3740,7 +3740,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	// DisplayName: Cactus Mimic Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Cactus Mimic"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.CactusMimic.DisplayName}"
 }
 
 CactusStaff: {
@@ -4386,17 +4386,17 @@ BoxLantern: {
 
 FlonxBanner: {
 	// DisplayName: Flonx Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Flonx.DisplayName}"
 }
 
 HarpoyleBanner: {
 	// DisplayName: Harpoyle Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Harpoyle.DisplayName}"
 }
 
 VagrantSoulBanner: {
 	// DisplayName: Vagrant Soul Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.VagrantSoul.DisplayName}"
 }
 
 PlanksSwitch: {
@@ -4406,12 +4406,12 @@ PlanksSwitch: {
 
 SnowElementalBanner: {
 	// DisplayName: Snow Elemental Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SnowElemental.DisplayName}"
 }
 
 WendidogBanner: {
 	// DisplayName: Wendidog Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Wendidog.DisplayName}"
 }
 
 WendidogSkull: {
@@ -4517,7 +4517,7 @@ BounshroomInABottle: {
 
 BungusBanner: {
 	// DisplayName: Bungus Banner
-	// Tooltip: ""
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Bungus.DisplayName}"
 }
 
 BounshroomInABalloon: {
@@ -4651,24 +4651,24 @@ Beel: {
 
 ChipmunkBanner: {
 	// DisplayName: Chipmunk Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Chipmunk"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Chipmunk.DisplayName}"
 }
 
 SquirrelBruteBanner: {
 	// DisplayName: Squirrel Brute Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Brute"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelBrute.DisplayName}"
 }
 
 SquirrelSquireBanner: {
 	// DisplayName: Squirrel Squire Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Squire"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelSquire.DisplayName}"
 }
 
 SquirrelMageBanner: {
 	// DisplayName: Squirrel Mage Banner
 	/* Tooltip:
 		'''
-		{$CommonItemTooltip.BannerBonus}Squirrel Mage
+		{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelMage.DisplayName}
 		{$CycleStyle}
 		''' */
 }

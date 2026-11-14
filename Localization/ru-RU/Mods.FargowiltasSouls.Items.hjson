@@ -2526,7 +2526,7 @@ WalkingRick: {
 
 TophatSquirrelBanner: {
 	DisplayName: Знамя белки в цилиндре
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка в цилиндре"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.TophatSquirrelCritter.DisplayName}"
 }
 
 TwentyTwoPainting: {
@@ -3667,7 +3667,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	DisplayName: Знамя мимика-кактуса
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Мимик-кактус"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.CactusMimic.DisplayName}"
 }
 
 CactusStaff: {
@@ -4313,17 +4313,17 @@ BoxLantern: {
 
 FlonxBanner: {
 	DisplayName: Знамя флонкса
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Флонкс"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Flonx.DisplayName}"
 }
 
 HarpoyleBanner: {
 	DisplayName: Знамя гарпульи
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Гарпулья"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Harpoyle.DisplayName}"
 }
 
 VagrantSoulBanner: {
 	DisplayName: Знамя странствующей души
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Странствующая душа"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.VagrantSoul.DisplayName}"
 }
 
 PlanksSwitch: {
@@ -4333,12 +4333,12 @@ PlanksSwitch: {
 
 SnowElementalBanner: {
 	DisplayName: Знамя снежного элементаля
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Снежный элементаль"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SnowElemental.DisplayName}"
 }
 
 WendidogBanner: {
 	DisplayName: Знамя вендипса
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Вендипёс"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Wendidog.DisplayName}"
 }
 
 WendidogSkull: {
@@ -4444,7 +4444,7 @@ BounshroomInABottle: {
 
 BungusBanner: {
 	DisplayName: Знамя прыгрибка
-	// Tooltip: ""
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Bungus.DisplayName}"
 }
 
 BounshroomInABalloon: {
@@ -4578,26 +4578,26 @@ Beel: {
 
 ChipmunkBanner: {
 	DisplayName: Знамя бурундука
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Бурундук"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Chipmunk.DisplayName}"
 }
 
 SquirrelBruteBanner: {
 	DisplayName: Знамя белки-вышибалы
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Brute"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelBrute.DisplayName}"
 }
 
 SquirrelSquireBanner: {
 	DisplayName: Знамя белки-оруженосца
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка оруженосец"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelSquire.DisplayName}"
 }
 
 SquirrelMageBanner: {
 	DisplayName: Знамя белки-мага
-	Tooltip:
+	/* Tooltip:
 		'''
-		{$CommonItemTooltip.BannerBonus}Белка-маг
+		{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelMage.DisplayName}
 		{$CycleStyle}
-		'''
+		''' */
 }
 
 SquirrelPawcart: {

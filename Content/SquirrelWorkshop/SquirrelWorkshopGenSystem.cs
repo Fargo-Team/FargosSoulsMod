@@ -53,94 +53,14 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         public override void PostUpdateEverything()
         {
             base.PostUpdateEverything();
-            /*
+            
             if (Main.mouseLeft && Main.mouseLeftRelease)
             {
-                Point p = Main.MouseWorld.ToPoint();
-
-                p = FargoSoulsUtil.FindGround(p);
-                int c = WorldGen.PlaceChest(p.X, p.Y - 1, (ushort)ModContent.TileType<PlanksChestTile>(), false);
-                if (c >= 0)
-                {
-                    var chest = Main.chest[c];
-
-                    var itemsToAdd = new List<(int type, int stack)>();
-
-                    // main item
-                    int index = 0;
-                    // surface chest loot + new loot
-                    int specialItem = index switch
-                    {
-                        0 => ItemID.Spear,
-                        1 => ItemID.Blowpipe,
-                        2 => ItemID.WandofSparking,
-                        3 => ItemID.Aglet,
-                        // acorn mallet
-                        // sparkthrower
-                        // ??
-                        // tail whip
-                        _ => 0
-                    };
-
-                    itemsToAdd.Add((specialItem, 1));
-                    int pulls = 3;
-                    var indices = Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList();
-
-                    for (int j = 0; j < indices.Count; j++)
-                    {
-                        switch (indices[j])
-                        {
-                            case 0: // random herb
-                                int herb = ItemID.HerbBag;
-                                itemsToAdd.Add((herb, Main.rand.Next(1, 4)));
-                                break;
-                            case 1: // random potion
-                                int pot = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.ShinePotion, ItemID.NightOwlPotion, ItemID.MiningPotion, ItemID.BuilderPotion]);
-                                itemsToAdd.Add((pot, Main.rand.Next(1, 3)));
-                                break;
-                            case 2: // consumables
-                                int con1 = Main.rand.NextFromCollection([ItemID.Glowstick, ItemID.ThrowingKnife, ItemID.Shuriken, ItemID.WoodenArrow]);
-                                int con2 = Main.rand.NextFromCollection([ItemID.Bomb, ItemID.Grenade, ItemID.RecallPotion]);
-                                itemsToAdd.Add((con1, Main.rand.Next(20, 61)));
-                                itemsToAdd.Add((con2, Main.rand.Next(3, 6)));
-                                break;
-                            case 3: // healing pot
-                                itemsToAdd.Add((ItemID.LesserHealingPotion, Main.rand.Next(3, 6)));
-                                break;
-                            case 4: // misc
-                                int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle, ItemID.Acorn]);
-                                itemsToAdd.Add((misc1, Main.rand.Next(10, 31)));
-                                break;
-                            case 5: // money
-                                itemsToAdd.Add((ItemID.SilverCoin, Main.rand.Next(5, 21)));
-                                break;
-                            case 6: // bars
-                                int bar = Main.rand.NextFromCollection([ItemID.CopperBar, ItemID.TinBar]);
-                                itemsToAdd.Add((bar, Main.rand.Next(3, 11)));
-                                break;
-                        }
-                    }
-
-                    int chestItemIndex = 0;
-                    foreach (var (type, stack) in itemsToAdd)
-                    {
-                        Item item = new();
-                        item.SetDefaults(type);
-                        item.stack = stack;
-                        chest.item[chestItemIndex] = item;
-                        chestItemIndex++;
-                        if (chestItemIndex >= 40)
-                            break;
-                    }
-
-                    //curChest += 1;
-                }
-
                 //Main.NewText(count);
                 //GenerateWorkshop(Main.MouseWorld.ToTileCoordinates().X, Main.MouseWorld.ToTileCoordinates().Y);
                 //Main.NewText(count);
             }
-            */
+            
         }
         public static bool[] AllowedTiles = [];
         private int getStepIndex(List<GenPass> tasks, string name) // lazily copied from bobw
@@ -378,26 +298,40 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             GenerateFromCore(new(hubPos.X, hubPos.Y), new(size.X, size.Y));
             return true;
         }
-        public static List<(int, int)> GetChestLoot(int specialItemIndex, bool worldGen = true)
+
+        public static int[] PrimaryLoot =>
+        [
+            ModContent.ItemType<AcornHammer>(),
+            ModContent.ItemType<Sparkthrower>(),
+            ModContent.ItemType<RazorleafStaff>(),
+            ModContent.ItemType<TailWhip>(),
+            ModContent.ItemType<LivingWoodLure>(),
+            ModContent.ItemType<WoodlandCharm>(),
+        ];
+        public static int[] SecondaryLoot =>
+        [
+            ModContent.ItemType<SquirrelPawcart>(),
+            ItemID.Aglet,
+            ItemID.Radar,
+        ];
+        public static List<(int, int)> GetChestLoot(int primaryItemIndex, int secondaryItemIndex, bool worldGen = true)
         {
             var itemsToAdd = new List<(int type, int stack)>();
 
             // main item
-            int index = specialItemIndex;
-            index %= 6;
-            // surface chest loot + new loot
-            int specialItem = index switch
-            {
-                0 => ModContent.ItemType<AcornHammer>(),
-                1 => ModContent.ItemType<Sparkthrower>(),
-                2 => ModContent.ItemType<RazorleafStaff>(),
-                3 => ModContent.ItemType<TailWhip>(),
-                4 => ModContent.ItemType<LivingWoodLure>(),
-                5 => ModContent.ItemType<WoodlandCharm>(),
-                _ => 0
-            };
+            int primaryIndex = primaryItemIndex;
+            primaryIndex %= PrimaryLoot.Length;
 
-            itemsToAdd.Add((specialItem, 1));
+            int secondaryIndex = secondaryItemIndex;
+            secondaryItemIndex %= SecondaryLoot.Length;
+            // surface chest loot + new loot
+            int primaryItem = PrimaryLoot[primaryIndex];
+            int secondaryItem = SecondaryLoot[secondaryIndex];
+
+            itemsToAdd.Add((primaryItem, 1));
+            if (worldGen ? WorldGen.genRand.NextBool(3) : Main.rand.NextBool(3))
+                itemsToAdd.Add((secondaryItem, 1));
+            
             int pulls = 3;
             var indices = worldGen ? 
                 Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList() :
@@ -515,11 +449,17 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
 
             int chests = 12;
-            int specialItems = 6;
+            int specialItems = PrimaryLoot.Length;
+            int secondaryItems = SecondaryLoot.Length;
             var specialIndices = Enumerable.Range(0, chests + 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
+            var secondaryIndices = Enumerable.Range(0, chests + 1).OrderBy(_ => WorldGen.genRand.Next()).ToList();
             for (int j = 0; j < specialIndices.Count; j++)
             {
                 specialIndices[j] %= specialItems;
+            }
+            for (int s = 0; s < secondaryIndices.Count; s++)
+            {
+                secondaryIndices[s] %= secondaryItems;
             }
 
             for (int curChest = 0; curChest < chests; curChest++)
@@ -537,7 +477,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     {
                         var chest = Main.chest[c];
 
-                        var itemsToAdd = GetChestLoot(specialIndices[curChest]);
+                        var itemsToAdd = GetChestLoot(specialIndices[curChest], secondaryIndices[curChest]);
 
                         int chestItemIndex = 0;
                         foreach (var (type, stack) in itemsToAdd)

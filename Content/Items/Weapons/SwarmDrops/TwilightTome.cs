@@ -23,9 +23,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void SetDefaults()
         {
             Item.noMelee = true;
-            Item.damage = 610;
+            Item.damage = 570;
             Item.DamageType = DamageClass.Magic;
-            Item.mana = 40;
+            Item.mana = 70;
             Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.width = 44;
             Item.height = 48;

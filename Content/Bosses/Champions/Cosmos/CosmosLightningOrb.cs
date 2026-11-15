@@ -6,12 +6,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosLightningOrb : TerraLightningOrb
     {
-        public override string Texture => "Terraria/Images/Projectile_465";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.MagnetSphereBall);
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.MagnetSphereBall];
 
+        }
         public override void SetDefaults()
         {
             base.SetDefaults();
             Projectile.timeLeft = 600;
+            Projectile.scale = 1.3f;
         }
 
         public override bool? CanDamage()

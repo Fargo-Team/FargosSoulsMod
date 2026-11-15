@@ -17,6 +17,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             base.SetDefaults();
             Projectile.timeLeft = 600;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.scale = 1.3f;
         }
 

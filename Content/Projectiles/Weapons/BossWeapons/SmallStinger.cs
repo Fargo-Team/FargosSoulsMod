@@ -1,11 +1,8 @@
-﻿ 
-using System;
+﻿using System;
 using System.Linq;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -33,10 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.minion = false;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 120;
-            Projectile.width = 10;
-            Projectile.height = 18;
-            Projectile.height = 28;
-            Projectile.width = 14;
+            Projectile.height = 21;
+            Projectile.width = 21;
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.usesLocalNPCImmunity = true;
@@ -93,9 +88,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 //dust from stinger
                 if (Main.rand.NextBool())
                 {
-                    int num92 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptGibs, 0f, 0f, 0, default, 0.9f);
-                    Main.dust[num92].noGravity = true;
-                    Main.dust[num92].velocity *= 0.5f;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.t_Honey);
+                    d.noGravity = true;
+                    d.velocity /= 2f;
+                    d.velocity -= Projectile.velocity / 3f;
                 }
             }
         }

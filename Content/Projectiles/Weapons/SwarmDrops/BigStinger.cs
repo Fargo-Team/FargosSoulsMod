@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 240;
-            Projectile.width = 22;
-            Projectile.height = 38;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.extraUpdates = 2;
 
             Projectile.penetrate = 1;
@@ -95,9 +95,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 //dust from stinger
                 if (Main.rand.NextBool())
                 {
-                    int num92 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptGibs);
-                    Main.dust[num92].noGravity = true;
-                    Main.dust[num92].velocity *= 0.5f;
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.t_Honey);
+                    d.noGravity = true;
+                    d.velocity -= Projectile.velocity / 3f;
                 }
             }
         }
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
             }
             if (!Main.dedServ)
-                Gore.NewGore(Projectile.GetSource_Death(), Projectile.Bottom, Projectile.velocity, ModContent.Find<ModGore>(Mod.Name, "BigStingerGore").Type, Projectile.scale);
+                Gore.NewGore(Projectile.GetSource_Death(), Projectile.Center, Projectile.velocity, ModContent.Find<ModGore>(Mod.Name, "BigStingerGore").Type, Projectile.scale);
             SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
         }
 
@@ -180,7 +180,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 float progress = 1 - Projectile.ai[2] / 20f;
                 int num = (int)Math.Round(Projectile.oldPos.Length * progress);
                 Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-                FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f, Shader.Shader, 25);
+                FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f + (Projectile.velocity * (Projectile.numUpdates + Projectile.extraUpdates)), Shader.Shader, 25);
             }
 
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;

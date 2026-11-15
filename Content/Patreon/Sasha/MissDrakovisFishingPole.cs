@@ -254,7 +254,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //minion
                 case 3:
-                    Item.damage = 400;
+                    Item.damage = 360;
                     Item.DamageType = DamageClass.Summon;
                     Item.shoot = ModContent.ProjectileType<FishMinion>();
                     Item.useAmmo = AmmoID.None;

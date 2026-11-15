@@ -133,8 +133,8 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale - (0.05f * (i - 1)), effects);
             }
-
-            float strength = Main.IsItDay() && Projectile.Center.ToTileCoordinates().Y < Main.worldSurface ? 0.33f : 1f;
+            float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+            float strength = lightLevel >= 1f && Projectile.Center.ToTileCoordinates().Y < Main.worldSurface ? 0.33f : 1f;
             for (int j = 0; j < 3; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 3f).ToRotationVector2() * (Main.rand.NextFloat(2, 8) * strength);

@@ -53,8 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Vector2 spawnPos = Projectile.Center;
                 if (Projectile.ai[0] == 0f)
                     spawnPos += Projectile.velocity * 3000;
-                SoundEngine.PlaySound(SoundID.Item12, spawnPos);
-                SoundEngine.PlaySound(SoundID.Item14, spawnPos);
+                SoundEngine.PlaySound(SoundID.Item91 with { Volume = 0.75f }, spawnPos);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;

@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 Projectile.ai[1] = 1f;
                 Projectile.localAI[0] = -Main.rand.Next(48);
-                SoundEngine.PlaySound(SoundID.Item34, Projectile.position);
+                SoundEngine.PlaySound(SoundID.Item34 with { Volume = 0.5f, Pitch = 1f, MaxInstances = 10}, Projectile.position);
             }
             if (Projectile.ai[1] >= 1.0 && Projectile.ai[1] < (double)num1)
             {

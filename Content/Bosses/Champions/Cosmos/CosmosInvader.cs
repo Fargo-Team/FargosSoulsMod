@@ -66,6 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.velocity *= 1 + Projectile.ai[1];
             Projectile.rotation = MathHelper.Lerp(Projectile.rotation, 0f, 0.1f);
             Projectile.localAI[0]++;
+            Projectile.scale = 1;
         }
 
         public override void OnKill(int timeLeft) //vanilla explosion code echhhhhhhhhhh
@@ -100,10 +101,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             var tex2 = AssetReferences.Assets.Textures.AdditiveTextures.BlobGlow.Asset;
 
             float sc = 2f - Projectile.scale;
+            float trailLength = Projectile.velocity.Length() / (Projectile.type == ModContent.ProjectileType<CosmosInvader>() ? 36f : 12f);
 
             if (Projectile.localAI[0] > 20)
                 for (float i = 0; i < 3; i++)
-                    Main.EntitySpriteDraw(tex2.Value, Projectile.Center - Main.screenPosition + Offset, tex2.Frame(), new Color(20, 40, 100, 0), Projectile.velocity.ToRotation() + MathHelper.PiOver2, new(65, 30), new Vector2((0.1f + (i * 0.1f)), (1f + (i * 0.33f)) * (Projectile.velocity.Length() / 12f)) * new Vector2(0.5f, (float)(1f + (Math.Sin((GlobalTimer.Value / 20f) + (i / 4f)) * 0.2f))), SpriteEffects.None);
+                    Main.EntitySpriteDraw(tex2.Value, Projectile.Center - Main.screenPosition + Offset, tex2.Frame(), new Color(20, 40, 100, 0), Projectile.velocity.ToRotation() + MathHelper.PiOver2, new(65, 30), new Vector2((0.1f + (i * 0.1f)), (1f + (i * 0.33f)) * (trailLength)) * new Vector2(1f, (float)(1f + (Math.Sin((GlobalTimer.Value / 20f) + (i / 4f)) * 0.2f))), SpriteEffects.None);
 
             float rot = Projectile.timeLeft - Projectile.ai[0] > -10 ? MathHelper.Lerp(MathHelper.Pi, 0, (Projectile.timeLeft - Projectile.ai[0]) / -10f) : 0;
             for (float i = 0; i < 3; i++)

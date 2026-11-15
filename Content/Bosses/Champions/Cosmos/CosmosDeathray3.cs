@@ -36,7 +36,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             }
             if (Projectile.localAI[0] == 0f)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.Zombie104, Projectile.Center + 3000 * Projectile.velocity);
+                SoundEngine.PlaySound(FargosSoundRegistry.GenericDash, Projectile.Center + 3000 * Projectile.velocity);
+                SoundEngine.PlaySound(FargosSoundRegistry.Zombie104 with { Pitch = 0.2f, Volume = 0.4f, MaxInstances = 1 }, Projectile.Center + 3000 * Projectile.velocity);
             }
             float num801 = 3f;
             Projectile.localAI[0] += 1f;

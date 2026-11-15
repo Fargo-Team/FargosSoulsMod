@@ -678,7 +678,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 int spinHalf = (int)(spinStart + (spinEnd - spinStart) / 2);
 
                 int off = 5;
-                if (Timer == spinHalf - off || Timer == spinHalf + off)
+                if ((Timer == spinHalf - off || Timer == spinHalf + off) && NPC.CountNPCS(ModContent.NPCType<SnowElemental>()) < 5)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -687,7 +687,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                         Vector2 vel = dirX * Vector2.UnitX * 2;
                         var pos = player.Center + Vector2.UnitX * (150 * dirX + Main.rand.NextFloat(-50, 50));
                         pos = FargoSoulsUtil.FindGround(pos) - Vector2.UnitY * 8;
-                        FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, ModContent.NPCType<SnowElemental>());
+                        FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, ModContent.NPCType<SnowElemental>(), velocity: vel);
                     }
                 }
             }

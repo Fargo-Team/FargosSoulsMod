@@ -1,6 +1,7 @@
-using System;
+using System.Collections.Generic;
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.BossBags;
 using Microsoft.Xna.Framework;
@@ -47,11 +48,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Item.noMelee = true;
         }
 
-
-        public override bool CanUseItem(Player player)
-        {
-            return base.CanUseItem(player);
-        }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<SpiritLongbowHoldout>()] >= 1)
@@ -100,23 +96,18 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
             float rot = Projectile.velocity.ToRotation();
 
-            Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
-
-            Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
-            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 18;
-
             bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || player.WillSwapItemNextUse();
             player.heldProj = Projectile.whoAmI;
             player.SetDummyItemTime(2);
+
             Projectile.timeLeft++;
+            Projectile.rotation = rot + MathHelper.Pi;
+            Projectile.spriteDirection = Projectile.direction = player.FargoSouls().GetLocalMousePosition().DirectionTo(player.Center).X < 0 ? 1 : -1;
+            player.ChangeDir(Projectile.direction);
+            Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
+            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 18;
             if (charge < chargeMax)
             {
-                Projectile.rotation = rot + MathHelper.Pi;
-
-                Projectile.direction = player.FargoSouls().GetLocalMousePosition().DirectionTo(player.Center).X < 0 ? 1 : -1;
-                Projectile.spriteDirection = Projectile.direction;
-
-                player.ChangeDir(Projectile.direction);
                 int amount = (int)MathHelper.Lerp(1, 4, charge / chargeMax + 0.2f);
                 Player.CompositeArmStretchAmount stretch = Player.CompositeArmStretchAmount.Full;
                 switch (amount)
@@ -150,6 +141,18 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                 }
                 else
                 {
+                    Item item = player.HeldItem;
+                    Dictionary<int, Item> Dict = ContentSamples.ItemsByType;
+                    if (player.PickAmmo(item, out int type, out _, out _, out _, out int usedAmmo) && Dict[usedAmmo].consumable && !player.IsAmmoFreeThisShot(item, Dict[usedAmmo], type))
+                    {
+                        Item ammo = player.FindAmmo([usedAmmo]);
+                        CombinedHooks.OnConsumeAmmo(player, item, ammo);
+                        if (ammo.stack <= 0)
+                        {
+                            ammo.active = false;
+                            ammo.TurnToAir();
+                        }
+                    }
                     charge = 0;
                 }
 
@@ -214,29 +217,30 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Projectile.velocity.Y += 0.1f;
             Projectile.rotation = Projectile.velocity.ToRotation();
 
-            if (Projectile.timeLeft % 1 == 0)
+            if (Projectile.ai[0] > 1)
             {
                 for (int i = -1; i <= 1; i += 2)
                 {
-                    new SparkParticle(Projectile.Center + Projectile.rotation.ToRotationVector2() * 32 + Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2 * -i) * 12, -Projectile.velocity.RotatedBy(MathHelper.PiOver4 * 0.15 * i) * 0.2f, Color.Magenta * 0.3f, 1f, 32).Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center + Projectile.rotation.ToRotationVector2() * 32 + Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2 * -i) * 12, Velocity = -Projectile.velocity.RotatedBy(MathHelper.PiOver4 * 0.15f * i) * 0.2f, DrawColor = Color.Gray * 0.12f, Scale = new(0.33f, 1f), Lifetime = 32};
+                    SparkParticleEmitter.SpawnGravitySpark(p, 0f);
                 }
             }
-            
 
-                if (Projectile.ai[1] >= 3 * (40 / Projectile.velocity.Length())) //adjust this 40 according to max shoot speed
+            if (Projectile.ai[1] >= 3 * (40 / Projectile.velocity.Length())) //adjust this 40 according to max shoot speed
+            {
+                if (Main.myPlayer == Projectile.owner)
                 {
-                    if (Main.myPlayer == Projectile.owner)
-                    {
-                        int SplitDamage = (int)(Projectile.originalDamage / 2.5f);
-                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 4f, ModContent.ProjectileType<SpiritArrowFlame>(), SplitDamage, Projectile.knockBack, Projectile.owner);
-                    }
-                    Projectile.ai[1] = 0;
-                    //spawn spirit  flame
+                    int SplitDamage = (int)(Projectile.originalDamage / 2.5f);
+                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 4f, ModContent.ProjectileType<SpiritArrowFlame>(), SplitDamage, Projectile.knockBack, Projectile.owner);
                 }
+                Projectile.ai[1] = 0;
+            }
+
             if (Projectile.ai[0] > 600f)
             {
                 Projectile.Kill();
             }
+
             Projectile.ai[0] += 1f;
             Projectile.ai[1] += 1f;
         }
@@ -250,7 +254,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
                 else d.scale *= 0.7f;
-
             }
         }
 

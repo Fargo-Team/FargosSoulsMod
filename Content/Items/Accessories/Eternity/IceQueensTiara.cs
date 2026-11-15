@@ -96,10 +96,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             // shatter shield
             foreach (Projectile proj in Main.projectile)
             {
-                if (proj.TypeAlive<IceShield>() && proj.owner == player.whoAmI)
+                if (proj.TypeAlive<IceShield>() && proj.owner == player.whoAmI && proj.FargoSouls().TimeFrozen == 0)
                 {
                     proj.damage *= 3;
                     proj.ai[0] = IceShield.ShatterTime - 1;
+                    proj.netUpdate = true;
                 }
             }
         }

@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             {
                 foreach (var header in LoadedHeaders)
                 {
-                    SoulTogglerHeader listHeader = new($"[i:{header.Item}] " + header.HeaderDescription, header.Mod.Name ?? "FargowiltasSouls", header.Item);
+                    SoulTogglerHeader listHeader = new(header.HeaderDescription, header.Mod.Name ?? "FargowiltasSouls", header.Item);
                     string[] headerWords = header.Name.Split(' ');
                     IEnumerable<Toggle> headerToggles = toggler.Toggles.Values.Where((toggle) =>
                     {

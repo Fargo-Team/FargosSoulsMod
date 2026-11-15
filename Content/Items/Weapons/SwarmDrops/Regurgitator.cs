@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.damage = 130;
             Item.DamageType = DamageClass.Magic;
             Item.channel = true;
-            Item.mana = 12;
+            Item.mana = 20;
             Item.width = 24;
             Item.height = 24;
             Item.useTime = 8;

@@ -87,8 +87,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
-            if (owner.whoAmI == Main.myPlayer)
-                mousePos = Main.MouseWorld;
             Projectile regurg = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], ModContent.ProjectileType<RegurgitatorHeld>());
             Vector2 regurgpos = regurg == null ? owner.Center : regurg.Center + regurg.velocity + new Vector2(-20, regurg.direction * 22).RotatedBy(regurg.rotation);
             NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1200, true));
@@ -135,6 +133,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 case 5: //appendaged to the regrug
                     Projectile.rotation = Projectile.DirectionTo(regurgpos).ToRotation() - MathHelper.PiOver2;
                     Projectile.spriteDirection = Math.Sign(Projectile.position.X - regurgpos.X);
+
+                    if (Timer < 30 && Projectile.numHits < 1)
+                    {
+                        Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.AngleTo(target.Center), 0.04f);
+                        Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
+                    }
 
                     if (Timer > 15 && Timer < 30)
                         Projectile.velocity *= 0.95f;

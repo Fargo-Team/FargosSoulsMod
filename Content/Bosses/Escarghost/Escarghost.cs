@@ -678,7 +678,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 int spinHalf = (int)(spinStart + (spinEnd - spinStart) / 2);
 
                 int off = 5;
-                if ((Timer == spinHalf - off || Timer == spinHalf + off) && NPC.CountNPCS(ModContent.NPCType<SnowElemental>()) < 5)
+                if ((Timer == spinHalf - off || Timer == spinHalf + off) && NPC.CountNPCS(ModContent.NPCType<SnowElemental>()) < 4)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {

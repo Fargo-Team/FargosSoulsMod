@@ -124,6 +124,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 return false;
             if (NPC.ai[0] == 1 && NPC.ai[2] < 60) //doing punches with a lot of reposition
                 return false;
+
+            if (NPC.ai[0] == 15) //prevent drifting into player while timestopped
+                return false;
             return true;
         }
         ref float Animation => ref NPC.ai[0];

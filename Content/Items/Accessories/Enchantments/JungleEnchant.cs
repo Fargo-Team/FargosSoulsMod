@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!modPlayer.ChlorophyteEnchantActive) // jungle
             {
                 float range = player.ForceEffect<JungleDashEffect>() ? 500f : 200f;
-                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Distance(player.Center) < range))
+                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Hostile() && target.Distance(player.Center) < range))
                 {
                     SoundEngine.PlaySound(SoundID.Grass, target.Center);
                     SoundEngine.PlaySound(SoundID.Item43 with { Pitch = 0.5f, MaxInstances = 1 }, target.Center);
@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             else // chloro
             {
                 float range = 500f;
-                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Distance(player.Center) < range))
+                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Hostile() && target.Distance(player.Center) < range))
                 {
                     SoundEngine.PlaySound(SoundID.Grass, target.Center);
                     SoundEngine.PlaySound(SoundID.Item43 with { Pitch = 0.5f, MaxInstances = 1 }, target.Center);

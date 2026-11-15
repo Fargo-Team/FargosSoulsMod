@@ -405,6 +405,10 @@ namespace FargowiltasSouls.Content.Items
                         balanceNumber = 0.67f;
                         return EModeChange.Nerf;
 
+                    case ItemID.LastPrism:
+                        balanceTextKeys = ["Damage"];
+                        balanceNumber = 0.75f;
+                        return EModeChange.Nerf;
 
                     case ItemID.MoonlordTurretStaff:
                         balanceTextKeys = ["Damage"];

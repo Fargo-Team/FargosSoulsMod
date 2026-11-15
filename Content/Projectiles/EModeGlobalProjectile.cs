@@ -1595,6 +1595,14 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
+                case ProjectileID.LastPrism:
+                case ProjectileID.LastPrismLaser:
+                    if (PerformSafetyChecks(projectile, ItemID.LastPrism, out _, "Damage"))
+                    {
+                        modifiers.SourceDamage *= 0.75f;
+                    }
+                    break;
+
                 case ProjectileID.MoonlordTurretLaser:
                     if (PerformSafetyChecks(projectile, ItemID.MoonlordTurretStaff, out _, "Damage"))
                     {

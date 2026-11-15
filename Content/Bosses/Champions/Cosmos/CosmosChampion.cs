@@ -1,5 +1,7 @@
-﻿using Fargowiltas.Content.Items.Tiles;
-using Fargowiltas.Content.NPCs;
+﻿using System;
+using System.IO;
+using System.Linq;
+using Fargowiltas.Content.Items.Tiles;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -22,9 +24,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -89,7 +88,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void SetDefaults()
         {
             NPC.width = 80;
-            NPC.height = 100;
+            NPC.height = 80;
             NPC.damage = 115;
             NPC.defense = 70;
             NPC.lifeMax = 500000;
@@ -367,91 +366,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CosmosMoon>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 2 / 7), 0f, Main.myPlayer, MathHelper.TwoPi / max * i + startRotation, NPC.whoAmI);
                             }
 
-                            //Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -2);
-
                             epicMe = 1f;
-                        }
-
-                        Vector2 size = new(500, 500);
-                        Vector2 spawnPos = NPC.Center;
-                        spawnPos.X -= size.X / 2;
-                        spawnPos.Y -= size.Y / 2;
-
-                        for (int num615 = 0; num615 < 30; num615++)
-                        {
-                            int num616 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
-                            Main.dust[num616].velocity *= 1.4f;
-                        }
-
-                        for (int num617 = 0; num617 < 50; num617++)
-                        {
-                            int num618 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                            Main.dust[num618].noGravity = true;
-                            Main.dust[num618].velocity *= 7f;
-                            num618 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                            Main.dust[num618].velocity *= 3f;
-                        }
-
-                        for (int num619 = 0; num619 < 2; num619++)
-                        {
-                            float scaleFactor9 = 0.4f;
-                            if (num619 == 1) scaleFactor9 = 0.8f;
-                            int num620 = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, default, Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore97 = Main.gore[num620];
-                            gore97.velocity.X++;
-                            Gore gore98 = Main.gore[num620];
-                            gore98.velocity.Y++;
-                            num620 = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, default, Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore99 = Main.gore[num620];
-                            gore99.velocity.X--;
-                            Gore gore100 = Main.gore[num620];
-                            gore100.velocity.Y++;
-                            num620 = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, default, Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore101 = Main.gore[num620];
-                            gore101.velocity.X++;
-                            Gore gore102 = Main.gore[num620];
-                            gore102.velocity.Y--;
-                            num620 = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, default, Main.rand.Next(61, 64));
-                            Main.gore[num620].velocity *= scaleFactor9;
-                            Gore gore103 = Main.gore[num620];
-                            gore103.velocity.X--;
-                            Gore gore104 = Main.gore[num620];
-                            gore104.velocity.Y--;
-                        }
-
-
-                        for (int k = 0; k < 20; k++) //make visual dust
-                        {
-                            Vector2 dustPos = spawnPos;
-                            dustPos.X += Main.rand.Next((int)size.X);
-                            dustPos.Y += Main.rand.Next((int)size.Y);
-
-                            for (int i = 0; i < 20; i++)
-                            {
-                                int dust = Dust.NewDust(dustPos, 32, 32, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                                Main.dust[dust].velocity *= 1.4f;
-                            }
-
-                            for (int i = 0; i < 10; i++)
-                            {
-                                int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                                Main.dust[dust].noGravity = true;
-                                Main.dust[dust].velocity *= 7f;
-                                dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                                Main.dust[dust].velocity *= 3f;
-                            }
-
-                            float scaleFactor9 = 0.5f;
-                            for (int j = 0; j < 2; j++)
-                            {
-                                int gore = Gore.NewGore(NPC.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                                Main.gore[gore].velocity *= scaleFactor9;
-                                Main.gore[gore].velocity.X += 1f;
-                                Main.gore[gore].velocity.Y += 1f;
-                            }
                         }
                     }
 
@@ -462,12 +377,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                         NPC.netUpdate = true;
 
-                        SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Fargowiltas/Assets/Sounds/CityBusterExplosion") with { Pitch = 1f, Volume = 0.6f }, NPC.Center);
 
                         if (!Main.dedServ && Main.LocalPlayer.active)
                             ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-
-                        //int type; //for dust
 
                         if (NPC.ai[3] == 0) //solar
                         {
@@ -496,7 +409,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 if (!Main.dedServ)
-                                    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.8f, Pitch = 0.5f }, NPC.Center);
+                                    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.5f, Pitch = 0.5f }, NPC.Center);
                                 const int max = 16;
                                 for (int i = 0; i < max; i++)
                                 {
@@ -509,7 +422,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         else if (NPC.ai[3] == 2) //nebula
                         {
                             NPC.ai[3]++;
-                            //type = 242;
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 for (int j = -1; j <= 1; j++) //to both sides
@@ -532,7 +444,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         else //stardust
                         {
                             NPC.ai[3] = 0;
-                            //type = 135;
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 const int max = 18;
@@ -663,7 +574,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     }
                     break;
 
-                case 1: //deathray punches, p2 only
+                case 1: //deathray punch dashes, p2 only
                     {
                         if (NPC.ai[1] == 1)
                         {
@@ -805,12 +716,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 {
                                     Vector2 spawnPos = NPC.Center + new Vector2(distance, 0f).RotatedBy(rotation * i);
                                     int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, Vector2.Zero, ModContent.ProjectileType<CosmosFireball>(), damage, 0f, Main.myPlayer, NPC.whoAmI, rotation * i);
-                                    //if (p != Main.maxProjectiles && !(WorldSavingSystem.MasochistMode && NPC.localAI[2] != 0f)) Main.projectile[p].timeLeft = 300;
                                 }
                             }
                         }
 
-                        int threshold = 70; //NPC.localAI[2] == 0 ? 70 : 50;
+                        int threshold = 70;
                         if (WorldSavingSystem.MasochistModeReal)
                             threshold = 50;
                         if (++NPC.ai[2] <= threshold)
@@ -826,6 +736,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                             if (NPC.ai[2] == threshold)
                             {
+                                SoundEngine.PlaySound(FargosSoundRegistry.GenericDash, NPC.Center);
+                                SoundEngine.PlaySound(SoundID.Item116, NPC.Center);
+
                                 NPC.velocity = 42f * NPC.SafeDirectionTo(player.Center);
                                 NPC.netUpdate = true;
                             }
@@ -843,7 +756,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 {
                                     if (!Main.dedServ && Main.LocalPlayer.active)
                                         ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-
+                                    SoundEngine.PlaySound(new SoundStyle("Fargowiltas/Assets/Sounds/CityBusterExplosion") with { Pitch = 1f, Volume = 0.4f }, NPC.Center);
                                     if (FargoSoulsUtil.HostCheck) //chain explosions
                                     {
                                         Vector2 baseDirection = NPC.SafeDirectionTo(player.Center);
@@ -1000,8 +913,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     goto case 0;
 
                 case 9: //shen ray and balls torture
-                    if (NPC.ai[1] == 1)
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
 
                     if (NPC.ai[2] == 0)
                     {
@@ -1039,6 +950,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                     }
                                 }
                             }
+                        }
+
+                        if (NPC.localAI[0] == 85)
+                        {
+                            SoundEngine.PlaySound(FargosSoundRegistry.ThrowShort, NPC.Center);
                         }
 
                         NPC.rotation = NPC.SafeDirectionTo(player.Center).ToRotation();
@@ -1171,7 +1087,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                     if (NPC.ai[1] > 60)
                     {
-                        if (++NPC.ai[3] == 3)
+                        if (++NPC.ai[3] == 4)
                         {
                             SoundEngine.PlaySound(SoundID.Item20, NPC.Center);
 
@@ -1197,7 +1113,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 }
                             }
                         }
-                        else if (NPC.ai[3] > 6)
+                        else if (NPC.ai[3] > 8)
                         {
                             NPC.ai[3] = 0;
                         }
@@ -1224,9 +1140,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 case 13: //multi-punch to uppercut
                     {
                         int firstAttackTime = 220;
+                        Vector2 playerOldCenter = player.oldPosition + player.Size / 2; //laziest nerf for this attack oat
                         if (++NPC.ai[1] < firstAttackTime)
                         {
-                            targetPos = player.Center;
+                            targetPos = playerOldCenter;
                             targetPos.X += 300 * (NPC.Center.X < targetPos.X ? -1 : 1);
                             Movement(targetPos, 1.2f, 32f, useAntiWobble: false);
 
@@ -1270,7 +1187,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                                 aimVarianceDegrees += 6;
                                             }
 
-                                            SprayPunch(player.Center, max, aimVarianceDegrees);
+                                            SprayPunch(playerOldCenter, max, aimVarianceDegrees);
                                         }
                                         else
                                         {
@@ -1423,7 +1340,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         NPC.localAI[0] = Main.rand.NextFloat(2 * (float)Math.PI);
 
                         if (!Main.dedServ)
-                            SoundEngine.PlaySound(FargosSoundRegistry.ZaWarudo, player.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.ZaWarudo with { Volume = 0.7f}, player.Center);
                     }
                     else if (NPC.ai[1] < 210)
                     {
@@ -1514,6 +1431,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 const int arcLength = 120;
                 for (int i = 0; i < circumference; i += arcLength)
                 {
+
                     float angle = i / radius;
                     if (angle > 2 * Math.PI - MathHelper.WrapAngle(MathHelper.ToRadians(safeRange)))
                         continue;
@@ -1521,10 +1439,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     float spawnOffset = radius;// + Main.rand.NextFloat(-16, 16);
                     Vector2 spawnPos = player.Center + spawnOffset * Vector2.UnitX.RotatedBy(angle + NPC.localAI[0]);
                     Vector2 attackVel = speed * player.DirectionFrom(spawnPos);
-                    Vector2 spawnVel = (spawnPos - NPC.Center) / 9f;
+                    Vector2 startPos = Vector2.Lerp(spawnPos, player.Center, 0.1f);
+                    Vector2 spawnVel = (spawnPos - startPos) / 9f;
                     float ai0 = player.Distance(spawnPos) / speed + 40;
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), startPos, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
                 }
             }
             else //scatter
@@ -1537,10 +1456,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     float distance = ai0 + NPC.ai[3] * offset;
                     Vector2 spawnPos = player.Center + distance * Vector2.UnitX.RotatedBy(2 * Math.PI / max * i + rotationOffset);
                     Vector2 attackVel = speed * player.DirectionFrom(spawnPos);// distance * player.DirectionFrom(spawnPos) / ai0;
-                    Vector2 spawnVel = (spawnPos - NPC.Center) / 9f;
+                    Vector2 startPos = Vector2.Lerp(spawnPos, player.Center, 0.1f);
+                    Vector2 spawnVel = (spawnPos - startPos) / 9f;
                     ai0 = distance / speed + 40;
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), startPos, spawnVel, ModContent.ProjectileType<CosmosInvaderTime>(), damage, 0f, Main.myPlayer, ai0, attackVel.ToRotation(), attackVel.Length());
                 }
             }
         }
@@ -1717,9 +1637,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     else if (NPC.ai[1] > 150 && NPC.ai[3] > -1)
                     {
                         if (NPC.ai[2] < 4 && NPC.ai[3] > 0)
-                            NPC.frame.Y = frameHeight * PunchFrame;
+                            NPC.frame.Y = frameHeight * HandsUpFrame1;
                         else
-                            NPC.frame.Y = frameHeight * HandsBackFrame;
+                            NPC.frame.Y = frameHeight * HandsUpFrame2;
                     }
                     break;
 

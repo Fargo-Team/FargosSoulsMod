@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
             if (Projectile.localAI[1] == 0)
             {
-                SoundEngine.PlaySound(SoundID.Item88, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item89 with { Volume = 0.3f, MaxInstances = 4}, Projectile.Center);
                 Projectile.position = Projectile.Center;
                 Projectile.scale = Projectile.localAI[2] == 0 ? Main.rand.NextFloat(1.5f, 4f) //ensure no gaps
                     : 3f;

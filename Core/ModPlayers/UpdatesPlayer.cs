@@ -579,9 +579,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SentrySlotsNonstack > 0)
                 Player.maxTurrets += SentrySlotsNonstack;
 
-            if (HeartofTheMaster) // remove regular minion toggle once galactic toggle is available
-                Toggler_MinionsDisabled = false;
-
             if (GalacticMinionsDeactivated)
             {
                 int accessoryminioncount = DeactivatedMinionEffectCount;

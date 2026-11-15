@@ -52,14 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
             }
         }
 
-        public override void Load() => On_Player.StopExtraJumpInProgress += Doshit;
-
-        public void Doshit(On_Player.orig_StopExtraJumpInProgress orig, Player self)
-        {
-            orig(self);
-        }
-
-        public override float GetDurationMultiplier(Player player) => 1f;
+        public override float GetDurationMultiplier(Player player) => 0.75f;
         public override void UpdateHorizontalSpeeds(Player player)
         {
             player.runAcceleration *= 4f;

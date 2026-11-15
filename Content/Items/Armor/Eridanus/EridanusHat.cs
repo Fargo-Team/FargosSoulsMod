@@ -1,9 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
- 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -90,24 +88,18 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
             player.statManaMax2 += 30;
             player.maxMinions += 3;
 
-            //if (player.whoAmI == Main.myPlayer && fargoPlayer.DoubleTap)
-            //fargoPlayer.EridanusEmpower = !fargoPlayer.EridanusEmpower;
-
             if (fargoPlayer.EridanusEmpower)
             {
                 if (fargoPlayer.EridanusTimer % ClassDuration == 1) //make dust whenever changing classes
                 {
                     SoundEngine.PlaySound(SoundID.Item4, player.Center);
-
-                    int type;
-                    switch (fargoPlayer.EridanusTimer / ClassDuration)
+                    int type = (fargoPlayer.EridanusTimer / ClassDuration) switch
                     {
-                        case 0: type = 127; break; //solar
-                        case 1: type = 229; break; //vortex
-                        case 2: type = 242; break; //nebula
-                        default: type = 135; break; //stardust
-                    }
-
+                        0 => DustID.SolarFlare,
+                        1 => DustID.Vortex,
+                        2 => DustID.PinkTorch,
+                        _ => DustID.PurificationPowder,
+                    };
                     const int max = 100; //make some indicator dusts
                     for (int i = 0; i < max; i++)
                     {
@@ -118,30 +110,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
                         Main.dust[d].noGravity = true;
                         Main.dust[d].velocity = vector7;
                     }
-
-                    for (int i = 0; i < 50; i++) //make some indicator dusts
-                    {
-                        int d = Dust.NewDust(player.position, player.width, player.height, type, 0f, 0f, 0, default, 2.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].velocity *= 24f;
-                    }
-
-                    //if (Main.myPlayer == player.whoAmI)
-                    //{
-                    //    for (int i = 0; i < Main.maxProjectiles; i++) //clear minions
-                    //    {
-                    //        if (Main.projectile[i].active && Main.projectile[i].owner == player.whoAmI
-                    //            && Main.projectile[i].type != ModContent.ProjectileType<Projectiles.Minions.EridanusMinion>()
-                    //            && Main.projectile[i].minionSlots > 0)
-                    //        {
-                    //            Main.projectile[i].Kill();
-                    //        }
-                    //    }
-                    //}
                 }
 
-                if (++fargoPlayer.EridanusTimer > ClassDuration * 4) //handle loop
+                fargoPlayer.EridanusTimer++;
+                if (fargoPlayer.EridanusTimer > ClassDuration * 4) //handle loop
                 {
                     fargoPlayer.EridanusTimer = 0;
                 }

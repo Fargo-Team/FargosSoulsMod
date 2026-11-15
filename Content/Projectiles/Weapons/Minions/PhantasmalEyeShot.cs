@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.IsFinalExtraUpdate())
             {
                 if (Projectile.localAI[1] == 0)
-                    SoundEngine.PlaySound(SoundID.Item125 with { Pitch = 0.8f, Volume = 0.5f, MaxInstances = 1}, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item125 with { Pitch = 0.8f, Volume = 0.1f, MaxInstances = 1}, Projectile.Center);
                 Projectile.localAI[1]++;
                 if (Projectile.Opacity < 1f && Projectile.localAI[1] < 600)
                     Projectile.Opacity += 0.1f;

@@ -75,15 +75,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
 
+            fargoPlayer.SoulofTheMaster = true;
+            player.AddEffect<MasoTrueEyeMinion>(Item);
+
             BionomicCluster.PassiveEffect(player, Item);
             LithosphericLantern.PassiveEffect(player, Item);
 
             BionomicCluster.ActiveEffect(player, Item);
-            LithosphericLantern.ActiveEffect(player, Item);
-
-            fargoPlayer.SoulofTheMaster = true;
-
-            player.AddEffect<MasoTrueEyeMinion>(Item);
+            LithosphericLantern.ActiveEffect(player, Item, false);
 
             //stat modifiers
             DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();

@@ -24,13 +24,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 6);
         }
-        public static void ActiveEffects(Player player, Item item, bool hasDownsides)
+        public static void ActiveEffects(Player player, Item item, bool hasDownsides, bool minions = true)
         {
             player.buffImmune[BuffID.Dazed] = true;
             player.buffImmune[BuffID.Webbed] = true;
             player.aggro -= 400;
             player.FargoSouls().CrystalSkull = true;
-            player.AddEffect<PungentMinion>(item);
+            if (minions)
+                player.AddEffect<PungentMinion>(item);
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

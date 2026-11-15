@@ -284,20 +284,19 @@ IronEnchant: {
 	DisplayName: Зачарование железа
 	Tooltip:
 		'''
-		Дальность подбора предметов влияет и на подбираемые предметы
-		К подбираемым предметам относятся лечащие сердца, звёзды маны и усилители туманности
+		Увеличивает шанс получить префикс лучше (работает из инвентаря и слотов для украшений)
+		Увеличивает дальность подбора предметов (работает из инвентаря и слотов для украшений)
+		Если экипировать, дальность подбора также будет влиять на подбираемые усиления
+		К подбираемым усилениям относятся лечащие сердца, звёзды маны и усилители туманности
 		Подбор любого предмета увеличивает ваше сопротивление урону на 14% на 5 секунд
-		Следующие эффекты также работают в инвентаре и слотах для украшений:
-		    Перековки всегда дают наилучший префикс, но стоят на 50% дороже
-		    Увеличивает дальность подбора предметов
 		«Куй железо, пока горячо»
 		'''
 	VanityTooltip:
 		'''
-		Перековки всегда дают наилучший префикс, но стоят на 50% дороже
+		Увеличивает шанс получить префикс лучше
 		Увеличивает дальность подбора предметов
 		'''
-	WizardEffect: Дистанция подбора предметов увеличена, сопротивление урону увеличено до 28%
+	WizardEffect: Дальность подбора предметов увеличена, сопротивление урону увеличено до 28%
 }
 
 JungleEnchant: {
@@ -1908,7 +1907,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/EarthForce] Вы получаете бонусы к защите, пока не атакуете, и бонусы к атаке, пока атакуете
 		[i:FargowiltasSouls/EarthForce] Увеличивает постепенный урон на 100%; увеличивает высоту и скорость прыжка; удерживайте ВНИЗ, чтобы падать быстрее
 		[i:FargowiltasSouls/TerraForce] Терра-лучи взрываются при попадании; вы получаете меньше урона от ослаблений; увеличивает размеры ваших ближних оружий
-		[i:FargowiltasSouls/TerraForce] Парирования увеличивают шанс крит. удара на 25%, пока вы не получите урон; увеличивает дистанцию подбора предметов, предметы подбора дают сопротивление урону
+		[i:FargowiltasSouls/TerraForce] Парирования увеличивают шанс крит. удара на 25%, пока вы не получите урон; увеличивает дальность подбора предметов, подбираемые усиления дают сопротивление урону
 		[i:FargowiltasSouls/TimberForce] При подборе предметов подбора даёт перекрутку шанса крит. удара и усиливает терра-лучи, позволяя им срезать защиту
 		[i:FargowiltasSouls/TimberForce] Улучшенные крюки и периодические звёзды маны при попадании; ускоряет заполнение записей в бестиарий и даёт скидку за них
 		«Истинный повелитель Террарии»
@@ -2527,7 +2526,7 @@ WalkingRick: {
 
 TophatSquirrelBanner: {
 	DisplayName: Знамя белки в цилиндре
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка в цилиндре"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.TophatSquirrelCritter.DisplayName}"
 }
 
 TwentyTwoPainting: {
@@ -3668,7 +3667,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	DisplayName: Знамя мимика-кактуса
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Мимик-кактус"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.CactusMimic.DisplayName}"
 }
 
 CactusStaff: {
@@ -3972,7 +3971,7 @@ Terrorclaw: {
 	DisplayName: Страхоклешня
 	Tooltip:
 		'''
-		Режет врагов на средней дистанции
+		Режет врагов на средней дальности
 		«Жуткая конечность побеждённого врага...»
 		'''
 }
@@ -4314,17 +4313,17 @@ BoxLantern: {
 
 FlonxBanner: {
 	DisplayName: Знамя флонкса
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Флонкс"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Flonx.DisplayName}"
 }
 
 HarpoyleBanner: {
 	DisplayName: Знамя гарпульи
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Гарпулья"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Harpoyle.DisplayName}"
 }
 
 VagrantSoulBanner: {
 	DisplayName: Знамя странствующей души
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Странствующая душа"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.VagrantSoul.DisplayName}"
 }
 
 PlanksSwitch: {
@@ -4334,12 +4333,12 @@ PlanksSwitch: {
 
 SnowElementalBanner: {
 	DisplayName: Знамя снежного элементаля
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Снежный элементаль"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SnowElemental.DisplayName}"
 }
 
 WendidogBanner: {
 	DisplayName: Знамя вендипса
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Вендипёс"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Wendidog.DisplayName}"
 }
 
 WendidogSkull: {
@@ -4445,7 +4444,7 @@ BounshroomInABottle: {
 
 BungusBanner: {
 	DisplayName: Знамя прыгрибка
-	// Tooltip: ""
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Bungus.DisplayName}"
 }
 
 BounshroomInABalloon: {
@@ -4579,26 +4578,26 @@ Beel: {
 
 ChipmunkBanner: {
 	DisplayName: Знамя бурундука
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Бурундук"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Chipmunk.DisplayName}"
 }
 
 SquirrelBruteBanner: {
 	DisplayName: Знамя белки-вышибалы
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Squirrel Brute"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelBrute.DisplayName}"
 }
 
 SquirrelSquireBanner: {
 	DisplayName: Знамя белки-оруженосца
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка оруженосец"
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelSquire.DisplayName}"
 }
 
 SquirrelMageBanner: {
 	DisplayName: Знамя белки-мага
-	Tooltip:
+	/* Tooltip:
 		'''
-		{$CommonItemTooltip.BannerBonus}Белка-маг
+		{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelMage.DisplayName}
 		{$CycleStyle}
-		'''
+		''' */
 }
 
 SquirrelPawcart: {

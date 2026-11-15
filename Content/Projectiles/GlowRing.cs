@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case -5: //shadow champ purple
                     color = new Color(200, 0, 255, 0);
-                    scale = 18f;
+                    scale = 10f;
                     break;
 
                 case -4: //life champ yellow

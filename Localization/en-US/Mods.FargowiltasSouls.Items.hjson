@@ -821,6 +821,7 @@ UniverseCore: {
 		Your critical strikes can critically strike
 		The chance of this is equal to 1/2 of your critical strike chance (only counts up to 100%)
 		These supercrits deal double damage and inflict Flames of the Universe
+		Summon damage can also supercrit for 1/2 of your critical strike chance
 		'Bursting with ultra-high-energy cosmic rays'
 		'''
 }

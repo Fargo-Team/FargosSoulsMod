@@ -24,6 +24,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using static FargowiltasSouls.Core.AssetReferences.Assets.Textures.EModeResprites;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -759,7 +760,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             NPC = npc;
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool resprite = FargoSoulsUtil.EModeRespritesActive;
 
             // Draw the Ninja (Mutant).
             var ninjaOffset = new Vector2(-npc.velocity.X * 2f, -npc.velocity.Y);
@@ -782,8 +783,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
 
+            Rectangle ninjaRect = resprite ? new(0, PhaseTwo? 52 : 0, 66, 52) : new(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height());
+            Vector2 ninjaOrigin = ninjaRect.Size() / 2f;
             if (!resprite || resprite && !WorldSavingSystem.HaveForcedMutantFromKS)
-                spriteBatch.Draw(TextureAssets.Ninja.Value, npc.Center - screenPos, new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
+                spriteBatch.Draw(TextureAssets.Ninja.Value, npc.Center - screenPos, ninjaRect, drawColor, ninjaRotation, ninjaOrigin, 1f, SpriteEffects.None, 0f);
 
             // We have to manually set drawing to immediate mode when rendering
             // the NPC normally.  Bestiary icons don't have this requirement.

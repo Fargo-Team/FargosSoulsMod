@@ -11,8 +11,10 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using Terraria.GameContent.ItemDropRules;
+using FargowiltasSouls.Content.Items;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Crates;
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Items;
 
 public class CardboardCrate : SoulsItem
 {
@@ -33,7 +35,10 @@ public class CardboardCrate : SoulsItem
 
     public override void ModifyItemLoot(ItemLoot itemLoot)
     {
-        // todo: add stuff
+        int[] primaryLoot = [..SquirrelWorkshopGenSystem.PrimaryLoot, ..SquirrelWorkshopGenSystem.SecondaryLoot];
+        itemLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, primaryLoot));
+
+        itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 4, 5, 13));
     }
 }
 
@@ -78,7 +83,10 @@ public class HeavyDutyCardboardCrate : SoulsItem
 
     public override void ModifyItemLoot(ItemLoot itemLoot)
     {
-        // todo: add stuff
+        int[] primaryLoot = [..SquirrelWorkshopGenSystem.PrimaryLoot, ..SquirrelWorkshopGenSystem.SecondaryLoot];
+        itemLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, primaryLoot));
+
+        itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 4, 5, 13));
     }
 }
 
@@ -110,11 +118,8 @@ public class WorkshopCratePlayer : ModPlayer
         {
             if (attempt.rare)
             {
-                /*
-                if (da squirrel workshop bool)
-                    itemDrop = Main.hardMode ? ModContent.ItemType<SquirrelWorkshopCrateHM>() : ModContent.ItemType<SquirrelWorkshopCrate>();
-                */
-
+                if (ModContent.GetInstance<SquirrelWorkshopBiome>().IsBiomeActive(Main.LocalPlayer))
+                    itemDrop = Main.hardMode ? ModContent.ItemType<HeavyDutyCardboardCrate>() : ModContent.ItemType<CardboardCrate>();  
             }
         }
     }

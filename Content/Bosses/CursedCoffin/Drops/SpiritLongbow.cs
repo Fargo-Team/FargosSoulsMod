@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
-            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 6;
+            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 18;
 
             bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || player.WillSwapItemNextUse();
             player.heldProj = Projectile.whoAmI;

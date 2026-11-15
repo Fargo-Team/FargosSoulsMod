@@ -101,10 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Vector2 vector145 = Vector2.Lerp(value72, value73, 0.5f);
             Vector2 value74 = new(0f, value73.Y - value72.Y);
             value74.X = value74.Y * 0.2f;
-            Projectile.position = Projectile.Center;
-            Projectile.width = (int)(value74.X * 0.65f);
-            Projectile.height = (int)value74.Y;
-            Projectile.Center = Projectile.position;
+            Projectile.Resize((int)(value74.X * 0.65f), (int)value74.Y);
 
             if (Projectile.ai[0] < num1123 - 120f)
             {

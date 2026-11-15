@@ -1,15 +1,15 @@
-﻿using Fargowiltas.Content.Items.Tiles;
- 
+﻿using System;
+using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -82,15 +82,32 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<ForbiddenEnchant>();
         public override bool ActiveSkill => true;
-        public static int BaseDamage(Player player) => (int)(330f * (1f + player.GetDamage(DamageClass.Magic).Additive + player.GetDamage(DamageClass.Summon).Additive - 2f));
+        public static int BaseDamage(Player player) => (int)(220f * (1f + player.GetDamage(DamageClass.Magic).Additive + player.GetDamage(DamageClass.Summon).Additive - 2f));
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (!player.HasEffectEnchant<ForbiddenEffect>() && player.IncrementCooldownTowards<ForbiddenEffect>(-1, 0))
             {
+                if (player.GetCooldown<ForbiddenEffect>() == 1)
+                {
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, player.Center);
+
+                    for (int i = -14; i <= 14; i++)
+                    {
+                        Vector2 vel = new(Main.rand.NextFloat(4f, 8f) * Math.Sign(i), Main.rand.NextFloat(0, -6f));
+                        Dust d = Dust.NewDustPerfect(player.Bottom + player.velocity + vel, DustID.Sandnado, vel, 100, Scale: 2.5f);
+                        d.noGravity = true;
+
+                        int desiredVanillaDustTexture = DustID.FoodPiece;
+                        int frameX = desiredVanillaDustTexture * 10 % 1000;
+                        int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                        d.frame = new Rectangle(frameX, frameY, 8, 8);
+                    }
+                }
+
                 if (Main.myPlayer == player.whoAmI)
-                    CooldownBarManager.Activate("ForbiddenTornadoCD", FargoTexture.Content.Items.Accessories.Enchantments.ForbiddenEnchant.Asset.Value, new(231, 178, 28),
-                        () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / (60 * 10), activeFunction: Main.LocalPlayer.HasEffect<SpiritTornadoEffect>, displayAtFull: false);
+                    CooldownBarManager.Activate("ForbiddenTornadoCD", FargoTexture.Content.Items.Accessories.Enchantments.ForbiddenEnchant.Asset.Value, Color.LightGray,
+                        () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / (60 * 16), activeFunction: Main.LocalPlayer.HasEffect<SpiritTornadoEffect>, displayAtFull: false);
             }
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)

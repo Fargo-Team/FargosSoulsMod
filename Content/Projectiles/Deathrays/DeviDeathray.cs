@@ -21,11 +21,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
         public DeviDeathray() : base(60, drawDistance: 3500) { }
 
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
-
         public override void AI()
         {
             Vector2? vector78 = null;

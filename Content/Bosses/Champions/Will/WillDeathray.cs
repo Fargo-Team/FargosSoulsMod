@@ -23,6 +23,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Main.projFrames[Projectile.type] = 5;
         }
 
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
+
         public override bool? CanDamage()
         {
             return Projectile.scale == 1f;

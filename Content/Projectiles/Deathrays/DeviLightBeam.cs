@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             base.SetDefaults();
             Projectile.extraUpdates = 2;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()

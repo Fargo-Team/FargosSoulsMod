@@ -20,6 +20,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void SetDefaults()

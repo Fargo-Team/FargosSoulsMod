@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using System;
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
  
@@ -8,10 +9,10 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
@@ -24,6 +25,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()

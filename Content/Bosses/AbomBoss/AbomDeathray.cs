@@ -1,13 +1,9 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -21,7 +17,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public AbomDeathray() : base(120, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;
-
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         public override void AI()
         {
             if (!Main.dedServ && Main.LocalPlayer.active)

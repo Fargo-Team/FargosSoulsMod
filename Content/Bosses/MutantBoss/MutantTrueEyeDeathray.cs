@@ -22,7 +22,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             return target.hurtCooldowns[1] == 0;
         }
-
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         public override void AI()
         {
             Projectile.hide = false;

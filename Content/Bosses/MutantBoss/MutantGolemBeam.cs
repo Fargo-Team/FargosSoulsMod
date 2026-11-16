@@ -30,6 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             base.SetDefaults();
             Projectile.hide = true;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
         public override bool CanHitPlayer(Player target)
         {

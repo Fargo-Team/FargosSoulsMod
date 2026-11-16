@@ -322,6 +322,8 @@ namespace FargowiltasSouls.Content.Patreon
                     break;
                 case "Goobo Sr.":
                     GooboSr = true;
+                    Player.GetDamage(DamageClass.Ranged) += 0.1f;
+                    Player.GetCritChance(DamageClass.Ranged) += 5;
                     break;
                 default:
                     nameFound = false;
@@ -430,30 +432,42 @@ namespace FargowiltasSouls.Content.Patreon
         }
         public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
         {
-            //post update does not run before this, do not check patreon bools it wont work
-            if (!mediumCoreDeath && Player.name.Equals("Dartslinger", StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath)
             {
-                yield return new Item(ItemID.Blowpipe, prefix: PrefixID.Unreal);
-                yield return new Item(ItemID.PoisonDart, 500);
-                yield return new Item(ItemID.GlommerPetItem);
+                //post update does not run before this, do not check patreon bools it wont work
+                if (Player.name.Equals("Dartslinger", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Blowpipe, prefix: PrefixID.Unreal);
+                    yield return new Item(ItemID.PoisonDart, 500);
+                    yield return new Item(ItemID.GlommerPetItem);
+                }
+                if (Player.name.Equals("Sayaka", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Katana, prefix: PrefixID.Legendary);
+                }
+                if (Player.name.Equals("Ariyah", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.CapricornMask);
+                    yield return new Item(ItemID.CapricornChestplate);
+                    yield return new Item(ItemID.CapricornLegs);
+                    yield return new Item(ItemID.PartyHairDye);
+                    yield return new Item(ItemID.PumpkingPetItem);
+                    yield return new Item(ItemID.HandOfCreation);
+                }
+                if (Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Grasshopper, 3000);
+                }
+                if (Player.name.Equals("Goobo Sr.", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Boomstick);
+                    yield return new Item(ItemID.Tabi);
+                    yield return new Item(ItemID.KingSlimeMask);
+                }
             }
-            if (!mediumCoreDeath && Player.name.Equals("Sayaka", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return new Item(ItemID.Katana, prefix: PrefixID.Legendary);
-            }
-            if (!mediumCoreDeath && Player.name.Equals("Ariyah", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return new Item(ItemID.CapricornMask);
-                yield return new Item(ItemID.CapricornChestplate);
-                yield return new Item(ItemID.CapricornLegs);
-                yield return new Item(ItemID.PartyHairDye);
-                yield return new Item(ItemID.PumpkingPetItem);
-                yield return new Item(ItemID.HandOfCreation);
-            }
-            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return new Item(ItemID.Grasshopper, 3000);
-            }
+
+
+            
         }
         public static void AddDash_Eight3One(Player player)
         {
@@ -586,6 +600,15 @@ namespace FargowiltasSouls.Content.Patreon
             if (Ariyah)
             {
                 target.AddBuff(BuffID.GelBalloonBuff, 300);
+            }
+            if (GooboSr && hit.DamageType == DamageClass.Ranged)
+            {
+                target.AddBuff(BuffID.Slimed, 300);
+
+                if (Main.rand.Next(7) == 0)
+                {
+                    target.AddBuff(BuffID.CursedInferno, 300);
+                }
             }
         }
 

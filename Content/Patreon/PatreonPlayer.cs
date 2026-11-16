@@ -46,7 +46,10 @@ namespace FargowiltasSouls.Content.Patreon
         public bool threedeadgod;
         public bool giftguy;
         public bool quax;
+
         public bool GooboSr;
+        
+
 
         public int LuminaPotionStacks;
         #endregion
@@ -150,6 +153,8 @@ namespace FargowiltasSouls.Content.Patreon
                 CompOrbDrainCooldown -= 1;
             if (RazorCD > 0)
                 RazorCD--;
+
+            bool nameFound = true;
 
             switch (Player.name)
             {
@@ -315,13 +320,19 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.AddBuff(BuffID.Featherfall, 2);
                     Lighting.AddLight(Player.Center, 1f, 0.4f, 0);
                     break;
+                case "Goobo Sr.":
+                    GooboSr = true;
+                    break;
+                default:
+                    nameFound = false;
+                    break;
+                    
             }
 
             if (nameMessage)
             {
                 nameMessage = false;
-                if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah ||
-                    Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon || threedeadgod || giftguy || quax)
+                if (nameFound)
                 {
                     string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                     Main.NewText($"{text}, {Player.name}!");

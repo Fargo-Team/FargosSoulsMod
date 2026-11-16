@@ -536,6 +536,8 @@ namespace FargowiltasSouls.Core.Globals
         }
         public static bool AllowEarlyBirdDrop(NPC npc, NPCLoot npcLoot, IItemDropRule? rule) // for mod support
         {
+            if (rule is LeadingConditionRule leadingrule && leadingrule.condition is TimsConcoctionDropCondition)
+                return true;
             return false;
         }
         #endregion

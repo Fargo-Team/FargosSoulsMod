@@ -1,10 +1,11 @@
-﻿using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
+using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -21,8 +22,16 @@ public class SquirrelWorkshopBiome : ModBiome
 
     public override string BackgroundPath => FargoTexture.UI.MapBackgrounds.SquirrelWorkshopMapBackground.KEY;
 
-
-    //public override int Music => base.Music;
+    public override int Music
+    
+    {
+        get
+        {
+            /* if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
+                return MusicLoader.GetMusicSlot(musicMod, "Assets/Music/SquirrelWorkshop"); */
+            return MusicID.OtherworldlyUnderground;
+        }
+    }
 
     public override SceneEffectPriority Priority => SceneEffectPriority.BiomeHigh;
 

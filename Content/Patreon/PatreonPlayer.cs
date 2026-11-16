@@ -46,6 +46,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool threedeadgod;
         public bool giftguy;
         public bool quax;
+        public bool GooboSr;
 
         public int LuminaPotionStacks;
         #endregion

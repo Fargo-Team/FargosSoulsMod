@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
                 bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
-                if (Main.rand.NextFloat(101) < FlatSummonCrit || pearlwood || pearlwood2)
+                if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
                 {
                     modifiers.SetCrit();
                     modifiers.SetCritOverride(true);

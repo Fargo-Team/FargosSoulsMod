@@ -20,7 +20,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
         public MutantWofDeathray() : base(1200) { }
-
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         public override bool? CanDamage()
         {
             return Projectile.scale >= 1;

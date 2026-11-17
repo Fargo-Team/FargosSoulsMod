@@ -15,9 +15,10 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.StardustDeathrayML.KEY;
         public StardustDeathrayML() : base(90) { }
 
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

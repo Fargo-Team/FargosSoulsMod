@@ -30,6 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             base.SetDefaults();
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         float offsetFromDevi = 300;

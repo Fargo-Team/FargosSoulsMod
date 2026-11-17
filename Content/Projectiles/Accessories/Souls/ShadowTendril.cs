@@ -5,20 +5,20 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.ID;
+using Terraria.ID; 
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ShadowTendril : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ClothiersCurse);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ShadowBolt.KEY;
 
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 30;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-            Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
+            Main.projFrames[Type] = 5;
         }
 
         public override void SetDefaults()

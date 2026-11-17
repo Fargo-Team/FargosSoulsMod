@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.accessory = true;
             Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 6);
-            Item.defense = 3;
+            Item.defense = 4;
             Item.useAnimation = 20;
             Item.useTime = 20;
             Item.autoReuse = true;

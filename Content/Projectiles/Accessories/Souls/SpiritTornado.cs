@@ -1,4 +1,5 @@
 ﻿using System;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.UI.Elements;
@@ -15,6 +16,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class SpiritTornado : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ForbiddenTornado.KEY;
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            SoulsProjectileSets.PierceResistImmune[Type] = true;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 10;

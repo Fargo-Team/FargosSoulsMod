@@ -67,10 +67,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             var modPlayer = player.FargoSouls();
             if (player.GetCooldown<PalladiumHealing>() == 0)
             {
-                player.SetCooldown<PalladiumHealing>(60 * 4);
-                int lifesteal = player.ForceEffect<PalladiumHealing>() ? 15 : 10;
+                player.SetCooldown<PalladiumHealing>(60 * 6);
+                int lifesteal = player.ForceEffect<PalladiumHealing>() ? 10 : 6;
                 modPlayer.HealPlayer(lifesteal);
-                player.ApplyDamageToNPC(target, lifesteal, 0f, 0, false);
             }
         }
     }

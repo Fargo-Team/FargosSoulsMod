@@ -447,11 +447,11 @@ PalladiumEnchant: {
 	DisplayName: Palladium Enchantment
 	Tooltip:
 		'''
-		Every 4 seconds, your next hit heals you for 10 life
+		Every 6 seconds, your next hit heals you for 6 life
 		You spawn an orb of damaging life energy every 80 life healed or regenerated from any source
 		'Not very long ago, health and time were in perfect synergy.'
 		'''
-	WizardEffect: Increased orb damage, increased heal to 15
+	WizardEffect: Increased orb damage, increased heal to 10
 }
 
 PalmWoodEnchant: {

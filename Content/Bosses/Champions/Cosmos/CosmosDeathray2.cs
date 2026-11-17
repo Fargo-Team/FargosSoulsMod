@@ -22,9 +22,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public CosmosDeathray2() : base(180, drawDistance: 3600) { }
 
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
+            base.SetDefaults();
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 

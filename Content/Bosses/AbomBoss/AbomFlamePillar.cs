@@ -25,9 +25,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public AbomFlamePillar() : base(240, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
+            base.SetDefaults();
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
         public override void AI()

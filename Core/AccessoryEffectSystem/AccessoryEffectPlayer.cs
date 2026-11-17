@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Content.UI;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
 using Microsoft.Xna.Framework;
 using System;
@@ -75,6 +75,10 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         private static List<AccessoryEffect> HookPostUpdateEquips = AddHook<Action<Player>>(p => p.PostUpdateEquips);
         public override void PostUpdateEquips()
         {
+            if (Player.FargoSouls().LivingWoodLure && !Player.accFishingLine)
+                Player.accFishingLine = true;
+            else Player.FargoSouls().LivingWoodLure = false;
+            
             foreach (AccessoryEffect effect in HookPostUpdateEquips)
             {
                 if (Active(effect))

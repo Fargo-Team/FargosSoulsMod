@@ -494,6 +494,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             //other
             LivingWoodLure = false;
+            LivingWoodBobber = false;
 
             Ambrosia = false;
             SpecialDash = false;

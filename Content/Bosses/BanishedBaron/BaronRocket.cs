@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -189,9 +190,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-            target.AddBuff(BuffID.OnFire, 60 * 4);
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 240);
         }
         public override void OnKill(int timeLeft)
         {

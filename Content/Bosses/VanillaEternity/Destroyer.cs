@@ -1085,7 +1085,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 //generic damage decrease so projectiles that needed to be exempted dont overpower
                 //only affects projs of the type that are effectively infinite pierce
-                modifiers.FinalDamage *= 0.7f;
+                modifiers.FinalDamage *= 0.6f;
             }
         }
 

@@ -1555,14 +1555,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (BrambleArmor)
                 healValue /= 2;
         }
-        public void HealPlayer(int amount)
-        {
-            amount = GetHealMultiplier(amount);
-            Player.statLife += amount;
-            if (Player.statLife > Player.statLifeMax2)
-                Player.statLife = Player.statLifeMax2;
-            Player.HealEffect(amount);
-        }
+        public void HealPlayer(int amount) => Player.Heal(GetHealMultiplier(amount));
 
         public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
         {

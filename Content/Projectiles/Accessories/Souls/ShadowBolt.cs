@@ -14,13 +14,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class ShadowBolt : ModProjectile
     {
         
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ClothiersCurse);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ShadowBolt.KEY;
 
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 9;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-            Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
+            Main.projFrames[Type] = 5;
         }
 
         public override void SetDefaults()

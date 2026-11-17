@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Collections.Generic;
 using Terraria;
@@ -402,6 +402,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int WoodlandCharmMode;
 
         public bool LivingWoodLure;
+
+        public bool LivingWoodBobber;
         #endregion
 
     }

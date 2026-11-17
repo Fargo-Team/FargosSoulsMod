@@ -111,16 +111,16 @@ TerraChampionBody.DisplayName: Чемпион Терры
 TerraChampionTail.DisplayName: Чемпион Терры
 
 TimberChampion: {
-	DisplayName: Чемпион Дерева
+	DisplayName: Чемпион Леса
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
 		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] на поверхности днём.
-		DespawnMessage: Чемпион Дерева возвращается к своему беличьему клану...
+		DespawnMessage: Чемпион Леса возвращается к своему беличьему клану...
 	}
 }
 
-TimberChampionHead.DisplayName: Чемпион Дерева
+TimberChampionHead.DisplayName: Чемпион Леса
 
 WillChampion: {
 	DisplayName: Чемпион Воли

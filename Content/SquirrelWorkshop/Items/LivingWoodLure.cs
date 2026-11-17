@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Content.Items.Misc;
+using Fargowiltas.Content.Items.Misc;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().LivingWoodLure = true;
-            player.accFishingLine = true;
+            player.FargoSouls().LivingWoodBobber = true;
         }
 
     }

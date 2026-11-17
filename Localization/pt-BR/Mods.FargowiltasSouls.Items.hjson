@@ -80,7 +80,7 @@ BeeEnchant: {
 		While flying, your wings plant flowers that form petals over time
 		Touching fully formed flowers covers you in honey and creates a swarm of bees
 		Enemies touching the flowers also trigger the bee swarm
-		[i:HiveBackpack] Effects of Hive Pack
+		[i:HiveBackpack] Increases the strength of friendly bees
 		'According to all known laws of aviation, there is no way a bee should be able to fly'
 		''' */
 	// WizardEffect: Increased wing strength and bee swarm damage
@@ -295,7 +295,7 @@ IronEnchant: {
 	// DisplayName: Iron Enchantment
 	/* Tooltip:
 		'''
-		Increased odds for great reforges (works from inventory or vanity slots)
+		Increases odds for great reforges (works from inventory or vanity slots)
 		Increases item grab range (works from inventory or vanity slots)
 		When equipped, item grab range also affects pickup items such as Hearts, Mana Stars and Nebula Boosters
 		Picking up an item or pickup increases damage reduction by 14% for 5 seconds
@@ -303,7 +303,7 @@ IronEnchant: {
 		''' */
 	/* VanityTooltip:
 		'''
-		Increased odds for great reforges
+		Increases odds for great reforges
 		Increases item grab range
 		''' */
 	// WizardEffect: Increases grab range, increases damage reduction to 28%
@@ -339,7 +339,7 @@ MeteorEnchant: {
 		'''
 		Hitting an enemy occasionally drops a gigantic meteor on them
 		Cooldown decreases faster the more you move around
-		[i:Magiluminescence] Effects of Magiluminescence
+		[i:Magiluminescence] Increases movement speed, acceleration, and provides light
 		'Drop a draco on 'em'
 		''' */
 	// WizardEffect: Increased meteor damage, size, and frequency
@@ -422,12 +422,11 @@ NinjaEnchant: {
 	// DisplayName: Ninja Enchantment
 	/* Tooltip:
 		'''
-		Generate up to 3 shurikens over time
-		Moving slow increases generation speed
-		Attack to throw stored shurikens
+		Generate up to 3 shurikens over time, moving slowly increases generation speed
+		Attacking throws all shurikens
 		'Wait for when the moment is right'
 		''' */
-	// WizardEffect: Shuriken damage, velocity and generation increased
+	// WizardEffect: Shuriken damage, velocity, and generation increased
 }
 
 ObsidianEnchant: {
@@ -461,7 +460,7 @@ PalladiumEnchant: {
 		Você invoca uma esfera de energia vital que causa danos a cada 80 de vida regenerada
 		'Você sente suas feridas cicatrizando lentamente'
 		'''
-	// WizardEffect: Increased orb damage, increased heal to 15
+	// WizardEffect: Increased orb damage, increased heal to 10
 }
 
 PalmWoodEnchant: {
@@ -514,7 +513,7 @@ RainEnchant: {
 		It will break after blocking 200 damage
 		Grants immunity to Wet and all attacks inflict Wet
 		Grants immunity to lightning strikes in Eternity Mode (works from inventory or vanity slots)
-		[i:FloatingTube] Effects of Inner Tube
+		[i:FloatingTube] Grants the ability to float in water
 		'Come again some other day'
 		''' */
 	// VanityTooltip: Grants immunity to lightning strikes in Eternity Mode
@@ -671,7 +670,7 @@ SquireEnchant: {
 		Allows the usage of hooks without dismounting
 		'Squire, will you hurry?'
 		''' */
-	// WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
+	// WizardEffect: Increased mount boosts to 1.5x
 }
 
 StardustEnchant: {
@@ -867,11 +866,11 @@ EarthForce: {
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/MythrilEnchant] Not attacking builds up charge; attack to consume charge, increasing attack speed
-		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] Increased life regeneration and damage reduction, increased the more charge is stored
+		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] Increases life regeneration and damage reduction, increased the more charge is stored
 		[i:FargowiltasSouls/AdamantiteEnchant] You also attack faster the longer you continuously attack while consuming charge
 		[i:FargowiltasSouls/OrichalcumEnchant] While charged up you also inflict Earth Poison, which does a percentage of the hit's damage
 		[i:FargowiltasSouls/OrichalcumEnchant] Your damaging debuffs deal 100% more damage
-		[i:FargowiltasSouls/CobaltEnchant] Increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
 }
@@ -896,7 +895,7 @@ LifeForce: {
 		[i:FargowiltasSouls/CactusEnchant] When touched by enemies the flowers create a large cluster of needles
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
-		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
+		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		''' */
 }
@@ -928,7 +927,7 @@ DeathForce: {
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
-		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
+		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
 		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
@@ -1986,23 +1985,22 @@ TerrariaSoul: {
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
-		[i:FargowiltasSouls/CosmoForce] Increases your movement speed and acceleration and decreases your momentum, Stardust Stasis has a 60 second cooldown
+		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
-		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies may drop extra loot
-		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
-		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
-		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
+		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
+		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly
+		[i:FargowiltasSouls/DeathForce] Swap weapons to continue firing, and slain enemies empower Terra Bolts
+		[i:FargowiltasSouls/SpiritForce] Healing potions can overheal up to 150 above max life, and your whips empower hit minions and projectiles
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
-		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
-		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, effects of Hive Pack
-		[i:FargowiltasSouls/EarthForce] You gain defensive bonuses while not attacking and offensive bonuses while attacking
-		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff, hover in place to enter a shell and resist damage, increases friendly bee damage
+		[i:FargowiltasSouls/EarthForce] Not attacking grants charge increasing attack speed, life regeneration, damage reduction, and inflicting Earth Poison
+		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increases jump height and speed, hold down to fall faster
 		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
-		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, further item grab range, pickups grant damage reduction
-		[i:FargowiltasSouls/TimberForce] Gain crit rerolls and empowers Terra Bolts to shred defense when retrieving pickups
-		[i:FargowiltasSouls/TimberForce] Improved hooks, and occasional mana stars on hit, grants bestiary completion speed and shop discounts
+		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, increases item grab range, pickups grant damage reduction
+		[i:FargowiltasSouls/TimberForce] Retrieving pickups grants crit rerolls and empowers Terra Bolts to shred defense
+		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally spawn mana stars on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		''' */
 }
@@ -3233,7 +3231,7 @@ AnglerEnchant: {
 	/* Tooltip:
 		'''
 		You catch fish much faster
-		Increases fishing power by 10 and your bobbers glow
+		[i:FishingBobberGlowingStar] Increases fishing power by 10 and your bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		''' */
 	// WizardEffect: All fishing rods have 2 extra lures
@@ -3719,7 +3717,7 @@ HallowedPendant: {
 		'''
 		Increases length of invincibility after taking damage
 		After taking damage, fires a ray of light at up to 4 nearby enemies
-		Ray damage scales with damage taken, up to 1.6x
+		Ray damage scales with damage taken
 		''' */
 }
 

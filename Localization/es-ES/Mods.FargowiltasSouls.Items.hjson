@@ -18,7 +18,7 @@ AncientCobaltEnchant: {
 	// DisplayName: Ancient Cobalt Enchantment
 	/* Tooltip:
 		'''
-		Boosts your jump with an explosion, greatly increased jump height, and speed
+		Boosts your jump with an explosion, greatly increasing jump height and speed
 		Hold down to fall faster
 		'Ancient Kobold'
 		''' */
@@ -75,7 +75,7 @@ BeeEnchant: {
 		While flying, your wings plant flowers that form petals over time
 		Touching fully formed flowers covers you in honey and creates a swarm of bees
 		Enemies touching the flowers also trigger the bee swarm
-		[i:HiveBackpack] Effects of Hive Pack
+		[i:HiveBackpack] Increases the strength of friendly bees
 		'According to all known laws of aviation, there is no way a bee should be able to fly'
 		''' */
 	// WizardEffect: Increased wing strength and bee swarm damage
@@ -133,7 +133,7 @@ CobaltEnchant: {
 	// DisplayName: Cobalt Enchantment
 	/* Tooltip:
 		'''
-		Boosts your jump with an explosion, greatly increased jump height, and speed
+		Boosts your jump with an explosion, greatly increasing jump height and speed
 		Your double jumps are stronger and cause explosions
 		Hold down to fall faster
 		'I can't believe it's not Palladium'
@@ -245,7 +245,7 @@ GoldEnchant: {
 	// DisplayName: Gold Enchantment
 	/* Tooltip:
 		'''
-		Your attacks inflict Midas, increased coin grab range
+		Your attacks inflict Midas, increases coin grab range
 		Slain enemies have a 25% chance to explode into damaging coins
 		Coin amount scales with enemy coin value
 		'Gold makes the world go round'
@@ -283,7 +283,7 @@ IronEnchant: {
 	// DisplayName: Iron Enchantment
 	/* Tooltip:
 		'''
-		Increased odds for great reforges (works from inventory or vanity slots)
+		Increases odds for great reforges (works from inventory or vanity slots)
 		Increases item grab range (works from inventory or vanity slots)
 		When equipped, item grab range also affects pickup items such as Hearts, Mana Stars and Nebula Boosters
 		Picking up an item or pickup increases damage reduction by 14% for 5 seconds
@@ -291,7 +291,7 @@ IronEnchant: {
 		''' */
 	/* VanityTooltip:
 		'''
-		Increased odds for great reforges
+		Increases odds for great reforges
 		Increases item grab range
 		''' */
 	// WizardEffect: Increases grab range, increases damage reduction to 28%
@@ -329,7 +329,7 @@ MeteorEnchant: {
 		'''
 		Hitting an enemy occasionally drops a gigantic meteor on them
 		Cooldown decreases faster the more you move around
-		[i:Magiluminescence] Effects of Magiluminescence
+		[i:Magiluminescence] Increases movement speed, acceleration, and provides light
 		'Drop a draco on 'em'
 		''' */
 	// WizardEffect: Increased meteor damage, size, and frequency
@@ -353,7 +353,7 @@ MoltenEnchant: {
 		'''
 		You radiate heat while in combat
 		Nearby enemies are burnt, taking damage over time
-		+15% damage while any enemy is burnt by this
+		15% increased damage while any enemy is burnt by this
 		'They shall know the fury of hell' 
 		''' */
 	// WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%
@@ -412,12 +412,11 @@ NinjaEnchant: {
 	// DisplayName: Ninja Enchantment
 	/* Tooltip:
 		'''
-		Generate up to 3 shurikens over time
-		Moving slow increases generation speed
-		Attack to throw stored shurikens
+		Generate up to 3 shurikens over time, moving slowly increases generation speed
+		Attacking throws all shurikens
 		'Wait for when the moment is right'
 		''' */
-	// WizardEffect: Shuriken damage, velocity and generation increased
+	// WizardEffect: Shuriken damage, velocity, and generation increased
 }
 
 ObsidianEnchant: {
@@ -447,11 +446,11 @@ PalladiumEnchant: {
 	// DisplayName: Palladium Enchantment
 	/* Tooltip:
 		'''
-		Every 4 seconds, your next hit heals you for 10 life
-		You spawn an orb of damaging life energy every 80 life healed or regenerated from any source
+		Every 6 seconds, your next hit heals you for 6 life
+		Generates an orb of damaging life energy every 80 life healed or regenerated from any source
 		'Not very long ago, health and time were in perfect synergy.'
 		''' */
-	// WizardEffect: Increased orb damage, increased heal to 15
+	// WizardEffect: Increased orb damage, increased heal to 10
 }
 
 PalmWoodEnchant: {
@@ -504,7 +503,7 @@ RainEnchant: {
 		It will break after blocking 200 damage
 		Grants immunity to Wet and all attacks inflict Wet
 		Grants immunity to lightning strikes in Eternity Mode (works from inventory or vanity slots)
-		[i:FloatingTube] Effects of Inner Tube
+		[i:FloatingTube] Grants the ability to float in water
 		'Come again some other day'
 		''' */
 	// VanityTooltip: Grants immunity to lightning strikes in Eternity Mode
@@ -664,7 +663,7 @@ SquireEnchant: {
 		Allows the usage of hooks without dismounting
 		'Squire, will you hurry?'
 		''' */
-	// WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
+	// WizardEffect: Increased mount boosts to 1.5x
 }
 
 StardustEnchant: {
@@ -682,7 +681,7 @@ TikiEnchant: {
 	/* Tooltip:
 		'''
 		Summoner whips scale with your strongest class instead
-		+20% whip range
+		Increases whip range by 20%
 		Whip your minions or projectiles to empower them for 1.15x damage on their next hit
 		'Aku Aku!'
 		''' */
@@ -693,7 +692,7 @@ TinEnchant: {
 	// DisplayName: Tin Enchantment
 	/* Tooltip:
 		'''
-		Increased critical strike chance by 5%
+		Increases critical strike chance by 5%
 		Once every 2 seconds, critical strikes increase this bonus by 5%, up to 25%
 		Getting hit resets this bonus back to 5%
 		'Return of the Crit'
@@ -833,8 +832,8 @@ CosmoForce: {
 		[i:FargowiltasSouls/SolarEnchant] Attacking generates up to 4 moons that orbit around you 
 		[i:FargowiltasSouls/VortexEnchant] Stop attacking to launch them towards your cursor, exploding into Lunar Boosters
 		[i:FargowiltasSouls/NebulaEnchant] Picking up Lunar Boosters increases your damage, crit, life regen or damage reduction
-		[i:FargowiltasSouls/WizardEnchant] Upgrades the effects of all your Enchantments
-		[i:FargowiltasSouls/MeteorEnchant] Effects of Magiluminescence
+		[i:FargowiltasSouls/WizardEnchant] Upgrades the effects of all worn Enchantments
+		[i:FargowiltasSouls/MeteorEnchant] Increases movement speed, acceleration, and provides light
 		'Been around since the Big Bang'
 		''' */
 }
@@ -845,17 +844,17 @@ EarthForce: {
 		'''
 		[i:FargowiltasSouls/MythrilEnchant][i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant][i:FargowiltasSouls/AdamantiteEnchant][i:FargowiltasSouls/OrichalcumEnchant] Not attacking builds up charge, granting large ramping offensive and defensive buffs; attacking consumes charge
 		[i:FargowiltasSouls/OrichalcumEnchant] Your damaging debuffs deal 100% more damage
-		[i:FargowiltasSouls/CobaltEnchant] Increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/MythrilEnchant] Not attacking builds up charge; attack to consume charge, increasing attack speed
-		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] Increased life regeneration and damage reduction, increased the more charge is stored
+		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] Increases life regeneration and damage reduction, increased the more charge is stored
 		[i:FargowiltasSouls/AdamantiteEnchant] You also attack faster the longer you continuously attack while consuming charge
 		[i:FargowiltasSouls/OrichalcumEnchant] While charged up you also inflict Earth Poison, which does a percentage of the hit's damage
 		[i:FargowiltasSouls/OrichalcumEnchant] Your damaging debuffs deal 100% more damage
-		[i:FargowiltasSouls/CobaltEnchant] Increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
 }
@@ -864,7 +863,7 @@ LifeForce: {
 	// DisplayName: Force of Life
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/BeeEnchant] Grants powerful wings and effects of Hive Pack
+		[i:FargowiltasSouls/BeeEnchant] Grants powerful wings
 		[i:FargowiltasSouls/PumpkinEnchant][i:FargowiltasSouls/SpiderEnchant][i:FargowiltasSouls/CactusEnchant][i:FargowiltasSouls/BeetleEnchant] Flying leaves behind flowers that can hurt enemies, or refresh your flight time and massively buff you if you collect them
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place to enter a shell and resist damage for one hit
 		'Do not shake!!'
@@ -877,7 +876,7 @@ LifeForce: {
 		[i:FargowiltasSouls/CactusEnchant] When touched by enemies the flowers create a large cluster of needles
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
-		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
+		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		''' */
 }
@@ -906,7 +905,7 @@ DeathForce: {
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
-		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
+		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
 		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
@@ -918,7 +917,7 @@ SpiritForce: {
 		'''
 		[i:FargowiltasSouls/HallowEnchant] Increases the effectiveness of healing sources by 15% and your healing potions can overheal up to 150 above max life
 		[i:FargowiltasSouls/SpectreEnchant] Upon reaching zero life, you will revive with 200 life
-		[i:FargowiltasSouls/TikiEnchant] Increased whip range, whips scale with any class, and empower your projectiles they hit
+		[i:FargowiltasSouls/TikiEnchant] Increases whip range by 20%, whips scale with any class, and empower your projectiles they hit
 		'Ascend from this mortal realm'
 		''' */
 }
@@ -958,7 +957,7 @@ WillForce: {
 		[i:FargowiltasSouls/GladiatorEnchant] You are followed by a gladiator spirit with a banner that empowers you while close
 		[i:FargowiltasSouls/RedRidingEnchant] Successive attacks gain bonus damage, increased when empowered by the banner
 		[i:FargowiltasSouls/ValhallaKnightEnchant] Greatly improves mounts, mounts have a horizontal and vertical dash
-		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas, increased coin grab range
+		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas, increases coin grab range
 		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop extra loot
 		'A mind of unbreakable determination'
 		''' */
@@ -1348,8 +1347,8 @@ MutantAntibodies: {
 		'''
 		Grants immunity to Oceanic Maul
 		Increases damage for your current weapon class by 25%, but decreases life regeneration
-		Submerging in water refreshes flight time and gives you improved speed and increased max flight time
-		Grants effects of Wet debuff while riding Cute Fishron
+		Submerging in water refreshes flight time and gives you improved speed and increases max flight time
+		You count as wet while riding Cute Fishron
 		'Healthy drug recommended by 0 out of 10 doctors'
 		''' */
 }
@@ -1494,7 +1493,7 @@ QueenStinger: {
 	/* Tooltip:
 		'''
 		Grants immunity to Swarming
-		Honey buff increases your armor penetration by 7
+		Increases your armor penetration by 7 while doused in Honey
 		Bees and weak Hornets become friendly
 		'It emits a sickeningly sweet scent'
 		''' */
@@ -1887,23 +1886,22 @@ TerrariaSoul: {
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
-		[i:FargowiltasSouls/CosmoForce] Increases your movement speed and acceleration and decreases your momentum, Stardust Stasis has a 60 second cooldown
+		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
-		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies may drop extra loot
-		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
-		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
-		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
+		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
+		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly
+		[i:FargowiltasSouls/DeathForce] Swap weapons to continue firing, and slain enemies empower Terra Bolts
+		[i:FargowiltasSouls/SpiritForce] Healing potions can overheal up to 150 above max life, and your whips empower hit minions and projectiles
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
-		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
-		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, effects of Hive Pack
-		[i:FargowiltasSouls/EarthForce] You gain defensive bonuses while not attacking and offensive bonuses while attacking
-		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff, hover in place to enter a shell and resist damage, increases friendly bee damage
+		[i:FargowiltasSouls/EarthForce] Not attacking grants charge increasing attack speed, life regeneration, damage reduction, and inflicting Earth Poison
+		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increases jump height and speed, hold down to fall faster
 		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
-		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, further item grab range, pickups grant damage reduction
-		[i:FargowiltasSouls/TimberForce] Gain crit rerolls and empowers Terra Bolts to shred defense when retrieving pickups
-		[i:FargowiltasSouls/TimberForce] Improved hooks, and occasional mana stars on hit, grants bestiary completion speed and shop discounts
+		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, increases item grab range, pickups grant damage reduction
+		[i:FargowiltasSouls/TimberForce] Retrieving pickups grants crit rerolls and empowers Terra Bolts to shred defense
+		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally spawn mana stars on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		''' */
 }
@@ -1950,10 +1948,10 @@ WorldShaperSoul: {
 	/* Tooltip:
 		'''
 		[i:FargowiltasSouls/WorldShaperSoul] [c/F3C727:Grants toggleable Builder Mode:]
-		    [c/F3C727:Allows instantaneous placement of tiles and walls and massively increased placement range]
+		    [c/F3C727:Allows instantaneous placement of tiles and walls and massively increases placement range]
 		    [c/F3C727:Tiles and walls will not be consumed at 500 stack or above]
 		[i:FargowiltasSouls/ProspectorEnchant] Digs soft tiles and Stone in a 3x3 area
-		[i:FargowiltasSouls/MinerEnchant] Greatly increased mining and [i:HandOfCreation] placement speed and range
+		[i:FargowiltasSouls/MinerEnchant] Greatly increases mining and [i:HandOfCreation] placement speed and range
 		[i:FargowiltasSouls/MinerEnchant] Grants immunity to mining explosives, you emit light and expose nearby treasure
 		[i:HandOfCreation] Increases pickup range for items, hold Up to reach higher
 		[i:3624] Automatically places actuators and [i:HandOfCreation] paints or coats placed objects
@@ -3151,7 +3149,7 @@ AnglerEnchant: {
 	/* Tooltip:
 		'''
 		You catch fish much faster
-		Increases fishing power by 10 and your bobbers glow
+		[i:FishingBobberGlowingStar] Increases fishing power by 10 and your bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		''' */
 	// WizardEffect: All fishing rods have 2 extra lures
@@ -3637,7 +3635,7 @@ HallowedPendant: {
 		'''
 		Increases length of invincibility after taking damage
 		After taking damage, fires a ray of light at up to 4 nearby enemies
-		Ray damage scales with damage taken, up to 1.6x
+		Ray damage scales with damage taken
 		''' */
 }
 

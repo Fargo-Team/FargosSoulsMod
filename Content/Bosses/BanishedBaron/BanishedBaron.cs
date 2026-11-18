@@ -265,6 +265,37 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             return x * x / (a * a) + y * y / (b * b) < 1; //point collision detection
         }
+        public override void Load()
+        {
+            On_NPC.ApplyTileCollision += ModifyHitbox;
+            On_NPC.GetTileCollisionParameters += ModifyHitbox2;
+            On_NPC.Collision_MoveSlopesAndStairFall += FuckingPleaseDude;
+        }
+        private void ModifyHitbox(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
+        {
+            if (NPC.type == ModContent.NPCType<BanishedBaron>())
+            {
+                cPosition = self.Center;
+                cWidth = 1;
+                cHeight = 1;
+            }
+            orig(self, fall, cPosition, cWidth, cHeight);
+        }
+        private void ModifyHitbox2(On_NPC.orig_GetTileCollisionParameters orig, NPC self, out Vector2 cPosition, out int cWidth, out int cHeight)
+        {
+            if (NPC.type == ModContent.NPCType<BanishedBaron>())
+            {
+                cPosition = self.Center;
+                cWidth = 1;
+                cHeight = 1;
+            }
+            orig(self, out cPosition, out cWidth, out cHeight);
+        }
+        private void FuckingPleaseDude(On_NPC.orig_Collision_MoveSlopesAndStairFall orig, NPC self, bool fall)
+        {
+            if (NPC.type != ModContent.NPCType<BanishedBaron>())
+                orig(self, fall);
+        }
         #endregion
         public override bool? CanFallThroughPlatforms() => true;
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
@@ -459,11 +490,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             //Defaults
             NPC.noTileCollide =
                 Phase == 2 ||
-                Collision.SolidCollision(NPC.position + NPC.Size / 10, (int)(NPC.width * 0.9f), (int)(NPC.height * 0.9f)) ||
-                !Collision.CanHitLine(NPC.position, NPC.width, NPC.height, player.position, player.width, player.height);
+                Collision.SolidCollision(NPC.Center, 1, 1) ||
+                !Collision.CanHitLine(NPC.Center, 1, 1, player.position, player.width, player.height);
             //no tile collide in p2, tile collide in p1 except if in tiles, or if obstructed
 
-            if (Phase == 1 && NPC.Center.Y < player.Center.Y && !(Collision.WetCollision(NPC.position, NPC.width, NPC.height) || Collision.SolidCollision(NPC.position, NPC.width, NPC.height)))
+            if (Phase == 1 && NPC.Center.Y < player.Center.Y && !(Collision.WetCollision(NPC.Center, 1, 1) || Collision.SolidCollision(NPC.Center, 1, 1)))
             {
                 NPC.position.Y += 4f;
                 NPC.velocity.Y += 1f;
@@ -593,9 +624,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             if (pos == null)
             {
-                pos = NPC.position;
+                pos = NPC.Center;
             }
-            return Collision.WetCollision((Vector2)pos, NPC.width, NPC.height);
+            return Collision.WetCollision((Vector2)pos, 1, 1);
         }
         #endregion
         #region States
@@ -823,7 +854,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer == 155)
                 WillburFrameType = (int)WillburAnimationID.Stare;
 
-            if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height) || Timer > AnimTime)
+            if (Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1) || Timer > AnimTime)
             {
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
@@ -912,12 +943,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 RepelBottom();
 
                 NPC.velocity *= 0.9f;
+
+                if (!Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1))
+                    AI4 = 1;
+                else AI4 = 0;
             }
             else if (Timer < startup + chaseTime)
             {
                 float rot = 1;
                 float spd = 1.4f;
-                if (!Collision.WetCollision(NPC.position, NPC.width, NPC.height))
+                if (!Collision.WetCollision(NPC.Center, 1, 1))
                 {
                     rot = 4;
                     spd = 0;
@@ -939,13 +974,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
 
+                if (!Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1))
+                    AI4 = 0;
 
-                if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
+                if (Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1) && AI4 == 0)
                 {
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
                     NPC.velocity = NPC.velocity.RotatedByRandom(MathHelper.Pi * 0.15f);
-                    NPC.SimpleStrikeNPC(500, 1);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
                     Timer = startup + chaseTime;
 
                     if (FargoSoulsUtil.HostCheck)
@@ -1073,12 +1110,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 }
 
-                if (Timer > startup + accelTime * 0.75f && Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
+                if (Timer > startup + accelTime * 0.75f && Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1))
                 {
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
                     NPC.velocity = NPC.velocity.RotatedByRandom(MathHelper.Pi * 0.15f);
-                    NPC.SimpleStrikeNPC(500, 1);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
                     Timer = dashEndTime;
 
                     if (FargoSoulsUtil.HostCheck)
@@ -1123,17 +1160,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
                     NPC.velocity = NPC.velocity.ClampLength(0f, max);
                 }
-                else
-                {
 
-                }
-
-                if (Timer > d2startTime + accelTime * 0.75f && Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
+                if (Timer > d2startTime + accelTime * 0.75f && Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1))
                 {
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
                     NPC.velocity = NPC.velocity.RotatedByRandom(MathHelper.Pi * 0.15f);
-                    NPC.SimpleStrikeNPC(500, 1);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
                     Timer = dashEndTime;
 
                     if (FargoSoulsUtil.HostCheck)
@@ -1929,7 +1962,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         void RepelBottom()
         {
-            Vector2 floor = FindSeafloor(NPC.Center, NPC.width * 1.5f);
+            Vector2 floor = FindSeafloor(NPC.Top, 1);
             if (floor.Y < NPC.Center.Y)
                 NPC.velocity.Y -= 0.5f;
         }
@@ -1960,6 +1993,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Timer = 0;
             AI2 = 0;
             AI3 = 0;
+            AI4 = 0;
         }
         void RandomizeState() // cycles between attacks in a random order: for increased variety
         {

@@ -43,6 +43,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? 1 : -1;
             Projectile.rotation = Projectile.velocity.X < 0 ? Projectile.velocity.ToRotation() + (float)Math.PI : Projectile.velocity.ToRotation();
 
+            if (Projectile.Opacity >= 0.5f)
+                Lighting.AddLight(Projectile.Center, TorchID.Yellow);
+
             if (Main.rand.NextBool(6))
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz);
@@ -100,7 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (FadeOut == 1)
             {
                 Projectile.Opacity -= (1 / 120f);
-                if (Projectile.Opacity < 0.05f)
+                if (Projectile.Opacity <= 0f)
                 {
                     Projectile.Kill();
                 }

@@ -273,27 +273,29 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         private void ModifyHitbox(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
         {
-            if (NPC.type == ModContent.NPCType<BanishedBaron>())
+            if (self.ModNPC is BanishedBaron)
             {
                 cPosition = self.Center;
                 cWidth = 1;
                 cHeight = 1;
+                orig(self, fall, cPosition, cWidth, cHeight);
             }
-            orig(self, fall, cPosition, cWidth, cHeight);
+            else orig(self, fall, cPosition, cWidth, cHeight);
         }
         private void ModifyHitbox2(On_NPC.orig_GetTileCollisionParameters orig, NPC self, out Vector2 cPosition, out int cWidth, out int cHeight)
         {
-            if (NPC.type == ModContent.NPCType<BanishedBaron>())
+            if (self.ModNPC is BanishedBaron)
             {
                 cPosition = self.Center;
                 cWidth = 1;
                 cHeight = 1;
+                orig(self, out cPosition, out cWidth, out cHeight);
             }
-            orig(self, out cPosition, out cWidth, out cHeight);
+            else orig(self, out cPosition, out cWidth, out cHeight);
         }
         private void FuckingPleaseDude(On_NPC.orig_Collision_MoveSlopesAndStairFall orig, NPC self, bool fall)
         {
-            if (NPC.type != ModContent.NPCType<BanishedBaron>())
+            if (self.ModNPC is not BanishedBaron)
                 orig(self, fall);
         }
         #endregion

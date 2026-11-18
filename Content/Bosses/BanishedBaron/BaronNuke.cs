@@ -1,13 +1,12 @@
-﻿using FargowiltasSouls.Assets.Particles;
+﻿using System;
 using FargowiltasSouls.Assets.Sounds;
-
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -176,16 +175,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 60 * 10);
-            if (!WorldSavingSystem.EternityMode)
-            {
-                return;
-            }
-
-            if (Timer >= Duration - 2)
-            {
-                target.AddBuff(BuffID.BrokenArmor, 60 * 20);
-            }
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 360);
         }
         public override void OnKill(int timeLeft)
         {

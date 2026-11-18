@@ -1,25 +1,26 @@
-﻿ 
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class RetinazerDeathray : BaseDeathray
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.RetinazerDeathray.KEY;
-        public RetinazerDeathray() : base(240, sheeting: TextureSheeting.Vertical) { }
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
+        public RetinazerDeathray() : base(240) { }
+        private float laserSpeed = 0.01f;
+        private float laserAccel = 0.1f;
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
@@ -31,13 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         }
 
         public override void AI()
-        {   
-            if (++Projectile.frameCounter >= 4)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }
+        {
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
@@ -101,25 +96,9 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             num807 /= num805;
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
-            Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            for (int num809 = 0; num809 < 2; num809 = num3 + 1)
-            {
-                float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-                float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-                Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(vector79, 0, 0, DustID.CopperCoin, vector80.X, vector80.Y, 0, default, 1f);
-                Main.dust[num812].noGravity = true;
-                Main.dust[num812].scale = 1.7f;
-                num3 = num809;
-            }
-            if (Main.rand.NextBool(5))
-            {
-                Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.CopperCoin, 0f, 0f, 100, default, 1.5f);
-                Dust dust = Main.dust[num813];
-                dust.velocity *= 0.5f;
-                Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
-            }
+
+            laserAccel += 0.001f;
+            laserSpeed += laserAccel; 
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -131,6 +110,39 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             if (Projectile.hide)
                 behindNPCs.Add(index);
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.RetinazerDeathray.Parameters>? Deathray;
+        public virtual float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale;
+            float s = 0.08f;
+            if (x < s)
+                return MathHelper.SmoothStep(width * 0.05f, width, x * 15);
+            return width;
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = new Color(255, 212, 212, 255);
+            return col;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.Techno1Noise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.Trails.RetinazerDeathray.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = laserSpeed;
+            Deathray.Parameters.mainColor = new Vector4(0.678f, 0.094f, 0.094f,1);
+            Deathray.Parameters.Photosensitive = ClientConfig.Instance.PhotosensitivityMode;
+
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+            return false;
         }
     }
 }

@@ -187,6 +187,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 60;
             Projectile.penetrate = 2;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 15;
         }
 
         public override void AI()

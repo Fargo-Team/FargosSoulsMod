@@ -350,8 +350,8 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.Raven] = .3f;
                             }
 
-                            if (jungle)
-                                pool[NPCID.DoctorBones] = .05f;
+                            if (jungle && !NPC.AnyNPCs(NPCID.DoctorBones))
+                                pool[NPCID.DoctorBones] = .02f;
                         }
 
                         if (thunderstorm && normalSpawn)

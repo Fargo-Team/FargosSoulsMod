@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundMushroom,
                 new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.Bungus")
             });
             base.SetBestiary(database, bestiaryEntry);
@@ -367,6 +367,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
             NPC.spriteDirection = NPC.direction;
             NPC.frame.Y = frameHeight * Frame;
+            NPC.frame.Y = (int)MathF.Min(NPC.frame.Y, frameHeight * (Main.npcFrameCount[Type] - 1));
             NPC.frame.Width = frameWidth;
             NPC.frame.Height = frameHeight;
         }

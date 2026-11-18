@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -151,7 +152,7 @@ namespace FargowiltasSouls.Content.Sky
         }
     }
 
-    internal class LifelightSkySystem : ModSystem
+    public class LifelightSkySystem : ModSystem
     {
         public const string SkyName = "FargowiltasSouls:LifelightSky";
         public static bool IsActive => SkyManager.Instance[SkyName].IsActive();
@@ -165,8 +166,12 @@ namespace FargowiltasSouls.Content.Sky
 
             LifelightSky instance = (LifelightSky)SkyManager.Instance[SkyName];
             Color newColor = Color.Lerp(Color.DarkSlateBlue, Color.Black, 0.35f);
+            float tileBrightness = 175f;
 
             backgroundColor = Color.Lerp(backgroundColor, newColor, instance.CurrentOpacity);
+            tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, instance.CurrentOpacity);
+            tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, instance.CurrentOpacity);
+            tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, instance.CurrentOpacity);
         }
     }
 }

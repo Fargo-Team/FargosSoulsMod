@@ -337,6 +337,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BoneFracture;
         public bool Defenseless;
         public int DefenselessLostDefense;
+        public int DefenselessPreviousDefense;
         public int DefenseRecoveryTimer;
         public bool Rotting;                //inflicts DOT and almost every stat reduced
         public bool SqueakyToy;             //all attacks do one damage and make squeaky noises

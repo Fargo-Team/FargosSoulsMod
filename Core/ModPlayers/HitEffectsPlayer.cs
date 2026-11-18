@@ -502,6 +502,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Defenseless)
             {
                 int defenseloss = Math.Max((int)Math.Round(info.SourceDamage / 3f), 1);
+                if (DefenselessLostDefense + defenseloss > MathF.Round(DefenselessPreviousDefense / 1.5f))
+                    defenseloss -= DefenselessLostDefense + defenseloss - (int)MathF.Round(DefenselessPreviousDefense / 1.5f);
+
                 DefenselessLostDefense += defenseloss;
                 DefenseRecoveryTimer = 0;
 

@@ -797,6 +797,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (DefenselessLostDefense > 0)
             {
+                DefenselessPreviousDefense = Player.statDefense;
                 if (DefenselessLostDefense > Player.statDefense)
                     DefenselessLostDefense = Player.statDefense;
 

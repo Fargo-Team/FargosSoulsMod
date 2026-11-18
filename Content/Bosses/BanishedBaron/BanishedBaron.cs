@@ -265,6 +265,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             return x * x / (a * a) + y * y / (b * b) < 1; //point collision detection
         }
+        public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
+        {
+            boundingBox = NPC.Hitbox;
+        }
         public override void Load()
         {
             On_NPC.ApplyTileCollision += ModifyHitbox;
@@ -736,7 +740,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer == 1)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronHit with { Variants = [1, 2, 3], PitchRange = (-0.7f, -0.5f), Volume = 0.5f }, NPC.Center);
                 HitPlayer = false;
             }
             if (Timer == 45)
@@ -984,7 +988,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
                     NPC.velocity = NPC.velocity.RotatedByRandom(MathHelper.Pi * 0.15f);
-                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit with { PitchRange = (-0.7f, -0.5f), Volume = 0.5f }, NPC.Center);
                     Timer = startup + chaseTime;
 
                     if (FargoSoulsUtil.HostCheck)
@@ -1117,7 +1121,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
                     NPC.velocity = NPC.velocity.RotatedByRandom(MathHelper.Pi * 0.15f);
-                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit with { PitchRange = (-0.7f, -0.5f), Volume = 0.5f }, NPC.Center);
                     Timer = dashEndTime;
 
                     if (FargoSoulsUtil.HostCheck)
@@ -1168,7 +1172,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
                     NPC.velocity = NPC.velocity.RotatedByRandom(MathHelper.Pi * 0.15f);
-                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit with { PitchRange = (-0.7f, -0.5f), Volume = 0.5f }, NPC.Center);
                     Timer = dashEndTime;
 
                     if (FargoSoulsUtil.HostCheck)

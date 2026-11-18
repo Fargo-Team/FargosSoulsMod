@@ -15,10 +15,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
-
     public class BaronNuke : ModProjectile
     {
-
         private readonly int ExplosionDiameter = WorldSavingSystem.MasochistModeReal ? 500 : 500;
 
         public static readonly SoundStyle Beep = new("FargowiltasSouls/Assets/Sounds/Challengers/Baron/NukeBeep");
@@ -67,7 +65,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool CanHitPlayer(Player target) => Timer > 60;
         public override void AI()
         {
-            Projectile.light = Rocket ? 0 : 1;
+            if (!Rocket && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            {
+                Lighting.AddLight(Projectile.Center, Color.DeepPink.ToVector3());
+            }
             if (Duration < 190) //make sure it doesn't bug out and explode early
             {
                 Duration = 190;

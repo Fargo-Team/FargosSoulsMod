@@ -1,10 +1,6 @@
-﻿ 
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class PalladOrb : ModProjectile
     {
         public const int TrailLength = 6;
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.PalladOrb.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;
@@ -112,10 +108,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (Projectile.timeLeft > 0)
                 Projectile.Kill();
         }
-        private static Core.WrapperShaderData<ShaderEffect.Projectiles.HellFireballShader.Parameters> Shader;
+        //private static Core.WrapperShaderData<ShaderEffect.Projectiles.HellFireballShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            float radius = Projectile.width / 2;
+            /*float radius = Projectile.width / 2;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
@@ -155,7 +151,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Shader.Apply();
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);*/
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
 

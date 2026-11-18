@@ -114,7 +114,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
 
-            if (!Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            Player pl = FargoSoulsUtil.PlayerExists(Projectile.ai[1]);
+            if (!Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height) && (pl != null && Collision.CanHit(Projectile, pl)))
             {
                 Projectile.tileCollide = true;
             }

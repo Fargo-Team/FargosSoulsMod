@@ -27,8 +27,8 @@ namespace FargowiltasSouls.Content.UI
         public override bool MenuToggleSound => true;
         public override int InterfaceIndex(List<GameInterfaceLayer> layers, int vanillaInventoryIndex) => vanillaInventoryIndex + 1;
         public override string InterfaceLayerName => "Fargos: Active Skill Menu";
-        public const int BackWidth = 850;
-        public const int BackHeight = 900;
+        public static int BackWidth => 440;
+        public static int BackHeight => 440;
         public static int DragPanelHeight => 26;
         public static int TopPanelHeight => 40;
         public static int Outline => 6;
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.UI
         {
             var config = ClientConfig.Instance;
             var baseOffset = CombinedUI.CenterRight;
-            baseOffset.Y -= BackHeight / 3;
+            baseOffset.Y -= BackHeight / 2;
 
             Vector2 offset = baseOffset;
 
@@ -140,13 +140,14 @@ namespace FargowiltasSouls.Content.UI
             if (CraftingTreeSystem.CraftsFrom == null)
                 return;
 
-            panel.RemoveAllChildren();
+            panel.Clear();
             panel.ClearConnectors();
+            panel.ResetView();
 
             Vector2 origin = new(BackWidth / 2, panel.Height.Pixels / 2);
 
             var coreItemUI = new CraftingTreeItem(coreItem, ModContent.ItemType<EternitySoul>(), origin, 2);
-            panel.Append(coreItemUI);
+            panel.Add(coreItemUI);
             List<int> currentItems = [coreItem];
             List<float> currentRotations = [0];
             List<Vector2> currentPositions = [origin];
@@ -256,9 +257,9 @@ namespace FargowiltasSouls.Content.UI
                             Vector2 offset = dir.ToRotationVector2() * newRadius;
                             float scaleBonus = layer == 0 ? 0.75f : 0;
                             var newItemUI = new CraftingTreeItem(newItem, item, pos + offset, scaleBonus);
-                            panel.Append(newItemUI);
+                            panel.Add(newItemUI);
 
-                            ((CraftingTreePanel)panel).AddConnector(pos, pos + offset);
+                            panel.AddConnector(pos, pos + offset);
 
                             newItems.Add(newItem);
                             newRotations.Add(dir);
@@ -287,7 +288,7 @@ namespace FargowiltasSouls.Content.UI
         }
     }
 
-    public class CraftingTreePanel : UIPanel
+    public class CraftingTreePanel : UIPannableArea
     {
         private readonly List<(Vector2 Parent, Vector2 Child)> connectors = [];
 
@@ -316,29 +317,18 @@ namespace FargowiltasSouls.Content.UI
             }
         }
 
-        protected override void DrawSelf(SpriteBatch spriteBatch)
+        protected override void DrawChildren(SpriteBatch spriteBatch)
         {
-            base.DrawSelf(spriteBatch);
-
             foreach (var (parent, child) in connectors)
             {
-                Vector2 panelPosition = GetDimensions().Position();
-
                 var dir = (child - parent).SafeNormalize(Vector2.Zero);
-                var pos1 = parent;
-                var pos2 = child;
-                pos1 += dir * 16;
-                pos2 -= dir * 16;
+                var pos1 = parent + dir * 16;
+                var pos2 = child - dir * 16;
 
-                DrawLine(
-                    spriteBatch,
-                    panelPosition + pos1,
-                    panelPosition + pos2,
-                    Color.DarkSlateBlue * 0.8f,
-                    Color.DarkSlateBlue * 0.8f,
-                    1f
-                );
+                DrawLine(spriteBatch, ContentToScreen(pos1), ContentToScreen(pos2), Color.DarkSlateBlue * 0.8f, Color.DarkSlateBlue * 0.8f, 1f);
             }
+
+            base.DrawChildren(spriteBatch);
         }
     }
 
@@ -535,7 +525,6 @@ namespace FargowiltasSouls.Content.UI
 
             if (ItemType > -1)
             {
-
                 Color drawColor = active ? Color.White : Color.Gray * 0.8f;
                 ItemSlot.DrawItemIcon(ContentSamples.ItemsByType[ItemType], ItemSlot.Context.InventoryItem, spriteBatch, GetOuterDimensions().Center(), 0.8f * scale, 32, drawColor);
             }
@@ -544,12 +533,8 @@ namespace FargowiltasSouls.Content.UI
                 var item = ContentSamples.ItemsByType[ItemType];
 
                 Main.LocalPlayer.mouseInterface = true;
-                Main.HoverItem = item.Clone();
-                Main.hoverItemName = item.Name;
-                Main.instance.MouseTextHackZoom(string.Empty);
+                Main.instance.MouseTextHackZoom(item.Name, item.rare);
             }
-
-
         }
 
         public override void LeftDoubleClick(UIMouseEvent evt)

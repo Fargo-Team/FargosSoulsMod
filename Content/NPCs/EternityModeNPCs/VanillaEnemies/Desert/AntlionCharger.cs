@@ -1,23 +1,35 @@
-﻿using FargowiltasSouls.Content.Bosses.Tyrantlion;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
     public class AntlionCharger : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.WalkingAntlion, NPCID.GiantWalkingAntlion);
-        int DigTimer = 0;
-        int DigCancelTimer = 0;
-        int TyrantlionTimer = 0;
+        public int DigTimer = 0;
+        public int DigCancelTimer = 0;
+        public int TyrantlionTimer = 0;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write(DigTimer);
+            binaryWriter.Write(DigCancelTimer);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            DigTimer = binaryReader.ReadInt32();
+            DigCancelTimer = binaryReader.ReadInt32();
+        }
         public override bool SafePreAI(NPC npc)
         {
             if (npc.HasPlayerTarget)
@@ -113,6 +125,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                         if (npc.Distance(player.Center) < 400 && !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1) && Main.rand.NextBool(600) && Collision.SolidCollision(npc.Center + npc.DirectionTo(player.Center) * (MathF.Min(npc.width, npc.height) + 10) - Vector2.One * 4, 8, 8))
                         {
                             DigTimer = -1;
+                            npc.netUpdate = true;
                         }
                     }
                     else

@@ -157,7 +157,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
-            NPC.lifeMax = 19000;
+            NPC.lifeMax = 25000;
             NPC.defense = 15;
             NPC.damage = 56;
             NPC.knockBackResist = 0f;
@@ -1980,8 +1980,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.TargetClosest(false);
             if (randomizeState)
                 RandomizeState();
-            bool expertP2 = NPC.GetLifePercent() < (2f / 3) && Phase == 1 && Main.expertMode;
-            bool nonexpertP2 = NPC.GetLifePercent() < 0.5f && Phase == 1 && !Main.expertMode;
+            bool expertP2 = NPC.GetLifePercent() < 0.5f && Phase == 1 && Main.expertMode;
+            bool nonexpertP2 = NPC.GetLifePercent() < (1f/3) && Phase == 1 && !Main.expertMode;
             if (expertP2 || nonexpertP2)
             {
                 State = (float)StateEnum.Phase2Transition;

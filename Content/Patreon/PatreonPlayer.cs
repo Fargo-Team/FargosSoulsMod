@@ -654,7 +654,17 @@ namespace FargowiltasSouls.Content.Patreon
 
             if (Exertype && Main.rand.NextBool(10))
             {
-                Player.AddBuff(ModContent.BuffType<UnstableBuff>(), 2);
+                Vector2 pos = Player.position;
+
+                Vector2 teleportPos = pos + Main.rand.NextVector2Circular(500 * 16, 500 * 16);
+
+                while (Collision.SolidCollision(teleportPos, Player.width, Player.height) && teleportPos.X > 50 && teleportPos.X < (double)(Main.maxTilesX * 16 - 50) && teleportPos.Y > 50 && teleportPos.Y < (double)(Main.maxTilesY * 16 - 50))
+                {
+                    teleportPos = pos + Main.rand.NextVector2Circular(500 * 16, 500 * 16);
+                }
+
+                Player.Teleport(teleportPos, TeleportationStyleID.RodOfDiscord);
+                NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, teleportPos.X, teleportPos.Y, 1);
 
                 for (int i = 0; i < 3; i++)
                 {

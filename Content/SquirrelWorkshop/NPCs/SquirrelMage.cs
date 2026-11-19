@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 13;
+            NPCID.Sets.NoMultiplayerSmoothingByType[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -98,12 +99,14 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             writer.Write(State);
             writer.Write(Timer);
             writer.Write(Animation);
+            writer.Write(Variant);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             State = reader.ReadInt32();
             Timer = reader.ReadInt32();
             Animation = reader.ReadInt32();
+            Variant = reader.ReadInt32();
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {

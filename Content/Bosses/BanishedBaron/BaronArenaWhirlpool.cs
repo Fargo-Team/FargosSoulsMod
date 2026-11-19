@@ -89,10 +89,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 if (Timer == 0) //done this way to work with world borders
                 {
-
+       
                     const int WorldEdgeExtraWidth = 200; //extra width for projectile attack to be visible
                     int worldSide = Math.Sign(Main.maxTilesX * 8 - Projectile.Center.X); //half world width minus pos of this
-                    Projectile.Center = Main.screenPosition + new Vector2(WorldEdgeExtraWidth * worldSide + Main.screenWidth / 2, Main.screenHeight / 2); //not player center to work with map borders
+                    Projectile.Center = player.Center + new Vector2(WorldEdgeExtraWidth * worldSide, 0); //not player center to work with map borders
+                    Projectile.Center = Vector2.Clamp(Projectile.Center, Projectile.Center with { X = WorldEdgeExtraWidth * 8 }, Projectile.Center with { X = (Main.maxTilesX * 16) - (WorldEdgeExtraWidth * 8) });
 
                 }
                 Projectile.Center = Projectile.Center.X * Vector2.UnitX + player.Center.Y * Vector2.UnitY;

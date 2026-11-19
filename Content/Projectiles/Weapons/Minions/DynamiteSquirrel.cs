@@ -386,5 +386,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.timeLeft = 1;
             Projectile.friendly = true;
         }
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            modifiers.HitDirectionOverride = Main.player[Projectile.owner].HorizontalDirectionTo(target.Center).NonZeroSign();
+        }
     }
 }

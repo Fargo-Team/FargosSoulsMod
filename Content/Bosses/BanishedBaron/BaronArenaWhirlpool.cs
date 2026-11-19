@@ -227,7 +227,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         movement.Normalize();
                         movement *= difference < 17f ? difference : 17f;
                         player.position += movement;
-                        player.AddBuff(BuffID.Bleeding, 120);
 
                         //remove outwards velocity
                         int playerDir = Math.Sign(player.Center.X - location.X);
@@ -238,10 +237,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                         for (int i = 0; i < 10; i++)
                         {
-                            int DustType = DustID.RainCloud;
-                            int d = Dust.NewDust(player.position, player.width, player.height, DustType, 0f, 0f, 0, default(Color), 1.25f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
+                            Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.SnowSpray, Scale: 1.25f);
+                            d.noGravity = true;
+                            d.velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
+                            d.velocity.Y += player.velocity.Y;
                         }
                     }
                 }

@@ -1,7 +1,5 @@
-﻿using Fargowiltas.Content.Items.Misc;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -33,6 +31,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Item.useAmmo = AmmoID.Gel;
             Item.shoot = ModContent.ProjectileType<SparkthrowerHoldout>();
             Item.autoReuse = true;
+            Item.shootSpeed = 15;
         }
 
         public override bool CanConsumeAmmo(Item ammo, Player player) => true;
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
         {
             int held = ModContent.ProjectileType<SparkthrowerHoldout>();
             velocity = Vector2.Zero;
-            Projectile.NewProjectile(source, position, velocity, held, damage, knockback, player.whoAmI, ai2: type);
+            Projectile.NewProjectile(source, position, Vector2.Zero, held, damage, knockback, player.whoAmI, ai2: type);
 
             return false;
         }
@@ -135,7 +134,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                         new SmokeCloudParticle(smokePosition, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), -4), Color.Gray, 90, 0.3f, 0.8f).Spawn();
                         new SmokeCloudParticle(smokePosition, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), -4), Color.WhiteSmoke, 90, 0.45f, 0.8f).Spawn();
 
-                        Vector2 vel = player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * 15;
+                        Vector2 vel = player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * player.HeldItem.shootSpeed;
                         vel.Y += Main.rand.NextFloat(-2f, 2f);
                         int p = Projectile.NewProjectile(
                             Projectile.GetSource_FromThis(), 
@@ -187,6 +186,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 60;
             Projectile.penetrate = 2;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 15;
         }
 
         public override void AI()

@@ -1,11 +1,7 @@
 using System;
- 
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,6 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class CoinProjectile : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CoinProjectile.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;

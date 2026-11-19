@@ -305,7 +305,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixieOld.KEY;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
 

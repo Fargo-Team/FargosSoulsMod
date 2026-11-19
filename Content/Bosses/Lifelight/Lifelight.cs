@@ -1,5 +1,4 @@
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;

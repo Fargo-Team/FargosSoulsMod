@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Sky
         public float FillProgress;
         public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
         {
-            if (EridanusSky.isActive)
+            if (EridanusSky.isActive && !Main.gameMenu)
                 FillProgress += 0.05f;
             else FillProgress -= 0.05f;
             FillProgress = MathHelper.Clamp(FillProgress, 0, 1);

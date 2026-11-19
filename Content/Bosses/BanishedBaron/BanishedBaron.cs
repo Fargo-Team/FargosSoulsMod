@@ -639,6 +639,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void Opening()
         {
             HitPlayer = false;
+            //Main.NewText(Timer);
+            //Main.NewText((StateEnum)State);
 
             if (Timer == 1)
             {
@@ -646,7 +648,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 WingFrameType = (int)WingAnimationID.Spinning;
             }
             //NPC.rotation = (float)(Math.Sin(MathHelper.ToRadians(Timer) * 16) * MathHelper.Pi/24);
-            bool fables = CalamityFables != null;
             if (LockVector1 == Vector2.Zero)
             {
                 for (int i = 0; i < Main.maxProjectiles; i++)
@@ -680,7 +681,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
 
             //hold pan until cutscene ends.
-            if (fables && LockVector1 != player.Center)
+            if (CalamityFables != null && LockVector1 != player.Center)
             {
                 CameraPanSystem.PanTowards(LockVector1, 0.7f);
                 CameraPanSystem.ZoomIn(0.7f / 4);
@@ -696,17 +697,23 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
                 string composerName = "Zentaque & Azathoth";
 
-                CalamityFables?.Call("vfx.displayBossIntroCard",
-                    NPC.TypeName,
-                    Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.FablesTitle"),
-                    90,
-                    false,
-                    Color.Blue, //color of the bar's borders
-                    Color.HotPink, //color of the bosses title
-                    Color.DarkBlue, // first color of the chromatic abberation effect around the bosses name
-                    Color.DarkSlateBlue, // second color of the chromatic abberation effect around the bosses name
-                    songName,
-                    composerName);
+                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CalamityFables != null)
+                {
+                    CalamityFables.Call("vfx.displayBossIntroCard",
+                        Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName"),
+                        Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.FablesTitle"),
+                        90,
+                        NPC.Center.X > Main.LocalPlayer.Center.X, // should bar be horizontally flipped
+                        Color.Blue, //color of the bar's borders
+                        Color.HotPink, //color of the bosses title
+                        Color.DarkBlue, // first color of the chromatic abberation effect around the bosses name
+                        Color.DarkSlateBlue, // second color of the chromatic abberation effect around the bosses name
+                        songName,
+                        composerName
+                    );
+
+                    CalamityFables.Call("vfx.toggleUIVisibilty", false);
+                }
 
                 HeadFrameType = (int)HeadAnimationID.ClosingMouth;
             }

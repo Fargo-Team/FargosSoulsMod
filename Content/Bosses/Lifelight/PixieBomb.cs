@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position.X + Projectile.width / 2, Projectile.position.Y + Projectile.height / 2, 0f, 0f, ModContent.ProjectileType<PixieBombExplosion>(), damage, 0f, Main.myPlayer);
         }
 
-        public override Color? GetAlpha(Color lightColor) => lightColor * Projectile.Opacity;
+        public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
 
         public override bool PreDraw(ref Color lightColor)
         {

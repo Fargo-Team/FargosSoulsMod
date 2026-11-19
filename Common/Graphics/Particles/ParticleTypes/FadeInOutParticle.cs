@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Graphics.Renderers;
 
@@ -12,18 +14,21 @@ public class FadeInOutParticle : GenericParticle
 {
     public float NormalizedFadeInTime;
     public float NormalizedFadeOutTime;
+    public Func<float, float> FadeEasingFunction = Easing.Linear;
 
     public override void FetchFromPool()
     {
         base.FetchFromPool();
         NormalizedFadeInTime = 0f;
         NormalizedFadeOutTime = 1f;
+        FadeEasingFunction = Easing.Linear;
     }
 
     public override void Update(ref ParticleRendererSettings settings)
     {
         base.Update(ref settings);
-        Opacity = Utils.GetLerpValue(0f, NormalizedFadeInTime, LifetimeCompletionRatio, true) * Utils.GetLerpValue(1f, NormalizedFadeOutTime, LifetimeCompletionRatio, true);
+        float interpolant = Utils.GetLerpValue(0f, NormalizedFadeInTime, LifetimeCompletionRatio, true) * Utils.GetLerpValue(1f, NormalizedFadeOutTime, LifetimeCompletionRatio, true);
+        Opacity = FadeEasingFunction(interpolant);
     }
 }
 

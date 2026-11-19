@@ -91,18 +91,26 @@ public class GenericParticle : BaseParticle
         Opacity = MathHelper.Clamp(Opacity, 0f, maxOpacity);
 
         // Animation.
-        if (FrameStepX > 0 && frameCounterX >= FrameStepX)
+        if (FrameStepX > 0)
         {
-            FrameX++;
-            FrameX %= MaxHorizontalFrames;
-            frameCounterX = 0;
+            if (frameCounterX >= FrameStepX)
+            {
+                FrameX++;
+                FrameX %= MaxHorizontalFrames;
+                frameCounterX = 0;
+            }        
+            frameCounterX++;
         }
 
-        if (FrameStepY > 0 && frameCounterY >= FrameStepY)
+        if (FrameStepY > 0)
         {
-            FrameY++;
-            FrameY %= MaxVerticalFrames;
-            frameCounterY = 0;
+            if (frameCounterY >= FrameStepY)
+            {
+                FrameY++;
+                FrameY %= MaxVerticalFrames;
+                frameCounterY = 0;
+            }
+            frameCounterY++;
         }
 
         if (MaxVelocityX.HasValue)

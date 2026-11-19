@@ -1,6 +1,8 @@
-﻿using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Graphics.Renderers;
 
@@ -12,6 +14,7 @@ public class ScaleUpDownParticle : GenericParticle
     public float NormalizedScaleDownTime;
     public Vector2 MinScale;
     public Vector2 MaxScale;
+    public Func<float, float> ScaleEasingFunction = Easing.Linear;
 
     public override void FetchFromPool()
     {
@@ -20,6 +23,7 @@ public class ScaleUpDownParticle : GenericParticle
         NormalizedScaleDownTime = 1f;
         MinScale = Vector2.Zero;
         MaxScale = Vector2.One;
+        ScaleEasingFunction = Easing.Linear;
     }
 
     public override void Update(ref ParticleRendererSettings settings)
@@ -27,7 +31,7 @@ public class ScaleUpDownParticle : GenericParticle
         base.Update(ref settings);
 
         float interpolant = Utils.GetLerpValue(0f, NormalizedScaleUpTime, LifetimeCompletionRatio, true) * Utils.GetLerpValue(1f, NormalizedScaleDownTime, LifetimeCompletionRatio, true);
-        Scale = Vector2.Lerp(MinScale, MaxScale, interpolant);
+        Scale = Vector2.Lerp(MinScale, MaxScale, ScaleEasingFunction(interpolant));
     }
 }
 

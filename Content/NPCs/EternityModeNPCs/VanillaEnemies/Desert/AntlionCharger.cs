@@ -122,10 +122,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     if (DigTimer >= 0)
                     {
                         npc.rotation = 0;
-                        if (npc.Distance(player.Center) < 400 && !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1) && Main.rand.NextBool(600) && Collision.SolidCollision(npc.Center + npc.DirectionTo(player.Center) * (MathF.Min(npc.width, npc.height) + 10) - Vector2.One * 4, 8, 8))
+                        if (npc.Distance(player.Center) < 400 && !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1) && Collision.SolidCollision(npc.Center + npc.DirectionTo(player.Center) * (MathF.Min(npc.width, npc.height) + 10) - Vector2.One * 4, 8, 8))
                         {
-                            DigTimer = -1;
-                            npc.netUpdate = true;
+                            if (FargoSoulsUtil.HostCheck && Main.rand.NextBool(600))
+                            {
+                                DigTimer = -1;
+                                npc.netUpdate = true;
+                            }
                         }
                     }
                     else

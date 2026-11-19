@@ -1,21 +1,21 @@
- 
+
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Sky
 {
     public class CultistSky : CustomSky
     {
         private bool isActive = false;
-        private float intensity = 0f;
+        public float intensity = 0f;
 
         public override void Update(GameTime gameTime)
         {
@@ -109,6 +109,28 @@ namespace FargowiltasSouls.Content.Sky
         {
             return base.OnTileColor(inColor);
             //return new Color(Vector4.Lerp(new Vector4(1f, 1f, 1f, 1f), inColor.ToVector4(), 1f - intensity));
+        }
+    }
+    public class CultistSkySystem : ModSystem
+    {
+        public const string SkyName = "FargowiltasSouls:CultistSky";
+        public static bool IsActive => SkyManager.Instance[SkyName] != null && SkyManager.Instance[SkyName].IsActive();
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (Main.gameMenu)
+                return;
+
+            if (!IsActive)
+                return;
+
+            CultistSky instance = (CultistSky)SkyManager.Instance[SkyName];
+            Color newColor = Color.Lerp(Color.DarkCyan, Color.Black, 0.35f);
+            float tileBrightness = 35f;
+
+            backgroundColor = Color.Lerp(backgroundColor, newColor, instance.intensity);
+            tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, instance.intensity);
+            tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, instance.intensity);
+            tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, instance.intensity);
         }
     }
 }

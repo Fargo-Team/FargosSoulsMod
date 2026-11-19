@@ -868,6 +868,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPCID.Sets.TrailingMode[NPCID.TheHungryII] = 3;
             if (NPCID.Sets.TrailCacheLength[NPCID.TheHungryII] < 6)
                 NPCID.Sets.TrailCacheLength[NPCID.TheHungryII] = 6;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.TheHungryII] = true;
         }
         public override void OnFirstTick(NPC npc)
         {

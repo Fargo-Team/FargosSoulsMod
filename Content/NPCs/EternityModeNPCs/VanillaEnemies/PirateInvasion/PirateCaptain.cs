@@ -114,9 +114,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         }
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
-            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.LuckyCoin, ItemID.CoinRing, ItemID.DiscountCard));
-            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(1, ItemID.Cutlass)); //todo add new weapons to drop here
-            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>()));
+
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {

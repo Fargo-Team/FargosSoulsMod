@@ -150,9 +150,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (player.GetCooldown<AncientShadowBolt>() <= 0)
             {
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
-                float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
+                float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 640f);
                 if (mult < 4)
                     mult = 4;
+                mult *= 2;
 
                 player.SetCooldown<AncientShadowBolt>(600);
 
@@ -160,14 +161,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 Vector2 baseDir = player.DirectionTo(target.Center);
 
                 SoundEngine.PlaySound(SoundID.Item103, player.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath55 with { Volume = 0.8f, Pitch = 0.2f }, player.Center);
 
                 for (int i = 0; i < mult; i++)
                 {
                     int side = i % 2 == 1 ? 1 : -1;
-                    Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                    Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side);
                     dir *= Main.rand.NextFloat(0.8f, 1.2f);
                     Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceTendrilEffect>(), player.Center, dir * 48, ModContent.ProjectileType<ShadowTendril>(),
-                        damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side);
+                        damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side, ai2: -i * 2);
                 }
 
                 modPlayer.AncientShadowCounter = 0;

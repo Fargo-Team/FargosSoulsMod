@@ -908,7 +908,7 @@ DeathForce: {
 	DisplayName: Артефакт Смерти
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Каждые 10 секунд ваши удары выпускают теневые усики
+		[i:FargowiltasSouls/ShadowEnchant] Каждые 10 секунд попадания по врагам выпускают теневые усики
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Даёт теневой рывок, который обнуляет вашу вертикальную скорость и можно направить по диагонали
 		[i:FargowiltasSouls/ShinobiEnchant] Каждые 4 секунды ваш рывок укрывает вас во тьму, делая вас неуязвимым во время рывка
 		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье и накладывает на врагов «Метку смерти»

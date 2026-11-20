@@ -1,5 +1,7 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Content.Patreon.Potato;
@@ -48,7 +50,9 @@ namespace FargowiltasSouls.Content.Patreon
         public bool quax;
 
         public bool GooboSr;
-        
+        public bool CryptGirl38;
+
+
 
 
         public int LuminaPotionStacks;
@@ -122,6 +126,8 @@ namespace FargowiltasSouls.Content.Patreon
             dolvan = false;
             Dartslinger = false;
             Exertype = false;
+            GooboSr = false;
+            CryptGirl38 = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -325,6 +331,10 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.GetDamage(DamageClass.Ranged) += 0.1f;
                     Player.GetCritChance(DamageClass.Ranged) += 5;
                     break;
+                case "CryptGirl38":
+                    CryptGirl38 = true;
+                    Player.GetDamage(DamageClass.Summon) -= 0.5f;
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -352,6 +362,15 @@ namespace FargowiltasSouls.Content.Patreon
                 numAfterImages = 6;
                 afterimageColor1 = Color.Purple;
                 afterimageColor2 = Color.HotPink;
+                afterImageInterval = 2;
+            }
+
+            if (CryptGirl38)
+            {
+                needsAfterimage = true;
+                numAfterImages = 6;
+                afterimageColor1 = Color.Purple;
+                afterimageColor2 = Color.MediumPurple;
                 afterImageInterval = 2;
             }
 
@@ -464,10 +483,22 @@ namespace FargowiltasSouls.Content.Patreon
                     yield return new Item(ItemID.Tabi);
                     yield return new Item(ItemID.KingSlimeMask);
                 }
+                if (Player.name.Equals("CryptGirl38", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.LavaFishingHook);
+                    yield return new Item(ItemID.GoldGoldfish);
+
+                    yield return new Item(ModContent.ItemType<MatthewVanity>());
+                    yield return new Item(ModContent.ItemType<Bloodress>());
+                    yield return new Item(ModContent.ItemType<ShowtimeBow>());
+                    yield return new Item(ModContent.ItemType<ChibiHat>());
+                }
+                
+
             }
 
 
-            
+
         }
         public static void AddDash_Eight3One(Player player)
         {

@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             Player player = FargoSoulsUtil.PlayerExists(PlayerID);
 
-            if (player != null && player.Alive())
+            if (player != null && player.Alive() && Timer == 0)
                 Projectile.velocity.X += Math.Sign(Projectile.HorizontalDirectionTo(player.Center)) * 0.2f;
             Projectile.velocity.X = MathHelper.Clamp(Projectile.velocity.X, -6, 6);
 
@@ -78,20 +78,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Projectile.frame = 0;
                 }
             }
-            if (Timer > 5)
+            if (Timer > 10)
                 Projectile.tileCollide = true;
-            if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height) && Projectile.velocity.Y > 0)
             {
                 Timer++;
+                if (Timer == 1)
+                Projectile.velocity *= 0.2f;
             }
-        }
-        public override bool OnTileCollide(Vector2 oldVelocity)
-        {
-            if (Timer > 10)
-            {
-                return true;
-            }
-            return false;
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {

@@ -1,13 +1,9 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -21,7 +17,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public AbomDeathray() : base(120, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;
-
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         public override void AI()
         {
             if (!Main.dedServ && Main.LocalPlayer.active)
@@ -135,23 +135,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            //var spriteBatch = Main.spriteBatch;
-
-            //spriteBatch.UseBlendState(BlendState.Additive);
-            //List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
-
-            //ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
-            //Color mainColor = AbomSword.midColor;
-            //shader.TrySetParameter("mainColor", mainColor.ToVector4());
-            //shader.TrySetParameter("laserDirection", Projectile.velocity);
-            //shader.TrySetParameter("screenPosition", Main.screenPosition);
-            //shader.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset.Value, 1, SamplerState.LinearWrap);
-            //shader.SetTexture(FargoTexture.Noise.WavyNoise.Asset.Value, 2, SamplerState.LinearClamp);
-
-            //PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Shader: shader);
-            //PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
-            //Main.spriteBatch.ResetToDefault();
-
             return false;
         }
 

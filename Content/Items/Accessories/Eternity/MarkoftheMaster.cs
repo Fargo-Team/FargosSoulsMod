@@ -16,7 +16,6 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
     [LegacyName("HeartoftheMasochist")]
-    [AutoloadEquip(EquipType.Front, EquipType.Back)]
     public class MarkoftheMaster : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.MarkoftheMaster.KEY;
@@ -76,12 +75,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             //ice queen's crown
             player.buffImmune[BuffID.Frozen] = true;
-            IceQueensShield.AddEffects(player, Item);
+            IceQueensTiara.AddEffects(player, Item);
 
             //saucer control console
             player.buffImmune[BuffID.VortexDebuff] = true;
             player.buffImmune[ModContent.BuffType<UnstableBuff>()] = true;
-            player.AddEffect<UfoMinionEffect>(Item);
+            //player.AddEffect<UfoMinionEffect>(Item);
             player.AddEffect<AmmoCycleEffect>(Item);
 
             //betsy's heart
@@ -103,7 +102,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
             fargoPlayer.ChaliceofTheMoonItem = Item;
-            MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //precision seal
             player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;
@@ -120,7 +118,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             CreateRecipe()
 
             .AddIngredient<PumpkingsCape>()
-            .AddIngredient<IceQueensShield>()
+            .AddIngredient<IceQueensTiara>()
             .AddIngredient<SaucerControlConsole>()
             .AddIngredient<BetsysHeart>()
             .AddIngredient<MutantAntibodies>()

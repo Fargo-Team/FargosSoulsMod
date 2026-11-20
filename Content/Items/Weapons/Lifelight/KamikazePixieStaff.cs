@@ -22,8 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
         public override void SetStaticDefaults()
         {
-            base.SetStaticDefaults();
-
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
             FargoItemSets.HardmodeSacrifice[Type] = true;
             FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
@@ -58,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             player.SpawnMinionOnCursor(source, player.whoAmI, type, finalDamage, knockback, default, -velocity);
             return false;
         }
-        public override bool CanShoot(Player player) => player.altFunctionUse != 2;
+        public override bool CanShoot(Player player) => player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed;
         public override void AddRecipes()
         {
             CreateRecipe().AddIngredient<LifelightBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
@@ -303,10 +302,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
     public class ExpixiveShot : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixieOld.KEY;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
 

@@ -1,11 +1,12 @@
- 
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -23,7 +24,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
-
 
         public override void SetDefaults()
         {
@@ -111,14 +111,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     Projectile.netUpdate = true;
                 }
 
-                Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(20));
+                Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(120));
                 Projectile.rotation = Projectile.velocity.ToRotation();
                 Projectile.position -= Projectile.velocity;
                 player.itemRotation = MathHelper.WrapAngle(Projectile.rotation);
 
                 Projectile.Center = ownerMountedCenter;
 
-                player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(20)).X.NonZeroSign());
+                player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(120)).X.NonZeroSign());
                 int dir = player.direction;
                 float rot = Projectile.rotation;
                 if (dir > 0)
@@ -151,7 +151,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         Projectile.netUpdate = true;
                         Projectile.hide = false;
 
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Weapons/LeashThrow") with { Variants = [1, 2], Pitch = 0.8f, Volume = 0.8f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.DD2_JavelinThrowersAttack, Projectile.Center);
                     }
                 }
             }
@@ -194,9 +195,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             else if (ThrowState == 3) // throw fail
             {
-                Projectile.velocity.Y += 0.5f;
+                Projectile.velocity.Y += 0.8f;
                 Projectile.rotation = player.DirectionTo(Projectile.Center).ToRotation();
-                Projectile.Opacity -= 0.07f;
+                Projectile.Opacity -= 0.12f;
                 if (Projectile.Opacity <= 0f)
                 {
                     Projectile.Kill();
@@ -243,7 +244,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     ThrowState = 3; // cancel
                     Projectile.velocity = -Projectile.rotation.ToRotationVector2() * 12;
                 }
-                if (Projectile.Distance(player.Center) > 500)
+                if (Projectile.Distance(player.Center) > 600)
                 {
                     ThrowState = 3; // fail
                     Projectile.velocity = -Projectile.rotation.ToRotationVector2() * 12;
@@ -252,6 +253,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             else // pulling
             {
+                if (PullTimer == 0)
+                {
+                    SoundEngine.PlaySound(FargosSoundRegistry.LeashBreak with { Pitch = 0.3f, Volume = 0.8f}, Projectile.Center);
+                }
                 if (++PullTimer > 60)
                 {
                     Projectile.Kill();
@@ -311,10 +316,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            Projectile.tileCollide = false;
-            Projectile.position += oldVelocity;
-            ThrowState = 5;
-            Projectile.netUpdate = true;
+            if (ThrowState == 1)
+            {
+                Projectile.tileCollide = false;
+                Projectile.position += oldVelocity;
+                ThrowState = 5;
+                Projectile.netUpdate = true;
+            }
             return false;
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
@@ -324,14 +332,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            SoundEngine.PlaySound(SoundID.Item108 with { Pitch = 0.6f, Volume = 0.9f}, Projectile.Center);
             ThrowState = 2;
             ImpaledNPCID = target.whoAmI;
             Projectile.netUpdate = true;
+            target.AddBuff(ModContent.BuffType<SkewerBleed>(), 900);
         }
 
         public override bool? CanDamage()
         {
             return ThrowState == 1 ? base.CanDamage() : false;
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            if (Projectile.numHits > 0)
+                Main.player[Projectile.owner].reuseDelay = Main.player[Projectile.owner].itemAnimationMax;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -343,8 +359,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             if (ThrowState == 0)
             {
-
-
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = MathHelper.Clamp(ChargeLevel * 5, 0, 1);
                 float lineLength = 0.16f * ChargeLevel;
@@ -377,7 +391,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             if (i == 0)
                             {
                                 scale.Y /= 1.6f;
-                                offset = (emptyspace + height) / height * 12 * Vector2.UnitX.RotatedBy(rotation);
+                                offset = (emptyspace + height) / height * 13 * Projectile.scale * Vector2.UnitX.RotatedBy(rotation);
                             }
                             scale.Y *= ((emptyspace + height) / height) + .01f;
                         }
@@ -386,13 +400,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                             float height = chain.Height * Projectile.scale;
                             float emptyspace = VerletChain[i].Position.Distance(VerletChain[i - 1].Position) - height;
                             scale.Y /= 1.3f;
-                            offset = (emptyspace + height) / height * -12 * Vector2.UnitX.RotatedBy(rotation);
+                            offset = (emptyspace + height) / height * -3 * Projectile.scale * Vector2.UnitX.RotatedBy(rotation);
                             scale.Y *= ((emptyspace + height) / height) + .01f;
                         }
-
-                        //SpriteEffects pulse = i % 2 == 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                        //if (Projectile.timeLeft % 30 < 15)
-                        //    pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
                         Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light * Projectile.Opacity, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
                     }
@@ -402,6 +412,48 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             return false;
         }
     }
+
+    #region bleeding debuff
+    public class SkewerBleed : ModBuff
+    {
+        public override string Texture => "Terraria/Images/Buff_" + BuffID.BoneJavelin;
+        public override void SetStaticDefaults()
+        {
+            Main.debuff[Type] = true;
+            Main.buffNoSave[Type] = true;
+        }
+        public override void Update(NPC npc, ref int buffIndex)
+        {
+            if (npc.TryGetGlobalNPC<SkewerDebuff>(out var buff))
+                buff.SkewerBleeding = true;
+        }
+    }
+
+    public class SkewerDebuff : GlobalNPC
+    {
+        public bool SkewerBleeding;
+        public override bool InstancePerEntity => true;
+        public override void UpdateLifeRegen(NPC npc, ref int damage)
+        {
+            if (SkewerBleeding)
+            {
+                foreach (Projectile p in Main.projectile.Where(p => p.Alive() && (p.type == ModContent.ProjectileType<SilverSkewerProj>() || p.type == ModContent.ProjectileType<TungstenSkewerProj>()) && p.ai[1] == npc.whoAmI))
+                {
+                    if (npc.lifeRegen > 0) //no like why does every debuff have this does this do anything at all
+                        npc.lifeRegen = 0;
+                    npc.lifeRegen -= 48;
+                    if (damage < 4)
+                        damage = 4;
+                }
+            }
+        }
+
+        public override void ResetEffects(NPC npc)
+        {
+            SkewerBleeding = false;
+        }
+    }
+    #endregion
 
     public class SilverSkewerProj : SkewerProj
     {

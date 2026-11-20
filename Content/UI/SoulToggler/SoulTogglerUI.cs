@@ -290,14 +290,10 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                     hasExtraJumps = true;
             }
 
-            var deactivatedMinions = AccessoryEffectLoader.GetEffect<MinionsDeactivatedEffect>();
-
             // settings
             List<SoulTogglerSetting> settings = [];
             settings.Add(new ToggleTabsSetting(ToggleTabs));
-            if (effectPlayer.EquippedEffects[deactivatedMinions.Index])
-                settings.Add(new ToggleGalacticMinions(deactivatedMinions));
-            else if (hasMinions)
+            if (hasMinions)
                 settings.Add(new ToggleMinions());
             if (hasExtraAttacks)
                 settings.Add(new ToggleExtraAttacks());
@@ -330,39 +326,67 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
             bool SearchMatches(string[] words) => words.Any(s => s.StartsWith(SearchBar.Input, StringComparison.OrdinalIgnoreCase));
 
-            IEnumerable<Header> LoadedHeaders = ToggleLoader.LoadedHeaders;
+            IEnumerable<Header> LoadedHeaders = ToggleLoader.LoadedHeaders.OrderBy(h => h.Priority);
 
-            var deactivatedMinions = AccessoryEffectLoader.GetEffect<MinionsDeactivatedEffect>();
 
             List<SoulTogglerHeader> headers = [];
 
-            List<Item> uniqueItems = effectPlayer.EffectItems.Where(i => i != null && i.type >= ItemID.None).DistinctBy(item => item.type).OrderBy(i => i.type).ToList();
-
-
-            foreach (var item in uniqueItems)
+            if (alwaysDisplay)
             {
-                SoulTogglerHeader listHeader = new SoulTogglerHeader($"[i:{item.type}] " + item.Name, item.ModItem?.Mod.Name ?? "FargowiltasSouls", item.type);
-
-                string[] headerWords = item.Name.Split(' ');
-                IEnumerable<Toggle> headerToggles = toggler.Toggles.Values.Where((toggle) =>
+                foreach (var header in LoadedHeaders)
                 {
-                    string[] words = toggle.GetRawToggleName().Split(' ');
-                    return
-                    (effectPlayer.Equipped(toggle.Effect) || alwaysDisplay) &&
-                    toggle.Effect.HasToggle &&
-                    effectPlayer.EffectItems[toggle.Effect.Index]?.type == item.type &&
-                    toggle.Effect.Index != deactivatedMinions.Index &&
-                    (string.IsNullOrEmpty(SearchBar.Input) || SearchMatches(words) || SearchMatches(headerWords));
-                });
-                if (headerToggles.Any())
-                {
-                    if (ForceBuildOpen)
-                        listHeader.InstantOpen();
-                    foreach (Toggle toggle in headerToggles.OrderBy(i => i.Effect.ToggleDescription))
+                    SoulTogglerHeader listHeader = new(header.HeaderDescription, header.Mod.Name ?? "FargowiltasSouls", header.Item);
+                    string[] headerWords = header.Name.Split(' ');
+                    IEnumerable<Toggle> headerToggles = toggler.Toggles.Values.Where((toggle) =>
                     {
-                        listHeader.ToggleList.Add(new UIToggle(toggle.Effect, toggle.Mod));
+                        string[] words = toggle.GetRawToggleName().Split(' ');
+                        return
+                        (effectPlayer.Equipped(toggle.Effect) || alwaysDisplay) &&
+                        toggle.Effect.HasToggle &&
+                        toggle.Effect.ToggleHeader.Name == header.Name &&
+                        (string.IsNullOrEmpty(SearchBar.Input) || SearchMatches(words) || SearchMatches(headerWords));
+                    });
+                    if (headerToggles.Any())
+                    {
+                        if (ForceBuildOpen)
+                            listHeader.InstantOpen();
+                        foreach (Toggle toggle in headerToggles.OrderBy(i => i.Effect.ToggleDescription))
+                        {
+                            listHeader.ToggleList.Add(new UIToggle(toggle.Effect, toggle.Mod));
+                        }
+                        headers.Add(listHeader);
                     }
-                    headers.Add(listHeader);
+                }
+            }
+            else
+            {
+                List<Item> uniqueItems = effectPlayer.EffectItems.Where(i => i != null && i.type >= ItemID.None).DistinctBy(item => item.type).OrderBy(i => i.type).ToList();
+
+
+                foreach (var item in uniqueItems)
+                {
+                    SoulTogglerHeader listHeader = new SoulTogglerHeader($"[i:{item.type}] " + item.Name, item.ModItem?.Mod.Name ?? "FargowiltasSouls", item.type);
+
+                    string[] headerWords = item.Name.Split(' ');
+                    IEnumerable<Toggle> headerToggles = toggler.Toggles.Values.Where((toggle) =>
+                    {
+                        string[] words = toggle.GetRawToggleName().Split(' ');
+                        return
+                        (effectPlayer.Equipped(toggle.Effect) || alwaysDisplay) &&
+                        toggle.Effect.HasToggle &&
+                        effectPlayer.EffectItems[toggle.Effect.Index]?.type == item.type &&
+                        (string.IsNullOrEmpty(SearchBar.Input) || SearchMatches(words) || SearchMatches(headerWords));
+                    });
+                    if (headerToggles.Any())
+                    {
+                        if (ForceBuildOpen)
+                            listHeader.InstantOpen();
+                        foreach (Toggle toggle in headerToggles.OrderBy(i => i.Effect.ToggleDescription))
+                        {
+                            listHeader.ToggleList.Add(new UIToggle(toggle.Effect, toggle.Mod));
+                        }
+                        headers.Add(listHeader);
+                    }
                 }
             }
 

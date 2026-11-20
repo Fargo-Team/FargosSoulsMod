@@ -1,4 +1,5 @@
 ﻿
+using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -101,7 +102,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         }
 
         private static Asset<Texture2D> PanelTexture = FargoTexture.UI.Advisor.AdvisorTipsPanel.Asset;
-        private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
+        private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/DevianttNPC/Deviantt_Head");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
 
@@ -117,7 +118,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             float rot = 0f;
             Rectangle frame = DeviHead.Frame();
-            Vector2 pos = GetOuterDimensions().Position() + frame.Size() / 2;
+            Vector2 pos = GetOuterDimensions().Position() + frame.Size() / 2 - new Vector2(16, 0);
             if (timer <= timerMax)
                 pos.Y -= 3 * (timer % 10 / 10f);
             float scale = 1f;
@@ -130,7 +131,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         {
             base.LeftClick(evt);
 
-            Vector2 pos = GetOuterDimensions().Position() + DeviHead.Size() / 2;
+            Vector2 pos = GetOuterDimensions().Position() + DeviHead.Size() / 2 - new Vector2(16, 0);
             if (pos.Distance(Main.MouseScreen) <= 20) // poke devi
             {
                 pokeTimer = 120;

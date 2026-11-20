@@ -145,6 +145,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC = npc;
             EModeGlobalNPC.queenSlimeBoss = npc.whoAmI;
 
+            // wing framing
+            if (npc.life <= npc.lifeMax / 2f)
+            {
+                if (++WingFrameTimer >= 6)
+                {
+                    WingFrame++;
+                    WingFrameTimer = 0;
+                    if (WingFrame >= 4)
+                    {
+                        WingFrame = 0;
+                    }
+                }
+
+                if ((States)State == States.TripleSuperslam)
+                {
+                    WingFrame = 0;
+                }
+            }
+
             // despawn and targetting
             int num4 = 3000;
             if (Main.player[npc.target].dead || Math.Abs(npc.Center.X - Main.player[npc.target].Center.X) / 16f > num4)
@@ -1245,21 +1264,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.life <= npc.lifeMax / 2)
             {
                 // wings !!
-
-                if (++WingFrameTimer >= 6)
-                {
-                    WingFrame++;
-                    WingFrameTimer = 0;
-                    if (WingFrame >= 4)
-                    {
-                        WingFrame = 0;
-                    }
-                }
-
-                if ((States)State == States.TripleSuperslam)
-                {
-                    WingFrame = 0;
-                }
 
                 Texture2D value = TextureAssets.Extra[ExtrasID.QueenSlimeWing].Value;
                 Rectangle rectangle = value.Frame(1, 4, 0, WingFrame);

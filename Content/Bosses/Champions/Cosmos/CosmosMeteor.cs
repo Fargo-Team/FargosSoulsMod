@@ -1,20 +1,20 @@
-using FargowiltasSouls.Assets.Particles;
- 
+using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
-    public class CosmosMeteor : ModProjectile, IPixelatedPrimitiveRenderer
+    public class CosmosMeteor : ModProjectile
     {
         private bool spawned;
         public override void SetStaticDefaults()
@@ -64,9 +64,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (Main.rand.NextBool(6))
             {
                 float rot = Main.rand.NextFloat(MathF.Tau);
-                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.Gray, 50, 0.3f, 0.05f, rot);
-                p.Position -= new Vector2(-28, -28).RotatedBy(p.Rotation + rot);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = -Projectile.velocity, DrawColor = Color.Gray, Lifetime = 50, Scale = new(0.6f) } ;
+                SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.1f, rotationOffset: rot);
             }
         }
 
@@ -129,16 +128,21 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             return color * opacity;
         }
 
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoSoulsUtil.SetTexture1(FargoTexture.Trails.FadedStreak.Asset.Value);
-            
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
-        }
-
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
             MeteorEnchantMeatball.DrawMeteor(Projectile, Texture, false, ref lightColor, 0.5f);
             return false;
         }

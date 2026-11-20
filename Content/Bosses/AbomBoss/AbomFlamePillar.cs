@@ -12,19 +12,24 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
-    public class AbomFlamePillar : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class AbomFlamePillar : BaseDeathray
     {
         public PixelationPrimitiveLayer LayerToRenderTo => PixelationPrimitiveLayer.AfterProjectiles;
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public AbomFlamePillar() : base(240, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;
-
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         public override void AI()
         {
             if (!Main.dedServ && Main.LocalPlayer.active)
@@ -150,70 +155,29 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public static Color ColorFunction(float _) => new(253, 254, 32, 100);
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.FlamePillarShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            Shader ??= ShaderEffect.Trails.FlamePillarShader.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.laserDirection = Projectile.velocity;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 60, blendState: BlendState.Additive);
+
             return false;
             //DrawFlamePillar(Projectile, drawDistance, WidthFunction, fadeStart);
         }
 
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlamePillarShader");
-            shader.TrySetParameter("laserDirection", Projectile.velocity);
-            shader.TrySetParameter("screenPosition", Main.screenPosition);
-            shader.SetTexture(FargoTexture.Noise.WavyNoise.Asset.Value, 1, SamplerState.LinearWrap);
-
-            PrimitiveSettings laserSettings = new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader);
-            PrimitiveRenderer.RenderTrail(laserPositions, laserSettings, 60);
-            Main.spriteBatch.ResetToDefault();
-        }
-
-        public static void DrawFlamePillar(Projectile projectile, float drawDistance, PrimitiveSettings.VertexWidthFunction widthFunction, bool fadeStart = false)
-        {
-            // This should never happen, but just in case.
-            if (projectile.velocity == Vector2.Zero)
-                return;
-            Main.spriteBatch.PrepareForShaders();
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlamePillarShader");
-
-            Vector2 direction = projectile.velocity.SafeNormalize(Vector2.UnitY);
-            Vector2 offset = direction;
-
-            // Get the laser positions.
-            Vector2 laserStartOffset = direction * -176 * projectile.scale;
-            Vector2 laserStart = projectile.Center + offset * 2 + laserStartOffset;
-            Vector2 laserEnd = laserStart + direction * drawDistance;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = laserStart;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters. This one takes a fademap and a color.
-
-            // The laser should fade to this in the middle.
-            Color brightColor = AbomSword.lightColor;
-            shader.TrySetParameter("mainColor", brightColor);
-            shader.TrySetParameter("fadeStart", fadeStart);
-
-            Texture2D fademap = FargoTexture.Trails.DevInnerStreak.Asset.Value;
-            FargoSoulsUtil.SetTexture1(fademap);
-            for (int j = 0; j < 2; j++)
-            {
-                PrimitiveSettings primSettings = new(widthFunction, ColorFunction, Shader: shader);
-                PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
-            }
-
-            Main.spriteBatch.ResetToDefault();
-        }
         public override void OnSpawn(IEntitySource source)
         {
             if (Projectile.ai[2] > 0)

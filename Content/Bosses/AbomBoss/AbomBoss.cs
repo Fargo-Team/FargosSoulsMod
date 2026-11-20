@@ -1,6 +1,6 @@
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
-
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -43,11 +43,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     [AutoloadBossHead]
     public class AbomBoss : ModNPC
     {
+        public override string Texture => FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Bosses.KEY;
         public bool playerInvulTriggered;
         private bool droppedSummon = false;
         public int ritualProj, ringProj, spriteProj, ritualProjMaso, ritualProjFTW;
-
-        string TownNPCName;
 
         public override void SetStaticDefaults()
         {
@@ -161,7 +160,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (n != -1 && n != Main.maxNPCs)
             {
                 NPC.Bottom = Main.npc[n].Bottom;
-                TownNPCName = Main.npc[n].GivenName;
 
                 Main.npc[n].life = 0;
                 Main.npc[n].active = false;
@@ -278,8 +276,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                                 if (n != Main.maxNPCs)
                                 {
                                     Main.npc[n].homeless = true;
-                                    if (TownNPCName != default)
-                                        Main.npc[n].GivenName = TownNPCName;
                                     if (Main.netMode == NetmodeID.Server)
                                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
                                 }
@@ -1513,8 +1509,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                                 if (n != Main.maxNPCs)
                                 {
                                     Main.npc[n].homeless = true;
-                                    if (TownNPCName != default)
-                                        Main.npc[n].GivenName = TownNPCName;
                                     if (Main.netMode == NetmodeID.Server)
                                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
                                 }
@@ -1690,13 +1684,39 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<BabyScythe>(), 4));
 
             LeadingConditionRule emodeRule = new(new EModeDropCondition());
-            emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ModContent.ItemType<AbominableWand>()));
+            emodeRule.OnSuccess(FargoSoulsUtil.BossBagDropCustom(ModContent.ItemType<AnabasisCell>()));
             npcLoot.Add(emodeRule);
         }
 
         public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
+        }
+
+        public static int normal, intermediate, unenthused;
+
+        public static void LoadHeadIcon()
+        {
+            string normalPath = FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Head_Boss.KEY;
+            string intermediatePath = FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Head_Boss_Intermediate.KEY;
+            string unenthusedPath = FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Head_Boss_Unenthused.KEY;
+            FargowiltasSouls.Instance.AddBossHeadTexture(intermediatePath);
+            FargowiltasSouls.Instance.AddBossHeadTexture(unenthusedPath);
+            normal = ModContent.GetModBossHeadSlot(normalPath);
+            intermediate = ModContent.GetModBossHeadSlot(intermediatePath);
+            unenthused = ModContent.GetModBossHeadSlot(unenthusedPath);
+        }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            if (NPC.GetLifePercent() <= .2f)
+                index = unenthused;
+            else if (NPC.GetLifePercent() <= .66f) //phase 2
+                index = intermediate;
+            else
+                index = normal;
+
+            base.BossHeadSlot(ref index);
         }
 
         public override void FindFrame(int frameHeight)

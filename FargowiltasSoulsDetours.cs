@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Common.Collections;
+﻿using System;
+using System.Linq;
+using System.Reflection;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -13,21 +16,17 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
-using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
-using Ionic.Zlib;
-using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
 using ReLogic.Content;
 using ReLogic.Graphics;
-using System;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -276,7 +275,13 @@ namespace FargowiltasSouls
 
         internal static void JungleHerbDrop(On_WorldGen.orig_KillTile_GetItemDrops orig, int x, int y, Tile tileCache, out int dropItem, out int dropItemStack, out int secondaryItem, out int secondaryItemStack, bool includeLargeObjectDrops)
         {
-            Player tileplayer = Main.player[Player.FindClosest(new Vector2(x, y) * 16f, 16, 16)];
+            Player tileplayer = WorldGen.GetPlayerForTile(x, y);
+            if (tileplayer.HeldItem.type is ItemID.StaffofRegrowth or ItemID.AcornAxe)
+            {
+                orig(x, y, tileCache, out dropItem, out dropItemStack, out secondaryItem, out secondaryItemStack, includeLargeObjectDrops);
+                return;
+            }
+
             if (tileplayer.HasEffect<JungleHerbEffect>() && (tileCache.TileType == TileID.MatureHerbs || tileCache.TileType == TileID.BloomingHerbs))
             {
                 int num = tileCache.TileFrameX / 18;
@@ -471,7 +476,7 @@ namespace FargowiltasSouls
 
         private void InterruptShoot(On_Player.orig_ItemCheck_Shoot orig, Player self, int i, Item sItem, int weaponDamage)
         {
-            if (SwordGlobalItem.BroadswordRework(sItem, self) && sItem.TryGetGlobalItem(out SwordGlobalItem sword) && !sword.VanillaShoot)
+            if (SwordRework.BroadswordRework(sItem, self) && sItem.TryGetGlobalItem(out SwordRework sword) && !sword.VanillaShoot)
             {
                 self.FargoSouls().shouldShoot = true;
                 return;
@@ -877,7 +882,7 @@ namespace FargowiltasSouls
         {
             var value = orig(self, damageSource, Damage, hitDirection, out info, pvp, quiet, cooldownCounter, dodgeable, armorPenetration, scalingArmorPenetration, knockback);
             int proj = damageSource.SourceProjectileType;
-            if ((proj == ModContent.ProjectileType<RemoteLightning>() || proj == ModContent.ProjectileType<RemoteLightningExplosion>()) && cooldownCounter == ImmunityCooldownID.WrongBugNet && self.HasEffect<RemoteControlDR>() && !self.HasBuff<SuperchargedBuff>())
+            if ((proj == ModContent.ProjectileType<RemoteLightning>() || proj == ModContent.ProjectileType<RemoteLightningExplosion>()) && cooldownCounter == ImmunityCooldownID.WrongBugNet && self.HasEffect<RemoteControlDR>() && (!self.HasBuff<SuperchargedBuff>() || self.HasEffect<InstallLightningEffect>()))
             {
                 int general = 0; //ImmunityCooldownID.General
                 int boss = ImmunityCooldownID.Bosses;

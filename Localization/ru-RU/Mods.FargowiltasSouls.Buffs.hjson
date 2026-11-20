@@ -751,18 +751,18 @@ DeerSinewBuff: {
 		'''
 }
 
-AdeptBuff: {
-	DisplayName: Усиление знатока
-	Description: Ваши защита и шанс критического удара увеличены
+AdeptBuffAllies: {
+	DisplayName: Знание
+	Description: Увеличенная защита и шанс критического удара
 }
 
 FlonxMountBuff: {
-	DisplayName: Бафф наездного флонкса
+	DisplayName: Наездный флонкс
 	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
 }
 
 DestroyerWhipDebuff: {
-	DisplayName: Дебафф хлыста уничтожителя
+	DisplayName: Уничтожитель
 	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
 }
 
@@ -799,4 +799,34 @@ ApprenticeEarthBuff: {
 ApprenticeBuff: {
 	// DisplayName: Apprentice's Blessing
 	// Description: Your body feels stronger
+}
+
+AdeptBuffUser: {
+	DisplayName: Знание
+	Description: Шанс критического призывательного удара увеличен
+}
+
+SkewerBleed: {
+	// DisplayName: Skewer Bleed
+	// Description: Bleeding Out
+}
+
+NaturePoison: {
+	// DisplayName: Nature Poison
+	// Description: Mods.FargowiltasSouls.Buffs.NaturePoison.Description
+}
+
+ChlorophyteSpored: {
+	// DisplayName: Chlorophyte Spored
+	// Description: Mods.FargowiltasSouls.Buffs.ChlorophyteSpored.Description
+}
+
+TrueEyeBuff: {
+	DisplayName: Глаз Вечности
+	Description: Глаз Вечности защищает вас
+}
+
+TailWhipDebuff: {
+	// DisplayName: Tail Whip Debuff
+	// Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
 }

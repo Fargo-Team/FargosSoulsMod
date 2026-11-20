@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Buffs
                 player.lifeRegen = 0;
             player.lifeRegenTime = 0f;
 
-            player.lifeRegen -= 6;
+            player.lifeRegen -= player.FargoSouls().DubiousCircuitry ? 12 : 6;
             player.statDefense -= 5;
 
             if (!player.FargoSouls().DubiousCircuitry)

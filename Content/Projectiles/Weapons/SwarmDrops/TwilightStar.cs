@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                     break;
                 case 1: // following mouse
-                    if (!player.channel && player.HeldItem.type == ModContent.ItemType<TwilightTome>() && !player.controlUseItem)
+                    if (!player.channel && !player.controlUseItem)
                     {
                         SoundEngine.PlaySound(SoundID.Item43 with { Pitch = -0.3f }, Projectile.Center);
                         timer = 0;

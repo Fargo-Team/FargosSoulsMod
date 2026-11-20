@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.Opacity = 0f;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
-            Projectile.timeLeft = 50;
+            Projectile.timeLeft = 40;
 
             Projectile.hide = true;
         }
@@ -51,14 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Projectile.rotation = Projectile.DirectionTo(player.Center).ToRotation();
             }
 
-            if (Projectile.timeLeft > 10)
-            {
-                Projectile.Opacity += 0.1f;
-            }
-            else
-            {
-                Projectile.Opacity -= 0.1f;
-            }
+            Projectile.Opacity += 0.1f;
             Projectile.Opacity = MathHelper.Clamp(Projectile.Opacity, 0, 1);
         }
 

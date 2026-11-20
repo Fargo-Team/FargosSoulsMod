@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -16,8 +18,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -135,6 +135,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                     return;
                 }
             };
+
+            if (FlatSummonCrit > 0)
+            {
+                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
+                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
+                if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
+                {
+                    modifiers.SetCrit();
+                    modifiers.SetCritOverride(true);
+                }
+            }
 
             if (DeerSinewNerf)
             {
@@ -491,6 +502,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Defenseless)
             {
                 int defenseloss = Math.Max((int)Math.Round(info.SourceDamage / 3f), 1);
+                if (DefenselessLostDefense + defenseloss > MathF.Round(DefenselessPreviousDefense / 1.5f))
+                    defenseloss -= DefenselessLostDefense + defenseloss - (int)MathF.Round(DefenselessPreviousDefense / 1.5f);
+
                 DefenselessLostDefense += defenseloss;
                 DefenseRecoveryTimer = 0;
 

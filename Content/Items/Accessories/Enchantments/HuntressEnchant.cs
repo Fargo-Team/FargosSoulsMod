@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             sprite = FargoTexture.Content.Items.Accessories.Enchantments.RedRidingEnchant.Asset.Value;
                             color = new(192, 27, 60);
                         }
-                        CooldownBarManager.Activate("HuntressBuildup", sprite, color, () => modPlayer.HuntressStage / 10f, true, activeFunction: () => player.HasEffect<HuntressEffect>());
+                        CooldownBarManager.Activate("HuntressBuildup", sprite, color, () => modPlayer.HuntressStage / 10f, default, true, activeFunction: () => player.HasEffect<HuntressEffect>());
                     }
                 }
                 int bonus = modPlayer.ForceEffect<HuntressEnchant>() || redRiding ? 5 : 3;

@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -42,7 +43,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.timeLeft = 2;
 
             Projectile.ai[0] -= (float)Math.PI / 60f;
-            Projectile.Center = player.Center + new Vector2(-60, 0).RotatedBy(Projectile.ai[0]);
+            Projectile.Center = player.MountedCenter + new Vector2(-60, 0).RotatedBy(Projectile.ai[0]);
+            Projectile.gfxOffY = player.gfxOffY;
 
             float rng = Main.rand.Next(50, 71);
             if (++Projectile.localAI[1] > rng)
@@ -59,23 +61,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(12f, 0f).RotatedBy(Projectile.rotation),
                         ModContent.ProjectileType<ProbeLaser>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                     Projectile.rotation += MathHelper.Pi;
+                    Projectile.ai[1] = Main.npc[n].Center.X;
+                    Projectile.ai[2] = Main.npc[n].Center.Y;
                 }
                 Projectile.netUpdate = true;
             }
-            if (followMouse && Projectile.owner == Main.myPlayer)
-                Projectile.rotation = (Main.MouseWorld - Projectile.Center).ToRotation() + (float)Math.PI;
+            if (followMouse)
+            {
+                if (Projectile.owner == Main.myPlayer)
+                    Projectile.rotation = (Main.MouseWorld - Projectile.Center).ToRotation() + (float)Math.PI;
+            }
+            else Projectile.rotation = Projectile.AngleTo(new(Projectile.ai[1], Projectile.ai[2])) + MathHelper.Pi;
+
+            Projectile.spriteDirection = Projectile.direction = Projectile.HorizontalDirectionTo(Projectile.Center + Projectile.rotation.ToRotationVector2()).NonZeroSign();
         }
 
         public override bool? CanHitNPC(NPC target) => false;
         public override bool? CanCutTiles() => false;
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Texture2D t = TextureAssets.Projectile[Projectile.type].Value;
+            //imagine that the glowmask is here and its not automatically resprited i hate you texturebuffer
+            SpriteEffects dir = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), null, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2, Projectile.scale, dir);
             return false;
         }
     }

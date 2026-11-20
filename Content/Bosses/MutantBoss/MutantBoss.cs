@@ -1,5 +1,6 @@
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Utilities;
@@ -1813,7 +1814,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (!AliveCheck(player))
                 return;
 
-            int pillarAttackDelay = 60;
+            int pillarAttackDelay = 120;
 
             if (Main.zenithWorld && NPC.ai[1] > 180)
                 player.confused = true;
@@ -1829,11 +1830,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Clone(1, 1, pillarAttackDelay * 3);
                     if (WorldSavingSystem.MasochistModeReal)
                     {
-                        Clone(1, 1, pillarAttackDelay * 6);
+                        //Clone(1, 1, pillarAttackDelay * 6);
                         if (Main.getGoodWorld)
                         {
-                            Clone(-1, 1, pillarAttackDelay * 7);
-                            Clone(1, -1, pillarAttackDelay * 8);
+                            Clone(1, 1, pillarAttackDelay * 6);
+                            //Clone(-1, 1, pillarAttackDelay * 7);
+                            //Clone(1, -1, pillarAttackDelay * 8);
                         }
                     }
 
@@ -1847,10 +1849,20 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.ai[3] = NPC.Center.Y;
                 for (int i = 0; i < Main.maxProjectiles; i++)
                 {
-                    if (Main.projectile[i].active && Main.projectile[i].type == ModContent.ProjectileType<MutantRitual>() && Main.projectile[i].ai[1] == NPC.whoAmI)
+                    if (Main.projectile[i].active && Main.projectile[i].ModProjectile is MutantRitual ritual && Main.projectile[i].ai[1] == NPC.whoAmI)
                     {
                         NPC.ai[2] = Main.projectile[i].Center.X;
                         NPC.ai[3] = Main.projectile[i].Center.Y;
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            for (int pillar = 0; pillar < 4; pillar++)
+                            {
+                                Vector2 pillarOffset = Vector2.UnitX.RotatedBy(MathHelper.PiOver4 + MathHelper.PiOver2 * pillar) * ritual.threshold * 0.75f;
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), Main.projectile[i].Center + pillarOffset - Vector2.UnitY * 25, Vector2.UnitY * -5,
+                                    ModContent.ProjectileType<MutantPillar>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f),
+                                    0f, Main.myPlayer, pillar, Main.projectile[i].identity, 1f);
+                            }
+                        }
                         break;
                     }
                 }
@@ -1884,12 +1896,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (NPC.Distance(targetPos) > 50)
                 Movement(targetPos, 1f);
 
-            int endTime = 240 + pillarAttackDelay * 4 + 60;
+            int endTime = 240 + pillarAttackDelay * 4;
             if (WorldSavingSystem.MasochistModeReal)
             {
-                endTime += pillarAttackDelay * 2;
+                //endTime += pillarAttackDelay;
                 if (Main.getGoodWorld)
-                    endTime += 210;
+                    endTime += pillarAttackDelay; // 210;
             }
 
             NPC.localAI[0] = endTime - NPC.ai[1]; //for pillars to know remaining duration
@@ -1915,14 +1927,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         ModContent.ProjectileType<MutantPillar>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f), 0, Main.myPlayer, 1, NPC.whoAmI);
                 }
             }
-            else if (Main.getGoodWorld && WorldSavingSystem.MasochistModeReal && NPC.ai[1] == pillarAttackDelay * 9)
+            /*else if (Main.getGoodWorld && WorldSavingSystem.MasochistModeReal && NPC.ai[1] == pillarAttackDelay * 9)
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.UnitY * -5,
                         ModContent.ProjectileType<MutantPillar>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f), 0, Main.myPlayer, 2, NPC.whoAmI);
                 }
-            }
+            }*/
         }
 
         void EOCStarSickles()

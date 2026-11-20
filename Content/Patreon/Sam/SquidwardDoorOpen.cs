@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Patreon.Sam
             TileID.Sets.HousingWalls[Type] = true; //needed for non-solid blocks to count as walls
             TileID.Sets.HasOutlines[Type] = true;
             LocalizedText name = CreateMapEntryName();
-            AddMapEntry(new Color(200, 200, 200), name);
+            AddMapEntry(new Color(119, 105, 79), name);
 
             AdjTiles = [TileID.OpenDoor];
             TileID.Sets.CloseDoorID[Type] = ModContent.TileType<SquidwardDoorClosed>();

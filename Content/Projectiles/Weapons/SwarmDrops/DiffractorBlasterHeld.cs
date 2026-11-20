@@ -80,8 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             player.itemRotation = MathHelper.WrapAngle(player.itemRotation);
             player.ChangeDir(Projectile.direction);
             player.heldProj = Projectile.whoAmI;
-            player.itemTime = 10;
-            player.itemAnimation = 10;
+            player.SetDummyItemTime(2);
 
             Vector2 HoldOffset = new Vector2(Projectile.width / 8, 0).RotatedBy(MathHelper.WrapAngle(Projectile.velocity.ToRotation()));
 
@@ -114,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 return false;
             }
 
-            if (player.channel)
+            if (player.channel && !player.WillSwapItemNextUse())
             {
                 timer++;
 
@@ -166,7 +165,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Projectile.Center += Projectile.velocity * 20;
 
-            if (!player.channel)
+            if (!player.channel || player.WillSwapItemNextUse())
             {
                 Projectile.Kill();
                 SoundEngine.PlaySound(FargosSoundRegistry.DiffractorEnd, player.Center);

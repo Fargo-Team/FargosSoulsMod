@@ -14,9 +14,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.NatureDeathray.KEY;
         public NatureDeathray() : base(120) { }
 
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

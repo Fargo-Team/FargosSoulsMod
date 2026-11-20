@@ -1,7 +1,13 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Fargowiltas.Content.Projectiles;
- 
+
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
@@ -19,17 +25,14 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
-using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -132,7 +135,6 @@ namespace FargowiltasSouls.Content.Projectiles
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.ShadowBeamHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.InfernoHostileBlast] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.InfernoHostileBolt] = true;
-            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RuneBlast] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.EyeLaser] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.GoldenShowerHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.CursedFlameHostile] = true;
@@ -204,6 +206,11 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.EyeLaser:
                 case ProjectileID.EyeFire:
                     projectile.tileCollide = false;
+                    break;
+
+                case ProjectileID.DeathLaser:
+                    projectile.scale = 1f;
+                    projectile.Resize(7, 7);
                     break;
 
                 case ProjectileID.QueenSlimeMinionBlueSpike:
@@ -1000,6 +1007,15 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
+                case ProjectileID.DeathLaser:
+                    float num1 = 50f;
+                    float num2 = 3f;
+                    projectile.localAI[0] += num2;
+                    if (projectile.localAI[0] > (double)num1)
+                        projectile.localAI[0] = num1;
+
+                    break;
+
                 case ProjectileID.HallowBossLastingRainbow:
                     if (!NonSwarmFight(projectile, NPCID.HallowBoss))
                     {
@@ -1433,10 +1449,11 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public static void MoonLordTrail(Projectile projectile, int width = 32)
         {
-            var metaball = ModContent.GetInstance<MoonLordMetaball>();
-            Vector2 pos = Vector2.Lerp(Main.rand.NextVector2FromRectangle(projectile.Hitbox), projectile.Center, 0.7f);
-            pos += projectile.velocity.SafeNormalize(Vector2.Zero) * projectile.width * 0.5f;
-            metaball.CreateParticle(pos, projectile.velocity / 2 + Main.rand.NextVector2Circular(1, 1) * 0.3f, width, width);
+            float opacity = MathHelper.Lerp(0.5f, 0.75f, Math.Min(projectile.velocity.Length(), 6f) / 6f);
+            Vector2 scale = new(width / 150f, projectile.velocity.Length() / width);
+            float rot = projectile.type != ProjectileID.PhantasmalSphere ? projectile.velocity.ToRotation() + MathHelper.PiOver2 : (projectile.oldPosition - projectile.position).ToRotation();
+            ParticleSpawnSettings p = new() { SpawnPosition = projectile.Center, DrawColor = Color.Lerp(Color.Cyan, Color.LightGreen, 0.5f) * opacity, Lifetime = 8, Scale = scale, Rotation = rot};
+            BloomParticleEmitter.SpawnFadingBloom(p, pixelated: true, fadeInRatio: 0.01f, fadeOutRatio: 0.1f);
         }
         private int FadeTimer = 0;
         public static HashSet<int> FancySwings => [
@@ -1535,7 +1552,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (SpearRework.ReworkedSpears.Contains(projectile.type) && PerformSafetyChecks(projectile, SourceItemType, out _, "SpearRework"))
+            if (SpearRework.Reworked(projectile.type) && PerformSafetyChecks(projectile, SourceItemType, out _, "SpearRework"))
             {
                 modifiers.SourceDamage *= 1.5f;
             }
@@ -1575,6 +1592,14 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (PerformSafetyChecks(projectile, ItemID.StardustDragonStaff, out _, "Damage"))
                     {
                         modifiers.SourceDamage *= 0.67f;
+                    }
+                    break;
+
+                case ProjectileID.LastPrism:
+                case ProjectileID.LastPrismLaser:
+                    if (PerformSafetyChecks(projectile, ItemID.LastPrism, out _, "Damage"))
+                    {
+                        modifiers.SourceDamage *= 0.75f;
                     }
                     break;
 
@@ -1800,9 +1825,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (target.buffType[i] == BuffID.BetsysCurse && target.buffTime[i] == 600)
                             {
-                                if (projectile.FargoSouls().ApprenticeSupportProjectile)
-                                    target.buffTime[i] = 30;
-                                else target.buffTime[i] = 300;
+                                target.buffTime[i] = 300;
                             }
                         }
                     }
@@ -2290,20 +2313,32 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
 
                     break;
+                case ProjectileID.DeathLaser:
 
-                case ProjectileID.PhantasmalEye:
-                case ProjectileID.PhantasmalBolt:
-                case ProjectileID.PhantasmalSphere:
-                    { 
-                        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore) && Main.npc[EModeGlobalNPC.moonBoss] is NPC n && n.TryGetGlobalNPC(out MoonLordCore core) && core.RunEmodeAI ||
-                            Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu) && Main.npc[EModeGlobalNPC.eyeBoss] is NPC n2 && n2.TryGetGlobalNPC(out EyeofCthulhu eye) && eye.RunEmodeAI)
+                    Texture2D text = FargoTexture.Content.Projectiles.Weapons.BossWeapons.PrimeLaser.Asset.Value;
+                    Color color25 = Color.White;
+                    float num150 = (text.Width - projectile.width) * 0.5f + projectile.width * 0.5f;
+                    Rectangle value7 = new((int)Main.screenPosition.X - 500, (int)Main.screenPosition.Y - 500, Main.screenWidth + 1000, Main.screenHeight + 1000);
+                    if (projectile.getRect().Intersects(value7))
+                    {
+                        Vector2 value8 = new(projectile.position.X - Main.screenPosition.X + num150, projectile.position.Y - Main.screenPosition.Y + projectile.height / 2 + projectile.gfxOffY);
+                        float num176 = 50f;
+                        float scaleFactor = 3f;
+                        int num43;
+                        for (int num177 = 1; num177 <= (int)projectile.localAI[0]; num177 = num43 + 1)
                         {
-                            float radius = projectile.type == ProjectileID.PhantasmalSphere ? 4 : 4;
-                            FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.LimeGreen , glowRadius: radius);
-                            return false;
+                            Vector2 value9 = Vector2.Normalize(projectile.velocity) * num177 * scaleFactor;
+                            Color color32 = projectile.GetAlpha(color25);
+                            color32 *= (num176 - num177) / num176;
+                            color32.A = 0;
+                            SpriteBatch arg_7727_0 = Main.spriteBatch;
+                            Vector2 arg_7727_2 = value8 - value9;
+                            Rectangle? sourceRectangle2 = null;
+                            arg_7727_0.Draw(text, arg_7727_2, sourceRectangle2, color32, projectile.rotation, new Vector2(num150, projectile.height / 2), projectile.scale * (projectile.ai[0] == 1 ? 2f : 1f), SpriteEffects.None, 0);
+                            num43 = num177;
                         }
                     }
-                    break;
+                    return false;
 
                 case ProjectileID.SkeletonBone:
                     {
@@ -2317,12 +2352,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         for (int j = 0; j < 12; j++)
                         {
                             Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 1f * projectile.scale;
-                            Color glowColor = Color.White;
+                            Color glowColor = Color.Lerp(Color.White, lightColor, 0.5f);
 
                             Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, projectile.GetAlpha(glowColor) * 0.7f, projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
                         }
                         Main.spriteBatch.ResetToDefault();
-                        Main.EntitySpriteDraw(texture, drawPos, frame, projectile.GetAlpha(Color.White), projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
+                        Main.EntitySpriteDraw(texture, drawPos, frame, projectile.GetAlpha(lightColor), projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
                     }
                     return false;
                 case ProjectileID.CannonballHostile:

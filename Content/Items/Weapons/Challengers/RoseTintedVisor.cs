@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                     Main.rand.NextFloat(MathHelper.TwoPi), Main.rand.NextFloat(-MathHelper.Pi / 24, MathHelper.Pi / 24));
                 p.Spawn();
             }
-            if ((Main.mouseLeftRelease || player.dead) && Charges > 0 && player.whoAmI == Main.myPlayer)
+            if ((!player.channel || player.WillSwapItemNextUse() || !player.Alive()) && Charges > 0 && player.whoAmI == Main.myPlayer)
             {
                 for (int i = 0; i < Charges; i++)
                 {
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 Charges = 0;
             }
             if (Charges > 0 && player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("RoseTintedVisorCharge", FargoTexture.Content.Items.Weapons.Challengers.RoseTintedVisor.Asset.Value, Color.Pink, () => (float)Charges / 6f, true, 60, () => Main.LocalPlayer.HeldItem == Item);
+                CooldownBarManager.Activate("RoseTintedVisorCharge", FargoTexture.Content.Items.Weapons.Challengers.RoseTintedVisor.Asset.Value, Color.Pink, () => (float)Charges / 6f, new(0, 5), true, 60, () => Main.LocalPlayer.HeldItem == Item);
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

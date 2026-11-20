@@ -112,3 +112,13 @@ MutantAchievement: {
 	FriendlyName: Ужас
 	Description: Победите Мутанта — старшего, самого сильного из трёх собратьев.
 }
+
+SoulOfEternityAchievement: {
+	FriendlyName: Апофеоз
+	Description: Создайте Душу Вечности.
+}
+
+FarceAchievement: {
+	FriendlyName: Артефарс
+	Description: Наденьте сразу все зачарования, содержащиеся в одном любом артефакте, чтобы доказать свою преданность элементам!
+}

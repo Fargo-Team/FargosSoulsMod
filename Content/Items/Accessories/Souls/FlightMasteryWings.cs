@@ -12,7 +12,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200, 14.5f);
+            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new(1200, 14.5f);
+        }
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
+        {
+            if (equippedItem.wingSlot > -1 && incomingItem.wingSlot > -1)
+                return false;
+            return base.CanAccessoryBeEquippedWith(equippedItem, incomingItem, player);
         }
         public override void VerticalWingSpeeds(Player player, ref float ascentWhenFalling, ref float ascentWhenRising,
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
@@ -72,13 +78,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Player player = drawInfo.drawPlayer;
 
-            Vector2 drawPosition = drawData.position + new Vector2(0, -7) * player.Directions;
+            Vector2 drawPosition = drawData.position + new Vector2(0, -8) * player.Directions;
 
             if (Main.gameMenu || player.mount.Active)
                 player.FargoSouls().wingFrameX = 1;
 
             Rectangle frame = new((wingTexture.Width / 2) * player.FargoSouls().wingFrameX, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width / 2, wingTexture.Height / frameCount);
-            DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
+            DrawData data = new(wingTexture, drawPosition.Floor(), frame, Color.White * (1 - drawInfo.shadow), drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
             {
                 shader = drawInfo.cWings
             };

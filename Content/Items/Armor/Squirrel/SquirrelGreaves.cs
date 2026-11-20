@@ -11,6 +11,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     {
         public override string Texture => FargoTexture.Content.Items.Armor.Squirrel.SquirrelGreaves.KEY;
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Legs.Sets.HidesBottomSkin[Item.legSlot] = true;
+        }
         public override void SetDefaults()
         {
             Item.width = 18;

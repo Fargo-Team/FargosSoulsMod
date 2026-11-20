@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.IceQueen:
                     {
-                        emodeRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<IceQueensShield>(), 5));
+                        emodeRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<IceQueensTiara>(), 5));
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Present, 1, 1, 5));
                     }
                     break;
@@ -518,9 +518,9 @@ namespace FargowiltasSouls.Core.Globals
                     break;
 
                 case NPCID.IceGolem:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<FrigidGrasp>(), 3));
-                    //FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.SnowGlobe));
-                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<FreezingLungs>(), 3));
+
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<FreezingLungs>()));
                     break;
 
                 case NPCID.SandElemental:
@@ -536,6 +536,8 @@ namespace FargowiltasSouls.Core.Globals
         }
         public static bool AllowEarlyBirdDrop(NPC npc, NPCLoot npcLoot, IItemDropRule? rule) // for mod support
         {
+            if (rule is LeadingConditionRule leadingrule && leadingrule.condition is TimsConcoctionDropCondition)
+                return true;
             return false;
         }
         #endregion

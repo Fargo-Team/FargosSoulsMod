@@ -24,8 +24,8 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         {
             player.FargoSouls().Swarming = true;
 
-            ++looptimer;
-            if (looptimer >= 90 && !hasPlayedLoop)
+            //Main.NewText(hasPlayedLoop);
+            if (!hasPlayedLoop)
             {
                 hasPlayedLoop = true;
                 SoundEngine.PlaySound(FargosSoundRegistry.BeeBuzz with { Volume = 1f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, player.Center, delegate (ActiveSound s)

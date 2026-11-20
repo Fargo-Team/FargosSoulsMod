@@ -1,7 +1,5 @@
- 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -16,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void SetDefaults()
         {
-            Item.damage = 17;
+            Item.damage = 26;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.useAnimation = 30;
             Item.useTime = 30;

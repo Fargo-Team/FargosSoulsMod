@@ -1,4 +1,5 @@
- 
+
+using Fargowiltas;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -12,6 +13,7 @@ using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -52,11 +54,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
         }
         public override void PostUpdateWorld()
         {
+           
+            if (!FargoWorld.EternityMode)
+            {
+                return;
+            }
             //check around every player 
             for (int p = 0; p < Main.maxPlayers; p++)
             {
                 Player player = Main.player[p];
-                if (player.Alive())
+                if (player.Alive() && !CreativePowerManager.Instance.GetPower<CreativePowers.SpawnRateSliderPerPlayerPower>().GetShouldDisableSpawnsFor(player.whoAmI))
                 {
                     //for nearby harpy protected chests
                     for (int c = 0; c < HarpyChests.Count; c++)
@@ -291,7 +298,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 funnyRot = funnyRot / 5;
                 origin = source.Size() / 2 + new Vector2(4 * npc.spriteDirection, 32);
             }
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(0, treePerch ? 28 : 0), source, drawColor, rotation + funnyRot, origin, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(0, treePerch ? 28 : 0), source, npc.GetNPCColorTintedByBuffs(drawColor), rotation + funnyRot, origin, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             return false;
         }
         public override void OnHitByAnything(NPC npc, Player player, NPC.HitInfo hit, int damageDone)

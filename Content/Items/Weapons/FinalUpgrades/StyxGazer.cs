@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
             SoulsItemSets.BroadswordUsesBroadswordRework[Type] = true;
         }
 
@@ -51,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 Item.shoot = ModContent.ProjectileType<Projectiles.Weapons.FinalUpgrades.StyxGazer>();
                 Item.useStyle = ItemUseStyleID.Shoot;
@@ -76,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         {
             flip = !flip;
 
-            if (player.altFunctionUse == 2) //right click
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed) //right click
             {
                 velocity = velocity.RotatedBy(Math.PI / 2 * (flip ? 1 : -1));
                 Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, (float)Math.PI / 120 * (flip ? -1 : 1));
@@ -101,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             .AddIngredient<AbomEnergy>(30)
             .AddIngredient<DeviatingEnergy>(30)
             .AddIngredient<BrokenHilt>()
-            .AddIngredient<AbominableWand>()
+            .AddIngredient<AnabasisCell>()
 
             .AddTile<CrucibleCosmosSheet>()
 

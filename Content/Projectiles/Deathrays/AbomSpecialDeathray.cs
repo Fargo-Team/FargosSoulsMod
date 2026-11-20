@@ -1,5 +1,6 @@
 ﻿
 using Terraria;
+using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
@@ -12,6 +13,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             base.SetStaticDefaults();
             Main.projFrames[Projectile.type] = 11;
+        }
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

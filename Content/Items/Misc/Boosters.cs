@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
         public override bool GrabStyle(Player player)
         {
-            object[] args = [Item, 12f, 5];
+            object[] args = [Item, 24f, 10]; //controls magnetization speed and accel respectively
             PullItem_PickupMethod.Invoke(player, args);
             return true;
         }

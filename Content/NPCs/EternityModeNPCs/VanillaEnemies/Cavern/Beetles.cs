@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override bool SafePreAI(NPC npc)
         {
+            Lighting.AddLight(npc.Center, AuraColor.ToVector3() / 2f);
             if (FrameCounter++ % 3 == 0)
             {
                 if (Frame < 2) Frame++;
@@ -55,19 +56,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 if (n.Distance(npc.Center) < AuraSize)
                 {
-                    //actual buff
-                    BeetleEffect(n);
-                    n.Eternity().BeetleTimer = 60;
-
                     //line of dust
-                    Vector2 headpos = npc.Center + new Vector2(8 * npc.direction, -8);
-                    int length = (int)(headpos - n.Top).Length() / 10;
-                    Vector2 offset = Vector2.Normalize(headpos - n.Top) * 10f;
-                    for (int i = 0; i <= length; i++)
+                    if (n.Eternity().BeetleTimer <= 30)
                     {
-                        int w = Dust.NewDust(n.Top + offset * i, 0, 0, DustType, Alpha: 150, Scale: 0.5f);
-                        Main.dust[w].noGravity = true;
-                        Main.dust[w].velocity = Vector2.Zero;
+                        Vector2 headpos = npc.Center + new Vector2(8 * npc.direction, -8);
+                        int length = (int)(headpos - n.Top).Length() / 10;
+                        Vector2 offset = Vector2.Normalize(headpos - n.Top) * 10f;
+                        for (int i = 0; i <= length; i++)
+                        {
+                            Dust w = Dust.NewDustPerfect(n.Top + offset * i, DustType, Alpha: 150, Scale: 1f);
+                            w.noGravity = true;
+                            w.velocity = Vector2.Zero;
+                        }
+
+                        //actual buff
+                        BeetleEffect(n);
+                        n.Eternity().BeetleTimer = 60;
                     }
                 }
             }
@@ -151,7 +155,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             Rectangle rectangle = new(0, frame, t.Width, frameHeight);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            spriteBatch.Draw(t, pos, rectangle, drawColor, npc.rotation, rectangle.Size() / 2f, npc.scale, effects, 0f);
+            spriteBatch.Draw(t, pos, rectangle, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, rectangle.Size() / 2f, npc.scale, effects, 0f);
             return npc.IsABestiaryIconDummy && base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
@@ -161,7 +165,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.CochinealBeetle);
         protected override Color AuraColor => Color.Red;
         protected override int DustType => DustID.LavaMoss;
-        protected override void BeetleEffect(NPC affectedNPC) => affectedNPC.Eternity().BeetleOffenseAura = true;
+        protected override void BeetleEffect(NPC affectedNPC) => affectedNPC.Eternity().BeetleOffenseAura = true; 
     }
 
     public class CyanBeetle : Beetles

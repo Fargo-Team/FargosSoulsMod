@@ -23,8 +23,7 @@ SupremeDashEffect: {
 	// DisplayName: Berserk Dash
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/QueenStinger] Perform a short skeletal punch dash towards your cursor
-		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Punch deals high knockback, causes a slime explosion, and rebounds you on hit
+		[i:FargowiltasSouls/QueenStinger][i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Perform a short skeletal punch dash towards your cursor, dealing high knockback
 		[i:FargowiltasSouls/AgitatingLens] Punching an enemy berserks you, temporarily increasing attack speed but making movement uncontrollable
 		''' */
 }
@@ -145,17 +144,17 @@ InstallLightningEffect: {
 	/* Tooltip:
 		'''
 		Rain lightning on the cursor, dealing massive damage to enemies
-		Getting hit by your lightning infuses you for 10 seconds
+		Getting hit by your lightning deals 1 damage and infuses you for 10 seconds
 		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
 		6 second cooldown
 		''' */
 }
 
-FrigidGraspKeyEffect: {
-	// DisplayName: Frigid Spell
+FreezingLungsKeyEffect: {
+	// DisplayName: Frigid Breath
 	/* Tooltip:
 		'''
-		Conjures a row of temporary ice blocks in the direction of your cursor
+		Expels a row of temporary ice blocks in the direction of your cursor
 		20 second cooldown
 		''' */
 }

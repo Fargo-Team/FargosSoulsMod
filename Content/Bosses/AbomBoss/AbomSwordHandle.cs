@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             base.SetDefaults();
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.netImportant = true;
         }
 

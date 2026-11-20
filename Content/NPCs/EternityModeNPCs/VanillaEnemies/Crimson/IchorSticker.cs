@@ -42,11 +42,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int count = Main.rand.Next(4, 7);
+                    int count = Main.rand.Next(2, 4);
                     Vector2 rotation = Vector2.UnitX.RotatedBy(npc.rotation + MathHelper.PiOver2);
                     for (int i = 0; i < count; i++)
                     {
-                        Vector2 vel = rotation * 12 + new Vector2(Main.rand.NextFloat(-2, 2), Main.rand.NextFloat(-2, 2));
+                        Vector2 vel = rotation * 12 + new Vector2(Main.rand.NextFloat(-0.7f, 0.7f), Main.rand.NextFloat(-0.7f, 0.7f));
+                        vel.Y -= 1;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0, Main.myPlayer);
                     }
                     npc.velocity -= rotation * 5;

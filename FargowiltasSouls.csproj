@@ -1,4 +1,4 @@
-﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.1.1">
+﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.1.2">
   <Import Project="..\tModLoader.targets" />
   <PropertyGroup>
     <AssemblyName>FargowiltasSouls</AssemblyName>
@@ -7,7 +7,7 @@
 	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 	<PropertyGroup>
-		<TmlBuildBootstrapFeatures>tomat.environmentmodlist;tomat.enablemod;lolxd87.splashskip;tomat.assethotreloading</TmlBuildBootstrapFeatures>
+		<TmlBuildBootstrapFeatures>tomat.enablemod;lolxd87.splashskip;tomat.assethotreloading</TmlBuildBootstrapFeatures>
 	</PropertyGroup>
   <ItemGroup>
     <AdditionalFiles Remove="compile_temp\**" />
@@ -49,6 +49,25 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Content\Items\Placables\SquirrelWorkshop\" />
     <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <LocalizationCompile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <AdditionalFiles Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ShaderCompile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
   </ItemGroup>
 </Project>

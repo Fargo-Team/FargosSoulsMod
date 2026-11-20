@@ -21,9 +21,7 @@ namespace FargowiltasSouls.Content.BossBars
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
-        {
-            (Texture2D barTexture, Vector2 barCenter, _, _, Color iconColor, float life, float lifeMax, float shield, float shieldMax, float iconScale, bool showText, Vector2 textOffset) = drawParams;
-            
+        {       
             //todo move boss icon up 2-4 pixels
             return true;
         }

@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Content.DrawLayers
 
             SpriteEffects flip = player.direction == -player.gravDir ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             visorPos.Y += 7 * player.gravDir;
+            visorPos.Y += player.gfxOffY;
             DrawData visor = new(visorTexture, visorPos.Floor(), visorRectangle, Lighting.GetColor(player.Top.ToTileCoordinates()), player.gravDir < 0 ? MathHelper.Pi : 0f, visorRectangle.Size() / 2, 1f, flip, 0);
             drawInfo.DrawDataCache.Add(visor);
         }

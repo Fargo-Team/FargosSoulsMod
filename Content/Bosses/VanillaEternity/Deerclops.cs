@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Deerclops);
 
-        public int BerserkSpeedupTimer;
         public int TeleportTimer;
         public int WalkingSpeedUpTimer;
 
@@ -44,7 +43,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write(BerserkSpeedupTimer);
             binaryWriter.Write(TeleportTimer);
             binaryWriter.Write(WalkingSpeedUpTimer);
             binaryWriter.Write(HandsCooldown);
@@ -59,7 +57,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            BerserkSpeedupTimer = binaryReader.ReadInt32();
             TeleportTimer = binaryReader.ReadInt32();
             WalkingSpeedUpTimer = binaryReader.ReadInt32();
             HandsCooldown = binaryReader.ReadInt32();
@@ -107,9 +104,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC.deerclopsBoss = npc.whoAmI;
             EModeGlobalNPC.deerBoss = npc.whoAmI;
 
-            const int MaxBerserkTime = 600;
-
-            BerserkSpeedupTimer -= 1;
+            // npc.wet doesn't get updated if an NPC has tile collision disabled, so just constantly set it false
+            // This fixes friendly bees not homing in on it
+            npc.wet = false;
 
             if (npc.localAI[3] > 0 || EnteredPhase3)
                 npc.localAI[2]++; //cry about it
@@ -159,8 +156,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             if (EnteredPhase2)
                                 npc.position.X += npc.velocity.X;
-                            if (BerserkSpeedupTimer > 0)
-                                npc.position.X += npc.velocity.X * 4f * BerserkSpeedupTimer / MaxBerserkTime;
                         }
                     }
 
@@ -447,9 +442,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         EnteredPhase3 = true;
                         NetSync(npc);
                     }
-
-                    if (EnteredPhase3 || WorldSavingSystem.MasochistModeReal)
-                        BerserkSpeedupTimer = MaxBerserkTime;
                     break;
 
                 case 4: //both sides ice wave, attacks at ai1=50, last spike 70, ends at ai1=90
@@ -490,7 +482,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         if (WorldSavingSystem.MasochistModeReal)
                         {
-                            const int desiredStartup = 30; //effectively changes startup from 50 to this value
+                            const int desiredStartup = 40; //effectively changes startup from 50 to this value
                             const int threshold = 50 - desiredStartup / 2;
                             if (npc.ai[1] < threshold)
                                 npc.ai[1]++;

@@ -1,10 +1,6 @@
-﻿ 
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class PalladOrb : ModProjectile
     {
         public const int TrailLength = 6;
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.PalladOrb.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;
@@ -112,10 +108,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (Projectile.timeLeft > 0)
                 Projectile.Kill();
         }
-
+        //private static Core.WrapperShaderData<ShaderEffect.Projectiles.HellFireballShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            float radius = Projectile.width / 2;
+            /*float radius = Projectile.width / 2;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
@@ -124,12 +120,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Vector2 auraPos = Projectile.Center;
             var maxOpacity = Projectile.Opacity * 0.7f;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.HellFireballShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+            Shader ??= ShaderEffect.Projectiles.HellFireballShader.CreateAutoloadPass();
+
+            Shader.Parameters.colorMult = 7.35f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.screenPosition =Main.screenPosition;
+            Shader.Parameters.screenSize =Main.ScreenSize.ToVector2();
 
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
@@ -146,14 +143,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 opacities[i] = oldOpacity;
             }
 
-            borderShader.TrySetParameter("anchorPoints", anchorPoints);
-            borderShader.TrySetParameter("opacities", opacities);
+            Shader.Parameters.anchorPoints = anchorPoints;
+            Shader.Parameters.opacities = opacities;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Shader.Apply();
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);*/
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
 

@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion
 {
-    public class GoblinArrow : ModProjectile, IPixelatedPrimitiveRenderer
+    public class GoblinArrow : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.WoodenArrowHostile;
         public override void SetStaticDefaults()
@@ -30,8 +30,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Projectile.scale = 1;
             Projectile.hostile = true;
         }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.Techno1Noise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 25);
+
+
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, rotation: Projectile.rotation + MathHelper.PiOver2);
             return false;
@@ -76,13 +90,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 color2 = Color.DarkViolet;
             }
             return Color.Lerp(color * 0.5f, color2 * 0.5f, completionRatio) * 0.5f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Noise.Techno1Noise.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-
         }
     }
 }

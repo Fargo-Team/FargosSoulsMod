@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.2f, MaxInstances = 10, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew };
         public override void SetDefaults()
         {
-            Item.damage = 75;
+            Item.damage = 85;
             Item.knockBack = 4f;
             Item.shootSpeed = 12f;
 
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 Item.useAnimation = 40;
                 Item.useTime = 40;
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             position += Vector2.Normalize(velocity) * 40f;
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 type = ModContent.ProjectileType<HellGuardian>();
                 damage *= 4;
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 return true;
 
             int max = Main.rand.Next(1, 4);

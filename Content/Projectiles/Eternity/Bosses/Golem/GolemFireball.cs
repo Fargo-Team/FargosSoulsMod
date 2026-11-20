@@ -1,21 +1,16 @@
-﻿using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 {
-    public class GolemFireball : ModProjectile, IPixelatedPrimitiveRenderer
+    public class GolemFireball : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.Fireball);
 
@@ -88,18 +83,34 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
             Color color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed);
-            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.3f;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = recolor ? FargoTexture.Trails.PixieTrail.Asset.Value : FargoTexture.Trails.MagmaStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
+            Texture2D t = recolor ? TextureAssets.Npc[NPCID.DungeonSpirit].Value : TextureAssets.Projectile[Type].Value;
+            int sizeY = t.Height / (recolor ? Main.npcFrameCount[NPCID.DungeonSpirit] : 1); //ypos of lower right corner of sprite to draw
+            int frameY = recolor ? 2 * sizeY : 0;
+            Rectangle rectangle = new(0, frameY, t.Width, sizeY);
+            Vector2 origin = rectangle.Size() / 2f;
+            Color c = recolor ? new Color(200, 200, 200, 0) : Color.White;
+            float rot = recolor ? Projectile.velocity.ToRotation() - MathHelper.PiOver2 : Projectile.rotation;
+            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), rectangle, c, rot, origin, Projectile.scale, SpriteEffects.None, 0);
             return false;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

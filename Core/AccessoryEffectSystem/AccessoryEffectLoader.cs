@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
 
             if (effect.HasToggle)
             {
-                if (modPlayer.MutantPresence && (effect.MutantsPresenceAffects || effect.MinionEffect))
+                if (modPlayer.MutantPresence && (effect.MutantsPresenceAffects))
                     return false;
 
                 if (effect.MinionEffect)

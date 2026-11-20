@@ -754,7 +754,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override bool CheckDead()
         {
-            if (NPC.localAI[3] != 2f && WorldSavingSystem.EternityMode)
+           /* if (NPC.localAI[3] != 2f && WorldSavingSystem.EternityMode)
             {
                 NPC.active = true;
                 NPC.life = 1;
@@ -771,7 +771,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                 }
 
                 return false;
-            }
+            } */
             return true;
         }
 
@@ -840,7 +840,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void HitEffect(NPC.HitInfo hit)
         {
-            if (NPC.life <= 0 && NPC.localAI[3] == 2)
+            if (NPC.life <= 0) //&& NPC.localAI[3] == 2)
             {
                 for (int i = 1; i <= 5; i++)
                 {

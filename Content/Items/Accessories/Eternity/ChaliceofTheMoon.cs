@@ -7,6 +7,7 @@ using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
+using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -14,6 +15,7 @@ using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -69,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             damageClass = DamageClass.Summon;
             tooltipColor = null;
             scaling = null;
-            return (int)(MasoTrueEyeMinion.BaseDamage(Main.LocalPlayer) * Main.LocalPlayer.ActualClassDamage(DamageClass.Summon));
+            return (int)Main.LocalPlayer.GetTotalDamage(DamageClass.Summon).ApplyTo(MasoTrueEyeMinion.BaseDamage());
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
@@ -145,22 +147,33 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => Header.GetHeader<HeartHeader>();
         public override int ToggleItemType => ModContent.ItemType<ChaliceofTheMoon>();
+
         public override bool MinionEffect => true;
-        public static int BaseDamage(Player player) => 60;
+        public static int BaseDamage() => 80;
+        public static int MarkDamage() => 160;
+        public static int SoulDamage() => 2000;
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasBuff<SouloftheMasochistBuff>())
-                player.AddBuff(ModContent.BuffType<TrueEyesBuff>(), 2);
+            player.AddBuff(ModContent.BuffType<TrueEyeBuff>(), 2);
         }
-    }
-    public class MinionsDeactivatedEffect : AccessoryEffect
-    {
-        public static void DeactivateMinions(FargoSoulsPlayer modPlayer, Item item)
+        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (modPlayer.Player.AddEffect<MinionsDeactivatedEffect>(item))
-                modPlayer.GalacticMinionsDeactivated = modPlayer.GalacticMinionsDeactivatedBuffer = true;
+            if (item != null || (projectile != null && projectile.FargoSouls().ItemSource)) // TODO: mark projectiles created by saucer so i dont need to use itemsource
+            {
+                for (int i = 0; i < Main.maxProjectiles; i++) //make minion attack when you attack a given enemy
+                {
+                    if (Main.projectile[i].active && Main.projectile[i].ai[0] == 0 && Main.projectile[i].type == ModContent.ProjectileType<TrueEyeMinion>() && Main.projectile[i].owner == player.whoAmI)
+                    {
+                        Main.projectile[i].As<TrueEyeMinion>().HitTarget = target.whoAmI;
+                        Main.projectile[i].ai[0] = 20;
+                        if (Main.projectile[i].localAI[0] < 120)
+                            Main.projectile[i].localAI[0] += 60;
+                        else Main.projectile[i].localAI[0] = 120;
+                        Main.projectile[i].netUpdate = true;
+                        break;
+                    }
+                }
+            }
         }
-        public override Header ToggleHeader => Header.GetHeader<HeartHeader>();
-        public override int ToggleItemType => EffectItem(Main.LocalPlayer) != null ? EffectItem(Main.LocalPlayer).type : -1;
     }
 }

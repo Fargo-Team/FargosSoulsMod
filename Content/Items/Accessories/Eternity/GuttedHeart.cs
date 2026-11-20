@@ -60,7 +60,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     ResetGutted(player);
                 }
             }
-            base.PostUpdateEquips(player);
         }
         public static bool HasBarrier(Player player) => player.HasEffect<GuttedHeartEffect>() && !player.FargoSouls().noDodge && !player.HasBuff(ModContent.BuffType<GuttedHeartCDBuff>());
         public override void ModifyHitByProjectile(Player player, Projectile projectile, ref Player.HurtModifiers modifiers)

@@ -206,8 +206,8 @@ namespace FargowiltasSouls.Content.Items
             ModContent.ItemType<BionomicCluster>(),
             ModContent.ItemType<DubiousCircuitry>(),
             ModContent.ItemType<PureHeart>(),
-            ModContent.ItemType<LithosphericCluster>(),
-            ModContent.ItemType<LithosphericClusterInactive>(),
+            ModContent.ItemType<LithosphericLantern>(),
+            ModContent.ItemType<LithosphericLanternInactive>(),
             ModContent.ItemType<VerdantDoomsayerMask>(),
             ModContent.ItemType<MarkoftheMaster>()
         ];
@@ -383,8 +383,6 @@ namespace FargowiltasSouls.Content.Items
 
         public override bool ReforgePrice(Item item, ref int reforgePrice, ref bool canApplyDiscount)
         {
-            if (Main.LocalPlayer.HasEffect<IronPassiveEffect>() && canApplyDiscount)
-                reforgePrice = (int)(reforgePrice * 1.5);
             if (Main.LocalPlayer.FargoSouls().SecurityWallet && canApplyDiscount)
                 reforgePrice /= 2;
             return base.ReforgePrice(item, ref reforgePrice, ref canApplyDiscount);
@@ -459,7 +457,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            if (player.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            if (player.CanSummonsCrit() && item.CountsAsClass<SummonDamageClass>())
             {
                 //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
                 //probably not the best way to do this but it works
@@ -545,7 +543,7 @@ namespace FargowiltasSouls.Content.Items
             }
         }
 
-        static int infiniteLoopHackFix;
+        static int ironRerolls;
         public static bool Reforging = false;
         public override void PreReforge(Item item)
         {
@@ -568,13 +566,13 @@ namespace FargowiltasSouls.Content.Items
             {
                 List<int> allowed = PositivePrefixes(item);
                 allowed.Remove(item.prefix);
-                if (pre < 85 && !allowed.Contains(pre))
+                if (pre < PrefixID.Count && !allowed.Contains(pre))
                 {
-                    if (++infiniteLoopHackFix < 2000)
+                    if (++ironRerolls <= 3)
                         return false;
                 }
             }
-            infiniteLoopHackFix = 0;
+            ironRerolls = 0;
 
             return base.AllowPrefix(item, pre);
         }

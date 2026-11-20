@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
-    public class WiffleBall : ModProjectile, IPixelatedPrimitiveRenderer
+    public class WiffleBall : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.WiffleBall.KEY;
         public override void SetDefaults()
@@ -117,8 +117,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            if (Hit != 0)
+            {
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+            }
+
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
             if (Hit == 0)
             {
@@ -131,14 +147,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            if (Hit == 0)
-                return;
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

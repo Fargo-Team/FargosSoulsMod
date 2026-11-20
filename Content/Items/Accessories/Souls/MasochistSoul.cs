@@ -16,7 +16,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Front, EquipType.Back, EquipType.Shield)]
+    [AutoloadEquip(EquipType.Shield)]
     public class MasochistSoul : BaseSoul
     {
         public override float DrawScaleMultiplier => 1.35f;
@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
              AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<DiveEffect>(),
              AccessoryEffectLoader.GetEffect<InstallLightningEffect>(),
-             AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(),
+             AccessoryEffectLoader.GetEffect<FreezingLungsKeyEffect>(),
              AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
              AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>(),
@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public static void PassiveEffect(Player player, Item item)
         {
             BionomicCluster.PassiveEffect(player, item);
-            LithosphericCluster.PassiveEffect(player, item);
+            LithosphericLantern.PassiveEffect(player, item);
 
             player.AddEffect<AmmoCycleEffect>(item);
             player.AddEffect<ChalicePotionEffect>(item);
@@ -75,15 +75,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
 
+            fargoPlayer.SoulofTheMaster = true;
+            player.AddEffect<MasoTrueEyeMinion>(Item);
+
             BionomicCluster.PassiveEffect(player, Item);
-            LithosphericCluster.PassiveEffect(player, Item);
+            LithosphericLantern.PassiveEffect(player, Item);
 
             BionomicCluster.ActiveEffect(player, Item);
-            LithosphericCluster.ActiveEffect(player, Item);
-
-            fargoPlayer.SoulofTheMaster = true;
-
-            player.AddBuff(ModContent.BuffType<SouloftheMasochistBuff>(), 2);
+            LithosphericLantern.ActiveEffect(player, Item, false);
 
             //stat modifiers
             DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();
@@ -176,7 +175,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<BulbRegenEffect>(Item);
 
             //ice queen's crown
-            IceQueensShield.AddEffects(player, Item);
+            IceQueensTiara.AddEffects(player, Item);
 
             //lihzahrd treasure
             player.buffImmune[ModContent.BuffType<DaybrokenBuff>()] = true;
@@ -207,7 +206,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //player.buffImmune[BuffID.ChaosState] = true;
             fargoPlayer.ChaliceofTheMoonItem = Item;
             player.AddEffect<ChalicePotionEffect>(Item);
-            MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //heart of master
             fargoPlayer.HeartofTheMaster = true;

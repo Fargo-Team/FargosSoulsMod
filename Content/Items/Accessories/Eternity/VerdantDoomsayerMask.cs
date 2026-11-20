@@ -21,6 +21,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DiveEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>()];
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Face.Sets.DrawInFaceHeadLayer[Item.faceSlot] = true;
+        }
+
 
         public override void SetDefaults()
         {
@@ -78,11 +83,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             damageClass = CelestialRune.GetRuneClassDamage(player);
 
             int damage = (int)(CelestialRuneAttacks.BaseDamage(Main.LocalPlayer) * player.ActualClassDamage(damageClass));
-            if (damageClass == DamageClass.Summon)
+            if (damageClass.CountsAsClass(DamageClass.Summon))
                 damage /= (int)player.ActualClassDamage(DamageClass.Summon);
-            if (damageClass == DamageClass.Ranged)
+            if (damageClass.CountsAsClass(DamageClass.Ranged))
                 damage *= 2;
-            if (damageClass == DamageClass.Magic)
+            if (damageClass.CountsAsClass(DamageClass.Magic))
                 damage = (int)(damage * 0.66f);
 
             tooltipColor = null;

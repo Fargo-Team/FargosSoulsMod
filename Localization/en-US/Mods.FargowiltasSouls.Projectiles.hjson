@@ -121,7 +121,7 @@ TheLightningRodProj.DisplayName: The Lightning Rod
 TrojanAcorn.DisplayName: Acorn
 TrojanHook.DisplayName: Squirrel Hook
 TrojanSnowball.DisplayName: Snowball
-TrojanSquirrelProj.DisplayName: Top Hat Squirrel
+TrojanSquirrelProj.DisplayName: Squirrel
 CactusMine.DisplayName: Cactus Mine
 ChampionBee.DisplayName: Bee
 ChampionBeetle.DisplayName: Beetle
@@ -210,8 +210,8 @@ DeviDeathray.DisplayName: Love Ray
 DeviDeathraySmall.DisplayName: Love Ray
 DeviLightBeam.DisplayName: Light Ray
 GolemBeam.DisplayName: Metal Crusher
-PhantasmalDeathrayML.DisplayName: Phantasmal Deathray II
-PhantasmalDeathrayMLSmall.DisplayName: Phantasmal Deathray II
+StardustDeathrayML.DisplayName: Phantasmal Deathray II
+StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: Divine Deathray
 PhantasmalDeathrayWOFS.DisplayName: Divine Deathray
 DeviAxe.DisplayName: Sparkling Love
@@ -402,7 +402,7 @@ OpticRetinazer.DisplayName: Retinazer
 OpticSpazmatism.DisplayName: Spazmatism
 PalmTreeSentry.DisplayName: Palm Tree
 PhantasmalBoltTrueEye.DisplayName: Phantasmal Bolt
-PhantasmalDeathrayPungent.DisplayName: Shadowflame Beam
+ShadowflameBeam.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: Phantasmal Deathray
 PhantasmalRing.DisplayName: Phantasmal Ring
 PhantasmalRing2.DisplayName: Phantasmal Ring
@@ -503,7 +503,6 @@ FrostIcicle.DisplayName: Frost Icicle
 GladiatorJavelin.DisplayName: Javelin
 GrowingPumpkin.DisplayName: Pumpkin
 IronParry.DisplayName: Iron Parry
-ApprenticeFireball.DisplayName: Apprentice Fireball
 NecroGrave.DisplayName: Necro Grave
 PalladOrb.DisplayName: Palladium Life Orb
 PumpkinFlame.DisplayName: Flame
@@ -670,7 +669,7 @@ ObsidianExplosion.DisplayName: Obsidian Explosion
 DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 MagmawJaw.DisplayName: Magmaw Jaw
 MagmawHand.DisplayName: Magmaw Hand
-LithosphericLanternMinion.DisplayName: Glooming Lantern
+GloomingLantern.DisplayName: Glooming Lantern
 RainLightning.DisplayName: Rain Lightning
 PlanteraTooth.DisplayName: Plantera Tooth
 PlanteraRitual.DisplayName: Plantera Ritual
@@ -856,9 +855,9 @@ SnotBaseballSplit.DisplayName: Spit Chunk
 TwilightStar.DisplayName: Twilight Galaxy
 TwilightStarSpawn.DisplayName: Twilight Star
 TimsInspectProjectile.DisplayName: Tims Inspect Projectile
-LifeForceBeetle.DisplayName: Life Beetle
-LifeForceSpider.DisplayName: Life Spider
-LifeForceWasp.DisplayName: Life Wasp
+LifeForceBeetle.DisplayName: Life Turret
+LifeForceSpider.DisplayName: Life Turret
+LifeForceWasp.DisplayName: Life Turret
 TimMagicBlast.DisplayName: Magic Blast
 TimInferno.DisplayName: Inferno Ring
 TimFireball.DisplayName: Fireball
@@ -956,7 +955,7 @@ HazardCircle.DisplayName: Hazard Circle
 SlimeBloodsplosion.DisplayName: Slime Explosion
 ShadowflameSlash.DisplayName: Shadowflame Slash
 ShadowflameStab.DisplayName: Shadowflame Stab
-BrambleLeaf.DisplayName: Magical Leaf
+BrambleSlash.DisplayName: Magic Slash
 GolemDeathrayBig.DisplayName: Metal Crusher
 BloodyTeeth.DisplayName: Bloody Teeth
 RuneWizardStaffHeld.DisplayName: Runeflame Staff
@@ -1014,10 +1013,9 @@ SquirrelMageStaff.DisplayName: Squirrel Mage Staff
 SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
 HiveHornet.DisplayName: Hive Hornet
 CoinProjectile.DisplayName: Coin
-ApprenticeExplosion.DisplayName: Apprentice Explosion
-RocksongHeld.DisplayName: Rocksong Held
-RocksongProj.DisplayName: Pebble
-RocksongProjHostile.DisplayName: Rocksong Proj Hostile
+NinjaShuriken.DisplayName: Ninja Shuriken
+RocksongHeld.DisplayName: Rocksong
+RocksongProjHostile.DisplayName: Rocksong
 RockSlam.DisplayName: Rock Slam
 BeeField.DisplayName: Bee Field
 BeeVisual.DisplayName: Bee Visual
@@ -1026,7 +1024,7 @@ PirateExplosion.DisplayName: Pirate Explosion
 LaunchedNPC.DisplayName: Launched NPC
 PirateDebris.DisplayName: Pirate Debris
 SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
-FrigidGraspProjectile.DisplayName: Frigid Grasp Projectile
+FreezingLungsProjectile.DisplayName: Freezing Lungs
 HiveField.DisplayName: Hive Field
 Cannonball.DisplayName: Cannonball
 GoldCannonball.DisplayName: Gold Cannonball
@@ -1035,3 +1033,18 @@ GhostCutlass.DisplayName: Ghost Cutlass
 CorpseFlower.DisplayName: Corpse Flower
 PollenProjectile.DisplayName: Pollen Cloud
 SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
+AcornHammerProj.DisplayName: Acorn Hammer
+Razorleaf.DisplayName: Razorleaf
+GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
+BeelProjectile.DisplayName: Beel
+HoneyLightning.DisplayName: Honey Jolt
+TerrariaExplosion.DisplayName: Terra Bolt
+MoonLordSphereRing.DisplayName: Phantasmal Sphere
+TrueEyeMinion.DisplayName: Eternal Eye
+PhantasmalEyeShot.DisplayName: Eternal Eye
+MasterBeam.DisplayName: Master Beam
+TailWhipProj.DisplayName: Tail Whip
+EridanusExplosion.DisplayName: Eridanus Bullet
+EridanusMeteor.DisplayName: Eridanus Meteor
+ApprenticeFireball.DisplayName: Apprentice Fireball
+ApprenticeExplosion.DisplayName: Apprentice Explosion

@@ -67,10 +67,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             var modPlayer = player.FargoSouls();
             if (player.GetCooldown<PalladiumHealing>() == 0)
             {
-                player.SetCooldown<PalladiumHealing>(60 * 4);
-                int lifesteal = player.ForceEffect<PalladiumHealing>() ? 15 : 10;
+                player.SetCooldown<PalladiumHealing>(60 * 6);
+                int lifesteal = player.ForceEffect<PalladiumHealing>() ? 10 : 6;
                 modPlayer.HealPlayer(lifesteal);
-                player.ApplyDamageToNPC(target, lifesteal, 0f, 0, false);
             }
         }
     }
@@ -103,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("PalladiumEnchantHeal", FargoTexture.Content.Items.Accessories.Enchantments.PalladiumEnchant.Asset.Value, new(245, 172, 40),
-                        () => Main.LocalPlayer.GetCooldown<PalladiumEffect>() / 80f, true, activeFunction: player.HasEffect<PalladiumEffect>);
+                        () => Main.LocalPlayer.GetCooldown<PalladiumEffect>() / 80f, default, true, activeFunction: player.HasEffect<PalladiumEffect>);
             }
 
         }

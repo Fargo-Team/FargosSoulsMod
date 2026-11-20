@@ -70,8 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => NPC.downedGolemBoss ? 30 : 0;
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasBuff<SouloftheMasochistBuff>())
-                player.AddBuff(ModContent.BuffType<SaucerMinionBuff>(), 2);
+            player.AddBuff(ModContent.BuffType<SaucerMinionBuff>(), 2);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -81,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 {
                     if (Main.projectile[i].ai[0] == 0 && Main.projectile[i].type == ModContent.ProjectileType<MiniSaucer>() && Main.projectile[i].owner == player.whoAmI && Main.projectile[i].active)
                     {
-                        Main.projectile[i].localAI[1] = target.whoAmI;
+                        Main.projectile[i].As<MiniSaucer>().HitTarget = target.whoAmI;
                         Main.projectile[i].ai[0] = 20;
                         if (Main.projectile[i].localAI[0] == 0 && !Main.dedServ)
                             SoundEngine.PlaySound(SoundID.Zombie68, Main.projectile[i].Center);

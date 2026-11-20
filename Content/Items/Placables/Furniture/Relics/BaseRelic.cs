@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
 
         protected abstract int ItemType { get; }
 
-        protected string RelicTextureName => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Relics/{Name}";
+        protected virtual string RelicTextureName => $"FargowiltasSouls/Assets/Textures/Content/Items/Placables/Furniture/Relics/{Name}";
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Relics.RelicPedestal.KEY;
         public Asset<Texture2D> RelicTexture;
 

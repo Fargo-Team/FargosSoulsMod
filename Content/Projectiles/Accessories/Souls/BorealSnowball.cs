@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.timeLeft = 240;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
-            Projectile.penetrate = 1;
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -34,24 +33,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
-            if (Projectile.frameCounter++ >= 5)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
-            }
+            Projectile.Animate(5);
 
-            Projectile.ai[0]++;
-
-            if (Projectile.ai[0] % 2 == 0)
+            if (++Projectile.ai[0] % 2 == 0)
             {
-                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Snow, Scale: 0.8f * Projectile.scale);
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Snow, Scale: 0.5f * Projectile.scale);
                 d.noGravity = true;
                 d.velocity *= 0.1f;
                 d.velocity -= Projectile.velocity / 10;
             }
 
             if (Projectile.ai[0] > 20 && Projectile.velocity.Y < 16)
-                Projectile.velocity.Y += 0.2f;
+            {
+                Projectile.velocity.Y += 0.3f;
+                Projectile.velocity.X *= 0.98f;
+            }
 
             if (Projectile.velocity.Y > 16)
                 Projectile.velocity.Y = 16;
@@ -63,17 +59,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
 
             if (Projectile.wet)
-                Projectile.timeLeft--;
-
-            if (Projectile.timeLeft <= 2)
-                Projectile.ai[1] = 1;
+                Projectile.timeLeft -= 3;
         }
 
         public override void OnKill(int timeLeft)
         {
             if (Projectile.ai[1] != 1)
             {
-
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3], Pitch = 0.5f, Volume = 0.5f }, Projectile.Center);
 

@@ -1,9 +1,10 @@
+using System.IO;
 using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -59,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 if (Projectile.ai[1] % 5 == 0)
                 {
-                    SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item89 with { Volume = 0.5f, Pitch = 0.5f}, Projectile.Center);
 
                     if (FargoSoulsUtil.HostCheck) //rain meteors
                     {
@@ -91,7 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 if (Projectile.ai[1] % 15 == 0)
                 {
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(FargosSoundRegistry.ReticleBeep, Projectile.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.ReticleBeep with { Volume = 0.8f}, Projectile.Center);
                 }
 
                 if (Projectile.ai[1] == 45)
@@ -99,10 +100,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     Projectile.netUpdate = true;
 
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(FargosSoundRegistry.ReticleLockOn, Projectile.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.ReticleLockOn with { Volume = 0.8f}, Projectile.Center);
 
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -5);
+                    for (int i = 0; i < 8; i++)
+                    {
+                        Vector2 velocity = -12 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 8 * i);
+                        ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center - velocity * 15, Velocity = velocity, DrawColor = MeteorEnchantMeatball.OrangeColor * 0.75f, AdjustToLightColor = false, Scale = new(1f, 2.5f), Lifetime = 30 };
+                        SparkParticleEmitter.SpawnSparkWthBloom(p, Color.HotPink * 0.75f, bloomScale: new(1));
+                    }
                 }
 
                 float spindown = 1f - Projectile.ai[1] / 45f;
@@ -114,7 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(255, 255, 255, 128) * (1f - Projectile.alpha / 255f);
+            return MeteorEnchantMeatball.OrangeColor * (1f - Projectile.alpha / 255f);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -124,7 +129,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.HotPink, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.NPCs
     [AutoloadHead]
     public class ReleasedAbom : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         bool landsound = false;
         int slide;
         float number;

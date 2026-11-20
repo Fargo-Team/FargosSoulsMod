@@ -41,18 +41,18 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
         public override bool? PrefixChance(int pre, UnifiedRandom rand) => false;
 
-        public override bool? CanAutoReuseItem(Player player) => player.altFunctionUse == 2 ? false : base.CanAutoReuseItem(player);
+        public override bool? CanAutoReuseItem(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? false : base.CanAutoReuseItem(player);
 
         public override bool NeedsAmmo(Player player)
         {
             // Fixes a bug where having no ammo in the ranged mode prevents
             // switching.
-            return player.altFunctionUse != 2 && ItemMode == 1;
+            return player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed && ItemMode == 1;
         }
 
         public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
         {
-            if (player.altFunctionUse == 2 || ItemMode != 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed || ItemMode != 2)
             {
                 reduce = 0;
                 mult = 0;
@@ -98,12 +98,12 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             // use this to replace the silly mults on NewProjectile damage parameters when rebalancing
         }
 
-        public override float UseSpeedMultiplier(Player player) => base.UseSpeedMultiplier(player) * (player.altFunctionUse == 2 ? 2 : 1);
+        public override float UseSpeedMultiplier(Player player) => base.UseSpeedMultiplier(player) * (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 2 : 1);
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             //right click
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 return false;
             }
@@ -168,7 +168,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
         public override bool? UseItem(Player player)
         {
             //fix bug where turning off fishing mode while a bobber is out breaks held anim
-            if (player.altFunctionUse == 2 && ItemMode == -1 && player.ownedProjectileCounts[Item.shoot] > 0)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed && ItemMode == -1 && player.ownedProjectileCounts[Item.shoot] > 0)
             {
                 return false;
             }
@@ -254,7 +254,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //minion
                 case 3:
-                    Item.damage = 400;
+                    Item.damage = 360;
                     Item.DamageType = DamageClass.Summon;
                     Item.shoot = ModContent.ProjectileType<FishMinion>();
                     Item.useAmmo = AmmoID.None;

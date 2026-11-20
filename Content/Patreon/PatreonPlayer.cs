@@ -22,6 +22,8 @@ namespace FargowiltasSouls.Content.Patreon
 {
     public class PatreonPlayer : ModPlayer
     {
+        public bool nameMessage;
+
         #region Name Effects
         public bool Gittle;
         public bool Sasha;
@@ -41,6 +43,13 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Lumina;
         public bool xolr;
         public bool Caradon;
+        public bool threedeadgod;
+        public bool giftguy;
+        public bool quax;
+
+        public bool GooboSr;
+        
+
 
         public int LuminaPotionStacks;
         #endregion
@@ -125,6 +134,9 @@ namespace FargowiltasSouls.Content.Patreon
             Lumina = false;
             xolr = false;
             Caradon = false;
+            threedeadgod = false;
+            giftguy = false;
+            quax = false;
 
             if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
@@ -132,11 +144,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina || xolr || Caradon)
-            {
-                string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
-                Main.NewText($"{text}, {Player.name}!");
-            }
+            nameMessage = true;
         }
 
         public override void PostUpdateMiscEffects()
@@ -145,6 +153,8 @@ namespace FargowiltasSouls.Content.Patreon
                 CompOrbDrainCooldown -= 1;
             if (RazorCD > 0)
                 RazorCD--;
+
+            bool nameFound = true;
 
             switch (Player.name)
             {
@@ -256,7 +266,7 @@ namespace FargowiltasSouls.Content.Patreon
                     Caradon = true;
 
                     Player.GetDamage(DamageClass.Generic) += 0.15f;
-                    Player.GetCritChance(DamageClass.Generic) += 0.15f;
+                    Player.GetCritChance(DamageClass.Generic) += 15;
                     Player.endurance += 0.15f;
                     Player.GetArmorPenetration(DamageClass.Generic) += 10f;
                     Player.fishingSkill += 20;
@@ -268,7 +278,67 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.pStone = true;
                     Player.shinyStone = true;
                     Player.ammoCost80 = true;
+                    if (NPC.downedSlimeKing || NPC.downedBoss1)
+                    {
+                        Player.accDivingHelm = true;
+                        Player.accFlipper = true;
+                    }
+                    if (Main.hardMode)
+                    {
+                        Player.accRunSpeed = Math.Max(Player.accRunSpeed, 6.75f);
+                        Player.rocketBoots = Player.vanityRocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
+                        Player.moveSpeed += 0.08f;
+                        Player.iceSkate = true;
+                        Player.waterWalk = true;
+                        Player.fireWalk = true;
+                        Player.lavaMax += 420;
+                        Player.lavaRose = true;
+                    }
+                    if (NPC.downedPlantBoss)
+                    {
+                        Player.discountEquipped = true;
+                        Player.hasLuckyCoin = true;
+                        Player.goldRing = true;
+                    }
                     break;
+                case "3deadgod":
+                    threedeadgod = true;
+
+                    Player.GetDamage(DamageClass.Generic) -= 0.2f;
+                    Player.GetCritChance(DamageClass.Generic) -= 20;
+                    Player.statDefense -= 15;
+                    Player.endurance -= 0.1f;
+                    Player.manaCost += 0.2f;
+                    Player.GetAttackSpeed(DamageClass.Melee) -= 0.15f;
+                    break;
+                case "giftguy":
+                    giftguy = true;
+                    break;
+                case "quax":
+                    quax = true;
+                    Player.maxMinions += 1;
+                    Player.AddBuff(BuffID.Featherfall, 2);
+                    Lighting.AddLight(Player.Center, 1f, 0.4f, 0);
+                    break;
+                case "Goobo Sr.":
+                    GooboSr = true;
+                    Player.GetDamage(DamageClass.Ranged) += 0.1f;
+                    Player.GetCritChance(DamageClass.Ranged) += 5;
+                    break;
+                default:
+                    nameFound = false;
+                    break;
+                    
+            }
+
+            if (nameMessage)
+            {
+                nameMessage = false;
+                if (nameFound)
+                {
+                    string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
+                    Main.NewText($"{text}, {Player.name}!");
+                }
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -327,6 +397,30 @@ namespace FargowiltasSouls.Content.Patreon
             }
         }
 
+        public override void ModifyNursePrice(NPC nurse, int health, bool removeDebuffs, ref int price)
+        {
+            // Remove Nurse's vanilla price scaling
+            if (LizzyDragon)
+            {
+                int vanillaPriceMult = 1;
+                if (NPC.downedGolemBoss)
+                    vanillaPriceMult = 200;
+                else if (NPC.downedPlantBoss)
+                    vanillaPriceMult = 150;
+                else if (NPC.downedMechBossAny)
+                    vanillaPriceMult = 100;
+                else if (Main.hardMode)
+                    vanillaPriceMult = 60;
+                else if (NPC.downedBoss3 || NPC.downedQueenBee)
+                    vanillaPriceMult = 25;
+                else if (NPC.downedBoss2)
+                    vanillaPriceMult = 10;
+                else if (NPC.downedBoss1)
+                    vanillaPriceMult = 3;
+                price /= vanillaPriceMult;
+            }
+        }
+
         public override void ModifyStartingInventory(IReadOnlyDictionary<string, List<Item>> itemsByMod, bool mediumCoreDeath)
         {
             if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
@@ -338,37 +432,48 @@ namespace FargowiltasSouls.Content.Patreon
         }
         public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
         {
-            //post update does not run before this, do not check patreon bools it wont work
-            if (!mediumCoreDeath && Player.name.Equals("Dartslinger", StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath)
             {
-                yield return new Item(ItemID.Blowpipe, prefix: PrefixID.Unreal);
-                yield return new Item(ItemID.PoisonDart, 500);
-                yield return new Item(ItemID.GlommerPetItem);
+                //post update does not run before this, do not check patreon bools it wont work
+                if (Player.name.Equals("Dartslinger", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Blowpipe, prefix: PrefixID.Unreal);
+                    yield return new Item(ItemID.PoisonDart, 500);
+                    yield return new Item(ItemID.GlommerPetItem);
+                }
+                if (Player.name.Equals("Sayaka", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Katana, prefix: PrefixID.Legendary);
+                }
+                if (Player.name.Equals("Ariyah", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.CapricornMask);
+                    yield return new Item(ItemID.CapricornChestplate);
+                    yield return new Item(ItemID.CapricornLegs);
+                    yield return new Item(ItemID.PartyHairDye);
+                    yield return new Item(ItemID.PumpkingPetItem);
+                    yield return new Item(ItemID.HandOfCreation);
+                }
+                if (Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Grasshopper, 3000);
+                }
+                if (Player.name.Equals("Goobo Sr.", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Boomstick);
+                    yield return new Item(ItemID.Tabi);
+                    yield return new Item(ItemID.KingSlimeMask);
+                }
             }
-            if (!mediumCoreDeath && Player.name.Equals("Sayaka", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return new Item(ItemID.Katana, prefix: PrefixID.Legendary);
-            }
-            if (!mediumCoreDeath && Player.name.Equals("Ariyah", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return new Item(ItemID.CapricornMask);
-                yield return new Item(ItemID.CapricornChestplate);
-                yield return new Item(ItemID.CapricornLegs);
-                yield return new Item(ItemID.PartyHairDye);
-                yield return new Item(ItemID.PumpkingPetItem);
-                yield return new Item(ItemID.HandOfCreation);
-            }
-            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return new Item(ItemID.Grasshopper, 3000);
-            }
+
+
+            
         }
         public static void AddDash_Eight3One(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.FargoDash = DashManager.DashType.Crystal;
             modPlayer.CrystalAssassinDiagonal = true;
-            modPlayer.HasDash = true;
         }
 
         public static void Xolr_CheckBaseDash(Player player)
@@ -445,7 +550,7 @@ namespace FargowiltasSouls.Content.Patreon
             }
             if (Eight3One && Main.rand.NextBool(20))
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 60);
-            if (AubreyFlower && item.DamageType == DamageClass.Melee)
+            if (AubreyFlower && item.CountsAsClass<MeleeDamageClass>())
                 target.AddBuff(BuffID.Wet, 60 * Main.rand.Next(5, 11));
             if (Ariyah)
                 target.AddBuff(BuffID.GelBalloonBuff, 120);
@@ -464,7 +569,7 @@ namespace FargowiltasSouls.Content.Patreon
             }
             if (Eight3One && Main.rand.NextBool(20))
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 60);
-            if (AubreyFlower && proj.DamageType == DamageClass.Melee)
+            if (AubreyFlower && proj.DamageType.CountsAsClass(DamageClass.Melee))
                 target.AddBuff(BuffID.Wet, 60 * Main.rand.Next(5, 11));
 
             if (Ariyah)
@@ -495,6 +600,15 @@ namespace FargowiltasSouls.Content.Patreon
             if (Ariyah)
             {
                 target.AddBuff(BuffID.GelBalloonBuff, 300);
+            }
+            if (GooboSr && hit.DamageType == DamageClass.Ranged)
+            {
+                target.AddBuff(BuffID.Slimed, 300);
+
+                if (Main.rand.Next(7) == 0)
+                {
+                    target.AddBuff(BuffID.CursedInferno, 300);
+                }
             }
         }
 
@@ -540,7 +654,17 @@ namespace FargowiltasSouls.Content.Patreon
 
             if (Exertype && Main.rand.NextBool(10))
             {
-                Player.AddBuff(ModContent.BuffType<UnstableBuff>(), 2);
+                Vector2 pos = Player.position;
+
+                Vector2 teleportPos = pos + Main.rand.NextVector2Circular(500 * 16, 500 * 16);
+
+                while (Collision.SolidCollision(teleportPos, Player.width, Player.height) && teleportPos.X > 50 && teleportPos.X < (double)(Main.maxTilesX * 16 - 50) && teleportPos.Y > 50 && teleportPos.Y < (double)(Main.maxTilesY * 16 - 50))
+                {
+                    teleportPos = pos + Main.rand.NextVector2Circular(500 * 16, 500 * 16);
+                }
+
+                Player.Teleport(teleportPos, TeleportationStyleID.RodOfDiscord);
+                NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, teleportPos.X, teleportPos.Y, 1);
 
                 for (int i = 0; i < 3; i++)
                 {
@@ -570,7 +694,12 @@ namespace FargowiltasSouls.Content.Patreon
             base.HideDrawLayers(drawInfo);
 
             if (WolfDashing) //dont draw player during dash
-                drawInfo.DrawDataCache.Clear();
+            {
+                foreach (var layer in PlayerDrawLayerLoader.Layers)
+                {
+                    layer.Hide();
+                }
+            }
         }
 
         public override void MeleeEffects(Item item, Rectangle hitbox)
@@ -628,9 +757,9 @@ namespace FargowiltasSouls.Content.Patreon
         private static Color afterimageColor = default; //what is being drawn actively
         private static Color afterimageColor1 = default; //saved color 1
         private static Color afterimageColor2 = default; //saved color 2
-        private List<float> afterimageRotations;
-        private List<Vector2> afterimagePositions;
-        private List<Vector2> afterimageOrigins;
+        private List<float> afterimageRotations = [];
+        private List<Vector2> afterimagePositions = [];
+        private List<Vector2> afterimageOrigins = [];
         private const int MaxAfterimageLength = 20; //Total maximum length, no individual effect can go above it
         private int numAfterImages;
         private static int afterImageInterval = 1;

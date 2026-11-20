@@ -67,21 +67,23 @@ namespace FargowiltasSouls.Content.DrawLayers
         public Color TrailColor = Color.White;
         public override void DrawPlayer(Camera camera)
         {
-            if (!(Player.Alive() && Player.FargoSouls().SupersonicSoul && (!Player.FargoSouls().DimensionSoul || Player.GetCooldown<SupersonicDashEffect>() > 0)))
+            bool mutantSet = Player.FargoSouls().MutantSetBonusItem != null;
+            if (!(Player.Alive() && (mutantSet || Player.FargoSouls().SupersonicSoul && (!Player.FargoSouls().DimensionSoul || Player.GetCooldown<SupersonicDashEffect>() > 0))))
                 return;
 
             int totalShadows = 4;
             int skip = 1;
             for (int i = totalShadows - totalShadows % skip; i > 0; i -= skip)
             {
-                Color c = new(238, 0, 69);
+                Color c = mutantSet ? new Color(51, 255, 191, 0) : new Color(238, 0, 69);
                 c *= MathHelper.Lerp(0.6f, 0f, i / (float)totalShadows);
 
                 float velocity = Math.Min(Player.velocity.Length(), 32) - (Player.velocity.Y == 0 ? 4 : 12);
                 if (velocity < 0) velocity = 0;
-                c *= MathHelper.Lerp(0, 1, velocity / 20f);
+                if (!mutantSet)
+                    c *= MathHelper.Lerp(0, 1, velocity / 20f);
                 TrailColor = c;
-                float opacity = 1f - (float)TrailColor.A / 255f;
+                float opacity = mutantSet ? 1f - MathHelper.Lerp(0.6f, 0f, i / (float)totalShadows) : 1f - (float)TrailColor.A / 255f;
 
                 Main.PlayerRenderer.DrawPlayer(camera, Player, Player.GetAdvancedShadow(i).Position, Player.GetAdvancedShadow(i).Rotation, Player.GetAdvancedShadow(i).Origin, opacity);
             }

@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (Main.myPlayer == player.whoAmI)
                 CooldownBarManager.Activate("TinCritCharge", FargoTexture.Content.Items.Accessories.Enchantments.TinEnchant.Asset.Value, new(162, 139, 78),
-                    () => (Main.LocalPlayer.FargoSouls().TinCrit - TinFloor(player)) / (Main.LocalPlayer.FargoSouls().TinCritMax - TinFloor(player)), true, activeFunction: () => player.HasEffect<TinEffect>());
+                    () => (Main.LocalPlayer.FargoSouls().TinCrit - TinFloor(player)) / (Main.LocalPlayer.FargoSouls().TinCritMax - TinFloor(player)), default, true, activeFunction: () => player.HasEffect<TinEffect>());
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {

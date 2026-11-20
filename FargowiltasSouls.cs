@@ -1,19 +1,18 @@
 ﻿global using FargowiltasSouls.Core.ModPlayers;
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
+global using static FargowiltasSouls.Core.AssetReferences;
 global using Color = Microsoft.Xna.Framework.Color;
+global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
-global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
-global using static FargowiltasSouls.Core.AssetReferences;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
- 
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -42,7 +41,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.ModCalls;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
@@ -63,6 +61,9 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.SquirrelWorkshop;
+using Fargowiltas.Assets.Textures;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -85,8 +86,8 @@ namespace FargowiltasSouls
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
         public static Mod CalamityFables;
-        public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
+        public static Mod RecipeBrowser;
 
         /// <summary>
         /// Toggles unfinished contentpieces.
@@ -134,6 +135,9 @@ namespace FargowiltasSouls
 
         private static bool MoveDeerclopsChecklistEntry = true;
 
+        internal static string? RecipeBrowserQueryItemKey = null;
+        internal static ModPlayer? RecipeBrowserPlayer = null;
+
         internal struct TextureBuffer
         {
             public static readonly Dictionary<int, Asset<Texture2D>> NPC = [];
@@ -167,10 +171,11 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("MusicDisplay", out MusicDisplay);
             ModLoader.TryGetMod("Redemption", out RedemptionMod);
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
-            ModLoader.TryGetMod("MagicStorageExtra", out MagicStorageExtra);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
+            ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
+            AbomBoss.LoadHeadIcon();
 
             List<TitleLinkButton> titleLinks = fargoTitleLinks;
             titleLinks.Add(MakeSimpleButton("TitleLinks.Discord", "https://discord.gg/fargo", 0));
@@ -305,7 +310,7 @@ namespace FargowiltasSouls
 
         }
 
-        public override object Call(params object[] args) => ModCallManager.ProcessAllModCalls(this, args); // Our mod calls can be found in ModCalls.cs.
+        public override object Call(params object[] args) => SoulsModCalls.HandleModCall(args); // Our mod calls can be found in ModCalls.cs.
 
         public static void DropDevianttsGift(Player player)
         {
@@ -346,6 +351,12 @@ namespace FargowiltasSouls
                     // If you want to replace default icon for your mod, then call this. Icon should be 30x30, either way it will be cut.
                     //wikithis.Call("AddWikiTexture", this, ModContent.Request<Texture2D>(pathToIcon));
                     //wikithis.Call(3, this, ModContent.Request<Texture2D>(pathToIcon));
+                }
+
+                if (RecipeBrowser is Mod recipeBrowser)
+                {
+                    RecipeBrowserQueryItemKey = (RecipeBrowser.GetType().GetField("QueryHoveredItemHotKey", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(RecipeBrowser) as ModKeybind)?.FullName;
+                    RecipeBrowser.TryFind("RecipeBrowserPlayer", out RecipeBrowserPlayer);
                 }
 
                 DebuffIDs =
@@ -409,7 +420,6 @@ namespace FargowiltasSouls
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<OceanicSealBuff>(),
                     ModContent.BuffType<OiledBuff>(),
-                    ModContent.BuffType<RushJobBuff>(),
                     ModContent.BuffType<ReverseManaFlowBuff>(),
                     ModContent.BuffType<RottingBuff>(),
                     ModContent.BuffType<ShadowflameBuff>(),
@@ -504,7 +514,7 @@ namespace FargowiltasSouls
             if (LoadWIP)
             {
                 Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, "FargowiltasSouls/Assets/Textures/Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
+                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, true, setWorkshop, true, 10f);
             }
         }
 
@@ -592,6 +602,7 @@ namespace FargowiltasSouls
             SyncLeaf,
             SyncInvasionMaxProgress,
             SyncBaseballBatHeavyKnockback,
+            IncrementProjectileNumHit,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -927,7 +938,7 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
-                            Vector2 mousePos = reader.ReadVector2();
+                            Vector2 mousePos = reader.ReadPackedVector2();
                             if (Main.netMode == NetmodeID.Server)
                             {
                                 Player player = Main.player[whoAmI];
@@ -935,7 +946,7 @@ namespace FargowiltasSouls
 
                                 ModPacket packet = Instance.GetPacket();
                                 packet.Write((byte)PacketID.SyncLocalMousePosition);
-                                packet.WriteVector2(mousePos);
+                                packet.WritePackedVector2(mousePos);
                                 packet.Write((byte)whoAmI);
                                 packet.Send(-1, whoAmI);
                             }
@@ -1169,6 +1180,33 @@ namespace FargowiltasSouls
                             }
                         }
                         break;
+                    case PacketID.IncrementProjectileNumHit:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int toClient = reader.ReadByte();
+                                short identity = reader.ReadInt16();
+                                sbyte increment = reader.ReadSByte();
+
+                                ModPacket packet = GetPacket();
+                                packet.Write((byte)PacketID.IncrementProjectileNumHit);
+                                packet.Write(identity);
+                                packet.Write(increment);
+                                packet.Send(toClient);
+                            }
+                            else
+                            {
+                                int identity = reader.ReadInt16();
+                                int increment = reader.ReadSByte();
+
+                                int projIndex = FargoSoulsUtil.GetProjectileByIdentity(Main.myPlayer, identity);
+                                if (projIndex != -1)
+                                {
+                                    Main.projectile[projIndex].numHits += increment;
+                                }
+                            }
+                        }
+                        break;
                     default:
                         break;
                 }
@@ -1205,7 +1243,7 @@ namespace FargowiltasSouls
         public static TitleLinkButton MakeSimpleButton(string textKey, string linkUrl, int horizontalFrameIndex)
         {
             //yummy vanilla code 
-            Asset<Texture2D> val = FargoTexture.UI.TitleLinkButtons.Asset;
+            Asset<Texture2D> val = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/UI/TitleLinkButtons", AssetRequestMode.ImmediateLoad);
             Rectangle value = val.Frame(4, 2, horizontalFrameIndex);
             Rectangle value2 = val.Frame(4, 2, horizontalFrameIndex, 1);
             value.Width--;

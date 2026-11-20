@@ -1,13 +1,10 @@
-﻿using Fargowiltas.Common.Configs;
- 
+﻿using System;
+using System.Linq;
+using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -131,7 +128,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             Player player = Main.player[Projectile.owner];
             player.SetCooldown<IceShieldEffect>(IceShieldEffect.CD);
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("IceQueenCooldown", FargoTexture.Content.Items.Accessories.Eternity.IceQueensShield.Asset.Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / IceShieldEffect.CD, activeFunction: player.HasEffect<IceShieldEffect>);
+                CooldownBarManager.Activate("IceQueenCooldown", FargoTexture.Content.Items.Accessories.Eternity.IceQueensTiara.Asset.Value, Color.LightBlue, () => 1f - Main.LocalPlayer.GetCooldown<IceShieldEffect>() / IceShieldEffect.CD, activeFunction: player.HasEffect<IceShieldEffect>);
         }
 
         public override bool? CanDamage()
@@ -140,6 +137,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
                 return base.CanDamage();
             return false;
         }
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.IceQueenShield.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
@@ -175,24 +173,24 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
-            ManagedShader innerShader = ShaderManager.GetShader("FargowiltasSouls.IceQueenShield");
-            innerShader.TrySetParameter("colorMult", 7.35f);
-            innerShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            innerShader.TrySetParameter("radius", radius);
-            innerShader.TrySetParameter("anchorPoint", auraPos);
-            innerShader.TrySetParameter("screenPosition", Main.screenPosition);
-            innerShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            innerShader.TrySetParameter("nearbyPosition", nearbyPosition);
-            innerShader.TrySetParameter("maxOpacity", maxOpacity);
-            innerShader.TrySetParameter("darkColor", darkColor.ToVector4());
-            innerShader.TrySetParameter("midColor", mediumColor.ToVector4());
-            innerShader.TrySetParameter("arcWidth", arcWidth);
-
+            Shader = ShaderEffect.Projectiles.IceQueenShield.CreateAutoloadPass();
+            Shader.Parameters.colorMult = 7.35f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.nearbyPosition = nearbyPosition;
+            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.darkColor = darkColor.ToVector4();
+            Shader.Parameters.midColor = mediumColor.ToVector4();
+            Shader.Parameters.arcWidth = arcWidth;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, innerShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

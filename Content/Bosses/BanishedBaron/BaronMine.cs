@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -14,7 +15,6 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
-
     public class BaronMine : ModProjectile
     {
         public bool home = true;
@@ -41,9 +41,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-            target.AddBuff(BuffID.Bleeding, 60 * 4);
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 180);
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -86,7 +85,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void AI()
         {
-            Projectile.light = Underwater ? 1 : 0;
+            bool light = Underwater;
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
@@ -113,7 +112,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     if (Projectile.Opacity < 1f)
                         Projectile.Opacity += 0.1f;
                 }
-                Projectile.light = Projectile.Opacity > 0.75f ? 1 : 0;
+                if (Projectile.Opacity <= 0.75f)
+                    light = false;
                 Projectile.hide = true;
 
                 if (Projectile.Opacity < 0.75f)
@@ -192,16 +192,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Projectile.velocity *= 0.97f;
             }
+
+            if (light)
+                Lighting.AddLight(Projectile.Center, Color.DeepPink.ToVector3());
         }
         public override void OnKill(int timeLeft)
         {
             Projectile.netUpdate = true;
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 10; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Firework_Pink, Scale: 1f);
+                d.velocity *= 3;
+                d.velocity.Y -= 2;
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item110, Projectile.Center);
+
             if (!Main.dedServ)
             {
                 int sparkDuration = 20;

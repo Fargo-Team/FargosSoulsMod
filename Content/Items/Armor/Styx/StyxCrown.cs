@@ -1,6 +1,6 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
             return false;
         }
 
@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
 
             if (player.whoAmI == Main.myPlayer)
             {
-                CooldownBarManager.Activate("StyxCrownGraze", FargoTexture.Content.Items.Armor.Styx.StyxCrown.Asset.Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, true, 0, () => sp.StyxSet);
+                CooldownBarManager.Activate("StyxCrownGraze", FargoTexture.Content.Items.Armor.Styx.StyxCrown.Asset.Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, new(2, 5), true, 0, () => sp.StyxSet);
 
                 if (sp.StyxMeter >= maxMeter)
                     sp.StyxAttackReadyTimer = SuperAttackMaxWindow;
@@ -205,6 +205,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
         }
         public override void PostUpdateEquips()
         {
+            if ((FargoUtils.AnyBossAlive() && !Player.FargoSouls().BossAliveLastFrame) || !StyxCharge)
+            {
+                StyxMeter = 0;
+                StyxTimer = 0;
+            }
             if (StyxCharge)
             {
                 Player.accDreamCatcher = true; //dps counter is on
@@ -242,11 +247,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
                 {
                     StyxTimer = 0;
                 }
-            }
-            else
-            {
-                StyxMeter = 0;
-                StyxTimer = 0;
             }
         }
 

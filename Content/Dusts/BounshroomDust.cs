@@ -4,11 +4,11 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class BounshroomDust : ModDust
+    public class BounshroomDust : ModDust
     {
         public override void SetStaticDefaults()
         {
-            UpdateType = DustID.PurificationPowder;
+            UpdateType = DustID.VilePowder;
         }
         public override bool Update(Dust dust)
         {

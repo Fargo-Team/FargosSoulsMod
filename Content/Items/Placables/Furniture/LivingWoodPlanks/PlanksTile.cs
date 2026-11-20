@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
             DustType = DustID.WoodFurniture;
             VanillaFallbackOnModDeletion = TileID.LivingWood;
-            AddMapEntry(new Color(113, 80, 56));
+            AddMapEntry(new Color(174, 129, 92));
         }
         public override void PostTileFrame(int i, int j, int up, int down, int left, int right, int upLeft, int upRight, int downLeft, int downRight)
         {

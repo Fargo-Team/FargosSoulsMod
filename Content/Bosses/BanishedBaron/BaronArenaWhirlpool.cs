@@ -89,10 +89,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 if (Timer == 0) //done this way to work with world borders
                 {
-
+       
                     const int WorldEdgeExtraWidth = 200; //extra width for projectile attack to be visible
                     int worldSide = Math.Sign(Main.maxTilesX * 8 - Projectile.Center.X); //half world width minus pos of this
-                    Projectile.Center = Main.screenPosition + new Vector2(WorldEdgeExtraWidth * worldSide + Main.screenWidth / 2, Main.screenHeight / 2); //not player center to work with map borders
+                    Projectile.Center = player.Center + new Vector2(WorldEdgeExtraWidth * worldSide, 0); //not player center to work with map borders
+                    Projectile.Center = Vector2.Clamp(Projectile.Center, Projectile.Center with { X = WorldEdgeExtraWidth * 8 }, Projectile.Center with { X = (Main.maxTilesX * 16) - (WorldEdgeExtraWidth * 8) });
 
                 }
                 Projectile.Center = Projectile.Center.X * Vector2.UnitX + player.Center.Y * Vector2.UnitY;
@@ -227,7 +228,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         movement.Normalize();
                         movement *= difference < 17f ? difference : 17f;
                         player.position += movement;
-                        player.AddBuff(BuffID.Bleeding, 120);
 
                         //remove outwards velocity
                         int playerDir = Math.Sign(player.Center.X - location.X);
@@ -238,10 +238,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                         for (int i = 0; i < 10; i++)
                         {
-                            int DustType = DustID.RainCloud;
-                            int d = Dust.NewDust(player.position, player.width, player.height, DustType, 0f, 0f, 0, default(Color), 1.25f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
+                            Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.SnowSpray, Scale: 1.25f);
+                            d.noGravity = true;
+                            d.velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
+                            d.velocity.Y += player.velocity.Y;
                         }
                     }
                 }

@@ -8,7 +8,7 @@ using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
 {
-    public class FlightBall : LightBall, IPixelatedPrimitiveRenderer
+    public class FlightBall : LightBall
     {
         public override void SetStaticDefaults()
         {

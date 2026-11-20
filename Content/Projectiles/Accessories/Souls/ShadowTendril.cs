@@ -1,23 +1,22 @@
-﻿ 
-using Luminance.Core.Graphics;
+﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class ShadowTendril : ModProjectile, IPixelatedPrimitiveRenderer
+    public class ShadowTendril : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ClothiersCurse);
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ShadowBolt.KEY;
 
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = 5;
             ProjectileID.Sets.TrailCacheLength[Type] = 30;
-            ProjectileID.Sets.TrailingMode[Type] = 2;
-            Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
+            ProjectileID.Sets.TrailingMode[Type] = 3;
         }
 
         public override void SetDefaults()
@@ -61,11 +60,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.frameCounter = 0;
             }
 
-
-            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 1.5f);
-            Main.dust[d].noGravity = true;
-            Main.dust[d].velocity = -Projectile.velocity / 2;
-            Main.dust[d].fadeIn = 0.5f;
+            if (Projectile.velocity.Length() > 6f)
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2f, Projectile.height / 2f), DustID.Shadowflame, Alpha: 100, Scale: 0.9f);
+                    d.position -= Vector2.Lerp(Vector2.Zero, Projectile.velocity, Main.rand.NextFloat());
+                    d.noGravity = true;
+                    d.velocity *= 0.1f;
+                }
+            }
 
             NPC? ValidTarget(int index) => index.IsWithinBounds(Main.maxNPCs) && Main.npc[index].Hostile() && Main.npc[index].CanBeChasedBy(Projectile) ? Main.npc[index] : null;
             var n = ValidTarget((int)Target);
@@ -73,7 +77,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    if (ValidTarget(i) is NPC nPC && nPC.Center.DistanceSQ(Projectile.Center) < 360000f)
+                    if (ValidTarget(i) is NPC nPC && nPC.Center.DistanceSQ(Projectile.Center) < 6400f)
                     {
                         n ??= nPC;
                         break;
@@ -86,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
             }
 
-            if (Timer < 20)
+            if (Timer < 14)
             {
                 Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(n.Center).ToRotation(), 0.05f);
             }
@@ -111,20 +115,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
             }
 
-            if (Timer >= 30)
-                Projectile.tileCollide = true;
-
             Timer++;
         }
 
         public override void OnKill(int timeleft)
         {
-            for (int num468 = 0; num468 < 20; num468++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].fadeIn = 0.5f;
-            }
+
         }
         int hitTimer = 0;
         public override bool? CanHitNPC(NPC target)
@@ -137,26 +133,34 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             hitTimer++;
         }
 
+        public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
+            //FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
         public float WidthFunction(float completionRatio)
         {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+            float baseWidth = Projectile.width;
+            return MathHelper.SmoothStep(baseWidth, 5f, completionRatio);
         }
 
-        public static Color ColorFunction(float completionRatio)
+        public Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(new(94, 85, 220), Color.Transparent, completionRatio) * 0.7f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
+            return Color.Lerp(new(68, 32, 94), Color.Lerp(Color.Black, Color.DarkViolet, 0.3f), completionRatio);
         }
     }
 }

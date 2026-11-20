@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -19,7 +20,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool BeenOutside = false;
         public bool Rocket => Projectile.ai[0] != 3 && Projectile.ai[0] != 4;
         public bool VPattern => Projectile.ai[0] == 6;
-        public bool FadingOut => Projectile.localAI[2] > 0;
         public int MaxFrames => Rocket ? 2 : 4;
         public override void SetStaticDefaults()
         {
@@ -42,28 +42,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         Vector2 HomePos = Vector2.Zero;
         public override void AI()
         {
-            Projectile.light = Rocket ? 0 : 1;
-            if (FadingOut)
+            if (Rocket && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
             {
-                if (Projectile.localAI[0] > 40)
-                {
-                    Projectile.Opacity -= 0.15f;
-                    if (Projectile.Opacity <= 0.05f)
-                    {
-                        Projectile.active = false;
-                        return;
-                    }
-                }
-                else
-                {
-                    Projectile.localAI[2] = 0;
-                }
-
+                Lighting.AddLight(Projectile.Center, Color.DeepPink.ToVector3());
             }
             Vector2 backPos = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 54f * Projectile.scale / 2 + Main.rand.NextVector2Circular(10, 10);
             if (Main.rand.NextBool(6) && Projectile.velocity.LengthSquared() > 9)
             {
-                if (Rocket)
+                if (Rocket && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
                 {
                     Dust.NewDust(backPos, 2, 2, DustID.Torch, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
                 }
@@ -92,18 +78,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.Kill();
             }
             //a bit after spawning, become tangible when it finds an open space
-            if (!Projectile.tileCollide && Projectile.localAI[0] > 60 * Projectile.MaxUpdates)
+            if (!Projectile.tileCollide && Projectile.localAI[0] > 40 * Projectile.MaxUpdates)
             {
-                Tile tile = Framing.GetTileSafely(Projectile.Center);
-                if (!(tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType]))
-                {
-                    Projectile.localAI[1]++;
-                    if (Projectile.localAI[1] > 15)
-                    {
-
-                        Projectile.tileCollide = true;
-                    }
-                }
+                Projectile.tileCollide = true;
             }
             if (++Projectile.frameCounter > 8)
             {
@@ -189,27 +166,26 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-            target.AddBuff(BuffID.OnFire, 60 * 4);
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 240);
         }
         public override void OnKill(int timeLeft)
         {
             for (int i = 0; i < 20; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
+                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 1.4f;
             }
 
             for (int i = 0; i < 15; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.75f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 3f;
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);

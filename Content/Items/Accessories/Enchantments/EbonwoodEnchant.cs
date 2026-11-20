@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
 
             CooldownBarManager.Activate("EbonwoodEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.EbonwoodEnchant.Asset.Value, EbonwoodEnchant.NameColor,
-                () => Main.LocalPlayer.GetCooldown<EbonwoodEffect>() / chargeCap, true, activeFunction: () => player.HasEffect<EbonwoodEffect>());
+                () => Main.LocalPlayer.GetCooldown<EbonwoodEffect>() / chargeCap, default, true, activeFunction: () => player.HasEffect<EbonwoodEffect>());
 
             // passive visual
             if (player.GetCooldown<EbonwoodEffect>() > 0)

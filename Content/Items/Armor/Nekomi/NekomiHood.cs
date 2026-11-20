@@ -1,13 +1,11 @@
-﻿using Fargowiltas;
+﻿using System;
+using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -38,6 +36,15 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         {
             player.GetDamage(DamageClass.Generic) += 0.07f;
             player.maxMinions += 1;
+        }
+
+        public override void PreUpdateVanitySet(Player player)
+        {
+            if (player.Patreon().Closet && player.FargoSouls().EridanusEmpower)
+            {
+                if (player.ownedProjectileCounts[ModContent.ProjectileType<NekomiDevi>()] <= 0 && Main.myPlayer == player.whoAmI)
+                    Projectile.NewProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), 0, 0f, player.whoAmI, ai2: 1);
+            }
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -136,7 +143,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
             if (player.whoAmI == Main.myPlayer)
             {
-                CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, true, 0, () => np.NekomiSet);
+                CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, new(1, 4), true, 0, () => np.NekomiSet);
 
                 if (np.NekomiMeter >= maxMeter)
                     np.NekomiAttackReadyTimer = SuperAttackMaxWindow;

@@ -66,6 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             /*
             modPlayer.ApprenticeEnchantActive = true;
             modPlayer.DarkArtistEnchantActive = true;
+
             if (!player.AddEffect<ApprenticeSupport>(Item) && player.HasEffect<ShadowForceTendrilEffect>())
                 modPlayer.AncientShadowCounter += 3f / 60;
             */
@@ -120,7 +121,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DeathForce>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)((260 + (260 * 0.1f * player.FargoSouls().ApprenticeForceList.Count)) * player.ActualClassDamage(DamageClass.Generic));
+        public static int BaseDamage(Player player) => (int)player.GetTotalDamage(DamageClass.Generic).ApplyTo(260 + (260 * 0.1f * player.FargoSouls().ApprenticeForceList.Count));
         public override void PostUpdateEquips(Player player)
         {
 
@@ -132,15 +133,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 return;
             if (modPlayer.AncientShadowCounter >= 0)
                 player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
-
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoTexture.Content.Items.Accessories.Enchantments.AncientShadowEnchant.Asset.Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 10), true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
+            if (hitInfo.Damage > 2 && modPlayer.AncientShadowCounter >= 0)
             {
                 if (modPlayer.AncientShadowCounter < 4)
                     modPlayer.AncientShadowCounter = 4;
@@ -156,9 +153,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (player.GetCooldown<AncientShadowBolt>() <= 0)
             {
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
-                float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
+                float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 640f);
                 if (mult < 4)
-                    return;
+                    mult = 4;
+                mult *= 2;
 
                 player.SetCooldown<AncientShadowBolt>(600);
 
@@ -166,15 +164,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 Vector2 baseDir = player.DirectionTo(target.Center);
 
                 SoundEngine.PlaySound(SoundID.Item103, player.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath55 with { Volume = 0.8f, Pitch = 0.2f }, player.Center);
 
                 for (int i = 0; i < mult; i++)
                 {
                     int side = i % 2 == 1 ? 1 : -1;
-                    Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                    Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side);
                     dir *= Main.rand.NextFloat(0.8f, 1.2f);
                     Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceTendrilEffect>(), player.Center, dir * 48, ModContent.ProjectileType<ShadowTendril>(),
-                        damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side);
+                        damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side, ai2: -i * 2);
                 }
+
+                modPlayer.AncientShadowCounter = 0;
             }
         }
     }
@@ -240,7 +241,6 @@ public class ShadowForceDashEffect : AccessoryEffect
     public static void AddDash(Player player)
     {
         FargoSoulsPlayer modPlayer = player.FargoSouls();
-        modPlayer.HasDash = true;
         modPlayer.FargoDash = DashManager.DashType.Shadow;
     }
     public static void ShadowDash(Player player, int dir)
@@ -281,16 +281,12 @@ public class ShadowForceDashEffect : AccessoryEffect
                 boom2.Spawn();
             }
 
-            //int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<ShadowDash>(), (int)(3600 * player.ActualClassDamage(DamageClass.Melee)), 3, player.whoAmI);
-            //if (Main.netMode == NetmodeID.MultiplayerClient)
-            //    NetMessage.SendData(MessageID.SyncProjectile, number: proj);
-
             if (player.HasEffect<SpookyEffect>())
             {
                 float melee = player.ActualClassDamage(DamageClass.Melee);
                 float summon = player.ActualClassDamage(DamageClass.Summon);
                 int scytheDmg = (int)(2800 * (((melee + summon - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
-                int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai2: 10);
+                int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai0: 1, ai2: 10);
                 if (proj.IsWithinBounds(Main.maxProjectiles))
                     Main.projectile[proj].DamageType = DamageClass.Generic;
                 if (Main.netMode == NetmodeID.MultiplayerClient)

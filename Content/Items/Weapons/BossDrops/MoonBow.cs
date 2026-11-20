@@ -44,8 +44,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool CanUseItem(Player player)
         {
-            Item.useAmmo = player.altFunctionUse == 2 ? AmmoID.None : AmmoID.Arrow;
-            Item.noUseGraphic = player.altFunctionUse == 2;
+            Item.useAmmo = player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? AmmoID.None : AmmoID.Arrow;
+            Item.noUseGraphic = player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed;
             Item.UseSound = player.HasBuff<MoonBowBuff>() ? SoundID.Item124 : SoundID.Item5;
             return base.CanUseItem(player);
         }
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 type = ModContent.ProjectileType<MoonBowHeld>();
                 return;

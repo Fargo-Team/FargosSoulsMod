@@ -20,12 +20,13 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle StyxCharge = new(SoundsPath + "StyxCharge");
 
         public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
-        public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2 };
+        public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "bigbounshroom", 5) with { Volume = 1.5f, MaxInstances = 2 };
         public static readonly SoundStyle Chimes = new SoundStyle(SoundsPath + "Chimes_", 4) with { Volume = 1f, MaxInstances = 8 };
         public static readonly SoundStyle ChimesBreak = new SoundStyle(SoundsPath + "Chimes_Break", 1) with { Volume = 0.8f, MaxInstances = 2 };
         public static readonly SoundStyle BeeBuzz = new(SoundsPath + "BeeBuzz");
 
         public static readonly SoundStyle Sneeze = new(SoundsPath + "Sneeze");
+        public static readonly SoundStyle GenericDash = new(SoundsPath + "GenericDash");
 
         // revives
         public static readonly SoundStyle FossilRevive = new(AccessoriesPath + "FossilRevive");
@@ -36,6 +37,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle ZaWarudo = new(AccessoriesPath + "ZaWarudo");
         public static readonly SoundStyle ChargeSound = new SoundStyle(AccessoriesPath + "ChargeSound") with { Volume = 0.5f };
         public static readonly SoundStyle SDFPunchHit = new SoundStyle(AccessoriesPath + "SDFPunchHit");
+        public static readonly SoundStyle ShurikenGenerate = new SoundStyle(AccessoriesPath + "shurikengenerate");
+        public static readonly SoundStyle ShurikenThrow = new SoundStyle(AccessoriesPath + "shurikenthrow");
 
         // weapons
         public static readonly SoundStyle DiffractorStart = new(WeaponsPath + "DiffractorStart");
@@ -50,6 +53,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle SlimeSlingingSlash1 = new(WeaponsPath + "SlimeSlingingSlash1");
         public static readonly SoundStyle SlimeSlingingSlash2 = new(WeaponsPath + "SlimeSlingingSlash2");
         public static readonly SoundStyle SlimeSlingingSlash3 = new(WeaponsPath + "SlimeSlingingSlash3");
+        public static readonly SoundStyle HiveHit = new SoundStyle(WeaponsPath + "HiveHit_", 3) with { MaxInstances = 3, Volume = 0.8f, Type = SoundType.Sound };
+        public static readonly SoundStyle CorpseFlowerCough = new SoundStyle(WeaponsPath + "cough", 3) with { PitchVariance = 0.5f };
 
 
         // Trojan
@@ -146,6 +151,11 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle ElectricOrbHum = new(SoundsPath + "VanillaEternity/Mechs/ElectricOrbHum");
         public static readonly SoundStyle ElectricOrbShot = new(SoundsPath + "VanillaEternity/Mechs/ElectricOrbShot");
         public static readonly SoundStyle TwinsDeathray = new(SoundsPath + "VanillaEternity/Mechs/TwinsDeathray");
+        public static readonly SoundStyle PrimeInhale = new(SoundsPath + "VanillaEternity/Mechs/PrimeInhale_", 2);
+
+        // Skeletron
+        public static readonly SoundStyle SkeletronClinging = new(SoundsPath + "VanillaEternity/Skeletron/SkeletronClinging");
+        public static readonly SoundStyle SkeletronDash = new(SoundsPath + "VanillaEternity/Skeletron/SkeletronDash");
 
         // WoF
         public static readonly SoundStyle WoFSuck = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFSuck");
@@ -155,24 +165,23 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle WoFDeathray = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFDeathray");
 
         // Tyrantlion
-        public static readonly SoundStyle TyrantPillarCrunch = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantPillarCrunch");
-        public static readonly SoundStyle TyrantRoar = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRoar");
-        public static readonly SoundStyle TyrantRoarSmall = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRoarSmall");
-        public static readonly SoundStyle TyrantRumble = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRumble");
-        public static readonly SoundStyle TyrantScoop = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantScoop");
-        public static readonly SoundStyle TyrantUnburrow = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantUnburrow");
+        public static readonly SoundStyle TyrantPillarCrunch = new(SoundsPath + "Enemies/Tyrantlion/TyrantPillarCrunch");
+        public static readonly SoundStyle TyrantRoar = new(SoundsPath + "Enemies/Tyrantlion/TyrantRoar");
+        public static readonly SoundStyle TyrantRoarSmall = new(SoundsPath + "Enemies/Tyrantlion/TyrantRoarSmall");
+        public static readonly SoundStyle TyrantRumble = new(SoundsPath + "Enemies/Tyrantlion/TyrantRumble");
+        public static readonly SoundStyle TyrantScoop = new(SoundsPath + "Enemies/Tyrantlion/TyrantScoop");
+        public static readonly SoundStyle TyrantUnburrow = new(SoundsPath + "Enemies/Tyrantlion/TyrantUnburrow");
 
         // Enemies
-        public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
-        public static readonly SoundStyle RavenSwoop = new SoundStyle(SoundsPath + "Enemies/RavenSwoop");
-        public static readonly SoundStyle RumbleShort = new SoundStyle(SoundsPath + "Enemies/RumbleShort");
-
+        public static readonly SoundStyle SnowElementalCharge = new(SoundsPath + "Enemies/SnowElementalCharge");
+        public static readonly SoundStyle RavenSwoop = new(SoundsPath + "Enemies/RavenSwoop");
+        public static readonly SoundStyle RumbleShort = new(SoundsPath + "Enemies/RumbleShort");
 
         // squirrel workshop
 
         public const string SquirrelWorkshopPath = SoundsPath + "Enemies/SquirrelWorkshop/";
 
-        public static readonly SoundStyle SquirrelUnburrow = new SoundStyle(SquirrelWorkshopPath + "SquirrelUnburrow");
-        public static readonly SoundStyle SquirrelCharge = new SoundStyle(SquirrelWorkshopPath + "SquirrelCharge");
+        public static readonly SoundStyle SquirrelUnburrow = new(SquirrelWorkshopPath + "SquirrelUnburrow");
+        public static readonly SoundStyle SquirrelCharge = new(SquirrelWorkshopPath + "SquirrelCharge");
     }
 }

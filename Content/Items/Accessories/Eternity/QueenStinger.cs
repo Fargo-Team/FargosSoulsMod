@@ -1,8 +1,9 @@
 ﻿ 
+using System.Collections.Generic;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -56,6 +57,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<QueenStinger>();
+        public override void PostUpdateEquips(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("SpecialDashCooldown", FargoTexture.Content.Items.Accessories.Eternity.QueenStinger.Asset.Value, Color.Yellow,
+                    () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), new(2, 4), activeFunction: () => player.FargoSouls().QueenStingerItem != null);
+        }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
             if (stunned)

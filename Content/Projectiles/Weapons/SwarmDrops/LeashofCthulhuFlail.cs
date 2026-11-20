@@ -1,10 +1,13 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -418,7 +421,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         for (int i = 0; i <= 4; i++)
                         {
-                            new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.25f, 45, true).Spawn();
+                            Vector2 vel = Projectile.velocity / 2 + Main.rand.NextVector2Circular(25, 25);
+                            ParticleSpawnSettings p = new() { SpawnPosition = target.Center + vel, Velocity = vel, DrawColor = Color.DarkRed, Lifetime = 45, Scale = new Vector2(0.33f, 1f)};
+                            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                         }
                     }
                 }

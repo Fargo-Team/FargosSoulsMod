@@ -15,22 +15,18 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 24;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            //ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.VortexBeaterRocket);
             Projectile.aiStyle = -1;
-            //AIType = ProjectileID.VortexBeaterRocket;
             Projectile.DamageType = DamageClass.Summon;
-            //Projectile.MaxUpdates = 1;
             Projectile.penetrate = 1;
 
             Projectile.timeLeft = 75 * (Projectile.extraUpdates + 1);
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
-            //Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
         }
 
         private Color color;
@@ -108,9 +104,9 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
             dustColor.A = 100;
             for (int i = 0; i < 2; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Snow, Projectile.velocity.X, Projectile.velocity.Y, 100, dustColor, 2f);
-                Main.dust[d].velocity *= 2f;
-                Main.dust[d].noGravity = true;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.FireworksRGB, Projectile.velocity.X, Projectile.velocity.Y, 100, dustColor, 1.2f);
+                Main.dust[d].velocity.Y -= 1;
+                //Main.dust[d].noGravity = true;
             }
         }
 
@@ -127,7 +123,6 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
         {
             if (Projectile.localAI[1] == 0 && Main.rand.NextBool(2))
                 Projectile.localAI[1] = 1;
-            //target.immune[Projectile.owner] = 3;
         }
 
         public override Color? GetAlpha(Color lightColor)

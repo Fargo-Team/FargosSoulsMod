@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
                 .AddRecipeGroup("FargowiltasSouls:AnyMythrilBar", 4)
                 .AddRecipeGroup("FargowiltasSouls:AnyCopperBar", 6)
                 .AddIngredient(ItemID.Goldfish)
-                .AddTile(TileID.Mythril)
+                .AddTile(TileID.MythrilAnvil)
                 .Register();
 
         }

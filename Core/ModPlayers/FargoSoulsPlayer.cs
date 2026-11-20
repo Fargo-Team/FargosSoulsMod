@@ -1,9 +1,15 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Fargowiltas;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -12,7 +18,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
@@ -22,7 +27,7 @@ using FargowiltasSouls.Content.Items.Armor.Eridanus;
 using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
-using FargowiltasSouls.Content.Items.Dyes;
+using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
@@ -33,12 +38,9 @@ using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -171,6 +173,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MouseSyncTimer;
 
         public bool SummonCrits;
+        public float FlatSummonCrit;
 
         public DamageClass StrongestClass = DamageClass.Generic;
         // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
@@ -321,7 +324,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ResetEffects()
         {
-            HasDash = false;
             FargoDash = DashType.None;
 
             AttackSpeed = 1f;
@@ -344,7 +346,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             EridanusSet = false;
             BrambleArmor = false;
             AdeptArmor = false;
-            GaiaSet = false;
 
             SquirrelMinion = false;
             SoulMinion = false;
@@ -401,6 +402,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
+            FlatSummonCrit = 0;
             MiningImmunity = false;
 
             //souls
@@ -440,7 +442,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             ForceEffects?.Clear();
 
             //maso
-            SlimyShieldItem = null;
             RottingHeartItem = null;
             NecromanticBrewItem = null;
             DeerSinewNerf = false;
@@ -465,7 +466,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             MutantAntibodies = false;
             ChaliceofTheMoonItem = null;
             LunarCultist = false;
-            TrueEyes = false;
             AnabasisCellItem = null;
             SoulofTheMaster = false;
             HeartofTheMaster = false;
@@ -475,6 +475,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             RainbowSlime = false;
             SkeletronArms = false;
             MiniSaucer = false;
+            TrueEye = false;
             SupremeDeathbringerFairy = false;
             GodEaterImbue = false;
             MutantSetBonusItem = null;
@@ -495,6 +496,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!Player.dead)
                 PrecisionSeal = false;
             GelicWingsItem = null;
+
+            //other
+            LivingWoodLure = false;
+            LivingWoodBobber = false;
 
             Ambrosia = false;
             SpecialDash = false;
@@ -716,25 +721,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         internal List<int> prevDyes = null;
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
-            {
-                if (Player.IncrementCooldownTowards<NinjaEffect>(-1, 0))
-                {
-                    //velocity *= 2f;
-                    //knockback *= 2f;
-                    NinjaDecrementCD = NinjaDecrementMaxCD;
-                }
-            }
+            
         }
         public override void ModifyWeaponCrit(Item item, ref float crit)
         {
-            if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
-            {
-                if (Player.GetCooldown<NinjaEffect>() >= 1)
-                {
-                    crit += Player.ForceEffect<NinjaEffect>() ? 30 : 16;
-                }
-            }
+            
         }
         public override float UseSpeedMultiplier(Item item)
         {
@@ -851,9 +842,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Daybroken)
             {
+                bool prup = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.betsyBoss != -1;
                 if (!Main.rand.NextBool(4) && drawInfo.shadow == 0f)
                 {
-                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.OrangeTorch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, Scale: 3.5f);
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, prup ? DustID.CorruptTorch : DustID.OrangeTorch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, Scale: 3.5f);
                     d.noGravity = true;
                     d.velocity *= 2.8f;
                     d.velocity.Y -= 0.5f;
@@ -864,7 +856,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                     drawInfo.DustCache.Add(d.dustIndex);
                 }
-                Lighting.AddLight(Player.Center, 1f, 0.3f, 0.1f);
+                if (prup)
+                    Lighting.AddLight(Player.Center, 0.6f, 0.1f, 0.6f);
+                else Lighting.AddLight(Player.Center, 1f, 0.3f, 0.1f);
                 fullBright = true;
             }
 
@@ -905,13 +899,24 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Berserked)
             {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(5) && !Main.gamePaused)
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(5))
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox with { Height = Player.height / 2 });
                     Vector2 vel = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(4, 6) * -Player.gravDir);
-                    Particle p = new SparkParticle(pos, vel, Color.DarkRed, 0.25f, 45, false);
-                    p.RotationSpeed = -vel.X;
-                    p.Spawn();
+                    Color c = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.eyeBoss != -1 ? Color.Lerp(Color.Teal, Color.White, 0.2f) : Color.DarkRed;
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = vel, DrawColor = c, Lifetime = 45, Scale = new(0.15f, 0.4f), AdjustToLightColor = false };
+                    FadeInOutParticle particle = GlobalParticlePools.FadeInOutParticlePool.RequestParticle();
+                    particle.SetBasicInfo(SparkParticleEmitter.SparkParticleTexture);
+                    particle.MapSpawnSettings(p);
+                    particle.ShouldDrawAdditively = true;
+                    particle.NormalizedFadeInTime = 0.1f;
+                    particle.NormalizedFadeOutTime = 0.5f;
+                    particle.VelocityMultiplier = new Vector2(0.95f);
+                    particle.ScaleMultiplier = new Vector2(0.95f);
+                    particle.RotateTowardsVelocity = true;
+                    particle.RotationOffset = MathHelper.PiOver2;
+                    particle.VelocityRotationIncrement = -vel.X * 0.015f;
+                    GlobalParticleSystem.AddParticleToSystem(particle, DrawLayer.AfterDusts);
                 }
             }
 
@@ -926,14 +931,20 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Smite)
             {
-                if (drawInfo.shadow == 0f)
+                if (Player.miscCounter % 8 == 0 && drawInfo.shadow == 0f)
                 {
-                    Color color = Main.DiscoColor;
-                    int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.GemDiamond, 0.0f, 0.0f, 100, color, 1f);
-                    Main.dust[index2].velocity *= 2f;
-                    Main.dust[index2].noGravity = true;
-                    drawInfo.DustCache.Add(index2);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
+                    Color c = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.wallBoss != -1 ? Color.Teal : Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
+                    if (FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.empressBoss != -1)
+                    {
+                        float amount4 = (float)Math.Cos(Main.rand.NextFloat() * ((float)Math.PI * 2f)) * 0.5f + 0.5f;
+                        c = Main.hslToRgb(0f, 1f, MathHelper.Lerp(0f, 0.9f, amount4));
+                    }
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
+                    SparkParticleEmitter.SpawnSparkWthBloom(p, bloomScale: new(0.375f, 0.75f));
                 }
+                fullBright = true;
+                Lighting.AddLight(Player.Center, TorchID.Ichor);
             }
 
             if (Anticoagulation || BloodDrinker)
@@ -966,6 +977,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (IvyVenom)
             {
+                bool mush = FargoSoulsUtil.EModeRespritesActive && NPC.plantBoss != -1;
                 int index = Player.FindBuffIndex(ModContent.BuffType<IvyVenomBuff>());
                 if (index != -1)
                 {
@@ -973,7 +985,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     int frequency = (int)Math.Abs(timemult * 2 - 13);
                     if (Main.rand.NextBool(frequency) && drawInfo.shadow == 0f)
                     {
-                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.JungleSpore, Alpha: 100, Scale: 0.5f);
+                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, mush ? DustID.GlowingMushroom : DustID.JungleSpore, Alpha: 100, Scale: 0.5f);
                         d.noGravity = true;
                         d.fadeIn = 1.5f;
                         d.velocity *= 2;
@@ -981,22 +993,31 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                         if (Main.rand.NextBool(3) && !Main.dedServ)
                         {
-                            Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, GoreID.TreeLeaf_Jungle);
+                            Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, mush ? GoreID.TreeLeaf_Mushroom : GoreID.TreeLeaf_Jungle);
                             l.timeLeft = 1;
                             l.alpha = 50;
                             l.scale = 1.3f;
                         }
                     }
                 }
-                r *= 0.5f;
-                b *= 0.4f;
+                if (mush)
+                {
+                    r *= 0.5f;
+                    g *= 0.4f;
+                }
+                else
+                {
+                    r *= 0.5f;
+                    b *= 0.4f;
+                }
             }
 
             if (Neurotoxin)
             {
+                bool mush = FargoSoulsUtil.EModeRespritesActive && NPC.plantBoss != -1;
                 if (drawInfo.shadow == 0f)
                 {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.JungleSpore, Alpha: 100, Scale: 1f);
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, mush ? DustID.GlowingMushroom : DustID.JungleSpore, Alpha: 100, Scale: 1f);
                     d.noGravity = true;
                     d.fadeIn = 1.5f;
                     d.velocity *= 2;
@@ -1004,14 +1025,22 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (Main.rand.NextBool(3) && !Main.dedServ)
                     {
-                        Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, GoreID.TreeLeaf_Jungle);
+                        Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, mush ? GoreID.TreeLeaf_Mushroom : GoreID.TreeLeaf_Jungle);
                         l.timeLeft = 1;
                         l.alpha = 50;
                         l.scale = 1.3f;
                     }
                 }
-                r *= 0.3f;
-                b *= 0.25f;
+                if (mush)
+                {
+                    r *= 0.3f;
+                    g *= 0.25f;
+                }
+                else
+                {
+                    r *= 0.3f;
+                    b *= 0.25f;
+                }
             }
 
             if (GodEater)
@@ -1118,30 +1147,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
                     Vector2 dir = Main.rand.NextVector2Circular(20, 15);
-                    new RectangleParticle(Player.Center + dir, Player.velocity * 0.7f + dir, Color.Teal, Main.rand.NextFloat(0.1f, 0.25f), 50, true).Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = Player.Center + dir, Velocity = Player.velocity * 0.7f + dir, DrawColor = Color.Teal, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.4f, 1f) };
+                    SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
                 }
             }
 
             if (TwinsInstall)
             {
-                if (Main.rand.NextBool(1) && drawInfo.shadow == 0f && !Main.gamePaused)
+                if (drawInfo.shadow == 0f && !Main.gamePaused)
                 {
-                    bool windleft = Main.windSpeedCurrent < 0;
-                    Vector2 spawnpos = Player.Top + new Vector2(windleft ? -10 : 10, 0);
+                    Vector2 spawnpos = Player.MountedCenter - Vector2.UnitY * 10f;
                     Vector2 dir = new(Main.rand.NextFloat(0, 2), Main.rand.NextFloat(-18, -22));
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat());
-                    float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
-                    Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
-                    if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
-                        p.Velocity.X += Main.windSpeedCurrent * 5;
-                    p.Spawn();
+                    ParticleSpawnSettings s = new() { SpawnPosition = spawnpos, Velocity = Player.velocity * 0.7f + dir, DrawColor = color, Lifetime = 50, Scale = new(Main.rand.NextFloat(0.8f, 1.6f)) };
+                    SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
                 }
             }
         }
 
         public override void MeleeEffects(Item item, Rectangle hitbox)
         {
-            if (!item.noMelee && !item.noUseGraphic)
+            if (!item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing)
             {
                 FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Vector2.UnitX * Player.direction);
             }
@@ -1291,18 +1317,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
         {
-            if (GaiaOffense) //set armor and accessory shaders to gaia shader if set bonus is triggered
-            {
-                int gaiaShader = GameShaders.Armor.GetShaderIdFromItemId(ModContent.ItemType<GaiaDye>());
-                drawInfo.cBody = gaiaShader;
-                drawInfo.cHead = gaiaShader;
-                drawInfo.cLegs = gaiaShader;
-                drawInfo.cWings = gaiaShader;
-                drawInfo.cHandOn = gaiaShader;
-                drawInfo.cHandOff = gaiaShader;
-                drawInfo.cShoe = gaiaShader;
-            }
-
             if (GuardRaised)
             {
                 drawInfo.drawPlayer.shieldRaised = true;
@@ -1363,13 +1377,19 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Berserked && drawInfo.shadow == 0f)
             {
-                drawInfo.colorEyes = Color.Red;
+                drawInfo.colorEyes = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.eyeBoss != -1 ? Color.Lerp(Color.Teal, Color.White, 0.2f) : Color.Red;
             }
 
             if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs) && !drawInfo.headOnlyRender)
             {
                 drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
                 Player.headPosition += new Vector2(0, -2) * Player.gravDir;
+            }
+
+            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "VagrantCurse", EquipType.Legs) && !drawInfo.headOnlyRender)
+            {
+                drawInfo.bodyVect += new Vector2(0, 4) * Player.gravDir;
+                Player.headPosition += new Vector2(0, -4) * Player.gravDir;
             }
         }
 
@@ -1508,7 +1528,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
+            if (SwordRework.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
             {
                 PlayerDrawLayers.HeldItem.Hide();
             }
@@ -1543,13 +1563,16 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (BrambleArmor)
                 healValue /= 2;
         }
-        public void HealPlayer(int amount)
+        public void HealPlayer(int amount) => Player.Heal(GetHealMultiplier(amount));
+
+        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
         {
-            amount = GetHealMultiplier(amount);
-            Player.statLife += amount;
-            if (Player.statLife > Player.statLifeMax2)
-                Player.statLife = Player.statLifeMax2;
-            Player.HealEffect(amount);
+            //~6% chance, remember that honey fishing is also slow
+            if (attempt.inHoney && attempt.veryrare && Main.rand.NextBool(3) && !attempt.crate)
+            {
+                itemDrop = ModContent.ItemType<Beel>();
+                return;
+            }
         }
 
         public override void CopyClientState(ModPlayer clientClone)
@@ -1581,7 +1604,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 ModPacket packet = FargowiltasSouls.Instance.GetPacket();
                 packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                packet.WriteVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
+                packet.WritePackedVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
                 Main.player[fromWho].FargoSouls().MouseSyncTimer = 0;
                 packet.Send();
             }

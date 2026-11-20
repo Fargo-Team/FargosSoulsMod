@@ -112,3 +112,13 @@ MutantAchievement: {
 	FriendlyName: Monstrosity
 	Description: Defeat the Mutant, the eldest and strongest of the three siblings.
 }
+
+SoulOfEternityAchievement: {
+	FriendlyName: Apotheosis
+	Description: Coalesce the Soul of Eternity.
+}
+
+FarceAchievement: {
+	FriendlyName: Farce
+	Description: Equip all of a Force's constituent Enchantments at once to show your commitment to the elements!
+}

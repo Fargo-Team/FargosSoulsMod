@@ -1,21 +1,16 @@
 using System;
- 
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static Terraria.GameContent.Animations.IL_Actions.NPCs;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class CoinProjectile : ModProjectile, IPixelatedPrimitiveRenderer
+    public class CoinProjectile : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.CoinProjectile.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;
@@ -92,8 +87,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     NetMessage.SendData(MessageID.SyncItem, -1, -1, null, i, 1f);
             }
         }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+
             var tex = TextureAssets.Projectile[Type].Value;
             int y = tex.Height / Main.projFrames[Type];
             int x = tex.Width / 3;
@@ -113,12 +121,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Color lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
             float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
             return Projectile.GetAlpha(Color.Lerp(ColorVariant * 0.6f, Color.Transparent, completionRatio) * 0.7f * lightLevel);
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

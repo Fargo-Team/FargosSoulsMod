@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             // value is depleted in LandingEffects
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SquirrelJumpCharge", FargoTexture.Content.Items.Armor.Squirrel.SquirrelGreaves.Asset.Value, Color.Brown,
-                () => (float)sp.SquirrelJumpTimer / maxJumpTime, activeFunction: () => sp.SquirrelTechSet, displayAtFull: true);
+                () => (float)sp.SquirrelJumpTimer / maxJumpTime, new(1, 4), activeFunction: () => sp.SquirrelTechSet, displayAtFull: true);
 
             player.jumpSpeedBoost += jumpFrac * (!player.controlDown ? 5f : 2.5f);
 

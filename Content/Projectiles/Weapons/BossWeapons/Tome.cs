@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Lighting.AddLight(Projectile.Center, TorchID.Shimmer);
             if (state == 0)
             {
-                if (!player.channel && player.HeldItem.type == ModContent.ItemType<DarkTome>() && state == 0 && !player.controlUseItem)
+                if ((!player.channel || player.HeldItem.type != ModContent.ItemType<DarkTome>()) && state == 0)
                 {
                     SoundEngine.PlaySound(SoundID.Item9, Projectile.Center);
                     timer = 0;

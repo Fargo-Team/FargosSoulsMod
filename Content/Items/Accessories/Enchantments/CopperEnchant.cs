@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.IncrementCooldownTowards<CopperEffect>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("CopperEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.CopperEnchant.Asset.Value, new(213, 102, 23),
-                    () => Main.LocalPlayer.GetCooldown<CopperEffect>() / (60f * 4), true, activeFunction: player.HasEffect<CopperEffect>);
+                    () => Main.LocalPlayer.GetCooldown<CopperEffect>() / (60f * 4), default, true, activeFunction: player.HasEffect<CopperEffect>);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {

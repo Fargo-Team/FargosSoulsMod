@@ -1,9 +1,8 @@
-﻿using FargowiltasSouls.Assets.Particles;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -68,9 +67,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 for (int j = 0; j < 3; j++)
                 {
+                    Vector2 pos = Projectile.Center - Projectile.velocity + (Main.player[Projectile.owner] != null ? Main.player[Projectile.owner].velocity : Vector2.Zero);
                     Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
                     int lifetime = Main.rand.Next(16, 24);
-                    new SmokeParticle(Projectile.Center - Projectile.velocity + (Main.player[Projectile.owner] != null ? Main.player[Projectile.owner].velocity : Vector2.Zero), Projectile.velocity * Main.rand.NextFloat(0.3f, 0.65f), color, lifetime, 0.5f, 0.02f, MathF.Tau / 4 + Main.rand.NextFloat(MathF.Tau / 4)).Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = Projectile.velocity * Main.rand.NextFloat(0.3f, 0.65f), DrawColor = color, Lifetime = lifetime, Scale = new(1f) };
+                    SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.04f, rotationOffset: MathF.Tau / 4 + Main.rand.NextFloat(MathF.Tau / 4));
                 }
             }
 
@@ -104,12 +105,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 3; i++)
-            {
-                Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.5f) * Main.rand.NextFloat(1f, 1.5f);
-                new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + vel, vel, Color.Lime, 0.2f, 40, true).Spawn();
-            }
-
             //i dont know how else to prevent one specific variant of a sound from playing so yeah
             SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/dd2_betsy_fireball_impact_" + (Main.rand.NextBool() ? "1" : "2")) with { Volume = 0.7f, MaxInstances = 1 }, Projectile.Center);
 
@@ -117,7 +112,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
                 int lifetime = Main.rand.Next(18, 32);
-                new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity.RotatedByRandom(MathHelper.TwoPi) / 4, color, lifetime, 1f, 0.01f, Main.rand.NextFloat(MathF.Tau)).Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Projectile.velocity.RotatedByRandom(MathHelper.TwoPi) / 4, DrawColor = color, Lifetime = lifetime, Scale = new(2f) };
+                SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.02f, rotationOffset: Main.rand.NextFloat(MathF.Tau));
             }
         }
 

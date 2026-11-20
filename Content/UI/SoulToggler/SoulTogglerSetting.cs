@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         public Action<string> SetText;
 
-        public static string BaseTexturePath => "UI/Toggler";
+        public static string BaseTexturePath => "FargowiltasSouls/Assets/Textures/UI/Toggler";
 
         public virtual string Texture => "Extra_Attack_Toggle";
 
@@ -172,36 +172,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         public override string HoverText => Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisableAllMinionEffects", GetEnableText());
 
         public override bool IsActive => Main.LocalPlayer.FargoSouls().Toggler_MinionsDisabled;
-    }
-
-    internal class ToggleGalacticMinions : SoulTogglerSetting
-    {
-        public override string Texture => "Minion_Toggle";
-
-        AccessoryEffect Effect;
-
-        public override TogglerSettingState State => TogglerSettingState.GalacticMinions;
-
-        public ToggleGalacticMinions(AccessoryEffect effect)
-        {
-            this.Effect = effect;
-        }
-
-        public override void OnToggle()
-        {
-            FargoSoulsPlayer modPlayer = Main.LocalPlayer.FargoSouls();
-            modPlayer.Toggler.Toggles[Effect].ToggleBool = !modPlayer.Toggler.Toggles[Effect].ToggleBool;
-
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-                modPlayer.SyncToggle(Effect);
-
-            SoundStyle soundID = modPlayer.Toggler.Toggles[Effect].ToggleBool ? SoundID.MenuClose : SoundID.MenuOpen;
-            SoundEngine.PlaySound(soundID);
-        }
-
-        public override string HoverText => IsActive ? Language.GetTextValue("Mods.FargowiltasSouls.Toggler.MinionsDeactivatedEffect", GetEnableText()) : Language.GetTextValue("Mods.FargowiltasSouls.Toggler.MinionsDeactivatedEffect", GetEnableText());
-
-        public override bool IsActive => Main.LocalPlayer.FargoSouls().GalacticMinionsDeactivated;
     }
 
     internal class ToggleExtraAttacks : SoulTogglerSetting

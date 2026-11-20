@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Core.Toggler.Content
     }
     public class LithosphericHeader : MasoHeader
     {
-        public override int Item => ModContent.ItemType<LithosphericCluster>();
+        public override int Item => ModContent.ItemType<LithosphericLantern>();
         public override float Priority => 1.4f;
     }
     public class DubiousHeader : MasoHeader

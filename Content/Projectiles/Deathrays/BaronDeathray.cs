@@ -1,9 +1,6 @@
-﻿
+﻿using System;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

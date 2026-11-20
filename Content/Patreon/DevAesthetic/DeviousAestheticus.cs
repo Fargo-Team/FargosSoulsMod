@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
         {
             Item.damage = 64;
             Item.DamageType = DamageClass.Summon;
-            Item.mana = 10;
             Item.width = 40;
             Item.height = 40;
             Item.useTime = 16;

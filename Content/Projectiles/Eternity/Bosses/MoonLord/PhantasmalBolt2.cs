@@ -1,9 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,11 +9,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class PhantasmalBolt2 : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_462";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.PhantasmalBolt);
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 5;
+            Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.PhantasmalBolt];
         }
 
         public override void SetDefaults()
@@ -85,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, glowColor: Color.BlueViolet, glowRadius: 2f);
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, glowColor: Color.LightGreen, glowRadius: 0.5f);
             return false;
         }
 

@@ -18,19 +18,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 42;
+            Item.width = 36;
+            Item.height = 38;
             Item.accessory = true;
             Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 6);
         }
-        public static void ActiveEffects(Player player, Item item, bool hasDownsides)
+        public static void ActiveEffects(Player player, Item item, bool hasDownsides, bool minions = true)
         {
             player.buffImmune[BuffID.Dazed] = true;
             player.buffImmune[BuffID.Webbed] = true;
             player.aggro -= 400;
             player.FargoSouls().CrystalSkull = true;
-            player.AddEffect<PungentMinion>(item);
+            if (minions)
+                player.AddEffect<PungentMinion>(item);
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -54,7 +55,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 20);
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().SoulofTheMaster)
+            if (player.FargoSouls().SoulofTheMaster)
+                return;
+
+            if (!player.HasEffect<LithosphericEffect>())
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.CrystalSkullBuff>(), 5);
             else
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.LithosphericLanternBuff>(), 5);

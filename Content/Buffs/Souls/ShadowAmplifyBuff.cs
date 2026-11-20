@@ -1,8 +1,7 @@
-﻿ 
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Eternity
+namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class ShadowAmplifyBuff : ModBuff
     {

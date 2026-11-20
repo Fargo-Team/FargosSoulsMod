@@ -4,12 +4,13 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class RuneWizardStaffHostileShot : ModProjectile, IPixelatedPrimitiveRenderer
+    public class RuneWizardStaffHostileShot : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
@@ -99,8 +100,22 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             hitTimer++;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2 + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f, Shader.Shader, 44);
+
+
             Texture2D runes = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Misc/RuneWizardRunes").Value;
             int runeSprites = 6;
             int frameWidth = runes.Width / runeSprites;
@@ -144,20 +159,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Color color = LumUtils.MulticolorLerp(Math.Abs(completionRatio - 2f * Main.GlobalTimeWrappedHourly) % 1, Colors);
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            shader.TrySetParameter("baseColor", blackColor);
-            FargoTexture.Trails.FadedStreak.Asset.Value.SetTexture1();
-            Vector2[] oldPos = (Vector2[])Projectile.oldPos.Clone();
-            for (int i = 0; i < oldPos.Length; i++)
-            {
-                if (oldPos[i] != Vector2.Zero)
-                    oldPos[i] += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            }
-
-            PrimitiveRenderer.RenderTrail(oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

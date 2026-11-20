@@ -1,11 +1,4 @@
-﻿ 
-using FargowiltasSouls.Content.Items.Materials;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -28,6 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetJumpState<BounShroomInABottleJump>().Enable();
+            player.GetJumpState<BounShroomInABottleJump2>().Enable();
             player.jumpBoost = true;
             player.noFallDmg = true;
         }

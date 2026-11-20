@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Item.useTime = 16;
             Item.useAnimation = 16;
             Item.knockBack = 4f;
-            Item.mana = 15;
+            Item.mana = 22;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
             Item.noMelee = true;

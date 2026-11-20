@@ -6,28 +6,27 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class MoonLordNebulaBlaze : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_634";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.aiStyle = -1;
             Projectile.timeLeft = 1200 * 3;
             Projectile.tileCollide = false;
             Projectile.hostile = true;
 
             Projectile.extraUpdates = 2;
-            Projectile.scale = 1.5f;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
@@ -35,12 +34,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         {
             //vanilla code echprimebegone
             float num1 = 5f;
-            Vector2 vector2_1 = new(8f, 10f);
+            Vector2 vector2_1 = new Vector2(8f, 10f) * Projectile.scale;
             float num4 = 1.2f;
             Vector3 rgb = new(0.7f, 0.1f, 0.5f);
             int num5 = 4 * Projectile.MaxUpdates;
-            int Type1 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, byte.MaxValue });
-            int Type2 = byte.MaxValue;
+            int Type1 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, DustID.CrystalPulse2 });
+            int Type2 = DustID.CrystalPulse2;
             if (Projectile.ai[1] == 0.0)
             {
                 Projectile.ai[1] = 1f;
@@ -98,40 +97,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                     Main.dust[index2].velocity = Vector2.Normalize(Projectile.Center + Projectile.velocity * 2f * 8f - Main.dust[index2].position) * 2f + Projectile.velocity * 2f;
                 }
             }
-            if (Main.rand.NextBool(12))
-            {
-                for (int index1 = 0; index1 < 1; ++index1)
-                {
-                    Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.196349546313286).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1f);
-                    Main.dust[index2].velocity *= 0.1f;
-                    Main.dust[index2].position = Projectile.Center + vector2_2 * Projectile.width / 2f + Projectile.velocity * 2f;
-                    Main.dust[index2].fadeIn = 0.9f;
-                }
-            }
-            if (Main.rand.NextBool(64))
-            {
-                for (int index1 = 0; index1 < 1; ++index1)
-                {
-                    Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.392699092626572).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 155, new Color(), 0.8f);
-                    Main.dust[index2].velocity *= 0.3f;
-                    Main.dust[index2].position = Projectile.Center + vector2_2 * Projectile.width / 2f;
-                    if (Main.rand.NextBool())
-                        Main.dust[index2].fadeIn = 1.4f;
-                }
-            }
             if (Main.rand.NextBool(4))
             {
                 for (int index1 = 0; index1 < 2; ++index1)
                 {
                     Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.785398185253143).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type1, 0.0f, 0.0f, 0, new Color(), 1.2f);
+                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type1, 0.0f, 0.0f, 0, new Color(), 0.7f);
                     Main.dust[index2].velocity *= 0.3f;
                     Main.dust[index2].noGravity = true;
                     Main.dust[index2].position = Projectile.Center + vector2_2 * Projectile.width / 2f;
                     if (Main.rand.NextBool())
-                        Main.dust[index2].fadeIn = 1.4f;
+                        Main.dust[index2].fadeIn = 1f;
                 }
             }
             if (Main.rand.NextBool(12) && Projectile.type == ProjectileID.NebulaBlaze1)
@@ -157,9 +133,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
         public override void OnKill(int timeLeft) //vanilla explosion code echhhhhhhhhhh
         {
-            int num1 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, byte.MaxValue });
-            int Type1 = byte.MaxValue;
-            int Type2 = byte.MaxValue;
+            int num1 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, DustID.CrystalPulse2 });
+            int Type1 = DustID.CrystalPulse2;
+            int Type2 = DustID.CrystalPulse2;
             int num2 = 50;
             float Scale1 = 1.7f;
             float Scale2 = 0.8f;
@@ -186,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             Projectile.Center = Projectile.position;
             for (int index1 = 0; index1 < 40; ++index1)
             {
-                int Type3 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, byte.MaxValue });
+                int Type3 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, DustID.CrystalPulse2 });
                 if (Projectile.type == ProjectileID.NebulaBlaze2)
                     Type3 = Utils.SelectRandom(Main.rand, new int[3]
                     {

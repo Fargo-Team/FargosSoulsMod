@@ -18,7 +18,7 @@ AncientCobaltEnchant: {
 	DisplayName: Ancient Cobalt Enchantment
 	Tooltip:
 		'''
-		Boosts your jump with an explosion, greatly increased jump height, and speed
+		Boosts your jump with an explosion, greatly increasing jump height and speed
 		Hold down to fall faster
 		'Ancient Kobold'
 		'''
@@ -74,7 +74,7 @@ BeeEnchant: {
 		While flying, your wings plant flowers that form petals over time
 		Touching fully formed flowers covers you in honey and creates a swarm of bees
 		Enemies touching the flowers also trigger the bee swarm
-		[i:HiveBackpack] Effects of Hive Pack
+		[i:HiveBackpack] Increases the strength of friendly bees
 		'According to all known laws of aviation, there is no way a bee should be able to fly'
 		'''
 	WizardEffect: Increased wing strength and bee swarm damage
@@ -120,19 +120,19 @@ ChlorophyteEnchant: {
 		Grants a mediocre dash, overriden by other equipped dashes
 		Double tap a direction
 		Reduced delay after dashing for all dashes
-		All your dashes fire energy beams at nearby enemies
-		Energy beam damage scales with dash speed
+		All dashes inflict nearby enemies with spores for a long duration
+		Spore damage scales with dash speed
 		[i:213] Increases alchemy plant collection
 		'The jungle's essence crystallizes around you'
 		'''
-	WizardEffect: Increased dash speed and energy damage
+	WizardEffect: Increased poison damage and jungle dash speed
 }
 
 CobaltEnchant: {
 	DisplayName: Cobalt Enchantment
 	Tooltip:
 		'''
-		Boosts your jump with an explosion, greatly increased jump height, and speed
+		Boosts your jump with an explosion, greatly increasing jump height and speed
 		Your double jumps are stronger and cause explosions
 		Hold down to fall faster
 		'I can't believe it's not Palladium'
@@ -195,7 +195,7 @@ EbonwoodEnchant: {
 		Corruption grants you up to 10% damage reduction and 3 flat extra damage
 		'Untapped potential'
 		'''
-	WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 18% respectively
+	WizardEffect: Corrupting range increased, flat damage and damage reduction cap increased to 10 and 18% respectively
 }
 
 ForbiddenEnchant: {
@@ -243,7 +243,7 @@ GoldEnchant: {
 	DisplayName: Gold Enchantment
 	Tooltip:
 		'''
-		Your attacks inflict Midas, increased coin grab range
+		Your attacks inflict Midas, increases coin grab range
 		Slain enemies have a 25% chance to explode into damaging coins
 		Coin amount scales with enemy coin value
 		'Gold makes the world go round'
@@ -281,16 +281,15 @@ IronEnchant: {
 	DisplayName: Iron Enchantment
 	Tooltip:
 		'''
-		Item grab range affects pickup items such as Hearts, Mana Stars and Nebula Boosters
+		Increases odds for great reforges (works from inventory or vanity slots)
+		Increases item grab range (works from inventory or vanity slots)
+		When equipped, item grab range also affects pickup items such as Hearts, Mana Stars and Nebula Boosters
 		Picking up an item or pickup increases damage reduction by 14% for 5 seconds
-		Following effects also work passively from inventory or vanity slots:
-		    Your reforges always grant a great prefix for +50% cost
-		    Increases item grab range
 		'Strike while the iron is hot'
 		'''
 	VanityTooltip:
 		'''
-		Your reforges always grant a great prefix for +50% cost
+		Increases odds for great reforges
 		Increases item grab range
 		'''
 	WizardEffect: Increases grab range, increases damage reduction to 28%
@@ -302,12 +301,12 @@ JungleEnchant: {
 		'''
 		Grants a weak dash, overriden by other equipped dashes
 		Double tap a direction
-		All your dashes emit damaging spores
-		Spore damage scales with dash speed
+		All dashes poison nearby enemies for a long duration
+		Poison damage scales with dash speed
 		[i:213] Increases alchemy plant collection
 		'The wrath of the jungle dwells within'
 		'''
-	WizardEffect: Increased dash speed and spore damage
+	WizardEffect: Increased poison damage, range, and jungle dash speed
 }
 
 LeadEnchant: {
@@ -328,7 +327,7 @@ MeteorEnchant: {
 		'''
 		Hitting an enemy occasionally drops a gigantic meteor on them
 		Cooldown decreases faster the more you move around
-		[i:Magiluminescence] Effects of Magiluminescence
+		[i:Magiluminescence] Increases movement speed, acceleration, and provides light
 		'Drop a draco on 'em'
 		'''
 	WizardEffect: Increased meteor damage, size, and frequency
@@ -352,7 +351,7 @@ MoltenEnchant: {
 		'''
 		You radiate heat while in combat
 		Nearby enemies are burnt, taking damage over time
-		+15% damage while any enemy is burnt by this
+		15% increased damage while any enemy is burnt by this
 		'They shall know the fury of hell' 
 		'''
 	WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%
@@ -411,11 +410,11 @@ NinjaEnchant: {
 	DisplayName: Ninja Enchantment
 	Tooltip:
 		'''
-		While standing still, gain up to 5 stealth
-		Your attacks consume 1 stealth, gaining 2x velocity and knockback, and +16% critical strike chance
+		Generate up to 3 shurikens over time, moving slowly increases generation speed
+		Attacking throws all shurikens
 		'Wait for when the moment is right'
 		'''
-	WizardEffect: Crit chance increased to 30%, maximum player speed where effect activates increased
+	WizardEffect: Shuriken damage, velocity, and generation increased
 }
 
 ObsidianEnchant: {
@@ -445,11 +444,11 @@ PalladiumEnchant: {
 	DisplayName: Palladium Enchantment
 	Tooltip:
 		'''
-		Every 4 seconds, your next hit heals you for 10 life
-		You spawn an orb of damaging life energy every 80 life healed or regenerated from any source
+		Every 6 seconds, your next hit heals you for 6 life
+		Generates an orb of damaging life energy every 80 life healed or regenerated from any source
 		'Not very long ago, health and time were in perfect synergy.'
 		'''
-	WizardEffect: Increased orb damage, increased heal to 15
+	WizardEffect: Increased orb damage, increased heal to 10
 }
 
 PalmWoodEnchant: {
@@ -502,7 +501,7 @@ RainEnchant: {
 		It will break after blocking 200 damage
 		Grants immunity to Wet and all attacks inflict Wet
 		Grants immunity to lightning strikes in Eternity Mode (works from inventory or vanity slots)
-		[i:FloatingTube] Effects of Inner Tube
+		[i:FloatingTube] Grants the ability to float in water
 		'Come again some other day'
 		'''
 	VanityTooltip: Grants immunity to lightning strikes in Eternity Mode
@@ -545,7 +544,7 @@ ShadewoodEnchant: {
 		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
 		'''
-	WizardEffect: Aura size and blood damage increased, causes an additional ichor puncture
+	WizardEffect: Siphoning range and blood damage increased, causes an additional ichor puncture
 }
 
 ShadowEnchant: {
@@ -662,7 +661,7 @@ SquireEnchant: {
 		Allows the usage of hooks without dismounting
 		'Squire, will you hurry?'
 		'''
-	WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
+	WizardEffect: Increased mount boosts to 1.5x
 }
 
 StardustEnchant: {
@@ -680,7 +679,7 @@ TikiEnchant: {
 	Tooltip:
 		'''
 		Summoner whips scale with your strongest class instead
-		+20% whip range
+		Increases whip range by 20%
 		Whip your minions or projectiles to empower them for 1.15x damage on their next hit
 		'Aku Aku!'
 		'''
@@ -691,7 +690,7 @@ TinEnchant: {
 	DisplayName: Tin Enchantment
 	Tooltip:
 		'''
-		Increased critical strike chance by 5%
+		Increases critical strike chance by 5%
 		Once every 2 seconds, critical strikes increase this bonus by 5%, up to 25%
 		Getting hit resets this bonus back to 5%
 		'Return of the Crit'
@@ -803,8 +802,8 @@ BoxofGizmos: {
 	DisplayName: Box of Gizmos
 	Tooltip:
 		'''
-		Can store up to 12 items with passive effects
-		Boxed accessories continue to grant their passive effects
+		Can store up to 12 items
+		Boxed items count as being in your inventory
 		Use or <right> to open
 		'''
 	Contains: "[c/00FFFF:Contains:]"
@@ -819,6 +818,7 @@ UniverseCore: {
 		Your critical strikes can critically strike
 		The chance of this is equal to 1/2 of your critical strike chance (only counts up to 100%)
 		These supercrits deal double damage and inflict Flames of the Universe
+		Summon damage can also supercrit for 1/2 of your critical strike chance
 		'Bursting with ultra-high-energy cosmic rays'
 		'''
 }
@@ -830,8 +830,8 @@ CosmoForce: {
 		[i:FargowiltasSouls/SolarEnchant] Attacking generates up to 4 moons that orbit around you 
 		[i:FargowiltasSouls/VortexEnchant] Stop attacking to launch them towards your cursor, exploding into Lunar Boosters
 		[i:FargowiltasSouls/NebulaEnchant] Picking up Lunar Boosters increases your damage, crit, life regen or damage reduction
-		[i:FargowiltasSouls/WizardEnchant] Upgrades the effects of all your Enchantments
-		[i:FargowiltasSouls/MeteorEnchant] Effects of Magiluminescence
+		[i:FargowiltasSouls/WizardEnchant] Upgrades the effects of all worn Enchantments
+		[i:FargowiltasSouls/MeteorEnchant] Increases movement speed, acceleration, and provides light
 		'Been around since the Big Bang'
 		'''
 	ApprenticeEffect: Fireball temporarily increases your damage on hit
@@ -843,17 +843,17 @@ EarthForce: {
 		'''
 		[i:FargowiltasSouls/MythrilEnchant][i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant][i:FargowiltasSouls/AdamantiteEnchant][i:FargowiltasSouls/OrichalcumEnchant] Not attacking builds up charge, granting large ramping offensive and defensive buffs; attacking consumes charge
 		[i:FargowiltasSouls/OrichalcumEnchant] Your damaging debuffs deal 100% more damage
-		[i:FargowiltasSouls/CobaltEnchant] Increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		'''
 	RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/MythrilEnchant] Not attacking builds up charge; attack to consume charge, increasing attack speed
-		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] Increased life regeneration and damage reduction, increased the more charge is stored
+		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] Increases life regeneration and damage reduction, increased the more charge is stored
 		[i:FargowiltasSouls/AdamantiteEnchant] You also attack faster the longer you continuously attack while consuming charge
 		[i:FargowiltasSouls/OrichalcumEnchant] While charged up you also inflict Earth Poison, which does a percentage of the hit's damage
 		[i:FargowiltasSouls/OrichalcumEnchant] Your damaging debuffs deal 100% more damage
-		[i:FargowiltasSouls/CobaltEnchant] Increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		'''
 	ApprenticeEffect: Fireball inflicts a debuff on the enemy
@@ -863,7 +863,7 @@ LifeForce: {
 	DisplayName: Force of Life
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/BeeEnchant] Grants powerful wings and effects of Hive Pack
+		[i:FargowiltasSouls/BeeEnchant] Grants powerful wings
 		[i:FargowiltasSouls/PumpkinEnchant][i:FargowiltasSouls/SpiderEnchant][i:FargowiltasSouls/CactusEnchant][i:FargowiltasSouls/BeetleEnchant] Flying leaves behind flowers that can hurt enemies, or refresh your flight time and massively buff you if you collect them
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place to enter a shell and resist damage for one hit
 		'Do not shake!!'
@@ -876,7 +876,7 @@ LifeForce: {
 		[i:FargowiltasSouls/CactusEnchant] When touched by enemies the flowers create a large cluster of needles
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
-		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
+		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		'''
 	ApprenticeEffect: Fireball drops a small health pickup on hit
@@ -902,13 +902,13 @@ DeathForce: {
 	DisplayName: Force of Death
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds your attacks fire Shadow Tendrils
-		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
-		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
+		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds hitting an enemy fires Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
-		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
+		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
+		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
+		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		'''
 	ApprenticeEffect: Fireball temporarily increases your crit chance on hit
@@ -920,7 +920,7 @@ SpiritForce: {
 		'''
 		[i:FargowiltasSouls/HallowEnchant] Increases the effectiveness of healing sources by 15% and your healing potions can overheal up to 150 above max life
 		[i:FargowiltasSouls/SpectreEnchant] Upon reaching zero life, you will revive with 200 life
-		[i:FargowiltasSouls/TikiEnchant] Increased whip range, whips scale with any class, and empower your projectiles they hit
+		[i:FargowiltasSouls/TikiEnchant] Increases whip range by 20%, whips scale with any class, and empower your projectiles they hit
 		'Ascend from this mortal realm'
 		'''
 	ApprenticeEffect: Fireball homes in on the closest enemy
@@ -963,14 +963,14 @@ WillForce: {
 		[i:FargowiltasSouls/GladiatorEnchant] You are followed by a gladiator spirit with a banner that empowers you while close
 		[i:FargowiltasSouls/RedRidingEnchant] Successive attacks gain bonus damage, increased when empowered by the banner
 		[i:FargowiltasSouls/ValhallaKnightEnchant] Greatly improves mounts, mounts have a horizontal and vertical dash
-		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas, increased coin grab range
+		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas, increases coin grab range
 		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop extra loot
 		'A mind of unbreakable determination'
 		'''
 	ApprenticeEffect: Fireball reduces defense of enemies
 }
 
-AbominableWand: {
+AnabasisCell: {
 	DisplayName: Anabasis Cell
 	Tooltip:
 		'''
@@ -1018,7 +1018,7 @@ BetsysHeart: {
 }
 
 BionomicCluster: {
-	DisplayName: Bionomic Cluster
+	DisplayName: Biotonic
 	Tooltip:
 		'''
 		Grants immunity to various environmental debuffs (hold [c/FF3399:{0}] to view all)
@@ -1027,22 +1027,22 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
-		'A glimpse of Terraria's beauty'
+		'It glimmers with prismatic hues'
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive"
 	RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FrigidGrasp] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
+		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FreezingLungs] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
 		[i:FargowiltasSouls/NymphsPerfume] Attacks produce lifestealing hearts occasionally
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
-		'A glimpse of Terraria's beauty'
+		'It glimmers with prismatic hues'
 		'''
 }
 
-LithosphericCluster: {
+LithosphericLantern: {
 	DisplayName: Lithospheric Lantern
 	Tooltip:
 		'''
@@ -1083,7 +1083,7 @@ LithosphericCluster: {
 		'''
 }
 
-LithosphericClusterInactive: {
+LithosphericLanternInactive: {
 	DisplayName: Lithospheric Lantern (Inactive)
 	Tooltip:
 		'''
@@ -1213,12 +1213,12 @@ EurusSock: {
 	Tooltip: The wearer can run kinda fast
 }
 
-FrigidGrasp: {
-	DisplayName: Frigid Grasp
+FreezingLungs: {
+	DisplayName: Freezing Lungs
 	Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'I... I don't know that spell'
+		'Feels worse than drinking water after a mint gum'
 		'''
 }
 
@@ -1240,8 +1240,7 @@ ChaliceofTheMoon: {
 		Grants immunity to Curse of the Moon
 		Power of the Cosmos benefits you regardless of class
 		Grants most standard potion and station buffs (works from inventory or vanity slots)
-		Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons the True Eyes of Cthulhu to protect you
+		Summons an Eternal Eye to protect you
 		'Consume it'
 		'''
 	VanityTooltip: Grants most standard potion and station buffs
@@ -1250,8 +1249,7 @@ ChaliceofTheMoon: {
 		Grants immunity to Curse of the Moon
 		Power of the Cosmos benefits you regardless of class
 		Grants most standard potion and station buffs (works from inventory or vanity slots)
-		Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons the True Eyes of Cthulhu to protect you
+		Summons an Eternal Eye to protect you
 		'Consume it'
 		[c/ADD8E6:Ironskin, Regeneration, Swiftness, Mana Regeneration, Magic Power, Ammo Reservation, Archery,] 
 		[c/ADD8E6:Builder, Crate, Endurance, Fishing, Gills, Lucky, Heartreach, Lifeforce, Mining, Obsidian Skin,] 
@@ -1298,31 +1296,29 @@ MarkoftheMaster: {
 	Tooltip:
 		'''
 		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
-		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 5%
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensTiara] damage reduction by 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
-		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		[i:FargowiltasSouls/ChaliceofTheMoon][i:FargowiltasSouls/SaucerControlConsole] Summons a powerful Eternal Eye to protect you
 		'The penultimate symbol, it strikes cold against your body'
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/IceQueensShield] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
+		Grants immunity to [i:FargowiltasSouls/IceQueensTiara] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
 		[i:FargowiltasSouls/MutantAntibodies] Oceanic Maul, water debuffs, [i:FargowiltasSouls/PrecisionSeal] Smite, and [i:FargowiltasSouls/ChaliceofTheMoon] Curse of the Moon
-		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 5%
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensTiara] damage reduction by 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
 		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
-		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		[i:FargowiltasSouls/ChaliceofTheMoon][i:FargowiltasSouls/SaucerControlConsole] Summons a powerful Eternal Eye to protect you
 		'The penultimate symbol, it strikes cold against your body'
 		'''
 }
 
-IceQueensShield: {
-	DisplayName: Ice Queen's Shield
+IceQueensTiara: {
+	DisplayName: Ice Queen's Tiara
 	Tooltip:
 		'''
 		Grants immunity to Frozen
@@ -1358,8 +1354,8 @@ MutantAntibodies: {
 		'''
 		Grants immunity to Oceanic Maul
 		Increases damage for your current weapon class by 25%, but decreases life regeneration
-		Submerging in water refreshes flight time and gives you improved speed and increased max flight time
-		Grants effects of Wet debuff while riding Cute Fishron
+		Submerging in water refreshes flight time and gives you improved speed and increases max flight time
+		You count as wet while riding Cute Fishron
 		'Healthy drug recommended by 0 out of 10 doctors'
 		'''
 }
@@ -1504,7 +1500,7 @@ QueenStinger: {
 	Tooltip:
 		'''
 		Grants immunity to Swarming
-		Honey buff increases your armor penetration by 7
+		Increases your armor penetration by 7 while doused in Honey
 		Bees and weak Hornets become friendly
 		'It emits a sickeningly sweet scent'
 		'''
@@ -1603,8 +1599,8 @@ SlimyShield: {
 		Grants immunity to Slimed
 		Increases fall speed
 		Hold down to fall through platforms without stopping
-		When you land after a jump, cause a slime explosion with heavy knockback
-		Explosion inflicts Slimed, increasing fire debuff damage by 10 per second
+		Falling onto the ground causes heavy knockback and damage to nearby enemies, inflicting Slimed
+		Slimed increases fire debuff damage by 10 per second
 		'It wobbles with every movement'
 		'''
 }
@@ -1810,7 +1806,7 @@ MasochistSoul: {
 	Tooltip:
 		'''
 		Grants immunity to almost all debuffs
-		[i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericCluster][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/MarkoftheMaster][i:FargowiltasSouls/SinisterIcon] Grants enhanced effects of all components
+		[i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericLantern][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/MarkoftheMaster][i:FargowiltasSouls/SinisterIcon] Grants enhanced effects of all components
 		'Embrace mastery, embrace eternity'
 		'''
 	RuminateTooltip:
@@ -1821,19 +1817,18 @@ MasochistSoul: {
 		[i:FargowiltasSouls/BionomicCluster] Use to save your position, granting the ability to teleport to it from the map, you respawn faster
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
-		[i:FargowiltasSouls/GuttedHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
-		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
+		[i:FargowiltasSouls/PureHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
+		[i:FargowiltasSouls/LithosphericLantern] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/MarkoftheMaster] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/MarkoftheMaster] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
-		[i:FargowiltasSouls/MarkoftheMaster] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/MarkoftheMaster] an ammo-shooting saucer and the True Eyes of Cthulhu
+		[i:FargowiltasSouls/MarkoftheMaster] Summons a superpowered Eternal Eye to protect you
 		'Embrace mastery, embrace eternity'
 		'''
 	VanityTooltip:
 		'''
 		[i:FargowiltasSouls/BionomicCluster] Respawn faster when no boss is alive
-		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
+		[i:FargowiltasSouls/LithosphericLantern] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/MarkoftheMaster] Grants most standard potion and station buffs
 		'''
 }
@@ -1874,23 +1869,22 @@ TerrariaSoul: {
 	RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
-		[i:FargowiltasSouls/CosmoForce] Increases your movement speed and acceleration and decreases your momentum, Stardust Stasis has a 60 second cooldown
+		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
-		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies may drop extra loot
-		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
-		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
-		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
+		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
+		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly
+		[i:FargowiltasSouls/DeathForce] Swap weapons to continue firing, and slain enemies empower Terra Bolts
+		[i:FargowiltasSouls/SpiritForce] Healing potions can overheal up to 150 above max life, and your whips empower hit minions and projectiles
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
-		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
-		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, effects of Hive Pack
-		[i:FargowiltasSouls/EarthForce] You gain defensive bonuses while not attacking and offensive bonuses while attacking
-		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff, hover in place to enter a shell and resist damage, increases friendly bee damage
+		[i:FargowiltasSouls/EarthForce] Not attacking grants charge increasing attack speed, life regeneration, damage reduction, and inflicting Earth Poison
+		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increases jump height and speed, hold down to fall faster
 		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
-		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, further item grab range, pickups grant damage reduction
-		[i:FargowiltasSouls/TimberForce] Gain crit rerolls and empowers Terra Bolts to shred defense when retrieving pickups
-		[i:FargowiltasSouls/TimberForce] Improved hooks, and occasional mana stars on hit, grants bestiary completion speed and shop discounts
+		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, increases item grab range, pickups grant damage reduction
+		[i:FargowiltasSouls/TimberForce] Retrieving pickups grants crit rerolls and empowers Terra Bolts to shred defense
+		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally spawn mana stars on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		'''
 }
@@ -1937,10 +1931,10 @@ WorldShaperSoul: {
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/WorldShaperSoul] [c/F3C727:Grants toggleable Builder Mode:]
-		    [c/F3C727:Allows instantaneous placement of tiles and walls and massively increased placement range]
+		    [c/F3C727:Allows instantaneous placement of tiles and walls and massively increases placement range]
 		    [c/F3C727:Tiles and walls will not be consumed at 500 stack or above]
 		[i:FargowiltasSouls/ProspectorEnchant] Digs soft tiles and Stone in a 3x3 area
-		[i:FargowiltasSouls/MinerEnchant] Greatly increased mining and [i:HandOfCreation] placement speed and range
+		[i:FargowiltasSouls/MinerEnchant] Greatly increases mining and [i:HandOfCreation] placement speed and range
 		[i:FargowiltasSouls/MinerEnchant] Grants immunity to mining explosives, you emit light and expose nearby treasure
 		[i:HandOfCreation] Increases pickup range for items, hold Up to reach higher
 		[i:3624] Automatically places actuators and [i:HandOfCreation] paints or coats placed objects
@@ -2507,24 +2501,12 @@ WalkingRick: {
 
 TophatSquirrelBanner: {
 	DisplayName: Tophat Squirrel Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Top Hat Squirrel"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.TophatSquirrelCritter.DisplayName}"
 }
 
 TwentyTwoPainting: {
 	DisplayName: 22 Painting
 	Tooltip: "'Keuhm E. Dee'"
-}
-
-AbominationnVoodooDoll: {
-	DisplayName: Abominationn Voodoo Doll
-	Tooltip:
-		'''
-		Summons Abominationn to your town
-		'You are a terrible person'
-		'''
-	// the custom spawn message is unused
-	Summon: Mutant has been enraged by the death of his brother!
-	Fail: The doll teleports back into your hands. Maybe it shouldn't be used underground...
 }
 
 AbomsCurse: {
@@ -2547,7 +2529,6 @@ MutantsCurse: {
 		'''
 		Summons the Mutant
 		Must be used on the surface
-		'At least this way, you don't need that doll'
 		'''
 }
 
@@ -3151,7 +3132,7 @@ AnglerEnchant: {
 	Tooltip:
 		'''
 		You catch fish much faster
-		Increases fishing power by 10 and your bobbers glow
+		[i:FishingBobberGlowingStar] Increases fishing power by 10 and your bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		'''
 	WizardEffect: All fishing rods have 2 extra lures
@@ -3209,8 +3190,8 @@ Lightslinger: {
 	DisplayName: Lightslinger
 	Tooltip:
 		'''
-		Converts bullets to pixies
-		After hitting 40 pixies, <right> to fire a pixiebomb
+		Converts bullets to life beams
+		After hitting 40 life beams, <right> to fire a bomb
 		25% chance to not consume ammo
 		'''
 }
@@ -3637,7 +3618,7 @@ HallowedPendant: {
 		'''
 		Increases length of invincibility after taking damage
 		After taking damage, fires a ray of light at up to 4 nearby enemies
-		Ray damage scales with damage taken, up to 1.6x
+		Ray damage scales with damage taken
 		'''
 }
 
@@ -3659,7 +3640,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	DisplayName: Cactus Mimic Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Cactus Mimic"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.CactusMimic.DisplayName}"
 }
 
 CactusStaff: {
@@ -4286,7 +4267,7 @@ StargazersSpectacles: {
 	DisplayName: Stargazer's Spectacles
 	Tooltip:
 		'''
-		Drinking healing potions generates up to 10 reflective stars
+		Drinking healing potions generates up to 8 reflective stars
 		10% increased damage and 5% increased critical strike chance while any stars are active
 		Critical strikes deal 10% more damage for each star that exists
 		Stars can endure twice of the used healing potion's life in damage before shattering
@@ -4305,17 +4286,17 @@ BoxLantern: {
 
 FlonxBanner: {
 	DisplayName: Flonx Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Flonx.DisplayName}"
 }
 
 HarpoyleBanner: {
 	DisplayName: Harpoyle Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Harpoyle.DisplayName}"
 }
 
 VagrantSoulBanner: {
 	DisplayName: Vagrant Soul Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.VagrantSoul.DisplayName}"
 }
 
 PlanksSwitch: {
@@ -4325,12 +4306,12 @@ PlanksSwitch: {
 
 SnowElementalBanner: {
 	DisplayName: Snow Elemental Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SnowElemental.DisplayName}"
 }
 
 WendidogBanner: {
 	DisplayName: Wendidog Banner
-	Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Wendidog.DisplayName}"
 }
 
 WendidogSkull: {
@@ -4431,19 +4412,19 @@ ProspectorEnchant: {
 
 BounshroomInABottle: {
 	DisplayName: Bounshroom in a Bottle
-	Tooltip: Allows the holder to double jump
+	Tooltip: Allows the holder to triple jump
 }
 
 BungusBanner: {
 	DisplayName: Bungus Banner
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Bungus.DisplayName}"
 }
 
 BounshroomInABalloon: {
 	DisplayName: Bounshroom in a Balloon
 	Tooltip:
 		'''
-		Allows the holder to double jump
+		Allows the holder to triple jump
 		Increases jump height
 		'''
 }
@@ -4452,7 +4433,7 @@ PurpleHorseshoeBalloon: {
 	DisplayName: Purple Horseshoe Balloon
 	Tooltip:
 		'''
-		Allows the holder to double jump
+		Allows the holder to triple jump
 		Increases jump height and negates fall damage
 		'''
 }
@@ -4509,7 +4490,7 @@ PirateCanon: {
 	DisplayName: The Pirate Canon
 	Tooltip:
 		'''
-		Critical hits deal more damage and inflict midas
+		Critical hits deal more damage and inflict Midas
 		'Ramblings of the pirate captain's expeditions.. shaped neatly like a cannon'
 		'''
 }
@@ -4522,6 +4503,95 @@ DeathBloom: {
 		Summons a corpse flower to cough out pollen at nearby enemies
 		'Only plastic flowers never die'
 		'''
+}
+
+LivingWoodLure: {
+	DisplayName: Living Wood Lure
+	Tooltip:
+		'''
+		All fishing rods have 1 extra lure
+		Fishing line will never break, you will instead fish up a junk item
+		'Squirrels only say morning...'
+		'''
+}
+
+AcornHammer: {
+	DisplayName: Acorn Hammer
+	Tooltip: ""
+}
+
+RazorleafStaff: {
+	DisplayName: Razorleaf
+	Tooltip: Summons razor sharp leaves from the ground
+}
+
+ExplorerHat: {
+	DisplayName: Explorer Hat
+	Tooltip: +2 armor penetration
+}
+
+ExplorerBoots: {
+	DisplayName: Explorer Boots
+	Tooltip: Increases knockback by 20%
+}
+
+ExplorerVest: {
+	DisplayName: Explorer Vest
+	Tooltip: Increases knockback by 20%
+}
+
+Beel: {
+	DisplayName: Beel
+	Tooltip:
+		'''
+		Briefly charges electric energy off hooked blocks
+		Douses you in honey and jolts enemies after charging
+		'''
+}
+
+ChipmunkBanner: {
+	DisplayName: Chipmunk Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Chipmunk.DisplayName}"
+}
+
+SquirrelBruteBanner: {
+	DisplayName: Squirrel Brute Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelBrute.DisplayName}"
+}
+
+SquirrelSquireBanner: {
+	DisplayName: Squirrel Squire Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelSquire.DisplayName}"
+}
+
+SquirrelMageBanner: {
+	DisplayName: Squirrel Mage Banner
+	Tooltip:
+		'''
+		{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelMage.DisplayName}
+		{$CycleStyle}
+		'''
+}
+
+SquirrelPawcart: {
+	DisplayName: Squirrel Pawcart
+	Tooltip: ""
+}
+
+TailWhip: {
+	DisplayName: Tail Whip
+	Tooltip:
+		'''
+		1 summon tag damage
+		{$CommonItemTooltip.Whips}
+		Summon tag damage increases with each subsequent strike, up to 7
+		This bonus quickly fades while not striking
+		'''
+}
+
+TrojanSquirrelUnfinished: {
+	DisplayName: Trojan Squirrel Unfinished
+	Tooltip: "'hi blast'"
 }
 
 ApprenticeBooster: {

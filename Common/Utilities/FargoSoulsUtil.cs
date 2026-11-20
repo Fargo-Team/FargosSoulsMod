@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Terraria;
-using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -271,9 +270,11 @@ namespace FargowiltasSouls //lets everything access it without using
             {
                 if (player.inventory[i] == itemToReplace)
                 {
-                    Item newItem = new(itemIDtoReplaceWith, itemToReplace.stack, itemToReplace.prefix);
-                    newItem.active = true;
-                    newItem.favorited = itemToReplace.favorited;
+                    Item newItem = new(itemIDtoReplaceWith, itemToReplace.stack, itemToReplace.prefix)
+                    {
+                        active = true,
+                        favorited = itemToReplace.favorited
+                    };
                     player.inventory[i] = newItem;
                     itemToReplace.active = false;
                     foundSlot = true;
@@ -448,6 +449,8 @@ namespace FargowiltasSouls //lets everything access it without using
         public static Vector2 ClosestPointInHitbox(Rectangle hitboxOfTarget, Vector2 desiredLocation)
         {
             Vector2 offset = desiredLocation - hitboxOfTarget.Center.ToVector2();
+            if (offset.HasNaNs())
+                return hitboxOfTarget.Center.ToVector2();
             offset.X = Math.Min(Math.Abs(offset.X), hitboxOfTarget.Width / 2) * Math.Sign(offset.X);
             offset.Y = Math.Min(Math.Abs(offset.Y), hitboxOfTarget.Height / 2) * Math.Sign(offset.Y);
             return hitboxOfTarget.Center.ToVector2() + offset;

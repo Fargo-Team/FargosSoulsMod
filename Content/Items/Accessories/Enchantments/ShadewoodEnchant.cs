@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoTexture.Content.Items.Accessories.Enchantments.ShadewoodEnchant.Asset.Value, Color.DarkRed,
-                    () => (int)Main.LocalPlayer.GetCooldown<ShadewoodEffect>() / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
+                    () => (int)Main.LocalPlayer.GetCooldown<ShadewoodEffect>() / (float)MaxCharge, default, true, activeFunction: player.HasEffect<ShadewoodEffect>);
         }
         public static float GetScaledDamage(Player player, float sourceDamage)
         {

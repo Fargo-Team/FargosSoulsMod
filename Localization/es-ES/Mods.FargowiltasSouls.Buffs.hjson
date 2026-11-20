@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	// DisplayName: Mutant Presence
-	// Description: Reduces healing received and graze radius, disables dodges and most accessory minions
+	// Description: Reduces healing received and graze radius, disables dodges
 }
 
 SoulBurnBuff: {
@@ -620,22 +620,22 @@ MushroomPowerBuff: {
 }
 
 SolarBuff: {
-	// DisplayName: Solar Buff
+	// DisplayName: Solar Empowerment
 	// Description: 5% reduced damage
 }
 
 VortexBuff: {
-	// DisplayName: Vortex Buff
+	// DisplayName: Vortex Empowerment
 	// Description: 15% increased critical strike chance
 }
 
 NebulaBuff: {
-	// DisplayName: Nebula Buff
+	// DisplayName: Nebula Empowerment
 	// Description: Increased life regeneration
 }
 
 StardustBuff: {
-	// DisplayName: Stardust Buff
+	// DisplayName: Stardust Empowerment
 	// Description: 15% increased damage
 }
 
@@ -751,9 +751,9 @@ DeerSinewBuff: {
 		''' */
 }
 
-AdeptBuff: {
-	// DisplayName: Adept Buff
-	// Description: Increased defense and critical chance
+AdeptBuffAllies: {
+	// DisplayName: Adeptity
+	// Description: Increased defense and critical strike chance
 }
 
 FlonxMountBuff: {
@@ -791,12 +791,32 @@ HiveDamageBuff: {
 	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
 }
 
-ApprenticeEarthBuff: {
-	// DisplayName: Apprentice Earth Buff
-	// Description: The earth curses you
+AdeptBuffUser: {
+	// DisplayName: Adeptity
+	// Description: Increased summon critical strike chance
 }
 
-ApprenticeBuff: {
-	// DisplayName: Apprentice's Blessing
-	// Description: Your body feels stronger
+SkewerBleed: {
+	// DisplayName: Skewer Bleed
+	// Description: Bleeding Out
+}
+
+NaturePoison: {
+	// DisplayName: Nature Poison
+	// Description: Mods.FargowiltasSouls.Buffs.NaturePoison.Description
+}
+
+ChlorophyteSpored: {
+	// DisplayName: Chlorophyte Spored
+	// Description: Mods.FargowiltasSouls.Buffs.ChlorophyteSpored.Description
+}
+
+TrueEyeBuff: {
+	// DisplayName: Eternal Eye
+	// Description: The Eternal Eye will protect you
+}
+
+TailWhipDebuff: {
+	// DisplayName: Tail Whip Debuff
+	// Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
 }

@@ -1,10 +1,5 @@
-﻿ 
-
-
-using Luminance.Core.Graphics;
+﻿using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -66,7 +61,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             if (CanHit && Length < MaxLength)
             {
-                Length += 60;
+                for (int i = 0; i < 6; i++)
+                {
+                    if (Collision.CanHitLine(Projectile.Center, Projectile.width, Projectile.width, Projectile.Center + Projectile.velocity * Projectile.localAI[1], Projectile.width, Projectile.width))
+                        Length += 10;
+                }
             }
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {

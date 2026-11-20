@@ -1,13 +1,11 @@
-﻿using Fargowiltas.Content.Items.Tiles;
-
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -71,11 +69,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
+            if (player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0))
+            {
+                if (player.GetCooldown<AncientShadowBolt>() == 1)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath55 with { Volume = 0.7f, Pitch = 0.5f }, player.Center);
+                    for (int i = 0; i < 10; i++)
+                    {
+                        Dust r = Dust.NewDustPerfect(player.Center, DustID.FireworksRGB, newColor: Color.MediumPurple, Scale: 1f - Main.rand.NextFloat() * 0.3f);
+                        r.velocity = Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 10 * i) * Main.rand.NextFloat(4f, 6f);
+                        r.velocity.Y -= 1.5f;
+                    }
+                }
+            }
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.AncientShadowEnchant.Asset.Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 12), true, activeFunction: player.HasEffectEnchant<AncientShadowBolt>);
+                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 12), default, true, activeFunction: player.HasEffectEnchant<AncientShadowBolt>);
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
@@ -86,10 +96,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             player.SetCooldown<AncientShadowBolt>(60 * 12);
 
-            SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.4f }, player.Center);
+            SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.4f, Pitch = 0.7f, MaxInstances = 1 }, player.Center);
             for (int i = -1; i < 2; i += 2)
             {
-                Vector2 aim = player.Center + player.DirectionTo(Main.MouseWorld) * Math.Min(player.Distance(Main.MouseWorld), 500);
+                Vector2 aim = player.Center + player.DirectionTo(Main.MouseWorld) * player.Distance(Main.MouseWorld);
                 float travelTime = 45;
                 float spd = 3f * (aim - player.Center).Length() / travelTime;
                 Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * spd, ModContent.ProjectileType<ShadowBolt>(),

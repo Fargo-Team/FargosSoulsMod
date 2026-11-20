@@ -1,7 +1,5 @@
-﻿ 
-using Microsoft.Xna.Framework;
+﻿using System;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -14,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.PrimeLaser.KEY;
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -34,7 +32,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void AI() //basically everything below is gross decompiled vanilla code im sorry
         {
-
             if (Projectile.alpha > 0)
             {
                 Projectile.alpha -= 25;
@@ -76,7 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void OnKill(int timeLeft)
         {
-
             for (int i = 0; i < 10; i++)
             {
                 Vector2 position = Projectile.Center - Projectile.velocity * i / 4;

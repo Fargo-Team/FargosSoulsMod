@@ -73,6 +73,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 Projectile.Kill();
 
             float rot = (index - 1) * MathF.Tau / count;
+            if (np.NekomiMeter >= NekomiHood.maxMeter && !goingToPlayer)
+                Projectile.localAI[0] = MathHelper.WrapAngle(Projectile.localAI[0] + 0.02f);
+            else if (!goingToPlayer)
+                Projectile.localAI[0] = 0;
+            rot += Projectile.localAI[0];
             Vector2 target = player.Center + Vector2.UnitX.RotatedBy(rot - MathHelper.PiOver2) * 70;
 
             if (fullChargeExpend)

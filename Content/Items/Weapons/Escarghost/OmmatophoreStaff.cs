@@ -1,6 +1,5 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,10 +14,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
     {
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
-            Item.damage = 28;
+            Item.damage = 38;
             Item.DamageType = DamageClass.Magic;
             Item.width = 40;
             Item.height = 44;
@@ -34,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             Item.channel = true;
             Item.shoot = ModContent.ProjectileType<OmmatophoreStaffProj>();
             Item.shootSpeed = 1f;
-            Item.mana = 10;
+            Item.mana = 20;
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
@@ -126,7 +128,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             {
                 if (AttackCheck == 0)
                 {
-                    bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || !player.CheckMana(player.HeldItem, -1, false);
+                    bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems() || !player.CheckMana(player.HeldItem, -1, false) || player.WillSwapItemNextUse();
                     if (cancel)
                     {
                         Projectile.Kill();

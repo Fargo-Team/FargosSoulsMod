@@ -1,8 +1,15 @@
-using Fargowiltas.Content.Items.Misc;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -14,7 +21,6 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Adept;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
@@ -22,18 +28,13 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.Critters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.Emotes;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -43,7 +44,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -69,6 +69,9 @@ namespace FargowiltasSouls.Core.Globals
         public bool LeadPoison;
         public bool LeadPoisonSpread;
         public bool Needled;
+        public bool NaturePoison;
+        public bool ChlorophyteSpored;
+        public int NaturePoisonDamage;
         public bool SolarFlare;
         public bool TimeFrozen;
         public bool SoulBurn;
@@ -138,14 +141,11 @@ namespace FargowiltasSouls.Core.Globals
         public bool? IsABestiaryPreview = null;
         public bool BestiaryHovered = false;
         #endregion
-        public override void Load()
-        {
-            //On_NPC.SetDefaults += PostSetDefaults;
-        }
+
         public override void Unload()
         {
             base.Unload();
-            RareNPCs = null;
+            RareNPCs = null!;
         }
 
         public override void ResetEffects(NPC npc)
@@ -156,6 +156,8 @@ namespace FargowiltasSouls.Core.Globals
             Rotting = false;
             LeadPoison = false;
             LeadPoisonSpread = false;
+            NaturePoison = false;
+            ChlorophyteSpored = false;
             SolarFlare = false;
             SoulBurn = false;
             SoulBurnMarked = false;
@@ -208,16 +210,18 @@ namespace FargowiltasSouls.Core.Globals
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(defKnockBackResist);
-            binaryWriter.Write(HeavyKnockbackDamage);
+            binaryWriter.Write7BitEncodedInt(HeavyKnockbackDamage);
             binaryWriter.Write((byte)HeavyKnockbackTimer);
             binaryWriter.Write((byte)HeavyKnockbackPlayer);
+            binaryWriter.Write7BitEncodedInt(NaturePoisonDamage);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             defKnockBackResist = binaryReader.ReadSingle();
-            HeavyKnockbackDamage = binaryReader.ReadInt16();
+            HeavyKnockbackDamage = binaryReader.Read7BitEncodedInt();
             HeavyKnockbackTimer = binaryReader.ReadByte();
             HeavyKnockbackPlayer = binaryReader.ReadByte();
+            NaturePoisonDamage = binaryReader.Read7BitEncodedInt();
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
@@ -388,6 +392,27 @@ namespace FargowiltasSouls.Core.Globals
                 }
                 drawColor.R = (byte)(drawColor.R * 0.6f);
                 drawColor.G = (byte)(drawColor.G * 0.75f);
+            }
+
+            if (NaturePoison || ChlorophyteSpored)
+            {
+                if (Main.rand.NextBool(8))
+                {
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ChlorophyteSpored ? DustID.ChlorophyteWeapon : DustID.DryadsWard, Alpha: 100, Scale: 0.2f);
+                    d.noGravity = true;
+                    d.fadeIn = 1f;
+                    d.velocity *= 0.2f;
+                }
+                drawColor.R = (byte)(drawColor.R * 0.7f);
+                drawColor.B = (byte)(drawColor.B * 0.9f);
+
+                //use chloroSpore visuals from 1.4.5 instead when thats real
+                if (ChlorophyteSpored && Main.rand.NextBool(40))
+                {
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.JungleSpore, Scale: 0.7f);
+                    d.fadeIn = 1.75f;
+                    d.noGravity = true;
+                }
             }
 
             if (Rotting)
@@ -583,13 +608,18 @@ namespace FargowiltasSouls.Core.Globals
 
             if (Smite)
             {
-                if (!Main.rand.NextBool(4))
+                if (Main.rand.NextBool(8))
                 {
-                    Color color = Main.DiscoColor;
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.GemDiamond, 0.0f, 0.0f, 100, color, 2.5f);
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].noGravity = true;
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox) + npc.velocity;
+                    Color c = Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
+
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
+                    SparkParticleEmitter.SpawnSparkWthBloom(p, bloomScale: new(0.375f, 0.75f));
                 }
+                Lighting.AddLight(npc.Center, TorchID.Ichor);
+                drawColor.B = (byte)(drawColor.B * 0.66f);
+                drawColor.G = (byte)(drawColor.G * 0.9f);
+
             }
 
             if (Anticoagulation)
@@ -643,15 +673,6 @@ namespace FargowiltasSouls.Core.Globals
             }
 
         }
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
-        }
-        public override Color? GetAlpha(NPC npc, Color drawColor)
-        {
-
-            return null;
-        }
 
         public override void UpdateLifeRegen(NPC npc, ref int damage)
         {
@@ -701,6 +722,25 @@ namespace FargowiltasSouls.Core.Globals
                     damage = (int)(dot / 10f);
             }
 
+            if (NaturePoison)
+            {
+                if (npc.lifeRegen > 0)
+                    npc.lifeRegen = 0;
+
+                npc.lifeRegen -= 24 + NaturePoisonDamage;
+                if (damage < 4 + (int)Math.Round(NaturePoisonDamage / 3f))
+                    damage = 4 + (int)Math.Round(NaturePoisonDamage / 3f);
+            }
+
+            if (ChlorophyteSpored)
+            {
+                if (npc.lifeRegen > 0)
+                    npc.lifeRegen = 0;
+
+                npc.lifeRegen -= 90 + NaturePoisonDamage;
+                if (damage < 30 + (int)Math.Round(NaturePoisonDamage / 3f))
+                    damage = 30 + (int)Math.Round(NaturePoisonDamage / 3f);
+            }
 
             //50 dps
             if (SolarFlare)
@@ -1000,9 +1040,9 @@ namespace FargowiltasSouls.Core.Globals
             NPCID.EaterofWorldsHead,
             NPCID.EaterofWorldsTail
         ];
-        public static MethodInfo NPCLoot_DropItems = typeof(NPC).GetMethod("NPCLoot_DropItems", FargoSoulsUtil.UniversalBindingFlags);
-        public static MethodInfo NPCLoot_DropMoney = typeof(NPC).GetMethod("NPCLoot_DropMoney", FargoSoulsUtil.UniversalBindingFlags);
-        public static MethodInfo NPCLoot_DropHeals = typeof(NPC).GetMethod("NPCLoot_DropHeals", FargoSoulsUtil.UniversalBindingFlags);
+        public static MethodInfo NPCLoot_DropItems = typeof(NPC).GetMethod("NPCLoot_DropItems", FargoSoulsUtil.UniversalBindingFlags)!;
+        public static MethodInfo NPCLoot_DropMoney = typeof(NPC).GetMethod("NPCLoot_DropMoney", FargoSoulsUtil.UniversalBindingFlags)!;
+        public static MethodInfo NPCLoot_DropHeals = typeof(NPC).GetMethod("NPCLoot_DropHeals", FargoSoulsUtil.UniversalBindingFlags)!;
         public static void DropLoot(NPC npc) // actual NPCLoot without running other on kill methods
         {
             // copied from NPCLoot
@@ -1026,7 +1066,7 @@ namespace FargowiltasSouls.Core.Globals
                 NecroEffect.NecroSpawnGraveEnemy(npc, player, modPlayer);
             }
 
-            if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>())
+            if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>() && Main.myPlayer == chainsaw.owner)
             {
                 for (int i = 0; i < 14; i++)
                 {

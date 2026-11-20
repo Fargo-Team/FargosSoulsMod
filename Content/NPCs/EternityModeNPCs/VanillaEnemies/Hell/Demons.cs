@@ -155,7 +155,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         {
                             if (timer == 2 && FargoSoulsUtil.HostCheck)
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
-                                    FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
+                                    0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
 
                             Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
                             npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
@@ -245,7 +245,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         {
                             if (timer == 2 && FargoSoulsUtil.HostCheck)
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
-                                    FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
+                                    0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
 
                             Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
                             npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();

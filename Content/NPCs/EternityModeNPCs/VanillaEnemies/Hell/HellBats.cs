@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             if (Death)
             {
                 Texture2D tex = TextureAssets.Npc[npc.type].Value;
-                spriteBatch.Draw(tex, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, SpriteEffects.None, 0);
+                spriteBatch.Draw(tex, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, npc.frame, npc.GetNPCColorTintedByBuffs(npc.GetAlpha(drawColor)), npc.rotation, npc.frame.Size() / 2, npc.scale, SpriteEffects.None, 0);
 
                 //Main.spriteBatch.UseBlendState(BlendState.Additive);
                 float lerp = (float)Timer / DeathChargeTime;

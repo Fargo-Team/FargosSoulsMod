@@ -1,8 +1,6 @@
-﻿ 
+﻿using System;
 using FargowiltasSouls.Content.Dusts;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -60,7 +58,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                 }
 
-
                 NPC target = Main.npc[(int)Projectile.ai[0]];
                 if (Projectile.ai[1] != 1)
                 {
@@ -88,6 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             return false;
         }
 
+        public override bool? CanHitNPC(NPC target) => target.whoAmI == Projectile.ai[0] ? base.CanHitNPC(target) : false;
         public override bool? CanDamage() => Projectile.ai[1] != 0 ? false : base.CanDamage();
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

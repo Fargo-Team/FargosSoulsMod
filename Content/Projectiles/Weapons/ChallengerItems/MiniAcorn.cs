@@ -48,24 +48,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Projectile.penetrate++;
-            Projectile.friendly = false;
-            Projectile.tileCollide = false;
-            Projectile.velocity.X = -Projectile.velocity.X * 0.3f;
-            Projectile.velocity.Y = -Main.rand.NextFloat(4f, 6f);
-            Projectile.alpha = 1;
-            Projectile.netUpdate = true;
-
             SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 0.6f, Volume = 0.7f }, Projectile.Center);
         }
 
 
         public override void OnKill(int timeLeft)
         {
-            if (Projectile.alpha > 0)
-                return;
-
-            Projectile.position += Projectile.velocity;
+            Projectile.position += Projectile.velocity / 2f;
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
             for (int i = 0; i < 4; i++)
             {

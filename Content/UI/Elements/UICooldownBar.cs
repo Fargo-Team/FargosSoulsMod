@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         public Texture2D ItemTexture;
         public Color FillColor;
         public Func<float> FillRatio;
+        public Vector2 ItemOffset;
         public bool DisplayAtFull;
         public int FadeDelay;
         public Func<bool> ActiveFunction;
@@ -30,7 +31,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         public int FadeTimer = 0;
         private int AnimationTimer;
 
-        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D ticksTexture, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
+        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D ticksTexture, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, Vector2 itemOffset, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
         {
             Active = true;
             NameKey = nameKey;
@@ -40,6 +41,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             ItemTexture = itemTexture;
             FillColor = fillColor;
             FillRatio = fillRatio;
+            ItemOffset = itemOffset;
             DisplayAtFull = displayAtFull;
             FadeDelay = fadeDelay;
             ActiveFunction = activeFunction;
@@ -121,7 +123,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 int frameHeight = (ItemTexture.Height / AnimationFrames);
                 itemFrame = new(0, frame * frameHeight, ItemTexture.Width, frameHeight);
             }
-            spriteBatch.Draw(ItemTexture, position + new Vector2(-24.5f, -6), itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
+            spriteBatch.Draw(ItemTexture, position + new Vector2(-24.5f, -6) + ItemOffset, itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
         }
     }
 }

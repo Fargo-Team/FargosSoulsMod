@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -7,10 +8,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
-
     public class BaronShrapnel : ModProjectile
     {
-        public bool FadingOut => Projectile.localAI[2] > 0;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 4;
@@ -26,33 +25,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (!WorldSavingSystem.EternityMode)
-                return;
-            target.AddBuff(BuffID.Bleeding, 60 * 4);
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 180);
         }
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
 
-            if (FadingOut)
-            {
-                Projectile.Opacity -= 0.15f;
-                if (Projectile.Opacity <= 0.05f)
-                {
-                    Projectile.active = false;
-                    return;
-                }
-            }
-
             if (++Projectile.localAI[0] > 600f)
             {
                 Projectile.Kill();
             }
+
             //a bit after spawning, become tangible when it finds an open space
             if (!Projectile.tileCollide && Projectile.localAI[0] > 60 * Projectile.MaxUpdates)
             {
@@ -60,12 +48,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (!(tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType]))
                     Projectile.tileCollide = true;
             }
+
+            glowTimer += Collision.WetCollision(Projectile.position, Projectile.width, Projectile.height) ? 0.005f : 0.02f;
+            if (glowTimer > 1)
+                glowTimer = 1;
         }
         public override void OnKill(int timeLeft)
         {
             for (int i = 0; i < 5; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Iron, 0f, 0f, 0, default, 1.5f);
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Iron, Scale: 1.5f);
                 Main.dust[d].noGravity = true;
             }
         }
@@ -77,10 +69,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            glowTimer += Main.gamePaused ? 0 : 0.025f;
-            if (glowTimer >= 1)
-                glowTimer = 1;
             Color color26 = Color.Lerp(Color.DeepPink, Projectile.GetAlpha(lightColor), glowTimer);
 
             SpriteEffects effects = SpriteEffects.None;

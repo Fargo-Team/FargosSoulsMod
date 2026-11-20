@@ -1,11 +1,13 @@
+using System;
+using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -396,6 +398,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             return base.Colliding(projHitbox, targetHitbox);
         }
 
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 2;
+            height /= 2;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
 
@@ -429,7 +438,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             for (int i = 0; i <= 6; i++)
             {
-                new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(10, 10), Color.DarkRed, 0.15f, 45, true, false).Spawn();
+                Vector2 vel = Projectile.velocity / 2 + Main.rand.NextVector2Circular(10, 10);
+                ParticleSpawnSettings p = new() { SpawnPosition = target.Center + vel, Velocity = vel, DrawColor = Color.DarkRed, Lifetime = 45, Scale = new Vector2(0.33f, 1f) * 0.6f, AdjustToLightColor = true };
+                SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
             }
         }
 

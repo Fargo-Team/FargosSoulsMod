@@ -73,7 +73,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 string sprite = burningDesire ? "BurningDesire" : "SparklingAdoration";
                 int frames = burningDesire ? 26 : 11;
                 Color color = burningDesire ? new(255, 35, 108) : Color.Pink;
-                CooldownBarManager.Activate("SparklingAdorationGraze", ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Items/Accessories/Eternity/" + sprite).Value, color, () => (float)(fargoPlayer.DeviGrazeBonus / GrazeCap(fargoPlayer)), true, 0, () => fargoPlayer.DeviGraze, frames);
+                Vector2 offset = burningDesire ? new(-1, 0) : new(0.5f, -6);
+                CooldownBarManager.Activate("SparklingAdorationGraze", ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Items/Accessories/Eternity/" + sprite).Value, color, () => (float)(fargoPlayer.DeviGrazeBonus / GrazeCap(fargoPlayer)), offset, true, 0, () => fargoPlayer.DeviGraze, frames);
             }
 
             if (!Main.dedServ)

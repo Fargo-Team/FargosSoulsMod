@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.IncrementCooldownTowards<AncientHallowMinion>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("AncientHallowReflect", FargoTexture.Content.Items.Accessories.Enchantments.AncientHallowEnchant.Asset.Value, new(150, 133, 100),
-                    () => Main.LocalPlayer.GetCooldown<AncientHallowMinion>() / (900f), true, activeFunction: player.HasEffect<AncientHallowMinion>);
+                    () => Main.LocalPlayer.GetCooldown<AncientHallowMinion>() / (900f), default, true, activeFunction: player.HasEffect<AncientHallowMinion>);
         }
     }
 }

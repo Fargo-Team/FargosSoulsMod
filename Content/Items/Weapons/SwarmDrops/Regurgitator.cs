@@ -14,15 +14,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class Regurgitator : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.Regurgitator.KEY;
-        private int delay;
-        private bool lastLMouse = false;
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public override void SetDefaults()
         {
             Item.damage = 130;
             Item.DamageType = DamageClass.Magic;
             Item.channel = true;
-            Item.mana = 12;
+            Item.mana = 20;
             Item.width = 24;
             Item.height = 24;
             Item.useTime = 8;

@@ -1,11 +1,12 @@
+using System.Collections.Generic;
 using Fargowiltas.Common.Systems.Collections;
  
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -47,11 +48,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             player.AddEffect<SlimeFallEffect>(Item);
             player.AddEffect<PlatformFallthroughEffect>(Item);
-
-            //if (player.AddEffect<SlimyShieldEffect>(Item))
-            //{
-            //    player.FargoSouls().SlimyShieldItem = Item;
-            //}
 
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
@@ -116,6 +112,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<SupremeDeathbringerFairy>();
         public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 22); //all sdf projectiles inherit from this damage
+        public override void PostUpdateEquips(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("SpecialDashCooldown", FargoTexture.Content.Items.Accessories.Eternity.SupremeDeathbringerFairy.Asset.Value, Color.LightGray,
+                    () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), new(-2, 0), activeFunction: () => player.FargoSouls().QueenStingerItem != null);
+        }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
             if (stunned)

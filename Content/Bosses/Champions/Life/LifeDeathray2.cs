@@ -15,6 +15,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public LifeDeathray2() : base(WorldSavingSystem.MasochistModeReal ? 55 : 30) { }
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         public override void AI()
         {
             Vector2? vector78 = null;

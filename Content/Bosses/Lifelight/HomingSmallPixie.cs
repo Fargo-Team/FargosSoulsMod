@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
     public class HomingSmallPixie : SmallPixie
     {
-        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixie.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.SmallPixieOld.KEY;
         public override void SetDefaults()
         {
             base.SetDefaults();

@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberSnowball : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSnowball";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSnowball.KEY;
 
         public override void SetStaticDefaults()
         {

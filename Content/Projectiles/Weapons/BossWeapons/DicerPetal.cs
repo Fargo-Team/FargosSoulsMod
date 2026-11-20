@@ -1,10 +1,12 @@
  
-using FargowiltasSouls.Common.Graphics.Particles;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -111,8 +113,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Vector2 vel = Projectile.position - Projectile.oldPos[0] + Main.rand.NextVector2Circular(2, 2);
-            Color color = Lighting.GetColor(Projectile.Center.ToTileCoordinates(), WorldGen.paintColor(12));
-            new RectangleParticle(Vector2.Lerp(target.Center, Projectile.Center, 0.5f) + vel, vel, color, 0.2f, 45, true, false).Spawn();
+            ParticleSpawnSettings p = new() { SpawnPosition = Vector2.Lerp(target.Center, Projectile.Center, 0.5f) + vel, Velocity = vel, DrawColor = WorldGen.paintColor(12), Lifetime = 45, Scale = new Vector2(0.33f, 1f) * 0.8f, AdjustToLightColor = true };
+            SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
 
             Vector2 dvel = Projectile.position - Projectile.oldPos[0] + Main.rand.NextVector2Circular(2, 2);
             Dust d = Dust.NewDustPerfect(Vector2.Lerp(target.Center, Projectile.Center, 0.5f) + dvel, DustID.Plantera_Pink);

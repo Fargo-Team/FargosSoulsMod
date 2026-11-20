@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case -5: //shadow champ purple
                     color = new Color(200, 0, 255, 0);
-                    scale = 18f;
+                    scale = 10f;
                     break;
 
                 case -4: //life champ yellow
@@ -370,7 +370,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             return color * Projectile.Opacity;
         }
-
+        private static Core.WrapperShaderData<ShaderEffect.Auras.GlowRingShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -402,18 +402,21 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Vector4 shaderColor = color.ToVector4();
             shaderColor.W = 1;
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GlowRingShader");
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("midColor", shaderColor);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= ShaderEffect.Auras.GlowRingShader.CreateAutoloadPass();
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.midColor = shaderColor;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition =  Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = blackTile.Value;
 
+            
+
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

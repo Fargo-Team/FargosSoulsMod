@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.ID;
@@ -12,14 +13,12 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
     {
         public override string Texture => "Terraria/Images/Projectile_465";
 
-        private int syncTimer;
-        private Vector2 mousePos;
-
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true;
         }
 
         const int baseDimension = 70;
@@ -35,6 +34,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Projectile.tileCollide = false;
             Projectile.penetrate = -1;
             Projectile.scale = 0.5f;
+            Projectile.hide = true;
 
             Projectile.FargoSouls().CanSplit = false;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
@@ -65,8 +65,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             writer.Write(Projectile.width);
             writer.Write(Projectile.height);
             writer.Write(Projectile.scale);
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -74,12 +72,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Projectile.width = reader.ReadInt32();
             Projectile.height = reader.ReadInt32();
             Projectile.scale = reader.ReadSingle();
-
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-                mousePos = buffer;
         }
 
         public override void AI()
@@ -102,17 +94,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Projectile.alpha -= 10;
             if (Projectile.alpha < 0)
                 Projectile.alpha = 0;
-
-            if (Projectile.owner == Main.myPlayer)
-            {
-                if (--syncTimer < 0)
-                {
-                    syncTimer = 20;
-                    Projectile.netUpdate = true;
-                }
-
-                mousePos = Main.MouseWorld;
-            }
 
             if (Projectile.scale < 5f) //grow
                 Projectile.scale *= 1.007f;
@@ -156,14 +137,14 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             }
 
             const float speed = 2f;
-            if (Projectile.Distance(mousePos) <= speed)
+            if (Projectile.Distance(player.FargoSouls().GetLocalMousePosition()) <= speed)
             {
-                Projectile.Center = mousePos;
+                Projectile.Center = player.FargoSouls().GetLocalMousePosition();
                 Projectile.velocity = Vector2.Zero;
             }
             else
             {
-                Projectile.velocity = Projectile.SafeDirectionTo(mousePos);
+                Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition());
                 bool tooFar = Projectile.Center.Distance(Main.player[Projectile.owner].Center) > 1200;
                 Projectile.velocity *= tooFar ? 30f : 5f; // drastically faster if offscreen
             }
@@ -187,11 +168,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
         }
 
         public override void OnKill(int timeLeft)
-        {
-            MakeDust();
-        }
-
-        private void MakeDust()
         {
             for (int index1 = 0; index1 < 25; ++index1)
             {
@@ -218,11 +194,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
 
             for (int a = 0; a < (int)Projectile.scale; a++)
             {
-                for (int index1 = 0; index1 < 3; ++index1)
-                {
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                    Main.dust[index2].position = new Vector2((float)(Projectile.width / 2), 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                }
                 for (int index1 = 0; index1 < 10; ++index1)
                 {
                     int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
@@ -237,21 +208,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
                     Main.dust[index3].noGravity = true;
                 }
 
-                for (int i = 0; i < 10; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, default, 3f);
-                    Main.dust[dust].velocity *= 1.4f;
-                }
-
-                for (int i = 0; i < 10; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 7f;
-                    dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                    Main.dust[dust].velocity *= 3f;
-                }
-
                 for (int index1 = 0; index1 < 10; ++index1)
                 {
                     int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 2f);
@@ -262,14 +218,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
                     Main.dust[index3].velocity *= 12f;
                     Main.dust[index3].noGravity = true;
                     Main.dust[index3].noLight = true;
-                }
-
-                for (int i = 0; i < 10; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, default, Main.rand.NextFloat(2f, 3.5f));
-                    if (Main.rand.NextBool(3))
-                        Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= Main.rand.NextFloat(9f, 12f);
                 }
             }
         }
@@ -287,6 +235,11 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             modifiers.FinalDamage.Base = GetDamage((int)modifiers.FinalDamage.Base);
+        }
+
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            behindNPCs.Add(index);
         }
 
         public override Color? GetAlpha(Color lightColor)

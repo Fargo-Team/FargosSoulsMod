@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
@@ -404,6 +405,10 @@ namespace FargowiltasSouls.Content.Items
                         balanceNumber = 0.67f;
                         return EModeChange.Nerf;
 
+                    case ItemID.LastPrism:
+                        balanceTextKeys = ["Damage"];
+                        balanceNumber = 0.75f;
+                        return EModeChange.Nerf;
 
                     case ItemID.MoonlordTurretStaff:
                         balanceTextKeys = ["Damage"];
@@ -440,7 +445,7 @@ namespace FargowiltasSouls.Content.Items
                     #region Sword and Spear Reworks
                     case ItemID.CobaltNaginata:
                         balanceNumber = -1;
-                        balanceTextKeys = ["SpearRework", "CobaltNaginataRework"];
+                        balanceTextKeys = ["CobaltNaginataRework"];
                         return EModeChange.Buff;
                     case ItemID.CobaltSword:
                         balanceNumber = 1.25f;
@@ -448,7 +453,7 @@ namespace FargowiltasSouls.Content.Items
                         return EModeChange.Buff;
                     case ItemID.MythrilHalberd:
                         balanceNumber = -1;
-                        balanceTextKeys = ["SpearRework", "MythrilHalberdRework"];
+                        balanceTextKeys = ["MythrilHalberdRework"];
                         return EModeChange.Buff;
                     case ItemID.MythrilSword:
                         balanceNumber = 1.25f;
@@ -456,7 +461,7 @@ namespace FargowiltasSouls.Content.Items
                         return EModeChange.Buff;
                     case ItemID.OrichalcumHalberd:
                         balanceNumber = -1;
-                        balanceTextKeys = ["SpearRework", "OrichalcumHalberdRework"];
+                        balanceTextKeys = ["OrichalcumHalberdRework"];
                         return EModeChange.Buff;
                     case ItemID.OrichalcumSword:
                         balanceNumber = 1.25f;
@@ -465,7 +470,7 @@ namespace FargowiltasSouls.Content.Items
                     case ItemID.PalladiumPike:
                         balanceNumber = -1;
                         extra = "0.4";
-                        balanceTextKeys = ["SpearRework", "Scale", "PalladiumPikeRework"];
+                        balanceTextKeys = ["Scale", "PalladiumPikeRework"];
                         return EModeChange.Buff;
                     case ItemID.PalladiumSword:
                         balanceNumber = 1.25f;
@@ -499,26 +504,15 @@ namespace FargowiltasSouls.Content.Items
                         balanceTextKeys = ["Speed", "TitaniumMelee"];
                         return EModeChange.Buff;
 
-                    case ItemID.Spear:
-                    case ItemID.Trident:
-                    case ItemID.Swordfish:
-                    case ItemID.ChlorophytePartisan:
-                        balanceNumber = 1;
-                        balanceTextKeys = ["SpearRework"];
-                        return EModeChange.Buff;
 
                     case ItemID.AdamantiteGlaive:
                         balanceNumber = 1f;
-                        balanceTextKeys = ["SpearRework", "AdamantiteMelee"];
-                        return EModeChange.Buff;
-                    case ItemID.TitaniumTrident:
-                        balanceNumber = 1f;
-                        balanceTextKeys = ["SpearRework", "TitaniumMelee"];
+                        balanceTextKeys = ["AdamantiteMelee"];
                         return EModeChange.Buff;
 
-                    case ItemID.ObsidianSwordfish:
-                        balanceNumber = 1;
-                        balanceTextKeys = ["SpearRework"];
+                    case ItemID.TitaniumTrident:
+                        balanceNumber = 1f;
+                        balanceTextKeys = ["TitaniumMelee"];
                         return EModeChange.Buff;
                     #endregion
 
@@ -777,8 +771,6 @@ namespace FargowiltasSouls.Content.Items
 
                         default:
                             {
-                                if (!SoulConfig.Instance.WeaponReworks && balanceTextKeys[i] == "SpearRework")
-                                    continue;
                                 EModeChange change = balance;
                                 if (balanceNumber != -1 && balanceTextKeys != null && i == 0)
                                 {
@@ -797,9 +789,13 @@ namespace FargowiltasSouls.Content.Items
                     }
                 }
             }
-            if (SwordGlobalItem.BroadswordRework(item))
+            if (SwordRework.BroadswordRework(item))
             {
                 ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
+            }
+            if (SpearRework.Reworked(item.shoot))
+            {
+                ItemBalance(tooltips, EModeChange.Buff, "SpearRework");
             }
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {

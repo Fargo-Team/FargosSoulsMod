@@ -72,12 +72,9 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            float strength = Main.IsItDay() && Projectile.Center.ToTileCoordinates().Y < Main.worldSurface ? 0.33f : 1f;
+            float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+            float strength = lightLevel >= 1f && Projectile.Center.ToTileCoordinates().Y < Main.worldSurface ? 0.33f : 1f;
             for (int j = 0; j < 3; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 3f).ToRotationVector2() * (Main.rand.NextFloat(2, 8) * strength);

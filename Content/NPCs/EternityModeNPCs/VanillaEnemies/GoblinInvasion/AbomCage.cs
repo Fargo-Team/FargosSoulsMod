@@ -16,6 +16,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 {
     public class AbomCage : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Goblins.AbomCage.KEY;
         public override void SetDefaults()
         {

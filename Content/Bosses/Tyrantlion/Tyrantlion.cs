@@ -1,5 +1,9 @@
-﻿using FargowiltasSouls.Assets.Sounds;
- 
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -11,10 +15,6 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -182,7 +182,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             NPC.value = Item.buyPrice(0, 2);
 
-            NPC.hide = true;
+            //NPC.hide = true;
 
         }
         public override Color? GetAlpha(Color drawColor)
@@ -652,8 +652,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
         public override void DrawBehind(int index)
         {
-            if (NPC.hide)
-                Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+            //if (NPC.hide)
+                //Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
         }
         #region Arm Animation
         public void StartArmAnimation(ArmAnimationID id)
@@ -1079,9 +1079,28 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 index = -1;
             base.BossHeadSlot(ref index);
         }
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+
+        public override void Load()
         {
-            drawColor = NPC.IsABestiaryIconDummy ? Color.White : Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
+            DrawAtLayerSystem.OnBeforeTiles_Solid += StartDrawFunc;
+        }
+
+        public static void StartDrawFunc()
+        {
+            foreach (NPC n in Main.ActiveNPCs)
+            {
+                if (!n.IsABestiaryIconDummy && n.ModNPC is Tyrantlion t)
+                {
+                    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                    t.DrawFunc(Main.spriteBatch, Main.screenPosition);
+                    Main.spriteBatch.End();
+                }
+            }
+        }
+
+        public void DrawFunc(SpriteBatch spriteBatch, Vector2 screenPos)
+        {
+            Color drawColor = NPC.IsABestiaryIconDummy ? Color.White : Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
 
 
             if (UpperArmRotations == null || LowerArmRotations == null)
@@ -1090,7 +1109,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 LowerArmRotations = new float[2, 3];
                 Mirror(DefaultIdlePose());
             }
-
+            
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 drawPos = NPC.Center - screenPos;
             float rot = NPC.rotation;
@@ -1136,7 +1155,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
 
             HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
-            spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
+            spriteBatch.Draw(TyrantlionHead.Value, drawPos + new Vector2(1 * NPC.direction, 0), HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
 
 
             // ARMS POST DRAW
@@ -1146,6 +1165,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     continue;
                 DrawUpperArm(spriteBatch, drawPos, basePositions, drawColor, armLengthsUpper, rot, i);
                 DrawLowerArm(spriteBatch, drawPos, basePositions, drawColor, armLengthsLower, rot, i);
+            }
+        }
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (NPC.IsABestiaryIconDummy)
+            {
+                DrawFunc(spriteBatch, screenPos);
             }
             return false;
         }

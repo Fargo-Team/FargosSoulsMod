@@ -5,11 +5,11 @@ CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирп�
 CursedUrn.MapEntry: Скверная урна
 CursedUrnTile.MapEntry: Скверная урна
 BigBounshroomTile.MapEntry: Большой прыгогриб
-PlanksDresserTile.MapEntry: Комод из досок из живой древесины
+PlanksDresserTile.MapEntry: Комод из живых досок
 
 PlanksChestTile: {
-	MapEntry0: Сундук из досок из живой древесины
-	MapEntry1: Сундук из досок из живой древесины
+	MapEntry0: Сундук из живых досок
+	MapEntry1: Сундук из живых досок
 }
 
 MysteriousMonolithTile.MapEntry: Загадочный монолит

@@ -88,7 +88,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     State = 0;
                     AttackTimer = 0;
                 }
-                else Collision.StepUp(ref npc.position, ref npc.velocity, npc.width, npc.height, ref npc.stepSpeed, ref npc.gfxOffY);
+                else if (npc.collideY) 
+                    Collision.StepUp(ref npc.position, ref npc.velocity, npc.width, npc.height, ref npc.stepSpeed, ref npc.gfxOffY);
                 npc.velocity.X = Math.Clamp(npc.velocity.X, -8, 8);
                 npc.velocity.Y = Math.Clamp(npc.velocity.Y, -16, 16);
                 return false;
@@ -117,13 +118,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 Texture2D texture = TextureAssets.Npc[npc.type].Value;
                 Rectangle frame = npc.frame;
                 SpriteEffects flip = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                Main.EntitySpriteDraw(texture, npc.Center - screenPos, frame, drawColor, npc.rotation, new Vector2(frame.Width / 2, frame.Height / 2), npc.scale, flip);
+                Main.EntitySpriteDraw(texture, npc.Center - screenPos, frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, new Vector2(frame.Width / 2, frame.Height / 2), npc.scale, flip);
 
                 // draw snowball second so it's in front
                 Texture2D sTexture = ModContent.Request<Texture2D>("Terraria/Images/Projectile_109", AssetRequestMode.ImmediateLoad).Value;
                 Rectangle sFrame = new(0, 0, sTexture.Width, sTexture.Height);
 
-                Main.EntitySpriteDraw(sTexture, npc.Center - screenPos, sFrame, drawColor, npc.rotation, new Vector2(sFrame.Width / 2, sFrame.Height / 2), 3.5f * npc.scale * ((xSpeed) / 15f), flip);
+                Main.EntitySpriteDraw(sTexture, npc.Center - screenPos, sFrame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, new Vector2(sFrame.Width / 2, sFrame.Height / 2), 3.5f * npc.scale * ((xSpeed) / 15f), flip);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

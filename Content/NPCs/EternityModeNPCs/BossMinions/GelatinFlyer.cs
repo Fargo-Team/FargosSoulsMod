@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 {
     public class GelatinFlyer : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => "Terraria/Images/NPC_660";
 
         public override void SetStaticDefaults()

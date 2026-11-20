@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Content.UI;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
 using Microsoft.Xna.Framework;
 using System;
@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Core;
 
@@ -74,6 +75,10 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         private static List<AccessoryEffect> HookPostUpdateEquips = AddHook<Action<Player>>(p => p.PostUpdateEquips);
         public override void PostUpdateEquips()
         {
+            if (Player.FargoSouls().LivingWoodLure && !Player.accFishingLine)
+                Player.accFishingLine = true;
+            else Player.FargoSouls().LivingWoodLure = false;
+            
             foreach (AccessoryEffect effect in HookPostUpdateEquips)
             {
                 if (Active(effect))
@@ -372,6 +377,25 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                     effect.OnHurt(Player, info);
             }
         }
+
+        private static readonly int[] LureJunk = [ItemID.OldShoe, ItemID.FishingSeaweed, ItemID.TinCan];
+
+        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+        {
+            if (Player.FargoSouls().LivingWoodLure && Main.rand.NextBool(7))
+            {
+                if (Main.rand.NextBool(8))
+                {
+                    itemDrop = ItemID.JojaCola;
+                }
+                else
+                {
+                    itemDrop = Main.rand.NextFromList(LureJunk);
+                }
+                npcSpawn = -1;
+            }
+        }
+
         private delegate bool DelegatePreKill(Player player, double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource);
         private static List<AccessoryEffect> HookPreKill = AddHook<DelegatePreKill>(p => p.PreKill);
         public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)

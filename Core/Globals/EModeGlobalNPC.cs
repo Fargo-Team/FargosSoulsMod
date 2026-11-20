@@ -1,6 +1,11 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -14,9 +19,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -109,7 +111,7 @@ namespace FargowiltasSouls.Core.Globals
 
             if (WorldSavingSystem.MasochistModeReal && npc.lifeMax > 1) // un-stat-bloat-ening
             {
-                npc.lifeMax = (int)(npc.lifeMax * 0.9f);
+                //npc.lifeMax = (int)(npc.lifeMax * 0.9f);
                 npc.damage = (int)(npc.damage * 0.9f);
             }
         }
@@ -137,7 +139,7 @@ namespace FargowiltasSouls.Core.Globals
             if (BeetleTimer > 0 && npc.Hostile())
             {
                 Vector2 pos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
-                float scale = Main.rand.NextFloat(0.4f, 0.8f);
+                float scale = Main.rand.NextFloat(0.15f, 0.3f);
                 if (BeetleOffenseAura)
                 {
                     Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(1.6f, 2.4f));
@@ -159,7 +161,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (BeetleDefenseAura)
                 {
                     Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(1.6f, 2.4f));
-                    Particle p = new SmallSparkle(pos + npc.velocity, vel + npc.velocity, Color.DarkCyan, scale / 2, Main.rand.Next(20, 30));
+                    Particle p = new SmallSparkle(pos + npc.velocity, vel, Color.DarkCyan, scale, Main.rand.Next(20, 30));
                     if (Main.rand.NextBool(5)) p.Spawn();
 
                     //knockback res up
@@ -219,8 +221,8 @@ namespace FargowiltasSouls.Core.Globals
                     Vector2 pos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
                     Vector2 vel = Main.rand.NextVector2CircularEdge(5, 5) * Main.rand.NextFloat(0.8f, 1.2f);
                     float scale = Main.rand.NextFloat(0.4f, 0.8f);
-                    Particle p = new RectangleParticle(pos, vel, Color.DarkCyan, scale / 4, Main.rand.Next(20, 30), Main.rand.NextBool());
-                    p.Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = vel, DrawColor = Color.DarkCyan, Lifetime = Main.rand.Next(20, 30), Scale = new(scale) };
+                    SparkParticleEmitter.SpawnGravitySpark(p, Main.rand.NextBool() ? 0 : 0.33f);
                 }
                 if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item27 with { Pitch = 0.8f, MaxInstances = 1 }, npc.Center);
             }
@@ -348,8 +350,8 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.Raven] = .3f;
                             }
 
-                            if (jungle)
-                                pool[NPCID.DoctorBones] = .05f;
+                            if (jungle && !NPC.AnyNPCs(NPCID.DoctorBones))
+                                pool[NPCID.DoctorBones] = .02f;
                         }
 
                         if (thunderstorm && normalSpawn)
@@ -1022,21 +1024,6 @@ namespace FargowiltasSouls.Core.Globals
             //normal damage calc
             base.ModifyIncomingHit(npc, ref modifiers);
         }
-
-        //make aura enemies display them one day(tm)
-        /*public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Color drawColor)
-        {
-            for (int i = 0; i < auraDebuffs.Count; i++)
-            {
-                Texture2D buffIcon = Main.buffTexture[auraDebuffs[i]];
-                Color buffColor = drawColor * 0.5f;
-                Vector2 drawPos = npc.Top;
-                drawPos.Y -= 32f;
-                float mid = auraDebuffs.Count / 2f - 0.5f;
-                drawPos.X -= 32f * (i - mid);
-                Main.EntitySpriteDraw(buffIcon, drawPos - Main.screenPosition + new Vector2(0f, npc.gfxOffY), buffIcon.Bounds, buffColor, 0, buffIcon.Bounds.Size() / 2, 1f, SpriteEffects.None, 0);
-            }
-        }*/
 
         public static void Horde(NPC npc, int size)
         {

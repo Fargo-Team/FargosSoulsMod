@@ -1,16 +1,13 @@
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class MoonLordNebulaBlaze2 : MoonLordNebulaBlaze
     {
-        public override string Texture => "Terraria/Images/Projectile_634";
-
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -56,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             {
                 if (Projectile.Distance(ritual.Center) > 1600f) //bounce off arena walls
                 {
-                    if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState != MoonLord.ClassState.Magic)
+                    if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState != Content.Bosses.VanillaEternity.MoonLord.ClassState.Magic)
                     {
                         Projectile.Kill();
                         return;

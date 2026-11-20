@@ -1,11 +1,10 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -31,10 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.minion = false;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 120;
-            Projectile.width = 10;
-            Projectile.height = 18;
-            Projectile.height = 28;
-            Projectile.width = 14;
+            Projectile.height = 21;
+            Projectile.width = 21;
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.usesLocalNPCImmunity = true;
@@ -91,9 +88,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 //dust from stinger
                 if (Main.rand.NextBool())
                 {
-                    int num92 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptGibs, 0f, 0f, 0, default, 0.9f);
-                    Main.dust[num92].noGravity = true;
-                    Main.dust[num92].velocity *= 0.5f;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.t_Honey);
+                    d.noGravity = true;
+                    d.velocity /= 2f;
+                    d.velocity -= Projectile.velocity / 3f;
                 }
             }
         }
@@ -123,16 +121,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 15; i++)
+            for (int i = 0; i < 10; i++)
             {
-                Particle p = new RectangleParticle(Projectile.Center, Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), Color.Yellow, Main.rand.NextFloat(0.1f, 0.25f), 50, true);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), DrawColor = Color.Yellow, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.3f, 0.75f) };
+                SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
             }
             SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
+            //todo move to jasper prim system
+            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
+
+            float progress = 1 - Projectile.ai[2] / TrailFadeTime;
+            int num = (int)Math.Round(Projectile.oldPos.Length * progress);
+            Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
+            FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f, Shader.Shader, 25);
+
+
             SpriteEffects spriteEffects = SpriteEffects.None;
             Color color25 = Lighting.GetColor((int)(Projectile.position.X + Projectile.width * 0.5) / 16, (int)((Projectile.position.Y + Projectile.height * 0.5) / 16.0));
             Texture2D texture2D3 = TextureAssets.Projectile[Projectile.type].Value;
@@ -172,16 +180,5 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
 
         private static WrapperShaderData<ShaderEffect.Trails.StingerTrail.Parameters> Shader;
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {   
-            //todo move to jasper prim system
-            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
-
-            float progress = 1 - Projectile.ai[2] / TrailFadeTime;
-            int num = (int)Math.Round(Projectile.oldPos.Length * progress);
-            Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-            //PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-        }
     }
 }

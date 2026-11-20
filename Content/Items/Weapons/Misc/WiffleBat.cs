@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 SoundEngine.PlaySound(SoundID.Item1, player.Center);
                 Vector2 vel = -Vector2.UnitY * 10;

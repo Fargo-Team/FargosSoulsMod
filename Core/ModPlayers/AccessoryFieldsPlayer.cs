@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Collections.Generic;
 using Terraria;
@@ -16,8 +16,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool EridanusSet;
         public bool EridanusEmpower;
         public int EridanusTimer;
-        public bool GaiaSet;
-        public bool GaiaOffense;
         #endregion
 
         #region minions
@@ -88,9 +86,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool TitaniumCD;
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;
-
-        public int NinjaDecrementCD;
-        public static int NinjaDecrementMaxCD = 20;
 
         public Item PlatinumEffect;
         public bool PlatinumVisual;
@@ -210,7 +205,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region eternity items
 
         // supreme deathbringer fairy
-        public Item SlimyShieldItem;
         public bool OnGround;
         public bool Falling;
         public bool BerserkedFromAgitation = false;
@@ -256,9 +250,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BetsyDashing;
         public bool MutantAntibodies;
         public Item ChaliceofTheMoonItem;
-        public bool TrueEyes;
+        public bool TrueEye;
         public bool HeartofTheMaster;
         public bool MiniSaucer;
+
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;
 
@@ -344,6 +339,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BoneFracture;
         public bool Defenseless;
         public int DefenselessLostDefense;
+        public int DefenselessPreviousDefense;
         public int DefenseRecoveryTimer;
         public bool Rotting;                //inflicts DOT and almost every stat reduced
         public bool SqueakyToy;             //all attacks do one damage and make squeaky noises
@@ -397,18 +393,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int NoUsingItems;
 
-        public bool HasDash;
-        private DashType fargoDash;
-        public DashType FargoDash
-        {
-            get => fargoDash;
-            set
-            {
-                fargoDash = value;
-                if (value != DashType.None)
-                    HasDash = true;
-            }
-        }
+        public bool HasDash => FargoDash != DashType.None || Player.dashType > 0;
+        public DashType FargoDash { get; set; }
 
         public bool XolrDashActive;
 
@@ -417,6 +403,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int WeaponUseTimer;
 
         public int WoodlandCharmMode;
+
+        public bool LivingWoodLure;
+
+        public bool LivingWoodBobber;
         #endregion
 
     }

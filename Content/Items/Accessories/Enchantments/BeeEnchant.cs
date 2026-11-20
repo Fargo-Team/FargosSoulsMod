@@ -17,7 +17,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             base.SetStaticDefaults();
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = ArmorIDs.Wing.Sets.Stats[ArmorIDs.Wing.CreativeWings];
         }
-
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
+        {
+            if (equippedItem.wingSlot > -1 && incomingItem.wingSlot > -1)
+                return false;
+            return base.CanAccessoryBeEquippedWith(equippedItem, incomingItem, player);
+        }
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             Rectangle rect = new(0, 62 * drawInfo.drawPlayer.wingFrame, 86, 62);

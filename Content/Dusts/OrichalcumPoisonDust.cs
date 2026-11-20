@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Dusts
 {
-    internal class OrichalcumPoisonDust : ModDust
+    public class OrichalcumPoisonDust : ModDust
     {
         public override string Texture => null;
         public override void OnSpawn(Dust dust)

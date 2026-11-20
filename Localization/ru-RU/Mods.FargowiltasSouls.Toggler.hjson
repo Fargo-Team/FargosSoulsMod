@@ -3,7 +3,6 @@ Enable: Вкл.
 DisableAllAttackEffects: Отключить доп. атаки: {0}
 DisableAllMinionEffects: Отключить миньонов: {0}
 DisableAllExtraJumpEffects: Отключить прыжки с крыльями: {0}
-MinionsDeactivatedEffect: Превратить миньонов в урон: {0}
 OpenTabs: Открыть все вкладки
 CloseTabs: Закрыть все вкладки
 DisabledByToggle: Выключено переключателем «{0}»
@@ -81,8 +80,8 @@ MonkDashEffect: Рывок монаха
 ShinobiDashEffect: Улучшенный рывок синоби
 ShinobiThroughWalls: Рывок через стены
 SpookyEffect: Коса смертельной охоты
-NinjaEffect: Скорость и криты
-CrystalAssassinDash: Рывок
+NinjaEffect: Сюрикены
+CrystalAssassinDash: Кристальный рывок
 CrystalDiagonalDash: Диагональный рывок
 ShadowForceTendrilEffect: Теневые усики
 ShadowForceDashEffect: Теневой рывок
@@ -126,7 +125,7 @@ DeerclawpsEffect: След из шипов при рывке
 TimsConcoctionEffect: Смесь Тима
 NymphPerfumeEffect: Атаки создают сердца
 SqueakEffect: Игрушка-пищалка при уроне
-// LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericCluster.DisplayName}"
+// LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericLantern.DisplayName}"
 PungentMinion: Прислужник-кусок плоти
 WretchedPouchEffect: Теневое пламя несчастья
 DreadShellEffect: Парирование панциря ужаса
@@ -153,7 +152,7 @@ PrecisionSealHurtbox: Уменьшенный хёртбокс
 PumpkingsCapeEffect: Парирование плаща
 UfoMinionEffect: Прислужник-тарелка
 ChalicePotionEffect: Бесплатные зелья
-MasoTrueEyeMinion: Истинные глаза-миньоны
+MasoTrueEyeMinion: Вечный глаз
 MutantArmorHeader: Вечная броня
 MasoAbom: Прислужник-Отвратт
 MasoRing: Фантазматическое кольцо

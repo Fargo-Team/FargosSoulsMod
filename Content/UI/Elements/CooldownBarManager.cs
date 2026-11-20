@@ -8,6 +8,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
 using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI.Elements
@@ -25,7 +27,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         {
             FargoUIManager.Open<CooldownBarManager>();
         }
-        public static void Activate(string nameKey, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull = false, int fadeDelay = 0, Func<bool> activeFunction = null, int animationFrames = 1)
+        public static void Activate(string nameKey, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, Vector2 itemOffset = default, bool displayAtFull = false, int fadeDelay = 0, Func<bool> activeFunction = null, int animationFrames = 1)
         {
             if (!ClientConfig.Instance.CooldownBars)
                 return;
@@ -43,18 +45,19 @@ namespace FargowiltasSouls.Content.UI.Elements
             float y = ClientConfig.Instance.CooldownBarsY;
             int i = Instance.Children.Count();
 
+            Texture2D cooldownBar = ModContent.Request<Texture2D>(FargoTexture.UI.CooldownBar.KEY, AssetRequestMode.ImmediateLoad).Value;
+            Texture2D cooldownFill = ModContent.Request<Texture2D>(FargoTexture.UI.CooldownBarFill.KEY, AssetRequestMode.ImmediateLoad).Value;
+            Texture2D ticks = ModContent.Request<Texture2D>(FargoTexture.UI.CooldownBarTicks.KEY, AssetRequestMode.ImmediateLoad).Value;
+
             // If there's a free unused bar, transform it into the new bar
             if (Instance.Children.FirstOrDefault(b => b is UICooldownBar cdBar && !cdBar.Active) is UICooldownBar freeBar)
             {   
-                freeBar.BarTexture ??= FargoTexture.UI.CooldownBar.Asset.Value;
-                freeBar.FillTexture ??= FargoTexture.UI.CooldownBarFill.Asset.Value;
-                freeBar.TicksTexture ??= FargoTexture.UI.CooldownBarTicks.Asset.Value;
-
                 freeBar.Opacity = 0f;
                 freeBar.Active = true;
 
                 freeBar.NameKey = nameKey;
                 freeBar.ItemTexture = itemTexture;
+                freeBar.ItemOffset = itemOffset;
                 freeBar.FillColor = fillColor;
                 freeBar.FillRatio = fillRatio;
                 freeBar.DisplayAtFull = displayAtFull;
@@ -64,7 +67,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
             else
             {
-                UICooldownBar newBar = new(nameKey, FargoTexture.UI.CooldownBar.Asset.Value, FargoTexture.UI.CooldownBarFill.Asset.Value, FargoTexture.UI.CooldownBarTicks.Asset.Value, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
+                UICooldownBar newBar = new(nameKey, cooldownBar, cooldownFill, ticks, itemTexture, fillColor, fillRatio, itemOffset, displayAtFull, fadeDelay, activeFunction, animationFrames);
                 int nY = i;
                 newBar.Left.Set(x, 0);
                 newBar.Top.Set(y + nY * (SpaceBetweenBars + BarHeight), 0);

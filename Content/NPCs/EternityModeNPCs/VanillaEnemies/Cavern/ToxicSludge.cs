@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void AI(NPC npc)
         {
             base.AI(npc);
-            //EModeGlobalNPC.Aura(npc, 200, BuffID.Poisoned, false, 188);
 
             if (Exploding)
             {
@@ -35,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     if (Timer % 5 > 2.5f) npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.25f, 0.2f);
                     else npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.75f, 0.2f); ;
 
-                    if (Timer >= 30)
+                    if (Timer >= 60)
                     {
                         npc.life = 0;
                         npc.checkDead();
@@ -110,7 +109,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 Texture2D texture = TextureAssets.Npc[NPCID.ToxicSludge].Value;
                 SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 Color color = Color.Lerp(drawColor, Color.Red, (float)Timer / 60f);
-                spriteBatch.Draw(texture, npc.Center - Main.screenPosition, npc.frame, color * npc.Opacity, npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0f);
+                spriteBatch.Draw(texture, npc.Center - Main.screenPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0f);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

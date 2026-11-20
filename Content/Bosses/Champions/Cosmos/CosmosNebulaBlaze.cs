@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosNebulaBlaze : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_634";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -23,15 +23,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.aiStyle = -1;
             Projectile.timeLeft = 120 * 3;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
 
             Projectile.extraUpdates = 2;
-            Projectile.scale = 1.5f;
             CooldownSlot = ImmunityCooldownID.Bosses;
 
             if (WorldSavingSystem.MasochistModeReal)
@@ -53,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             float num1 = 5f;
             //float num2 = 250f;
             //float num3 = 6f;
-            Vector2 vector2_1 = new(8f, 10f);
+            Vector2 vector2_1 = new(10f, 12.5f);
             float num4 = 1.2f;
             Vector3 rgb = new(0.7f, 0.1f, 0.5f);
             int num5 = 4 * Projectile.MaxUpdates;
@@ -63,7 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 Projectile.ai[1] = 1f;
                 Projectile.localAI[0] = -Main.rand.Next(48);
-                SoundEngine.PlaySound(SoundID.Item34, Projectile.position);
+                SoundEngine.PlaySound(SoundID.Item34 with { Volume = 0.5f, Pitch = 1f, MaxInstances = 10}, Projectile.position);
             }
             if (Projectile.ai[1] >= 1.0 && Projectile.ai[1] < (double)num1)
             {
@@ -88,18 +87,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             ++Projectile.localAI[0];
             if (Projectile.localAI[0] == 48.0)
                 Projectile.localAI[0] = 0.0f;
-            else if (Projectile.alpha == 0)
+            else if (Projectile.alpha == 0 && Projectile.timeLeft % 2 == 0)
             {
-                if (Main.rand.NextBool(3))
+                for (int index1 = 0; index1 < 2; ++index1)
                 {
-                    Vector2 vector2_2 = Vector2.UnitX * -30f;
-                    Vector2 vector2_3 = -Vector2.UnitY.RotatedBy(Projectile.localAI[0] * 0.130899697542191 + 3.14159274101257, new Vector2()) * vector2_1 - Projectile.rotation.ToRotationVector2() * 10f;
+                    Vector2 vector2_3 = -Vector2.UnitY.RotatedBy(Projectile.localAI[0] * 0.130899697542191 + index1 * 3.14159274101257, new Vector2()) * vector2_1 - Projectile.rotation.ToRotationVector2() * 10f;
                     int index2 = Dust.NewDust(Projectile.Center, 0, 0, Type2, 0.0f, 0.0f, 160, new Color(), 1f);
                     Main.dust[index2].scale = num4;
                     Main.dust[index2].noGravity = true;
                     Main.dust[index2].position = Projectile.Center + vector2_3 + Projectile.velocity * 2f;
                     Main.dust[index2].velocity = Vector2.Normalize(Projectile.Center + Projectile.velocity * 2f * 8f - Main.dust[index2].position) * 2f + Projectile.velocity * 2f;
-                    Main.dust[index2].velocity *= Projectile.MaxUpdates / 3;
                 }
             }
             if (Main.rand.NextBool(12))
@@ -115,9 +112,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             }
         }
 
-        public override void OnKill(int timeLeft) //vanilla explosion code echhhhhhhhhhh
+        public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
+
         }
 
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
@@ -161,7 +158,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                //Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);

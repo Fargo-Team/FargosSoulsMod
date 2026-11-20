@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSquirrelHead : TrojanSquirrelLimb
     {
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelHead.KEY;
         public bool ReverseHeadAnimation = false;
 
         public int HeadAnimationType;
@@ -111,6 +112,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (doAttack)
                         {
                             Vector2 pos = ShootCenter;
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon, pos);
 
                             const float gravity = 0.2f;
                             float time = 100f;
@@ -125,7 +127,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                 {
-                                    SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon, pos);
                                     Vector2 rand = Main.rand.NextVector2Square(-0.45f, 0.75f);
                                     rand.X += NPC.direction * (i - 2) * 0.7f;
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance + rand,
@@ -182,9 +183,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             SoundEngine.PlaySound(SoundID.Item61, ShootCenter);
 
 
-                            for (int i = 0; i < 50; i++)
+                            for (int i = 0; i < 30; i++)
                             {
-                                Vector2 pos = body.Center + NPC.direction * Vector2.UnitX * dist * i;
+                                Vector2 pos = body.Center + NPC.direction * Vector2.UnitX * dist * i * 1.66f;
                                 if (Math.Abs(pos.X - safe1) < safeSize || Math.Abs(pos.X - safe2) < safeSize)
                                     continue;
                                 ShootSquirrelAt(pos);

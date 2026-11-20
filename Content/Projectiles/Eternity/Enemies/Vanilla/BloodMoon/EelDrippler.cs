@@ -1,10 +1,10 @@
-﻿using FargowiltasSouls.Assets.Particles;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -71,8 +71,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             for (int j = 0; j < 4; j++)
             {
                 Color color = Color.Lerp(Color.Yellow, Color.DarkRed, 0.9f);
-                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), 2 * Vector2.UnitX.RotatedByRandom(Math.PI), color, Main.rand.Next(30, 40), Main.rand.NextFloat(0.4f, 0.6f), 0.05f, Main.rand.NextFloat(MathF.Tau), false);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = 2 * Vector2.UnitX.RotatedByRandom(Math.PI), DrawColor = color, Lifetime = Main.rand.Next(30, 40), Scale = new(Main.rand.NextFloat(0.4f, 0.6f)) };
+                SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.1f, rotationOffset: Main.rand.NextFloat(MathF.Tau));
             }
             for (int i = 0; i < 25; i++)
             {

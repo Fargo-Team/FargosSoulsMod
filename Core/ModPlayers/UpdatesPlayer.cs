@@ -1,8 +1,12 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -12,9 +16,9 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -24,8 +28,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -35,6 +37,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
+using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -178,7 +181,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             ConcentratedRainbowMatterTryAutoHeal();
 
             //vanilla slanted eyes visual when under a debuff, theres a better way to do this but this works
-            if (Rotting || IvyVenom || GodEater)
+            if (Rotting || IvyVenom || Smite || GodEater)
             {
                 if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
                     Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
@@ -351,9 +354,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), FargoSoulsUtil.SecondsToFrames(30));
             }
 
-            if (!GaiaSet)
-                GaiaOffense = false;
-
             if (!EridanusSet)
                 EridanusEmpower = false;
 
@@ -407,9 +407,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #region dashes
 
-            if (Player.dashType != 0)
-                HasDash = true;
-
             if (PrecisionSealNoDashNoJump)
             {
                 Player.dashType = 0;
@@ -417,7 +414,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 JungleJumping = false;
                 DashCD = 2;
                 IsDashingTimer = 0;
-                HasDash = false;
+                FargoDash = DashManager.DashType.None;
+                Player.dashType = 0;
                 Player.dashDelay = 10;
 
                 if (fastFallCD < 2)
@@ -435,7 +433,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.HasEffect<DeerclawpsEffect>() && IsInADashState)
                 DeerclawpsEffect.DeerclawpsAttack(Player, Player.Bottom);
             if (Player.HasEffect<JungleSporesEffect>() && IsInADashState)
-                JungleSporesEffect.JungleAttack(Player, Player.Bottom);
+                JungleSporesEffect.JungleAttack(Player);
 
             #endregion dashes
 
@@ -581,9 +579,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SentrySlotsNonstack > 0)
                 Player.maxTurrets += SentrySlotsNonstack;
 
-            if (HeartofTheMaster) // remove regular minion toggle once galactic toggle is available
-                Toggler_MinionsDisabled = false;
-
             if (GalacticMinionsDeactivated)
             {
                 int accessoryminioncount = DeactivatedMinionEffectCount;
@@ -644,12 +639,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (TinCrit > 0 && !Player.HasEffect<TinEffect>())
                 TinCrit = 0;
 
-            if (!Player.HasEffect<NinjaEffect>())
-                Player.SetCooldown<NinjaEffect>(0);
-
-            if (NinjaDecrementCD > 0)
-                NinjaDecrementCD--;
-
             if (!Player.HasEffect<ShadewoodEffect>())
                 Player.SetCooldown<ShadewoodEffect>(0);
 
@@ -677,7 +666,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (HallowRepelTime > 0 && !Player.HasEffect<HallowEffect>())
                 HallowRepelTime = 0;
 
-            if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
+            if (Player.channel && Player.HeldItem != null && Player.HeldItem.IsWeaponWithDamageClass(false) && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
                 WeaponUseTimer = 2;
             if (--WeaponUseTimer < 0)
                 WeaponUseTimer = 0;
@@ -816,6 +805,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (DefenselessLostDefense > 0)
             {
+                DefenselessPreviousDefense = Player.statDefense;
                 if (DefenselessLostDefense > Player.statDefense)
                     DefenselessLostDefense = Player.statDefense;
 

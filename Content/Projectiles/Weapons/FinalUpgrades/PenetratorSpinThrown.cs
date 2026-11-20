@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         {
             Player player = Main.player[Projectile.owner];
 
-            if (Projectile.owner == Main.myPlayer && player.controlUseTile && player.altFunctionUse == 2
+            if (Projectile.owner == Main.myPlayer && player.controlUseTile && player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed
                 && !(player.controlUp && player.controlDown)
                 && player.HeldItem.type == ModContent.ItemType<Items.Weapons.FinalUpgrades.Penetrator>()
                 && player.ownedProjectileCounts[Projectile.type] == 1)

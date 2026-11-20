@@ -1,12 +1,11 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -31,8 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 240;
-            Projectile.width = 22;
-            Projectile.height = 38;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.extraUpdates = 2;
 
             Projectile.penetrate = 1;
@@ -96,9 +95,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 //dust from stinger
                 if (Main.rand.NextBool())
                 {
-                    int num92 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptGibs);
-                    Main.dust[num92].noGravity = true;
-                    Main.dust[num92].velocity *= 0.5f;
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.t_Honey);
+                    d.noGravity = true;
+                    d.velocity -= Projectile.velocity / 3f;
                 }
             }
         }
@@ -163,16 +162,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             for (int i = 0; i < 10; i++)
             {
-                Particle p = new RectangleParticle(Projectile.Center, Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), Color.Yellow, Main.rand.NextFloat(0.1f, 0.25f), 50, true);
-                p.Spawn();
+                ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, Velocity = Projectile.velocity * 0.7f + Main.rand.NextVector2Circular(15, 45), DrawColor = Color.Yellow, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.3f, 0.75f) };
+                SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
             }
             if (!Main.dedServ)
-                Gore.NewGore(Projectile.GetSource_Death(), Projectile.Bottom, Projectile.velocity, ModContent.Find<ModGore>(Mod.Name, "BigStingerGore").Type, Projectile.scale);
+                Gore.NewGore(Projectile.GetSource_Death(), Projectile.Center, Projectile.velocity, ModContent.Find<ModGore>(Mod.Name, "BigStingerGore").Type, Projectile.scale);
             SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
+            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
+
+            if (Projectile.ai[0] != 1)
+            {
+                float progress = 1 - Projectile.ai[2] / 20f;
+                int num = (int)Math.Round(Projectile.oldPos.Length * progress);
+                Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
+                FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f + (Projectile.velocity * (Projectile.numUpdates + Projectile.extraUpdates)), Shader.Shader, 25);
+            }
+
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Color color25 = Lighting.GetColor((int)(Projectile.position.X + Projectile.width * 0.5) / 16, (int)((Projectile.position.Y + Projectile.height * 0.5) / 16.0));
             Texture2D texture2D3 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -191,18 +201,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Main.EntitySpriteDraw(texture2D3, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color29, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
             return false;
         }
+        public float WidthFunction(float completionRatio)
+        {
+            float baseWidth = Projectile.width * 0.8f;
+            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+        }
+
+        public Color ColorFunction(float completionRatio)
+        {
+            return Color.Lerp(Color.DarkOrange, Color.Orange, completionRatio);
+        }
 
         private static WrapperShaderData<ShaderEffect.Trails.StingerTrail.Parameters> Shader;
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            //todo move to jasper prim system
-            Shader ??= ShaderEffect.Trails.StingerTrail.CreateAutoloadPass();
-            Main.spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.ColorNoiseMap.Asset.Value;
-
-            float progress = 1 - Projectile.ai[2] / 20f;
-            int num = (int)Math.Round(Projectile.oldPos.Length * progress);
-            Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-            //PrimitiveRenderer.RenderTrail(trail, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-        }
     }
 }

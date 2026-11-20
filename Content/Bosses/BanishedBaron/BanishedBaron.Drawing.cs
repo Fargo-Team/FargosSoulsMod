@@ -371,7 +371,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 float opacity = AI3;
                 float dir = NPC.rotation;
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                Main.EntitySpriteDraw(line.Value, bodyPos + NPC.rotation.ToRotationVector2() * NPC.width * 0.45f, null, Color.Pink * opacity, dir, new Vector2(0, line.Height() * 0.5f), new Vector2(0.08f, NPC.scale * 6), SpriteEffects.None);
+                Main.EntitySpriteDraw(line.Value, bodyPos + NPC.rotation.ToRotationVector2() * NPC.width * 0.45f, null, Color.Pink * opacity, dir, new Vector2(0, line.Height() * 0.5f), new Vector2(0.25f, NPC.scale * 6), SpriteEffects.None);
             }
             return false;
         }

@@ -1,12 +1,11 @@
-﻿ 
+﻿using System;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -16,9 +15,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class SpiritTornado : ModProjectile
     {
-        private Vector2 mousePos;
-        private int syncTimer;
         public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.ForbiddenTornado.KEY;
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            SoulsProjectileSets.PierceResistImmune[Type] = true;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -36,25 +38,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             Projectile.DamageType = DamageClass.Magic;
         }
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
-        }
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-            {
-                mousePos = buffer;
-            }
-        }
-        int Timer = 0;
         public override void AI()
         {
-            Timer++;
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
@@ -76,11 +61,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.ai[2]--;
             if (Projectile.ai[2] < 0)
             {
-                Projectile.localNPCHitCooldown = 10;
+                Projectile.localNPCHitCooldown = 15;
                 Projectile.ai[2]--;
                 UnleashedMovement(player);
                 if (Projectile.ai[2] < -60 * 5)
-                    Projectile.Kill();
+                {
+                    Projectile.Opacity -= 0.03f;
+                    if (Projectile.Opacity <= 0f)
+                        Projectile.Kill();
+                }
             }
             else
             {
@@ -92,13 +81,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
                 Projectile.localNPCHitCooldown = 30;
                 // MOVEMENT CODE, HOME ON MOUSE
-                SyncMouse(player);
                 Movement(player);
             }
 
             if (Projectile.ai[0] >= num1123)
             {
-                Projectile.Kill();
+                Projectile.Opacity -= 0.03f;
+                if (Projectile.Opacity <= 0f)
+                    Projectile.Kill();
             }
             if (Projectile.localAI[0] >= 30f)
             {
@@ -121,6 +111,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Vector2 vector145 = Vector2.Lerp(value72, value73, 0.5f);
             Vector2 value74 = new(0f, value73.Y - value72.Y);
             value74.X = value74.Y * 0.2f;
+            Projectile.Resize((int)(value74.X * 0.65f), (int)value74.Y);
+
             if (Projectile.owner == Main.myPlayer)
             {
                 bool flag75 = false;
@@ -144,46 +136,36 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
             if (Projectile.ai[0] < num1123 - 120f)
             {
-                for (int num1131 = 0; num1131 < 1; num1131++)
-                {
-                    float value75 = -0.5f;
-                    float value76 = 0.9f;
-                    float amount3 = Main.rand.NextFloat();
-                    Vector2 value77 = new(MathHelper.Lerp(0.1f, 1f, Main.rand.NextFloat()), MathHelper.Lerp(value75, value76, amount3));
-                    value77.X *= MathHelper.Lerp(2.2f, 0.6f, amount3);
-                    value77.X *= -1f;
-                    Vector2 value78 = new(6f, 10f);
-                    Vector2 position3 = vector145 + value74 * value77 * 0.5f + value78;
-                    Dust dust34 = Main.dust[Dust.NewDust(position3, 0, 0, DustID.Sandnado, 0f, 0f, 0, default, 1f)];
-                    dust34.position = position3;
-                    dust34.customData = vector145 + value78;
-                    dust34.fadeIn = 1f;
-                    dust34.scale = 0.3f;
-                    if (value77.X > -1.2f)
-                    {
-                        dust34.velocity.X = 1f + Main.rand.NextFloat();
-                    }
-                    dust34.velocity.Y = Main.rand.NextFloat() * -0.5f - 1f;
-                }
-                return;
-            }
-        }
-        public void SyncMouse(Player player)
-        {
-            if (player.whoAmI == Main.myPlayer)
-            {
-                mousePos = Main.MouseWorld;
+                float value75 = -0.5f;
+                float value76 = 0.9f;
+                float amount3 = Main.rand.NextFloat();
+                Vector2 value77 = new(MathHelper.Lerp(0.1f, 1f, Main.rand.NextFloat()), MathHelper.Lerp(value75, value76, amount3));
+                value77.X *= MathHelper.Lerp(2.2f, 0.6f, amount3);
+                value77.X *= -1f;
+                Vector2 value78 = new(6f, 10f);
+                Vector2 position3 = vector145 + value74 * value77 * 0.5f + value78;
+                Dust dust34 = Main.dust[Dust.NewDust(position3, 0, 0, DustID.Sandnado, 0f, 0f, 0, default, 1f)];
+                dust34.position = position3;
+                dust34.customData = vector145 + value78;
+                dust34.fadeIn = 1f;
+                dust34.scale = 0.3f;
+                if (value77.X > -1.2f)
+                    dust34.velocity.X = 1f + Main.rand.NextFloat();
+                dust34.velocity.Y = Main.rand.NextFloat() * -0.5f - 1f;
 
-                if (++syncTimer > 20)
-                {
-                    syncTimer = 0;
-                    Projectile.netUpdate = true;
-                }
+                //its really funny that this works here
+                int desiredVanillaDustTexture = DustID.FoodPiece;
+                int frameX = desiredVanillaDustTexture * 10 % 1000;
+                int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                dust34.frame = new Rectangle(frameX, frameY, 8, 8);
             }
         }
+
+        public override bool? CanDamage() => Projectile.Opacity >= 1f ? base.CanDamage() : false;
+
         public void Movement(Player player)
         {
-            Vector2 idlePosition = mousePos;
+            Vector2 idlePosition = player.FargoSouls().GetLocalMousePosition();
             Vector2 toIdlePosition = idlePosition - Projectile.Center;
             float distance = toIdlePosition.Length();
             float speed = 4f;
@@ -227,7 +209,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.ai[2] = -1;
             Projectile.ai[1] = -1;
             Projectile.netUpdate = true;
-            Main.player[Projectile.owner].SetCooldown<ForbiddenEffect>(60 * 10);
+            Main.player[Projectile.owner].SetCooldown<ForbiddenEffect>(60 * 16);
         }
         public void UnleashedMovement(Player player)
         {
@@ -287,7 +269,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 float scale = MathHelper.Lerp(Projectile.scale * 0.8f, Projectile.scale * 2.5f, i / density);
                 Main.EntitySpriteDraw(texture, offset - Main.screenPosition,
                     new Rectangle(0, 0, texture.Width, texture.Height),
-                    Projectile.GetAlpha(color),
+                    Projectile.GetAlpha(color) * Projectile.Opacity,
                     i / 6f - Main.GlobalTimeWrappedHourly * 5f + Projectile.rotation,
                     texture.Size() / 2,
                     scale,

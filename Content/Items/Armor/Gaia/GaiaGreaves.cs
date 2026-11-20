@@ -1,4 +1,4 @@
-﻿ 
+﻿using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -17,8 +17,18 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         public Asset<Texture2D> glowTexture;
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
+            Player player = drawInfo.drawPlayer;
+            player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
             drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
+
+            Texture2D offenseGlow = FargoTexture.Content.Items.Armor.Gaia.GaiaGreaves_Legs_Offense.Asset.Value;
+
+            bool inOffense = gp.GaiaFrameX == 1;
+            float t = inOffense ? 1 - (float)(gp.GaiaFrameY / 14f) : 0 + (float)(gp.GaiaFrameY / 14f);
+            float interpolant = inOffense ? Easing.InBack(t) : Easing.InOutElastic(t);
+
+            drawInfo.DrawDataCache.Add(drawData with { texture = offenseGlow, color = Color.White * interpolant });
             return false;
         }
 
@@ -26,6 +36,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             if (!Main.dedServ)
                 glowTexture = FargoTexture.Content.Items.Armor.Gaia.GaiaGreaves_LegsGlow.Asset;
+
+            ArmorIDs.Legs.Sets.HidesBottomSkin[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs)] = true;
         }
 
         public override void SetDefaults()

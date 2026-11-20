@@ -57,11 +57,19 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool? CanDamage()
         {
-            return Projectile.alpha == 0;
+            return Projectile.ai[2] != 1 && Projectile.alpha == 0;
         }
+
+        private bool explode = true;
 
         public override void AI()
         {
+            if (Projectile.ai[2] == 1)
+            {
+                RitualPillarAI();
+                return;
+            }
+
             Projectile.scale = MathHelper.SmoothStep(1f, 0f, Projectile.alpha / 255f);
 
             if (Projectile.alpha > 0)
@@ -87,6 +95,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     }
                     else
                     {
+                        explode = false;
                         Projectile.Kill();
                     }
                 }
@@ -123,6 +132,54 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.frame = (int)Projectile.ai[0];
         }
 
+        private void RitualPillarAI()
+        {
+            int ritualIndex = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, Projectile.ai[1], ModContent.ProjectileType<MutantRitual>());
+            if (ritualIndex == -1)
+            {
+                explode = false;
+                Projectile.Kill();
+                return;
+            }
+
+            Vector2 destination = Main.projectile[ritualIndex].Center;
+            Projectile.scale = MathHelper.SmoothStep(1f, 0f, Projectile.alpha / 255f);
+            Projectile.frame = (int)Projectile.ai[0];
+
+            if (Projectile.alpha > 0)
+            {
+                Projectile.velocity.Y += 5f / 120f;
+                Projectile.rotation += Projectile.velocity.Length() / 20f * 2f;
+                Projectile.alpha -= 2;
+                if (Projectile.alpha <= 0)
+                {
+                    Projectile.alpha = 0;
+                    SoundEngine.PlaySound(FargosSoundRegistry.ThrowShort with { Pitch = -0.5f }, Projectile.Center);
+                    Projectile.velocity = destination - Projectile.Center;
+                    float distance = Projectile.velocity.Length();
+                    Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY);
+                    const float speed = 32f;
+                    Projectile.velocity *= speed;
+                    Projectile.timeLeft = (int)(distance / speed);
+                    // since timeleft is discrete, need to bump proj pos a little to make sure it's exactly aligned
+                    // otherwise it will be slightly off from the center when it dies
+                    Projectile.Center = destination + destination.DirectionTo(Projectile.Center) * Projectile.velocity.Length() * Projectile.timeLeft;
+                    Projectile.netUpdate = true;
+                    return;
+                }
+
+                if (Projectile.alpha < 100)
+                {
+                    Projectile.rotation = Projectile.rotation.AngleLerp(
+                        (destination - Projectile.Center).ToRotation(), (255 - Projectile.alpha) / 255f * 0.08f);
+                }
+            }
+            else
+            {
+                Projectile.rotation = Projectile.velocity.ToRotation();
+            }
+        }
+
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (target.mount.Active)
@@ -141,7 +198,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
-            if (FargoSoulsUtil.HostCheck)
+            if (FargoSoulsUtil.HostCheck && explode)
             {
                 int fragmentDuration = 240;
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
@@ -150,15 +207,41 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     fragmentDuration = (int)Main.npc[EModeGlobalNPC.mutantBoss].localAI[0];
                 }
 
-                const int max = 24;
-                const float rotationInterval = 2f * (float)Math.PI / max;
-                float speed = WorldSavingSystem.MasochistModeReal ? 5.5f : 5f;
-                for (int j = 0; j < 4; j++)
+                int max = 24;
+                if (Projectile.ai[2] == 1)
                 {
-                    Vector2 vel = new Vector2(0f, speed * (j + 0.5f)).RotatedBy(Projectile.rotation);
+                    max = 18;
+                    if (WorldSavingSystem.MasochistModeReal)
+                    {
+                        max = 20;
+                        if (Main.getGoodWorld)
+                            max = 22; // 22
+                    }
+                }
+                float rotationInterval = 2f * (float)Math.PI / max;
+                float speed = WorldSavingSystem.MasochistModeReal && Projectile.ai[2] == 0 ? 5.5f : 5f;
+                for (int j = 0; j < 3; j++)
+                {
+                    float baseRotation = Projectile.rotation;
+                    if (Projectile.ai[2] == 1)
+                    {
+                        baseRotation = 0;
+                        if (!(j == 0 || j == 2)) // ritual pillar only spawn two rings
+                            continue;
+                    }                    
                     for (int i = 0; i < max; i++)
                     {
-                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel.RotatedBy(rotationInterval * i),
+                        float ring = j + 0.5f;
+                        float spin = i;
+                        if (Projectile.ai[2] == 1) // ritual pillars offset spread
+                        {
+                            ring += 4f * Projectile.ai[0];
+                            if (j == 0) // offset for variation
+                                spin += 0.5f;
+                            ring *= 0.9f / 4f; // modifier i found to make it spread around arena right
+                        }
+                        Vector2 vel = new Vector2(0f, speed * ring).RotatedBy(baseRotation);
+                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel.RotatedBy(rotationInterval * spin),
                             ModContent.ProjectileType<MutantFragment>(), Projectile.damage / 2, 0f, Main.myPlayer, Projectile.ai[0]);
                         if (p != Main.maxProjectiles)
                             Main.projectile[p].timeLeft = fragmentDuration;
@@ -169,7 +252,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(255, 255, 255, 255 - Projectile.alpha);
+            // Keep alpha available for attack timing; apply the ritual pillar's half opacity only when drawing.
+            float opacity = Projectile.Opacity * (Projectile.ai[2] == 1 ? 0.5f : 1f);
+            return new Color(255, 255, 255, 255 - Projectile.alpha) * opacity;
         }
 
         public override bool PreDraw(ref Color lightColor)

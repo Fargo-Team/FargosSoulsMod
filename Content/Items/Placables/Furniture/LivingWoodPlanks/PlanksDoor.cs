@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             DustType = DustID.WoodFurniture;
 
             AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
-            AddMapEntry(new Color(200, 200, 200), Language.GetText("MapObject.Door"));
+            AddMapEntry(new Color(119, 105, 79), Language.GetText("MapObject.Door"));
 
             TileObjectData.newTile.CopyFrom(TileObjectData.GetTileData(TileID.ClosedDoor, 0));
             TileObjectData.addTile(Type);
@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             RegisterItemDrop(ModContent.ItemType<PlanksDoor>(), 0);
 
             // Names
-            AddMapEntry(new Color(200, 200, 200), Language.GetText("MapObject.Door"));
+            AddMapEntry(new Color(119, 105, 79), Language.GetText("MapObject.Door"));
 
             TileObjectData.newTile.Width = 2;
             TileObjectData.newTile.Height = 3;

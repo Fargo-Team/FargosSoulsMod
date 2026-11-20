@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Sky
 {
     public class EridanusSky : CustomSky
     {
-        private bool isActive = false;
+        public static bool isActive = false;
         private float intensity = 0f;
         public static Vector2 ScrollVector;
 
@@ -115,6 +115,28 @@ namespace FargowiltasSouls.Content.Sky
         {
             return base.OnTileColor(inColor);
             //return new Color(Vector4.Lerp(new Vector4(1f, 0.9f, 0.6f, 1f), inColor.ToVector4(), 1f - intensity));
+        }
+    }
+
+    public class EridanusAffectLighting : ModSystem
+    {
+        public float FillProgress;
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (EridanusSky.isActive && !Main.gameMenu)
+                FillProgress += 0.05f;
+            else FillProgress -= 0.05f;
+            FillProgress = MathHelper.Clamp(FillProgress, 0, 1);
+
+            float tileBrightness = 35f;
+
+            backgroundColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, Color.White.R * 0.035f, FillProgress);
+            backgroundColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, Color.White.G * 0.035f, FillProgress);
+            backgroundColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, Color.White.B * 0.035f, FillProgress);
+
+            tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, FillProgress);
+            tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, FillProgress);
+            tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, FillProgress);
         }
     }
 }

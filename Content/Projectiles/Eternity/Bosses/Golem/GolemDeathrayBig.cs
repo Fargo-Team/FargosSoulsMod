@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             return rectangle;
         }
-
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.GolemGeyserShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             var texture = FargoTexture.Trails.GenericStreak.Asset.Value;
@@ -126,16 +126,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             Vector2 scale = new Vector2(1, 0.35f) * Projectile.scale * Direction;
             scale = new Vector2(2 * Progress(2f), 0.35f) * Direction;
 
-            var shader = ShaderManager.GetShader("FargowiltasSouls.GolemGeyserShader");
-            shader.SetTexture(FargoTexture.Noise.HarshNoise.Asset.Value, 1);
-            shader.TrySetParameter("extraColor", color.ToVector4());
-            shader.TrySetParameter("mainColor", Color.White.ToVector4());
-            shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            shader.TrySetParameter("direction", Direction);
-            shader.TrySetParameter("opacity", Projectile.Opacity);
+            Shader ??= ShaderEffect.Projectiles.GolemGeyserShader.CreateAutoloadPass();
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.HarshNoise.Asset.Value;
+
+            Shader.Parameters.extraColor = color.ToVector4();
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.direction = Direction;
+            Shader.Parameters.opacity = Projectile.Opacity;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, shader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, color * Projectile.Opacity, Projectile.rotation + MathHelper.PiOver2, origin, scale, effects, 0);
 

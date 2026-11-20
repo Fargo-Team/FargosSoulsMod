@@ -297,7 +297,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 for (int i = traillength; i > 0; i--)
                 {
                     Vector2 drawpos = npc.oldPos[i] + npcorigin;
-                    if (drawpos != npcorigin)
+                    if (drawpos != npcorigin && i != NPCID.Sets.TrailCacheLength[npc.type] - 1)
                     {
                         Vector2 prevpos = npc.oldPos[i - 1] + npcorigin;
                         float rot = (prevpos - drawpos).ToRotation() - (float)Math.PI / 2f;
@@ -328,7 +328,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 scale.X *= 1 - StretchX * 0.42f;
             float offset = !SpawnedByOtherSlime ? 8f : 4f;
 
-            var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, offset), frame, drawColor, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, effects);
+            var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, offset), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, effects);
             GameShaders.Misc["FargowiltasSouls:KingSlime"].Apply(drawData);
             drawData.Draw(spriteBatch);
             Main.pixelShader.CurrentTechnique.Passes[0].Apply();

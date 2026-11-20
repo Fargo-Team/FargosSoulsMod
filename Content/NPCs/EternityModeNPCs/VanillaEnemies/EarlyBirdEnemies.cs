@@ -56,17 +56,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         npc.defense /= 2;
                         npc.damage /= 2;
                         break;
-                    case NPCID.Mimic:
-                    case NPCID.IceMimic:
-                        if (!Main.remixWorld)
-                        {
-                            npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.6);
-                            npc.damage /= 2;
-                            npc.defense /= 2;
-                            npc.knockBackResist *= 1.25f;
-                            npc.value /= 2;
-                        }
-                        break;
                     case NPCID.AngryNimbus:
                         npc.lifeMax /= 3;
                         npc.damage /= 2;

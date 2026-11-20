@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile.rotation = Projectile.DirectionTo(regurgpos).ToRotation() - MathHelper.PiOver2;
                     Projectile.spriteDirection = Math.Sign(Projectile.position.X - regurgpos.X);
 
-                    if (Timer < 30 && Projectile.numHits < 1)
+                    if (Timer < 30 && Projectile.numHits < 1 && target.Alive())
                     {
                         Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.AngleTo(target.Center), 0.04f);
                         Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;

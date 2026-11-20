@@ -13,6 +13,7 @@ global using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -35,6 +36,7 @@ using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Content.Sky.Mutant;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -61,9 +63,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.SquirrelWorkshop;
-using Fargowiltas.Assets.Textures;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -603,6 +602,7 @@ namespace FargowiltasSouls
             SyncInvasionMaxProgress,
             SyncBaseballBatHeavyKnockback,
             IncrementProjectileNumHit,
+            SyncShadowMimicInteract,
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1204,6 +1204,24 @@ namespace FargowiltasSouls
                                 {
                                     Main.projectile[projIndex].numHits += increment;
                                 }
+                            }
+                        }
+                        break;
+                    case PacketID.SyncShadowMimicInteract:
+                        {
+                            byte index = reader.ReadByte();
+                            int life = reader.ReadInt32();
+                            if (FargoSoulsUtil.NPCExists(index, NPCID.Mimic) is NPC npc && npc.TryGetGlobalNPC(out ShadowMimic global))
+                            {
+                                npc.life = life;
+                                global.AttackTimer = -1;
+                            }
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket packet = GetPacket();
+                                packet.Write(index);
+                                packet.Write(Main.npc[index].life);
+                                packet.Send(-1, whoAmI);
                             }
                         }
                         break;

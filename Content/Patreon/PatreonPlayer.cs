@@ -369,8 +369,7 @@ namespace FargowiltasSouls.Content.Patreon
             {
                 needsAfterimage = true;
                 numAfterImages = 6;
-                afterimageColor1 = Color.Purple;
-                afterimageColor2 = Color.MediumPurple;
+                afterimageColor1 = new Color(190, 13, 255);
                 afterImageInterval = 2;
             }
 

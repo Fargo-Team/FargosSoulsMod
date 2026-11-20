@@ -52,12 +52,11 @@ ApprenticeEnchant: {
 	// DisplayName: Apprentice Enchantment
 	/* Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Consumables are consumed, mana is spent, and ammo is selected
+		Attacks are accompanied by a magical fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'A long way to perfection'
 		''' */
-	// WizardEffect: Secondary weapon damage increased to a third
+	// WizardEffect: Increased base fireball damage
 }
 
 AshWoodEnchant: {
@@ -184,12 +183,11 @@ DarkArtistEnchant: {
 	// DisplayName: Dark Artist Enchantment
 	/* Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
+		Attacks are accompanied by an empowered fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'The shadows hold more than they seem'
 		''' */
-	// WizardEffect: Secondary weapon damage increased to a third
+	// WizardEffect: Increased base fireball damage
 }
 
 EbonwoodEnchant: {
@@ -849,6 +847,7 @@ CosmoForce: {
 		[i:5513] Aperte a tecla Congelar para congelar o tempo por 9 segundos, tempo de recarga de 60 segundos
 		'Estive por aí desde o Big Bang'
 		'''
+	// ApprenticeEffect: Fireball temporarily increases your damage on hit
 }
 
 EarthForce: {
@@ -873,6 +872,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
+	// ApprenticeEffect: Fireball inflicts a debuff on the enemy
 }
 
 LifeForce: {
@@ -898,6 +898,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		''' */
+	// ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -916,6 +917,7 @@ NatureForce: {
 		[i:5529] Todos os ataques ganham trilhas de cogumelos
 		'Explorando todos os segredos da vida selvagem'
 		'''
+	// ApprenticeEffect: Fireball is stronger when initially formed
 }
 
 DeathForce: {
@@ -928,9 +930,10 @@ DeathForce: {
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
-		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
+		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
+	// ApprenticeEffect: Fireball temporarily increases critical strike chance by 6% on hit
 }
 
 SpiritForce: {
@@ -949,6 +952,7 @@ SpiritForce: {
 		[i:5533] Os danos têm uma chance de invocar esferas que causam dano e de cura
 		'Ascenda deste reino mortal'
 		'''
+	// ApprenticeEffect: Fireball homes in on nearby enemies
 }
 
 TerraForce: {
@@ -965,6 +969,7 @@ TerraForce: {
 		'A terra empresta sua força'
 		'''
 	// VanityTooltip: "[i:FargowiltasSouls/IronEnchant] Your reforges always grant a great prefix for +50% cost, increases item grab range"
+	// ApprenticeEffect: Fireball explodes on hit
 }
 
 TimberForce: {
@@ -979,6 +984,7 @@ TimberForce: {
 		[i:5520] Ataques podem invocar uma estrela quando eles atingem algo
 		'Extremamente rígido'
 		'''
+	// ApprenticeEffect: Fireball has a shorter cooldown
 }
 
 WillForce: {
@@ -994,6 +1000,7 @@ WillForce: {
 		[i:5543] Aumenta a eficiência de fontes de cura em 50%
 		'Uma mente de determinação inquebrável'
 		'''
+	// ApprenticeEffect: Fireball reduces defense of enemies
 }
 
 AnabasisCell: {
@@ -4691,4 +4698,9 @@ TailWhip: {
 TrojanSquirrelUnfinished: {
 	// DisplayName: Trojan Squirrel Unfinished
 	// Tooltip: "'hi blast'"
+}
+
+ApprenticeBooster: {
+	// DisplayName: Apprentice Booster
+	// Tooltip: ""
 }

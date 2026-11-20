@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Core.Toggler
             //player.SetToggleValue<JungleJumpEffect>(false);
             player.SetToggleValue<MoltenEffect>(false);
             player.SetToggleValue<ShroomiteShroomEffect>(false);
-            player.SetToggleValue<DarkArtistMinion>(false);
+            //player.SetToggleValue<DarkArtistMinion>(false);
             player.SetToggleValue<NecroEffect>(false);
             player.SetToggleValue<ShadowBalls>(false);
             player.SetToggleValue<SpookyEffect>(false);

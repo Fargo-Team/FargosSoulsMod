@@ -1,21 +1,15 @@
-﻿//using FargowiltasSouls.Content.Items.Accessories.Forces;
-//using FargowiltasSouls.Content.Projectiles;
-using Daybreak.Common.Features.Models;
+﻿using System.Collections.Generic;
+using System.Reflection;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
-using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-//using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
@@ -36,6 +30,31 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.rare = ItemRarityID.LightPurple;
             Item.value = 150000;
         }
+
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+            return ApprenticeSupport.BaseDamage(Main.LocalPlayer);
+        }
+
+        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+        {
+            base.SafeModifyTooltips(tooltips);
+
+
+            FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
+            if (localSoulsPlayer.ApprenticeForceList != null)
+            {
+                foreach (int force in localSoulsPlayer.ApprenticeForceList)
+                {
+                    ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
+                    tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+                }
+            }
+        }
+
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -59,6 +78,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
+
+
     }
     public class ApprenticeSupport : AccessoryEffect
     {
@@ -67,84 +88,43 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public static List<int> Blacklist = [];
         public static MethodInfo shootMethod;
+
+
         public override void Load()
         {
-            shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", BindingFlags.NonPublic | BindingFlags.Instance);
+            //shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", BindingFlags.NonPublic | BindingFlags.Instance);
             base.Load();
         }
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 150 : 100);
+
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool forceEffect = modPlayer.ForceEffect<ApprenticeEnchant>();
-            int length = 3; //seconds
 
-            //update item cd
-            if (modPlayer.ApprenticeItemUse > 0) modPlayer.ApprenticeItemUse--;
-            if (player.HeldItem != FargoSoulsPlayer.ApprenticeSupportItem || !player.controlUseItem)
-                player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
-            else
+            if (modPlayer.TerrariaSoul)
+                return;
+            bool darkArtist = EffectItem(player).type == ModContent.ItemType<DarkArtistEnchant>();
+
+            player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
+
+            if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<ApprenticeSupport>() == 0)
             {
-                player.SetCooldown<ApprenticeSupport>(length * 60);
-            }
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot, player.Center);
+                Vector2 vel = Vector2.Normalize(modPlayer.GetLocalMousePosition() - player.Center) * 35f;
+                int damage = darkArtist ? DarkArtistEnchant.BaseDamage(player) : BaseDamage(player);
 
-            if (player.controlUseItem && player.GetCooldown<ApprenticeSupport>() == 0)
-            {
-                FargoSoulsPlayer.ApprenticeSupportItem = player.HeldItem;
-                Item item = FargoSoulsPlayer.ApprenticeSupportItem;
-                //non weapons and weapons with no ammo begone
-                if (item.damage <= 0 || !player.HasAmmo(item) || (item.mana > 0 && player.statMana < item.mana)
-                    || item.createTile != -1 || item.createWall != -1 || item.ammo != AmmoID.None || item.hammer != 0 || item.pick != 0 || item.axe != 0) { FargoSoulsPlayer.ApprenticeSupportItem = null; return; }
-            }
-            else if (player.GetCooldown<ApprenticeSupport>() > 0 && player.controlUseItem && FargoSoulsPlayer.ApprenticeSupportItem != null && player.HeldItem != FargoSoulsPlayer.ApprenticeSupportItem && player.HeldItem != null) 
-            {
+                int ai2 = darkArtist ? 1 : 0;
 
-                if (player.HasEffect<ShadowForceTendrilEffect>()) //increase shadow tendril every frame
-                {
-                    player.FargoSouls().AncientShadowCounter += 3f / 60;
-                }
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<ApprenticeFireball>(), damage, 5f, ai1: damage, ai2: ai2);
 
-                if (modPlayer.ApprenticeItemUse == 0) 
-                { //item use cooldown
-                    Item item2 = FargoSoulsPlayer.ApprenticeSupportItem;
+                float cooldown = 60 * 3;
 
-                    if (item2 != null && item2.damage > 0 && item2.shoot > ProjectileID.None && item2.ammo <= 0 && !item2.channel && CombinedHooks.CanShoot(player, item2) && CombinedHooks.CanUseItem(player, item2))
-                    {
-                        if (!player.HasAmmo(item2) || ContentSamples.ProjectilesByType[item2.shoot].minion || Blacklist.Contains(item2.type))
-                            return;
+                if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TimberForce>())) cooldown *= 0.8f;
 
-                        if (player.GetManaCost(item2) is int mana && mana > 0 && !player.CheckMana(item2, mana / 2, false, true))
-                            return;
-
-                        int divisor = forceEffect ? 3 : 5; 
-
-                        int damage = player.GetWeaponDamage(item2) / divisor;
-
-                        int itemtime = player.itemTime;
-                        int itemtimemax = player.itemTimeMax;
-                        shootMethod.Invoke(player, [player.whoAmI, item2, damage]); // all the OnSpawn stuff already runs here
-                        SoundEngine.PlaySound(item2.UseSound, player.Center);
-
-                        modPlayer.ApprenticeItemUse = item2.useAnimation;
-
-                        player.itemTime = itemtime;
-                        player.itemTimeMax = itemtimemax;
-
-                        if (player.GetManaCost(item2) is int mana2 && mana2 > 0)
-                        {
-                            if (player.CheckMana(item2, mana2 / 2, true, false))
-                            {
-                                player.manaRegenDelay = 300;
-                            }
-                        }
-                        if (item2.consumable)
-                        {
-                            item2.stack--;
-                        }
-                    }
-
-                }
+                player.SetCooldown<ApprenticeSupport>(cooldown);
             }
         }
-
     }
 }

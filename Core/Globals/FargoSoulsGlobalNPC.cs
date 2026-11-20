@@ -59,6 +59,8 @@ namespace FargowiltasSouls.Core.Globals
         public bool FirstTick;
         //        //debuffs
         public bool HiveDamage;
+
+        public bool ApprenticePoison;
         public bool OriPoison;
         public bool EarthPoison;
         public int EarthDoTValue; //value to base Earth Poison DoT on.
@@ -79,6 +81,9 @@ namespace FargowiltasSouls.Core.Globals
         public bool Electrified;
         public bool Slimed;
         public bool Cursed;
+
+        public bool ApprenticeWillShred;
+
         public bool CurseoftheMoon;
         public int lightningRodTimer;
         public bool Sadism;
@@ -160,6 +165,7 @@ namespace FargowiltasSouls.Core.Globals
             // CorruptedForce = false;
             HiveDamage = false;
             OriPoison = false;
+            ApprenticePoison = false;
             EarthPoison = false;
             Electrified = false;
             Cursed = false;
@@ -415,17 +421,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (ShadowAmplify)
-            {
-                if (Main.rand.NextBool(10))
-                {
-                    Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Shadowflame, Alpha: 120, Scale: 1f);
-                    dust.noGravity = true;
-                    dust.fadeIn = 1.5f;
-                }
-                drawColor = Color.Lerp(drawColor, Color.DarkMagenta, 0.6f);
-            }
-
             if (OriPoison)
             {
                 if (Main.rand.NextBool(3))
@@ -645,6 +640,18 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.position, TorchID.Crimson);
             }
 
+            if (ApprenticePoison)
+            {
+                drawColor.R = (byte)(drawColor.R * 0.6f);
+                drawColor.G = (byte)(drawColor.G * 0.6f);
+                if (Main.rand.NextBool(4))
+                {
+                    Dust d = Dust.NewDustDirect(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.MagicMirror, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, Scale: 1.4f);
+                    d.noGravity = true;
+                    d.velocity.Y -= 2f;
+                }
+            }
+
             if (PungentGazeTime > 0)
             {
                 if (Main.rand.NextBool(3) && !Main.gamePaused)
@@ -808,6 +815,19 @@ namespace FargowiltasSouls.Core.Globals
                 if (damage < 2)
                     damage = 2;
             }
+
+            //20 dps
+            if (ApprenticePoison)
+            {
+                if (npc.lifeRegen > 0)
+                    npc.lifeRegen = 0;
+
+                npc.lifeRegen -= 40;
+
+                if (damage < 4)
+                    damage = 4;
+            }
+
             if (EarthPoison)
             {
                 int EarthDamage = EarthDoTValue;
@@ -1358,6 +1378,9 @@ namespace FargowiltasSouls.Core.Globals
 
             if (TimberArmorPen > 0)
                 modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
+
+            if (ApprenticeWillShred)
+                modifiers.ArmorPenetration += 15;
 
             if (BrokenArmor)
                 modifiers.ArmorPenetration += 10;

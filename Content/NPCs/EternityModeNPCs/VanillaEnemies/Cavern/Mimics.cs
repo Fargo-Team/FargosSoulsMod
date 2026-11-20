@@ -39,6 +39,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
+            bitWriter.WriteBit(RunEmodeAI);
+            if (!RunEmodeAI)
+                return;
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
             binaryWriter.Write(AttackTimer);
@@ -50,6 +53,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
+            RunEmodeAI = bitReader.ReadBit();
+            if (!RunEmodeAI)
+                return;
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
             AttackTimer = binaryReader.ReadInt32();
@@ -59,18 +65,43 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             LockVector.Y = binaryReader.ReadSingle();
         }
 
+        public override void SetDefaults(NPC npc)
+        {
+            if (npc.type == NPCID.IceMimic && !Main.remixWorld)
+            {
+                npc.life = npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.6);
+                npc.defDamage = npc.damage = (int)Math.Round(npc.damage / 2f);
+                npc.defDefense = npc.defense = (int)Math.Round(npc.defense / 2f);
+                npc.knockBackResist *= 1.25f;
+                npc.value /= 2;
+            }
+        }
+
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            if (npc.type == NPCID.Mimic && npc.position.Y / 16f > Main.UnderworldLayer)
+            if (npc.type == NPCID.Mimic)
             {
-                RunEmodeAI = false;
+                if (npc.position.Y / 16f > Main.UnderworldLayer)
+                {// Exclude Shadow Mimic
+                    RunEmodeAI = false;
+                }
+                else if (!Main.remixWorld)
+                {// Do this stuff here because it's impossible to discern between Mimic variations in SetDefaults
+                    npc.life = npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.6);
+                    npc.defDamage = npc.damage = (int)Math.Round(npc.damage / 2f);
+                    npc.defDefense = npc.defense = (int)Math.Round(npc.defense / 2f);
+                    npc.knockBackResist *= 1.25f;
+                    npc.value /= 2;
+                }
             }
         }
 
         public override void FindFrame(NPC npc, int frameHeight)
         {
+            if (!RunEmodeAI)
+                return;
             //pretending to be chest
-            if ((npc.type != NPCID.Mimic || npc.ai[3] != 3f) && npc.ai[0] == 0 && !npc.IsABestiaryIconDummy)
+            if (npc.ai[0] == 0 && !npc.IsABestiaryIconDummy)
             {
                 npc.frame.Y = 0;
                 npc.frameCounter = 0;
@@ -92,7 +123,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override bool SafePreAI(NPC npc)
         {
-            if (((npc.type != NPCID.Mimic || npc.ai[3] == 3f) && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic))
+            if (npc.type != NPCID.Mimic && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic)
             {
                 return true;
             }
@@ -102,7 +133,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
             Player player = Main.player[npc.target];
 
-            if (player.active && player.Center.Distance(npc.Center) > 600)
+            if (player.active && player.Center.DistanceSQ(npc.Center) > 600 * 600)
             {
                 npc.ai[0] = 0f;
                 npc.ai[1] = 0f;
@@ -128,7 +159,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 {
                     if (AttackTimer == AttackCD - 5) //get random a bit before, for net sync
                     {
-                        
+
 
                         Attack = Main.rand.Next(3);
                         if (Attack == 2) // double chance for coin spit
@@ -140,7 +171,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     }
                     if (AttackTimer >= AttackCD)
                     {
-                        
+
                         int timer = AttackTimer - AttackCD;
                         switch (Attack)
                         {
@@ -156,7 +187,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                                     }
                                     else if (SubState == 1)
                                     {
-                                        
+
                                         npc.noTileCollide = true;
                                         var desiredPos = player.Center - Vector2.UnitY * 170;
                                         if (npc.Center.Y > player.Center.Y)
@@ -207,7 +238,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                                                         Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
                                                         new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 40, 0.25f, 1f).Spawn();
                                                     }
-                                                    
+
                                                 }
 
                                                 if (FargoSoulsUtil.HostCheck)
@@ -225,7 +256,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                                                 AttackTimer = 0;
                                                 npc.netUpdate = true;
                                             }
-                                            
+
                                         }
                                         if (npc.velocity.Y < 20)
                                             npc.velocity.Y += 1f;
@@ -250,7 +281,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         if (npc.Distance(player.Center) > 500 || !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1))
                             AttackTimer++;
                     }
-                    
+
                 }
             }
 
@@ -268,9 +299,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override void AI(NPC npc)
         {
+            if (!RunEmodeAI)
+                return;
             base.AI(npc);
 
-            if ((npc.type == NPCID.Mimic && npc.ai[3] != 3f) || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic)
+            if (npc.type == NPCID.Mimic || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic)
             {
                 npc.dontTakeDamage = false;
             }
@@ -278,10 +311,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
+            if (!RunEmodeAI)
+                return;
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            if (npc.type != NPCID.Mimic || npc.ai[3] != 3f)
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
+            target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
         }
 
         public override void OnKill(NPC npc)

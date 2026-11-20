@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ApprenticeFireballCD", FargoTexture.Content.Items.Accessories.Enchantments.ApprenticeEnchant.Asset.Value, new(93, 134, 166),
-                    () => (Main.LocalPlayer.GetCooldown<ApprenticeSupport>() - 30f) / (150f), true, activeFunction: player.HasEffect<ApprenticeSupport>);
+                    () => (Main.LocalPlayer.GetCooldown<ApprenticeSupport>() - 30f) / (150f), default, true, activeFunction: player.HasEffect<ApprenticeSupport>);
 
             if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<ApprenticeSupport>() == 0 && FargoSoulsUtil.HostCheck)
             {

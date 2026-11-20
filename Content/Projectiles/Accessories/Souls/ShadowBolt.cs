@@ -17,9 +17,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Type] = 15;
-            ProjectileID.Sets.TrailingMode[Type] = 3;
             Main.projFrames[Type] = 5;
+            ProjectileID.Sets.TrailCacheLength[Type] = 7;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
 
         public override void SetDefaults()
@@ -136,11 +136,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Color c = Color.Lerp(Color.Purple, Color.DarkRed, (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type]) * 0.75f * 0.5f * Projectile.Opacity;
                 c *= (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
                 float scale = Projectile.scale * (ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type] * 1.2f;
-
-                Main.EntitySpriteDraw(t, Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), frame, c, Projectile.oldRot[i], frame.Size() / 2, scale, dir);
+                SpriteEffects olddir = Projectile.oldSpriteDirection[i] > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+                Main.EntitySpriteDraw(t, Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), frame, c, Projectile.oldRot[i], frame.Size() / 2, scale, olddir);
             }
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, dir);
             return false;
         }
         public float WidthFunction(float completionRatio)

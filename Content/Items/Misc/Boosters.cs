@@ -1,7 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+﻿using System.Reflection;
+using FargowiltasSouls.Content.Buffs.Souls;
 using Microsoft.Xna.Framework;
-using System.Reflection;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -55,9 +55,12 @@ namespace FargowiltasSouls.Content.Items.Misc
             PullItem_PickupMethod.Invoke(player, args);
             return true;
         }
-        public override Color? GetAlpha(Color lightColor)
+        public override Color? GetAlpha(Color lightColor) => Color.White;
+
+        public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
         {
-            return Color.White;
+            rotation = 0f;
+            return base.PreDrawInWorld(spriteBatch, lightColor, alphaColor, ref rotation, ref scale, whoAmI);
         }
     }
     #region Cosmos

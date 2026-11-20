@@ -48,7 +48,7 @@ ApprenticeEnchant: {
 	Tooltip:
 		'''
 		Attacks are accompanied by a magical fireball
-		The fireball gains effects depending on the forces of equipped enchantments
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'A long way to perfection'
 		'''
 	WizardEffect: Increased base fireball damage
@@ -180,8 +180,8 @@ DarkArtistEnchant: {
 	DisplayName: Dark Artist Enchantment
 	Tooltip:
 		'''
-		Attacks are accompanied by an empowered fireball
-		The fireball gains effects depending on the forces of equipped enchantments
+		Attacks are accompanied by a weakly homing fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'The shadows hold more than they seem'
 		'''
 	WizardEffect: Increased base fireball damage
@@ -834,7 +834,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Increases movement speed, acceleration, and provides light
 		'Been around since the Big Bang'
 		'''
-	ApprenticeEffect: Fireball temporarily increases your damage on hit
+	ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
 }
 
 EarthForce: {
@@ -856,7 +856,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		'''
-	ApprenticeEffect: Fireball inflicts a debuff on the enemy
+	ApprenticeEffect: Fireball inflicts damage over time on enemies
 }
 
 LifeForce: {
@@ -895,7 +895,7 @@ NatureForce: {
 		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 life and consuming them builds up spores and grants Mushroom Power
 		'Tapped into every secret of the wilds'
 		'''
-	ApprenticeEffect: Fireball is stronger the less it travels
+	ApprenticeEffect: Fireball is stronger when initially formed
 }
 
 DeathForce: {
@@ -911,7 +911,7 @@ DeathForce: {
 		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		'''
-	ApprenticeEffect: Fireball temporarily increases your crit chance on hit
+	ApprenticeEffect: Fireball temporarily increases critical strike chance by 6% on hit
 }
 
 SpiritForce: {
@@ -923,7 +923,8 @@ SpiritForce: {
 		[i:FargowiltasSouls/TikiEnchant] Increases whip range by 20%, whips scale with any class, and empower your projectiles they hit
 		'Ascend from this mortal realm'
 		'''
-	ApprenticeEffect: Fireball homes in on the closest enemy
+	ApprenticeEffect: Fireball homes in on nearby enemies
+	DarkArtistEffect: Fireball homing strength increased
 }
 
 TerraForce: {

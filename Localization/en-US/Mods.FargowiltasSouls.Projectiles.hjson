@@ -1016,6 +1016,7 @@ CoinProjectile.DisplayName: Coin
 NinjaShuriken.DisplayName: Ninja Shuriken
 RocksongHeld.DisplayName: Rocksong
 RocksongProjHostile.DisplayName: Rocksong
+RocksongProj.DisplayName: Pebble
 RockSlam.DisplayName: Rock Slam
 BeeField.DisplayName: Bee Field
 BeeVisual.DisplayName: Bee Visual

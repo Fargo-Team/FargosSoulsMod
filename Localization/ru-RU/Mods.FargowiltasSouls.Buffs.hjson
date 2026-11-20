@@ -791,16 +791,6 @@ HiveDamageBuff: {
 	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
 }
 
-ApprenticeEarthBuff: {
-	// DisplayName: Apprentice Earth Buff
-	// Description: The earth curses you
-}
-
-ApprenticeBuff: {
-	// DisplayName: Apprentice's Blessing
-	// Description: Your body feels stronger
-}
-
 AdeptBuffUser: {
 	DisplayName: Знание
 	Description: Шанс критического призывательного удара увеличен
@@ -829,4 +819,19 @@ TrueEyeBuff: {
 TailWhipDebuff: {
 	// DisplayName: Tail Whip Debuff
 	// Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
+}
+
+ApprenticeEarthBuff: {
+	// DisplayName: Apprentice Earth Buff
+	// Description: The earth curses you
+}
+
+ApprenticeBuff: {
+	// DisplayName: Apprentice's Blessing
+	// Description: Your body feels stronger
+}
+
+ApprenticeWillBuff: {
+	// DisplayName: Apprentice Will Buff
+	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
 }

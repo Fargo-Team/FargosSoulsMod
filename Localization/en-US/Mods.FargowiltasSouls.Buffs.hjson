@@ -830,3 +830,8 @@ ApprenticeBuff: {
 	DisplayName: Apprentice's Blessing
 	Description: Your body feels stronger
 }
+
+ApprenticeWillBuff: {
+	DisplayName: Apprentice Will Buff
+	Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
+}

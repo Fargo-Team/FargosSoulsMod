@@ -18,4 +18,20 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             npc.FargoSouls().ApprenticePoison = true;
         }
     }
+
+    public class ApprenticeWillBuff : ModBuff
+    {
+        public override string Texture => FargoTexture.Content.Buffs.Souls.ApprenticeEarthBuff.KEY;
+        public override void SetStaticDefaults()
+        {
+            Main.buffNoSave[Type] = true;
+            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+            Main.debuff[Type] = true;
+        }
+
+        public override void Update(NPC npc, ref int buffIndex)
+        {
+            npc.FargoSouls().ApprenticeWillShred = true;
+        }
+    }
 }

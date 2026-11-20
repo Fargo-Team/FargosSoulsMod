@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Core.Globals
         public bool Slimed;
         public bool Cursed;
 
-        public float ApprenticeWillShred;
+        public bool ApprenticeWillShred;
 
         public bool CurseoftheMoon;
         public int lightningRodTimer;
@@ -322,12 +322,6 @@ namespace FargowiltasSouls.Core.Globals
                 TimberArmorPen -= 1f / 220;
             else
                 TimberArmorPen = 0;
-
-
-            if (ApprenticeWillShred > 0)
-                ApprenticeWillShred -= 1f / 60;
-            else
-                ApprenticeWillShred = 0;
 
             if (SqueakyToyTimer > 0)
                 SqueakyToyTimer--;
@@ -646,6 +640,18 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.position, TorchID.Crimson);
             }
 
+            if (ApprenticePoison)
+            {
+                drawColor.R = (byte)(drawColor.R * 0.6f);
+                drawColor.G = (byte)(drawColor.G * 0.6f);
+                if (Main.rand.NextBool(4))
+                {
+                    Dust d = Dust.NewDustDirect(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.MagicMirror, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, Scale: 1.4f);
+                    d.noGravity = true;
+                    d.velocity.Y -= 2f;
+                }
+            }
+
             if (PungentGazeTime > 0)
             {
                 if (Main.rand.NextBool(3) && !Main.gamePaused)
@@ -810,16 +816,16 @@ namespace FargowiltasSouls.Core.Globals
                     damage = 2;
             }
 
-            //12 dps?
+            //20 dps
             if (ApprenticePoison)
             {
                 if (npc.lifeRegen > 0)
                     npc.lifeRegen = 0;
 
-                npc.lifeRegen -= 24;
+                npc.lifeRegen -= 40;
 
-                if (damage < 2)
-                    damage = 2;
+                if (damage < 4)
+                    damage = 4;
             }
 
             if (EarthPoison)
@@ -1373,8 +1379,8 @@ namespace FargowiltasSouls.Core.Globals
             if (TimberArmorPen > 0)
                 modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
 
-            if (ApprenticeWillShred > 0)
-                modifiers.FlatBonusDamage += (int)(ApprenticeWillShred * 3);
+            if (ApprenticeWillShred)
+                modifiers.ArmorPenetration += 15;
 
             if (BrokenArmor)
                 modifiers.ArmorPenetration += 10;

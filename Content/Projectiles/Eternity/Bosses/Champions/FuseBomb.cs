@@ -1,6 +1,8 @@
-﻿using FargowiltasSouls.Content.Bosses.Champions.Earth;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -50,50 +52,31 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_OgreGroundPound, Projectile.Center);
 
-            for (int num615 = 0; num615 < 45; num615++)
+
+            Projectile.position.X = Projectile.position.X + Projectile.width / 2f;
+            Projectile.position.Y = Projectile.position.Y + Projectile.height / 2f;
+            Projectile.position.X = Projectile.position.X - Projectile.width / 2f;
+            Projectile.position.Y = Projectile.position.Y - Projectile.height / 2f;
+
+            int max = 4;
+            for (int i = 0; i < max; i++)
             {
-                int num616 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
-                Main.dust[num616].velocity *= 1.4f;
+                float rot = i * MathHelper.Pi / max;
+                SparkParticle p = new(Projectile.Center, rot.ToRotationVector2() * 0.01f, Color.OrangeRed, new Vector2(3f, 3f), 30);
+                p.Spawn();
             }
 
-            for (int num617 = 0; num617 < 30; num617++)
-            {
-                int num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[num618].noGravity = true;
-                Main.dust[num618].velocity *= 7f;
-                num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[num618].velocity *= 3f;
-            }
+            new AlphaBloomParticle(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30).Spawn();
 
-            for (int num619 = 0; num619 < 3; num619++)
+            for (int i = 0; i < 120; i++)
             {
-                float scaleFactor9 = 0.4f;
-                if (num619 == 1) scaleFactor9 = 0.8f;
-                int num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore97 = Main.gore[num620];
-                gore97.velocity.X++;
-                Gore gore98 = Main.gore[num620];
-                gore98.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore99 = Main.gore[num620];
-                gore99.velocity.X--;
-                Gore gore100 = Main.gore[num620];
-                gore100.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore101 = Main.gore[num620];
-                gore101.velocity.X++;
-                Gore gore102 = Main.gore[num620];
-                gore102.velocity.Y--;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore103 = Main.gore[num620];
-                gore103.velocity.X--;
-                Gore gore104 = Main.gore[num620];
-                gore104.velocity.Y--;
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SolarFlare, Scale: 2f);
+                d.noGravity = true;
+                d.velocity = Main.rand.NextVector2CircularEdge(18, 18) * Main.rand.NextFloat(0.6f, 1f);
+                d.customData = 0;
             }
         }
     }

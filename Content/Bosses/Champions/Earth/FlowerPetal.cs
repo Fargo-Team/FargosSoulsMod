@@ -1,7 +1,5 @@
- 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -25,33 +23,32 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void SetDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
             Projectile.width = 20;
             Projectile.height = 20;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
-            Projectile.timeLeft = 240;
+            Projectile.timeLeft = 105;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
 
-            Projectile.alpha = 0;
+            Projectile.alpha = 255;
             Projectile.hide = true;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
         {
-            if (Projectile.ai[0] == 0 && Projectile.timeLeft > 105)
-                Projectile.timeLeft = 105;
-
             if (Projectile.localAI[0] == 0f)
             {
                 Projectile.localAI[0] = 1f;
                 Projectile.scale = Main.rand.NextFloat(1.5f, 2f);
                 Projectile.frame = Main.rand.Next(3);
                 Projectile.hide = false;
-                SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
             }
+
+            Projectile.alpha -= 10;
+            if (Projectile.alpha < 0)
+                Projectile.alpha = 0;
 
             if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 100)
             {
@@ -82,7 +79,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return lightColor * Projectile.Opacity;
+            return Color.White * Projectile.Opacity;
         }
         private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
@@ -109,12 +106,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                Color glowColor = Color.DeepPink;
+                Color glowColor = Color.DeepPink * Projectile.Opacity;
 
                 Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
 

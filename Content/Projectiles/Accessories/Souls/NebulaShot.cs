@@ -223,7 +223,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             int total = player.FargoSouls().ForceEffect<NebulaEnchant>() ? 2 : 1;
             for (int j = 0; j < total; j++)
             {
-                int boosterType = Main.rand.NextBool() ? 3453 : 3454;
+                int boosterType = Main.rand.NextBool() ? ItemID.NebulaPickup1 : ItemID.NebulaPickup2;
                 int n = Item.NewItem(player.GetSource_OpenItem(boosterType), (int)target.position.X, (int)target.position.Y, target.width, target.height, boosterType, 1, false, 0, false, false);
 
                 if (Main.netMode == NetmodeID.MultiplayerClient)

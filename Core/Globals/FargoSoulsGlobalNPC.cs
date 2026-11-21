@@ -28,6 +28,7 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.Critters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.Emotes;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -1022,10 +1023,9 @@ namespace FargowiltasSouls.Core.Globals
 
             if (FargowiltasSouls.LoadWIP)
             {
-                var walls = SquirrelWorkshopUnsafeWalls.Types;
-                int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
-                int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
-                if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+                var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
+                Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
+                if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
                     pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
             }
 

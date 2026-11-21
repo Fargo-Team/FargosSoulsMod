@@ -163,7 +163,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 int damage = BaseDamage(player);
                 Vector2 baseDir = player.DirectionTo(target.Center);
 
-                SoundEngine.PlaySound(SoundID.Item103, player.Center);
+                SoundEngine.PlaySound(SoundID.Item103 with { Pitch = -0.3f}, player.Center);
                 SoundEngine.PlaySound(SoundID.NPCDeath55 with { Volume = 0.8f, Pitch = 0.2f }, player.Center);
 
                 for (int i = 0; i < mult; i++)

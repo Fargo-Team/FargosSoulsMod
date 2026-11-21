@@ -1069,7 +1069,7 @@ namespace FargowiltasSouls.Core.Globals
 
             if (player.HasEffect<NecroEffect>() && !npc.boss)
             {
-                NecroEffect.NecroSpawnGraveEnemy(npc, player, modPlayer);
+                NecroEffect.NecroSpawnGraveEnemy(npc, player);
             }
 
             if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>() && Main.myPlayer == chainsaw.owner)

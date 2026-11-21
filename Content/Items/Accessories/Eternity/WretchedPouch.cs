@@ -75,9 +75,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
                 if (Main.GameUpdateCount % freq == 0)
                 {
-                    int d = Dust.NewDust(player.position, player.width, player.height, DustID.Shadowflame, player.velocity.X * 0.4f, player.velocity.Y * 0.4f, 0, new Color(), 3f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 5f;
+                    Dust d = Dust.NewDustPerfect(player.Center, DustID.Shadowflame, Scale: 2f);
+                    d.noGravity = true;
+                    d.velocity *= 5;
+                    d.velocity += player.velocity;
                 }
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("WretchedPouchCharge", FargoTexture.Content.Items.Accessories.Eternity.WretchedPouch.Asset.Value, Color.DarkMagenta,
@@ -98,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
                     vel *= 11f;
 
-                    SoundEngine.PlaySound(SoundID.Item103, player.Center);
+                    SoundEngine.PlaySound(SoundID.Item103 with { Pitch = -0.1f}, player.Center);
 
                     int dam = 40 + (int)(40 * charge * 6);
                     dam = (int)(dam * player.ActualClassDamage(DamageClass.Magic));

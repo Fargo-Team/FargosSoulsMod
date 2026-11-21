@@ -80,7 +80,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(1);
-            NPC.boss = true;
 
             NPC.trapImmune = true;
 

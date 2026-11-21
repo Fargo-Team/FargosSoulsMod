@@ -70,8 +70,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(6);
-            NPC.boss = true;
-
 
             NPC.dontTakeDamage = false;
         }

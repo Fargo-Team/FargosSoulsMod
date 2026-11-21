@@ -47,12 +47,11 @@ ApprenticeEnchant: {
 	DisplayName: Зачарование ученика
 	Tooltip:
 		'''
-		Поменяв оружие, вы продолжите им стрелять ещё 3 секунды
-		Предыдущее оружие наносит 1/5 своего урону
-		Расходуемые расходуются, мана тратится, боеприпасы выбираются
+		Ваши атаки сопровождаются волшебным огненным шаром
+		Шар обладает уникальными эффектами, зависящими от артефактов, в состав которых входят экипированные зачарования
 		«До идеала ещё далеко»
 		'''
-	WizardEffect: Урон предыдущего оружия увеличен до 1/3
+	WizardEffect: Урон огненного шара увеличен
 }
 
 AshWoodEnchant: {
@@ -181,12 +180,11 @@ DarkArtistEnchant: {
 	DisplayName: Зачарование тёмного мастера
 	Tooltip:
 		'''
-		Поменяв оружие, вы продолжите им стрелять ещё 3 секунды
-		Предыдущее оружие наносит 1/5 своего урону
-		Также вместе с этим оружием самонаводящимися шарами огня будет стрелять стражник-огнестрел
+		Ваши атаки сопровождаются слабо самонаводящимся огненным шаром
+		Шар обладает уникальными эффектами, зависящими от артефактов, в состав которых входят экипированные зачарования
 		«Тени скрывают больше, чем кажется на первый взгляд»
 		'''
-	WizardEffect: Урон предыдущего оружия увеличен до 1/3
+	WizardEffect: Урон огненного шара увеличен
 }
 
 EbonwoodEnchant: {
@@ -844,7 +842,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Увеличивает скорость передвижения и ускорение и излучает свет
 		«Был здесь ещё с Большого взрыва»
 		'''
-	// ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
+	ApprenticeEffect: Огненный шар ненадолго увеличивает урон на 6% при попадании
 }
 
 EarthForce: {
@@ -866,7 +864,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Увеличивает скорость и высоту прыжка; удерживайте ВНИЗ, чтобы падать быстрее
 		«Благословение Геи озаряет вас»
 		'''
-	// ApprenticeEffect: Fireball inflicts damage over time on enemies
+	ApprenticeEffect: Огненный шар наносит постепенный урон врагам
 }
 
 LifeForce: {
@@ -889,7 +887,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Усиливает дружественных пчёл
 		«Не трясти!!!»
 		'''
-	// ApprenticeEffect: Fireball drops a small health pickup on hit
+	ApprenticeEffect: Огненный шар выпускает маленькую подбираемую лечащую душу при попадании
 }
 
 NatureForce: {
@@ -905,23 +903,22 @@ NatureForce: {
 		[i:FargowiltasSouls/ShroomiteEnchant] Грибы восстанавливают 50 ОЗ, накапливают споры и накладывают на вас «Силу грибов» на 20 секунд
 		«Познали все секреты дикой природы»
 		'''
-	// ApprenticeEffect: Fireball is stronger when initially formed
+	ApprenticeEffect: Огненный шар наносит больше урона в первые секунды существования
 }
 
 DeathForce: {
 	DisplayName: Артефакт Смерти
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Каждые 10 секунд попадания по врагам выпускают теневые усики
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant][i:FargowiltasSouls/NinjaEnchant] Каждые 10 секунд попадания по врагам выпускают теневые усики
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Даёт теневой рывок, который обнуляет вашу вертикальную скорость и можно направить по диагонали
 		[i:FargowiltasSouls/ShinobiEnchant] Каждые 4 секунды ваш рывок укрывает вас во тьму, делая вас неуязвимым во время рывка
 		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье и накладывает на врагов «Метку смерти»
-		[i:FargowiltasSouls/NecroEnchant] Из убитых врагов могут выпадать костяные кучи, усиливающие теневые усики при подборе
-		[i:FargowiltasSouls/NinjaEnchant] Постепенно усиливает усики пока вы двигаетесь медленно
-		[i:FargowiltasSouls/DarkArtistEnchant] Меняйте оружия, чтобы стрелять сразу несколькими и усиливать усики
+		[i:FargowiltasSouls/NecroEnchant] Убийства врагов усиливают теневые усики
+		[i:FargowiltasSouls/DarkArtistEnchant] Чем больше у вас экипировано артефактов, тем сильнее усики
 		«Темнее, темнее, ещё темнее»
 		'''
-	// ApprenticeEffect: Fireball temporarily increases critical strike chance by 6% on hit
+	ApprenticeEffect: Огненный шар ненадолго увеличивает шанс критического удара на 6% при попадании
 }
 
 SpiritForce: {
@@ -933,8 +930,8 @@ SpiritForce: {
 		[i:FargowiltasSouls/TikiEnchant] Увеличивает дальность хлыстов на 20%, урон хлыстов увеличивается с уроном любого класса, а хлысты улучшают урон ваших снарядов при попадании по ним
 		«Вознесись выше этого мира смертных»
 		'''
-	// ApprenticeEffect: Fireball homes in on nearby enemies
-	// DarkArtistEffect: Fireball homing strength increased
+	ApprenticeEffect: Огненный шар самонаводится на ближайших врагов
+	DarkArtistEffect: Огненный шар сильнее самонаводится на врагов
 }
 
 TerraForce: {
@@ -949,7 +946,7 @@ TerraForce: {
 		«Земля делится своей силой»
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/IronEnchant] Перековки всегда дают наилучший префикс, но стоят на 50% дороже, увеличивает дальность подбора предметов"
-	// ApprenticeEffect: Fireball explodes on hit
+	ApprenticeEffect: Огненный шар взрывается при попадании
 }
 
 TimberForce: {
@@ -964,7 +961,7 @@ TimberForce: {
 		[i:FargowiltasSouls/WoodEnchant] Вы получаете скидку в магазине, размер которой зависит от заполнения бестиария (работает в инвентаре и слотах для украшений)
 		«Воняет клеем для дерева»
 		'''
-	// ApprenticeEffect: Fireball has a shorter cooldown
+	ApprenticeEffect: Огненный шар вылетает чаще
 }
 
 WillForce: {
@@ -978,7 +975,7 @@ WillForce: {
 		[i:FargowiltasSouls/PlatinumEnchant] У врагов есть шанс 33% выронить больше добычи, зависящий от удачи
 		«Разум несокрушимой решимости»
 		'''
-	// ApprenticeEffect: Fireball reduces defense of enemies
+	ApprenticeEffect: Огненный шар уменьшает защиту поражённых врагов
 }
 
 AnabasisCell: {
@@ -1907,8 +1904,8 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/CosmoForce] Увеличивает ваши максимальную скорость и ускорение, уменьшает инерцию и улучшает эффекты экипированных зачарований
 		[i:FargowiltasSouls/WillForce] Улучшает восстановление здоровья и увеличивает хар-ки на средствах перемещения; успешные попадания дают доп. урон
 		[i:FargowiltasSouls/WillForce] Даёт постоянную «Силу гладиатора»; враги с шансом, завязанном на удаче, могут оставить больше добычи
-		[i:FargowiltasSouls/DeathForce] Даёт теневой рывок, а также неуязвимый рывок тени каждые 4 секунды; усиливает терра-лучи пока вы двигаетесь медленно
-		[i:FargowiltasSouls/DeathForce] При смене оружия вы какое-то время продолжаете атаковать предыдущим; убийства врагов усиливают терра-лучи
+		[i:FargowiltasSouls/DeathForce] Даёт теневой рывок, а также неуязвимый рывок тени каждые 4 секунды
+		[i:FargowiltasSouls/DeathForce] Убийства врагов усиливают терра-лучи
 		[i:FargowiltasSouls/SpiritForce] Зелья лечения могут лечить сверх максимума на 150 ОЗ; попадания хлыстами по миньонам и снарядам усиливают их
 		[i:FargowiltasSouls/SpiritForce] Если ваше здоровье достигнет 0, вы воскреснете с 300 ОЗ
 		[i:FargowiltasSouls/NatureForce] Терра-лучи похищают здоровье, увеличивают наносимый урон и уменьшают получаемый урон, если попадают во врага близко к вам
@@ -4638,6 +4635,6 @@ ApprenticeBooster: {
 }
 
 TheCreationOfSquirrel: {
-	// DisplayName: The Creation of Squirrel
-	// Tooltip: "'Donald Mor.'"
+	DisplayName: «Сотворение белки»
+	Tooltip: «Дональд Мор.»
 }

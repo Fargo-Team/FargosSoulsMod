@@ -185,7 +185,7 @@ AtrophiedBuff: {
 
 BerserkedBuff: {
 	DisplayName: Свирепость
-	Description: Урон и скорость атаки увеличены, защита снижена, вы не можете себя контролировать
+	Description: Скорость атаки увеличена, защита снижена, вы не можете себя контролировать
 }
 
 BloodDrinkerBuff: {
@@ -433,8 +433,8 @@ PlanterasChildBuff: {
 }
 
 LithosphericLanternBuff: {
-	// DisplayName: Glooming Lantern
-	// Description: The Glooming Lantern will protect you
+	DisplayName: Мрачный фонарь
+	Description: Мрачный фонарь защищает вас
 }
 
 SaucerMinionBuff: {
@@ -777,8 +777,8 @@ GuttedHeartCDBuff: {
 }
 
 BeeDamageBuff: {
-	// DisplayName: Bzzzzzzzz
-	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
 }
 
 ShadowAmplifyBuff: {
@@ -787,8 +787,8 @@ ShadowAmplifyBuff: {
 }
 
 HiveDamageBuff: {
-	// DisplayName: Bzzzzzzzz
-	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
 }
 
 AdeptBuffUser: {
@@ -822,16 +822,16 @@ TailWhipDebuff: {
 }
 
 ApprenticeEarthBuff: {
-	// DisplayName: Apprentice Earth Buff
-	// Description: The earth curses you
+	DisplayName: Проклятье ученика
+	Description: Сама Земля проклинает вас
 }
 
 ApprenticeBuff: {
-	// DisplayName: Apprentice's Blessing
-	// Description: Your body feels stronger
+	DisplayName: Благословение ученика
+	Description: Ваше тело наполняется силой
 }
 
 ApprenticeWillBuff: {
-	// DisplayName: Apprentice Will Buff
-	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
+	DisplayName: Воля ученика
+	Description: Ваша броня ослабела
 }

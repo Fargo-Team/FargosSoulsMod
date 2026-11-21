@@ -8,7 +8,7 @@ This repository contains the source code for Fargo's Souls Mod, maintained by th
 
 The recommended way to install Fargo's Souls Mod is through the official Steam Workshop or the in-game tModLoader Mod Browser.
 
-- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=...)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)
 
 
 ## Development

@@ -4602,3 +4602,8 @@ TheCreationOfSquirrel: {
 	DisplayName: The Creation of Squirrel
 	Tooltip: "'Donald Mor.'"
 }
+
+AcornSign: {
+	DisplayName: Acorn Sign
+	Tooltip: ""
+}

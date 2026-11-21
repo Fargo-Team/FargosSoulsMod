@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         {
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-            target.AddBuff(BuffID.OnFire, 300);
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override void OnKill(int timeLeft)

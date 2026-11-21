@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-            target.AddBuff(BuffID.OnFire, 300);
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override Color? GetAlpha(Color lightColor) =>  Color.White * Projectile.Opacity;

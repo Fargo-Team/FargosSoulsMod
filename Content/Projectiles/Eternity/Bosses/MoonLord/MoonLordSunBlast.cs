@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             {
                 SoundEngine.PlaySound(SoundID.Item89 with { Volume = 0.3f, MaxInstances = 4}, Projectile.Center);
                 Projectile.position = Projectile.Center;
-                Projectile.scale = Projectile.localAI[2] == 0 ? Main.rand.NextFloat(1.5f, 4f) //ensure no gaps
+                Projectile.scale = Projectile.localAI[2] == 0 ? Main.rand.NextFloat(2f, 3f) //ensure no gaps
                     : 3f;
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
                 Projectile.width = (int)(Projectile.width * Projectile.scale);
@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             {
                 if (WorldSavingSystem.EternityMode)
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-                target.AddBuff(BuffID.OnFire, 300);
+                else target.AddBuff(BuffID.OnFire, 300);
             }
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

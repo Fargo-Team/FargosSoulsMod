@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             globalNPC.NecroDamage += damage;
 
-            if (player.FargoSouls().TerrariaSoul)
+            if (!player.HasEffectEnchant<NecroEffect>())
             {
                 return;
             }

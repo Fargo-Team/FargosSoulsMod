@@ -106,6 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+            else target.AddBuff(BuffID.OnFire, 300);
             Projectile.timeLeft = 0;
         }
 

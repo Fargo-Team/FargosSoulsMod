@@ -501,13 +501,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
             Texture2D glowmask = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/Champions/Earth/{Name}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
 
-            if (NPC.dontTakeDamage)
-            {
-                Vector2 offset = Vector2.UnitX * Main.rand.NextFloat(-180, 180);
-                Main.EntitySpriteDraw(texture, NPC.Center + offset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, NPC.GetAlpha(drawColor) * 0.5f, NPC.rotation, origin2, NPC.scale, effects, 0);
-                Main.EntitySpriteDraw(glowmask, NPC.Center + offset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, NPC.GetAlpha(drawColor) * 0.5f, NPC.rotation, origin2, NPC.scale, effects, 0);
-            }
-
             if (NPC.ai[0] == 1)
             {
                 Main.spriteBatch.UseBlendState(BlendState.Additive);

@@ -86,8 +86,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (rot > arcWidth)
                 return false;
 
-            if (target.Distance(basePos) < Radius - 20 && target.Distance(basePos) > Radius * 0.75f)
+            if (target.Distance(basePos) < Radius && target.Distance(basePos) > Radius * 0.5f)
+            {
                 return base.CanHitPlayer(target);
+            }
             return false;
         }
         public override bool? CanDamage()

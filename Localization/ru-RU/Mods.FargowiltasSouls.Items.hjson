@@ -4638,3 +4638,8 @@ TheCreationOfSquirrel: {
 	DisplayName: «Сотворение белки»
 	Tooltip: «Дональд Мор.»
 }
+
+AcornSign: {
+	// DisplayName: Acorn Sign
+	// Tooltip: ""
+}

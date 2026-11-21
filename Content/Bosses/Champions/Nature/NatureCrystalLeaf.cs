@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
     public class NatureCrystalLeaf : MutantBoss.MutantCrystalLeaf
     {
-        public override string Texture => "Terraria/Images/Projectile_226";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.CrystalLeaf);
 
         public override void SetDefaults()
         {
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 }
             }
 
-            Lighting.AddLight(Projectile.Center, 0.1f, 0.4f, 0.2f);
+            //Lighting.AddLight(Projectile.Center, 0.1f, 0.4f, 0.2f);
             Projectile.scale = (Main.mouseTextColor / 200f - 0.35f) * 0.2f + 0.95f;
             Projectile.scale *= 2;
 

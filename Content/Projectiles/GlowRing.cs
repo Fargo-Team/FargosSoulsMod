@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (npc != null)
                 Projectile.Center = npc.Center;
 
-            float scale = 12f;
+            float scale = 8f;
             int maxTime = 30;
             bool customScaleAlpha = false;
 

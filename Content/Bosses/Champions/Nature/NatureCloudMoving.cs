@@ -39,12 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Lighting.AddLight(Projectile.Center, 0.5f, 0.75f, 1f);
 
             Projectile.rotation = Projectile.rotation + Projectile.velocity.X * 0.02f;
-            if (++Projectile.frameCounter > 4)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame > 3)
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(4);
         }
 
         public override void OnKill(int timeLeft)

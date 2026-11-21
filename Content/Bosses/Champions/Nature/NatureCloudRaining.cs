@@ -36,8 +36,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void AI()
         {
-            Lighting.AddLight(Projectile.Center, 0.5f, 0.75f, 1f);
-
             float time = WorldSavingSystem.MasochistModeReal ? 12 : 20;
             if (++Projectile.ai[0] > time)
             {
@@ -51,22 +49,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 }
             }
 
-            if (++Projectile.ai[1] > 450)
-            {
-                Projectile.alpha += 5;
-                if (Projectile.alpha > 255)
-                {
-                    Projectile.alpha = 255;
-                    Projectile.Kill();
-                }
-            }
+            if (Projectile.Opacity < 1f)
+                Projectile.Opacity += 0.1f;
+            if (Projectile.timeLeft <= 20)
+                Projectile.Opacity = MathHelper.Lerp(0f, 1f, Projectile.timeLeft / 20f);
 
-            if (++Projectile.frameCounter > 8)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame > 5)
-                    Projectile.frame = 0;
-            }
+            if (Projectile.ai[1] < Projectile.scale - 0.5f)
+                Projectile.ai[1] += 0.1f;
+
+            Projectile.Animate(8);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -75,18 +66,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Vector2 drawPos = Projectile.GetDrawPosition();
             Rectangle frame = Projectile.GetDefaultFrame();
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
+            Vector2 scale = new(Projectile.ai[1] + 0.5f, Projectile.scale + (Utils.Remap(Projectile.ai[1], 0.5f, Projectile.scale - 0.5f, -1f, 0f)));
 
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                Color glowColor = Color.Gray;
-
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(Color.Gray * Projectile.Opacity), Projectile.rotation, frame.Size() / 2, scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White * Projectile.Opacity), Projectile.rotation, frame.Size() / 2, scale, spriteEffects);
             return false;
         }
     }

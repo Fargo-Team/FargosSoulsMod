@@ -411,7 +411,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             RangedSoul = false;
             SummonSoul = false;
             ColossusSoul = false;
-            SupersonicSoul = false;
             WorldShaperSoul = false;
             FlightMasterySoul = false;
             BuilderMode = false;
@@ -515,7 +514,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             Oiled = false;
             Slimed = false;
             noDodge = false;
-            NoMomentum = false;
             Bloodthirsty = false;
             DisruptedFocus = false;
             BaronsBurden = false;

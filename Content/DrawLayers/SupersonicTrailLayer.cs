@@ -67,8 +67,11 @@ namespace FargowiltasSouls.Content.DrawLayers
         public Color TrailColor = Color.White;
         public override void DrawPlayer(Camera camera)
         {
+            if (!Player.Alive())
+                return;
             bool mutantSet = Player.FargoSouls().MutantSetBonusItem != null;
-            if (!(Player.Alive() && (mutantSet || Player.FargoSouls().SupersonicSoul && (!Player.FargoSouls().DimensionSoul || Player.GetCooldown<SupersonicDashEffect>() > 0))))
+            bool supersonic = Player.TryGetModPlayer(out SupersonicPlayer sPlayer) && sPlayer.SupersonicSoul && !sPlayer.hideVisual && (!Player.FargoSouls().DimensionSoul || Player.GetCooldown<SupersonicDashEffect>() > 0);
+            if (!mutantSet && !supersonic)
                 return;
 
             int totalShadows = 4;

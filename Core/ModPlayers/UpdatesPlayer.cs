@@ -289,8 +289,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddEffect<RainbowHealEffect>(ModContent.GetInstance<ConcentratedRainbowMatter>().Item);
             }
 
-
-            if (NoMomentum && !Player.mount.Active)
+            if (!Player.mount.Active && Player.TryGetModPlayer(out SupersonicPlayer sPlayer) && sPlayer.NoMomentum)
             {
                 Player.runAcceleration *= 5f;
                 Player.runSlowdown *= 5f;

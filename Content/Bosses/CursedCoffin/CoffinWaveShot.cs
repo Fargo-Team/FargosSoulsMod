@@ -1,10 +1,10 @@
 ﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -24,8 +24,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void SetDefaults()
         {
-            Projectile.width = 18;
-            Projectile.height = 18;
+            Projectile.width = Projectile.height = 18;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
@@ -36,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void OnSpawn(IEntitySource source)
         {
-            if (source is EntitySource_Parent parent && parent.Entity is NPC npc && npc.ModNPC is VagrantSoul soul)
+            if (source is EntitySource_Parent parent && parent.Entity is NPC npc && npc.ModNPC is VagrantSoul)
             {
                 Projectile.tileCollide = false;
                 Projectile.light = 0;
@@ -57,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.velocity = Projectile.velocity.RotatedBy(rot);
 
             float accel = WorldSavingSystem.MasochistModeReal ? 1.012f : 1.008f;
-            if (Projectile.velocity.Length() < 11f)
+            if (Projectile.velocity.LengthSquared() < 11f.Squared())
                 Projectile.velocity *= accel;
 
             Projectile.ai[1]++;
@@ -66,9 +65,21 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 2);
         }
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(Projectile.tileCollide);
+            writer.Write(Projectile.light);
+            writer.Write((byte)Projectile.frame);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Projectile.tileCollide = reader.ReadBoolean();
+            Projectile.light = reader.ReadSingle();
+            Projectile.frame = reader.ReadByte();
+        }
         private static readonly Color GlowColor = new(224, 196, 252, 0);
 
-        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters>? Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
@@ -84,8 +95,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
 
             //draw projectile
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
+            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;

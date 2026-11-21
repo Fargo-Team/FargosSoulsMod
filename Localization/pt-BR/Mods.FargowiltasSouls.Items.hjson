@@ -4705,3 +4705,8 @@ ApprenticeBooster: {
 	// DisplayName: Apprentice Booster
 	// Tooltip: ""
 }
+
+TheCreationOfSquirrel: {
+	// DisplayName: The Creation of Squirrel
+	// Tooltip: "'Donald Mor.'"
+}

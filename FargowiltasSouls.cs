@@ -15,6 +15,7 @@ using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
@@ -174,6 +175,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
 
             TrojanSquirrel.LoadHeadIcon();
+            DeviBoss.LoadHeadIcon();
             AbomBoss.LoadHeadIcon();
 
             List<TitleLinkButton> titleLinks = fargoTitleLinks;

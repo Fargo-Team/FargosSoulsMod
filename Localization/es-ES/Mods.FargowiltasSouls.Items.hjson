@@ -47,12 +47,11 @@ ApprenticeEnchant: {
 	// DisplayName: Apprentice Enchantment
 	/* Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Consumables are consumed, mana is spent, and ammo is selected
+		Attacks are accompanied by a magical fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'A long way to perfection'
 		''' */
-	// WizardEffect: Secondary weapon damage increased to a third
+	// WizardEffect: Increased base fireball damage
 }
 
 AshWoodEnchant: {
@@ -181,12 +180,11 @@ DarkArtistEnchant: {
 	// DisplayName: Dark Artist Enchantment
 	/* Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
+		Attacks are accompanied by a weakly homing fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'The shadows hold more than they seem'
 		''' */
-	// WizardEffect: Secondary weapon damage increased to a third
+	// WizardEffect: Increased base fireball damage
 }
 
 EbonwoodEnchant: {
@@ -836,6 +834,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Increases movement speed, acceleration, and provides light
 		'Been around since the Big Bang'
 		''' */
+	// ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
 }
 
 EarthForce: {
@@ -857,6 +856,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
+	// ApprenticeEffect: Fireball inflicts damage over time on enemies
 }
 
 LifeForce: {
@@ -879,6 +879,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		''' */
+	// ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -894,6 +895,7 @@ NatureForce: {
 		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 life and consuming them builds up spores and grants Mushroom Power
 		'Tapped into every secret of the wilds'
 		''' */
+	// ApprenticeEffect: Fireball is stronger when initially formed
 }
 
 DeathForce: {
@@ -906,9 +908,10 @@ DeathForce: {
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
-		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
+		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
+	// ApprenticeEffect: Fireball temporarily increases critical strike chance by 6% on hit
 }
 
 SpiritForce: {
@@ -920,6 +923,8 @@ SpiritForce: {
 		[i:FargowiltasSouls/TikiEnchant] Increases whip range by 20%, whips scale with any class, and empower your projectiles they hit
 		'Ascend from this mortal realm'
 		''' */
+	// ApprenticeEffect: Fireball homes in on nearby enemies
+	// DarkArtistEffect: Fireball homing strength increased
 }
 
 TerraForce: {
@@ -934,6 +939,7 @@ TerraForce: {
 		'The land lends its strength'
 		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/IronEnchant] Your reforges always grant a great prefix for +50% cost, increases item grab range"
+	// ApprenticeEffect: Fireball explodes on hit
 }
 
 TimberForce: {
@@ -948,6 +954,7 @@ TimberForce: {
 		[i:FargowiltasSouls/WoodEnchant] You gain a shop discount based on bestiary completion (works in inventory and vanity)
 		'It reeks of wood glue'
 		''' */
+	// ApprenticeEffect: Fireball has a shorter cooldown
 }
 
 WillForce: {
@@ -961,6 +968,7 @@ WillForce: {
 		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop extra loot
 		'A mind of unbreakable determination'
 		''' */
+	// ApprenticeEffect: Fireball reduces defense of enemies
 }
 
 AnabasisCell: {
@@ -4609,4 +4617,9 @@ TailWhip: {
 TrojanSquirrelUnfinished: {
 	// DisplayName: Trojan Squirrel Unfinished
 	// Tooltip: "'hi blast'"
+}
+
+ApprenticeBooster: {
+	// DisplayName: Apprentice Booster
+	// Tooltip: ""
 }

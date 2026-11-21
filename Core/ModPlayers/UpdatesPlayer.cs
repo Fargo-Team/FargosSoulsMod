@@ -602,6 +602,14 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             Player.IncrementCooldownTowards<PlatformFallthroughEffect>(-1, 0);
 
+            if (ApprenticeBuffActive)
+            {
+                if (Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()))
+                    Player.GetDamage(DamageClass.Generic) += 0.06f;
+                if (Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>()))
+                    Player.GetCritChance(DamageClass.Generic) += 0.06f;
+            }
+
             if (RainDRTimer > 0)
                 RainDRTimer--;
 

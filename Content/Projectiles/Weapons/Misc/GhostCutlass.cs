@@ -86,8 +86,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             if (Projectile.timeLeft < 5) Projectile.Opacity -= 0.2f;
             if (Projectile.timeLeft == maxTime)
             {
-                Projectile.scale = owner.GetAdjustedItemScale(owner.HeldItem);
-                Projectile.Resize((int)(Projectile.scale * 44), (int)(Projectile.scale * 44));
                 Projectile.timeLeft = (int)effectiveMaxTime-1;
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
                 Projectile.Center = owner.Center + new Vector2(1, 0).RotatedBy(owner.AngleTo(owner.FargoSouls().LocalMousePosition));

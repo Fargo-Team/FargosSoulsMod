@@ -861,6 +861,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/WizardEnchant] 升级所有魔石的效果
 		“自宇宙大爆炸以来就一直存在”
 		'''
+	// ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
 }
 
 EarthForce: {
@@ -886,6 +887,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
+	// ApprenticeEffect: Fireball inflicts damage over time on enemies
 }
 
 LifeForce: {
@@ -913,6 +915,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		''' */
+	// ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -930,6 +933,7 @@ NatureForce: {
 		[i:FargowiltasSouls/RainEnchant] 产生一把伞，可从上方抵挡最多200点伤害
 		“走遍荒野的每一个秘密角落”
 		'''
+	// ApprenticeEffect: Fireball is stronger when initially formed
 }
 
 DeathForce: {
@@ -942,9 +946,10 @@ DeathForce: {
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
-		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
+		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
+	// ApprenticeEffect: Fireball temporarily increases critical strike chance by 6% on hit
 }
 
 SpiritForce: {
@@ -956,6 +961,8 @@ SpiritForce: {
 		[i:FargowiltasSouls/TikiEnchant] 鞭子范围增加，鞭子伤害和暴击改为受最高职业伤害和暴击加成，并且能增强其击中的弹幕
 		“飘飘乎如遗世独立，羽化而登仙”
 		'''
+	// ApprenticeEffect: Fireball homes in on nearby enemies
+	// DarkArtistEffect: Fireball homing strength increased
 }
 
 TerraForce: {
@@ -972,6 +979,7 @@ TerraForce: {
 		“大地赐予它力量”
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/IronEnchant] 重铸消耗额外50%钱币来获得更高级的前缀，增加物品拾取范围"
+	// ApprenticeEffect: Fireball explodes on hit
 }
 
 TimberForce: {
@@ -987,6 +995,7 @@ TimberForce: {
 		[i:FargowiltasSouls/WoodEnchant] 根据图鉴完成情况获得商店折扣（在背包和装饰栏中也会生效）
 		“很硬”
 		'''
+	// ApprenticeEffect: Fireball has a shorter cooldown
 }
 
 WillForce: {
@@ -1001,6 +1010,7 @@ WillForce: {
 		[i:FargowiltasSouls/PlatinumEnchant] 33% chance for enemies to drop loot 4 more times
 		“矢志不渝”
 		'''
+	// ApprenticeEffect: Fireball reduces defense of enemies
 }
 
 AnabasisCell: {
@@ -4728,4 +4738,9 @@ TailWhip: {
 TrojanSquirrelUnfinished: {
 	// DisplayName: Trojan Squirrel Unfinished
 	// Tooltip: "'hi blast'"
+}
+
+ApprenticeBooster: {
+	// DisplayName: Apprentice Booster
+	// Tooltip: ""
 }

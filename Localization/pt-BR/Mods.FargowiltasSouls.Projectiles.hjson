@@ -503,7 +503,6 @@ FrostIcicle.DisplayName: Gelo Congelado
 GladiatorJavelin.DisplayName: Dardo
 GrowingPumpkin.DisplayName: Abóbora
 IronParry.DisplayName: Bloqueio de Ferro
-MegaFlameburst.DisplayName: Mega Chamas Explosivas
 NecroGrave.DisplayName: Necro Túmulo
 PalladOrb.DisplayName: Esfera de Cura de Paládio
 PumpkinFlame.DisplayName: Chama
@@ -1016,8 +1015,8 @@ PlasmaProj.DisplayName: Raio de Plasma
 // CoinProjectile.DisplayName: Coin
 // NinjaShuriken.DisplayName: Ninja Shuriken
 // RocksongHeld.DisplayName: Rocksong
-// RocksongProj.DisplayName: Pebble
 // RocksongProjHostile.DisplayName: Rocksong
+// RocksongProj.DisplayName: Pebble
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
 // BeeVisual.DisplayName: Bee Visual
@@ -1048,3 +1047,19 @@ PlasmaProj.DisplayName: Raio de Plasma
 // TailWhipProj.DisplayName: Tail Whip
 // EridanusExplosion.DisplayName: Eridanus Bullet
 // EridanusMeteor.DisplayName: Eridanus Meteor
+// ApprenticeFireball.DisplayName: Apprentice Fireball
+// ApprenticeExplosion.DisplayName: Apprentice Explosion
+// DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
+// FakeHeartGravity.DisplayName: Fake Heart Gravity
+// DeviFrostStaff.DisplayName: Devi Frost Staff
+// DeviHeartStaff.DisplayName: Devi Heart Staff
+// DeviMagesStaff.DisplayName: Devi Mages Staff
+// DeviMimicStaff.DisplayName: Devi Mimic Staff
+// DeviWyvernStaff.DisplayName: Devi Wyvern Staff
+// DeviRay.DisplayName: Devi Ray
+// DeviRayStaff.DisplayName: Devi Ray Staff
+// HeartilleryHat.DisplayName: Heartillery Hat
+// DeviDeathrayStaff.DisplayName: Devi Deathray Staff
+// DeviInferno.DisplayName: Devi Inferno
+// DeviAxeDash.DisplayName: Devi Axe Dash
+// DeviAxeSlam.DisplayName: Devi Axe Slam

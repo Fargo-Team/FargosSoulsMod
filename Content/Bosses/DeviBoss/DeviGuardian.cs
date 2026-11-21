@@ -5,8 +5,10 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviGuardian : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviGuardian.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -84,11 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor =
-                SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-
-            var tex = "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
-            Texture2D texture = recolor ? ModContent.Request<Texture2D>(tex + "_Recolor").Value : ModContent.Request<Texture2D>(tex).Value;
+            Texture2D texture = FargoSoulsUtil.EModeRespritesActive ? FargoTexture.Content.Bosses.DeviBoss.DeviGuardian_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
             var drawPos = Projectile.GetDrawPosition();
 
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw

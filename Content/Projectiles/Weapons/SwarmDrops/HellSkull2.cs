@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class HellSkull2 : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviGuardian.KEY;
 
         public float targetRotation;
 

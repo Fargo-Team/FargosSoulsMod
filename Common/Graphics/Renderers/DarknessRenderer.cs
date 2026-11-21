@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             Opacity = float.Clamp(Opacity, 0, 1);
 
             var devi = FargoSoulsUtil.NPCExists(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
-            bool border = devi.ai[0] == 15 || devi.ai[0] == 14 || devi.ai[0] == 13 || devi.ai[0] == 12 || devi.ai[0] == 11;
+            bool border = devi.ai[0] == 14 || devi.ai[0] == 13 || devi.ai[0] == 12;
 
             if (!border)
             {

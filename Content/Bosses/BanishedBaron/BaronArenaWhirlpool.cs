@@ -1,6 +1,9 @@
 ﻿using Daybreak.Common.Rendering;
-
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -11,8 +14,10 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -288,13 +293,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 for (int i = 0; i < count; i++)
                 {
                     const int centerOffset = 0;
-                    float randX = Main.rand.NextFloat(-60, 60);
                     float posOffsetY = Main.rand.NextFloat(-Main.screenHeight * 0.5f, Main.screenHeight * 0.5f);
 
                     Vector2 pos = location + new Vector2((threshold + centerOffset) * side, posOffsetY);
 
-                    var p = new LightningBoltParticle(pos, Vector2.Zero, Color.Lerp(Color.Purple, Color.Violet, 0.65f) * 0.7f, 25, new Vector2(1, 1), Main.rand.NextFloat(MathHelper.PiOver2));
-                    p.Spawn();
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = Vector2.Zero, DrawColor = Color.Lerp(Color.Purple, Color.Violet, 0.65f) * 0.7f, Lifetime = 25, Scale = new Vector2(1.5f, 0.25f) * 2f, Rotation = Main.rand.NextFloat(MathHelper.PiOver2) + i};
+                    ElectricParticleEmitter.SpawnFadingLightningBolt(p, pixelated: false, fadeInRatio: 0.5f, fadeOutRatio: 0.5f, easingFunction: Easing.InOutSine, bloomOpacity:1, bloomScale:new Vector2(1.5f,2), bloomColor: p.DrawColor * 0.65f);
                 }
             }
 

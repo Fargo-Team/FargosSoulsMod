@@ -503,7 +503,6 @@ FrostIcicle.DisplayName: Морозная сосулька
 GladiatorJavelin.DisplayName: Копьё
 GrowingPumpkin.DisplayName: Тыква
 IronParry.DisplayName: Железное парирование
-MegaFlameburst.DisplayName: Мега огнемёт
 NecroGrave.DisplayName: Некро-могила
 PalladOrb.DisplayName: Палладиевая сфера жизни
 PumpkinFlame.DisplayName: Пламя
@@ -1016,8 +1015,8 @@ HiveHornet.DisplayName: Оса
 CoinProjectile.DisplayName: Монета
 NinjaShuriken.DisplayName: Сюрикен
 RocksongHeld.DisplayName: Каменная песнь
-RocksongProj.DisplayName: Камешек
 RocksongProjHostile.DisplayName: Каменная песнь
+RocksongProj.DisplayName: Камешек
 RockSlam.DisplayName: Ударная волна
 BeeField.DisplayName: Поле
 BeeVisual.DisplayName: Пчёлы
@@ -1048,3 +1047,19 @@ MasterBeam.DisplayName: Луч Властителя
 TailWhipProj.DisplayName: Хвостохлыст
 // EridanusExplosion.DisplayName: Eridanus Bullet
 // EridanusMeteor.DisplayName: Eridanus Meteor
+// ApprenticeFireball.DisplayName: Apprentice Fireball
+// ApprenticeExplosion.DisplayName: Apprentice Explosion
+// DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
+// FakeHeartGravity.DisplayName: Fake Heart Gravity
+// DeviFrostStaff.DisplayName: Devi Frost Staff
+// DeviHeartStaff.DisplayName: Devi Heart Staff
+// DeviMagesStaff.DisplayName: Devi Mages Staff
+// DeviMimicStaff.DisplayName: Devi Mimic Staff
+// DeviWyvernStaff.DisplayName: Devi Wyvern Staff
+// DeviRay.DisplayName: Devi Ray
+// DeviRayStaff.DisplayName: Devi Ray Staff
+// HeartilleryHat.DisplayName: Heartillery Hat
+// DeviDeathrayStaff.DisplayName: Devi Deathray Staff
+// DeviInferno.DisplayName: Devi Inferno
+// DeviAxeDash.DisplayName: Devi Axe Dash
+// DeviAxeSlam.DisplayName: Devi Axe Slam

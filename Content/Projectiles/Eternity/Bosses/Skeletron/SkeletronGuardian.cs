@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 {
     public class SkeletronGuardian : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviGuardian.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
@@ -139,9 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-
-            Texture2D texture = recolor ? ModContent.Request<Texture2D>(Texture + "_Recolor").Value : TextureAssets.Projectile[Type].Value;
+            Texture2D texture = FargoSoulsUtil.EModeRespritesActive ? FargoTexture.Content.Bosses.DeviBoss.DeviGuardian_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
             var drawPos = Projectile.GetDrawPosition();
 
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw

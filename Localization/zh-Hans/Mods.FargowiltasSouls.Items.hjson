@@ -940,12 +940,11 @@ DeathForce: {
 	// DisplayName: Force of Death
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds hitting an enemy fires Shadow Tendrils
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant][i:FargowiltasSouls/NinjaEnchant] Every 10 seconds hitting an enemy fires Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
-		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
-		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
+		[i:FargowiltasSouls/NecroEnchant] Killing enemies empowers Shadow Tendrils
 		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
@@ -2015,8 +2014,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
 		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
-		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly
-		[i:FargowiltasSouls/DeathForce] Swap weapons to continue firing, and slain enemies empower Terra Bolts
+		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, killing enemies empower Terra Bolts, 
 		[i:FargowiltasSouls/SpiritForce] Healing potions can overheal up to 150 above max life, and your whips empower hit minions and projectiles
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range

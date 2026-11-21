@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,6 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRitual : BaseArena
     {
+        public override string Texture => FargoSoulsUtil.EmptyTexture;
         public DeviRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<DeviBoss>(), -1, 3) { }
 
         public override void SetStaticDefaults()

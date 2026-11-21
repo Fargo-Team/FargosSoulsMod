@@ -844,7 +844,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Увеличивает скорость передвижения и ускорение и излучает свет
 		«Был здесь ещё с Большого взрыва»
 		'''
-	// ApprenticeEffect: Fireball temporarily increases your damage on hit
+	// ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
 }
 
 EarthForce: {
@@ -866,7 +866,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Увеличивает скорость и высоту прыжка; удерживайте ВНИЗ, чтобы падать быстрее
 		«Благословение Геи озаряет вас»
 		'''
-	// ApprenticeEffect: Fireball inflicts a debuff on the enemy
+	// ApprenticeEffect: Fireball inflicts damage over time on enemies
 }
 
 LifeForce: {
@@ -934,6 +934,7 @@ SpiritForce: {
 		«Вознесись выше этого мира смертных»
 		'''
 	// ApprenticeEffect: Fireball homes in on nearby enemies
+	// DarkArtistEffect: Fireball homing strength increased
 }
 
 TerraForce: {

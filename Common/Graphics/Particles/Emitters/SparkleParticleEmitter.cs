@@ -14,7 +14,7 @@ public static class SparkleParticleEmitter
     private static Asset<Texture2D> SmallSparkleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.SmallSparkle.Asset;
     private static Asset<Texture2D> BigSparkleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.BigSparkle.Asset;
 
-    public static void SpawnBigSparkle(ParticleSpawnSettings settings, Func<float, float>? easingFunction = null, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
+    public static void SpawnBigSparkle(ParticleSpawnSettings settings, Func<float, float>? easingFunction = null, float rotationSpeed = 0f, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
     {
         FadeInOutParticle particle = GlobalParticlePools.FadeInOutParticlePool.RequestParticle();
         particle.SetBasicInfo(BigSparkleTexture);
@@ -27,11 +27,12 @@ public static class SparkleParticleEmitter
             particle.FadeEasingFunction = easingFunction;
 
         particle.VelocityMultiplier = new Vector2(0.99f);
+        particle.RotationIncrement = rotationSpeed;
 
         GlobalParticleSystem.AddParticleToSystem(particle, drawLayer, pixelated);
     }
 
-    public static void SpawnBigSparkleWithBloom(ParticleSpawnSettings settings, Func<float, float>? easingFunction = null, Color? bloomColor = null, float bloomOpacity = 1f, Vector2? bloomScale = null, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
+    public static void SpawnBigSparkleWithBloom(ParticleSpawnSettings settings, Func<float, float>? easingFunction = null, float rotationSpeed = 0f, Color? bloomColor = null, float bloomOpacity = 1f, Vector2? bloomScale = null, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
     {
         FadeInOutBackglowParticle particle = GlobalParticlePools.FadeInOutBackglowParticlePool.RequestParticle();
         particle.SetBasicInfo(BigSparkleTexture);
@@ -44,6 +45,7 @@ public static class SparkleParticleEmitter
             particle.FadeEasingFunction = easingFunction;
 
         particle.VelocityMultiplier = new Vector2(0.99f);
+        particle.RotationIncrement = rotationSpeed;
         particle.BackingBloomDrawColor = bloomColor ?? Color.White;
         particle.BackingBloomOpacity = bloomOpacity;
         particle.BackingBloomScale = bloomScale ?? Vector2.One;

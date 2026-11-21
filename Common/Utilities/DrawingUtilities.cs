@@ -157,14 +157,20 @@ namespace FargowiltasSouls
                 Main.spriteBatch.ResetToDefault();
             }
         }
-        public static void ProjectileWithTrailDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, int? trailLength = null, bool additiveTrail = false, bool alsoAdditiveMainSprite = true)
+        public static void ProjectileWithTrailDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, int? trailLength = null, bool additiveTrail = false, bool alsoAdditiveMainSprite = true, Rectangle? frame = null)
         {
             drawPos ??= projectile.Center;
             texture ??= TextureAssets.Projectile[projectile.type].Value;
 
-            int sizeY = texture.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
-            int frameY = projectile.frame * sizeY;
-            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            Rectangle rectangle;
+            if (!frame.HasValue)
+            {
+                int sizeY = texture.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
+                int frameY = projectile.frame * sizeY;
+                rectangle = new(0, frameY, texture.Width, sizeY);
+            }
+            else
+                rectangle = frame.Value;
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
@@ -188,7 +194,7 @@ namespace FargowiltasSouls
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
-            GenericProjectileDraw(projectile, lightColor, texture, drawPos);
+            GenericProjectileDraw(projectile, lightColor, texture, drawPos, frame: rectangle);
             if (additiveTrail && alsoAdditiveMainSprite)
             {
                 Main.spriteBatch.ResetToDefault();

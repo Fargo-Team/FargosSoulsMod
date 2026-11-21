@@ -115,8 +115,28 @@ namespace FargowiltasSouls.Core
     }
     internal class DeviBossSceneEffect : ModSceneEffect
     {
-        public override int Music => ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, (musicMod.Version >= Version.Parse("0.1.4")) ? "Assets/Music/Strawberry_Sparkly_Sunrise" : "Assets/Music/LexusCyanixs") : MusicID.OtherworldlyHallow;
+        public override int Music
+        {
+            get
+            {
+                int music = MusicID.OtherworldlyHallow;
+                if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
+                {
+                    int realMusic = MusicLoader.GetMusicSlot(musicMod, (musicMod.Version >= Version.Parse("0.1.4")) ? "Assets/Music/Strawberry_Sparkly_Sunrise" : "Assets/Music/LexusCyanixs");
+
+                    int? type = ModSceneUtils.GetModNPC(this)?.Type;
+                    NPC? nPC = ModSceneUtils.SearchForNPC(type);
+                    bool Started = !(nPC?.ai[0] == 0 && nPC?.ai[1] < 90); // Not in spawn animation
+                    music = Started ? realMusic : MusicLoader.GetMusicSlot(Mod, "Assets/Sounds/Silent");
+
+                    if (nPC?.ai[0] == 0 && nPC?.ai[1] > 90) // Only the small bit after spawn animation
+                    {
+                        Main.musicFade[Main.curMusic] += 0.2f;
+                    }
+                }
+                return music;
+            }
+        }
         public override SceneEffectPriority Priority => SceneEffectPriority.BossLow;
         public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
         public override float GetWeight(Player player) => 0.530f;

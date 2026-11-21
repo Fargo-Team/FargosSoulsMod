@@ -861,7 +861,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/WizardEnchant] 升级所有魔石的效果
 		“自宇宙大爆炸以来就一直存在”
 		'''
-	// ApprenticeEffect: Fireball temporarily increases your damage on hit
+	// ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
 }
 
 EarthForce: {
@@ -887,7 +887,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		''' */
-	// ApprenticeEffect: Fireball inflicts a debuff on the enemy
+	// ApprenticeEffect: Fireball inflicts damage over time on enemies
 }
 
 LifeForce: {
@@ -962,6 +962,7 @@ SpiritForce: {
 		“飘飘乎如遗世独立，羽化而登仙”
 		'''
 	// ApprenticeEffect: Fireball homes in on nearby enemies
+	// DarkArtistEffect: Fireball homing strength increased
 }
 
 TerraForce: {

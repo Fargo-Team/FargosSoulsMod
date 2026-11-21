@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     if (currentTile.WallType == WallID.None)
                     {
-                        npc.AddBuff(BuffID.Wet, 2);
+                        npc.AddBuff(BuffID.Wet, 2, true);
                     }
                 }
             }

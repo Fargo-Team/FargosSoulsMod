@@ -820,7 +820,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Asocial)
             {
-                KillPets();
                 Player.maxMinions = (int)(Player.maxMinions / 1.5);
                 Player.maxTurrets = (int)(Player.maxTurrets / 1.5);
             }

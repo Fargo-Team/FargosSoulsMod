@@ -1449,41 +1449,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-        private void KillPets()
-        {
-            int petId = Player.miscEquips[0].buffType;
-            int lightPetId = Player.miscEquips[1].buffType;
-
-            Player.buffImmune[petId] = true;
-            Player.buffImmune[lightPetId] = true;
-
-            Player.ClearBuff(petId);
-            Player.ClearBuff(lightPetId);
-
-            //memorizes Player selections
-            if (!WasAsocial)
-            {
-                HidePetToggle0 = Player.hideMisc[0];
-                HidePetToggle1 = Player.hideMisc[1];
-
-                WasAsocial = true;
-            }
-
-            //disables pet and light pet too!
-            if (!Player.hideMisc[0])
-            {
-                Player.TogglePet();
-            }
-
-            if (!Player.hideMisc[1])
-            {
-                Player.ToggleLight();
-            }
-
-            Player.hideMisc[0] = true;
-            Player.hideMisc[1] = true;
-        }
-
         public static void Squeak(Vector2 center, float volume = 1f)
         {
             if (!Main.dedServ)

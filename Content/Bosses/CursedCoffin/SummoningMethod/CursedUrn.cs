@@ -1,14 +1,12 @@
 ﻿using Fargowiltas.Content.Items.Summons.Abom;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Armor;
-using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -84,7 +82,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
             if (fail)
-                SpawnSoul(i, j);
+                SpawnSoul(i, j, false);
 
             if (!fail)
             {
@@ -100,24 +98,37 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         }
         public override bool RightClick(int i, int j)
         {
-            return SpawnSoul(i, j);
+            return SpawnSoul(i, j, true);
         }
-        public bool SpawnSoul(int i, int j)
+        public bool SpawnSoul(int i, int j, bool local)
         {
-            Player player = Main.LocalPlayer;
             if (WorldUpdatingSystem.VagrantSoul > -1)
                 return false;
 
-            Tile tile = Framing.GetTileSafely(i, j);
-            //account for possibly clicking on any part of the multi-tile, negate it to have coords of top left corner
-            i -= tile.TileFrameX / 18;
-            j -= tile.TileFrameY / 18;
-            //add offset to get the coord right above
-            i += 1;
-            j -= 1;
-            Vector2 spawnPos = new(i * 16, j * 16);
+            Point16 point = TileObjectData.TopLeft(i, j);
+            Vector2 spawnPos = new(point.X * 16 + 16, point.Y * 16 - 16);
             SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, spawnPos);
-            FargoSoulsUtil.NewNPCEasy(NPC.GetSource_NaturalSpawn(), spawnPos, ModContent.NPCType<VagrantSoul>());
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                // KillTile doesn't have an easy way to grab the interacting player so just substitute for it with closest player
+                Player? player;
+                if (Main.myPlayer == Main.maxPlayers) // Server
+                {
+                    player = FargoSoulsUtil.PlayerExists(Player.FindClosest(spawnPos, 1, 1));
+                    if (player == null)
+                        return false;
+                }
+                else // Singleplayer
+                {
+                    player = Main.LocalPlayer;
+                }
+                FargoSoulsUtil.NewNPCEasy(player.GetSource_TileInteraction(point.X, point.Y, "CursedUrn_VagrantSoul"), spawnPos, ModContent.NPCType<VagrantSoul>(), target: player.whoAmI);
+            }
+            else if (local) // Maybe add some sort of cooldown so it can't be spammed before everything can sync
+            {
+                // Sends data for server to run KillTile so it can handle the spawning itself
+                NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, point.X, point.Y, 1f);
+            }
             return true;
         }
         int animationTimer = 0;
@@ -126,8 +137,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             bool animate = true;
             if (WorldUpdatingSystem.VagrantSoul > -1 && Main.npc[WorldUpdatingSystem.VagrantSoul].ModNPC is VagrantSoul soul)
             {
-                Point soulPos = soul.UrnCenter.ToTileCoordinates();
-                if ((soulPos.X == i || soulPos.X == i - 1) && (soulPos.Y == j || soulPos.Y == j + 1 || soulPos.Y == j - 1))
+                int x = soul.UrnCenter.X;
+                int y = soul.UrnCenter.Y;
+                if ((x == i || x + 1 == i) && (y == j || y + 1 == j || y + 2 == j))
                     animate = false;
             }
             if (animate)

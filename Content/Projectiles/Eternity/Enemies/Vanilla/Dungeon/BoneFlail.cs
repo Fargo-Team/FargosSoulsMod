@@ -21,6 +21,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
     {
         public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.BoneFlail.KEY;
 
+        public static readonly SoundStyle FlailLoop = new("FargowiltasSouls/Assets/Sounds/Enemies/AngryBones/FlailLoop");
+
         public static Asset<Texture2D> Chain, Handle;
 
         public override void Load()
@@ -179,6 +181,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             return false;
         }
         public static int SwingTime => 200;
+        public bool playedSoundLoop;
         public override void AI()
         {
             if ((int)OwnerIndex >= 0 && (Main.npc[(int)OwnerIndex] == null || !Main.npc[(int)OwnerIndex].active || !AngryBones.AllBones.Contains(Main.npc[(int)OwnerIndex].type)))
@@ -221,7 +224,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     _ => 0
                 };
                 if (AttackState == 0)
-                {
+                {   
+
+                    if (!playedSoundLoop)
+                    {
+                        playedSoundLoop = true;
+                        SoundEngine.PlaySound(FlailLoop with { Volume = 0.55f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+                        {
+                            s.Position = Projectile.Center;
+                            if (Main.gameMenu || !Projectile.Alive() || AttackState != 0)
+                            {
+                                playedSoundLoop = false;
+                                return false;
+                            }
+
+                            return true;
+                        });
+                    }
                     owner.knockBackResist = 0.3f;
                     Projectile.tileCollide = false;
                     Projectile.rotation += MathHelper.ToRadians(15) * owner.direction;

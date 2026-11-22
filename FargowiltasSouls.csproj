@@ -49,10 +49,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Content\Items\Placables\SquirrelWorkshop\" />
-    <Folder Include="Properties\" />
-  </ItemGroup>
-  <ItemGroup>
     <Compile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
   </ItemGroup>
   <ItemGroup>

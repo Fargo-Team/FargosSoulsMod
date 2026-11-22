@@ -12,6 +12,7 @@ global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -65,6 +66,9 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.SquirrelWorkshop;
+using FargowiltasSouls.Content.Bosses.DragonSnatcher;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -515,6 +519,9 @@ namespace FargowiltasSouls
                 Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
                 BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, true, setWorkshop, true, 10f);
             }
+
+            Action<bool> setSnatcher = (value) => SnatcherWorldGeneration.ShouldGenerate = value;
+            BOBW?.Call(genToggle, Name, newFeature, ui + "SnatcherDen", ui + "TogglesSnatcherDen", Color.White, "FargowiltasSouls/Assets/Textures/Content/Bosses/DragonSnatcher/Drops/DragonSnatcherMask", true, setSnatcher, true, 10f);
         }
 
         public static void ManageMusicTimestop(bool playMusicAgain)

@@ -25,4 +25,4 @@ BoxLanternTileDefaults.MapEntry: НЕ БЛОК
 BoxLanternTileThree.MapEntry: Подвесной фонарь
 BoxLanternTileTwo.MapEntry: Подвесной фонарь
 BaronMonolithTile.MapEntry: Погодный радар
-// AcornSignTile.MapEntry: Acorn Sign
+AcornSignTile.MapEntry: Вывеска-жёлудь

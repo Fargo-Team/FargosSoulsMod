@@ -2734,11 +2734,11 @@ SnowballStaff: {
 }
 
 TheLightningRod: {
-	DisplayName: The Lightning Rod
+	DisplayName: Lightning Glaive
 	Tooltip:
 		'''
-		Charges power as it is spun
-		Damage decreases per hit when thrown
+		Throw a spinning glaive that eviscerates an area
+		The glaive zaps the closest enemy with electricity while spinning
 		'''
 }
 
@@ -4605,5 +4605,35 @@ TheCreationOfSquirrel: {
 
 AcornSign: {
 	DisplayName: Acorn Sign
+	Tooltip: ""
+}
+
+BurstingBulb: {
+	DisplayName: Bursting Bulb
+	Tooltip: Explodes into a cloud of venomous gas
+}
+
+JadeDragon: {
+	DisplayName: Jade Dragon
+	Tooltip:
+		'''
+		{$CommonItemTooltip.ArmorPenetration}
+		Uses gel for ammo
+		Fresh flames briefly inflict Venom
+		'''
+}
+
+DragonSnatcherMask: {
+	DisplayName: Dragon Snatcher Mask
+	Tooltip: ""
+}
+
+DragonSnatcherRelic: {
+	DisplayName: Dragon Snatcher Relic
+	Tooltip: ""
+}
+
+DragonSeed: {
+	DisplayName: Dragon Seed
 	Tooltip: ""
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
@@ -45,6 +45,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
+using Fargowiltas.Content.NPCs;
 
 namespace FargowiltasSouls.Core.Globals
 {

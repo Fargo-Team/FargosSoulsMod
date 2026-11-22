@@ -49,8 +49,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 }
             }
 
-            if (Projectile.Opacity < 1f)
-                Projectile.Opacity += 0.1f;
             if (Projectile.timeLeft <= 20)
                 Projectile.Opacity = MathHelper.Lerp(0f, 1f, Projectile.timeLeft / 20f);
 

@@ -265,7 +265,7 @@ namespace FargowiltasSouls.Content.NPCs
 
         public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
         {
-            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height);
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width * 3, NPC.height * 3);
         }
 
         int frame;

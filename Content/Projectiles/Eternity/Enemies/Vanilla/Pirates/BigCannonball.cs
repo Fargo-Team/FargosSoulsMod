@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
         public override bool PreDraw(ref Color lightColor)
         {
             
-            Asset<Texture2D> shadow = TextureAssets.Extra[178];
+            Asset<Texture2D> shadow = TextureAssets.Extra[ExtrasID.FairyQueenLance];
             
             Asset<Texture2D> ball = TextureAssets.Projectile[Projectile.type];
             Rectangle source = new(40, 0, shadow.Width() - 40, shadow.Height());

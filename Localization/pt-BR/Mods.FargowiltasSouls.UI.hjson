@@ -108,6 +108,8 @@ TitleLinks: {
 	''' */
 // SquirrelWorkshop: Squirrel Workshop
 // TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+// SnatcherDen: Snatcher Dens
+// TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
 // SquirrelWorkshopGen: Constructing a squirrely hideout...
 // ChestLootChanges: Chest Loot Changes
 // TogglesChestLootChanges: Toggles various changes to chest loot.

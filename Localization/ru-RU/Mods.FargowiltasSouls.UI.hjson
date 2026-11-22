@@ -109,6 +109,8 @@ TogglesEternity:
 	'''
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
+// SnatcherDen: Snatcher Dens
+// TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
 SquirrelWorkshopGen: Строим беличье убежище
 ChestLootChanges: Предметы в сундуках
 TogglesChestLootChanges: Переключает различные изменения, касающиеся новых предметов в сундуках.

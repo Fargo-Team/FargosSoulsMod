@@ -1,4 +1,7 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Content.NPCs;
+using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,6 +11,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
@@ -114,6 +118,21 @@ namespace FargowiltasSouls.Core
             }
         }
 
+        internal static void HandleEternityIntro()
+        {
+            int deviType = ModContent.NPCType<UnconsciousDeviantt>();
+            if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
+            {
+                WorldSavingSystem.SpawnedDevi = true;
+
+                Vector2 spawnPos = (Main.zenithWorld || Main.remixWorld) ? Main.LocalPlayer.Center : Main.LocalPlayer.Center - 1000 * Vector2.UnitY;
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectile(Main.LocalPlayer.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, deviType);
+
+                FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
+            }
+        }
+
         public static void HandleModeToggling(ModeType type, bool playSound = false, Vector2? soundPosition = null)
         {   
             switch (type)
@@ -134,13 +153,13 @@ namespace FargowiltasSouls.Core
                 case ModeType.Eternity:
                     {
                         if (!EternityMode)
-                        {
                             EternityMode = true;
-                        }
+
                         if (MasochistMode)
-                        {
                             MasochistMode = false;
-                        }
+                        
+
+                        HandleEternityIntro();
 
                         FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.EternityOn", new Color(175, 75, 255));
 
@@ -156,6 +175,8 @@ namespace FargowiltasSouls.Core
 
                         if (!MasochistMode)
                             MasochistMode = true;
+
+                        HandleEternityIntro();
 
                         FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.MasochistOn{(Main.zenithWorld ? "Zenith" : "")}", new Color(51, 255, 191, 0));
 

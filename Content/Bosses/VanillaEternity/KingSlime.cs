@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;

@@ -12,6 +12,7 @@ global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;

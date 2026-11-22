@@ -186,7 +186,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                     Vector2 spd = npc.velocity / 4;
                                     float acc = -spd.Length() / 90f;
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), Projectile.Center, spd, ModContent.ProjectileType<DeviEnergyHeart>(),
-                                        Projectile.damage, 0f, Main.myPlayer, Main.rand.NextFloat(-MathHelper.PiOver4, MathHelper.PiOver4), acc, ai2: 1);
+                                        (int)(Projectile.damage * 0.75), 0f, Main.myPlayer, Main.rand.NextFloat(-MathHelper.PiOver4, MathHelper.PiOver4), acc, ai2: 1);
                                 }
                             }
 

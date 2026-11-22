@@ -24,20 +24,20 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.15f };
         public override void SetDefaults()
         {
-            Item.damage = 12;
+            Item.damage = 32;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 54;
             Item.height = 14;
             Item.useTime = Item.useAnimation = 24;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
-            Item.knockBack = 1.5f;
+            Item.knockBack = 3.8f;
             Item.UseSound = badtothebone;
             Item.value = Item.sellPrice(0, 2);
             Item.rare = ItemRarityID.Orange;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<Bonez>();
-            Item.shootSpeed = 5.5f;
+            Item.shootSpeed = 13.5f;
             Item.scale = 0.9f;
         }
 

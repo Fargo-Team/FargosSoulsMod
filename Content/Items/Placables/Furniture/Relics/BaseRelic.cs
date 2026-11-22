@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.ComponentModel;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;

@@ -1,6 +1,9 @@
 ﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod;
 using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;

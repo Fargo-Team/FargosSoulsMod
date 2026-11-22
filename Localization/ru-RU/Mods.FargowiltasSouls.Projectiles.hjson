@@ -1045,11 +1045,9 @@ TrueEyeMinion.DisplayName: Глаз Вечности
 PhantasmalEyeShot.DisplayName: Глаз Вечности
 MasterBeam.DisplayName: Луч Властителя
 TailWhipProj.DisplayName: Хвостохлыст
-// EridanusExplosion.DisplayName: Eridanus Bullet
-// EridanusMeteor.DisplayName: Eridanus Meteor
-// GlaiveLightning.DisplayName: Glaive Lightning
 EridanusExplosion.DisplayName: Пуля Космоса
 EridanusMeteor.DisplayName: Метеор Космоса
+// GlaiveLightning.DisplayName: Glaive Lightning
 ApprenticeFireball.DisplayName: Огненный шар ученика
 ApprenticeExplosion.DisplayName: Взрыв ученика
 // DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
@@ -1067,3 +1065,12 @@ ApprenticeExplosion.DisplayName: Взрыв ученика
 // DeviAxeDash.DisplayName: Devi Axe Dash
 // DeviAxeSlam.DisplayName: Devi Axe Slam
 // SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+// PoisonCloud.DisplayName: Venom Cloud
+// PoisonFireball.DisplayName: Venomous Fireball
+// PoisonFlamethrower.DisplayName: Venomous Flames
+// VenomDrop.DisplayName: Venom Drop
+// SnatcherSeed.DisplayName: Snatcher Seed
+// VenomousFlames.DisplayName: Venomous Flames
+// BurstingBulbProjectile.DisplayName: Bursting Bulb
+// BurstingBulbCloud.DisplayName: Venom Cloud
+// BurstingBulbShockwave.DisplayName: Shockwave

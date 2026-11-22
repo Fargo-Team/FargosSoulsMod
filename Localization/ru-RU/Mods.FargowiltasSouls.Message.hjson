@@ -21,6 +21,7 @@ VagrantSoul: {
 WorldGen: {
 	Pyramid: Закапываем саркофаг
 	SquirrelWorkshop: Строим убежище
+	// SnatcherDen: Digging Dens
 }
 
 Revived: Вы были возрождены!

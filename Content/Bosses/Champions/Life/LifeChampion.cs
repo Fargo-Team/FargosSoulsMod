@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
@@ -8,8 +11,6 @@ using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -71,7 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             NPC.damage = 142;
             NPC.defense = 0;
             NPC.lifeMax = 210000;
-            NPC.HitSound = SoundID.NPCHit5;
+            NPC.HitSound = SoundID.NPCHit49 with { Pitch = 0.5f};
             NPC.DeathSound = SoundID.NPCDeath7;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
@@ -140,7 +141,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
                     NPC.velocity = -20f * Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2);
 
-                    SoundEngine.PlaySound(SoundID.ScaryScream, NPC.Center); //arte scream
+                    SoundEngine.PlaySound(FargosSoundRegistry.LifelightScreech1 with { Pitch = -0.66f}, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.NekomiCharge, NPC.Center);
 
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -213,8 +215,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             float rotation = Main.rand.NextFloat((float)Math.PI * 2);
                             for (int i = 0; i < max; i++)
                             {
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(4f, 0).RotatedBy(rotation + Math.PI / max * 2 * i),
+                                Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromThis(), NPC.Center, new Vector2(4f, 0).RotatedBy(rotation + Math.PI / max * 2 * i),
                                     ModContent.ProjectileType<ChampionBee>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                                p.ai[2] = Main.rand.Next(4);
                             }
                         }
                     }
@@ -231,7 +234,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
                     if (++NPC.ai[1] == 100) //heal up
                     {
-                        SoundEngine.PlaySound(SoundID.ScaryScream, NPC.Center); //arte scream
+                        SoundEngine.PlaySound(FargosSoundRegistry.LifelightScreech1 with { Pitch = -0.66f }, NPC.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.NekomiCharge, NPC.Center);
 
                         if (WorldSavingSystem.MasochistModeReal)
                         {
@@ -298,7 +302,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     NPC.velocity *= 0.95f;
                     if (++NPC.ai[1] > 2)
                     {
-                        SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.Item63 with { MaxInstances = 10, Volume = 0.6f}, NPC.Center);
                         NPC.ai[1] = 0;
                         NPC.ai[2] -= (float)Math.PI / 4 / 457 * NPC.ai[3] * speedMult;
                         if (NPC.ai[2] < -(float)Math.PI)
@@ -436,7 +440,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     if (++NPC.ai[2] > 40)
                     {
                         NPC.ai[2] = 0;
-                        SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.NPCDeath16, NPC.Center);
+                        for (int i = 0; i < 50; i++)
+                        {
+                            Dust d = Dust.NewDustPerfect(NPC.Center, DustID.WitherLightning, Scale: 2f);
+                            d.noGravity = true;
+                            d.velocity = Main.rand.NextVector2CircularEdge(25, 18) * Main.rand.NextFloat(0.6f, 1f);
+                            d.customData = 0;
+                        }
 
                         if (NPC.localAI[0] > 0)
                             NPC.localAI[0] = -1;
@@ -491,13 +502,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         if (++NPC.ai[3] > 4) //spray fireballs that home down
                         {
                             NPC.ai[3] = 0;
+                            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Volume = 0.8f}, NPC.Center);
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 //spawn anywhere above self
                                 Vector2 target = new Vector2(Main.rand.NextFloat(1000), 0).RotatedBy(Main.rand.NextDouble() * -Math.PI);
                                 Vector2 speed = 2 * target / 60;
                                 float acceleration = -speed.Length() / 60;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<LifeFireball>(),
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<LifePumpkin>(),
                                     FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 60f, acceleration);
                             }
                         }
@@ -514,7 +526,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                                 Vector2 speed = 2 * target / 60;
                                 speed *= -1;
                                 float acceleration = -speed.Length() / 60;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<LifeFireball>(),
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<LifePumpkin>(),
                                     FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 60f, acceleration);
                             }
                         }
@@ -582,6 +594,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             {
                 Dust c = Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2Circular(100, 100), DustID.Firefly, Scale: 1.5f);
                 c.velocity *= 0.3f;
+                if (NPC.ai[0] == -3)
+                    c.velocity *= 10f;
             }
 
             //NPC.rotation += (float)Math.PI * 2 / 90;
@@ -673,6 +687,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
                     if (!Main.dedServ)
                         Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"LifeGore{i}").Type, NPC.scale);
+                }
+
+                for (int i = 0; i < 100; i++)
+                {
+                    Dust c = Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2Circular(100, 100), DustID.Pixie, Scale: 2.5f);
+                    c.velocity = Main.rand.NextVector2CircularEdge(20f, 15f) * Main.rand.NextFloat(0.1f, 1f);
+
+                    int desiredVanillaDustTexture = DustID.Firefly;
+                    int frameX = desiredVanillaDustTexture * 10 % 1000;
+                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                    c.frame = new Rectangle(frameX, frameY, 8, 8);
                 }
             }
             if (Main.remixWorld && Main.rand.NextBool(10))

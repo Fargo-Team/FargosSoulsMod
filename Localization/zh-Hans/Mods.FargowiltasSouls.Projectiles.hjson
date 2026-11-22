@@ -151,7 +151,7 @@ LifeDeathray.DisplayName: 神圣死亡射线
 LifeDeathray2.DisplayName: 神圣死亡射线
 LifeDeathraySmall.DisplayName: 神圣死亡射线
 LifeDeathraySmall2.DisplayName: 神圣死亡射线
-LifeFireball.DisplayName: 火球
+// LifePumpkin.DisplayName: Pumpkin
 LifeRitual.DisplayName: 生命结界
 NatureBullet.DisplayName: 自然子弹
 NatureCloudMoving.DisplayName: 自然雨云

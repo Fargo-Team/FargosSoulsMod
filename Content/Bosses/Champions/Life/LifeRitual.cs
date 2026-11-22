@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
     {
         public override string Texture => "Terraria/Images/Projectile_467";
 
-        public LifeRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<LifeChampion>(), 87) { }
+        public LifeRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<LifeChampion>(), DustID.Pixie) { }
 
         public override void SetStaticDefaults()
         {

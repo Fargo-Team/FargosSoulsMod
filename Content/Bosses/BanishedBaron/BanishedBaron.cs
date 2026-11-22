@@ -273,7 +273,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             On_NPC.ApplyTileCollision += ModifyHitbox;
             On_NPC.GetTileCollisionParameters += ModifyHitbox2;
-            On_NPC.Collision_MoveSlopesAndStairFall += FuckingPleaseDude;
         }
         private void ModifyHitbox(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
         {
@@ -290,17 +289,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             if (self.ModNPC is BanishedBaron)
             {
+                orig(self, out cPosition, out cWidth, out cHeight);
                 cPosition = self.Center;
                 cWidth = 1;
                 cHeight = 1;
-                orig(self, out cPosition, out cWidth, out cHeight);
             }
             else orig(self, out cPosition, out cWidth, out cHeight);
-        }
-        private void FuckingPleaseDude(On_NPC.orig_Collision_MoveSlopesAndStairFall orig, NPC self, bool fall)
-        {
-            if (self.ModNPC is not BanishedBaron)
-                orig(self, fall);
         }
         #endregion
         public override bool? CanFallThroughPlatforms() => true;

@@ -2,12 +2,7 @@
 using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core.Systems;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -19,10 +14,10 @@ namespace FargowiltasSouls.Core
 {
     public class ModeHandler : ModSystem
     {
-        public static readonly SoundStyle DifficultyDeactivation = new("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate");
-        public static readonly SoundStyle EternityActivation = new("FargowiltasSouls/Assets/Sounds/DifficultyEmode");
+        public static readonly SoundStyle DifficultyDeactivation = AssetReferences.Assets.Sounds.DifficultyDeactivate.Asset;
+        public static readonly SoundStyle EternityActivation = AssetReferences.Assets.Sounds.DifficultyEmode.Asset;
 
-        public static readonly SoundStyle MasochistActivation = new("FargowiltasSouls/Assets/Sounds/DifficultyMaso");
+        public static readonly SoundStyle MasochistActivation = AssetReferences.Assets.Sounds.DifficultyMaso.Asset;
         //private static bool shouldBeEternityMode;
         //public static bool QueueEternityMode;
 
@@ -47,19 +42,20 @@ namespace FargowiltasSouls.Core
 
         public override void SaveWorldData(TagCompound tag)
         {
-            if (EternityMode)
-                tag["eternity"] = EternityMode;
-
-            if (MasochistMode)
-                tag["masochist"] = MasochistMode;
+            tag["eternity"] = EternityMode;
+            tag["masochist"] = MasochistMode;
         }
 
         public override void LoadWorldData(TagCompound tag)
         {
             //ShouldBeEternityMode = tag.ContainsKey("shouldBeEternityMode");
-            EternityMode = tag.ContainsKey("eternity");
+            EternityMode = tag.ContainsKey("eternity")
+                        && tag.GetBool("eternity");
+
             EternityVanillaBehaviour = true;
-            MasochistMode = tag.ContainsKey("masochist") || tag.ContainsKey("getReal"); // old tag
+
+            MasochistMode = (tag.ContainsKey("masochist") && tag.GetBool("masochist"))
+                         || (tag.ContainsKey("getReal") && tag.GetBool("getReal")); // old tag
         }
 
         public override void NetSend(BinaryWriter writer)

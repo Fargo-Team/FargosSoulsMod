@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Item.useAnimation = 85;
             Item.channel = true;
             Item.noMelee = true;
-            Item.useStyle = ItemUseStyleID.Shoot;
+            Item.useStyle = ItemUseStyleID.HiddenAnimation;
             Item.shoot = ModContent.ProjectileType<SandstoneBoulder>();
             Item.DamageType = DamageClass.Melee;
             Item.rare = ItemRarityID.Green;
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                     Projectile.tileCollide = true;
                     Projectile.friendly = true;
                     Timer = 0;
-                    player.FargoSouls().NoUsingItems = player.itemAnimationMax;
+                    player.SetDummyItemTime(player.itemAnimationMax);
                     SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.8f }, Projectile.Center);
                     return;
                 }

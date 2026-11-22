@@ -109,6 +109,8 @@ namespace FargowiltasSouls.Core
             if (!EternityMode && MasochistMode)
             {
                 EternityMode = true;
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.WorldData);
             }
         }
 

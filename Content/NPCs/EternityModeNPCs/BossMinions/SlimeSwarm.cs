@@ -116,14 +116,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             {
                 for (int i = 0; i < 6; i++)
                 {
-                    Dust.NewDust(NPC.position, NPC.width, NPC.height, 4, hit.HitDirection, -1f, NPC.alpha, NPC.color);
+                    Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.TintableDust, hit.HitDirection, -1f, NPC.alpha, NPC.color);
                 }
             }
             else
             {
                 for (int i = 0; i < 50; i++)
                 {
-                    Dust.NewDust(NPC.position, NPC.width, NPC.height, 4, 2 * hit.HitDirection, -2f, NPC.alpha, NPC.color);
+                    Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.TintableDust, 2 * hit.HitDirection, -2f, NPC.alpha, NPC.color);
                 }
             }
         }

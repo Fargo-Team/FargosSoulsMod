@@ -1,9 +1,8 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -33,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override void AI()
         {
             Projectile.frame = 1;
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             if (++Projectile.localAI[0] == 0)
             {
 
@@ -86,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Projectile[Type].Value : FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeafVanilla.Asset.Value;
 
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw

@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -115,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                         if (NPC.Distance(targetPos) > 50)
                             Movement(targetPos, 0.2f, 24f);
                     }
-                    int idleTime = WorldSavingSystem.MasochistModeReal ? 20 : 60;
+                    int idleTime = ModeHandler.MasochistMode ? 20 : 60;
 
 
                     if (++NPC.ai[1] > idleTime)
@@ -137,7 +138,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     //warning dust
                     Main.dust[Dust.NewDust(NPC.Center, 0, 0, DustID.Torch, 0f, 0f, 0, default, 2f)].velocity *= 7f;
 
-                    int startTime = WorldSavingSystem.MasochistModeReal ? 30 : 90;
+                    int startTime = ModeHandler.MasochistMode ? 30 : 90;
 
                     if (NPC.ai[1] == startTime && FargoSoulsUtil.HostCheck) //telegraph
                     {
@@ -195,7 +196,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                             }
                         }
                     }
-                    int endTime = startTime + (WorldSavingSystem.MasochistModeReal ? 110 : 180);
+                    int endTime = startTime + (ModeHandler.MasochistMode ? 110 : 180);
 
                     if (++NPC.ai[1] == startTime + 30)
                     {
@@ -220,7 +221,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     if (NPC.Distance(targetPos) > 50)
                         Movement(targetPos, 0.1f, 24f);
 
-                    if (WorldSavingSystem.MasochistModeReal) //faster
+                    if (ModeHandler.MasochistMode) //faster
                         NPC.ai[2] += 0.5f;
 
                     if (++NPC.ai[2] > 60)
@@ -264,7 +265,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                         Movement(targetPos, 0.3f, 24f);
 
                     int threshold = 90;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         threshold -= 15;
                     int endAttack = 450;
                     Vector2 shotVel = (player.Center - NPC.Center) / 30;
@@ -359,7 +360,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                         NPC.ai[2] = 0;
                     }
 
-                    int dashEndTime = WorldSavingSystem.MasochistModeReal ? 240 : 330;
+                    int dashEndTime = ModeHandler.MasochistMode ? 240 : 330;
 
                     if (++NPC.ai[1] > dashEndTime)
                     {
@@ -377,7 +378,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
                 case 9: //shadow clones
                     targetPos = player.Center + NPC.DirectionFrom(player.Center) * 400f;
-                    int windup = WorldSavingSystem.MasochistModeReal ? 45 : 60;
+                    int windup = ModeHandler.MasochistMode ? 45 : 60;
                     if (NPC.Distance(targetPos) > 50)
                         Movement(targetPos, 0.3f, 24f);
 

@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -37,7 +36,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
         private static Core.WrapperShaderData<ShaderEffect.FlameMetaballShader.Parameters> Shader;
         public override void PrepareShaderForTarget(int layerIndex)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Shader ??= ShaderEffect.FlameMetaballShader.CreateAutoloadPass();
             var texture = FargoTexture.Noise.HarshNoise.Asset;
             Main.graphics.GraphicsDevice.Textures[1] = texture.Value;

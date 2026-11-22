@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -39,7 +40,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int RotationDirection = 1;
         public int LightshowSlowTimer;
 
-        public static bool Phase2HP(NPC npc) => npc.life < (int)(npc.lifeMax * (WorldSavingSystem.MasochistModeReal ? 0.95 : .75));
+        public static bool Phase2HP(NPC npc) => npc.life < (int)(npc.lifeMax * (ModeHandler.MasochistMode ? 0.95 : .75));
         public bool InPhase2;
         public bool IsCoiling;
         public bool PrepareToCoil;
@@ -108,13 +109,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (npc.localAI[2] >= 0)
                 {
-                    npc.localAI[2] = WorldSavingSystem.MasochistModeReal ? -60 : 0;
+                    npc.localAI[2] = ModeHandler.MasochistMode ? -60 : 0;
                     AttackModeTimer = 0; //for edge case where destroyer coils, then goes below 10% while coiling, make sure DR behaves right
                 }
 
                 if (--npc.localAI[2] < -120)
                 {
-                    npc.localAI[2] += WorldSavingSystem.MasochistModeReal ? 3 : 6;
+                    npc.localAI[2] += ModeHandler.MasochistMode ? 3 : 6;
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 distance = npc.SafeDirectionTo(Main.player[npc.target].Center) * 14f;
@@ -178,11 +179,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (FargoSoulsUtil.HostCheck)
                 {
                     float ratio = (float)npc.life / npc.lifeMax;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         ratio = 0;
                     float max = 12f;
                     float min = 4f;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         max = 14f;
                     max = MathHelper.Lerp(max, min, ratio);
                     max = (int)max;
@@ -437,7 +438,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             int laserThreshold = P2_ATTACK_SPACING * 2;
             if (AttackModeTimer == P2_ATTACK_SPACING - 120) // spawn probes
             {
-                int probeCount = WorldSavingSystem.MasochistModeReal ? 7 : 5;
+                int probeCount = ModeHandler.MasochistMode ? 7 : 5;
                 probeCount -= NPC.CountNPCS(NPCID.Probe);
                 if (probeCount > 0)
                 {
@@ -446,7 +447,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (FargoSoulsUtil.HostCheck && AttackModeTimer > P2_ATTACK_SPACING - 120 && AttackModeTimer < P2_ATTACK_SPACING * 2 - 60)
             {
-                int interval = WorldSavingSystem.MasochistModeReal ? 40 : 120;
+                int interval = ModeHandler.MasochistMode ? 40 : 120;
                 if (AttackModeTimer % interval == 12) //make a probe shoot
                 {
                     ProbeLasers(2);
@@ -467,7 +468,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 SecondaryAttackTimer = 0;
             if (AttackModeTimer >= MechElectricOrbThreshold && AttackModeTimer <= upperMechElectricOrbTime + 90) //spaced star spread attack
             {
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     num15 *= 0.75f;
                     num16 *= 0.75f;
@@ -564,7 +565,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SecondaryAttackTimer = 1;
                         npc.velocity = 20f * npc.SafeDirectionTo(target);
 
-                        if (!WorldSavingSystem.MasochistModeReal) //deflect away at the last second
+                        if (!ModeHandler.MasochistMode) //deflect away at the last second
                         {
                             float targetSpeedDirection = MathHelper.WrapAngle(Main.player[npc.target].velocity.ToRotation() - npc.velocity.ToRotation());
                             npc.velocity = npc.velocity.RotatedBy(MathHelper.ToRadians(30) * -Math.Sign(targetSpeedDirection));
@@ -586,7 +587,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     bool playerIsInFront = Math.Abs(angle) < MathHelper.ToRadians(45);
                     if (!playerIsInFront)
                     {
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             maxSpeed /= 2;
                         else if (maxSpeed > 4)
                             maxSpeed = 4;
@@ -939,7 +940,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.Distance(pivot) < 600) //make sure body doesnt coil into the circling zone
                     npc.Center = pivot + npc.DirectionFrom(pivot) * 600;
 
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+                if (ModeHandler.MasochistMode && Main.getGoodWorld)
                     GoIntangibleAfterCoil = true;
             }
             else //not spinning

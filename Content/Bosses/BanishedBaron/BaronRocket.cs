@@ -1,7 +1,7 @@
 ﻿using System;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Vector2 vectorToIdlePosition = LerpWithoutClamp(HomePos, player.Center, Projectile.ai[2]) - Projectile.Center;
                     float speed = Projectile.ai[0] != 3 ? 36f : 24f;
                     float inertia = Projectile.ai[0] != 3 ? 40f : 26f;
-                    float deadzone = WorldSavingSystem.MasochistModeReal ? 150f : 180f;
+                    float deadzone = ModeHandler.MasochistMode ? 150f : 180f;
                     float num = vectorToIdlePosition.Length();
                     if (num > deadzone && home)
                     {
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 240);
         }
         public override void OnKill(int timeLeft)

@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
             }
             target.AddBuff(BuffID.Electrified, 300);

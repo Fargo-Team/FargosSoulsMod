@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.timeLeft = WorldSavingSystem.MasochistModeReal ? 50 : 90;
+            Projectile.timeLeft = ModeHandler.MasochistMode ? 50 : 90;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 

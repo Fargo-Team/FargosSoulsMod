@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 target.AddBuff(BuffID.Bleeding, 120);
                 target.AddBuff(BuffID.BrokenArmor, 120);

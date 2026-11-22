@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -217,7 +217,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                             substate = (int)States.PrepareScissor;
                             NPC.netUpdate = true;
                         }
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             initialLock = player.Center; //keep tracking
                         }

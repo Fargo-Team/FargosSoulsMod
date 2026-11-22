@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 });
             }
             float maxScale = 1f;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 maxScale = 5f;
                 FargoSoulsUtil.ScreenshakeRumble(6);
@@ -137,20 +137,20 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity *= 3f;
             }
-            if (WorldSavingSystem.MasochistModeReal && Projectile.Colliding(Projectile.Hitbox, Main.LocalPlayer.Hitbox))
+            if (ModeHandler.MasochistMode && Projectile.Colliding(Projectile.Hitbox, Main.LocalPlayer.Hitbox))
             {
                 Main.LocalPlayer.velocity += Projectile.velocity.SafeNormalize(Vector2.Zero) * 1.2f;
             }
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 modifiers.Knockback *= 0;
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 10);
-            if (WorldSavingSystem.MasochistModeReal && Main.zenithWorld)
+            if (ModeHandler.MasochistMode && Main.zenithWorld)
                 target.AddBuff(ModContent.BuffType<UnstableBuff>(), 300);
         }
 

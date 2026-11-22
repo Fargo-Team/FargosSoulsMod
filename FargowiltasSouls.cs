@@ -40,6 +40,7 @@ using FargowiltasSouls.Content.Sky.Mutant;
 using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Content.UI.MainMenus;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
@@ -502,7 +503,7 @@ namespace FargowiltasSouls
             string newFeature = "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures";
             string ui = "Mods.FargowiltasSouls.UI.";
             // emode world gen screen toggle
-            Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
+            Action<bool> setEmode = (value) => ModeHandler.EternityMode = value;
             BOBW?.Call(genToggle, Name, newFeature, ui + "Eternity", ui + "TogglesEternity", new Color(28, 222, 152), "FargowiltasSouls/Assets/Textures/UI/EternityModeIcon", true, setEmode, true, 99f);
 
             Action<bool> chestLootChanges = (value) =>
@@ -578,7 +579,7 @@ namespace FargowiltasSouls
             SyncOneToggle,
             SyncDefaultToggles,
             SyncActiveSkill,
-            SyncCanPlayMaso,
+            SyncCanPlayMaso, //unused, can be replaced with something else if neccessary.
             SyncNanoCoreMode,
             HealNPC,
             SyncSnatcherGrab,
@@ -703,13 +704,6 @@ namespace FargowiltasSouls
                             modPlayer.Toggler_ExtraAttacksDisabled = reader.ReadBoolean();
                             modPlayer.Toggler_MinionsDisabled = reader.ReadBoolean();
                             modPlayer.Toggler_ExtraJumpsDisabled = reader.ReadBoolean();
-                        }
-                        break;
-
-                    case PacketID.SyncCanPlayMaso: //server acknowledges a CanPlayMaso player
-                        if (Main.netMode == NetmodeID.Server)
-                        {
-                            WorldSavingSystem.CanPlayMaso = reader.ReadBoolean();
                         }
                         break;
 
@@ -850,7 +844,7 @@ namespace FargowiltasSouls
                                         FargoSoulsUtil.PrintLocalization($"Mods.Fargowiltas.Items.ModeToggle.{toggle}", new Color(175, 75, 255));
                                 }
 
-                                WorldSavingSystem.ShouldBeEternityMode = diff != 0;
+                                //WorldSavingSystem.ShouldBeEternityMode = diff != 0;
                                 if (diff != 0)
                                 {
                                     WorldSavingSystem.SpawnedDevi = true;

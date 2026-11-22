@@ -2,7 +2,6 @@ using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -31,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 4);
-                bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+                bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
                 Color c = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed;
                 new SmokeCloudParticle(pos, vel, Main.rand.NextBool(5) ? c : Color.WhiteSmoke, 80, 0.3f, 1f).Spawn();
             }
@@ -47,7 +46,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 }
                 
             }
-            else if (Math.Abs(Projectile.ai[0]) < (WorldSavingSystem.MasochistModeReal ? 16 : 2))
+            else if (Math.Abs(Projectile.ai[0]) < (ModeHandler.MasochistMode ? 16 : 2))
             {
                 int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
                 int dif = Projectile.width;

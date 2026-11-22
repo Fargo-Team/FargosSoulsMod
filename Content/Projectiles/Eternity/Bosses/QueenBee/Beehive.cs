@@ -2,7 +2,6 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -97,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
                 float width = NPC.ai[2] * 180 / 120;
                 width = MathHelper.Clamp(width, 0, 180);
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     width *= 1.4f;
 
                 BeeField.BeeZone(NPC.Center, (int)width, (int)NPC.ai[2], NPC.InheritSource(NPC));

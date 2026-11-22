@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -107,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override bool PreDraw(ref Color lightColor)
         {
             // If using resprite, change the Queen Slime shader temporarily
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             if (resprite)
             {
                 queenSlimeBuffer = GameShaders.Misc["QueenSlime"];

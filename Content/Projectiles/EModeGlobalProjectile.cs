@@ -26,6 +26,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
@@ -158,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void SetDefaults(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             switch (projectile.type)
@@ -268,7 +269,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             Projectile? sourceProj = null;
@@ -467,7 +468,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.Cthulunado:
-                    if (NonSwarmFight(projectile, NPCID.DukeFishron) && WorldSavingSystem.MasochistModeReal)
+                    if (NonSwarmFight(projectile, NPCID.DukeFishron) && ModeHandler.MasochistMode)
                     {
                         if (projectile.ai[1] == 25 || sourceProj is Projectile && sourceProj.Eternity().altBehaviour)
                             altBehaviour = true;
@@ -492,7 +493,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         altBehaviour = true;
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         projectile.ai[0] -= 20;
 
                     if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deerBoss, NPCID.Deerclops))
@@ -624,7 +625,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     case ProjectileID.HallowBossRainbowStreak:
                         if (NonSwarmFight(projectile, NPCID.HallowBoss))
                         {
-                            if (WorldSavingSystem.MasochistModeReal && sourceNPC.ai[0] != 8 && sourceNPC.ai[0] != 9)
+                            if (ModeHandler.MasochistMode && sourceNPC.ai[0] != 8 && sourceNPC.ai[0] != 9)
                                 EModeCanHurt = true;
 
                             if (sourceNPC.ai[0] == 12)
@@ -704,7 +705,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override bool? CanDamage(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.CanDamage(projectile);
 
             if (!EModeCanHurt)
@@ -714,7 +715,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public override bool PreAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 preAICheckDone = true;
                 return base.PreAI(projectile);
@@ -916,7 +917,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void AI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             NPC sourceNPC = projectile.GetSourceNPC();
@@ -1065,7 +1066,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (sourceNPC.HasValidTarget)
                             {
-                                float modifier = WorldSavingSystem.MasochistModeReal ? 0.5f : 0.4f;
+                                float modifier = ModeHandler.MasochistMode ? 0.5f : 0.4f;
                                 projectile.position += modifier * (Main.player[sourceNPC.target].position - Main.player[sourceNPC.target].oldPosition);
                             }
                         }
@@ -1164,7 +1165,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.GeyserTrap:
-                    if (!WorldSavingSystem.MasochistModeReal && sourceNPC != null && sourceNPC.type == NPCID.Golem && counter > 45)
+                    if (!ModeHandler.MasochistMode && sourceNPC != null && sourceNPC.type == NPCID.Golem && counter > 45)
                         projectile.Kill();
                     break;
 
@@ -1335,7 +1336,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                 if (weight[max] > 0)
                                     ai0 = max;
 
-                                if ((cultistData.EnteredPhase2 || WorldSavingSystem.MasochistModeReal) && FargoSoulsUtil.HostCheck && !Main.projectile.Any(p => p.active && p.hostile && p.type == ModContent.ProjectileType<CelestialPillar>()))
+                                if ((cultistData.EnteredPhase2 || ModeHandler.MasochistMode) && FargoSoulsUtil.HostCheck && !Main.projectile.Any(p => p.active && p.hostile && p.type == ModContent.ProjectileType<CelestialPillar>()))
                                 {
                                     Projectile.NewProjectile(Main.npc[cult].GetSource_FromThis(), projectile.Center, Vector2.UnitY * -10f, ModContent.ProjectileType<CelestialPillar>(),
                                         Math.Max(75, FargoSoulsUtil.ScaledProjectileDamage(Main.npc[cult].damage, 4)), 0f, Main.myPlayer, ai0);
@@ -1368,7 +1369,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         else
                             projectile.position.Y -= projectile.velocity.Y / 4;
 
-                        float cap = WorldSavingSystem.MasochistModeReal ? 2 : 1;
+                        float cap = ModeHandler.MasochistMode ? 2 : 1;
 
                         if (projectile.velocity.X > cap)
                             projectile.velocity.X = cap;
@@ -1408,7 +1409,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.PhantasmalDeathray:
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         projectile.velocity = projectile.velocity.RotatedBy(projectile.ai[0] * 0.5f);
                         projectile.rotation = projectile.velocity.ToRotation() - MathHelper.PiOver2;
@@ -1464,7 +1465,7 @@ namespace FargowiltasSouls.Content.Projectiles
         ];
         public override void PostAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (projectile.owner.IsWithinBounds(Main.maxPlayers))
             {
@@ -1549,7 +1550,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (SpearRework.Reworked(projectile.type) && PerformSafetyChecks(projectile, SourceItemType, out _, "SpearRework"))
@@ -1656,7 +1657,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.OnTileCollide(projectile, oldVelocity);
 
             switch (projectile.type)
@@ -1708,7 +1709,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void ModifyHitPlayer(Projectile projectile, Player target, ref Player.HurtModifiers modifiers)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (NPC.downedGolemBoss && projectile.type == ProjectileID.VortexLightning)
@@ -1719,7 +1720,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             base.OnHitNPC(projectile, target, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             switch (projectile.type)
@@ -1872,7 +1873,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void OnHitPlayer(Projectile projectile, Player target, Player.HurtInfo info)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             NPC sourceNPC = projectile.GetSourceNPC();
@@ -1913,7 +1914,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
                     target.AddBuff(BuffID.Frostburn, 180);
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
                     break;
 
@@ -1928,7 +1929,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<MutantBoss>())
                     {
                         target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
                     }
                     goto case ProjectileID.FairyQueenSunDance;
@@ -2099,7 +2100,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.PhantasmalEye:
                 case ProjectileID.PhantasmalSphere:
                     target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-                    if (WorldSavingSystem.EternityMode && sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<MutantBoss>())
+                    if (ModeHandler.EternityMode && sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<MutantBoss>())
                     {
                         target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
                     }
@@ -2237,7 +2238,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public override bool PreKill(Projectile projectile, int timeLeft)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.PreKill(projectile, timeLeft);
 
             return base.PreKill(projectile, timeLeft);
@@ -2245,7 +2246,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void OnKill(Projectile projectile, int timeLeft)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             switch (projectile.type)
@@ -2257,7 +2258,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override Color? GetAlpha(Projectile projectile, Color lightColor)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.GetAlpha(projectile, lightColor);
 
             if (projectile.type == ProjectileID.PoisonSeedPlantera || projectile.type == ProjectileID.SeedPlantera)
@@ -2271,7 +2272,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
 
                 return base.PreDraw(projectile, ref lightColor);
             if (JammedRecoverTime > 0)

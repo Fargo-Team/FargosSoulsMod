@@ -173,7 +173,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     p.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
             }
 
-            HealPerSecond = WorldSavingSystem.MasochistModeReal && Main.getGoodWorld ? 200 : 0;
+            HealPerSecond = ModeHandler.MasochistMode && Main.getGoodWorld ? 200 : 0;
             if (!IsInTemple) //temple enrage, more horiz move and fast jumps
             {
                 HealPerSecond *= 2;
@@ -217,7 +217,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         StompAttackCounter++;
                         if (StompAttackCounter == 1) //plant geysers
                         {
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 StompAttackCounter++;
 
                             Vector2 spawnPos = new(npc.position.X, npc.Center.Y); //floor geysers
@@ -259,7 +259,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else if (StompAttackCounter == 3) //rocks fall
                         {
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 StompAttackCounter = 0;
 
                             if (npc.HasPlayerTarget)
@@ -395,13 +395,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             //spray spiky balls
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && ++SpikyBallTimer >= 900)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld && ++SpikyBallTimer >= 900)
             {
                 if (CheckTempleWalls(npc.Center))
                 {
                     if (npc.velocity.Y > 0) //only when falling, implicitly assume at peak of a jump
                     {
-                        SpikyBallTimer = WorldSavingSystem.MasochistModeReal ? 600 : 0;
+                        SpikyBallTimer = ModeHandler.MasochistMode ? 600 : 0;
                         for (int i = 0; i < 8; i++)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.position.X + Main.rand.Next(npc.width), npc.position.Y + Main.rand.Next(npc.height),
@@ -543,7 +543,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.ai[0] == 0f && DoAttackOnFistImpact)
             {
                 DoAttackOnFistImpact = false;
-                if (!Golem.CheckTempleWalls(Main.player[npc.target].Center) || WorldSavingSystem.MasochistModeReal)
+                if (!Golem.CheckTempleWalls(Main.player[npc.target].Center) || ModeHandler.MasochistMode)
                 {
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
@@ -741,7 +741,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (IsInTemple) //nerf golem movement during deathray dash, provided we're in temple
                     {
-                        if (golem.HasValidTarget && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
+                        if (golem.HasValidTarget && !(ModeHandler.MasochistMode && Main.getGoodWorld))
                         {
                             if (golem.ai[0] == 0f && golem.velocity.Y == 0f && golem.ai[1] > 1f) //if golem is standing on ground and preparing to jump, stall it
                                 golem.ai[1] = 1f;
@@ -760,7 +760,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.position += npc.SafeDirectionTo(Main.player[npc.target].Center) * 4;
 
                     //disable attacks when nearby
-                    if (npc.HasValidTarget && npc.Distance(Main.player[npc.target].Center) < 350 && !WorldSavingSystem.MasochistModeReal)
+                    if (npc.HasValidTarget && npc.Distance(Main.player[npc.target].Center) < 350 && !ModeHandler.MasochistMode)
                     {
                         if (SuppressedAi1 < npc.ai[1])
                             SuppressedAi1 = npc.ai[1];
@@ -807,7 +807,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.localAI[0] = AttackTimer > fireTime ? 1f : 0f; //mouth animations
 
                     bool doSpikeBalls = !DoDeathray;
-                    if (WorldSavingSystem.MasochistModeReal || !IsInTemple)
+                    if (ModeHandler.MasochistMode || !IsInTemple)
                     {
                         DoDeathray = true;
                         doSpikeBalls = true;
@@ -936,7 +936,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         private static void VanillaAI_Inner_Detour(On_NPC.orig_VanillaAI_Inner orig, NPC self)
         {
-            if (self.type is NPCID.Golem or NPCID.GolemHead or NPCID.GolemFistLeft or NPCID.GolemFistRight or NPCID.GolemHeadFree && SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode)
+            if (self.type is NPCID.Golem or NPCID.GolemHead or NPCID.GolemFistLeft or NPCID.GolemFistRight or NPCID.GolemHeadFree && SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode)
             {
                 ShouldOverrideDust = true;
             }

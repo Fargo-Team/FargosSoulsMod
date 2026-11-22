@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -111,7 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             }
 
             //Lighting.AddLight(Projectile.Center, 1.1f, 0.9f, 0.4f);
-            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             int dustID = recolor ? DustID.Shadowflame : DustID.Torch;
 
             Projectile.localAI[0] += 1f;
@@ -176,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             int dustID = recolor ? DustID.Shadowflame : DustID.Torch;
 
             for (int i = 0; i < 30; i++)
@@ -214,7 +213,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         {
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
@@ -225,7 +224,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors)
             {
                 texture2D13 = TextureAssets.Projectile[ProjectileID.DD2BetsyFireball].Value;
             }

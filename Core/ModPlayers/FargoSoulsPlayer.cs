@@ -261,6 +261,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             disabledToggles.Clear();
             CooldownBarManager.Instance.RemoveAllChildren();
 
+            /*
             if (WorldSavingSystem.QueueEnableEternityMode)
             {
                 WorldSavingSystem.QueueEnableEternityMode = false;
@@ -269,6 +270,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 else
                     EternityDifficultyOption.EnableEternity();
             }
+            */
 
             if (FargowiltasSouls.SoulsDLC == null)
             {
@@ -303,22 +305,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (ClientConfig.Instance.WikiNotification)
                 Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.Wiki"), Color.Lime);
-
-            if (Toggler.CanPlayMaso)
-            {
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    WorldSavingSystem.CanPlayMaso = true;
-                }
-                else if (Main.netMode == NetmodeID.MultiplayerClient)
-                {
-                    //Main.NewText("send it");
-                    ModPacket packet = Mod.GetPacket();
-                    packet.Write((byte)FargowiltasSouls.PacketID.SyncCanPlayMaso);
-                    packet.Write(Toggler.CanPlayMaso);
-                    packet.Send();
-                }
-            }
 
             PalladiumDisable = 5;
         }
@@ -629,7 +615,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void OnRespawn()
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 NymphsPerfumeRestoreLife = 6;
         }
         public override void ModifyScreenPosition()
@@ -1300,7 +1286,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
 
-            if (Main.myPlayer == Player.whoAmI && WorldSavingSystem.EternityMode && retVal)
+            if (Main.myPlayer == Player.whoAmI && ModeHandler.EternityMode && retVal)
             {
                 if (Player.statLife <= 0)
                 {

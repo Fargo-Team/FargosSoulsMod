@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -57,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Projectile.velocity = -Vector2.UnitY;
             }
             float maxScale = 1f;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 maxScale = 5f;
                 FargoSoulsUtil.ScreenshakeRumble(6);

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Chilled, 180);
             //FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Frostburn, 180);
         }

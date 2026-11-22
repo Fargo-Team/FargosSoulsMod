@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                             NPC.ai[3] = 1; // mark it as the special maso hand
                             NPC.netUpdate = true;
                         }
-                        if (head.ai[0] != 3 && head.ai[0] != -3 && !(WorldSavingSystem.MasochistModeReal && NPC.ai[0] == 3)) //return to normal when head no longer wants to grab
+                        if (head.ai[0] != 3 && head.ai[0] != -3 && !(ModeHandler.MasochistMode && NPC.ai[0] == 3)) //return to normal when head no longer wants to grab
                         {
                             NPC.ai[0] = 0;
                             NPC.netUpdate = true;
@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
             }

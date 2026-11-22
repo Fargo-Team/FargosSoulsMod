@@ -10,7 +10,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 return false;
             }
 
-            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 25 : 30;
+            int telegraphTime = ModeHandler.MasochistMode ? 25 : 30;
             int dashTime = 40;
             int cycle = telegraphTime + dashTime;
             int cycleTimer = (int)(ItemTime % cycle);
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (explode)
                         {
 
-                            int explosionTime = WorldSavingSystem.MasochistModeReal ? 49 : 60;
+                            int explosionTime = ModeHandler.MasochistMode ? 49 : 60;
                             int explosionTimer = cycleTimer - cycle;
 
                             npc.velocity *= 0.92f;
@@ -177,7 +177,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 SoundEngine.PlaySound(FargosSoundRegistry.DeviHeartCast, Projectile.Center);
                                 if (FargoSoulsUtil.HostCheck)
                                 {
-                                    int heartAmt = WorldSavingSystem.MasochistModeReal ? 18 * 2 : 18;
+                                    int heartAmt = ModeHandler.MasochistMode ? 18 * 2 : 18;
                                     for (int i = 0; i < heartAmt; i++)
                                     {
                                         var startAngle = Main.rand.NextFloat(MathF.Tau);

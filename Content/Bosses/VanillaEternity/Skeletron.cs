@@ -10,7 +10,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -90,14 +89,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             SpawnGrace = 60 * 4;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot) => SpawnGrace > 0 ? false : base.CanHitPlayer(npc, target, ref cooldownSlot);
         static int BabyGuardianTimerRefresh(NPC npc)
         {
-            return WorldSavingSystem.MasochistModeReal ? 100 : 70;
+            return ModeHandler.MasochistMode ? 100 : 70;
         }
 
 
@@ -129,7 +128,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bool result = base.SafePreAI(npc);
             float lifeRatio = npc.GetLifePercent();
             bool noArms = !NPC.AnyNPCs(NPCID.SkeletronHand);
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Lighting.AddLight(npc.Center, recolor ? TorchID.Red : TorchID.White);
 
             EModeGlobalNPC.skeleBoss = npc.whoAmI;
@@ -343,7 +342,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (--BabyGuardianTimer < 0)
                     {
                         BabyGuardianTimer = BabyGuardianTimerRefresh(npc);
-                        if (!WorldSavingSystem.MasochistModeReal)
+                        if (!ModeHandler.MasochistMode)
                             BabyGuardianTimer += 60;
 
                         BabyGuardianTimer += 40;
@@ -369,7 +368,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.defense = 9999;
                 npc.damage = npc.defDamage * 15;
 
-                if (!Main.IsItDay() && !WorldSavingSystem.MasochistModeReal)
+                if (!Main.IsItDay() && !ModeHandler.MasochistMode)
                 {
                     if (++DGSpeedRampup < 120)
                     {
@@ -405,7 +404,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         void CrossGuardianAttack(NPC npc)
         {
-            if (!WorldSavingSystem.MasochistModeReal)
+            if (!ModeHandler.MasochistMode)
             {
                 for (int i = 0; i < Main.maxProjectiles; i++) //also clear leftover babies
                 {
@@ -414,7 +413,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
+            if (ModeHandler.MasochistMode && FargoSoulsUtil.HostCheck)
             {
                 for (int i = 0; i < 4; i++)
                 {
@@ -435,10 +434,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         void SprayHomingBabies(NPC npc)
         {
-            float lerper = WorldSavingSystem.MasochistModeReal ? 0.5f : 0.25f;
+            float lerper = ModeHandler.MasochistMode ? 0.5f : 0.25f;
 
             if (Phase == 3)
-                lerper = WorldSavingSystem.MasochistModeReal ? 0.25f : 0.15f;
+                lerper = ModeHandler.MasochistMode ? 0.25f : 0.15f;
 
             if (!npc.HasPlayerTarget)
                 return;
@@ -471,9 +470,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         void BigHeartFan(NPC npc)
         {
 
-            float lerper = WorldSavingSystem.MasochistModeReal ? 0.8f : 0.6f;
+            float lerper = ModeHandler.MasochistMode ? 0.8f : 0.6f;
             if (Phase == 3)
-                lerper = WorldSavingSystem.MasochistModeReal ? 0.6f : 0.4f;
+                lerper = ModeHandler.MasochistMode ? 0.6f : 0.4f;
 
 
             for (int j = -1; j <= 1; j++) //to both sides
@@ -485,7 +484,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 const int max = 14;
                 float modifier = lerper;
                 modifier *= 4f / 3f; //scaling maxes at 25% life
-                if (modifier > 1f || WorldSavingSystem.MasochistModeReal) //cap it, or force it to cap in emode
+                if (modifier > 1f || ModeHandler.MasochistMode) //cap it, or force it to cap in emode
                     modifier = 1f;
                 int actualNumberToSpawn = (int)(max * modifier);
                 Vector2 baseVel = npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedBy(MathHelper.ToRadians(gap) * j);
@@ -625,7 +624,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             bool chippyMode = false;
             if (!recolor)
                 return true;
@@ -697,7 +696,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public bool NormalSlaps()
         {
-            int attackDuration = (int)((60 * 7 + 140) * (WorldSavingSystem.MasochistModeReal ? 1f : 1.12f));
+            int attackDuration = (int)((60 * 7 + 140) * (ModeHandler.MasochistMode ? 1f : 1.12f));
             P1Timer++;
             // no dg mode
             NPC.ai[2] = 0;
@@ -1031,7 +1030,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
             int restDistance = (head.width / 2) + (npc.width / 2) + 30;
-            int rotwaveTime = WorldSavingSystem.MasochistModeReal ? 84 : 94;
+            int rotwaveTime = ModeHandler.MasochistMode ? 84 : 94;
             const int extraDistMult = 50;
 
             float restrot = (float)Math.Sin(handSide * ((float)AI_Timer / rotwaveTime) * MathHelper.Pi) * MathHelper.Pi / 3;
@@ -1049,7 +1048,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             HeadState = headAI.P1State;
 
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Lighting.AddLight(npc.Center, recolor ? TorchID.Red : TorchID.White);
 
             HitPlayer = false;
@@ -1096,7 +1095,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         //telegraph lunge
                         int sideToLunge = AI_Timer % (rotwaveTime * 2) <= rotwaveTime ? 1 : -1;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             sideToLunge = (int)handSide;
                         if (handSide == sideToLunge)
                         {
@@ -1140,7 +1139,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing with { Pitch = 0.4f}, npc.Center);
                         storedVel = npc.SafeDirectionTo(player.Center) * 17.75f;
-                        float mod = WorldSavingSystem.MasochistModeReal ? 0.3f : 0.5f; // compensate for both hands punching
+                        float mod = ModeHandler.MasochistMode ? 0.3f : 0.5f; // compensate for both hands punching
                         head.velocity += storedVel * mod;
                     }
                     if (Timer > LungeWindup + 10 && Timer <= LungeWindup + 20)
@@ -1249,7 +1248,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.velocity = (desiredPos - npc.Center) * moveStrength;
                     npc.velocity += head.velocity;
 
-                    int freq = WorldSavingSystem.MasochistModeReal ? 3 : 4;
+                    int freq = ModeHandler.MasochistMode ? 3 : 4;
                     if (collisionCooldown <= 0 && AttackTimer < clapTime && AttackTimer % freq == 0 && FargoSoulsUtil.HostCheck)
                     {
                         Vector2 vel = head.SafeDirectionTo(npc.Center);
@@ -1330,7 +1329,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     if (Timer > LungeWindup && Timer < LungeWindup + 40)
                     {
-                        int freq = WorldSavingSystem.MasochistModeReal ? 9 : 18;
+                        int freq = ModeHandler.MasochistMode ? 9 : 18;
                         if (Timer % freq == 0)
                         {
                             float speed = Main.rand.NextFloat(4f, 9f);
@@ -1412,7 +1411,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (AI_Timer < prepTime + 50)
                     {
                         storedVel *= 0.97f;
-                        int frequency = WorldSavingSystem.MasochistModeReal ? 8 : 16;
+                        int frequency = ModeHandler.MasochistMode ? 8 : 16;
                         if (AI_Timer < prepTime + 40 && AI_Timer % frequency == 0)
                         {
                             float speed = Main.rand.NextFloat(4f, 9f);
@@ -1489,8 +1488,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public static void DrawNPCDirect_Detour(On_Main.orig_DrawNPCDirect orig, Main self, SpriteBatch mySpriteBatch, NPC rCurrentNPC, bool behindTiles, Vector2 screenPos)
         {
-            bool shouldGhost = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors && rCurrentNPC.type == NPCID.SkeletronHand && rCurrentNPC.TryGetGlobalNPC<SkeletronHand>(out var hand) && hand != null && rCurrentNPC.dontTakeDamage;
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool shouldGhost = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors && rCurrentNPC.type == NPCID.SkeletronHand && rCurrentNPC.TryGetGlobalNPC<SkeletronHand>(out var hand) && hand != null && rCurrentNPC.dontTakeDamage;
+            bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             bool chippyMode = false;
             NPC npc = rCurrentNPC;
 

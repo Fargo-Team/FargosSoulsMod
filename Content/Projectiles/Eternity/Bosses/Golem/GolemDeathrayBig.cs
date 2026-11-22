@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -84,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         {
             SoundEngine.PlaySound(SoundID.Item20, Projectile.Center);
 
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             int amount = 32;
             for (int i = 0; i < amount; i++)
@@ -120,7 +119,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             origin.X += texture.Width / 2;
 
             SpriteEffects effects = SpriteEffects.FlipVertically;
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Color color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed) * 1.25f;
 
             Vector2 scale = new Vector2(1, 0.35f) * Projectile.scale * Direction;

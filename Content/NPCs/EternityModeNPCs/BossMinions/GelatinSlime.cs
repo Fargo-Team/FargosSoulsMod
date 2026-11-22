@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -57,7 +56,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 //if (Main.npc[EModeGlobalNPC.queenSlimeBoss].GetGlobalNPC<QueenSlime>().RainTimer > -90)
                 //    Main.npc[EModeGlobalNPC.queenSlimeBoss].GetGlobalNPC<QueenSlime>().RainTimer = -90;
 
-                if (!WorldSavingSystem.MasochistModeReal)
+                if (!ModeHandler.MasochistMode)
                 {
                     if (Main.npc[EModeGlobalNPC.queenSlimeBoss].GetGlobalNPC<QueenSlime>().StompTimer > -30)
                         Main.npc[EModeGlobalNPC.queenSlimeBoss].GetGlobalNPC<QueenSlime>().StompTimer = -30;
@@ -125,7 +124,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             if (NPC.life <= 0)
             {
-                Color c = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? new(150, 100, 200, 150) : new Color(78, 136, 255, 150);
+                Color c = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode ? new(150, 100, 200, 150) : new Color(78, 136, 255, 150);
                 for (int i = 0; i < 40; i++)
                 {
                     Dust d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.TintableDust, 2 * hit.HitDirection, -1f, 80, c, 1.5f);

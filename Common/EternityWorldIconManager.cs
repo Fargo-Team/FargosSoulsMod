@@ -1,6 +1,5 @@
 ﻿using Daybreak.Common.Features.InfoIcons;
- 
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -40,8 +39,8 @@ namespace FargowiltasSouls.Common
     {
         public override void SaveWorldHeader(TagCompound tag)
         {
-            tag["EternityWorld"] = WorldSavingSystem.EternityMode;
-            tag["MasochistWorld"] = WorldSavingSystem.MasochistModeReal;
+            tag["EternityWorld"] = ModeHandler.EternityMode;
+            tag["MasochistWorld"] = ModeHandler.MasochistMode;
         }
     }
 }

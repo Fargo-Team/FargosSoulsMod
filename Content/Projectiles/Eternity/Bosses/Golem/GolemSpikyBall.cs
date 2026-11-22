@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Drawing;
@@ -93,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override Color? GetAlpha(Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             var color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : new Color(255, 255, 255, Projectile.alpha == 0 ? 0 : 255));
             return color * Projectile.Opacity;
         }

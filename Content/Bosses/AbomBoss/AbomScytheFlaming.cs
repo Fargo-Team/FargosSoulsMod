@@ -1,6 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override bool? CanDamage()
         {
             return null;
-            //return Projectile.ai[1] <= 0 || WorldSavingSystem.MasochistModeReal;
+            //return Projectile.ai[1] <= 0 || ModeHandler.MasochistMode;
         }
         public ref float TargetID => ref Projectile.ai[2];
         public Vector2 StartPosition = Vector2.Zero;
@@ -59,10 +59,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     Projectile.netUpdate = true;
 
 
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                     {
                         Projectile.timeLeft = 200 + 80 * (5 - (int)Main.npc[EModeGlobalNPC.abomBoss].ai[2]);
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             Projectile.timeLeft += 30;
                     }
                 }
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 }
                 else
                 {
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         Projectile.velocity = Projectile.SafeDirectionTo(target.Center + target.velocity * 25);
                     Projectile.velocity *= 24f;
                 }
@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 

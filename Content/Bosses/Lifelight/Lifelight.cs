@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -73,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public bool PhaseOne = true;
         private bool droppedSummon = false;
 
-        int P2Threshold => Main.expertMode ? (int)(NPC.lifeMax * (WorldSavingSystem.EternityMode ? WorldSavingSystem.MasochistModeReal ? 0.75 : 0.66 : 0.5)) : 0;
+        int P2Threshold => Main.expertMode ? (int)(NPC.lifeMax * (ModeHandler.EternityMode ? ModeHandler.MasochistMode ? 0.75 : 0.66 : 0.5)) : 0;
 
         // Visual
         private List<Vector4> chunklist = [];
@@ -190,7 +191,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         States.PixieCharge,
                         States.RuneSpear
                     ];
-                if (!PhaseOne || WorldSavingSystem.MasochistModeReal)
+                if (!PhaseOne || ModeHandler.MasochistMode)
                     attacks.Add(States.Plunge);
                 return attacks;
             }
@@ -485,7 +486,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 if (!Main.dedServ)
                     ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 60);
 
-                EModeUtils.DropSummon(NPC, ModContent.ItemType<CrystallineEffigy>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight], ref droppedSummon, WorldSavingSystem.EternityMode);
+                EModeUtils.DropSummon(NPC, ModContent.ItemType<CrystallineEffigy>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight], ref droppedSummon, ModeHandler.EternityMode);
 
                 SoundEngine.PlaySound(ScreechSound1, NPC.Center);
                 SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
@@ -615,7 +616,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         //p.Position -= p.Velocity * 4; //implosion
                     }
                 }
-                int mineAmount = WorldSavingSystem.EternityMode ? 45 : 0;
+                int mineAmount = ModeHandler.EternityMode ? 45 : 0;
                 if (AI_Timer <= 180 && AI_Timer > 180 - mineAmount)
                 {
                     //mine explosion
@@ -707,9 +708,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             //for a starting time, make it fade in, then make it spin faster and faster up to a max speed
             const int fadeintime = 10;
             int endTime = 60 * 4;
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 endTime += 60;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 endTime += 30;
 
             if (!phaseTransition)
@@ -752,7 +753,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                     if (!phaseTransition)
                     {
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                             if (FargoSoulsUtil.HostCheck)
@@ -810,7 +811,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     float increment = maxSpeed / 100f;
                     if (!phaseTransition)
                         increment = maxSpeed / 35f;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         increment *= 1.2f;
                     rotspeed += increment;
                 }
@@ -1043,7 +1044,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 if (AI_Timer == ExpandTime - 150)
                 {
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
@@ -1139,7 +1140,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         {
             Player Player = Main.player[NPC.target];
 
-            int startup = FormationTime + (WorldSavingSystem.MasochistModeReal ? 40 : WorldSavingSystem.EternityMode ? 40 : 50);
+            int startup = FormationTime + (ModeHandler.MasochistMode ? 40 : ModeHandler.EternityMode ? 40 : 50);
 
             int explosionTime = 60;
 
@@ -1194,7 +1195,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     CustomRunePositions[i] = Player.Center + offset;
                 }
 
-                if ((WorldSavingSystem.EternityMode && !PhaseOne) || WorldSavingSystem.MasochistModeReal)
+                if ((ModeHandler.EternityMode && !PhaseOne) || ModeHandler.MasochistMode)
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
@@ -1204,7 +1205,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             FlyingState(0.2f);
 
-            if (WorldSavingSystem.EternityMode && AI_Timer < startup)
+            if (ModeHandler.EternityMode && AI_Timer < startup)
             {
                 for (int i = 0; i < CustomRunePositions.Length; i++)
                 {
@@ -1284,7 +1285,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (AI_Timer == 70)
             {
                 SoundEngine.PlaySound(SoundID.Item71, NPC.Center);
-                int swords = WorldSavingSystem.MasochistModeReal ? 6 : WorldSavingSystem.EternityMode ? 4 : 2;
+                int swords = ModeHandler.MasochistMode ? 6 : ModeHandler.EternityMode ? 4 : 2;
                 for (int i = 0; i < swords; i++)
                 {
                     int randSide = i % 2 == 0 ? 1 : -1;
@@ -1295,14 +1296,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -offset1, ModContent.ProjectileType<LifelightLifeblade>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 0, ai1: NPC.target);
                 }
             }
-            float extraTime = PhaseOne || !WorldSavingSystem.EternityMode ? 100 : -20;
+            float extraTime = PhaseOne || !ModeHandler.EternityMode ? 100 : -20;
             if (AI_Timer > endTime + extraTime)
             {
                 foreach (Projectile p in Main.projectile)
                 {
                     if (p.type == ModContent.ProjectileType<LifelightLifeblade>())
                     {
-                        float extra = PhaseOne || !WorldSavingSystem.EternityMode ? 0 : 50;
+                        float extra = PhaseOne || !ModeHandler.EternityMode ? 0 : 50;
                         p.localAI[0] = 1200 - extra;
                     }
                 }
@@ -1336,7 +1337,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 SoundEngine.PlaySound(TelegraphSound1, NPC.Center);
                 GunRotation = NPC.SafeDirectionTo(Player.Center).ToRotation();
 
-                if ((WorldSavingSystem.EternityMode && !PhaseOne) || WorldSavingSystem.MasochistModeReal)
+                if ((ModeHandler.EternityMode && !PhaseOne) || ModeHandler.MasochistMode)
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
@@ -1347,7 +1348,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             if (P1AI_Timer > FormationTime && AI_Timer < 220f)
             {
-                int threshold = WorldSavingSystem.MasochistModeReal ? 5 : 6;
+                int threshold = ModeHandler.MasochistMode ? 5 : 6;
                 float rampupTimer = P1AI_Timer - FormationTime;
                 if (true) //(rampupTimer < 60f)
                     threshold += 8;
@@ -1355,7 +1356,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 {
                     SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
 
-                    float finalSpreadOffset = MathHelper.Pi / (WorldSavingSystem.MasochistModeReal ? 7 : WorldSavingSystem.EternityMode ? 6 : 5);
+                    float finalSpreadOffset = MathHelper.Pi / (ModeHandler.MasochistMode ? 7 : ModeHandler.EternityMode ? 6 : 5);
                     float startOffset = (MathHelper.Pi - finalSpreadOffset) * 0.3f;
                     const int timeToFocus = 60;
 
@@ -1376,7 +1377,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     }
                 }
             }
-            float end = WorldSavingSystem.EternityMode ? 170f : 200f;
+            float end = ModeHandler.EternityMode ? 170f : 200f;
 
             if (AI_Timer >= end - 30)
             {
@@ -1403,7 +1404,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             ref float HasTeleported = ref NPC.localAI[2];
 
             Player Player = Main.player[NPC.target];
-            int StartTime = (WorldSavingSystem.MasochistModeReal ? 60 : WorldSavingSystem.EternityMode ? 70 : 90);
+            int StartTime = (ModeHandler.MasochistMode ? 60 : ModeHandler.EternityMode ? 70 : 90);
 
             if (AttackF1)
             {
@@ -1438,7 +1439,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             if (AttackCount < chargecount)
             {
-                if (AI_Timer == StartTime - 30 && AttackCount == 0 && WorldSavingSystem.EternityMode) // bomb
+                if (AI_Timer == StartTime - 30 && AttackCount == 0 && ModeHandler.EternityMode) // bomb
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
@@ -1448,7 +1449,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 if (AI_Timer == StartTime + 1) // sfx
                 {
                     SoundEngine.PlaySound(DashSound1, NPC.Center);
-                    bool earlyTeleport = WorldSavingSystem.MasochistModeReal && Main.rand.NextBool(3);
+                    bool earlyTeleport = ModeHandler.MasochistMode && Main.rand.NextBool(3);
                     if (!PhaseOne && HasTeleported == 0 && AttackCount > 0 && (AttackCount == 2 || earlyTeleport))
                         HasTeleported = 1; // prepare for teleport during next charge
                     NPC.netUpdate = true;
@@ -1518,7 +1519,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), TpPos, Vector2.Zero, ModContent.ProjectileType<LifeTpTelegraph>(), 0, 0f, Main.myPlayer, -tpTelegraph, NPC.whoAmI);
-                                //if (WorldSavingSystem.MasochistModeReal)
+                                //if (ModeHandler.MasochistMode)
                                 //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.2f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                             }
 
@@ -1581,7 +1582,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             ref float TeleportY = ref NPC.localAI[1];
 
             Player Player = Main.player[NPC.target];
-            int StartTime = (WorldSavingSystem.MasochistModeReal ? 80 : WorldSavingSystem.EternityMode ? 90 : 100);
+            int StartTime = (ModeHandler.MasochistMode ? 80 : ModeHandler.EternityMode ? 90 : 100);
 
             if (AttackF1)
             {
@@ -1699,7 +1700,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             }
             if (AI_Timer > StartTime && AI_Timer < StartTime + 55)
             {
-                float modifier = WorldSavingSystem.EternityMode ? WorldSavingSystem.MasochistModeReal ? 1.4f : 1.2f : 0.5f;
+                float modifier = ModeHandler.EternityMode ? ModeHandler.MasochistMode ? 1.4f : 1.2f : 0.5f;
                 NPC.velocity += atPlayer * modifier;
                 NPC.velocity = NPC.velocity.ClampLength(0, 25f);
             }
@@ -1712,7 +1713,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     Vector2 shootoffset4 = Vector2.Normalize(NPC.velocity).RotatedBy(RandomOffset) * 5f;
                     RandomOffset = (float)(Main.rand.Next(-30, 30) * (MathHelper.Pi / 180.0)); //change random offset after so game has time to sync
                     float ai0 = 0;
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                     {
                         ai0 = -30;
                         shootoffset4 /= 2;
@@ -1731,7 +1732,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             ref float PlungeCount = ref NPC.ai[2];
 
             Player Player = Main.player[NPC.target];
-            int StartTime = (WorldSavingSystem.MasochistModeReal ? 60 : WorldSavingSystem.EternityMode ? 70 : 80);
+            int StartTime = (ModeHandler.MasochistMode ? 60 : ModeHandler.EternityMode ? 70 : 80);
             float tpTelegraph = 40;
 
             if (AttackF1)
@@ -1784,7 +1785,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 NPC.velocity.Y = chargeSpeed2;
                 NPC.netUpdate = true;
                 //below wall
-                if (FargoSoulsUtil.HostCheck && WorldSavingSystem.EternityMode)
+                if (FargoSoulsUtil.HostCheck && ModeHandler.EternityMode)
                 {
                     Vector2 shootdown = new(0f, 10f);
                     SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact, NPC.Center);
@@ -1824,7 +1825,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 HitPlayer = true;
                 NPC.velocity *= 0.96f;
             }
-            if (AI_Timer == StartTime + 50 && PlungeCount < 1f && WorldSavingSystem.MasochistModeReal && !PhaseOne)
+            if (AI_Timer == StartTime + 50 && PlungeCount < 1f && ModeHandler.MasochistMode && !PhaseOne)
             {
                 AI_Timer = 0f;
                 PlungeCount += 1f;
@@ -1861,7 +1862,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         {
             Player player = Main.player[NPC.target];
 
-            int StartTime = WorldSavingSystem.EternityMode ? 75 : 100;
+            int StartTime = ModeHandler.EternityMode ? 75 : 100;
             float stabTime = 60;
             float AttackTime = stabTime + 20;
 
@@ -1914,7 +1915,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<LifeRunespearHitbox>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, AttackTime + (StartTime - FormationTime) - extraMinus);
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
@@ -1929,7 +1930,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     SoundEngine.PlaySound(DashSound1, NPC.Center);
 
                 NPC.velocity *= 0.965f;
-                float rotationIncrement = WorldSavingSystem.EternityMode ? 0.007f : 0f;
+                float rotationIncrement = ModeHandler.EternityMode ? 0.007f : 0f;
                 NPC.velocity = NPC.velocity.RotateTowards(NPC.DirectionTo(player.Center).ToRotation(), rotationIncrement);
                 GunRotation = GunRotation.ToRotationVector2().RotateTowards(NPC.DirectionTo(player.Center).ToRotation() + MathHelper.PiOver2, rotationIncrement).ToRotation();
 
@@ -1963,7 +1964,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                             Vector2 forward = (GunRotation - MathHelper.PiOver2).ToRotationVector2();
 
-                            bool predictive = false; // WorldSavingSystem.MasochistModeReal;
+                            bool predictive = false; // ModeHandler.MasochistMode;
                             Vector2 aim = predictive ? FargoSoulsUtil.PredictiveAim(NPC.Center + LockVector1, player.Center, player.velocity, throwSpeed) : (NPC.Center + LockVector1).DirectionTo(player.Center);
 
                             float direction = MathF.Sign(aim.X);
@@ -1995,7 +1996,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                                     SoundEngine.PlaySound(DashSound1 with { Pitch = -0.2f }, NPC.Center);
                                 LockVector1 += LockVector2 * throwSpeed;
 
-                                //if (WorldSavingSystem.MasochistModeReal)
+                                //if (ModeHandler.MasochistMode)
                                 //LockVector2 = LockVector2.RotateTowards((NPC.Center + LockVector1).DirectionTo(player.Center).ToRotation(), 0.01f);
                             }
                             else
@@ -2098,7 +2099,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                 //Vector2 targetPos = Player.Center;
                 //targetPos.Y -= 16 * 15;
-                //if (NPC.Distance(targetPos) < 18 * 10 || WorldSavingSystem.MasochistModeReal)
+                //if (NPC.Distance(targetPos) < 18 * 10 || ModeHandler.MasochistMode)
 
                 AttackF1 = false;
                 NPC.netUpdate = true;
@@ -2118,12 +2119,12 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (AI_Timer <= 240f)
             {
                 float delay = 12f;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     delay = 10f;
                 if (AI_Timer % delay == 0)
                 {
                     float predict = 160;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         predict = 200;
                     Vector2 predictedPos = Player.Center + Player.velocity * predict;
                     float distance = MathF.Max(NPC.Distance(Player.Center), NPC.Distance(Player.Center + Player.velocity * 45));
@@ -2200,7 +2201,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
             }
@@ -2749,7 +2750,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public void GoToDeathray()
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 StateReset();
                 return;
@@ -2765,7 +2766,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             NPC.netUpdate = true;
 
             AttackCount++;
-            int max = (!PhaseOne && WorldSavingSystem.EternityMode) ? 7 : 4;
+            int max = (!PhaseOne && ModeHandler.EternityMode) ? 7 : 4;
             if (AttackCount > max)
                 AttackCount = 1;
 

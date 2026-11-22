@@ -1,5 +1,5 @@
 using Fargowiltas.Content.UI;
- 
+
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -11,7 +11,7 @@ using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.UI.EModeAdvisor;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             Item.value = Item.buyPrice(0, 0, 1);
         }
 
-        public override bool CanUseItem(Player player) => WorldSavingSystem.EternityMode;
+        public override bool CanUseItem(Player player) => ModeHandler.EternityMode;
 
         public override bool? UseItem(Player player)
         {

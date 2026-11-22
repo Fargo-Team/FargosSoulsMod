@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             if (++Projectile.localAI[0] > 90)
             {
-                float waveSpeed = WorldSavingSystem.MasochistModeReal ? 7f : 5f;
+                float waveSpeed = ModeHandler.MasochistMode ? 7f : 5f;
 
                 //in abom p2, after firing first 3 wave spread, fire 4 frost wave in between 3s
                 if (Projectile.ai[2] > 1 && Projectile.localAI[0] > 90 + 60 && Projectile.localAI[1] == 30)
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     {
                         Vector2 vel = Projectile.SafeDirectionTo(player.Center) * waveSpeed;
                         float iter = 1;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             iter = 0.5f;
                         for (float i = -1; i <= 1; i += iter)
                             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel.RotatedBy(MathHelper.ToRadians(33) * i), ModContent.ProjectileType<AbomFrostWave>(), Projectile.damage, Projectile.knockBack, Projectile.owner);

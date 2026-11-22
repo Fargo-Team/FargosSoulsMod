@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public static int HungryFrequency(NPC npc) => (int)MathHelper.Lerp(60, 120, npc.GetLifePercent());
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
+            if (!ModeHandler.EternityMode && !SoulConfig.Instance.BossRecolors)
                 return;
 
             if (++frameCounter >= 5)
@@ -278,11 +278,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                int max = WorldSavingSystem.MasochistModeReal ? 12 : 8;
+                                int max = ModeHandler.MasochistMode ? 12 : 8;
                                 int flip = 1;
                                 for (int i = 0; i < max; i++)
                                 {
-                                    if (WorldSavingSystem.MasochistModeReal)
+                                    if (ModeHandler.MasochistMode)
                                         flip *= -1;
                                     Vector2 target = npc.Center;
                                     target.X += Math.Sign(npc.velocity.X) * 1000f * WorldEvilAttackCycleTimer / 240f; //gradually targets further and further
@@ -312,7 +312,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
             }
-            else if (npc.life < npc.lifeMax * (WorldSavingSystem.MasochistModeReal ? 0.9 : .75)) //enter phase 2
+            else if (npc.life < npc.lifeMax * (ModeHandler.MasochistMode ? 0.9 : .75)) //enter phase 2
             {
                 InPhase2 = true;
                 npc.netUpdate = true;
@@ -368,7 +368,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ChainBarrageTimer = 0;
                 }
             }
-            else if (InPhase2 && npc.life < npc.lifeMax * (WorldSavingSystem.MasochistModeReal ? .8 : .5)) //enter phase 3
+            else if (InPhase2 && npc.life < npc.lifeMax * (ModeHandler.MasochistMode ? .8 : .5)) //enter phase 3
             {
                 InPhase3 = true;
                 npc.netUpdate = true;
@@ -384,7 +384,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            if (npc.life < npc.lifeMax / (WorldSavingSystem.MasochistModeReal ? 4 : 10)) //final phase
+            if (npc.life < npc.lifeMax / (ModeHandler.MasochistMode ? 4 : 10)) //final phase
             {
                 WorldEvilAttackCycleTimer++;
 
@@ -415,7 +415,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
 
-            float maxSpeed = WorldSavingSystem.MasochistModeReal ? 4f : 3.5f; //don't let wof move faster than this normally
+            float maxSpeed = ModeHandler.MasochistMode ? 4f : 3.5f; //don't let wof move faster than this normally
             if (npc.HasPlayerTarget && (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000))
             {
                 npc.TargetClosest(true);
@@ -497,7 +497,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             Vector2 auraPosition = npc.Center;
             DrawAura(npc, spriteBatch, auraPosition);
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
 
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFlesh].Value;
             Rectangle rect = resprite ? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
@@ -581,7 +581,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int frameX;
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
+            if (!ModeHandler.EternityMode && !SoulConfig.Instance.BossRecolors)
                 return;
             if (++frameCounter >= 5)
             {
@@ -809,7 +809,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 HungryState = (int)ai_State;
 
             //dont fire during mouth's special attacks (this is at bottom to override others)
-            if ((mouth.GetGlobalNPC<WallofFlesh>().InPhase2 && mouth.GetGlobalNPC<WallofFlesh>().WorldEvilAttackCycleTimer < 240 || mouth.GetGlobalNPC<WallofFlesh>().InDesperationPhase) && !WorldSavingSystem.MasochistModeReal)
+            if ((mouth.GetGlobalNPC<WallofFlesh>().InPhase2 && mouth.GetGlobalNPC<WallofFlesh>().WorldEvilAttackCycleTimer < 240 || mouth.GetGlobalNPC<WallofFlesh>().InDesperationPhase) && !ModeHandler.MasochistMode)
             {
                 npc.localAI[1] = -90f;
                 npc.localAI[2] = 0f;
@@ -842,7 +842,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFleshEye].Value;
             Rectangle rect = resprite ? new Rectangle(130 * frameX, 106 * frameY, 130, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -964,7 +964,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC wall = FargoSoulsUtil.NPCExists(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh);
             if (npc.HasValidTarget && npc.Distance(Main.player[npc.target].Center) < 200 && wall != null
                 && wall.GetGlobalNPC<WallofFlesh>().UseCorruptAttack && wall.GetGlobalNPC<WallofFlesh>().WorldEvilAttackCycleTimer < 240
-                && !WorldSavingSystem.MasochistModeReal)
+                && !ModeHandler.MasochistMode)
             {
                 //snap away from player if too close during wof cursed flame wall
                 npc.position += (Main.player[npc.target].position - Main.player[npc.target].oldPosition) / 3;

@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Patreon.Eight3One;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -554,7 +555,7 @@ namespace FargowiltasSouls.Content.Items
             List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
             if (item.accessory)
                 allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 allowed.Add(PrefixID.Armored); // reworked into DR
             if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
                 allowed.Add(PrefixID.Light);

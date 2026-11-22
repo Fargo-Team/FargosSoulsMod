@@ -3,7 +3,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Will/WillDeathray";
 
-        public WillDeathrayBig() : base(20, hitboxModifier: WorldSavingSystem.MasochistModeReal ? 1f : 0.5f, drawDistance: 3600, sheeting: TextureSheeting.Horizontal) { }
+        public WillDeathrayBig() : base(20, hitboxModifier: ModeHandler.MasochistMode ? 1f : 0.5f, drawDistance: 3600, sheeting: TextureSheeting.Horizontal) { }
 
         public override void SetStaticDefaults()
         {
@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             else target.AddBuff(BuffID.OnFire, 300);
         }

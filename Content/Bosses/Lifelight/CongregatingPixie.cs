@@ -1,6 +1,6 @@
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -156,11 +156,11 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 }
                 if (!home && homingonPlayer && !chosenDirection)
                 {
-                    if (!WorldSavingSystem.EternityMode)
+                    if (!ModeHandler.EternityMode)
                         Projectile.Kill();
                     vectorToIdlePosition.Normalize();
                     float amplitude = 0.6f;
-                    if (!WorldSavingSystem.EternityMode)
+                    if (!ModeHandler.EternityMode)
                         amplitude = 1f;
                     vectorToIdlePosition = vectorToIdlePosition.RotatedBy(MathF.Sin(MathF.PI * Projectile.ai[2] * 0.16f) * amplitude);
                     vectorToIdlePosition *= 15;
@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
         public override bool PreDraw(ref Color lightColor)

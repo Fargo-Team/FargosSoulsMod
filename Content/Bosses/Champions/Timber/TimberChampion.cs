@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -86,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             return true;
         }
 
-        static int JumpTreshold => WorldSavingSystem.MasochistModeReal ? 30 : 60;
+        static int JumpTreshold => ModeHandler.MasochistMode ? 30 : 60;
 
         bool drawTrail;
 
@@ -122,14 +123,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         NPC.noTileCollide = false;
                         NPC.noGravity = false;
 
-                        float time = WorldSavingSystem.EternityMode ? 60 : 90;
-                        float gravity = WorldSavingSystem.EternityMode ? 0.8f : 0.4f;
+                        float time = ModeHandler.EternityMode ? 60 : 90;
+                        float gravity = ModeHandler.EternityMode ? 0.8f : 0.4f;
 
                         if (++NPC.ai[1] == JumpTreshold)
                         {
                             NPC.TargetClosest();
 
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                             {
                                 if (NPC.localAI[1] == 0 && NPC.life < NPC.lifeMax * .66f) //spawn palm tree supports
                                 {
@@ -147,7 +148,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                             }
 
                             Vector2 distance = player.Top - NPC.Bottom;
-                            distance.X += WorldSavingSystem.MasochistModeReal ? player.velocity.X * time : 420 * Math.Sign(distance.X);
+                            distance.X += ModeHandler.MasochistMode ? player.velocity.X * time : 420 * Math.Sign(distance.X);
 
                             distance.X /= time;
                             distance.Y = distance.Y / time - 0.5f * gravity * time;
@@ -159,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                             if (FargoSoulsUtil.HostCheck) //ogre smash jump
                             {
-                                int dam = WorldSavingSystem.MasochistModeReal ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage) : 0;
+                                int dam = ModeHandler.MasochistMode ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage) : 0;
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2OgreSmash, dam, 0, Main.myPlayer);
                             }
 
@@ -176,7 +177,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                             }
 
                             //chain blast jump
-                            if (WorldSavingSystem.EternityMode)
+                            if (ModeHandler.EternityMode)
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - 65 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<TimberJumpMark>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, NPC.width);
@@ -236,7 +237,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     break;
 
                 case 1: //acorn sprays
-                    if (++NPC.ai[2] > 35 && (WorldSavingSystem.MasochistModeReal || NPC.ai[1] <= 120))
+                    if (++NPC.ai[2] > 35 && (ModeHandler.MasochistMode || NPC.ai[1] <= 120))
                     {
                         NPC.ai[2] = 0;
                         NPC.ai[3]++;
@@ -255,7 +256,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                     NPC.localAI[0] = 0;
 
-                    if (WorldSavingSystem.EternityMode && NPC.ai[3] == 2)
+                    if (ModeHandler.EternityMode && NPC.ai[3] == 2)
                     {
                         if (NPC.ai[2] == 0) //shotgun
                             SoundEngine.PlaySound(SoundID.Item36, NPC.Center);
@@ -264,7 +265,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         NPC.localAI[0] = 1;
 
-                        if (!WorldSavingSystem.MasochistModeReal)
+                        if (!ModeHandler.MasochistMode)
                         {
                             NPC.ai[1] -= 0.4f;
                             NPC.ai[2] -= 0.4f;
@@ -330,7 +331,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                     {
                         if (++NPC.ai[2] > 60 && NPC.ai[1] <= 150) //spread shot of snowballs
                         {
@@ -364,7 +365,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (++NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 150 : 210))
+                    if (++NPC.ai[1] > (ModeHandler.MasochistMode ? 150 : 210))
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -386,7 +387,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                             velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-20, -10)));
                     }
 
-                    if (++NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 180 : 240))
+                    if (++NPC.ai[1] > (ModeHandler.MasochistMode ? 180 : 240))
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -539,7 +540,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             else
             {
                 float maxwalkSpeed = BaseWalkSpeed;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     maxwalkSpeed *= 2;
 
                 int walkModifier = 30;

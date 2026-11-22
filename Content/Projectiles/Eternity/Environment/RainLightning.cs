@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System.Linq;
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             Projectile.hostile = true;
         }
         int telegraphTimer;
-        public int TelegraphTime => (WorldSavingSystem.MasochistModeReal ? 110 : 190) * (1 + Projectile.extraUpdates);
+        public int TelegraphTime => (ModeHandler.MasochistMode ? 110 : 190) * (1 + Projectile.extraUpdates);
 
         public bool Telegraphing => telegraphTimer >= 0 && telegraphTimer < TelegraphTime;
 

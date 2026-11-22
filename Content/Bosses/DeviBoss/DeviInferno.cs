@@ -1,6 +1,6 @@
 ﻿using System;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             Timer++;
 
-            float maxTime = WorldSavingSystem.MasochistModeReal ? 40 : 30;
+            float maxTime = ModeHandler.MasochistMode ? 40 : 30;
             if (Timer <= maxTime)
             {
                 var size = (int)MathHelper.SmoothStep(MinSize, MaxSize, Timer / maxTime);

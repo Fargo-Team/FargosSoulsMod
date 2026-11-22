@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
         public ref float randomize => ref Projectile.ai[0];
         public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu.BloodScytheVanilla1.KEY;
 
-        public bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode && Projectile.ai[2] != 1;
+        public bool recolor => SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode && Projectile.ai[2] != 1;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 1;

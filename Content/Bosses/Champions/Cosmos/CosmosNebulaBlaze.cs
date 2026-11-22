@@ -1,6 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.extraUpdates = 2;
             CooldownSlot = ImmunityCooldownID.Bosses;
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 Projectile.FargoSouls().GrazeCheck = Projectile => false;
         }
 
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 //target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 300);
                 target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);

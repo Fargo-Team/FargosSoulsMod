@@ -18,6 +18,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Sky;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -221,11 +222,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
 
-            if (NPC.localAI[2] == 0 && Animation != -1 && NPC.life < NPC.lifeMax * (WorldSavingSystem.EternityMode ? .8 : 5))
+            if (NPC.localAI[2] == 0 && Animation != -1 && NPC.life < NPC.lifeMax * (ModeHandler.EternityMode ? .8 : 5))
             {
                 if (Animation == 15 && NPC.ai[1] < 210 + 60) //dont phase transition during timestop
                 {
-                    NPC.life = (int)(NPC.lifeMax * (WorldSavingSystem.EternityMode ? .8 : 5));
+                    NPC.life = (int)(NPC.lifeMax * (ModeHandler.EternityMode ? .8 : 5));
                 }
                 else
                 {
@@ -240,7 +241,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 }
             }
 
-            if (WorldSavingSystem.EternityMode && NPC.localAI[2] < 2 && Animation != -2 && NPC.life < NPC.lifeMax * .2)
+            if (ModeHandler.EternityMode && NPC.localAI[2] < 2 && Animation != -2 && NPC.life < NPC.lifeMax * .2)
             {
                 if (Animation == 15 && NPC.ai[1] < 210 + 60) //dont phase transition during timestop
                 {
@@ -349,12 +350,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            if (WorldSavingSystem.EternityMode)
+                            if (ModeHandler.EternityMode)
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CosmosRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 2 / 7), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                             int max = 2;
                             float startRotation = NPC.DirectionFrom(player.Center).ToRotation() + MathHelper.PiOver2; //ensure never spawn one directly at you
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                             {
                                 max = 3;
                                 startRotation = NPC.DirectionFrom(player.Center).ToRotation();
@@ -589,8 +590,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                         bool move = true;
 
-                        int punchTime = WorldSavingSystem.MasochistModeReal ? 45 : 80;
-                        int endlag = WorldSavingSystem.MasochistModeReal ? 15 : 15;
+                        int punchTime = ModeHandler.MasochistMode ? 45 : 80;
+                        int endlag = ModeHandler.MasochistMode ? 15 : 15;
 
                         if (NPC.ai[2] == Math.Max(punchTime - 40, 0) && FargoSoulsUtil.HostCheck)
                         {
@@ -633,8 +634,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         if (move)
                         {
                             targetPos = player.Center + 360 * NPC.ai[3].ToRotationVector2();
-                            float accel = WorldSavingSystem.MasochistModeReal ? 3.5f : 2f;
-                            float maxSpeed = WorldSavingSystem.MasochistModeReal ? 51f : 33f;
+                            float accel = ModeHandler.MasochistMode ? 3.5f : 2f;
+                            float maxSpeed = ModeHandler.MasochistMode ? 51f : 33f;
                             Movement(targetPos, accel, maxSpeed, useAntiWobble: true);
                             NPC.rotation = NPC.SafeDirectionTo(player.Center).ToRotation();
                         }
@@ -645,7 +646,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         if (NPC.localAI[0] > 0) //control punch anim
                             NPC.localAI[0]--;
 
-                        int punchesToDo = WorldSavingSystem.MasochistModeReal ? 8 : 5;
+                        int punchesToDo = ModeHandler.MasochistMode ? 8 : 5;
                         if (++NPC.ai[1] > (punchTime + endlag) * punchesToDo)
                         {
                             NPC.TargetClosest();
@@ -724,7 +725,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         }
 
                         int threshold = 70;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             threshold = 50;
                         if (++NPC.ai[2] <= threshold)
                         {
@@ -755,7 +756,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                 NPC.ai[2] = 0;
                                 NPC.netUpdate = true;
 
-                                if (WorldSavingSystem.EternityMode && NPC.localAI[2] != 0f) //emode p2, do chain blasts
+                                if (ModeHandler.EternityMode && NPC.localAI[2] != 0f) //emode p2, do chain blasts
                                 {
                                     if (!Main.dedServ && Main.LocalPlayer.active)
                                         ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
@@ -887,7 +888,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            float ai1 = WorldSavingSystem.EternityMode && NPC.localAI[2] != 0 ? -1.2f : NPC.localAI[2] == 0 ? 1f : -1.6f;
+                            float ai1 = ModeHandler.EternityMode && NPC.localAI[2] != 0 ? -1.2f : NPC.localAI[2] == 0 ? 1f : -1.6f;
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosVortex>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, ai1);
                         }
 
@@ -1043,7 +1044,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 case 11: //reticle and nebula blazes
                     targetPos = player.Center;
 
-                    if (WorldSavingSystem.EternityMode && NPC.localAI[2] != 0)
+                    if (ModeHandler.EternityMode && NPC.localAI[2] != 0)
                     {
                         int sign = NPC.Center.X < targetPos.X ? -1 : 1;
                         Vector2 offset = 600 * sign * Vector2.UnitX;
@@ -1064,7 +1065,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         NPC.rotation += (float)Math.PI;
 
                     int meatballFreq = 2;
-                    int meatballTime = WorldSavingSystem.MasochistModeReal ? meatballFreq * 16 : meatballFreq * 8;
+                    int meatballTime = ModeHandler.MasochistMode ? meatballFreq * 16 : meatballFreq * 8;
                     if (NPC.ai[1] % 90 <= meatballTime + 10 && NPC.ai[1] % 90 >= 10 && NPC.ai[1] + 90 < 390)
                     {
                         if (NPC.ai[1] % meatballFreq == 0) // cosmetic meatballs
@@ -1083,7 +1084,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosReticle>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == 60 && FargoSoulsUtil.HostCheck)
+                    if (ModeHandler.MasochistMode && NPC.ai[1] == 60 && FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosReticle>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
                     }
@@ -1108,7 +1109,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                     Vector2 vel = Main.rand.NextFloat(8f, 12f) * NPC.SafeDirectionTo(player.Center).RotatedBy(rotation);
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + offset, vel, ModContent.ProjectileType<CosmosNebulaBlaze>(),
                                         FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0.006f);
-                                    if (WorldSavingSystem.EternityMode && NPC.localAI[2] != 0)
+                                    if (ModeHandler.EternityMode && NPC.localAI[2] != 0)
                                     {
                                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + offset, vel.RotatedBy(rotation * Main.rand.NextFloat(1f, 4f)), ModContent.ProjectileType<CosmosNebulaBlaze>(),
                                           FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0.006f);
@@ -1298,7 +1299,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                                     NPC.TargetClosest();
                                     Animation++;
-                                    NPC.ai[1] = WorldSavingSystem.EternityMode && NPC.localAI[2] != 0 ? 0 : -120;
+                                    NPC.ai[1] = ModeHandler.EternityMode && NPC.localAI[2] != 0 ? 0 : -120;
                                     NPC.ai[2] = 0;
                                     NPC.ai[3] = 0;
                                     NPC.localAI[0] = 0;
@@ -1372,7 +1373,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         {
                             NPC.ai[2] = 0;
 
-                            bool phase2Attack = WorldSavingSystem.EternityMode && NPC.localAI[2] != 0;
+                            bool phase2Attack = ModeHandler.EternityMode && NPC.localAI[2] != 0;
                             int cap = phase2Attack ? 6 : 8;
 
                             if (NPC.ai[3] > -1)
@@ -1658,7 +1659,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
             }
@@ -1666,7 +1667,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 modifiers.FinalDamage *= 0.9f;
         }
 

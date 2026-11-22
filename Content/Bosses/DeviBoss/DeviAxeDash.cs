@@ -9,7 +9,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 else
                 {
-                    int windupTime = WorldSavingSystem.MasochistModeReal ? 80 : 100;
+                    int windupTime = ModeHandler.MasochistMode ? 80 : 100;
                     int dashTime = 160;
                     int endTime = 10;
                     int totDashTime = windupTime + dashTime + endTime;

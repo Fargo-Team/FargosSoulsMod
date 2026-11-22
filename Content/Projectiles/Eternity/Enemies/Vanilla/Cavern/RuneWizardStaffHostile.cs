@@ -1,10 +1,10 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         Vector2 targetPos = Main.player[npc.target].Center;
 
-                        int atks = WorldSavingSystem.EternityMode ? 5 : 1;
+                        int atks = ModeHandler.EternityMode ? 5 : 1;
                         for (int i = -atks; i <= atks; i++)
                         {
                             float spread = Math.Abs(i) <= 1 ? 0.12f : 0.32f;

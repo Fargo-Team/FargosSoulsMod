@@ -10,7 +10,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -93,11 +93,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                
                 bool p2 = npc.As<DeviBoss>().Phase > 1;
 
-                int casts = WorldSavingSystem.MasochistModeReal ? 9 : 7;
+                int casts = ModeHandler.MasochistMode ? 9 : 7;
 
                 int startTime = 30;
 
-                int swingTime = WorldSavingSystem.MasochistModeReal ? 42 : 54;
+                int swingTime = ModeHandler.MasochistMode ? 42 : 54;
 
                 var maxRot = MathHelper.PiOver2 * 1.7f;
 

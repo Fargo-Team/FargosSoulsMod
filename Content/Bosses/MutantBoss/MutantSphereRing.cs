@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -51,7 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 DieOutsideArena = true;
 
                 Projectile.FargoSouls().TimeFreezeImmune =
-                    WorldSavingSystem.MasochistModeReal
+                    ModeHandler.MasochistMode
                     && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                     && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5;
             }
@@ -64,7 +63,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool CanHitPlayer(Player target)
         {
-            return target.hurtCooldowns[1] == 0 || WorldSavingSystem.MasochistModeReal;
+            return target.hurtCooldowns[1] == 0 || ModeHandler.MasochistMode;
         }
 
         protected int ritualID = -1;
@@ -146,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 //final spark spheres
 
-                if (WorldSavingSystem.MasochistModeReal && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5
+                if (ModeHandler.MasochistMode && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5
                     && (Projectile.Colliding(Projectile.Hitbox, target.FargoSouls().GetPrecisionHurtbox()) || skipCollisionCheck))
                 {
                     if (!target.HasBuff(ModContent.BuffType<TimeFrozenBuff>()))
@@ -167,7 +166,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             }
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);

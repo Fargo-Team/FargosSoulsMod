@@ -7,7 +7,6 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -51,9 +50,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             var mode = SoulConfig.Instance.MultiplayerRespawnPrevention;
 
             if (mode == RespawnPreventionSetting.Masochist)
-                diff = WorldSavingSystem.MasochistModeReal;
+                diff = ModeHandler.MasochistMode;
             else if (mode == RespawnPreventionSetting.Eternity)
-                diff = WorldSavingSystem.EternityMode;
+                diff = ModeHandler.EternityMode;
             else
                 diff = false;
 
@@ -91,7 +90,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         private void MurderGreaterDangersense()//KILL alchnpc greater dangersense (when boss alive)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && FargoUtils.AnyBossAlive())
@@ -135,7 +134,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         ];
         public override void PostUpdateBuffs()
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             Player.tileSpeed += 0.25f;
@@ -174,7 +173,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void UpdateBadLifeRegen()
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             float regenReductionTime = FargoSoulsUtil.SecondsToFrames(5);
@@ -185,7 +184,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void PostUpdateEquips()
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (Player.longInvince && !Player.immune && EmodeItemBalance.HasEmodeChange(Player, ItemID.CrossNecklace).Contains("CrossNecklaceNerf"))
@@ -225,7 +224,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             HandleTimersAlways();
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
 
@@ -236,7 +235,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void PreUpdateMovement()
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (Player.slowFall && Player.TryingToHoverDown && EmodeItemBalance.HasEmodeChange(Player, ItemID.FeatherfallPotion).Contains("FeatherfallPotionNerf"))
@@ -250,7 +249,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (Player.resistCold && npc.coldDamage && EmodeItemBalance.HasEmodeChange(Player, ItemID.WarmthPotion).Contains("WarmthPotionNerf")) //warmth potion nerf
@@ -261,7 +260,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ModifyHitByProjectile(Projectile proj, ref Player.HurtModifiers modifiers)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (Player.resistCold && proj.coldDamage && EmodeItemBalance.HasEmodeChange(Player, ItemID.WarmthPotion).Contains("WarmthPotionNerf")) //warmth potion nerf
@@ -274,7 +273,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             ShorterDebuffsTimer = MaxShorterDebuffsTimer;
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 base.ModifyHurt(ref modifiers);
 
             //because NO MODIFY/ONHITPLAYER HOOK WORKS
@@ -293,10 +292,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
-            if (WorldSavingSystem.MasochistModeReal && Player.whoAmI == Main.myPlayer)
+            if (ModeHandler.MasochistMode && Player.whoAmI == Main.myPlayer)
             {
                 if (FargoUtils.AnyBossAlive())
                     Respawns++;
@@ -305,7 +304,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             EmodeItemBalance.BalanceWeaponStats(Player, item, ref damage);
@@ -319,7 +318,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override bool ModifyNurseHeal(NPC nurse, ref int health, ref bool removeDebuffs, ref string chatText)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.ModifyNurseHeal(nurse, ref health, ref removeDebuffs, ref chatText);
 
             if (Main.LocalPlayer.HasBuff(ModContent.BuffType<RushJobBuff>()))
@@ -333,7 +332,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void PostNurseHeal(NPC nurse, int health, bool removeDebuffs, int price)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (FargoUtils.AnyBossAlive())
@@ -342,7 +341,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void ModifyZoom(ref float zoom)
         {
-            if (!WorldSavingSystem.EternityMode || !Player.HasEffect<MasoCarrotEffect>())
+            if (!ModeHandler.EternityMode || !Player.HasEffect<MasoCarrotEffect>())
                 return;
 
             if (PlayerInput.UsingGamepad && (PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))

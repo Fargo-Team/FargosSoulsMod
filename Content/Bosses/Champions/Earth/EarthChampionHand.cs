@@ -2,7 +2,7 @@
 using System.IO;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         NPC.rotation = NPC.velocity.ToRotation() - (float)Math.PI / 2;
                         NPC.localAI[3] = 1;
 
-                        if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] > 0 && NPC.ai[1] < 70)
+                        if (ModeHandler.MasochistMode && NPC.ai[1] > 0 && NPC.ai[1] < 70)
                             NPC.ai[1] = 70;
                     }
                     else if (NPC.ai[1] < 75) //hover near a side
@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                     }
                     else if (NPC.ai[1] < 120) //prepare to dash, enable hitbox
                     {
-                        if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] < 90)
+                        if (ModeHandler.MasochistMode && NPC.ai[1] < 90)
                             NPC.ai[1] = 90;
 
                         NPC.position += player.velocity / 10f;
@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
                         NPC.localAI[3] = 1;
                         NPC.rotation = NPC.velocity.ToRotation() - (float)Math.PI / 2;
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             NPC.velocity = NPC.velocity.RotateTowards(NPC.SafeDirectionTo(player.Center).ToRotation(), 0.015f);
 
                         for (int i = 0; i < 5; i++) //flame jet behind self
@@ -182,7 +182,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         }
 
                         // in emode, explosion trail
-                        if (WorldSavingSystem.EternityMode && NPC.localAI[1] % 5 == 0 && FargoSoulsUtil.HostCheck)
+                        if (ModeHandler.EternityMode && NPC.localAI[1] % 5 == 0 && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<EarthChainBlast2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0, 0);
                         }
@@ -230,7 +230,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         Movement(targetPos, 0.8f, 32f);
                     }
                     float freq = 18;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         freq -= 5;
                     if (++NPC.localAI[0] > freq)
                     {
@@ -238,7 +238,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.UnitX * NPC.ai[3], ModContent.ProjectileType<FlowerPetal>(),
-                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, WorldSavingSystem.EternityMode ? 0 : 1);
+                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ModeHandler.EternityMode ? 0 : 1);
                         }
                     }
 
@@ -314,9 +314,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                                     //Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, 0, 0f, Main.myPlayer);
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<FuseBomb>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
-                                    if (WorldSavingSystem.EternityMode)
+                                    if (ModeHandler.EternityMode)
                                     {
-                                        int max = WorldSavingSystem.MasochistModeReal ? 6 : 4;
+                                        int max = ModeHandler.MasochistMode ? 6 : 4;
                                         for (int i = 0; i < max; i++)
                                         {
                                             Vector2 vel = Vector2.Normalize(NPC.oldVelocity).RotatedBy(Math.PI * 2 / max * (NPC.ai[3] < 0 ? i : i + 0.5));
@@ -465,7 +465,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             else target.AddBuff(BuffID.OnFire, 300);
         }

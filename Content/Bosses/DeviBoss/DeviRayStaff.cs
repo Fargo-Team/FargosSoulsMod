@@ -8,7 +8,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 Projectile.velocity = Vector2.UnitX * npc.HorizontalDirectionTo(p.Center);
                 Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
-                int delayTime = WorldSavingSystem.MasochistModeReal ? 60 : 100;
+                int delayTime = ModeHandler.MasochistMode ? 60 : 100;
                 int totalTime = 600;
                 int casts = (int)MathF.Ceiling(totalTime / delayTime);
                 if (++SpawnTime < 5)
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         }
                         else
                         {
-                            AnimationTime = WorldSavingSystem.MasochistModeReal ? 14 : 14;
+                            AnimationTime = ModeHandler.MasochistMode ? 14 : 14;
                         }
                     }
                 }
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             else
             {
-                ExtraRotation *= WorldSavingSystem.MasochistModeReal ? 0.86f : 0.93f;
+                ExtraRotation *= ModeHandler.MasochistMode ? 0.86f : 0.93f;
             }
             Projectile.velocity = Projectile.velocity.RotatedBy(ExtraRotation * -Projectile.direction);
             float velocityAngle = Projectile.velocity.ToRotation();

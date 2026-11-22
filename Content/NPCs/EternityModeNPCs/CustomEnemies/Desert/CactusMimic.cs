@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             int[] sand = [TileID.Sand, TileID.Ebonsand, TileID.Pearlsand, TileID.Crimsand];
-            if (sand.Contains(spawnInfo.SpawnTileType) && WorldSavingSystem.EternityMode && !spawnInfo.Player.ZoneBeach && !spawnInfo.Water && !spawnInfo.Invasion
+            if (sand.Contains(spawnInfo.SpawnTileType) && ModeHandler.EternityMode && !spawnInfo.Player.ZoneBeach && !spawnInfo.Water && !spawnInfo.Invasion
                 && spawnInfo.Player.ZoneDesert && ((Main.remixWorld && spawnInfo.Player.ZoneRockLayerHeight) || spawnInfo.Player.ZoneOverworldHeight)
                 && (Main.IsItDay() || Main.remixWorld))
             {

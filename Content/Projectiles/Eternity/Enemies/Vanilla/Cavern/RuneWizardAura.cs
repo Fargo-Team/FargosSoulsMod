@@ -1,10 +1,9 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -37,8 +36,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
-        public int Duration => Devi ? WorldSavingSystem.MasochistModeReal ? 95 : 110 : 60 * 12;
-        public int InnerDistance => Devi ? WorldSavingSystem.MasochistModeReal ? 220 : 140 : 80;
+        public int Duration => Devi ? ModeHandler.MasochistMode ? 95 : 110 : 60 * 12;
+        public int InnerDistance => Devi ? ModeHandler.MasochistMode ? 220 : 140 : 80;
         public int OuterDistance => Devi ? 350 : 300;
         public int ExplosionTime => 20;
         public ref float NPCIndex => ref Projectile.ai[0];

@@ -10,7 +10,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -53,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float AuraRadius()
         {
             float radius = 2000 - 1200 * AuraRadiusCounter / 180f;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 radius *= 0.75f;
             return radius;
         }
@@ -371,7 +370,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         break;
                     case 1: // dash frame
                         {
-                            float prepTime = WorldSavingSystem.MasochistModeReal ? 95 : 105;
+                            float prepTime = ModeHandler.MasochistMode ? 95 : 105;
 
                             if (ai_StateTimer == 0)
                             {
@@ -387,7 +386,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
 
                             // lock on to spot next to player
-                            float distance = WorldSavingSystem.MasochistModeReal ? 380f : 450f;
+                            float distance = ModeHandler.MasochistMode ? 380f : 450f;
                             Vector2 desiredPos = player.Center + LockedRotation.ToRotationVector2() * distance;
                             float desiredX = desiredPos.X - npc.Center.X;
                             float desiredY = desiredPos.Y - npc.Center.Y;
@@ -403,7 +402,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             if (ai_StateTimer < prepTime - 30 && (npc.Distance(desiredPos) > 300 || waitForSpaz))
                                 ai_StateTimer--;
-                            int flashDelay = WorldSavingSystem.MasochistModeReal ? 35 : 45;
+                            int flashDelay = ModeHandler.MasochistMode ? 35 : 45;
                             if (ai_StateTimer < prepTime - flashDelay && spazmatism.ai[2] < npc.ai[2])
                                 npc.ai[2] = spazmatism.ai[2];
 
@@ -535,7 +534,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 else //in phase 3
                 {
 
-                    if (WorldSavingSystem.MasochistModeReal && spazmatism == null && --MechElectricOrbTimer < 0) //when twin dead, begin shooting Electric Orbs
+                    if (ModeHandler.MasochistMode && spazmatism == null && --MechElectricOrbTimer < 0) //when twin dead, begin shooting Electric Orbs
                     {
                         MechElectricOrbTimer = 240;
                         if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget)
@@ -596,7 +595,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     //2*pi * (# of full circles) / (seconds to finish rotation) / (ticks per sec)
                     float rotationInterval = 2f * (float)Math.PI * 1.2f / 4f / 60f;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         rotationInterval *= 1.025f;
 
                     npc.ai[0]++; //base value is 4
@@ -977,7 +976,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             float modifier = (float)npc.life / npc.lifeMax;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 modifier *= modifier;
 
 
@@ -1091,7 +1090,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 ai_ShotTimer -= 0.3f;
                             if ((float)npc.life < (float)npc.lifeMax * 0.7f)
                                 ai_ShotTimer += 0.3f;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 ai_ShotTimer += 0.25f;
                             if (ai_ShotTimer < delay - 10)
                             {
@@ -1144,7 +1143,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         break;
                     case 1: // dash frame
                         {
-                            float prepTime = WorldSavingSystem.MasochistModeReal ? 95 : 105;
+                            float prepTime = ModeHandler.MasochistMode ? 95 : 105;
 
                             if (ai_StateTimer == 0)
                             {
@@ -1161,7 +1160,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
 
                             // lock on to spot next to player
-                            float distance = WorldSavingSystem.MasochistModeReal ? 380f : 450f;
+                            float distance = ModeHandler.MasochistMode ? 380f : 450f;
                             Vector2 desiredPos = player.Center + LockedRotation.ToRotationVector2() * distance;
                             float desiredX = desiredPos.X - npc.Center.X;
                             float desiredY = desiredPos.Y - npc.Center.Y;
@@ -1180,7 +1179,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     waitForReti = false;
                             }
 
-                            int flashDelay = WorldSavingSystem.MasochistModeReal ? 35 : 45;
+                            int flashDelay = ModeHandler.MasochistMode ? 35 : 45;
 
                             if (ai_StateTimer < prepTime - flashDelay && (npc.Distance(desiredPos) > 300 || waitForReti))
                             {
@@ -1312,7 +1311,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Roar, npc.Center);
 
-                        if (!WorldSavingSystem.MasochistModeReal)
+                        if (!ModeHandler.MasochistMode)
                             P3DashPhaseDelay = P3DashDelayLength;
 
                         if (FargoSoulsUtil.HostCheck)
@@ -1333,7 +1332,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     //reti is doing the spin
                     if (retinazer != null && retinazer.ai[0] >= 4f && retinazer.GetGlobalNPC<Retinazer>().DeathrayState != 0 && retinazer.GetGlobalNPC<Retinazer>().DeathrayState != 3)
                     {
-                        if (!WorldSavingSystem.MasochistModeReal)
+                        if (!ModeHandler.MasochistMode)
                         {
                             npc.velocity *= 0.98f;
                             if (!TryWatchHarmlessly(npc))
@@ -1368,7 +1367,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     FlameWheelCount = 3;
                                 if (modifier < 0.2f)
                                     FlameWheelCount = 4;
-                                if (WorldSavingSystem.MasochistModeReal && FlameWheelCount < 5)
+                                if (ModeHandler.MasochistMode && FlameWheelCount < 5)
                                     FlameWheelCount++;
 
                                 ProjectileTimer = 0;
@@ -1422,7 +1421,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         FlameWheelCount = 0;
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal && retinazer == null && --MechElectricOrbTimer < 0) //when twin dead, begin shooting Electric Orbs
+                    if (ModeHandler.MasochistMode && retinazer == null && --MechElectricOrbTimer < 0) //when twin dead, begin shooting Electric Orbs
                     {
                         MechElectricOrbTimer = 150;
                         if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget)

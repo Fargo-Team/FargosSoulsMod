@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             base.SetDefaults();
 
             Projectile.MaxUpdates = 5;
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld)
                 Projectile.MaxUpdates *= 2;
         }
 
@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Frostburn, 360);
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);
         }
     }

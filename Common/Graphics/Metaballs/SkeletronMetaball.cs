@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +15,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
         public override bool ShouldRender => ActiveParticleCount >= 1;
 
         public virtual bool HellZone => false;
-        public bool Recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode && !HellZone;
+        public bool Recolor => SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode && !HellZone;
 
         public override Color EdgeColor => Recolor ? Color.DarkRed : Color.MidnightBlue;
 

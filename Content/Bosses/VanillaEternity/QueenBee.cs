@@ -6,9 +6,9 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -221,9 +221,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else
                         {
-                            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 40 : 45;
+                            int telegraphTime = ModeHandler.MasochistMode ? 40 : 45;
                             int dashTime = AI2 > 0 ? 17 : 14;
-                            int endTime = AI2 > 1 ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 15;
+                            int endTime = AI2 > 1 ? ModeHandler.MasochistMode ? 30 : 60 : 15;
 
                             if (AI2 > 0)
                                 telegraphTime -= 15;
@@ -338,9 +338,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         else
                         {
                             int dashes = 2;
-                            int telegraphTime = (WorldSavingSystem.MasochistModeReal ? 30 : 35);
+                            int telegraphTime = (ModeHandler.MasochistMode ? 30 : 35);
                             int dashTime = 20;
-                            int endTime = AI2 > dashes ? WorldSavingSystem.MasochistModeReal ? 30 : 60 : 7;
+                            int endTime = AI2 > dashes ? ModeHandler.MasochistMode ? 30 : 60 : 7;
                             Timer++;
 
                             telegraphTime = (int)(telegraphTime - telegraphTime * 0.3f * healthScaler);
@@ -451,7 +451,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(4))
                                     new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
 
-                                int freq = WorldSavingSystem.MasochistModeReal ? 7 : 9;
+                                int freq = ModeHandler.MasochistMode ? 7 : 9;
                                 if (Timer % freq == 0)
                                 {
                                     Vector2 pos = npc.Center;
@@ -519,7 +519,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 SoundEngine.PlaySound(SoundID.Item97, npc.position);
                                 if (FargoSoulsUtil.HostCheck)
                                 {
-                                    int max = WorldSavingSystem.MasochistModeReal ? 4 : 2;
+                                    int max = ModeHandler.MasochistMode ? 4 : 2;
                                     for (int i = -max; i <= max; i++)
                                     {
                                         var vel = dir.RotatedBy(i * MathHelper.PiOver2 * 0.14f);
@@ -588,9 +588,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else
                         {
-                            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 32 : 38;
+                            int telegraphTime = ModeHandler.MasochistMode ? 32 : 38;
                             int dashTime = 17;
-                            int endTime = WorldSavingSystem.MasochistModeReal ? 50 : 55;
+                            int endTime = ModeHandler.MasochistMode ? 50 : 55;
 
                             telegraphTime = (int)(telegraphTime - telegraphTime * 0.25f * healthScaler);
                             endTime = (int)(endTime - endTime * 0.25f * healthScaler);

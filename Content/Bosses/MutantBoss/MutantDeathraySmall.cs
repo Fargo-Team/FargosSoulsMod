@@ -1,8 +1,8 @@
-﻿ 
+﻿
 
 
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             float num801 = 0.3f;
             Projectile.localAI[0] += 1f;
-            if (Projectile.localAI[0] >= maxTime || WorldSavingSystem.MasochistModeReal)
+            if (Projectile.localAI[0] >= maxTime || ModeHandler.MasochistMode)
             {
                 Projectile.Kill();
                 return;

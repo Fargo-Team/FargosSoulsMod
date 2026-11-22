@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public static void EMode_SpawnMonsterFromGate(On_DD2Event.orig_SpawnMonsterFromGate orig, Vector2 gateBottom)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 orig(gateBottom);
                 return;
@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public static NetworkText EMode_GetWaveText(On_Lang.orig_GetInvasionWaveText orig, int wave, params short[] npcIds)
         {
-            if (!WorldSavingSystem.EternityMode || !DD2Event.Ongoing)
+            if (!ModeHandler.EternityMode || !DD2Event.Ongoing)
             {
                 return orig(wave, npcIds);
             }
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         private static void EMode_SetEnemySpawningOnHold(On_DD2Event.orig_SetEnemySpawningOnHold orig, int forhowLong)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 orig(forhowLong);
             else if (IsFinalWave())
                 orig(2 * forhowLong);
@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             //original total counts per invasion: t1 5, t2 25, t3 100
             //doubling amount allows earning enough for at least one on tier armor set per invasion + a little more
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 numberOfMedals *= 2;
             }
@@ -769,7 +769,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public override bool PreAI(NPC npc)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.PreAI(npc);
 
             if (SpitBall != -1)

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Projectile.penetrate = -1;
         }
 
-        public int maxRange = WorldSavingSystem.MasochistModeReal ? 600 : 400;
+        public int maxRange = ModeHandler.MasochistMode ? 600 : 400;
 
         public override void AI()
         {
@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             if (!owner.active)
                 Projectile.Kill();
             if (owner.type == NPCID.ArmoredViking)
-                maxRange = WorldSavingSystem.MasochistModeReal ? 800 : 600;
+                maxRange = ModeHandler.MasochistMode ? 800 : 600;
 
             float rot = (owner.Center - Projectile.Center).ToRotation();
             float dist = Projectile.Center.Distance(owner.Center);

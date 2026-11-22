@@ -1,7 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             {
                 if (Projectile.localAI[0] == 1)
                 {
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Projectile.ai[1] *= 1.25f; // increased accel
                     }

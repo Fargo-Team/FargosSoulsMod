@@ -328,7 +328,7 @@ namespace FargowiltasSouls.Core.Globals
                 SqueakyToyTimer--;
 
             if (!npc.friendly && npc.damage > 0
-                && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(WorldSavingSystem.EternityMode && npc.type is NPCID.TheHungry or NPCID.TheHungryII))
+                && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(ModeHandler.EternityMode && npc.type is NPCID.TheHungry or NPCID.TheHungryII))
             {
                 if (--GrazeCD < 0) //managed by the npc itself so worm segments dont make it count down faster
                     GrazeCD = 6;
@@ -933,7 +933,7 @@ namespace FargowiltasSouls.Core.Globals
                     npc.lifeRegen = (int)(npc.lifeRegen * dotMultiplier);
                     damage = (int)(damage * dotMultiplier);
                 }
-                if (WorldSavingSystem.EternityMode && npc.type is NPCID.PrimeCannon or NPCID.PrimeLaser or NPCID.PrimeSaw or NPCID.PrimeVice)
+                if (ModeHandler.EternityMode && npc.type is NPCID.PrimeCannon or NPCID.PrimeLaser or NPCID.PrimeSaw or NPCID.PrimeVice)
                 {
                     npc.lifeRegen = (int)Math.Floor(npc.lifeRegen * 0.1);
                     damage = (int)Math.Ceiling(damage * 0.1);
@@ -1256,7 +1256,7 @@ namespace FargowiltasSouls.Core.Globals
                     break;
             }
 
-            //if (Fargowiltas.Instance.CalamityLoaded && Revengeance && WorldSavingSystem.EternityMode && Main.bloodMoon && Main.moonPhase == 0 && Main.raining && Main.rand.NextBool(10))
+            //if (Fargowiltas.Instance.CalamityLoaded && Revengeance && ModeHandler.EternityMode && Main.bloodMoon && Main.moonPhase == 0 && Main.raining && Main.rand.NextBool(10))
             //{
             //    Mod calamity = ModLoader.GetMod("CalamityMod");
 

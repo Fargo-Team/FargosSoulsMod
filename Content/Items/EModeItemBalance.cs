@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public static EModeChange EmodeBalancePerID(int itemType, ref float balanceNumber, ref string[] balanceTextKeys, ref string extra)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return EModeChange.None;
             switch (itemType)
             {
@@ -655,7 +655,7 @@ namespace FargowiltasSouls.Content.Items
 
         public static void BalanceWeaponStats(Player player, Item item, ref StatModifier damage)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             string extra = string.Empty;
             float balanceNumber = -1;
@@ -715,7 +715,7 @@ namespace FargowiltasSouls.Content.Items
         public static void BalanceTooltips(Item item, ref List<TooltipLine> tooltips)
         {
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (!ClientConfig.Instance.ItemBalanceTooltip)

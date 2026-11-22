@@ -1,8 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -81,7 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     {
                         FargoSoulsUtil.ScreenshakeRumble(1.5f);
                         SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Volume = 2f }, p.Center);
-                        crystal.SimpleStrikeNPC(WorldSavingSystem.MasochistModeReal ? 1000 : 400, (int)p.HorizontalDirectionTo(crystal.Center));
+                        crystal.SimpleStrikeNPC(ModeHandler.MasochistMode ? 1000 : 400, (int)p.HorizontalDirectionTo(crystal.Center));
                         Projectile.ai[2] = 90;
                     }
                 }

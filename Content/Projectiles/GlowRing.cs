@@ -1,9 +1,8 @@
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -53,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles
             int maxTime = 30;
             bool customScaleAlpha = false;
 
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             switch ((int)Projectile.ai[1])
             {
@@ -270,7 +269,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case NPCID.EyeofCthulhu:
-                    color = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors ? new Color(51, 255, 191, 0) : new Color(255, 0, 0, 0);
+                    color = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors ? new Color(51, 255, 191, 0) : new Color(255, 0, 0, 0);
                     maxTime = 45;
                     break;
 

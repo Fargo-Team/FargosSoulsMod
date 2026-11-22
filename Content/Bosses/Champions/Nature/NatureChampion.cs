@@ -535,7 +535,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         NPC.netUpdate = true;
                         break;
                     }
-                    if (NPC.ai[2] == 0 && WorldSavingSystem.EternityMode)
+                    if (NPC.ai[2] == 0 && ModeHandler.EternityMode)
                     {
                         NPC.ai[2] = 1;
 
@@ -563,8 +563,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         }
                     }
 
-                    int endTime = WorldSavingSystem.MasochistModeReal ? 250 : 330;
-                    if (++NPC.ai[1] > endTime || !WorldSavingSystem.EternityMode) //wait
+                    int endTime = ModeHandler.MasochistMode ? 250 : 330;
+                    if (++NPC.ai[1] > endTime || !ModeHandler.EternityMode) //wait
                     {
                         NPC.TargetClosest();
                         NPC.ai[0]++;
@@ -581,7 +581,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     goto case 0;
             }
 
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 if (NPC.HasValidTarget && NPC.Distance(player.Center) > auraDistance && Vector2.Distance(NPC.Center, player.Center) < 3000f
                   && player.Center.Y > Main.worldSurface * 16 && !player.ZoneUnderworldHeight && NPC.ai[0] > 1)// && NPC.ai[0] != 9) //enrage
@@ -798,7 +798,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 }
             }
 
-            if (WorldSavingSystem.EternityMode) //aura
+            if (ModeHandler.EternityMode) //aura
             {
 
                 Vector2 auraPos = NPC.Center;

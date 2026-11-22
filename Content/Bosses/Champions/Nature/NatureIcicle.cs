@@ -1,5 +1,5 @@
 using System;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             if (Projectile.ai[2] == 0) // register telegraph time and rotation
             {
                 Projectile.ai[2] = Projectile.ai[0];
-                float baseRot = WorldSavingSystem.MasochistModeReal ? 26 : 32;
+                float baseRot = ModeHandler.MasochistMode ? 26 : 32;
                 float rotation = MathHelper.ToRadians(baseRot) + Main.rand.NextFloat(MathHelper.ToRadians(30));
                 if (Main.rand.NextBool())
                     rotation *= -1;

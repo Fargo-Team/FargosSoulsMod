@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -74,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     break;
             }
 
-            if (!WorldSavingSystem.EternityMode || !SoulConfig.Instance.BossRecolors)
+            if (!ModeHandler.EternityMode || !SoulConfig.Instance.BossRecolors)
                 NPC.color = new Color(0, 80, 255, 100); //same blue color but kept scale diff since that technically affects gameplay
         }
 

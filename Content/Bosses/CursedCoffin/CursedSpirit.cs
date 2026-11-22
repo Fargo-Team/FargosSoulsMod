@@ -1,8 +1,8 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.WorldGeneration;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -406,12 +406,12 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 SoundEngine.PlaySound(CursedCoffin.SoulShotSFX, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int cap = WorldSavingSystem.MasochistModeReal ? 3 : 2;
+                    int cap = ModeHandler.MasochistMode ? 3 : 2;
                     for (int i = -cap; i <= cap; i++)
                     {
                         if (i == 0)
                             continue;
-                        if (!WorldSavingSystem.EternityMode && (i == 1 || i == -1))
+                        if (!ModeHandler.EternityMode && (i == 1 || i == -1))
                             continue;
                         Vector2 vel = Vector2.UnitY.RotatedBy(i * MathF.Tau * (0.041f + Main.rand.NextFloat(-0.02f, 0.01f))) * (6 + Math.Abs(i));
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom + NPC.velocity, vel, ModContent.ProjectileType<CoffinDarkSouls>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 1f, Main.myPlayer, NPC.whoAmI, -0.135f);
@@ -510,9 +510,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 else // Slow crawling
                 {
                     Vector2 vectorToIdlePosition = player.Center - NPC.Center;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 6.5f : WorldSavingSystem.EternityMode ? 5.5f : 3f;
+                    float speed = ModeHandler.MasochistMode ? 6.5f : ModeHandler.EternityMode ? 5.5f : 3f;
                     float inertia = 20f;
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                         inertia *= 1.5f;
                     vectorToIdlePosition.Normalize();
                     vectorToIdlePosition *= speed;

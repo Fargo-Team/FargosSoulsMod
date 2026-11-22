@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Quests.DeviQuestTasks
         {
             orig(self);
 
-            if (!WorldSavingSystem.EternityMode || Main.netMode == NetmodeID.MultiplayerClient)
+            if (!ModeHandler.EternityMode || Main.netMode == NetmodeID.MultiplayerClient)
                 return;
 
             Item result = self.createItem;

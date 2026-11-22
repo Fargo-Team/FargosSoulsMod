@@ -1,9 +1,9 @@
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -212,11 +212,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.Reposition:
                     {
-                        int duration = WorldSavingSystem.MasochistModeReal ? 22 : 30;
+                        int duration = ModeHandler.MasochistMode ? 22 : 30;
                         if (EModeGlobalNPC.cultBoss.IsWithinBounds(Main.maxNPCs) && FargoSoulsUtil.NPCExists(EModeGlobalNPC.cultBoss, NPCID.CultistBoss) is NPC cultist && cultist.GetGlobalNPC<LunaticCultist>().Phase == 3)
-                            duration = WorldSavingSystem.MasochistModeReal ? 55 : 65;
+                            duration = ModeHandler.MasochistMode ? 55 : 65;
                         if (alone)
-                            duration = WorldSavingSystem.MasochistModeReal ? 8 : 20;
+                            duration = ModeHandler.MasochistMode ? 8 : 20;
                         animation = (int)Animation.Float;
                         Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
 
@@ -294,7 +294,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             SoundEngine.PlaySound(SoundID.Zombie89 with { Volume = 2 }, npc.Center);
                             int fireballs = alone ? 6 : 4;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 fireballs += 1;
                             if (FargoSoulsUtil.HostCheck)
                             {
@@ -348,7 +348,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
                         int positionTime = 5;
                         int shatterTime = alone ? 110 : 130;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             shatterTime -= 15;
                         Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 400;
                         Movement(npc, desiredPos, 1.2f, 1.2f);
@@ -434,7 +434,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 int max = alone ? 14 : 10;
-                                if (WorldSavingSystem.MasochistModeReal)
+                                if (ModeHandler.MasochistMode)
                                     max += 3;
 
                                 Vector2 baseOffset = npc.SafeDirectionTo(player.Center);
@@ -455,7 +455,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2 }, npc.Center);
                             Circle();
                         }
-                        if (WorldSavingSystem.MasochistModeReal && timer == 130)
+                        if (ModeHandler.MasochistMode && timer == 130)
                         {
                             Circle();
                         }
@@ -522,7 +522,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             float progress = (float)(timer - windup) / swingTime;
                             int div = alone ? 4 : 5;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 div -= 1;
                             if (timer % div == 0)
                             {
@@ -855,7 +855,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC cultist = FargoSoulsUtil.NPCExists(npc.ai[3], NPCID.CultistBoss);
 
             //yes, this spawns two clones without the check
-            if (cultist != null && NPC.CountNPCS(npc.type) < (WorldSavingSystem.MasochistModeReal ? Math.Min(TotalCultistCount + 1, 12) : TotalCultistCount))
+            if (cultist != null && NPC.CountNPCS(npc.type) < (ModeHandler.MasochistMode ? Math.Min(TotalCultistCount + 1, 12) : TotalCultistCount))
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -890,7 +890,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.CanHitPlayer(npc, target, ref CooldownSlot);
             CooldownSlot = ImmunityCooldownID.Bosses;
             return base.CanHitPlayer(npc, target, ref CooldownSlot) && npc.localAI[3] > 120;
@@ -1019,7 +1019,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 base.OnSpawn(npc, source);
             else if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC)
             {
@@ -1029,7 +1029,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.CanHitPlayer(npc, target, ref cooldownSlot);
 
             if (SourceNPCType is NPCID.CultistBoss or NPCID.CultistBossClone or NPCID.MoonLordCore or NPCID.MoonLordHead or NPCID.MoonLordHand)
@@ -1063,7 +1063,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.type == NPCID.CultistDragonHead)
             {
-                if (WorldSavingSystem.MasochistModeReal && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+                if (ModeHandler.MasochistMode && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
                     npc.Center = Main.npc[EModeGlobalNPC.cultBoss].Center;
             }
         }
@@ -1110,7 +1110,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            if (!WorldSavingSystem.MasochistModeReal)
+            if (!ModeHandler.MasochistMode)
                 npc.lifeMax /= 2;
         }
 

@@ -2,7 +2,7 @@
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             int ai0 = (int)Projectile.ai[0];
             if (ai0 > -1 && ai0 < Main.maxNPCs && Main.npc[ai0].active && Main.npc[ai0].type == ModContent.NPCType<CosmosChampion>()
-                && !(WorldSavingSystem.EternityMode && Main.npc[ai0].localAI[2] != 0)) //owned by eridanus, who ISNT in emode p2
+                && !(ModeHandler.EternityMode && Main.npc[ai0].localAI[2] != 0)) //owned by eridanus, who ISNT in emode p2
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             else target.AddBuff(BuffID.OnFire, 300);
         }

@@ -2,7 +2,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
     public class BaronNuke : ModProjectile
     {
-        private readonly int ExplosionDiameter = WorldSavingSystem.MasochistModeReal ? 500 : 500;
+        private readonly int ExplosionDiameter = ModeHandler.MasochistMode ? 500 : 500;
 
         public static readonly SoundStyle Beep = new("FargowiltasSouls/Assets/Sounds/Challengers/Baron/NukeBeep");
         public override void SetStaticDefaults()
@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 else if (player != null && player.active && !player.ghost) //homing
                 {
                     Vector2 vectorToIdlePosition = player.Center - Projectile.Center;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 24f : 20f;
+                    float speed = ModeHandler.MasochistMode ? 24f : 20f;
                     float inertia = 48f;
                     vectorToIdlePosition.Normalize();
                     vectorToIdlePosition *= speed;
@@ -177,7 +177,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 360);
         }
         public override void OnKill(int timeLeft)
@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
 
             new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 for (int i = 0; i < 12; i++)
                 {

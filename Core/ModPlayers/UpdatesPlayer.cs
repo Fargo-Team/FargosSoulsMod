@@ -476,7 +476,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.lifeRegen -= 16;
 
             if (GrabDamage)
-                Player.lifeRegen -= WorldSavingSystem.MasochistModeReal ? 30 : 20;
+                Player.lifeRegen -= ModeHandler.MasochistMode ? 30 : 20;
 
             void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false, bool fireDebuff = false)
             {
@@ -556,7 +556,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             //placed here so it runs after our modded dots
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 //silently make it much harder to die to DOT debuffs
                 if (Player.lifeRegen < 0 && Player.statLife < 10)

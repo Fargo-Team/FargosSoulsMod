@@ -9,7 +9,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             {
                 Projectile.direction = Projectile.spriteDirection = Projectile.HorizontalDirectionTo(p.Center).NonZeroSign();
 
-                int windup = WorldSavingSystem.MasochistModeReal ? 45 : 55;
+                int windup = ModeHandler.MasochistMode ? 45 : 55;
                 int iceTime = 75;
                 int betweenTime = 25;
                 int moveTime = 170;
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     npc.velocity *= 0.95f;
                     npc.velocity += npc.DirectionTo(p.Center) * 0.4f;
 
-                    int freq = WorldSavingSystem.MasochistModeReal ? 9 : 12;
+                    int freq = ModeHandler.MasochistMode ? 9 : 12;
                     if (ItemTime % freq == 0)
                     {
                         if (FargoSoulsUtil.HostCheck)
@@ -174,7 +174,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     Projectile.rotation += maxSpin;
                     npc.velocity *= 0.98f;
-                    float spd = WorldSavingSystem.MasochistModeReal ? 0.68f : 0.58f;
+                    float spd = ModeHandler.MasochistMode ? 0.68f : 0.58f;
                     npc.velocity += npc.DirectionTo(p.Center) * spd;
 
                     particleType = 2;

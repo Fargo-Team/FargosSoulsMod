@@ -9,6 +9,7 @@ using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -108,7 +109,7 @@ namespace FargowiltasSouls
 
         internal override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return WorldSavingSystem.EternityMode;
+            return ModeHandler.EternityMode;
         }
     }
     internal sealed class EternityVanillaBossBehaviourCall : ModCall
@@ -123,9 +124,9 @@ namespace FargowiltasSouls
         }
         internal override object SafeProcess(params object[] argsWithoutCommand)
         {
-            bool BehaviourWasOn = WorldSavingSystem.EternityVanillaBehaviour;
-            WorldSavingSystem.EternityVanillaBehaviour = (bool)argsWithoutCommand[0];
-            if (BehaviourWasOn != WorldSavingSystem.EternityVanillaBehaviour && Main.netMode == NetmodeID.Server)
+            bool BehaviourWasOn = ModeHandler.EternityVanillaBehaviour;
+            ModeHandler.EternityVanillaBehaviour = (bool)argsWithoutCommand[0];
+            if (BehaviourWasOn != ModeHandler.EternityVanillaBehaviour && Main.netMode == NetmodeID.Server)
             {
                 NetMessage.SendData(MessageID.WorldData);
             }
@@ -150,7 +151,7 @@ namespace FargowiltasSouls
         }
         internal override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return WorldSavingSystem.MasochistModeReal;
+            return ModeHandler.MasochistMode;
         }
     }
     internal sealed class DownedMutantCall : ModCall

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Projectile.alpha = 0;
                 }
             }
-            bool collision = WorldSavingSystem.MasochistModeReal ? false : Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height); //no collision check in maso
+            bool collision = ModeHandler.MasochistMode ? false : Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height); //no collision check in maso
             if (collision && Number > 3)
             {
                 Number = 3;

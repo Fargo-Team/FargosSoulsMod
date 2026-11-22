@@ -2,7 +2,7 @@ using System;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 }
                 
             }
-            else if (Math.Abs(Projectile.ai[0]) < (WorldSavingSystem.MasochistModeReal ? 8 : 5))
+            else if (Math.Abs(Projectile.ai[0]) < (ModeHandler.MasochistMode ? 8 : 5))
             {
                 int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
                 int dif = Projectile.width;

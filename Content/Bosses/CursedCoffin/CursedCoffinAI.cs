@@ -4,6 +4,7 @@ using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Common.StateMachines;
 using Luminance.Core.Graphics;
@@ -405,7 +406,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             {
                 NPC.velocity.X *= 0.97f;
                 float speedUp = Counter == 2 ? 0.3f : 0.17f;
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     NPC.velocity.X += Math.Sign(Player.Center.X - NPC.Center.X) * speedUp;
                 if (NPC.velocity.Y >= 0 && Counter == 0)
                 {
@@ -426,7 +427,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1f), 1f, Main.myPlayer);
                         }
                     }
-                    if (WorldSavingSystem.EternityMode && (Counter < 2 || Enraged))
+                    if (ModeHandler.EternityMode && (Counter < 2 || Enraged))
                     {
                         Counter = 2;
                         Timer = 0;
@@ -434,7 +435,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                     else
                     {
-                        int endlag = WorldSavingSystem.MasochistModeReal ? 80 : WorldSavingSystem.EternityMode ? 100 : 120;
+                        int endlag = ModeHandler.MasochistMode ? 80 : ModeHandler.EternityMode ? 100 : 120;
                         Timer = -endlag;
                         NPC.velocity.X = 0;
                     }
@@ -460,7 +461,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.WavyShotCircle)]
         public void WavyShotCircle()
         {
-            int TelegraphTime = WorldSavingSystem.MasochistModeReal ? 60 : 70;
+            int TelegraphTime = ModeHandler.MasochistMode ? 60 : 70;
             float progress = 1 - (Timer / TelegraphTime);
             Vector2 maskCenter = MaskCenter();
 
@@ -487,7 +488,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             else if (Timer == TelegraphTime)
             {
                 SoundEngine.PlaySound(SoundID.Item151, maskCenter);
-                int shots = Main.expertMode ? WorldSavingSystem.EternityMode ? WorldSavingSystem.MasochistModeReal ? 11 : 9 : 7 : 5;
+                int shots = Main.expertMode ? ModeHandler.EternityMode ? ModeHandler.MasochistMode ? 11 : 9 : 7 : 5;
                 if (FargoSoulsUtil.HostCheck)
                 {
                     float baseRot = Main.rand.NextFloat(MathF.Tau);
@@ -512,7 +513,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             else if (Timer > TelegraphTime + 15) // + endlag
             {
-                if (AI3 < 1 && WorldSavingSystem.MasochistModeReal)
+                if (AI3 < 1 && ModeHandler.MasochistMode)
                 {
                     AI3 = 1;
                     Timer = 0;
@@ -536,7 +537,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     SoundEngine.PlaySound(SlamSFX, NPC.Center);
                     Timer = -180;
                     int dir = Math.Sign(Player.Center.X - CoffinArena.FightCenter.X);
-                    int leniencyTime = WorldSavingSystem.MasochistModeReal ? -10 : WorldSavingSystem.EternityMode ? 30 : Main.expertMode ? 40 : 50;
+                    int leniencyTime = ModeHandler.MasochistMode ? -10 : ModeHandler.EternityMode ? 30 : Main.expertMode ? 40 : 50;
                     Vector2 center = CoffinArena.FightCenter;
                     const int ProjCount = 20;
 
@@ -574,7 +575,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                     }
 
-                    if (FargoSoulsUtil.HostCheck && WorldSavingSystem.MasochistModeReal)
+                    if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode)
                     {
                         for (int i = -1; i <= 1; i += 2)
                         {
@@ -634,14 +635,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 dir = NPC.rotation.ToRotationVector2();
                     int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, 0.98f);
                     p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, -0.98f);
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                         p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (NPC.rotation + MathHelper.PiOver2).ToRotationVector2() * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, Main.rand.NextBool() ? 1.5f : -1.5f);
                 }
             }
             else
             {
                 int delay = 45;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     delay -= 5;
                 Closing = true;
                 if (++NPC.frameCounter % delay == delay - 1 && Frame > 0)
@@ -730,7 +731,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), dir, Timer / 35).ToRotation();
 
                 NPC.velocity.X *= 0.7f; // moves slower horizontally 
-                int shotTime = WorldSavingSystem.MasochistModeReal ? 20 : 24;
+                int shotTime = ModeHandler.MasochistMode ? 20 : 24;
 
                 if (Phase < 2) // shoot more in phase 1
                     shotTime -= 10;

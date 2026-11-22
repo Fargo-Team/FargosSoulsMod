@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,11 +14,11 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override bool ShouldRender => ActiveParticleCount >= 1;
 
-        public override Color EdgeColor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? Color.DeepSkyBlue : Color.LimeGreen;
+        public override Color EdgeColor => SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode ? Color.DeepSkyBlue : Color.LimeGreen;
 
         public override Func<Texture2D>[] LayerTextures =>
         [
-        () => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LightBluePixel").Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LimeGreenPixel").Value
+        () => SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LightBluePixel").Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LimeGreenPixel").Value
         ];
 
         public override bool LayerIsFixedToScreen(int layerIndex) => true;

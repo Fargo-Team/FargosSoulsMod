@@ -5,8 +5,6 @@ using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -34,7 +32,7 @@ namespace FargowiltasSouls.Core.Reworks
             ];
         public override bool PreAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.PreAI(projectile);
             if (!SoulConfig.Instance.WeaponReworks)
                 return base.PreAI(projectile);
@@ -141,7 +139,7 @@ namespace FargowiltasSouls.Core.Reworks
 
         public static bool BroadswordRework(Item item, Player? player = null)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return false;
             if (!SoulConfig.Instance.WeaponReworks)
                 return false;

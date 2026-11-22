@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Terraria.GameContent.ItemDropRules;
 
 namespace FargowiltasSouls.Core.ItemDropRules
@@ -23,7 +22,7 @@ namespace FargowiltasSouls.Core.ItemDropRules
             int max = 1;
             if (info.IsExpertMode)
                 max++;
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 max++;
 
             List<int> enchesToDrop = new(DropIds);

@@ -2,6 +2,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -55,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int ConfusionCooldown;
 
-        public static int TeleportTime => WorldSavingSystem.MasochistModeReal ? 30 : 50;
+        public static int TeleportTime => ModeHandler.MasochistMode ? 30 : 50;
         public int LanceTelegraphTime => 35;
 
         // visual
@@ -245,7 +246,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
                         }
-                        int endlag = WorldSavingSystem.MasochistModeReal ? 140 - 25 : 140;
+                        int endlag = ModeHandler.MasochistMode ? 140 - 25 : 140;
                         if (Timer > TeleportTime + LanceTelegraphTime + endlag)
                         {
                             StateReset();
@@ -268,7 +269,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
                         }
-                        int endlag = WorldSavingSystem.MasochistModeReal ? 100 : 125;
+                        int endlag = ModeHandler.MasochistMode ? 100 : 125;
                         if (Timer > TeleportTime + 65 + endlag)
                         {
                             StateReset();
@@ -288,7 +289,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
                         }
-                        int endlag = WorldSavingSystem.MasochistModeReal ? 100 : 125;
+                        int endlag = ModeHandler.MasochistMode ? 100 : 125;
                         if (Timer > TeleportTime + 65 + endlag)
                         {
                             StateReset();
@@ -299,14 +300,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         int teleTime = 40;
                         int teleEndTime = teleTime + 30;
-                        int confusionTime = teleEndTime + (WorldSavingSystem.MasochistModeReal ? 50 : 80);
+                        int confusionTime = teleEndTime + (ModeHandler.MasochistMode ? 50 : 80);
                         int lineupTime = confusionTime + 120;
                         int dashTime = lineupTime + 100;
                         int endTime = dashTime + 15;
 
                         Vector2 dest = Player.Center - Vector2.UnitY * 280;
 
-                        Vector2 extra = WorldSavingSystem.MasochistModeReal ? Vector2.UnitX * AI2 * 1f : Vector2.Zero;
+                        Vector2 extra = ModeHandler.MasochistMode ? Vector2.UnitX * AI2 * 1f : Vector2.Zero;
                         if (underground)
                             extra /= 3;
 
@@ -499,7 +500,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                                     Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, dir, ModContent.ProjectileType<BrainBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
 
-                                    if (WorldSavingSystem.MasochistModeReal && i % 4 == 0)
+                                    if (ModeHandler.MasochistMode && i % 4 == 0)
                                     {
                                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BrainBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
                                     }
@@ -684,7 +685,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     int p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
                                     if (p.IsWithinBounds(Main.maxProjectiles))
                                         Main.projectile[p].tileCollide = false;
-                                    if (WorldSavingSystem.MasochistModeReal)
+                                    if (ModeHandler.MasochistMode)
                                     {
                                         p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
                                         if (p.IsWithinBounds(Main.maxProjectiles))
@@ -811,7 +812,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             drawColor = Color.Lerp(drawColor, Color.White, 0.25f);
             if (!ManuallyDrawing)
-                drawColor *= WorldSavingSystem.MasochistModeReal ? (1 - CloneFade) : 0;
+                drawColor *= ModeHandler.MasochistMode ? (1 - CloneFade) : 0;
             drawColor *= npc.Opacity;
             return drawColor;
         }
@@ -857,7 +858,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         diff = diff.RotatedBy(MathHelper.PiOver2 * (i + 1));
                     }
                     float cloneOpacity = MathHelper.Lerp(0.95f, 0.7f, NPC.GetLifePercent());
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         cloneOpacity = 0.95f;
                     Color cloneColor = color * cloneOpacity * (1f - CloneFade);
                     spriteBatch.Draw(texture.Value, screenCenter + diff, npc.frame, cloneColor, npc.rotation, halfSize, npc.scale, effects, 0f);
@@ -1010,7 +1011,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             void IdleAI(float strength = 1f, float coreMult = 1f)
             {
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     strength *= 1.5f;
                 if (npc.Distance(brain.Center) > brain.width * 1f * coreMult)
                 {

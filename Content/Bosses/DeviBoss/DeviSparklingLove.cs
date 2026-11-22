@@ -1,7 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (Projectile.localAI[0] == 0)
                 {
                     Projectile.localAI[0] = 1;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         Projectile.localAI[0] = 30;
                     Projectile.localAI[1] = Projectile.DirectionFrom(npc.Center).ToRotation();
                     if (FargoSoulsUtil.HostCheck)
@@ -129,12 +129,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    float baseRotation = WorldSavingSystem.EternityMode ? Main.rand.NextFloat(MathHelper.TwoPi) : 0;
+                    float baseRotation = ModeHandler.EternityMode ? Main.rand.NextFloat(MathHelper.TwoPi) : 0;
 
                     int max = 8;
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                         max = 12;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         max = 8; //lowered because maso doubles down on it
 
                     for (int i = 0; i < max; i++)
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, speed, ModContent.ProjectileType<GlowLine>(), Projectile.damage, 0f, Main.myPlayer, 2, rotation - MathHelper.PiOver2);
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         for (int i = 0; i < max; i++)
                         {

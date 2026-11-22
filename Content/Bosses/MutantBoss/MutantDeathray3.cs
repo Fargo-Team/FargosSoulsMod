@@ -1,11 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 
 
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             Projectile.position -= Projectile.velocity;
 
-            float DECELERATION = WorldSavingSystem.MasochistModeReal ? 0.9716f : 0.9712f;
+            float DECELERATION = ModeHandler.MasochistMode ? 0.9716f : 0.9712f;
 
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<MutantBoss>());
             if (Projectile.localAI[0] == 0f)
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
     }

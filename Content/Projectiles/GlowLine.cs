@@ -1,5 +1,5 @@
 //using FargowiltasSouls.EternityMode.Content.Boss.HM;
- 
+
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -9,7 +9,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -147,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                 targetRot -= 2f * (float)Math.PI;
                             Projectile.rotation = Projectile.rotation.AngleLerp(targetRot, 0.05f);
 
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 Projectile.Center -= Projectile.rotation.ToRotationVector2() * 1500;
                         }
                     }
@@ -173,7 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                         Projectile.position -= Projectile.velocity;
                         Projectile.rotation = Projectile.velocity.ToRotation();
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             Projectile.Center -= Projectile.rotation.ToRotationVector2() * 1500;
                     }
                     break;
@@ -241,7 +240,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                int max = WorldSavingSystem.MasochistModeReal ? 8 : 6;
+                                int max = ModeHandler.MasochistMode ? 8 : 6;
                                 for (int j = 0; j < max; j++)
                                 {
                                     Vector2 speed = (8f * (j + 1) + 4f) * Projectile.velocity;
@@ -346,12 +345,12 @@ namespace FargowiltasSouls.Content.Projectiles
 
 
                         color = npc.ai[2] == 0 ? Color.Cyan : Color.Blue;
-                        if (!(WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors))
+                        if (!(ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors))
                             color = npc.ai[2] == 0 ? Color.DarkRed : Color.OrangeRed;
                         Projectile.Center = npc.Center;
 
                         float rotationModifier = (1f - Projectile.localAI[0]) * 10f;
-                        float maxDegreeVariance = WorldSavingSystem.MasochistModeReal ? 60 : 30;
+                        float maxDegreeVariance = ModeHandler.MasochistMode ? 60 : 30;
                         Projectile.localAI[1] += MathHelper.ToRadians(maxDegreeVariance) * rotationModifier / maxTime;
                         Projectile.rotation = Projectile.localAI[1];
 
@@ -480,7 +479,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case 16: //destroyer blue laser line up true telegraph
                     {
                         color = Color.SkyBlue;
-                        if (!(WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors))
+                        if (!(ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors))
                             color = Color.DarkRed;
                         maxTime = 30;
                         alphaModifier = -1;
@@ -598,7 +597,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         alphaModifier = 1;
                         Projectile.scale = 2f;
 
-                        maxTime = WorldSavingSystem.MasochistModeReal ? 40 : 70;
+                        maxTime = ModeHandler.MasochistMode ? 40 : 70;
                         if (counter < maxTime / 2) //effectively start at max brightness then fade
                             counter = maxTime / 2;
 

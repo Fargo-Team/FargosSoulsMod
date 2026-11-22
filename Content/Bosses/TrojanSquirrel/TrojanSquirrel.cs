@@ -16,6 +16,7 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -408,10 +409,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 if (goFast)
                 {
                     maxwalkSpeed *= 3f;
-                    if (!WorldSavingSystem.EternityMode)
+                    if (!ModeHandler.EternityMode)
                         maxwalkSpeed *= 0.75f;
                 }
-                else if (!WorldSavingSystem.MasochistModeReal)
+                else if (!ModeHandler.MasochistMode)
                 {
                     maxwalkSpeed *= 0.75f;
 
@@ -422,8 +423,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 if (NPC.dontTakeDamage)
                     maxwalkSpeed *= 0.75f;
 
-                int walkModifier = WorldSavingSystem.EternityMode ? 30 : 40;
-                if (WorldSavingSystem.MasochistModeReal || arms == null || head == null)
+                int walkModifier = ModeHandler.EternityMode ? 30 : 40;
+                if (ModeHandler.MasochistMode || arms == null || head == null)
                     walkModifier = 20;
 
                 NPC.velocity.X = (NPC.velocity.X * walkModifier + (maxwalkSpeed * NPC.direction)) / (walkModifier + 1);
@@ -513,7 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 NPC.ai[3] = 1f;
                             }
 
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                             {
                                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
 
@@ -531,7 +532,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (arms != null && (NPC.localAI[3] == -1 || NPC.localAI[3] == 1)) //from arms
                             NPC.direction = NPC.spriteDirection = (int)NPC.localAI[3];
 
-                        bool canDoAttacks = WorldSavingSystem.EternityMode && !goFast;
+                        bool canDoAttacks = ModeHandler.EternityMode && !goFast;
                         if (canDoAttacks) //decide next action
                         {
                             float increment = 1f;
@@ -539,7 +540,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 increment += 0.75f;
                             if (arms == null)
                                 increment += 0.75f;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 increment += 1f;
                             if (NPC.dontTakeDamage)
                                 increment /= 2;
@@ -655,7 +656,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (NPC.localAI[0] == 0f)
                             NPC.TargetClosest(false);
                         
-                        if (WorldSavingSystem.EternityMode && head == null && NPC.localAI[0] % 5 == 0 && Math.Abs(NPC.velocity.X) > 1)
+                        if (ModeHandler.EternityMode && head == null && NPC.localAI[0] % 5 == 0 && Math.Abs(NPC.velocity.X) > 1)
                         {
                             SoundEngine.PlaySound(SoundID.Item13, NPC.Top);
                             if (FargoSoulsUtil.HostCheck)
@@ -708,21 +709,21 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         TileCollision(player.Bottom.Y - 1 > NPC.Bottom.Y, Math.Abs(player.Center.X - NPC.Center.X) < NPC.width / 2 && NPC.Bottom.Y < player.Bottom.Y - 1);
 
                         int threshold = 105;
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                         {
                             if (head == null)
-                                threshold -= WorldSavingSystem.MasochistModeReal ? 15 : 10;
+                                threshold -= ModeHandler.MasochistMode ? 15 : 10;
                             if (arms == null)
-                                threshold -= WorldSavingSystem.MasochistModeReal ? 15 : 10;
+                                threshold -= ModeHandler.MasochistMode ? 15 : 10;
                             if (head == null && arms == null)
-                                threshold -= WorldSavingSystem.MasochistModeReal ? 35 : 35;
+                                threshold -= ModeHandler.MasochistMode ? 35 : 35;
                         }
-                        if (WorldSavingSystem.MasochistModeReal || NPC.localAI[3] >= 2)
+                        if (ModeHandler.MasochistMode || NPC.localAI[3] >= 2)
                             threshold -= 20;
 
                         AnimationLengthOverride = threshold;
                         AnimationLengthOverride -= 45;
-                        AnimationLengthOverride = Math.Max(WorldSavingSystem.MasochistModeReal ? 25 : 35, AnimationLengthOverride);
+                        AnimationLengthOverride = Math.Max(ModeHandler.MasochistMode ? 25 : 35, AnimationLengthOverride);
 
                         if (NPC.ai[3] != 0f) //telegraphing jump
                         {
@@ -772,7 +773,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     {
 
                         const float gravity = 0.4f;
-                        float time = WorldSavingSystem.EternityMode && arms == null ? 60f : 90f;
+                        float time = ModeHandler.EternityMode && arms == null ? 60f : 90f;
 
                         if (NPC.localAI[0]++ == 0)
                         {
@@ -787,7 +788,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             }
 
 
-                            if (WorldSavingSystem.EternityMode && arms == null)
+                            if (ModeHandler.EternityMode && arms == null)
                             {
                                 distance.X += NPC.width * Math.Sign(player.Center.X - NPC.Center.X);
 
@@ -916,7 +917,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 arms = FargoSoulsUtil.NPCExists(arms.whoAmI, ModContent.NPCType<TrojanSquirrelArms>());
             }
 
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 bool wasImmune = NPC.dontTakeDamage;
                 NPC.dontTakeDamage = NPC.life < NPC.lifeMax / 2 && (head != null || arms != null);

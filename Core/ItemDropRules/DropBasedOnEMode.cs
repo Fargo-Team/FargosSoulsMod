@@ -1,6 +1,5 @@
 ﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
-using FargowiltasSouls.Core.Systems;
 using System.Collections.Generic;
 using Terraria.GameContent.ItemDropRules;
 
@@ -25,7 +24,7 @@ namespace FargowiltasSouls.Core.ItemDropRules
         public bool CanDrop(DropAttemptInfo info)
         {
             bool swarm = info.npc.TryGetGlobalNPC<EnergizedGlobalNPC>(out var energizedNPC) && energizedNPC.SwarmActive(info.npc);
-            return swarm ? RuleForSwarm.CanDrop(info) : (WorldSavingSystem.EternityMode ? RuleForEMode.CanDrop(info) : RuleForDefault.CanDrop(info));
+            return swarm ? RuleForSwarm.CanDrop(info) : (ModeHandler.EternityMode ? RuleForEMode.CanDrop(info) : RuleForDefault.CanDrop(info));
         }
 
         public void ReportDroprates(List<DropRateInfo> drops, DropRateInfoChainFeed ratesInfo)
@@ -53,7 +52,7 @@ namespace FargowiltasSouls.Core.ItemDropRules
         public ItemDropAttemptResult TryDroppingItem(DropAttemptInfo info, ItemDropRuleResolveAction resolveAction)
         {
             bool swarm = info.npc.TryGetGlobalNPC<EnergizedGlobalNPC>(out var energizedNPC) && energizedNPC.SwarmActive(info.npc);
-            return swarm ? resolveAction(RuleForSwarm, info) : (WorldSavingSystem.EternityMode ? resolveAction(RuleForEMode, info) : resolveAction(RuleForDefault, info));
+            return swarm ? resolveAction(RuleForSwarm, info) : (ModeHandler.EternityMode ? resolveAction(RuleForEMode, info) : resolveAction(RuleForDefault, info));
         }
     }
 }

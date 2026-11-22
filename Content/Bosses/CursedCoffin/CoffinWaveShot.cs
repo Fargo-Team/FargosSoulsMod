@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             float rot = MathHelper.PiOver2 * rotStr * MathF.Sin(MathF.Tau * (Projectile.ai[1] / 50f));
             Projectile.velocity = Projectile.velocity.RotatedBy(rot);
 
-            float accel = WorldSavingSystem.MasochistModeReal ? 1.012f : 1.008f;
+            float accel = ModeHandler.MasochistMode ? 1.012f : 1.008f;
             if (Projectile.velocity.LengthSquared() < 11f.Squared())
                 Projectile.velocity *= accel;
 

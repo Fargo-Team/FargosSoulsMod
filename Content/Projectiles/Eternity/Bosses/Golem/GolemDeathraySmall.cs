@@ -1,8 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -111,7 +110,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             Vector2 bloomOrig = bloom.Size() / 2;
 
             var effects = up ? SpriteEffects.None : SpriteEffects.FlipVertically;
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Color color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed) * 1.25f;
 
             float scaleModifier = 0.02f * MathF.Sin(Main.GlobalTimeWrappedHourly * 10);

@@ -1,5 +1,5 @@
-﻿ 
-using FargowiltasSouls.Core.Systems;
+﻿
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             }
 
             float auraTimer = aura.ai[2];
-            int timeToDet = WorldSavingSystem.MasochistModeReal ? 120 : 180;
+            int timeToDet = ModeHandler.MasochistMode ? 120 : 180;
             float timeSinceDet = auraTimer - timeToDet;
 
             if (timeSinceDet >= 0)

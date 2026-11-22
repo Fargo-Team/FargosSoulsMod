@@ -1,8 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -45,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             float num347 = 1f - Projectile.timeLeft / 180f;
             float num348 = ((num347 * -6f * 0.85f + 0.33f) % 1f + 1f) % 1f;
 
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Color color = recolor ? Color.Blue : Color.LimeGreen;
 
             Color value3 = recolor ? color : Main.hslToRgb(num348, 1f, 0.5f);
@@ -75,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
             if (!Collision.SolidCollision(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height))
             {
-                bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
                 if (recolor)
                     Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
                 else
@@ -151,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Projectile[Type].Value : FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.CrystalLeafShotVanilla.Asset.Value;
 
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw

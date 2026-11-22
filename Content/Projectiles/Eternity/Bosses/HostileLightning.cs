@@ -1,6 +1,6 @@
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (terrachamp && WorldSavingSystem.EternityMode)
+            if (terrachamp && ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
             target.AddBuff(BuffID.Electrified, 120);
         }

@@ -46,7 +46,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
         public override bool CanUseItem(Player player)
         {
             // Stupid grounded checks
-            bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0 && !((player.waterWalk || player.waterWalk2) && Collision.WetCollision(player.position, player.width, player.height + 16));
+            bool notWaterWalking = !((player.waterWalk || player.waterWalk2) && Collision.WetCollision(player.position + new Vector2(0, 12), player.width, player.height) && !Collision.WetCollision(player.position, player.width, player.height));
+            bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0 && notWaterWalking;
             bool notPlatforms = !TileID.Sets.Platforms[Framing.GetTileSafely(player.Bottom).TileType] && !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomLeft).TileType] && !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomRight).TileType];
 
             return grounded && notPlatforms && base.CanUseItem(player);

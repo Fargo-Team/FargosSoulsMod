@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Core.Reworks
             ];
         public override bool PreAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.PreAI(projectile);
             if (!SoulConfig.Instance.WeaponReworks)
                 return base.PreAI(projectile);
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Core.Reworks
         }
         public override void PostAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (!SoulConfig.Instance.WeaponReworks)
                 return;
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Core.Reworks
 
         public static bool BroadswordRework(Item item, Player? player = null)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return false;
             if (!SoulConfig.Instance.WeaponReworks)
                 return false;

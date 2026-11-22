@@ -1045,6 +1045,9 @@ TrueEyeMinion.DisplayName: Глаз Вечности
 PhantasmalEyeShot.DisplayName: Глаз Вечности
 MasterBeam.DisplayName: Луч Властителя
 TailWhipProj.DisplayName: Хвостохлыст
+// EridanusExplosion.DisplayName: Eridanus Bullet
+// EridanusMeteor.DisplayName: Eridanus Meteor
+// GlaiveLightning.DisplayName: Glaive Lightning
 EridanusExplosion.DisplayName: Пуля Космоса
 EridanusMeteor.DisplayName: Метеор Космоса
 ApprenticeFireball.DisplayName: Огненный шар ученика

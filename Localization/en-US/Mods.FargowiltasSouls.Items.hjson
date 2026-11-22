@@ -2734,11 +2734,11 @@ SnowballStaff: {
 }
 
 TheLightningRod: {
-	DisplayName: The Lightning Rod
+	DisplayName: Lightning Glaive
 	Tooltip:
 		'''
-		Charges power as it is spun
-		Damage decreases per hit when thrown
+		Throw a spinning glaive that eviscerates an area
+		The glaive zaps the closest enemy with electricity while spinning
 		'''
 }
 

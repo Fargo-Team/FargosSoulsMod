@@ -502,9 +502,6 @@ namespace FargowiltasSouls
             string genToggle = "AddWorldGenToggle";
             string newFeature = "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures";
             string ui = "Mods.FargowiltasSouls.UI.";
-            // emode world gen screen toggle
-            Action<bool> setEmode = (value) => ModeHandler.EternityMode = value;
-            BOBW?.Call(genToggle, Name, newFeature, ui + "Eternity", ui + "TogglesEternity", new Color(28, 222, 152), "FargowiltasSouls/Assets/Textures/UI/EternityModeIcon", true, setEmode, true, 99f);
 
             Action<bool> chestLootChanges = (value) =>
             {

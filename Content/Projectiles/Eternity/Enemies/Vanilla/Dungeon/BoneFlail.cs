@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         }
 
         public ref float TypeCache => ref Projectile.localAI[0];
-        //public ref float FlailType => ref Projectile.localAI[1];
+        public ref float Bounces => ref Projectile.localAI[1];
         public int FlailType;
         public ref float OwnerIndex => ref Projectile.ai[0];
         public ref float AttackTimer => ref Projectile.ai[1];
@@ -59,14 +59,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         {
             writer.Write(Projectile.localAI[0]);
             writer.Write(Projectile.localAI[1]);
-            writer.Write(Projectile.localAI[2]);
+            //writer.Write(Projectile.localAI[2]);
             writer.Write(FlailType);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Projectile.localAI[0] = reader.ReadSingle();
             Projectile.localAI[1] = reader.ReadSingle();
-            Projectile.localAI[2] = reader.ReadSingle();
+            //Projectile.localAI[2] = reader.ReadSingle();
             FlailType = reader.ReadInt32();
         }
         public override bool PreDraw(ref Color lightColor)
@@ -169,6 +169,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             SoundEngine.PlaySound(SoundID.Dig);
+            if (++Bounces >= 6)
+                Projectile.Kill();
+            
             if (oldVelocity.Y != Projectile.velocity.Y)
                 Projectile.velocity.Y = -oldVelocity.Y;
             if (oldVelocity.X != Projectile.velocity.X)

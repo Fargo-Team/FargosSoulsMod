@@ -147,10 +147,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         // trigger attack
                         if (NPC.HasPlayerTarget)
                         {
-                            Player target = Main.player[NPC.target];
-                            if (NPC.velocity.Y == 0 && Math.Abs(NPC.Center.X - target.Center.X) < 350 && NPC.Distance(target.Center) < 1000 && Collision.CanHitLine(NPC.Center, 1, 1, target.Center, 1, 1))
-                            {
 
+                            Player target = Main.player[NPC.target];
+                            if (NPC.velocity.Y == 0 && Math.Abs(NPC.Center.X - target.Center.X) < 400 && NPC.Distance(target.Center) < 1000 && (Collision.CanHitLine(NPC.Center, 1, 1, target.Center, 1, 1) || Math.Abs(NPC.Center.Y - target.Center.Y) < 100))
+                            {
+                                
                                 if (Timer < 0 && Main.rand.NextBool(4))
                                 {
                                     Timer = 0;
@@ -162,7 +163,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
-                                if (Math.Abs(NPC.Center.X - target.Center.X) < 200)
+                                if (Math.Abs(NPC.Center.X - target.Center.X) < 200 && Math.Abs(NPC.Center.Y - target.Center.Y) < 16 * 5)
                                 {
                                     Animation = 0;
                                     NPC.velocity.X *= 0.8f;
@@ -195,8 +196,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                     {
                         Timer++;
 
-                        int telegraphTime = AnimationSpeed * (Main.npcFrameCount[Type] - 1); // throw on second to last frame
-                        int animTime = AnimationSpeed * Main.npcFrameCount[Type];
+                        int telegraphTime = 3 * (Main.npcFrameCount[Type] - 1); // throw on second to last frame
+                        int animTime = 3 * Main.npcFrameCount[Type];
 
                         if (Timer < animTime)
                         {
@@ -216,18 +217,21 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 if (FargoSoulsUtil.HostCheck && NPC.HasPlayerTarget)
                                 {
                                     Player target = Main.player[NPC.target];
+                                    Vector2 targetPos = target.Center;
+                                    float variance = 0f + NPC.Distance(target.Center) / 20f;
+                                    targetPos.X += Main.rand.NextFloat(-variance, variance);
                                     #region Mortar Tech
                                     Vector2 startPos = new(NPC.Center.X + 4f * NPC.direction, NPC.Center.Y + -4f + NPC.gfxOffY);
                                     float terminalVelocity = 5f;
                                     float yVelocity = -terminalVelocity;
-                                    if (target.Center.Y < startPos.Y)
+                                    if (targetPos.Y < startPos.Y)
                                     {
-                                        yVelocity += (target.Center.Y - startPos.Y) / 48f;
+                                        yVelocity += (targetPos.Y - startPos.Y) / 48f;
                                     }
 
                                     float gravity = ChipmunkAcorn.Gravity;
-                                    float xDiff = target.Center.X - startPos.X;
-                                    float yDiff = target.Center.Y - startPos.Y;
+                                    float xDiff = targetPos.X - startPos.X;
+                                    float yDiff = targetPos.Y - startPos.Y;
                                     float sqrt = yVelocity * yVelocity + 2 * gravity * yDiff;
                                     if (sqrt < 0)
                                     {
@@ -263,7 +267,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 if (NPC.velocity.Y == 0)
                                 {
                                     Animation = 1;
-                                    Timer = Main.rand.Next(20, 50);
+                                    float timerMult = 1f;
+                                    if (NPC.HasPlayerTarget)
+                                        timerMult += NPC.Distance(Main.player[NPC.target].Center) / 400f;
+                                    Timer = (int)(Main.rand.Next(30, 60) * timerMult);
+
                                     State = 0;
                                     NPC.netUpdate = true;
                                     Frame = 0;
@@ -390,6 +398,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                 _ => 2 // idle | midair
             };
 
+            float animSpeed = AnimationSpeed;
+
             NPC.frame.X = (int)(Animation * frameWidth);
 
             if (Animation == 0)
@@ -414,11 +424,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
             if (Animation == 2) // don't repeat
             {
+                animSpeed = 3;
                 if (Frame >= frameCount - 1) // don't loop
                     NPC.frameCounter = 0;
             }
 
-            if (++NPC.frameCounter > AnimationSpeed)
+            if (++NPC.frameCounter > animSpeed)
             {
                 Frame++;
                 NPC.frameCounter = 0;

@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
             Projectile.tileCollide = false;
         }
         public ref float Variant => ref Projectile.ai[0];
+        public ref float Distance => ref Projectile.ai[1];
         public int TorchType => ((int)Variant) switch { 0 => TorchID.Purple, 1 => TorchID.Yellow, 2 => TorchID.Blue, 3 => TorchID.Green, 4 => TorchID.Red, 5 => TorchID.Yellow, _ => TorchID.White };
         public int DustType => ((int)Variant) switch { 0 => DustID.GemAmethyst, 1 => DustID.GemTopaz, 2 => DustID.GemSapphire, 3 => DustID.GemEmerald, 4 => DustID.GemRuby, 5 => DustID.GemAmber, _ => DustID.GemDiamond };
 
@@ -52,8 +53,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
         public int timer;
         public override void AI()
         {
-            if (++timer > 3)
-                Projectile.tileCollide = true;
             Lighting.AddLight(Projectile.Center, TorchType);
 
             for (int i = 0; i < 3; i++)
@@ -64,6 +63,16 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
             }
 
             Projectile.rotation += Projectile.localAI[0] * MathF.Tau / 70f;
+
+            Distance -= Projectile.velocity.Length();
+            if (Distance < 50)
+            {
+                Projectile.velocity *= 0.9f;
+                if (Projectile.velocity.Length() < 1)
+                {
+                    Projectile.Kill();
+                }
+            }
 
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

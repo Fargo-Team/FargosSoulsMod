@@ -47,6 +47,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
         {
             Projectile.scale = 0;
         }
+        Vector2 projTarget;
         public override bool PreAI()
         {
             int npcIndex = (int)NPCIndex;
@@ -79,6 +80,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                 if (npc.HasPlayerTarget)
                 {
                     Projectile.velocity = npc.DirectionTo(Main.player[npc.target].Center);
+                    projTarget = Main.player[npc.target].Center;
                     npc.direction = Projectile.velocity.X.NonZeroSign();
                 }
                     
@@ -96,10 +98,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             }
             if (ItemTime == TelegraphTime) // shot
             {
+                float distance = (projTarget - wandTip).Length();
                 SoundEngine.PlaySound(SoundID.Item43, Projectile.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), wandTip, dir * 16, ModContent.ProjectileType<SquirrelMageStaffShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, Variant);
+                    int p = Projectile.NewProjectile(npc.GetSource_FromThis(), wandTip, dir * 16, ModContent.ProjectileType<SquirrelMageStaffShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, Variant, distance);
                 }
                 
             }

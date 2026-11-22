@@ -4640,6 +4640,6 @@ TheCreationOfSquirrel: {
 }
 
 AcornSign: {
-	// DisplayName: Acorn Sign
+	DisplayName: Вывеска-жёлудь
 	// Tooltip: ""
 }

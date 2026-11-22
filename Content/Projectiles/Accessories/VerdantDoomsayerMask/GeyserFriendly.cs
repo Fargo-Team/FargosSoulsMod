@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
                 }
                 for (int num1022 = 0; num1022 < 3; num1022++)
                 {
-                    int num1023 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 31, 0f, 0f, 100);
+                    int num1023 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100);
                     Main.dust[num1023].scale = 0.1f + (float)Main.rand.Next(5) * 0.1f;
                     Main.dust[num1023].fadeIn = 1.5f + (float)Main.rand.Next(5) * 0.1f;
                     Main.dust[num1023].noGravity = true;
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
             {
                 if (Main.rand.Next(3) < 1)
                 {
-                    int num1037 = Dust.NewDust(vector162, Projectile.width, num1035, 6, 0f, 0f, 90, default(Color), 1.5f);
+                    int num1037 = Dust.NewDust(vector162, Projectile.width, num1035, DustID.Torch, 0f, 0f, 90, default(Color), 1.5f);
                     Main.dust[num1037].noGravity = true;
                     Main.dust[num1037].fadeIn = 1f;
                     if (Main.dust[num1037].velocity.Y > 0f)

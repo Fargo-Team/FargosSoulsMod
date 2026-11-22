@@ -528,6 +528,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
             if (Animation == 0)
             {
+                Frame = 0;
                 NPC.frameCounter = 0;
                 if (NPC.velocity.Y != 0) // mid air
                 {

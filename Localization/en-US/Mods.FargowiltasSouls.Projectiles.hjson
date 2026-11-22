@@ -151,7 +151,7 @@ LifeDeathray.DisplayName: Holy Deathray
 LifeDeathray2.DisplayName: Holy Deathray
 LifeDeathraySmall.DisplayName: Holy Deathray
 LifeDeathraySmall2.DisplayName: Holy Deathray
-LifeFireball.DisplayName: Fireball
+LifePumpkin.DisplayName: Pumpkin
 LifeRitual.DisplayName: Life Seal
 NatureBullet.DisplayName: Nature Bullet
 NatureCloudMoving.DisplayName: Nature Cloud
@@ -1063,3 +1063,4 @@ DeviDeathrayStaff.DisplayName: Devi Deathray Staff
 DeviInferno.DisplayName: Devi Inferno
 DeviAxeDash.DisplayName: Devi Axe Dash
 DeviAxeSlam.DisplayName: Devi Axe Slam
+SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave

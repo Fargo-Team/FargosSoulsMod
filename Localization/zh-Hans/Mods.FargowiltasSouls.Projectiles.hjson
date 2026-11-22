@@ -151,7 +151,7 @@ LifeDeathray.DisplayName: 神圣死亡射线
 LifeDeathray2.DisplayName: 神圣死亡射线
 LifeDeathraySmall.DisplayName: 神圣死亡射线
 LifeDeathraySmall2.DisplayName: 神圣死亡射线
-LifeFireball.DisplayName: 火球
+// LifePumpkin.DisplayName: Pumpkin
 LifeRitual.DisplayName: 生命结界
 NatureBullet.DisplayName: 自然子弹
 NatureCloudMoving.DisplayName: 自然雨云
@@ -1063,3 +1063,4 @@ EmpressRitual.DisplayName: 女皇结界
 // DeviInferno.DisplayName: Devi Inferno
 // DeviAxeDash.DisplayName: Devi Axe Dash
 // DeviAxeSlam.DisplayName: Devi Axe Slam
+// SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave

@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -43,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             }
             if (Projectile.localAI[0] == 0f)
             {
-                SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.LifelightRuneSound with { Pitch = -0.25f}, Projectile.Center);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;

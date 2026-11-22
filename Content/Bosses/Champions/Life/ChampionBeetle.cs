@@ -3,7 +3,6 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -21,15 +20,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void SetDefaults()
         {
-            Projectile.width = 2;
-            Projectile.height = 2;
+            Projectile.width = 3;
+            Projectile.height = 3;
             Projectile.hostile = true;
             Projectile.timeLeft = 600;
             Projectile.aiStyle = -1;
             CooldownSlot = ImmunityCooldownID.Bosses;
-
+            Projectile.alpha = 255;
             Projectile.penetrate = -1;
-            Projectile.scale = 1.5f;
+            Projectile.scale = 1.2f;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
 
@@ -43,17 +42,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void AI()
         {
-            if (Projectile.velocity.X > 0)
-                Projectile.spriteDirection = 1;
-            else if (Projectile.velocity.X < 0)
-                Projectile.spriteDirection = -1;
+            Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X.NonZeroSign();
 
-            if (++Projectile.frameCounter >= 3)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= 3)
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(3);
 
             if (Projectile.timeLeft < 120) //speed away
             {
@@ -62,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
             if (++Projectile.localAI[0] == 40)
             {
-                Projectile.velocity = Vector2.Zero;
+                Projectile.velocity = new(0.0001f * -Projectile.direction, 0);
             }
             else if (Projectile.localAI[0] == 40 + 30)
             {
@@ -70,53 +61,52 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 Projectile.velocity.Y = Projectile.ai[1];
                 Projectile.netUpdate = true;
             }
+            Projectile.alpha -= 5;
+            if (Projectile.alpha < 0)
+                Projectile.alpha = 0;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            //target.AddBuff(BuffID.BrokenArmor, 300);
             if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                //target.AddBuff(BuffID.WitheredArmor, 300);
             }
         }
 
+        public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
+
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D t = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
+            Rectangle frame = new(0, y3, t.Width, num156);
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                Color color27 = Color.White * Projectile.Opacity * 0.75f * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                Color c = Color.Lerp(Color.HotPink, lightColor, (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type]) * 0.6f * Projectile.Opacity;
+                c *= (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
+                float scale = Projectile.scale * (ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.spriteBatch.Draw(t, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), frame, c, num165, frame.Size() / 2, scale, effects, 0);
             }
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            for (int j = 0; j < 12; j++)
+            //outline
+            Main.spriteBatch.PrepareForShaders();
+            ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+            shader.Apply(Projectile, new Terraria.DataStructures.DrawData?());
+            for (int i = 0; i < 4; i++)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
-
-                DrawData data = new(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.DeepPink).UseSecondaryColor(Color.Pink);
-                GameShaders.Misc["LCWingShader"].Apply(data);
-                data.Draw(Main.spriteBatch);
+                Vector2 spinningpoint14 = Projectile.rotation.ToRotationVector2();
+                Main.spriteBatch.Draw(t, Projectile.GetDrawPosition() + spinningpoint14.RotatedBy(MathHelper.PiOver2 * i) * 2f, frame, Color.HotPink with { A = 125 } * Projectile.Opacity, Projectile.rotation, frame.Size() / 2, Projectile.scale, effects, 0);
             }
             Main.spriteBatch.ResetToDefault();
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            //if (Projectile.ai[2] == 3)
+            Main.spriteBatch.Draw(t, Projectile.GetDrawPosition(), frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, effects, 0);
             return false;
         }
     }

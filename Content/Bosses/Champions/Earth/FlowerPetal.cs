@@ -106,9 +106,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                Color glowColor = Color.DeepPink * Projectile.Opacity;
+                Color glowColor = Color.HotPink * Projectile.Opacity;
 
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, glowColor, Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
             Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);

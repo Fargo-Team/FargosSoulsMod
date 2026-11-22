@@ -151,7 +151,7 @@ LifeDeathray.DisplayName: Святой луч смерти
 LifeDeathray2.DisplayName: Святой луч смерти
 LifeDeathraySmall.DisplayName: Святой луч смерти
 LifeDeathraySmall2.DisplayName: Святой луч смерти
-LifeFireball.DisplayName: Огненный шар
+// LifePumpkin.DisplayName: Pumpkin
 LifeRitual.DisplayName: Печать Жизни
 NatureBullet.DisplayName: Пуля Природы
 NatureCloudMoving.DisplayName: Облако Природы
@@ -1063,3 +1063,4 @@ TailWhipProj.DisplayName: Хвостохлыст
 // DeviInferno.DisplayName: Devi Inferno
 // DeviAxeDash.DisplayName: Devi Axe Dash
 // DeviAxeSlam.DisplayName: Devi Axe Slam
+// SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave

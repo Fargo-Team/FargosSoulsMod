@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, Length);
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 60, BlendState.AlphaBlend);
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 30, BlendState.AlphaBlend);
 
             return false;
         }

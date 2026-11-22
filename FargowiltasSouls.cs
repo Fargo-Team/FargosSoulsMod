@@ -844,32 +844,20 @@ namespace FargowiltasSouls
                                         FargoSoulsUtil.PrintLocalization($"Mods.Fargowiltas.Items.ModeToggle.{toggle}", new Color(175, 75, 255));
                                 }
 
-                                //WorldSavingSystem.ShouldBeEternityMode = diff != 0;
+                                if (diff == 0)
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.None, true, player.Center);
+
                                 if (diff != 0)
                                 {
                                     WorldSavingSystem.SpawnedDevi = true;
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity, true, player.Center);
+                                }
+                                if (diff == 2)
+                                {
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist, true, player.Center);
                                 }
 
                                 NetMessage.SendData(MessageID.WorldData); //sync world
-                            }
-                            else
-                            {
-                                string mode;
-                                float volume = 0.5f;
-                                switch (diff)
-                                {
-                                    case 1:
-                                        mode = "Emode";
-                                        break;
-                                    case 2:
-                                        mode = "Maso";
-                                        break;
-                                    default:
-                                        mode = "Deactivate";
-                                        volume = 1;
-                                        break;
-                                }
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + mode) with { Volume = volume });
                             }
                         }
                         break;

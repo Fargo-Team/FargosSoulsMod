@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Projectiles;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
  
 using FargowiltasSouls.Content.Items;
@@ -78,9 +79,9 @@ namespace FargowiltasSouls.Content.UI.Elements
 
     public class VanillaDifficultyOption : DifficultyOption
     {
-        public static void DisableEternity()
+        public static void DisableEternity() 
         {
-            if (!ModeHandler.CanToggleMode())
+            if (FargoUtils.AnyBossAlive())
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
@@ -116,7 +117,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public static void EnableEternity()
         {
-            if (!ModeHandler.CanToggleMode(ModeHandler.ModeType.Eternity))
+            if (FargoUtils.AnyBossAlive())
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
@@ -179,7 +180,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public static void EnableMasochist()
         {
-            if (!ModeHandler.CanToggleMode(ModeHandler.ModeType.Eternity))
+            if (FargoUtils.AnyBossAlive())
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {

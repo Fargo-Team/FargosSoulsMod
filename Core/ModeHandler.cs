@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Core
                 return;
 
             // Disable all modes if world is not Expert or higher.
-            if (!CanToggleMode(ModeType.Eternity) && (EternityMode || MasochistMode))
+            if (!FargoSoulsUtil.WorldIsExpertOrHarder() && (EternityMode || MasochistMode))
             {
                 HandleModeToggling(ModeType.None, true);
                 FargoSoulsUtil.PrintLocalization($"Mods.{FargowiltasSouls.Instance.Name}.Message.WorldUpdatingSystem.EternityWrongDifficulty", new Color(175, 75, 255));
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Core
             }
 
             // Downgrade to Eternity if the world is Expert or lower and Masochist was enabled prior.
-            if (!CanToggleMode(ModeType.Masochist) && MasochistMode)
+            if (!FargoSoulsUtil.WorldIsMaster() && MasochistMode)
             {
                 HandleModeToggling(ModeType.Eternity, true);
                 return;
@@ -110,21 +110,6 @@ namespace FargowiltasSouls.Core
             {
                 EternityMode = true;
             }
-        }
-
-        public static bool CanToggleMode(ModeType type = ModeType.None)
-        {   
-            // Short circuit if boss is alive.
-            if (FargoUtils.AnyBossAlive())
-                return false;
-
-            if (type == ModeType.Eternity)
-                return FargoSoulsUtil.WorldIsExpertOrHarder();
-            
-            if (type == ModeType.Masochist) 
-                return FargoSoulsUtil.WorldIsMaster();
-
-            return true;
         }
 
         public static void HandleModeToggling(ModeType type, bool playSound = false, Vector2? soundPosition = null)

@@ -4646,15 +4646,19 @@ AcornSign: {
 
 BurstingBulb: {
 	// DisplayName: Bursting Bulb
-	// Tooltip: Explodes into a cloud of venomous gas
+	/* Tooltip:
+		'''
+		Explodes into a cloud of venomous gas
+		Only one cloud can exist at a time
+		''' */
 }
 
 JadeDragon: {
 	// DisplayName: Jade Dragon
 	/* Tooltip:
 		'''
-		{$CommonItemTooltip.ArmorPenetration}
 		Uses gel for ammo
+		Ignores 3 points of enemy defense
 		Fresh flames briefly inflict Venom
 		''' */
 }

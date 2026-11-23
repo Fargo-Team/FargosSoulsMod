@@ -1,5 +1,6 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Common;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core.Systems;
 using MonoMod.Cil;
@@ -26,19 +27,18 @@ namespace FargowiltasSouls.Core
         public static readonly SoundStyle EternityActivation = AssetReferences.Assets.Sounds.DifficultyEmode.Asset;
 
         public static readonly SoundStyle MasochistActivation = AssetReferences.Assets.Sounds.DifficultyMaso.Asset;
-        //private static bool shouldBeEternityMode;
-        //public static bool QueueEternityMode;
 
-        //public static bool QueueMasochistMode;
+        public static readonly Color EternityColor = new(0, 255, 255);
 
+        public static readonly Color MasochistColor = new(51, 255, 190);
 
         public static bool EternityVanillaBehaviour { get; set; }
-
-        //public static bool ShouldBeEternityMode { get => shouldBeEternityMode; set => shouldBeEternityMode = value; }
 
         public static bool EternityMode { get; set; }
 
         public static bool MasochistMode { get; set; }
+
+        public static bool HasHandledEternityIntro { get; set; }
 
         private const float extra_size = 40;
 
@@ -55,6 +55,8 @@ namespace FargowiltasSouls.Core
             On_UIWorldCreation.AddWorldDifficultyOptions += AddWorldDifficultyOptions_ReorgButtons;
 
             On_UIWorldCreation.ClickDifficultyOption += ClickDifficultyOption_ClearModDifficulties;
+
+            On_AWorldListItem.GetDifficulty += On_AWorldListItem_GetDifficulty;
         }
 
         private static void ClickDifficultyOption_ClearModDifficulties(On_UIWorldCreation.orig_ClickDifficultyOption orig, UIWorldCreation self, UIMouseEvent evt, UIElement listeningElement)
@@ -114,8 +116,7 @@ namespace FargowiltasSouls.Core
             var eternityDesc = Mods.FargowiltasSouls.UI.EternityDescriptionShort.GetText();
             var eternityIcon = FargoTexture.UI.EternityModeIcon.Asset;
 
-            // TODO: Is there a more accurate color to use?
-            var eternityColor = new Color(0, 178, 255);
+            var eternityColor = EternityColor;
 
             eternityButton = new GroupOptionButton<ModeType>(ModeType.Eternity, eternityText, eternityDesc, eternityColor, null, 1f, 1f, 16f);
             {
@@ -139,8 +140,7 @@ namespace FargowiltasSouls.Core
             var masoDesc = Mods.FargowiltasSouls.UI.MasochistDescriptionShort.GetText();
             var masoIcon = FargoTexture.UI.MasochistModeIcon.Asset;
 
-            // TODO: Is there a more accurate color to use?
-            var masoColor = new Color(15, 237, 144);
+            var masoColor = MasochistColor;
 
             masochistButton = new GroupOptionButton<ModeType>(ModeType.Masochist, masoText, masoDesc, masoColor, null, 1f, 1f, 16f);
             {
@@ -165,10 +165,8 @@ namespace FargowiltasSouls.Core
         private static void ClickDifficultyOption(UIMouseEvent evt, UIElement element)
         {
             if (element is not GroupOptionButton<ModeType> opt)
-            {
                 return;
-            }
-
+            
             // TODO: SFX?
             switch (opt._myOption)
             {
@@ -190,10 +188,11 @@ namespace FargowiltasSouls.Core
                     creationUi?._optionDifficulty = WorldDifficultyId.Master;
 
                     // Have Eternity Mode should still show as enabled (set to ModeType.None if you dislike this.)
-                    eternityButton?.SetCurrentOption(ModeType.Eternity);
+                    eternityButton?.SetCurrentOption(ModeType.None);
                     masochistButton?.SetCurrentOption(ModeType.Masochist);
 
                     EternityMode = true;
+                    
                     MasochistMode = true;
                 }
                 break;
@@ -249,17 +248,48 @@ namespace FargowiltasSouls.Core
             c.EmitAdd();
         }
 
+        private void On_AWorldListItem_GetDifficulty(On_AWorldListItem.orig_GetDifficulty orig, AWorldListItem self, out string expertText, out Color gameModeColor)
+        {
+            orig(self, out expertText, out gameModeColor);
+
+            if (gameModeColor == Main.creativeModeColor)
+                return;
+
+            if (self.Data.TryGetHeaderData<ModeHandler>(out TagCompound tag))
+            {
+                if (tag.ContainsKey("MasochistWorld") && tag.GetBool("MasochistWorld"))
+                {
+                    gameModeColor = MasochistColor;
+                    expertText = Mods.FargowiltasSouls.UI.MasochistShort.GetTextValue();
+                    return;
+                }
+                if (tag.ContainsKey("EternityWorld") && tag.GetBool("EternityWorld"))
+                {
+                    gameModeColor = EternityColor;
+                    expertText = Mods.FargowiltasSouls.UI.EternityShort.GetTextValue();
+                }
+            }
+        }
+
         public override void ClearWorld()
         {
             EternityVanillaBehaviour = true;
-            EternityMode = false;
-            MasochistMode = false;
+            HasHandledEternityIntro = false;
+            //EternityMode = false;
+            //MasochistMode = false;
+        }
+
+        public override void SaveWorldHeader(TagCompound tag)
+        {
+            tag["EternityWorld"] = EternityMode;
+            tag["MasochistWorld"] = MasochistMode;
         }
 
         public override void SaveWorldData(TagCompound tag)
         {
             tag["eternity"] = EternityMode;
             tag["masochist"] = MasochistMode;
+            tag["hasHandledEternityIntro"] = HasHandledEternityIntro;
         }
 
         public override void LoadWorldData(TagCompound tag)
@@ -272,6 +302,8 @@ namespace FargowiltasSouls.Core
 
             MasochistMode = (tag.ContainsKey("masochist") && tag.GetBool("masochist"))
                          || (tag.ContainsKey("getReal") && tag.GetBool("getReal")); // old tag
+
+            HasHandledEternityIntro = tag.ContainsKey("hasHandledEternityIntro") && tag.GetBool("hasHandledEternityIntro");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -280,7 +312,8 @@ namespace FargowiltasSouls.Core
             {
                 [0] = EternityMode,
                 [1] = MasochistMode,
-                [2] = EternityVanillaBehaviour
+                [2] = EternityVanillaBehaviour,
+                [3] = HasHandledEternityIntro
             });
         }
 
@@ -290,6 +323,7 @@ namespace FargowiltasSouls.Core
             EternityMode = flags[0];
             MasochistMode = flags[1];
             EternityVanillaBehaviour = flags[2];
+            HasHandledEternityIntro = flags[3];
         }
 
         public override void PostUpdateWorld() => HandleModeUpdates();
@@ -322,6 +356,9 @@ namespace FargowiltasSouls.Core
                 return;
             }
 
+            if (!HasHandledEternityIntro)
+                HandleEternityIntro();
+
             if (!EternityMode && MasochistMode)
             {
                 EternityMode = true;
@@ -330,8 +367,9 @@ namespace FargowiltasSouls.Core
             }
         }
 
-        internal static void HandleEternityIntro()
+        private static void HandleEternityIntro()
         {
+            HasHandledEternityIntro = true;
             int deviType = ModContent.NPCType<UnconsciousDeviantt>();
             if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
             {

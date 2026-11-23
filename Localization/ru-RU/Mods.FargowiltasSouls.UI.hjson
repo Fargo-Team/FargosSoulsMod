@@ -42,7 +42,7 @@ TitleLinks: {
 }
 
 // EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
-// MasochistDescriptionShort: Extremely intense bonus challenge mode. (Requires Master Mode & Eternity Mode)
+// MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Master & Eternity Mode)
 ExpandedStandard:
 	'''
 	Выключает режим Вечность или Мазохиста.

@@ -5,6 +5,7 @@ using FargowiltasSouls.Core.Systems;
 using MonoMod.Cil;
 using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using Terraria;
 using Terraria.Audio;
@@ -86,6 +87,14 @@ namespace FargowiltasSouls.Core
                     nameof(GroupOptionButton<>._iconTexture),
                     BindingFlags.NonPublic | BindingFlags.Instance
                );
+
+            var list = self._difficultyButtons.ToList();
+
+            var journeyModeButton = list[0];
+            list.Remove(journeyModeButton);
+            list.Insert(list.Count, journeyModeButton);
+
+            self._difficultyButtons = list.ToArray();
 
             var count = self._difficultyButtons.Length;
 
@@ -180,7 +189,7 @@ namespace FargowiltasSouls.Core
                 {
                     creationUi?._optionDifficulty = WorldDifficultyId.Master;
 
-                    // Eternity mode should still show as enabled
+                    // Have Eternity Mode should still show as enabled (set to ModeType.None if you dislike this.)
                     eternityButton?.SetCurrentOption(ModeType.Eternity);
                     masochistButton?.SetCurrentOption(ModeType.Masochist);
 

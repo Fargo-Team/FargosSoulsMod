@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
@@ -183,7 +184,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 5);
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 target.AddBuff(BuffID.Cursed, 60);
             }

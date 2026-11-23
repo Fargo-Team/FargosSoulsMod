@@ -1,12 +1,19 @@
-﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.Graphics.Renderers;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
@@ -14,10 +21,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public class RetinazerDeathray : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
+        public static Asset<Texture2D> LightningBoltParticleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.LightningBoltParticle.Asset;
         public RetinazerDeathray() : base(240) { }
         private float laserSpeed = 0.01f;
         private float laserAccel = 0.1f;
-
+        private ParticleRenderer electricityParticleRenderer = new();
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -98,7 +106,37 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
 
             laserAccel += 0.001f;
-            laserSpeed += laserAccel; 
+            laserSpeed += laserAccel;
+
+            // particles
+
+            ParticleSpawnSettings p = new()
+            {
+                SpawnPosition = Projectile.Center + Main.rand.Next(drawDistance) * Projectile.velocity,
+                Velocity = Vector2.Zero,//new Vector2(MathHelper.Clamp(npc.ai[3], -1, 1) * 20, 0).RotatedBy(npc.rotation),
+                DrawColor = Color.Lerp(Color.DarkRed, Color.Red, 0.65f) * 0.7f,
+                Lifetime = 5,
+                Scale = WorldSavingSystem.MasochistModeReal ? new Vector2(2f, 2f) : new Vector2(0.5f, 0.5f),
+                Rotation = Main.rand.NextFloat(MathHelper.PiOver2)
+            }; 
+
+            FadeInOutBackglowParticle particle = GlobalParticlePools.FadeInOutBackglowParticlePool.RequestParticle();
+            particle.SetBasicInfo(baseTexture: LightningBoltParticleTexture, maxFramesX: 1, maxFramesY: 4);
+            particle.MapSpawnSettings(p);
+            particle.ShouldDrawAdditively = p.DrawAdditively ?? true;
+            particle.ShouldAdjustToLightingColor = p.AdjustToLightColor ?? false;
+            particle.FrameStepY = 4;
+            particle.FrameY = Main.rand.Next(4);
+
+            particle.NormalizedFadeInTime = 0.5f;
+            particle.NormalizedFadeOutTime = 0.5f;
+            particle.FadeEasingFunction = Easing.InOutSine;
+            particle.BackingBloomDrawColor = p.DrawColor * 0.65f ?? Color.Red;
+            particle.BackingBloomOpacity = 1;
+            particle.BackingBloomScale = new Vector2(1.5f, 2);
+
+            electricityParticleRenderer.Update();
+            electricityParticleRenderer.Add(particle);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -142,6 +180,10 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
 
             FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+
+            electricityParticleRenderer.Settings.AnchorPosition = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            electricityParticleRenderer.Draw(Main.spriteBatch);
+
             return false;
         }
     }

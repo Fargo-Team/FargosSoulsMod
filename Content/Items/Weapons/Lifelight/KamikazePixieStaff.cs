@@ -206,7 +206,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         {
                             SoundEngine.PlaySound(SoundID.Item12, Projectile.position);
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, (prediction - Projectile.Center) / 10,
-                                            ModContent.ProjectileType<ExpixiveShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, 0, Projectile.whoAmI);
+                                            ModContent.ProjectileType<ExpixiveShot>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0, Projectile.whoAmI);
                             timer = 28 + Main.rand.Next(0, 5);
                         }
                         else if (timer > 0)

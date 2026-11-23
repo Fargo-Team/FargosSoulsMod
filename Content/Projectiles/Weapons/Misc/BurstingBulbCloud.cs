@@ -25,15 +25,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public override string Texture => FargoTexture.AdditiveTextures.Smoke.KEY;
         public override void SetDefaults()
         {
-
             Projectile.width = Projectile.height = 30;
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = false;
-            base.SetDefaults();
+            Projectile.DamageType = DamageClass.Magic;
         }
-       
+
         public override bool PreDraw(ref Color lightColor)
         {
             

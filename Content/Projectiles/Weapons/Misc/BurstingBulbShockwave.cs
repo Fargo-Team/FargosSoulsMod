@@ -1,21 +1,11 @@
 ﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
@@ -26,14 +16,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public override string Texture => FargoTexture.AdditiveTextures.HardEdgeRing.KEY;
         public override void SetDefaults()
         {
-
             Projectile.width = Projectile.height = 30;
             Projectile.hostile = false;
             Projectile.friendly = false;
             Projectile.timeLeft = 60;
             Projectile.extraUpdates = 1;
             Projectile.tileCollide = false;
-            base.SetDefaults();
         }
         public override void OnSpawn(IEntitySource source)
         {

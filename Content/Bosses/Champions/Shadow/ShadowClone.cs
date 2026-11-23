@@ -1,7 +1,10 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -37,9 +40,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
         {
             Player player = Main.player[(int)Projectile.ai[0]];
 
+            if (Projectile.ai[1] > -30)
             Projectile.direction = Projectile.spriteDirection = Projectile.Center.X < player.Center.X ? 1 : -1;
 
-            for (int i = 0; i < 3; i++)
+            /*for (int i = 0; i < 3; i++)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, 0f, 0f, 0, default, 2f);
                 Main.dust[d].noGravity = true;
@@ -49,6 +53,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Wraith, 0f, 0f, 0, default, 5f);
                 Main.dust[d].noGravity = true;
+            }*/
+
+            if (Projectile.timeLeft % 5 == 0)
+            {
+                ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center + Projectile.velocity, Lifetime = 20, DrawColor = Color.Black, Scale = new(10f), AdjustToLightColor = false, Velocity = Projectile.velocity };
+                SmokeParticleEmitter.SpawnSmoke(p, false, scaleChangeRate: 0.01f, drawLayer: Common.Graphics.Layering.DrawLayer.AfterProjectiles);
             }
 
             if (--Projectile.ai[1] > 0)
@@ -65,22 +75,19 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 Projectile.position += player.velocity / 4f;
                 Projectile.netUpdate = true;
                 Projectile.localAI[0] = Projectile.SafeDirectionTo(player.Center).ToRotation();
+                SoundEngine.PlaySound(SoundID.NPCDeath55 with { Volume = 0.5f, Pitch = 0.5f, MaxInstances = 10 }, Projectile.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.SafeDirectionTo(player.Center), ModContent.ProjectileType<ShadowDeathraySmall>(), 0, 0f, Main.myPlayer);
+                    Projectile.NewProjectile(Projectile.GetProjectileSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 9, Projectile.AngleTo(player.Center));
                 }
             }
             else if (Projectile.ai[1] == -30)
             {
                 Projectile.velocity = 45f * Vector2.UnitX.RotatedBy(Projectile.localAI[0]);
+                Projectile.timeLeft = 45;
             }
 
-            if (++Projectile.frameCounter > 3)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= 5)
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(3);
         }
 
         private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f, bool fastY = false)
@@ -139,15 +146,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Color color27 = Color.White * 0.25f;
+                Color color27 = Color.Lerp(Color.Black, Color.White, 0.5f) * 0.15f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
@@ -156,8 +159,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            Main.spriteBatch.ResetToDefault();
             return false;
         }
     }

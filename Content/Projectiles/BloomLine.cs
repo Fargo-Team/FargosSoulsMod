@@ -218,6 +218,13 @@ namespace FargowiltasSouls.Content.Projectiles
                         maxTime = 30;
                         break;
                     }
+                case 9: //death champ dash
+                    {
+                        Projectile.rotation = Projectile.ai[1];
+                        color = Color.Lerp(Color.Black, Color.DarkViolet, 0.5f);
+                        maxTime = 30;
+                        break;
+                    }
                 default:
                     Main.NewText("bloom line: you shouldnt be seeing this text, show terry or javyz");
                     break;

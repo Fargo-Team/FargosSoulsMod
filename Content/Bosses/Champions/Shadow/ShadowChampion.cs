@@ -84,6 +84,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
         public override void AI()
         {
             EModeGlobalNPC.championBoss = NPC.whoAmI;
+            Main.dayTime = false;
+            Main.time = 16200; //midnight
 
             Player player = Main.player[NPC.target];
             Vector2 targetPos;

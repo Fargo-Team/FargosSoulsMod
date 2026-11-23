@@ -122,14 +122,14 @@ namespace FargowiltasSouls.Content.Items.Summons
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<WillChampion>());
                 }
-                else if (player.ZoneHallow && Main.dayTime)
+                else if (player.ZoneHallow)
                 {
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Life");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<LifeChampion>());
                 }
-                else if ((player.ZoneCorrupt || player.ZoneCrimson) && !Main.dayTime) //night
+                else if (player.ZoneCorrupt || player.ZoneCrimson) //night
                 {
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Shadow");
@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Summons
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<ShadowChampion>());
                 }
                 else if (!player.ZoneHallow && !player.ZoneCorrupt && !player.ZoneCrimson
-                    && !player.ZoneDesert && !player.ZoneSnow && !player.ZoneJungle && Main.dayTime) //purity day
+                    && !player.ZoneDesert && !player.ZoneSnow && !player.ZoneJungle) //purity day
                 {
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Timber");

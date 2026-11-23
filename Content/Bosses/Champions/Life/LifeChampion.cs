@@ -16,6 +16,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -115,7 +116,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         public override void AI()
         {
             EModeGlobalNPC.championBoss = NPC.whoAmI;
-
+            Main.time = 27000; //noon
+            Main.dayTime = true;
+            string name = "FargowiltasSouls:LifelightSky";
+            if (!SkyManager.Instance[name].IsActive())
+                SkyManager.Instance.Activate(name);
 
             if (NPC.localAI[3] == 0) //just spawned
             {
@@ -374,7 +379,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             if (Math.Abs(player.Center.X - NPC.Center.X) < NPC.width / 2
                                 && ++NPC.ai[1] > telegraph) //in position under player
                             {
-                                SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.LifelightPixieDash with { Pitch = -0.5f}, NPC.Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.LifelightDash with { Pitch = -0.5f }, NPC.Center);
 
                                 NPC.ai[3]++;
                                 NPC.ai[1] = 0;

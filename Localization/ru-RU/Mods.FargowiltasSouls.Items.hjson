@@ -2768,11 +2768,11 @@ SnowballStaff: {
 }
 
 TheLightningRod: {
-	DisplayName: Посох-громоотвод
+	DisplayName: Молниеносная глефа
 	Tooltip:
 		'''
-		Заряжается, пока раскручивается
-		Пока летит, урон будет уменьшаться с каждым ударом
+		Бросает крутящуюся глефу, бьющую по площади
+		Глефа пускает молнии в ближайшего врага
 		'''
 }
 
@@ -4645,31 +4645,35 @@ AcornSign: {
 }
 
 BurstingBulb: {
-	// DisplayName: Bursting Bulb
-	// Tooltip: Explodes into a cloud of venomous gas
+	DisplayName: Разрывной бутон
+	Tooltip:
+		'''
+		Выпускает бутоны, разрывающиеся облаками ядовитого газа
+		Может существовать только одно облако
+		'''
 }
 
 JadeDragon: {
-	// DisplayName: Jade Dragon
-	/* Tooltip:
+	DisplayName: Нефритовый дракон
+	Tooltip:
 		'''
-		{$CommonItemTooltip.ArmorPenetration}
-		Uses gel for ammo
-		Fresh flames briefly inflict Venom
-		''' */
+		Использует гель в качестве боеприпасов
+		Игнорирует 3 единицы защиты врага
+		Только вылетевшее пламя ненадолго накладывает на врагов «Кислотный яд»
+		'''
 }
 
 DragonSnatcherMask: {
-	// DisplayName: Dragon Snatcher Mask
+	DisplayName: Маска Драконьего хватателя
 	// Tooltip: ""
 }
 
 DragonSnatcherRelic: {
-	// DisplayName: Dragon Snatcher Relic
+	DisplayName: Реликвия Драконьего хватателя
 	// Tooltip: ""
 }
 
 DragonSeed: {
-	// DisplayName: Dragon Seed
+	DisplayName: Драконье семечко
 	// Tooltip: ""
 }

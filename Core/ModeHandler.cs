@@ -356,6 +356,9 @@ namespace FargowiltasSouls.Core
                 return;
             }
 
+            if (Main.getGoodWorld && EternityMode && !MasochistMode)
+                HandleModeToggling(ModeType.Masochist);
+
             if (!HasHandledEternityIntro)
                 HandleEternityIntro();
 
@@ -367,9 +370,11 @@ namespace FargowiltasSouls.Core
             }
         }
 
-        private static void HandleEternityIntro()
+        public static void HandleEternityIntro()
         {
             HasHandledEternityIntro = true;
+            if (Main.netMode == NetmodeID.Server)
+                NetMessage.SendData(MessageID.WorldData);
             int deviType = ModContent.NPCType<UnconsciousDeviantt>();
             if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
             {

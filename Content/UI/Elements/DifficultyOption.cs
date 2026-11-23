@@ -199,16 +199,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                 netMessage.Write((byte)2); // 2 = set to emode
                 netMessage.Send();
             }
-            int deviType = ModContent.NPCType<UnconsciousDeviantt>();
-            if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
-            {
-                WorldSavingSystem.SpawnedDevi = true;
-
-                Vector2 spawnPos = (Main.zenithWorld || Main.remixWorld) ? Main.LocalPlayer.Center : Main.LocalPlayer.Center - 1000 * Vector2.UnitY;
-                Projectile.NewProjectile(Main.LocalPlayer.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, deviType);
-
-                FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
-            }
         }
         public override void OnClicked()
         {

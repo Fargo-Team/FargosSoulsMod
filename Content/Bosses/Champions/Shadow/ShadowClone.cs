@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Blackout, 300);
+            target.AddBuff(BuffID.Obstructed, 60);
         }
 
         public override Color? GetAlpha(Color lightColor)

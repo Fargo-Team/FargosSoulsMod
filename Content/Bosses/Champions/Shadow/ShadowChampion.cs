@@ -468,7 +468,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.Blackout, 300);
+            target.AddBuff(BuffID.Obstructed, 60);
         }
 
         public override void BossLoot(ref int potionType)

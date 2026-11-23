@@ -450,7 +450,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                             Main.npc[targetHead].localAI[1] = 0;
                             Main.npc[targetHead].netUpdate = true;
 
-                            SoundEngine.PlaySound(SoundID.Zombie96 with { Volume = 1f, Pitch = 0.5f, PitchVariance = 0.15f}, Main.npc[targetHead].Center);
+                            SoundEngine.PlaySound(SoundID.Zombie96 with { Volume = 0.8f, Pitch = 0.5f, PitchVariance = 0.15f}, Main.npc[targetHead].Center);
 
                             var glowType = (int)Main.npc[targetHead].ai[3] switch
                             {

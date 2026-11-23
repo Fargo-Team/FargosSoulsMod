@@ -1,18 +1,13 @@
-﻿using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+﻿using System;
+using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader; 
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
 {
@@ -64,16 +59,15 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.Flames;
         public override void SetDefaults()
         {
-
             Projectile.width = Projectile.height = 30;
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.timeLeft = 50;
             Projectile.extraUpdates = 2;
             Projectile.penetrate = -1;
+            Projectile.DamageType = DamageClass.Ranged;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
-            base.SetDefaults();
         }
         public override void OnSpawn(IEntitySource source)
         {

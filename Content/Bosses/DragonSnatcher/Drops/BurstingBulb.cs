@@ -1,14 +1,10 @@
-﻿using FargowiltasSouls.Common.Utilities;
+﻿using System;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -52,16 +48,15 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.Drops.BurstingBulb.KEY;
         public override void SetDefaults()
         {
-
             Projectile.width = Projectile.height = 30;
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.timeLeft = 300;
             Projectile.penetrate = -1;
-            Projectile.usesLocalNPCImmunity = true;
             Projectile.extraUpdates = 1;
+            Projectile.DamageType = DamageClass.Magic;
+            Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
-            base.SetDefaults();
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -190,7 +185,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
                         Vector2 off = new Vector2(0, 2).RotatedBy(MathHelper.ToRadians(360f / 15 * i));
                         //Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(100, 100);
                         //new FireParticle(pos, pos.DirectionFrom(Projectile.Center), Color.Orange, 120, 1, true).Spawn();
-                        Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, off, ModContent.ProjectileType<VenomousFlames>(), 0, 0, Projectile.owner);
+                        Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, off, ModContent.ProjectileType<VenomousFlames>(), 0, 0, Projectile.owner).DamageType = DamageClass.Magic;
 
                     }
                 }

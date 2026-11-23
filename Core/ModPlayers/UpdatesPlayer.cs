@@ -289,8 +289,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddEffect<RainbowHealEffect>(ModContent.GetInstance<ConcentratedRainbowMatter>().Item);
             }
 
-
-            if (NoMomentum && !Player.mount.Active)
+            if (!Player.mount.Active && Player.TryGetModPlayer(out SupersonicPlayer sPlayer) && sPlayer.NoMomentum)
             {
                 Player.runAcceleration *= 5f;
                 Player.runSlowdown *= 5f;
@@ -602,6 +601,14 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             Player.IncrementCooldownTowards<PlatformFallthroughEffect>(-1, 0);
 
+            if (ApprenticeBuffActive)
+            {
+                if (Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<CosmoForce>()))
+                    Player.GetDamage(DamageClass.Generic) += 0.06f;
+                if (Player.FargoSouls().ApprenticeForceList.Contains(ModContent.ItemType<DeathForce>()))
+                    Player.GetCritChance(DamageClass.Generic) += 0.06f;
+            }
+
             if (RainDRTimer > 0)
                 RainDRTimer--;
 
@@ -813,7 +820,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Asocial)
             {
-                KillPets();
                 Player.maxMinions = (int)(Player.maxMinions / 1.5);
                 Player.maxTurrets = (int)(Player.maxTurrets / 1.5);
             }

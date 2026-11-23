@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
- 
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -74,32 +73,29 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             int max = 3 * 60;
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("NebulaEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.NebulaEnchant.Asset.Value, NebulaEnchant.NameColor,
-                    () => (float)(max - Main.LocalPlayer.GetCooldown<NebulaEffect>()) / max, activeFunction: () => player.HasEffect<NebulaEffect>());
+                    () => (float)(max - Main.LocalPlayer.GetCooldown<NebulaEffect>()) / max, activeFunction: player.HasEffect<NebulaEffect>);
 
             if (player.setNebula)
                 return;
 
-            if (!modPlayer.TerrariaSoul) //cap boosters
+            void DecrementBuff(int buffType)
             {
-                void DecrementBuff(int buffType)
+                for (int i = 0; i < player.buffType.Length; i++)
                 {
-                    for (int i = 0; i < player.buffType.Length; i++)
+                    if (player.buffType[i] == buffType && player.buffTime[i] > 3)
                     {
-                        if (player.buffType[i] == buffType && player.buffTime[i] > 3)
-                        {
-                            player.buffTime[i] = 3;
-                            break;
-                        }
+                        player.buffTime[i] = 3;
+                        break;
                     }
                 }
-
-                if (player.nebulaLevelDamage == 3)
-                    DecrementBuff(BuffID.NebulaUpDmg3);
-                if (player.nebulaLevelLife == 3)
-                    DecrementBuff(BuffID.NebulaUpLife3);
-                if (player.nebulaLevelMana == 3)
-                    DecrementBuff(BuffID.NebulaUpMana3);
             }
+
+            if (player.nebulaLevelDamage == 3)
+                DecrementBuff(BuffID.NebulaUpDmg3);
+            if (player.nebulaLevelLife == 3)
+                DecrementBuff(BuffID.NebulaUpLife3);
+            if (player.nebulaLevelMana == 3)
+                DecrementBuff(BuffID.NebulaUpMana3);
         }
     }
 }

@@ -109,6 +109,8 @@ TogglesEternity:
 	'''
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
+SnatcherDen: Берлоги хватателей
+TogglesSnatcherDen: Переключает берлоги хватателей, маленькие структуры для подземного минибосса джунглей.
 SquirrelWorkshopGen: Строим беличье убежище
 ChestLootChanges: Предметы в сундуках
 TogglesChestLootChanges: Переключает различные изменения, касающиеся новых предметов в сундуках.
@@ -117,10 +119,10 @@ ChestLootChangesGen: Прячем больше драгоценностей
 EModeAdvisor: {
 	Summon: Как призвать
 	NoneText: Нет рекомендаций
-	NoDeviTip: Ээм... Не могу даже ничего придумать тут. Прости!
-	NotUnlockedDevi_0: Эм, давай попробуем чуть позже!
+	NoDeviTip: Э-эм... Не могу даже ничего придумать тут. Прости!
+	NotUnlockedDevi_0: Эм, давай вернёмся к этому позже!
 	NotUnlockedDevi_1: Мы ещё к такому не готовы...
-	NotUnlockedDevi_2: А этим займётся уже ты в будущем!
+	NotUnlockedDevi_2: А этим займётся уже будущий ты!
 	NotUnlockedDevi_3: Я обязательно расскажу тебе о нём, но потом...
 	DeviPoke_0: Эй!
 	DeviPoke_1: Хватит!

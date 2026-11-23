@@ -24,16 +24,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.FrostMoo
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
             for (int num679 = 0; num679 < 7; num679++)
             {
-                int num680 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 31, 0f, 0f, 100, default(Color), 1.5f);
+                int num680 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default(Color), 1.5f);
             }
 
             for (int num681 = 0; num681 < 3; num681++)
             {
-                int num682 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 6, 0f, 0f, 100, default(Color), 2.5f);
+                int num682 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default(Color), 2.5f);
                 Main.dust[num682].noGravity = true;
                 Dust dust2 = Main.dust[num682];
                 dust2.velocity *= 3f;
-                num682 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 6, 0f, 0f, 100, default(Color), 1.5f);
+                num682 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default(Color), 1.5f);
                 dust2 = Main.dust[num682];
                 dust2.velocity *= 2f;
             }

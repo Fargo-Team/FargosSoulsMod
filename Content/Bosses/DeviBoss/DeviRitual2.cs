@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRitual2 : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviRitual2.KEY;
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 57f;
         private const float threshold = 150;

@@ -70,6 +70,7 @@ public class SquirrelMageBannerTile : BaseBannerTile
             TileObjectData.addAlternate(1 + i);
         }
 
+        RegisterItemDrop(ModContent.ItemType<SquirrelMageBanner>());
         TileObjectData.addTile(base.Type);
         base.DustType = -1;
         AddMapEntry(new Color(13, 88, 130), Language.GetText("MapObject.Banner"));

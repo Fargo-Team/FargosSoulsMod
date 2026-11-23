@@ -136,9 +136,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-            }
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+            else target.AddBuff(BuffID.OnFire, 300);
         }
     }
 }

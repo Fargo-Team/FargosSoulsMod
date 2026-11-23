@@ -1,8 +1,6 @@
-﻿ 
-using FargowiltasSouls.Content.Bosses.DeviBoss;
+﻿using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
@@ -18,8 +16,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
         public override void SetDefaults()
         {
-            Projectile.width = 12;
-            Projectile.height = 12;
+            Projectile.width = 16;
+            Projectile.height = 16;
             Projectile.timeLeft = 60 * 6;
             Projectile.hostile = true;
             Projectile.aiStyle = -1;

@@ -151,7 +151,7 @@
 // LifeDeathray2.DisplayName: Holy Deathray
 // LifeDeathraySmall.DisplayName: Holy Deathray
 // LifeDeathraySmall2.DisplayName: Holy Deathray
-// LifeFireball.DisplayName: Fireball
+// LifePumpkin.DisplayName: Pumpkin
 // LifeRitual.DisplayName: Life Seal
 // NatureBullet.DisplayName: Nature Bullet
 // NatureCloudMoving.DisplayName: Nature Cloud
@@ -160,7 +160,7 @@
 // NatureDeathray.DisplayName: Nature Deathray
 // NatureDeathraySmall.DisplayName: Nature Deathray
 // NatureExplosion.DisplayName: Nature Explosion
-// NatureFireball.DisplayName: Fireball
+// NatureFireball.DisplayName: Nature Fireball
 // NatureIcicle.DisplayName: Nature Icicle
 // NatureRain.DisplayName: Nature Rain
 // ShadowClone.DisplayName: Champion of Death
@@ -503,7 +503,6 @@
 // GladiatorJavelin.DisplayName: Javelin
 // GrowingPumpkin.DisplayName: Pumpkin
 // IronParry.DisplayName: Iron Parry
-// MegaFlameburst.DisplayName: Mega Flameburst
 // NecroGrave.DisplayName: Necro Grave
 // PalladOrb.DisplayName: Palladium Life Orb
 // PumpkinFlame.DisplayName: Flame
@@ -1016,8 +1015,8 @@
 // CoinProjectile.DisplayName: Coin
 // NinjaShuriken.DisplayName: Ninja Shuriken
 // RocksongHeld.DisplayName: Rocksong
-// RocksongProj.DisplayName: Pebble
 // RocksongProjHostile.DisplayName: Rocksong
+// RocksongProj.DisplayName: Pebble
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
 // BeeVisual.DisplayName: Bee Visual
@@ -1048,3 +1047,32 @@
 // TailWhipProj.DisplayName: Tail Whip
 // EridanusExplosion.DisplayName: Eridanus Bullet
 // EridanusMeteor.DisplayName: Eridanus Meteor
+// GlaiveLightning.DisplayName: Glaive Lightning
+// ApprenticeFireball.DisplayName: Apprentice Fireball
+// ApprenticeExplosion.DisplayName: Apprentice Explosion
+// DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
+// FakeHeartGravity.DisplayName: Fake Heart Gravity
+// DeviFrostStaff.DisplayName: Devi Frost Staff
+// DeviHeartStaff.DisplayName: Devi Heart Staff
+// DeviMagesStaff.DisplayName: Devi Mages Staff
+// DeviMimicStaff.DisplayName: Devi Mimic Staff
+// DeviWyvernStaff.DisplayName: Devi Wyvern Staff
+// DeviRay.DisplayName: Devi Ray
+// DeviRayStaff.DisplayName: Devi Ray Staff
+// HeartilleryHat.DisplayName: Heartillery Hat
+// DeviDeathrayStaff.DisplayName: Devi Deathray Staff
+// DeviInferno.DisplayName: Devi Inferno
+// DeviAxeDash.DisplayName: Devi Axe Dash
+// DeviAxeSlam.DisplayName: Devi Axe Slam
+// SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+// PoisonCloud.DisplayName: Venom Cloud
+// PoisonFireball.DisplayName: Venomous Fireball
+// PoisonFlamethrower.DisplayName: Venomous Flames
+// VenomDrop.DisplayName: Venom Drop
+// SnatcherSeed.DisplayName: Snatcher Seed
+// VenomousFlames.DisplayName: Venomous Flames
+// BurstingBulbProjectile.DisplayName: Bursting Bulb
+// BurstingBulbCloud.DisplayName: Venom Cloud
+// BurstingBulbShockwave.DisplayName: Shockwave
+// ShadowNinjaStar.DisplayName: Shadow Ninja Star
+// ShadowSpinScythe.DisplayName: Shadow Spin Scythe

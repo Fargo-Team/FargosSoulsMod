@@ -5,6 +5,7 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -117,6 +118,46 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+        }
+
+        public float WidthFunction(float p)
+        {
+            var width = Projectile.width * Projectile.scale;
+            float i = 0.05f;
+            if (p < i)
+                width *= MathF.Pow(p / i, 0.25f);
+
+            return width;
+
+        }
+
+        public Color ColorFunction(float _)
+        {
+            var color = Color.Lerp(Color.LightPink, Color.Red, 0.8f) * 2f;
+            return color;
+        }
+
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.GenericDeathray.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Shader ??= ShaderEffect.Projectiles.GenericDeathray.CreateAutoloadPass();
+
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedThinGlowStreak.Asset.Value;
+            float spd = 1f - Length / MaxLength;
+            Shader.Parameters.mainColor = new Color(240, 220, 240, 0).ToVector3();
+            Shader.Parameters.stretchAmount = 4;
+            Shader.Parameters.scrollSpeed = 1f + spd;
+            Shader.Parameters.uColorFadeScaler = 1f;
+            Shader.Parameters.useFadeIn = false;
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(6, Length);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 0, BlendState.AlphaBlend);
+
+            return false;
         }
     }
 }

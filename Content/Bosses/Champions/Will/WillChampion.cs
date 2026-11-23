@@ -71,7 +71,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(7);
-            NPC.boss = true;
 
 
             NPC.netAlways = true;

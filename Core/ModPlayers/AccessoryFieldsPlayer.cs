@@ -182,7 +182,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         //dimension soul
         public bool ColossusSoul;
-        public bool SupersonicSoul;
         public bool SupersonicDodge;
         public bool AeolusBootEffects;
         public bool ZephyrusBootEffects;
@@ -299,6 +298,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         #region buffs
         public bool Ambrosia;
         public bool SpecialDash;
+        public bool ApprenticeBuffActive;
+
         #endregion
 
         #region debuffs
@@ -314,7 +315,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool noDodge;
-        public bool NoMomentum;
         public bool Bloodthirsty;
         public float BloodthirstyObstruction;
         public bool Unlucky;

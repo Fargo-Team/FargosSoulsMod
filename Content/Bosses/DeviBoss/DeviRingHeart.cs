@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRingHeart : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviEnergyHeart";
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviEnergyHeart.KEY;
 
         public override void SetStaticDefaults()
         {

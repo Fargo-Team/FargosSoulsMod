@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Projectile.hostile = true;
             Projectile.timeLeft = 40;
             Projectile.tileCollide = false;
-
+            Projectile.alpha = 255;
             CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.scale = 1.5f;
@@ -36,15 +36,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void AI()
         {
-            Lighting.AddLight(Projectile.Center, 0.5f, 0.75f, 1f);
-
             Projectile.rotation = Projectile.rotation + Projectile.velocity.X * 0.02f;
-            if (++Projectile.frameCounter > 4)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame > 3)
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(4);
+
+            if (Projectile.Opacity < 1f)
+                Projectile.Opacity += 0.1f;
         }
 
         public override void OnKill(int timeLeft)
@@ -69,10 +65,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
                 Color glowColor = Color.Gray;
 
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor * Projectile.Opacity), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White * Projectile.Opacity), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
     }

@@ -1,6 +1,7 @@
 ﻿
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
@@ -126,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.aiStyle = -1;
             NPC.lifeMax = BaseHP;
             NPC.defense = 15;
-            NPC.damage = 30;
+            NPC.damage = 33;
             NPC.knockBackResist = 0f;
             NPC.width = 90;
             NPC.height = 150;
@@ -181,6 +182,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 5);
             if (WorldSavingSystem.MasochistModeReal)
             {
                 target.AddBuff(BuffID.Cursed, 60);

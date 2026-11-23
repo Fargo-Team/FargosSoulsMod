@@ -11,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
+namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviMedusaTelegraph : ModProjectile
     {

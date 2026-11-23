@@ -48,6 +48,30 @@ namespace FargowiltasSouls.Content.Items
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
             if (player.manaCost <= 0f) player.manaCost = 0f;
+
+            if (item.ModItem is BaseEnchant)
+            {
+                if (item.ModItem.Type == ModContent.ItemType<ApprenticeEnchant>() || item.ModItem.Type == ModContent.ItemType<DarkArtistEnchant>()) return;
+                int GetForce(int type)
+                {
+                    int force = BaseEnchant.Force[type];
+                    if (force <= 0)
+                        return BaseEnchant.CraftsInto[type] > 0 ? GetForce(BaseEnchant.CraftsInto[type]) : 0;
+                    return force;
+                }
+                int force = GetForce(item.type);
+
+                if (!player.FargoSouls().ApprenticeForceList.Contains(force))
+                {
+                    player.FargoSouls().ApprenticeForceList.Add(force);
+                }
+            } else if (item.ModItem is BaseForce)
+            {
+                if (!player.FargoSouls().ApprenticeForceList.Contains(item.ModItem.Type))
+                {
+                    player.FargoSouls().ApprenticeForceList.Add(item.ModItem.Type);
+                }
+            } 
         }
 
         public override void GrabRange(Item item, Player player, ref int grabRange)

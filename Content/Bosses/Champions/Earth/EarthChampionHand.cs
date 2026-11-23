@@ -1,12 +1,11 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,6 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.chaseable = false;
+            NPC.dontTakeDamage = true;
             NPC.trapImmune = true;
         }
 
@@ -175,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
                         for (int i = 0; i < 5; i++) //flame jet behind self
                         {
-                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Torch, -NPC.velocity.X * 0.25f, -NPC.velocity.Y * 0.25f, Scale: 3f);
+                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.OrangeTorch, -NPC.velocity.X * 0.25f, -NPC.velocity.Y * 0.25f, Scale: 2.5f);
                             Main.dust[d].position -= Vector2.Normalize(NPC.velocity) * NPC.width / 2;
                             Main.dust[d].noGravity = true;
                             Main.dust[d].velocity *= 4f;
@@ -311,7 +311,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
                                 if (FargoSoulsUtil.HostCheck) // fireballs
                                 {
-                                    Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, 0, 0f, Main.myPlayer);
+                                    //Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, 0, 0f, Main.myPlayer);
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<FuseBomb>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
                                     if (WorldSavingSystem.EternityMode)
@@ -376,7 +376,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Vector2.UnitY * Main.rand.NextFloat(50, 100), Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, Vector2.UnitY.ToRotation(), 16);
+                            int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Vector2.UnitY * Main.rand.NextFloat(50, 100), Vector2.Zero, ModContent.ProjectileType<EarthChainBlast2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, Vector2.UnitY.ToRotation(), 16);
                             if (p != Main.maxProjectiles)
                                 Main.projectile[p].localAI[0] = 2f;
                         }
@@ -426,10 +426,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPC.frame.Y = NPC.localAI[3] == 1 ? 0 : frameHeight;
         }
 
-        // TODO: make it immune?
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            modifiers.Null();
+            //modifiers.Null();
         }
 
         private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f)
@@ -466,11 +465,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.OnFire, 300);
             if (WorldSavingSystem.EternityMode)
-            {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-            }
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override bool CheckActive()
@@ -503,13 +500,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             }
 
             Texture2D glowmask = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/Champions/Earth/{Name}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-
-            if (NPC.dontTakeDamage)
-            {
-                Vector2 offset = Vector2.UnitX * Main.rand.NextFloat(-180, 180);
-                Main.EntitySpriteDraw(texture, NPC.Center + offset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, NPC.GetAlpha(drawColor) * 0.5f, NPC.rotation, origin2, NPC.scale, effects, 0);
-                Main.EntitySpriteDraw(glowmask, NPC.Center + offset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, NPC.GetAlpha(drawColor) * 0.5f, NPC.rotation, origin2, NPC.scale, effects, 0);
-            }
 
             if (NPC.ai[0] == 1)
             {

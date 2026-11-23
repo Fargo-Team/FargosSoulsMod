@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
@@ -46,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 
         public static readonly Color GlowColor = new(224, 196, 252, 0);
 
-        public Vector2 UrnCenter = Vector2.Zero;
+        public Point UrnCenter = Point.Zero;
 
         #endregion
         #region Standard
@@ -111,6 +110,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             writer.Write(NPC.localAI[1]);
             writer.Write(NPC.localAI[2]);
             writer.Write(NPC.localAI[3]);
+            writer.Write(UrnCenter.X);
+            writer.Write(UrnCenter.Y);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -119,6 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             NPC.localAI[1] = reader.ReadSingle();
             NPC.localAI[2] = reader.ReadSingle();
             NPC.localAI[3] = reader.ReadSingle();
+            UrnCenter = new(reader.ReadInt32(), reader.ReadInt32());
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
@@ -147,12 +149,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         {
             if (!NPC.dontTakeDamage)
             {
-                Point pos = UrnCenter.ToTileCoordinates();
-                if (Main.tile[pos.X, pos.Y].TileType == ModContent.TileType<CursedUrnTile>())
+                if (Main.tile[UrnCenter.X, UrnCenter.Y].TileType == ModContent.TileType<CursedUrnTile>())
                 {
-                    if (FargoSoulsUtil.HostCheck)
-                        WorldGen.KillTile(pos.X, pos.Y);
-                    SoundEngine.PlaySound(SoundID.Shatter, UrnCenter);
+                    WorldGen.KillTile(UrnCenter.X, UrnCenter.Y);
+                    SoundEngine.PlaySound(SoundID.Shatter, UrnCenter.ToWorldCoordinates() + new Vector2(16f, 24f));
                 }
 
                 NPC.life = 1;
@@ -194,12 +194,23 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         #region AI
         public override void OnSpawn(IEntitySource source)
         {
-            int p = Player.FindClosest(NPC.position, NPC.width, NPC.height);
-            if (p.IsWithinBounds(Main.maxPlayers) && Main.player[p] is Player player && player.Alive())
+            WorldUpdatingSystem.VagrantSoul = NPC.whoAmI;
+            if (FargoSoulsUtil.PlayerExists(NPC.target) is Player player)
             {
                 NPC.velocity -= NPC.DirectionTo(player.Center) * 4;
             }
-            UrnCenter = NPC.Center - Vector2.UnitX * 4 + Vector2.UnitY * 16 * 3f;
+            else
+            {
+                int p = Player.FindClosest(NPC.position, NPC.width, NPC.height);
+                if (FargoSoulsUtil.PlayerExists(p) is Player player2)
+                {
+                    NPC.velocity -= NPC.DirectionTo(player2.Center) * 4;
+                }
+            }
+            if (source is EntitySource_TileInteraction t)
+            {
+                UrnCenter = t.TileCoords;
+            }
             FollowTime = 120;
         }
         public override void AI()
@@ -225,11 +236,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 
             if (State == (int)States.GoToUrn)
             {
-                Vector2 desiredPos = UrnCenter;
+                Vector2 desiredPos = UrnCenter.ToWorldCoordinates() + Vector2.UnitX * 16f;
                 NPC.dontTakeDamage = true;
                 NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
 
-                if (NPC.Distance(desiredPos) < 24)
+                if (NPC.DistanceSQ(desiredPos) < 24f.Squared())
                 {
                     NPC.active = false;
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
@@ -270,7 +281,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                         desiredPos = CoffinArena.FightCenter;
                     NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
                     NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
-                    if (NPC.Distance(Target.Center) > 1500 || NPC.Distance(desiredPos) < CoffinArena.VectorHeight / 3)
+                    if (NPC.DistanceSQ(Target.Center) > 1500f.Squared() || NPC.DistanceSQ(desiredPos) < CoffinArena.VectorHeight * CoffinArena.VectorHeight / 3f.Squared())
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
@@ -295,7 +306,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             float cap = WorldSavingSystem.MasochistModeReal ? 7f : 5f;
             NPC.velocity = NPC.velocity.ClampLength(0, cap);
 
-            if (!WorldSavingSystem.EternityMode) // no attacks in non-emdoe, only chase
+            if (!WorldSavingSystem.EternityMode) // no attacks in non-emode, only chase
                 return;
             if (++Timer > FollowTime + 180 - 120 * (1f - NPC.GetLifePercent()))
             {

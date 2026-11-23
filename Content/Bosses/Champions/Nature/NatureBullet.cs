@@ -1,8 +1,9 @@
-﻿ 
+﻿
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics.PackedVector;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -19,10 +20,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void SetDefaults()
         {
-            Projectile.CloneDefaults(ProjectileID.ExplosiveBullet);
+            Projectile.width = 5;
+            Projectile.height = 5;
+            Projectile.light = 0.5f;
+            Projectile.alpha = 255;
+            Projectile.extraUpdates = 2;
+            Projectile.timeLeft = 600;
             Projectile.aiStyle = -1;
-            Projectile.DamageType = DamageClass.Default;
-            Projectile.friendly = false;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
@@ -45,6 +49,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             }
 
             Projectile.Opacity = 1f;
+            Projectile.ai[0]--;
 
             if (--Projectile.ai[0] < 0 && Projectile.ai[0] > -40 * Projectile.MaxUpdates)
             {
@@ -53,12 +58,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                 if (Main.rand.NextBool())
                 {
-                    int d = Dust.NewDust(Projectile.Center, 0, 0, DustID.Vortex, Scale: 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 3f;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.AncientLight, Scale: 2f);
+                    d.noGravity = true;
+                    d.velocity = Main.rand.NextVector2Circular(6, 6);
+                    int desiredVanillaDustTexture = DustID.GlowingMushroom;
+                    int frameX = desiredVanillaDustTexture * 10 % 1000;
+                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                    d.frame = new Rectangle(frameX, frameY, 8, 8);
                 }
             }
-            else if (Projectile.ai[0] < -40 * Projectile.MaxUpdates && Projectile.velocity == Vector2.Zero)
+            else if (Projectile.ai[0] <= -40 * Projectile.MaxUpdates && Projectile.velocity == Vector2.Zero)
             {
                 SoundEngine.PlaySound(SoundID.Item11, Projectile.Center);
                 int p = Player.FindClosest(Projectile.Center, 0, 0);
@@ -71,6 +80,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             {
                 Projectile.tileCollide = true;
                 Projectile.ignoreWater = false;
+                for (int i = 0; i < 10; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(Projectile.Center - Projectile.velocity / 10f * i, DustID.UnusedWhiteBluePurple, Vector2.Zero);
+                    d.alpha = Projectile.alpha;
+                    d.noGravity = true;
+                }
             }
 
             if (Projectile.velocity != Vector2.Zero)
@@ -85,14 +100,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.position);
-
-            for (int index1 = 0; index1 < 20; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.BlueCrystalShard, 0f, 0f, 0, default, 1f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity *= 1.5f;
-                Main.dust[index2].scale *= 0.9f;
-            }
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -103,14 +110,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override bool PreDraw(ref Color lightColor)
         {
             int p = Player.FindClosest(Projectile.Center, 0, 0);
-            if (--Projectile.ai[0] < 0 && Projectile.ai[0] > -40 * Projectile.MaxUpdates && p != -1)
+            if (Projectile.ai[0] < 0 && Projectile.ai[0] > -40 * Projectile.MaxUpdates && p != -1)
             {
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = Utils.GetLerpValue(0, -40 * Projectile.MaxUpdates, Projectile.ai[0], true);
-                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Cyan * opacity, Projectile.DirectionTo(Main.player[p].Center).ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1f, 2), SpriteEffects.None);
+                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.DeepSkyBlue * opacity, Projectile.DirectionTo(Main.player[p].Center).ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1f, 2), SpriteEffects.None);
             }
 
-            return base.PreDraw(ref lightColor);
+            return false;
         }
     }
 }

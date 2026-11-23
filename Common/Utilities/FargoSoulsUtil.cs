@@ -1067,7 +1067,7 @@ namespace FargowiltasSouls //lets everything access it without using
             sampleBomb.ExplodeTiles(compareSpot, radius, minI, maxI, minJ, maxJ, wallSplode);
         }
 
-        public static Vector2 SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
+        public static Vector2 SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel, bool allowOvershoot = false)
         {
             Vector2 dif = destination - position;
 
@@ -1087,7 +1087,7 @@ namespace FargowiltasSouls //lets everything access it without using
             // towards target
             Vector2 vProjN = vProj.SafeNormalize(Vector2.Zero);
             if (scalarProj > 0)
-                velocity += vProjN * (float)SmartAccel1D(dif.Length(), vProj.Length(), accel, decel);
+                velocity += vProjN * (float)SmartAccel1D(dif.Length(), vProj.Length(), accel, decel, allowOvershoot);
             else
                 velocity -= vProjN * decel;
             // perpendicular to target
@@ -1097,7 +1097,7 @@ namespace FargowiltasSouls //lets everything access it without using
             return velocity;
         }
 
-        public static double SmartAccel1D(double s, double v, double a, double d)
+        public static double SmartAccel1D(double s, double v, double a, double d, bool allowOvershoot = false)
         {
             // Deceleration should be negative, acceleration positive, and distance positive.
             s = Math.Abs(s);
@@ -1110,9 +1110,8 @@ namespace FargowiltasSouls //lets everything access it without using
             // If the root is imaginary, we would undershoot by decelerating now.
 
             double root = Math.Abs(v * v / (d * d)) + 2 * s / d;
-            if (root >= 0)
+            if (root >= 0 && !allowOvershoot)
                 return d;
-
             // We're undershooting.
             // If full acceleration would cause us to overshoot next frame, only accelerate enough to perfectly match deceleration time with arrival time.
             double root2 = -2 * s / d;

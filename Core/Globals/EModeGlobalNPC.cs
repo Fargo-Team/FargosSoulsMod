@@ -29,10 +29,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Globals
 {
+    
     public partial class EModeGlobalNPC : GlobalNPC
     {
         public override bool InstancePerEntity => true;
-
         //masochist doom
         //public bool[] masoBool = new bool[4];
         //private int Stop = 0;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     if (currentTile.WallType == WallID.None)
                     {
-                        npc.AddBuff(BuffID.Wet, 2);
+                        npc.AddBuff(BuffID.Wet, 2, true);
                     }
                 }
             }

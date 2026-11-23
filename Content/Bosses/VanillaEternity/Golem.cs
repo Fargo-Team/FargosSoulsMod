@@ -16,12 +16,11 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -102,9 +101,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                if (fargoBuffer.ContainsKey(type))
+                if (fargoBuffer.TryGetValue(type, out Asset<Texture2D>? value))
                 {
-                    vanillaTexture[type] = fargoBuffer[type];
+                    vanillaTexture[type] = value;
                     fargoBuffer.Remove(type);
                 }
             }
@@ -168,9 +167,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bool result = base.SafePreAI(npc);
             NPC.golemBoss = npc.whoAmI;
 
-            foreach (Player p in Main.player)
+            foreach (Player p in Main.ActivePlayers)
             {
-                if (p.active && p.Distance(npc.Center) < 2000)
+                if (p.Alive() && p.DistanceSQ(npc.Center) < 2000 * 2000)
                     p.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
             }
 
@@ -472,6 +471,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool DoAttackOnFistImpact;
 
+        public float WasRetracting;
+        public float GlowFade;
+
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -495,7 +497,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.lifeMax *= 2;
             npc.damage = (int)(npc.damage * 1.15);
-            NPCID.Sets.ImmuneToAllBuffs[npc.type] = true;
+            Array.Fill(npc.buffImmune, value: true);
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
@@ -525,16 +527,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     FistAttackRateSlowdownTimer = 0;
                 }
-                else
+                else if (FistAttackRateSlowdownTimer < 90) //this basically tracks total time since punch started
                 {
-                    if (++FistAttackRateSlowdownTimer < 90) //this basically tracks total time since punch started
-                    {
-                        npc.ai[1] = 0; //don't allow attacking until counter finishes counting up
-                    }
+                    FistAttackRateSlowdownTimer++;
+                    npc.ai[1] = 0; //don't allow attacking until counter finishes counting up
                 }
 
-                if (npc.velocity.Length() > 10)
-                    npc.position -= Vector2.Normalize(npc.velocity) * (npc.velocity.Length() - 10);
+                float length = npc.velocity.LengthSquared();
+                if (length > 10 * 10)
+                    npc.position -= Vector2.Normalize(npc.velocity) * ((float)Math.Sqrt(length) - 10);
             }
 
             npc.chaseable = false;
@@ -553,11 +554,78 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC golem = FargoSoulsUtil.NPCExists(NPC.golemBoss, NPCID.Golem);
             if (golem != null)
             {
-                if (npc.ai[0] == 0 && npc.Distance(golem.Center) < golem.width * 1.5f) //when attached to body
+                if (npc.ai[0] == 0 && npc.DistanceSQ(golem.Center) < golem.width * 1.5f * golem.width * 1.5f) //when attached to body
                     npc.position += golem.velocity; //stick to body better, dont get left behind during jumps
+
+                // For Golem Fist retraction glow
+                // Buffers operation for max distance cache
+                if (npc.ai[0] == 2f)
+                    WasRetracting = -1;
+                // Captures the max distance at the start of retraction
+                if (WasRetracting == -1 && npc.ai[0] == 0f)
+                {
+                    WasRetracting = (npc.Center - golem.Center).LengthSquared();
+                }
             }
 
             return result;
+        }
+
+        // For Golem Fist retraction glow
+        public override void SafePostAI(NPC npc)
+        {
+            // Replicates vanilla golem AI conditions for retraction as well as caching current distance
+            NPC golem = FargoSoulsUtil.NPCExists(NPC.golemBoss, NPCID.Golem);
+            if (golem != null && WasRetracting > 0 && npc.ai[0] == 0f && npc.ai[1] == 0f)
+            {
+                Vector2 vector = golem.Center + golem.velocity + Vector2.UnitY * -9f * npc.scale;
+                vector.X += ((npc.type == NPCID.GolemFistLeft) ? -84 : 78) * npc.scale;
+                vector = vector - npc.Center;
+                float distance = vector.LengthSquared();
+
+                float num = npc.GetMyBalance();
+                if (Main.getGoodWorld)
+                {
+                    num += 3f;
+                }
+                if ((!Main.player[npc.target].ZoneLihzhardTemple && !Main.player[npc.target].ZoneJungle) || Main.player[npc.target].Center.Y < Main.worldSurface * 16)
+                {
+                    num *= 2f;
+                }
+                float num3 = 14f;
+                if (npc.life < npc.lifeMax / 2)
+                {
+                    num3 += 3f;
+                }
+                if (npc.life < npc.lifeMax / 4)
+                {
+                    num3 += 3f;
+                }
+                if (golem.life < golem.lifeMax)
+                {
+                    num3 += 8f;
+                }
+                num3 *= (num + 3f) / 4f;
+                if (num3 > 32f)
+                {
+                    num3 = 32f;
+                }
+                float x = vector.X;
+                float y = vector.Y;
+                float num4 = distance;
+                if (distance < (12f + num3) * (12f + num3))
+                {
+
+                }
+                else
+                {
+                    GlowFade = distance;
+                }
+            }
+            else if (WasRetracting != -1)
+            {
+                WasRetracting = 0;
+            }
         }
 
         public override bool? DrawHealthBar(NPC npc, byte hbPosition, ref float scale, ref Vector2 position) => false;
@@ -884,10 +952,56 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Type = DustID.DungeonSpirit;
                 Position = -Position; // fuck off
             }
-                
-            int ret = orig(Position,  Width, Height, Type, SpeedX, SpeedY, Alpha, newColor, Scale);
+
+            int ret = orig(Position, Width, Height, Type, SpeedX, SpeedY, Alpha, newColor, Scale);
             return ret;
         }
     }
 
+    // Lets golem fists keep their glow and gradually fade, when they're retracting
+    public class GolemFist_Main_DrawNPCDirect_Inner_IL : ModSystem
+    {
+        public override void Load() => IL_Main.DrawNPCDirect_Inner += DrawFistGlow;
+        public static void DrawFistGlow(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            for (int i = 0; i < 12; i++)
+                if (!cursor.TryGotoNext(MoveType.After, i => i.MatchCall(typeof(Utils), nameof(Utils.Remap))))
+                    return;
+
+            if (!cursor.TryGotoPrev(MoveType.After, i => i.MatchStloc(458)))
+                return;
+
+            // Emit parameters
+            cursor.Emit(OpCodes.Ldarg_1);
+            cursor.Emit(OpCodes.Ldarg_2);
+            cursor.Emit(OpCodes.Ldloc, 3);
+            cursor.Emit(OpCodes.Ldloc, 4);
+            cursor.Emit(OpCodes.Ldloc, 277);
+            cursor.Emit(OpCodes.Ldloc, 457);
+            cursor.Emit(OpCodes.Ldloc, 458);
+            cursor.EmitDelegate((SpriteBatch batch, NPC golemFist, Vector2 halfSize, SpriteEffects spriteEffects, Rectangle frame, Vector2 pos, Texture2D texture) =>
+            {
+                // Replicates vanilla glow draw basically
+                if (golemFist.TryGetGlobalNPC(out GolemFist emodeFist) && emodeFist.RunEmodeAI && golemFist.ai[0] == 0f && emodeFist.WasRetracting != 0)
+                {
+                    // Accounts for the one frame transition safety
+                    float mult = emodeFist.WasRetracting == -1f ? 1f : Utils.Remap(emodeFist.GlowFade, 0f, emodeFist.WasRetracting, 0.25f, 1f, true);
+                    Color color = new Color(255, 255, 255, 0) * mult;
+                    for (int num145 = 0; num145 < 3; num145++)
+                    {
+                        float num146 = 1f;
+                        Vector2 position = pos + golemFist.velocity * num145 * -2f;
+                        float num147 = Utils.Remap(num145, 0f, 3f, 1f, 0f);
+                        batch.Draw(texture, position, frame, color * num147, golemFist.rotation, halfSize, golemFist.scale * num146, spriteEffects, 0f);
+                    }
+                    for (int num148 = 0; num148 < 3; num148++)
+                    {
+                        float num149 = 1.1f + 0.1f * num148;
+                        batch.Draw(texture, pos, frame, color, golemFist.rotation, halfSize, golemFist.scale * num149, spriteEffects, 0f);
+                    }
+                }
+            });
+        }
+    }
 }

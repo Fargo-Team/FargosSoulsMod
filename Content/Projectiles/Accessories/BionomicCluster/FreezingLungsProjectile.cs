@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             int x = (int)Projectile.ai[0];
             int y = (int)Projectile.ai[1];
 
-            if (Main.tile[x, y].TileType == 127)
+            if (Main.tile[x, y].TileType == TileID.MagicalIceBlock)
             {
                 WorldGen.KillTile(x, y);
                 if (Main.netMode == NetmodeID.MultiplayerClient)

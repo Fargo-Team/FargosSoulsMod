@@ -1,8 +1,7 @@
- 
+using System;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -28,7 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Projectile.hostile = true;
             Projectile.timeLeft = 600;
 
-            Projectile.scale = 1.5f;
             Projectile.hide = true;
             CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.tileCollide = false;
@@ -67,8 +65,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     Projectile.netUpdate = true;
 
                     Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1]);
-
-                    SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
                 }
             }
             else
@@ -83,24 +79,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item27, Projectile.Center);
-
-            for (int index1 = 0; index1 < 20; ++index1)
+            SoundEngine.PlaySound(SoundID.Item27 with { Volume = 0.66f, Pitch = 0.2f, MaxInstances = 1}, Projectile.Center);
+            for (int i = 0; i < 10; i++)
             {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Frost, 0.0f, 0.0f, 0, new Color(), 1f);
-                if (!Main.rand.NextBool(3))
-                {
-                    Dust dust1 = Main.dust[index2];
-                    dust1.velocity *= 2f;
-                    Main.dust[index2].noGravity = true;
-                    Dust dust2 = Main.dust[index2];
-                    dust2.scale *= 1.75f;
-                }
-                else
-                {
-                    Dust dust = Main.dust[index2];
-                    dust.scale *= 0.5f;
-                }
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.SnowflakeIce);
+                d.noGravity = true;
             }
         }
 
@@ -111,7 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return lightColor * Projectile.Opacity;
+            return Color.White * Projectile.Opacity;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -133,13 +116,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int j = 0; j < 12; j++)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 1.5f * Projectile.scale;
                 Color glowColor = Color.LightSkyBlue;
 
                 Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
     }

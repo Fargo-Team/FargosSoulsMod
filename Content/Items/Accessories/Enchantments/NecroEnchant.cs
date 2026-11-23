@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -54,10 +55,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<NecroEnchant>();
         public override bool ExtraAttackEffect => true;
-        public static void NecroSpawnGraveEnemy(NPC npc, Player player, FargoSoulsPlayer modPlayer)
+        public static void NecroSpawnGraveEnemy(NPC npc, Player player)
         {
-            if (player.FargoSouls().TerrariaSoul)
+            if (!player.HasEffectEnchant<NecroEffect>())
             {
+                if (player.HasEffect<ShadowForceTendrilEffect>())
+                    player.FargoSouls().AncientShadowCounter += 4f;
                 return;
             }
             if (player.ownedProjectileCounts[ModContent.ProjectileType<NecroGrave>()] < 15)
@@ -71,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             globalNPC.NecroDamage += damage;
 
-            if (player.FargoSouls().TerrariaSoul)
+            if (!player.HasEffectEnchant<NecroEffect>())
             {
                 return;
             }

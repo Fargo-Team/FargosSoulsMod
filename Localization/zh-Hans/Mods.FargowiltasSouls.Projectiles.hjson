@@ -151,7 +151,7 @@ LifeDeathray.DisplayName: 神圣死亡射线
 LifeDeathray2.DisplayName: 神圣死亡射线
 LifeDeathraySmall.DisplayName: 神圣死亡射线
 LifeDeathraySmall2.DisplayName: 神圣死亡射线
-LifeFireball.DisplayName: 火球
+// LifePumpkin.DisplayName: Pumpkin
 LifeRitual.DisplayName: 生命结界
 NatureBullet.DisplayName: 自然子弹
 NatureCloudMoving.DisplayName: 自然雨云
@@ -503,7 +503,6 @@ FrostIcicle.DisplayName: 寒霜冰锥
 GladiatorJavelin.DisplayName: 标枪
 GrowingPumpkin.DisplayName: 南瓜
 IronParry.DisplayName: 铁魔石格挡
-MegaFlameburst.DisplayName: 超级爆炸烈焰
 NecroGrave.DisplayName: 死灵骨堆
 PalladOrb.DisplayName: 钯金治疗珠
 PumpkinFlame.DisplayName: 火焰
@@ -1016,8 +1015,8 @@ EmpressRitual.DisplayName: 女皇结界
 // CoinProjectile.DisplayName: Coin
 // NinjaShuriken.DisplayName: Ninja Shuriken
 // RocksongHeld.DisplayName: Rocksong
-// RocksongProj.DisplayName: Pebble
 // RocksongProjHostile.DisplayName: Rocksong
+// RocksongProj.DisplayName: Pebble
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
 // BeeVisual.DisplayName: Bee Visual
@@ -1048,3 +1047,32 @@ EmpressRitual.DisplayName: 女皇结界
 // TailWhipProj.DisplayName: Tail Whip
 // EridanusExplosion.DisplayName: Eridanus Bullet
 // EridanusMeteor.DisplayName: Eridanus Meteor
+// GlaiveLightning.DisplayName: Glaive Lightning
+// ApprenticeFireball.DisplayName: Apprentice Fireball
+// ApprenticeExplosion.DisplayName: Apprentice Explosion
+// DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
+// FakeHeartGravity.DisplayName: Fake Heart Gravity
+// DeviFrostStaff.DisplayName: Devi Frost Staff
+// DeviHeartStaff.DisplayName: Devi Heart Staff
+// DeviMagesStaff.DisplayName: Devi Mages Staff
+// DeviMimicStaff.DisplayName: Devi Mimic Staff
+// DeviWyvernStaff.DisplayName: Devi Wyvern Staff
+// DeviRay.DisplayName: Devi Ray
+// DeviRayStaff.DisplayName: Devi Ray Staff
+// HeartilleryHat.DisplayName: Heartillery Hat
+// DeviDeathrayStaff.DisplayName: Devi Deathray Staff
+// DeviInferno.DisplayName: Devi Inferno
+// DeviAxeDash.DisplayName: Devi Axe Dash
+// DeviAxeSlam.DisplayName: Devi Axe Slam
+// SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+// PoisonCloud.DisplayName: Venom Cloud
+// PoisonFireball.DisplayName: Venomous Fireball
+// PoisonFlamethrower.DisplayName: Venomous Flames
+// VenomDrop.DisplayName: Venom Drop
+// SnatcherSeed.DisplayName: Snatcher Seed
+// VenomousFlames.DisplayName: Venomous Flames
+// BurstingBulbProjectile.DisplayName: Bursting Bulb
+// BurstingBulbCloud.DisplayName: Venom Cloud
+// BurstingBulbShockwave.DisplayName: Shockwave
+// ShadowNinjaStar.DisplayName: Shadow Ninja Star
+// ShadowSpinScythe.DisplayName: Shadow Spin Scythe

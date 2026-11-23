@@ -1,4 +1,6 @@
-﻿ 
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
@@ -7,12 +9,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -58,7 +55,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
             NPCID.Sets.MustAlwaysDraw[Type] = true;
-            NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
 
             NPC.AddDebuffImmunities(
             [
@@ -100,8 +96,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(5);
-            NPC.boss = true;
-
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -295,7 +289,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     if (++NPC.ai[1] > 60)
                     {
                         NPC.TargetClosest();
-                        NPC.ai[0]++;
+                        NPC.ai[0] = 3;
                         NPC.ai[1] = 0;
                         NPC.ai[2] = 0;
                         NPC.ai[3] = 0;
@@ -358,7 +352,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                         if (NPC.ai[2] == 0) //move over player
                         {
-                            StompDust();
+                            //StompDust();
 
                             NPC.ai[2] = 1;
                             NPC.netUpdate = true;
@@ -376,11 +370,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                             if (NPC.velocity.Y == 0 || NPC.ai[3] == 1) //landed, now stomp
                             {
-                                StompDust();
+                                //StompDust();
 
                                 if (NPC.ai[3] == 1) //enraged
                                 {
-                                    for (int i = Main.rand.Next(2); i < heads.Length; i += 2) //activate alternating heads for deathray
+                                    /*for (int i = Main.rand.Next(2); i < heads.Length; i += 2) //activate alternating heads for deathray
                                     {
                                         if (Main.npc[heads[i]].ai[0] != 0) //don't act on a head currently doing something
                                             continue;
@@ -402,13 +396,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                         };
                                         if (FargoSoulsUtil.HostCheck)
                                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, heads[i], glowType);
-                                    }
+                                    }*/
                                 }
 
-                                NPC.TargetClosest();
+                                /*NPC.TargetClosest();
                                 NPC.ai[0]++;
                                 NPC.ai[1] = NPC.ai[3] == 1 ? 40 : 0;
-                                NPC.ai[2] = 0;
+                                NPC.ai[2] = 0;*/
                                 NPC.ai[3] = 0;
                                 NPC.netUpdate = true;
                                 spawnJumped = true;
@@ -456,7 +450,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                             Main.npc[targetHead].localAI[1] = 0;
                             Main.npc[targetHead].netUpdate = true;
 
-                            SoundEngine.PlaySound(SoundID.ForceRoarPitched, Main.npc[targetHead].Center);
+                            SoundEngine.PlaySound(SoundID.Zombie96 with { Volume = 1f, Pitch = 0.5f, PitchVariance = 0.15f}, Main.npc[targetHead].Center);
+
                             var glowType = (int)Main.npc[targetHead].ai[3] switch
                             {
                                 -3 => -7,
@@ -544,7 +539,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     {
                         NPC.ai[2] = 1;
 
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                        //SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
 
                         for (int i = 0; i < heads.Length; i++) //activate all heads
                         {
@@ -597,7 +592,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     NPC.ai[3] = 1; //marks enrage jump
                     NPC.netUpdate = true;
 
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, player.Center);
+                    SoundEngine.PlaySound(SoundID.Zombie96 with { Volume = 1f, Pitch = 0.5f, PitchVariance = 0.15f }, NPC.Center);
                 }
             }
         }
@@ -716,11 +711,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             }
         }
 
-        public override void BossLoot(ref int potionType)
-        {
-            potionType = ItemID.SuperHealingPotion;
-        }
-
         public override void OnKill()
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.NatureChampion], -1);
@@ -767,8 +757,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             float scale = (Main.mouseTextColor / 200f - 0.35f) * 0.4f + 0.8f;
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor) * 0.5f, NPC.rotation, origin2, NPC.scale * scale, effects, 0);
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            Vector2 offset = new Vector2(0f, NPC.gfxOffY - 4f);
+            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + offset, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor) * 0.5f, NPC.rotation, origin2, NPC.scale * scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + offset, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
 
             for (int i = 0; i < Main.maxNPCs; i++)
             {

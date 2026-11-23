@@ -10,6 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -44,21 +45,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public ref float ItemTime => ref Projectile.ai[1];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float ProjectileCheck => ref Projectile.localAI[0];
-        public bool Devi
-        {
-            get
-            {
-                int npcIndex = (int)NPCIndex;
-                if (!npcIndex.IsWithinBounds(Main.maxNPCs))
-                    return false;
-                return Main.npc[npcIndex].TypeAlive<DeviBoss>();
-            }
-        }
+        public bool Devi;
         public override bool? CanDamage() => false;
         public override bool CanHitPlayer(Player target)
         {
             return false;
         }
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (source is EntitySource_Parent parent && parent.Entity is NPC npc && npc.TypeAlive<DeviBoss>())
+            {
+                Devi = true;
+            }
+        }
+        bool Activate = false;
         public override bool PreAI()
         {
             int npcIndex = (int)NPCIndex;
@@ -73,6 +73,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.Kill();
                 return false;
             }
+            Vector2 playerRotatedPoint = npc.Center + Vector2.UnitY * 10;
+
             int swingTime = Devi ? 120 : 200;
             float progress = ItemTime / swingTime;
             progress %= 1;
@@ -108,7 +110,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             float spread = Math.Abs(i) <= 1 ? 0.12f : 0.32f;
                             int j = i * Projectile.direction;
                             Vector2 vel = npc.DirectionTo(targetPos).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.2f, 0.2f))) * (12f - Math.Abs(i) * 1f * Main.rand.NextFloat(0.85f, 1.15f));
-                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
+                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), playerRotatedPoint + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
                         }
                     }
                     else
@@ -120,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                             int j = i * Projectile.direction;
                             Vector2 vel = Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (12f - Math.Abs(i) * 2f * Main.rand.NextFloat(0.6f, 1.4f));
-                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
+                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), playerRotatedPoint + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
                         }
                     }
 
@@ -132,18 +134,50 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float maxAngle = MathHelper.PiOver2 * 1.5f;
             bool flip = false;
 
+            bool shake = false;
+
             bool canRedirect = false;
 
             if (progress < prepEnd)
             {
-                SwingRotation = MathHelper.Lerp(SwingRotation, -maxAngle, 0.2f);
-                Swinging = false;
+                if (Devi && !Activate)
+                {
+                    ItemTime = 0;
+                    Projectile.velocity = -Vector2.UnitY + Vector2.UnitX * npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.001f;
+                    shake = true;
+                    Projectile? proj = null;
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive<RuneWizardAura>() && p.ai[0] == npc.whoAmI)
+                        {
+                            proj = p;
+                            break;
+                        }
 
-                float animProgress = progress / prepEnd;
-                if (animProgress < 0.2f && !FirstSwing)
-                    flip = true;
+                    }
+                    bool p2 = npc.As<DeviBoss>().Phase > 1;
+                    if (proj == null || p2 && proj.timeLeft == 30)
+                    {
+                        if (!p2)
+                        {
+                            Projectile.Kill();
+                            return false;
+                        }
+                        Activate = true;
+                        Projectile.netUpdate = true;
+                    }
+                }
+                else
+                {
+                    SwingRotation = MathHelper.Lerp(SwingRotation, -maxAngle, 0.2f);
+                    Swinging = false;
 
-                canRedirect = animProgress <= 0.25f;
+                    float animProgress = progress / prepEnd;
+                    if (animProgress < 0.2f && !FirstSwing)
+                        flip = true;
+
+                    canRedirect = animProgress <= 0.25f;
+                }
             }
             else if (progress < firstSwingEnd)
             {
@@ -209,20 +243,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 return false;
             }
 
-            Vector2 playerRotatedPoint = npc.Center;
             if (Devi || canRedirect)
             {
-                Projectile.velocity = npc.DirectionTo(Main.player[npc.target].Center);
+                if (Devi)
+                {
+                    if (Activate)
+                        Projectile.velocity = Projectile.velocity.RotateTowards(playerRotatedPoint.DirectionTo(Main.player[npc.target].Center).ToRotation(), 0.1f);
+                }
+                else
+                    Projectile.velocity = playerRotatedPoint.DirectionTo(Main.player[npc.target].Center);
             }
 
             float velocityAngle = Projectile.velocity.ToRotation();
             Projectile.rotation = velocityAngle; // + (Projectile.direction == -1).ToInt() * MathHelper.Pi;
             Projectile.rotation += SwingRotation * Projectile.direction;
 
-            Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
+            Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
 
             float offset = 32f * Projectile.scale;
             Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
+            if (shake)
+                Projectile.Center += Main.rand.NextVector2Circular(2f, 2f);
 
             npc.direction = Projectile.direction;
 
@@ -234,24 +275,47 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture.Width, num156);
-            Vector2 origin = rectangle.Size() / 2f;
-            SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            if (Devi)
+            {
+                var spef = Projectile.spriteDirection == -1 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+                var color = Projectile.GetAlpha(lightColor);
+                float rotation = Projectile.rotation;
+                var staffRot = rotation + (Projectile.spriteDirection < 0 ? -1 : 1) * MathHelper.PiOver4;
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-            Vector2 pos = Projectile.Center - Main.screenPosition;
-            float rotation = Projectile.rotation + MathHelper.PiOver2 / 2f;
-            if (effects != SpriteEffects.None)
-                rotation += MathHelper.PiOver2;
+                var center = Projectile.GetDrawPosition();
+
+                var staffTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand.Asset.Value;
+
+                int staffWidth = staffTex.Width / 4;
+                int staffHeight = staffTex.Height / 6;
+                var staffFrame = new Rectangle(0, 0, staffWidth, staffHeight);
+
+                var staffCenter = center - Projectile.rotation.ToRotationVector2() * 34f * Projectile.scale;
+                Vector2 staffOrigin = Projectile.spriteDirection == -1 ? Vector2.UnitY * 0 : Vector2.UnitY * staffFrame.Height;
+
+                Main.EntitySpriteDraw(staffTex, staffCenter, staffFrame, color, staffRot, staffOrigin, Projectile.scale, spef, 0);
+            }
+            else
+            {
+                Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+                int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+                int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+                Rectangle rectangle = new(0, y3, texture.Width, num156);
+                Vector2 origin = rectangle.Size() / 2f;
+                SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+                Color color26 = lightColor;
+                color26 = Projectile.GetAlpha(color26);
+                Vector2 pos = Projectile.Center - Main.screenPosition;
+                float rotation = Projectile.rotation + MathHelper.PiOver2 / 2f;
+                if (effects != SpriteEffects.None)
+                    rotation += MathHelper.PiOver2;
 
 
-            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
 
-            Main.EntitySpriteDraw(RuneWizardStaffHeld.glowMask.Value, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rotation, origin, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(RuneWizardStaffHeld.glowMask.Value, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rotation, origin, Projectile.scale, effects, 0);
+            }
             return false;
         }
     }

@@ -2,6 +2,7 @@
  
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -40,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.HasBuff<ShellSmashBuff>() && player.HasEffect<TurtleSmashEffect>())
             {
                 player.FargoSouls().AttackSpeed += 0.2f;
-                if (!player.FargoSouls().NoMomentum || !player.mount.Active)
+                if (!player.mount.Active && (!player.TryGetModPlayer(out SupersonicPlayer sPlayer) || !sPlayer.NoMomentum))
                 {
                     player.runAcceleration *= 1.8f;
                     player.runSlowdown *= 1.6f;
@@ -79,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<LifeHeader>();
         public override int ToggleItemType => ModContent.ItemType<TurtleEnchant>();
 
-        public const float TurtleShellMaxHP = 500;
+        public static float TurtleShellMaxHP => 500;
         public override void PostUpdateEquips(Player player)
         {
             if (player.whoAmI == Main.myPlayer)

@@ -170,10 +170,40 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 if (proj != null && proj.active && proj.type == ModContent.ProjectileType<BoneShield>() && proj.ai[0] == npc.whoAmI && modifiers.HitDirection != npc.spriteDirection)
                 {
-                    SoundEngine.PlaySound(SoundID.NPCHit4, npc.Center);
+                    SoundEngine.PlaySound(BoneShield.ShieldHit with { Volume = 0.45f}, npc.Center);
                     proj.ai[1] -= player.GetWeaponDamage(player.HeldItem);
                     modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) => hitInfo.Null();
                     modifiers.HideCombatText();
+                }
+            }
+        }
+
+        public override void HitEffect(NPC npc, NPC.HitInfo hit)
+        {
+            if (npc.life <= 0 && HeldProjectile == -2) // spear
+            {
+                if (!Main.dedServ)
+                {
+                    int variant = npc.type switch
+                    {
+                        NPCID.AngryBones => 0,
+                        NPCID.AngryBonesBig => 1,
+                        NPCID.AngryBonesBigMuscle => 2,
+                        NPCID.AngryBonesBigHelmet => 3,
+                        _ => 0
+                    };
+
+                    Vector2 armrotvec = armRotation.ToRotationVector2();
+                    armrotvec.Y *= npc.spriteDirection;
+                    float armrot = armrotvec.ToRotation();
+
+                    int frame = npc.frame.Y / npc.frame.Height;
+                    int[] upframes = [2, 3, 4, 9, 10, 11];
+                    Rectangle armRect = (Rectangle)armSource;
+                    Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upframes.Contains(frame) ? 2 : 0)).RotatedBy(npc.rotation);
+                    Vector2 handPos = armPos + (armrot + npc.rotation + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * armRect.Height * 0.8f * npc.scale;
+
+                   Gore.NewGore(npc.GetSource_FromThis(), handPos, npc.velocity, ModContent.Find<ModGore>(Mod.Name, $"AngryBoneSpear{variant + 1}").Type, npc.scale);
                 }
             }
         }
@@ -209,19 +239,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     npc.direction = npc.oldDirection;
                 }
 
-                if (weapon.ai[1] >= BoneFlail.SwingTime || weapon.ai[2] > 0)
-                {
-                    // Main.NewText("hii");
-                    armRotation = npc.AngleTo(weapon.Center); //MathHelper.Lerp(armRotation, npc.AngleTo(weapon.Center), 0.2f);
-                }
-                else
-                {
-                    float sizeInterpolant = (float)Math.Sin(weapon.rotation) + 1;
-                    sizeInterpolant /= 2f;
-
-                    //float rot = MathHelper.Lerp(-35, -125, sizeInterpolant);
-                    armRotation = MirrorAngle(-npc.AngleTo(weapon.Center));
-                }
+                armRotation = npc.direction == 1 ? npc.AngleTo(weapon.Center) : -weapon.AngleTo(npc.Center);
 
                 Vector2 armrotvec = armRotation.ToRotationVector2();
                 armrotvec.Y *= npc.spriteDirection;

@@ -47,13 +47,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 case 3: debuff = BuffID.Cursed; secs = 3; break;
                 case 8: debuff = ModContent.BuffType<MarkedforDeathBuff>(); secs = 12; break;
                 case 9: debuff = ModContent.BuffType<BerserkedBuff>(); secs = 9; break;
-                default: debuff = BuffID.Confused; secs = 7; break;
+                default: break;
             }
 
             if (WorldSavingSystem.MasochistModeReal)
                 secs *= 1.5f;
 
-            if (Projectile.alpha == 0)
+            if (Projectile.alpha == 0 && debuff > 0)
             {
                 foreach (Player p in Main.ActivePlayers)
                 {

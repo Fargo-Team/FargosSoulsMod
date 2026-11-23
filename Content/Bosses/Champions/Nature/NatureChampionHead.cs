@@ -139,8 +139,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         NPC.velocity = Vector2.Zero;
                         NPC.netUpdate = true;
 
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<NatureExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);

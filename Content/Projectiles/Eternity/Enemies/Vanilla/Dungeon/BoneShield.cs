@@ -21,6 +21,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
 {
     public class BoneShield : ModProjectile
     {
+        public static readonly SoundStyle ShieldHit = new SoundStyle("FargowiltasSouls/Assets/Sounds/Enemies/AngryBones/ShieldHit") with { Variants = [1, 2] };
+        public static readonly SoundStyle ShieldBreak = new SoundStyle("FargowiltasSouls/Assets/Sounds/Enemies/AngryBones/ShieldBreak") with { PauseBehavior = PauseBehavior.PauseWithGame };
+        public static readonly SoundStyle ShieldHitPlayer = new SoundStyle("FargowiltasSouls/Assets/Sounds/Enemies/AngryBones/ShieldBash") with { PauseBehavior = PauseBehavior.PauseWithGame };
         public ref float OwnerIndex => ref Projectile.ai[0];
         public ref float ShieldHealth => ref Projectile.ai[1];
         public ref float ShieldMaxHealth => ref Projectile.localAI[1];
@@ -109,6 +112,19 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 }
             }
         }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            if (OwnerIndex > -1)
+            {
+                NPC owner = Main.npc[(int)OwnerIndex];
+                if (owner.Alive() && AngryBones.AllBones.Contains(owner.type))
+                {
+                    owner.velocity.X -= 6 * info.HitDirection;
+                    owner.velocity.Y -= 2;
+                    SoundEngine.PlaySound(ShieldHitPlayer with { Volume = 0.45f}, owner.Center);
+                }
+            }
+        }
         public override void OnKill(int timeLeft)
         {
             //SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
@@ -177,9 +193,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 }
                 if (Projectile.ai[1] <= 0)
                 {
-                    SoundEngine.PlaySound(SoundID.NPCDeath43, Projectile.Center);
+                    SoundEngine.PlaySound(ShieldBreak with { Volume = 0.85f }, Projectile.Center);
                     owner.knockBackResist = 0.3f;
                     owner.GetGlobalNPC<AngryBones>().HeldProjectile = -1;
+
+                    if (!Main.dedServ)
+                    {
+                        int variant = owner.type switch
+                        {
+                            NPCID.AngryBones => 0,
+                            NPCID.AngryBonesBig => 1,
+                            NPCID.AngryBonesBigMuscle => 2,
+                            NPCID.AngryBonesBigHelmet => 3,
+                            _ => 0
+                        };
+                        Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Top, Projectile.velocity, ModContent.Find<ModGore>(Mod.Name, $"ShieldGore{variant + 1}_A").Type, Projectile.scale);
+                        Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Bottom, Projectile.velocity, ModContent.Find<ModGore>(Mod.Name, $"ShieldGore{variant + 1}_B").Type, Projectile.scale);
+                    }
                     Projectile.Kill();
 
                 }

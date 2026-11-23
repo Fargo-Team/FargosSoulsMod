@@ -41,6 +41,8 @@ TitleLinks: {
 	// Github: Github
 }
 
+// EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
+// MasochistDescriptionShort: Extremely intense bonus challenge mode. (Requires Master Mode & Eternity Mode)
 ExpandedStandard:
 	'''
 	禁用永恒或受虐模式

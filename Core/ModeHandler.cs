@@ -2,8 +2,10 @@
 using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core.Systems;
-using System.IO;
 using MonoMod.Cil;
+using System;
+using System.IO;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
@@ -13,6 +15,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
+using static Terraria.GameContent.UI.States.UIWorldCreation;
 
 namespace FargowiltasSouls.Core
 {
@@ -38,15 +41,33 @@ namespace FargowiltasSouls.Core
 
         private const float extra_size = 40;
 
+        private static UIWorldCreation? creationUi;
+
+        private static GroupOptionButton<ModeType>? eternityButton;
+        private static GroupOptionButton<ModeType>? masochistButton;
+
         public override void Load()
         {
             IL_UIWorldCreation.BuildPage += BuildPage_Lengthen;
             IL_UIWorldCreation.MakeInfoMenu += MakeInfoMenu_DoubleDifficultyRegionSize;
 
             On_UIWorldCreation.AddWorldDifficultyOptions += AddWorldDifficultyOptions_ReorgButtons;
+
+            On_UIWorldCreation.ClickDifficultyOption += ClickDifficultyOption_ClearModDifficulties;
         }
 
-        private void AddWorldDifficultyOptions_ReorgButtons(
+        private static void ClickDifficultyOption_ClearModDifficulties(On_UIWorldCreation.orig_ClickDifficultyOption orig, UIWorldCreation self, UIMouseEvent evt, UIElement listeningElement)
+        {
+            orig(self, evt, listeningElement);
+
+            eternityButton?.SetCurrentOption(ModeType.None);
+            masochistButton?.SetCurrentOption(ModeType.None);
+
+            EternityMode = false;
+            MasochistMode = false;
+        }
+
+        private static void AddWorldDifficultyOptions_ReorgButtons(
             On_UIWorldCreation.orig_AddWorldDifficultyOptions orig,
             UIWorldCreation self,
             UIElement container,
@@ -56,9 +77,19 @@ namespace FargowiltasSouls.Core
             float usableWidthPercent
         )
         {
+            creationUi = self;
+
             orig(self, container, accumulatedHeight, clickEvent, tagGroup, usableWidthPercent);
 
-            for (var i = 0; i < self._difficultyButtons.Length; i++)
+            var iconTextureInfo = typeof(GroupOptionButton<ModeType>)
+               .GetField(
+                    nameof(GroupOptionButton<>._iconTexture),
+                    BindingFlags.NonPublic | BindingFlags.Instance
+               );
+
+            var count = self._difficultyButtons.Length;
+
+            for (var i = 0; i < count; i++)
             {
                 var button = self._difficultyButtons[i];
 
@@ -67,10 +98,104 @@ namespace FargowiltasSouls.Core
                 button.Width.Set(-8f, 1f / 3f);
                 button.Left.Set(12f * ratio, ratio);
                 button.HAlign = 0f;
-                button.Top.Set(accumulatedHeight + (i >= 3 ? (34f + 6f) : 0), 0f);
+                button.Top.Set(accumulatedHeight + (MathF.Floor(i / 3f) * (34f + 6f)), 0f);
             }
 
+            var eternityText = Mods.FargowiltasSouls.UI.EternityShort.GetText();
+            var eternityDesc = Mods.FargowiltasSouls.UI.EternityDescriptionShort.GetText();
+            var eternityIcon = FargoTexture.UI.EternityModeIcon.Asset;
 
+            // TODO: Is there a more accurate color to use?
+            var eternityColor = new Color(0, 178, 255);
+
+            eternityButton = new GroupOptionButton<ModeType>(ModeType.Eternity, eternityText, eternityDesc, eternityColor, null, 1f, 1f, 16f);
+            {
+                var ratio = (count % 3f) / 3f;
+
+                iconTextureInfo?.SetValue(eternityButton, eternityIcon);
+                eternityButton.Width.Set(-8f, 1f / 3f);
+                eternityButton.Left.Set(12f * ratio, ratio);
+                eternityButton.HAlign = 0f;
+                eternityButton.Top.Set(accumulatedHeight + (MathF.Floor(count / 3f) * (34f + 6f)), 0f);
+                eternityButton.OnMouseOver += (_, _) => self._descriptionText.SetText(eternityButton.Description);
+                eternityButton.OnMouseOut += self.ClearOptionDescription;
+                eternityButton.OnLeftClick += ClickDifficultyOption;
+                eternityButton.SetSnapPoint(tagGroup, count);
+            }
+            container.Append(eternityButton);
+
+            count++;
+
+            var masoText = Mods.FargowiltasSouls.UI.MasochistShort.GetText();
+            var masoDesc = Mods.FargowiltasSouls.UI.MasochistDescriptionShort.GetText();
+            var masoIcon = FargoTexture.UI.MasochistModeIcon.Asset;
+
+            // TODO: Is there a more accurate color to use?
+            var masoColor = new Color(15, 237, 144);
+
+            masochistButton = new GroupOptionButton<ModeType>(ModeType.Masochist, masoText, masoDesc, masoColor, null, 1f, 1f, 16f);
+            {
+                var ratio = (count % 3f) / 3f;
+
+                iconTextureInfo?.SetValue(masochistButton, masoIcon);
+                masochistButton.Width.Set(-8f, 1f / 3f);
+                masochistButton.Left.Set(12f * ratio, ratio);
+                masochistButton.HAlign = 0f;
+                masochistButton.Top.Set(accumulatedHeight + (MathF.Floor(count / 3f) * (34f + 6f)), 0f);
+                masochistButton.OnMouseOver += (_, _) => self._descriptionText.SetText(masochistButton.Description);
+                masochistButton.OnMouseOut += self.ClearOptionDescription;
+                masochistButton.OnLeftClick += ClickDifficultyOption;
+                masochistButton.SetSnapPoint(tagGroup, count);
+            }
+            container.Append(masochistButton);
+
+            eternityButton.SetCurrentOption(ModeType.None);
+            masochistButton.SetCurrentOption(ModeType.None);
+        }
+
+        private static void ClickDifficultyOption(UIMouseEvent evt, UIElement element)
+        {
+            if (element is not GroupOptionButton<ModeType> opt)
+            {
+                return;
+            }
+
+            // TODO: SFX?
+            switch (opt._myOption)
+            {
+                // Eternity
+                case ModeType.Eternity:
+                {
+                    creationUi?._optionDifficulty = WorldDifficultyId.Expert;
+                    eternityButton?.SetCurrentOption(ModeType.Eternity);
+                    masochistButton?.SetCurrentOption(ModeType.None);
+
+                    EternityMode = true;
+                    MasochistMode = false;
+                }
+                break;
+
+                // Masochist
+                case ModeType.Masochist:
+                {
+                    creationUi?._optionDifficulty = WorldDifficultyId.Master;
+
+                    // Eternity mode should still show as enabled
+                    eternityButton?.SetCurrentOption(ModeType.Eternity);
+                    masochistButton?.SetCurrentOption(ModeType.Masochist);
+
+                    EternityMode = true;
+                    MasochistMode = true;
+                }
+                break;
+
+                case ModeType.None:
+                default:
+                break;
+            }
+
+            creationUi?.UpdatePreviewPlate();
+            creationUi?.UpdateSliders();
         }
 
         private static void MakeInfoMenu_DoubleDifficultyRegionSize(ILContext il)

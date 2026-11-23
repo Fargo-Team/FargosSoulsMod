@@ -105,6 +105,8 @@ NoRespawn: 禁止重生：在{0}多人模式中每个玩家每场Boss战只能�
 	''' */
 // SquirrelWorkshop: Squirrel Workshop
 // TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+// SnatcherDen: Snatcher Dens
+// TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
 // SquirrelWorkshopGen: Constructing a squirrely hideout...
 // ChestLootChanges: Chest Loot Changes
 // TogglesChestLootChanges: Toggles various changes to chest loot.

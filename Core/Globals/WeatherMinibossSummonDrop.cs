@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             globalLoot.Add(ItemDropRule.ByCondition(new PortableAntColonyDropCondition(), ModContent.ItemType<PortableAntColony>(), 40));
             globalLoot.Add(ItemDropRule.ByCondition(new SlimyBranchDropCondition(), ModContent.ItemType<SlimyBranch>(), 40));
+            globalLoot.Add(ItemDropRule.ByCondition(new SnatcherSeedDropCondition(), ModContent.ItemType<DragonSeed>(), 200));
         }
     }
 }

@@ -4640,6 +4640,36 @@ TheCreationOfSquirrel: {
 }
 
 AcornSign: {
-	// DisplayName: Acorn Sign
+	DisplayName: Вывеска-жёлудь
+	// Tooltip: ""
+}
+
+BurstingBulb: {
+	// DisplayName: Bursting Bulb
+	// Tooltip: Explodes into a cloud of venomous gas
+}
+
+JadeDragon: {
+	// DisplayName: Jade Dragon
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.ArmorPenetration}
+		Uses gel for ammo
+		Fresh flames briefly inflict Venom
+		''' */
+}
+
+DragonSnatcherMask: {
+	// DisplayName: Dragon Snatcher Mask
+	// Tooltip: ""
+}
+
+DragonSnatcherRelic: {
+	// DisplayName: Dragon Snatcher Relic
+	// Tooltip: ""
+}
+
+DragonSeed: {
+	// DisplayName: Dragon Seed
 	// Tooltip: ""
 }

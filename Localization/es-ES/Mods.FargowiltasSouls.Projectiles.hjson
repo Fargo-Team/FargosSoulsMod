@@ -1047,6 +1047,7 @@
 // TailWhipProj.DisplayName: Tail Whip
 // EridanusExplosion.DisplayName: Eridanus Bullet
 // EridanusMeteor.DisplayName: Eridanus Meteor
+// GlaiveLightning.DisplayName: Glaive Lightning
 // ApprenticeFireball.DisplayName: Apprentice Fireball
 // ApprenticeExplosion.DisplayName: Apprentice Explosion
 // DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
@@ -1064,3 +1065,12 @@
 // DeviAxeDash.DisplayName: Devi Axe Dash
 // DeviAxeSlam.DisplayName: Devi Axe Slam
 // SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+// PoisonCloud.DisplayName: Venom Cloud
+// PoisonFireball.DisplayName: Venomous Fireball
+// PoisonFlamethrower.DisplayName: Venomous Flames
+// VenomDrop.DisplayName: Venom Drop
+// SnatcherSeed.DisplayName: Snatcher Seed
+// VenomousFlames.DisplayName: Venomous Flames
+// BurstingBulbProjectile.DisplayName: Bursting Bulb
+// BurstingBulbCloud.DisplayName: Venom Cloud
+// BurstingBulbShockwave.DisplayName: Shockwave

@@ -1,14 +1,14 @@
-﻿using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using Fargowiltas;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -23,12 +23,13 @@ namespace FargowiltasSouls.Core.Reworks
     {
         public override bool InstancePerEntity => true;
         public int tL = -1;
-        public List<int> AffectedProjectileTypes = [
+        public static List<int> AffectedProjectileTypes = [
             ProjectileID.NightsEdge,
             ProjectileID.TrueNightsEdge,
             ProjectileID.Excalibur,
             ProjectileID.TrueExcalibur,
-            ProjectileID.TerraBlade2
+            ProjectileID.TerraBlade2,
+            ProjectileID.TheHorsemansBlade,
             ];
         public override bool PreAI(Projectile projectile)
         {
@@ -48,12 +49,36 @@ namespace FargowiltasSouls.Core.Reworks
                 else projectile.extraUpdates = 0;
 
                 if (projectile.type != ProjectileID.NightsEdge && projectile.type != ProjectileID.TrueNightsEdge)
-                projectile.ai[0] = (float)(player.direction * (int)player.FargoSouls().swingDirection);
+                    projectile.ai[0] = (float)(player.direction * (int)player.FargoSouls().swingDirection);
 
                 projectile.spriteDirection = projectile.direction = player.direction * player.FargoSouls().swingDirection;
             }
 
             return base.PreAI(projectile);
+        }
+        public override void PostAI(Projectile projectile)
+        {
+            if (!ModeHandler.EternityMode)
+                return;
+            if (!SoulConfig.Instance.WeaponReworks)
+                return;
+
+            if (AffectedProjectileTypes.Contains(projectile.type))
+            {
+                switch (projectile.type)
+                {
+                    case ProjectileID.Excalibur:
+                    case ProjectileID.TrueExcalibur:
+                    case ProjectileID.TerraBlade2:
+                    case ProjectileID.TheHorsemansBlade:
+                        if (projectile.TryGetOwner(out Player? player))
+                        {
+                            float rot = player.direction == 1 ? -MathHelper.PiOver4 : MathHelper.Pi + MathHelper.PiOver2 - MathHelper.PiOver4;
+                            projectile.rotation = player.itemRotation + rot;
+                        }
+                        break;
+                }
+            }
         }
     }
     public partial class SwordRework : GlobalItem
@@ -137,6 +162,8 @@ namespace FargowiltasSouls.Core.Reworks
         public static List<int> Broadswords = [ ItemID.BluePhasesaber, ItemID.GreenPhasesaber, ItemID.PurplePhasesaber, ItemID.YellowPhasesaber, ItemID.OrangePhasesaber, ItemID.RedPhasesaber, ItemID.WhitePhasesaber,
             ItemID.NightsEdge, ItemID.Excalibur, ItemID.TrueExcalibur, ItemID.TrueNightsEdge, ItemID.TheHorsemansBlade, ItemID.TerraBlade, ItemID.LucyTheAxe];
 
+        public static List<int> NoSlashParticleSwords = [ItemID.NightsEdge, ItemID.Excalibur, ItemID.TrueExcalibur, ItemID.TrueNightsEdge, ItemID.TheHorsemansBlade, ItemID.TerraBlade];
+
         public static bool BroadswordRework(Item item, Player? player = null)
         {
             if (!ModeHandler.EternityMode)
@@ -164,7 +191,7 @@ namespace FargowiltasSouls.Core.Reworks
         {
             base.UseAnimation(item, player);
 
-            if (BroadswordRework(item, player))
+            if (BroadswordRework(item, player) && !NoSlashParticleSwords.Contains(item.type))
             {
                 BroadswordSlashParticle slashParticle = broadswordSlashPool.RequestParticle();
                 slashParticle.SetTypeInfo(player, SlashColor, SlashGlow);
@@ -231,8 +258,7 @@ namespace FargowiltasSouls.Core.Reworks
                 {
                     mplayer.shouldShoot = false;
                     VanillaShoot = true;
-                    MethodInfo PlayerItemCheck_Shoot = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
-                    PlayerItemCheck_Shoot.Invoke(player, [player.whoAmI, item, player.GetWeaponDamage(item)]);
+                    FargoPlayer.AutoSummonShootMethod?.Invoke(player, [player.whoAmI, item, player.GetWeaponDamage(item)]);
                     VanillaShoot = false;
                 }
 
@@ -369,7 +395,11 @@ namespace FargowiltasSouls.Core.Reworks
                             break;
                         }
 
-                    default: shoot = true; break;
+                    default:
+                        {
+                            shoot = true;
+                        }
+                        break;
                 }
             }
             else shoot = true;

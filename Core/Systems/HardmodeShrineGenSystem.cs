@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Core.Systems
                 case ShrineID.Jungle:
                     // random biome mimic loot (1/3)
                     // uzi (1/3)
-                    // yelets (1/3)
+                    // yelets (nope. this is post 1-mech. replace with smth) (1/3)
 
                     // jungle fish
                     break;

@@ -124,9 +124,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            NPC.damage = 67;
+            NPC.damage = 40;
             NPC.defense = 10;
-            NPC.lifeMax = 5500;
+            NPC.lifeMax = 6250;
             if (WorldSavingSystem.EternityMode)
             {
                 NPC.lifeMax = (int)Math.Round(NPC.lifeMax * 1.1f);
@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            NPC.damage = (int)(NPC.damage * 0.5f);
+            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
@@ -376,7 +376,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     break;
 
                 default:
-                    Main.NewText("UH OH, STINKY");
+                    Main.NewText("Deviantt: invalid state");
                     NPC.netUpdate = true;
                     State = 0;
                     goto case 0;
@@ -711,7 +711,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (SubTimer > 0 && FargoSoulsUtil.HostCheck) // spawn explosion
                     {
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), (int)(projectileDamage * 1.25f), 0f, Main.myPlayer, NPC.whoAmI);
 
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardStaffHostile>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
@@ -772,7 +772,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)) with { Pitch = 0.5f }, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeDash>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeDash>(), (int)(projectileDamage * 1.5f), 0f, Main.myPlayer, NPC.whoAmI);
                 }
                 Timer++;
                 if (Timer > 60 && !Main.projectile.Any(p => p.TypeAlive<DeviAxeDash>() && p.ai[0] == NPC.whoAmI))
@@ -1029,7 +1029,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center - Vector2.UnitY * 30, Vector2.Zero, ModContent.ProjectileType<HeartilleryHat>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI, ai1: 0);
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRayStaff>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI, ai1: 80);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRayStaff>(), (int)(1.25f * projectileDamage), 0f, Main.myPlayer, NPC.whoAmI, ai1: 80);
                     }
                         
                 }
@@ -1355,7 +1355,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)), NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeSlam>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeSlam>(), (int)(projectileDamage * 1.5f), 0f, Main.myPlayer, NPC.whoAmI);
                 }
                 Timer++;
                 if (Timer > 60 && !Main.projectile.Any(p => p.TypeAlive<DeviAxeSlam>() && p.ai[0] == NPC.whoAmI))

@@ -394,7 +394,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (ImmuneToDamage)
                 return false;
-            return true;
+            return base.CanBeHitByNPC(npc, ref CooldownSlot);
         }
 
         public override bool CanBeHitByProjectile(Projectile proj)
@@ -404,7 +404,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return false;
             if (!modPlayer.ShellHide && Player.HasEffect<PrecisionSealHurtbox>() && !proj.Colliding(proj.Hitbox, GetPrecisionHurtbox()))
                 return false;
-            return true;
+            return base.CanBeHitByProjectile(proj);
         }
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {

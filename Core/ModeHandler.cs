@@ -62,8 +62,10 @@ namespace FargowiltasSouls.Core
             {
                 var button = self._difficultyButtons[i];
 
+                var ratio = (i % 3f) / 3f;
+
                 button.Width.Set(-8f, 1f / 3f);
-                button.Left.Set(0f, (i % 3f) / 3f);
+                button.Left.Set(12f * ratio, ratio);
                 button.HAlign = 0f;
                 button.Top.Set(accumulatedHeight + (i >= 3 ? (34f + 6f) : 0), 0f);
             }
@@ -96,6 +98,17 @@ namespace FargowiltasSouls.Core
                 i => i.MatchLdloc(out _),
                 i => i.MatchConvR4(),
                 i => i.MatchAdd()
+            );
+
+            c.EmitLdcR4(extra_size);
+            c.EmitAdd();
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchLdcI4(280),
+                i => i.MatchLdloc(out _),
+                i => i.MatchAdd(),
+                i => i.MatchConvR4()
             );
 
             c.EmitLdcR4(extra_size);

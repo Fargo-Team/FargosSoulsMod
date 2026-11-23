@@ -3,12 +3,16 @@ using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core.Systems;
 using System.IO;
+using MonoMod.Cil;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.UI.Elements;
+using Terraria.GameContent.UI.States;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Core
 {
@@ -32,6 +36,71 @@ namespace FargowiltasSouls.Core
 
         public static bool MasochistMode { get; set; }
 
+        private const float extra_size = 40;
+
+        public override void Load()
+        {
+            IL_UIWorldCreation.BuildPage += BuildPage_Lengthen;
+            IL_UIWorldCreation.MakeInfoMenu += MakeInfoMenu_DoubleDifficultyRegionSize;
+
+            On_UIWorldCreation.AddWorldDifficultyOptions += AddWorldDifficultyOptions_ReorgButtons;
+        }
+
+        private void AddWorldDifficultyOptions_ReorgButtons(
+            On_UIWorldCreation.orig_AddWorldDifficultyOptions orig,
+            UIWorldCreation self,
+            UIElement container,
+            float accumulatedHeight,
+            UIElement.MouseEvent clickEvent,
+            string tagGroup,
+            float usableWidthPercent
+        )
+        {
+            orig(self, container, accumulatedHeight, clickEvent, tagGroup, usableWidthPercent);
+
+            for (var i = 0; i < self._difficultyButtons.Length; i++)
+            {
+                var button = self._difficultyButtons[i];
+
+                button.Width.Set(-8f, 1f / 3f);
+                button.Left.Set(0f, (i % 3f) / 3f);
+                button.HAlign = 0f;
+                button.Top.Set(accumulatedHeight + (i >= 3 ? (34f + 6f) : 0), 0f);
+            }
+
+
+        }
+
+        private static void MakeInfoMenu_DoubleDifficultyRegionSize(ILContext il)
+        {
+            var c = new ILCursor(il);
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchCall<UIWorldCreation>(nameof(UIWorldCreation.AddWorldDifficultyOptions)),
+                i => i.MatchLdloc(out _),
+                i => i.MatchLdcR4(48f)
+            );
+
+            c.EmitLdcR4(extra_size);
+            c.EmitAdd();
+        }
+
+        private static void BuildPage_Lengthen(ILContext il)
+        {
+            var c = new ILCursor(il);
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchLdcR4(434f),
+                i => i.MatchLdloc(out _),
+                i => i.MatchConvR4(),
+                i => i.MatchAdd()
+            );
+
+            c.EmitLdcR4(extra_size);
+            c.EmitAdd();
+        }
 
         public override void ClearWorld()
         {

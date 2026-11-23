@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 2);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 3);
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -59,8 +59,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-            if (npc.damage < 28)
-                npc.damage = 28;
+            if (npc.damage < 32)
+                npc.damage = 32;
         }
         public NPC NPC;
         public Player Target => Main.player[NPC.target];

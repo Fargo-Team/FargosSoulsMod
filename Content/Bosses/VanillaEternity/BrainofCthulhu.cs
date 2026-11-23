@@ -112,6 +112,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
+            if (npc.damage < 37)
+                npc.damage = 37;
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.35);
             npc.scale += 0.25f;
         }
@@ -956,7 +958,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-
+            if (npc.damage < 32)
+                npc.damage = 32;
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.5);
         }
 

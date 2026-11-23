@@ -124,10 +124,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            NPC.damage = 67;
+            NPC.damage = 40;
             NPC.defense = 10;
-            NPC.lifeMax = 5500;
-            if (ModeHandler.EternityMode)
+            NPC.lifeMax = 6250;
+            if (WorldSavingSystem.EternityMode)
             {
                 NPC.lifeMax = (int)Math.Round(NPC.lifeMax * 1.1f);
 
@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            NPC.damage = (int)(NPC.damage * 0.5f);
+            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
@@ -376,7 +376,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     break;
 
                 default:
-                    Main.NewText("UH OH, STINKY");
+                    Main.NewText("Deviantt: invalid state");
                     NPC.netUpdate = true;
                     State = 0;
                     goto case 0;
@@ -386,7 +386,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 playerInvulTriggered = true;
 
             //drop summon
-            EModeUtils.DropSummon(NPC, ModContent.ItemType<DevisCurse>(), WorldSavingSystem.DownedDevi, ref droppedSummon, ModeHandler.EternityMode);
+            EModeUtils.DropSummon(NPC, ModContent.ItemType<DevisCurse>(), WorldSavingSystem.DownedDevi, ref droppedSummon, WorldSavingSystem.EternityMode);
 
             #region STATES
             void Die()
@@ -434,7 +434,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         Main.dust[d].velocity *= 8f;
                     }
                     Phase = 2; //npc marks p2
-                    if (ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.MasochistModeReal)
                     {
                         int heal = (int)(NPC.lifeMax / 90 * Main.rand.NextFloat(1f, 1.5f));
                         NPC.life += heal;
@@ -569,9 +569,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                         SpawnHammers(100, MathHelper.PiOver4);
                         SpawnHammers(150, 0);
-                        if (ModeHandler.EternityMode)
+                        if (WorldSavingSystem.EternityMode)
                             SpawnHammers(200, MathHelper.PiOver4);
-                        if (ModeHandler.MasochistMode)
+                        if (WorldSavingSystem.MasochistModeReal)
                             SpawnHammers(275, 0);
                     }
                 }
@@ -674,13 +674,13 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             void RuneWizard()
             {
 
-                int attackTime = ModeHandler.EternityMode ? 40 : 50;
+                int attackTime = WorldSavingSystem.EternityMode ? 40 : 50;
                 int attackDuration = 80;
 
 
                 NPC.velocity = Vector2.Zero;
 
-                if (ModeHandler.MasochistMode && SubTimer < 1)
+                if (WorldSavingSystem.MasochistModeReal && SubTimer < 1)
                     SubTimer = 1;
 
                 if (Timer == 0)
@@ -711,7 +711,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (SubTimer > 0 && FargoSoulsUtil.HostCheck) // spawn explosion
                     {
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), (int)(projectileDamage * 1.25f), 0f, Main.myPlayer, NPC.whoAmI);
 
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardStaffHostile>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
@@ -772,7 +772,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)) with { Pitch = 0.5f }, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeDash>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeDash>(), (int)(projectileDamage * 1.5f), 0f, Main.myPlayer, NPC.whoAmI);
                 }
                 Timer++;
                 if (Timer > 60 && !Main.projectile.Any(p => p.TypeAlive<DeviAxeDash>() && p.ai[0] == NPC.whoAmI))
@@ -874,9 +874,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     }
                 }
                 int cycleTime = 70;
-                if (ModeHandler.MasochistMode || Phase > 1)
+                if (WorldSavingSystem.MasochistModeReal || Phase > 1)
                     cycleTime -= 20;
-                if (ModeHandler.MasochistMode)
+                if (WorldSavingSystem.MasochistModeReal)
                     cycleTime -= 20;
 
                 if (SubTimer == 100) // reset
@@ -904,9 +904,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                         int min = 1;
                         int max = 1;
-                        if (ModeHandler.EternityMode)
+                        if (WorldSavingSystem.EternityMode)
                         {
-                            int shortSide = ModeHandler.MasochistMode ? 2 : 1;
+                            int shortSide = WorldSavingSystem.MasochistModeReal ? 2 : 1;
 
                             min = flip ? shortSide : 12;
                             max = flip ? 12 : shortSide;
@@ -988,7 +988,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (Timer > 360)
                     {
-                        if (Phase > 1 && ModeHandler.MasochistMode) //another wave in maso
+                        if (Phase > 1 && WorldSavingSystem.MasochistModeReal) //another wave in maso
                         {
                             SoundEngine.PlaySound(SoundID.DD2_DarkMageSummonSkeleton, NPC.Center); //eoc roar
                             BabyGuardianWall();
@@ -1029,7 +1029,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center - Vector2.UnitY * 30, Vector2.Zero, ModContent.ProjectileType<HeartilleryHat>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI, ai1: 0);
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRayStaff>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI, ai1: 80);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRayStaff>(), (int)(1.25f * projectileDamage), 0f, Main.myPlayer, NPC.whoAmI, ai1: 80);
                     }
                         
                 }
@@ -1054,7 +1054,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     StrongAttackTeleport();
 
-                    if (ModeHandler.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
+                    if (WorldSavingSystem.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                     FirstFrameCheck = 1;
@@ -1069,7 +1069,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 if (++SubTimer > (Phase > 1 ? 75 : 100))
                 {
-                    if (++HeartTimer > (ModeHandler.MasochistMode ? 3 : 5))
+                    if (++HeartTimer > (WorldSavingSystem.MasochistModeReal ? 3 : 5))
                     {
                         HeartTimer = 0;
                         if (FargoSoulsUtil.HostCheck)
@@ -1082,9 +1082,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             float acceleration = -speed.Length() / 90;
 
                             int damage = Phase > 1 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3) : FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
-                            float rotation = ModeHandler.MasochistMode ? MathHelper.ToRadians(Main.rand.NextFloat(-15, 15)) : 0;
+                            float rotation = WorldSavingSystem.MasochistModeReal ? MathHelper.ToRadians(Main.rand.NextFloat(-15, 15)) : 0;
 
-                            if (ModeHandler.EternityMode && DirectionRandom > 0)
+                            if (WorldSavingSystem.EternityMode && DirectionRandom > 0)
                                 rotation += MathHelper.PiOver4 * (Main.rand.NextBool() ? -1 : 1);
 
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<DeviEnergyHeart>(),
@@ -1128,12 +1128,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         }
                     }
 
-                    if (ModeHandler.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
+                    if (WorldSavingSystem.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
                 }
 
                 //rainbow spike rain, pulses on and off
-                if (ModeHandler.MasochistMode && Timer % 120 > 100 && Timer % 3 == 0)
+                if (WorldSavingSystem.MasochistModeReal && Timer % 120 > 100 && Timer % 3 == 0)
                 {
                     const int max = 3;
                     for (int i = -max; i <= max; i++)
@@ -1163,7 +1163,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             bool DeviCanPetrify(Player player)
             {
-                if (ModeHandler.MasochistMode)
+                if (WorldSavingSystem.MasochistModeReal)
                     return CanPetrify(player);
                 Projectile? proj = null;
                 foreach (var p in Main.ActiveProjectiles)
@@ -1211,7 +1211,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     FirstFrameCheck = 1;
                     NPC.velocity = Vector2.Zero;
 
-                    if (ModeHandler.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
+                    if (WorldSavingSystem.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                     if (FargoSoulsUtil.HostCheck)
@@ -1221,16 +1221,16 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 if (PulseCounter < 7)
                 {
-                    if (ModeHandler.EternityMode)
+                    if (WorldSavingSystem.EternityMode)
                     {
                         float increment = 0.4f;
-                        if (PulseCounter < 4 && !ModeHandler.MasochistMode)
+                        if (PulseCounter < 4 && !WorldSavingSystem.MasochistModeReal)
                             increment = 0.2f;
                         Timer += increment;
                         SubTimer += increment;
                     }
 
-                    if (ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.MasochistModeReal)
                     {
                         Timer += 0.6f;
                         SubTimer += 0.6f;
@@ -1355,7 +1355,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)), NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeSlam>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviAxeSlam>(), (int)(projectileDamage * 1.5f), 0f, Main.myPlayer, NPC.whoAmI);
                 }
                 Timer++;
                 if (Timer > 60 && !Main.projectile.Any(p => p.TypeAlive<DeviAxeSlam>() && p.ai[0] == NPC.whoAmI))
@@ -1375,9 +1375,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     Movement(targetPos, 0.02f);
 
                 int delay = 180;
-                if (ModeHandler.MasochistMode)
+                if (WorldSavingSystem.MasochistModeReal)
                     delay -= 40;
-                if (ModeHandler.EternityMode)
+                if (WorldSavingSystem.EternityMode)
                     delay -= 70;
                 if (Phase <= 1)
                     delay -= 50;
@@ -1402,7 +1402,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         State = attackQueue[(int)AttackIndex];
 
                         int threshold = attackQueue.Length; //only do super attacks in emode p2
-                        if (Phase <= 1 || !ModeHandler.EternityMode)
+                        if (Phase <= 1 || !WorldSavingSystem.EternityMode)
                             threshold -= 1;
                         if (++AttackIndex >= threshold)
                         {
@@ -1490,7 +1490,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 else if (Timer == 900)
                 {
-                    if (ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.MasochistModeReal)
                     {
                         TryPetrify(player);
                         CombatText.NewText(displayPoint, Color.HotPink, Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DeviBoss.Bribe.Maso"), true);
@@ -1506,7 +1506,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
 
                 int endTime = 1050;
-                if (ModeHandler.MasochistMode)
+                if (WorldSavingSystem.MasochistModeReal)
                 {
                     if (Timer >= 960 && Timer <= endTime && Timer % 10 == 0 && FargoSoulsUtil.HostCheck)
                     {
@@ -1520,7 +1520,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (++Timer > endTime)
                 {
                     ignoreMoney = true;
-                    if (WorldSavingSystem.DownedDevi && !ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.DownedDevi && !WorldSavingSystem.MasochistModeReal)
                     {
                         NPC.life = 0;
                         NPC.checkDead();
@@ -1604,7 +1604,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             base.OnKill();
 
-            if (!playerInvulTriggered && ModeHandler.EternityMode)
+            if (!playerInvulTriggered && WorldSavingSystem.EternityMode)
             {
                 Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, ModContent.ItemType<BrokenBlade>());
                 if (Main.bloodMoon && SoulConfig.Instance.PatreonTopHat)
@@ -1678,7 +1678,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            bool glowAura = NPC.localAI[3] > 0 && ModeHandler.EternityMode;
+            bool glowAura = NPC.localAI[3] > 0 && WorldSavingSystem.EternityMode;
 
             if (glowAura)
             {
@@ -1721,7 +1721,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Color innerColor = Color.Red;
                 innerColor.A = 0;
                 float radius = FargoTexture.AdditiveTextures.HardEdgeRing.Asset.Width() / 2;
-                int size = ModeHandler.MasochistMode ? 200 : 150;
+                int size = WorldSavingSystem.MasochistModeReal ? 200 : 150;
                 float scale = size / radius;
 
                 spriteBatch.Draw(FargoTexture.AdditiveTextures.HardEdgeRing.Asset.Value, position, null, innerColor * 0.7f, 0f, FargoTexture.AdditiveTextures.HardEdgeRing.Asset.Value.Size() * 0.5f, scale, SpriteEffects.None, 0f);
@@ -1900,7 +1900,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (Phase > 1)
                 return false;
 
-            if (NPC.life < NPC.lifeMax * (ModeHandler.EternityMode && !ModeHandler.MasochistMode ? 0.66 : 0.5) && Main.expertMode)
+            if (NPC.life < NPC.lifeMax * (WorldSavingSystem.EternityMode && !WorldSavingSystem.MasochistModeReal ? 0.66 : 0.5) && Main.expertMode)
             {
                 if (FargoSoulsUtil.HostCheck)
                 {

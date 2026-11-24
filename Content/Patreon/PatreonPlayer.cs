@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool GooboSr;
         public bool CryptGirl38;
         public bool Acid;
-
+        public bool Nahp;
 
 
 
@@ -131,6 +131,7 @@ namespace FargowiltasSouls.Content.Patreon
             GooboSr = false;
             CryptGirl38 = false;
             Acid = false;
+            Nahp = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -345,6 +346,11 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.maxTurrets += 3;
                     Player.aggro -= 400;
                     break;
+                case "Nahp":
+                    Nahp = true;
+                    Player.moveSpeed += 0.1f;
+                    Player.GetCritChance(DamageClass.Generic) += 7;
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -380,6 +386,14 @@ namespace FargowiltasSouls.Content.Patreon
                 needsAfterimage = true;
                 numAfterImages = 6;
                 afterimageColor1 = new Color(190, 13, 255);
+                afterImageInterval = 2;
+            }
+
+            if (Nahp)
+            {
+                needsAfterimage = true;
+                numAfterImages = 6;
+                afterimageColor1 = Color.DarkViolet;
                 afterImageInterval = 2;
             }
 
@@ -510,7 +524,14 @@ namespace FargowiltasSouls.Content.Patreon
 
                     yield return new Item(ModContent.ItemType<TouhouStaff>());
                 }
-
+                if (Player.name.Equals("Nahp", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Tabi);
+                    yield return new Item(ItemID.WhiteLunaticHood);
+                    yield return new Item(ItemID.WhiteLunaticRobe);
+                    yield return new Item(ItemID.PrinceCape);
+                    yield return new Item(ItemID.PurpleandBlackDye, 3);
+                }
 
             }
 
@@ -657,6 +678,10 @@ namespace FargowiltasSouls.Content.Patreon
                 {
                     target.AddBuff(BuffID.CursedInferno, 300);
                 }
+            }
+            if (Nahp && hit.DamageType == DamageClass.Ranged && Main.rand.Next(7) == 0)
+            {
+                target.AddBuff(BuffID.ShadowFlame, 300);
             }
         }
 

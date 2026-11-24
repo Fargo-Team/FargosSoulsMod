@@ -42,8 +42,8 @@ TitleLinks: {
 }
 
 Controls: {
-	// LeftClick: Left Click
-	// RightClick: Right Click
+	LeftClick: ЛКМ
+	RightClick: ПКМ
 }
 
 ExpandedStandard:
@@ -55,7 +55,7 @@ ExpandedEternity:
 	'''
 	[c/00FFFF:Новый режим, сложнее режима эксперта, для ветеранов Террарии. Предполагаемый опыт модов Fargo.]
 	Мир должен быть в режиме эксперта
-	Включает режим Мазохиста, если мир в режиме Мастера или выше
+	Включает режим Мазохиста, если мир в режиме мастера или выше
 	'''
 ExpandedMasochist:
 	'''
@@ -144,13 +144,13 @@ Categories: {
 }
 
 ActiveSkillsUI: {
-	// ActiveSkills: Active Skills
-	// AvailableSkills: Available Skills
-	// DisabledUnequipped: Disabled: Not equipped
-	// DragSkill: Drag Skill
-	// UnbindSkill: Unbind Skill
-	// Unbound: Unbound
-	// SkillUnbound: Skill is not bound!
-	// SkillBound: Skill is bound to {0}!
-	// SkillUnequipped: Skill is not equipped!
+	ActiveSkills: Активные умения
+	AvailableSkills: Доступные умения
+	DisabledUnequipped: Выключено: Не экипировано
+	DragSkill: Перетащите умение
+	UnbindSkill: Убрать умение
+	Unbound: Не назнач.
+	SkillUnbound: Умение не привязано!
+	SkillBound: Умение привязано к {0}!
+	SkillUnequipped: Умение не экипировано!
 }

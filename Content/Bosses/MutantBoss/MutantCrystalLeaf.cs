@@ -37,16 +37,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            if (++Projectile.localAI[0] == 0)
-            {
-                for (int index1 = 0; index1 < 30; ++index1)
-                {
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.ChlorophyteWeapon, 0f, 0f, 0, new Color(), 2f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].velocity *= 5f;
-                }
-            }
-
             Lighting.AddLight(Projectile.Center, 0.1f, 0.4f, 0.2f);
             Projectile.scale = (Main.mouseTextColor / 200f - 0.35f) * 0.2f + 0.95f;
             Projectile.scale *= 2.5f;

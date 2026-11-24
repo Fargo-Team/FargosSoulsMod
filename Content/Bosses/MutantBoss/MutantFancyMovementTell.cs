@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantFancyMovementTell : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Assets/Textures/Content/Projectiles/GlowRing";
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRing.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 60;

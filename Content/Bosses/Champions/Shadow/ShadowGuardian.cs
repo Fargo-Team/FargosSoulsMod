@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
         {
             if (deathchamp)
             {
-                target.AddBuff(BuffID.Blackout, 300);
+                target.AddBuff(BuffID.Obstructed, 60);
             }
             else
             {

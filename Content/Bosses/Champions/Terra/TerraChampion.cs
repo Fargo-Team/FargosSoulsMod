@@ -70,12 +70,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(4, 50);
 
-            NPC.boss = true;
-
-
             NPC.behindTiles = true;
             NPC.trapImmune = true;
-
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

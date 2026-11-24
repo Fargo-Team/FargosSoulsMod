@@ -1,6 +1,8 @@
+using Daybreak.Common.Rendering;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
@@ -18,6 +20,7 @@ using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ID;
@@ -320,6 +323,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (LaserSide > 1)
                                     LaserSide = 0;
                                 ai_ShotTimer = 0f;
+                                extraneousLightValue += 1;
                                 Vector2 shootPos = new Vector2(npc.position.X + (float)npc.width * 0.5f, npc.position.Y + (float)npc.height * 0.5f);
                                 float targetX = player.Center.X - shootPos.X;
                                 float targetY = player.Center.Y - shootPos.Y;
@@ -460,6 +464,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.localAI[1] >= (npc.ai[1] == 0 ? 170 : 50)) //hijacking vanilla laser code
                 {
                     npc.localAI[1] = 0;
+                    extraneousLightValue += 1f;
                     Vector2 vel = npc.SafeDirectionTo(Main.player[npc.target].Center);
                     Vector2 shotVel = vel;
                     shotVel *= 20;
@@ -761,25 +766,34 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
         }
 
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            Vector2 AuraPosition = npc.Center;
-            //if (ShouldDrawAura)
-            //    DrawAura(npc, spriteBatch, AuraPosition);
 
-            Vector2 offset = new Vector2(npc.width - 24, 0).RotatedBy(npc.rotation + 1.57079637);
+        public float extraneousLightValue;
+        public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
+        {
+            
+            Vector2 offset = new Vector2(npc.width - 18, 0).RotatedBy(npc.rotation + 1.57079637);
             Vector2 position = npc.Center + offset;
             Texture2D flare = MiscTexturesRegistry.BloomFlare.Value;
-            float flarescale = Main.rand.NextFloat(0.1f, 0.15f);
+            float flarescale = Main.rand.NextFloat(0.08f, 0.1f);
 
-
-            if (npc.GetGlobalNPC<Retinazer>().DeathrayState == 2)
+            npc.TryGetGlobalNPC<Retinazer>(out Retinazer reti);
+            if (reti.DeathrayState == 2)
             {
+                extraneousLightValue = MathHelper.Clamp(extraneousLightValue, 0, 1);
+                if (!Main.gamePaused)
+                    extraneousLightValue += 0.08f;
+
                 Main.spriteBatch.Draw(flare, position - Main.screenPosition, null, Color.Red with { A = 0 }, Main.GlobalTimeWrappedHourly * -2f, flare.Size() * 0.5f, flarescale, 0, 0f);
                 Main.spriteBatch.Draw(flare, position - Main.screenPosition, null, Color.Red with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, flare.Size() * 0.5f, flarescale, 0, 0f);
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
 
+            }
+            else
+            {
+                extraneousLightValue = MathHelper.Clamp(extraneousLightValue, 0, 1);
+                if (!Main.gamePaused)
+                    extraneousLightValue -= 0.08f;
             }
 
             ref float ai_State = ref npc.ai[1];
@@ -802,7 +816,28 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             }
 
-            return true;
+            if (!FargoSoulsUtil.EModeRespritesActive)
+                return true;
+
+            Asset<Texture2D> retinazer = TextureAssets.Npc[NPCID.Retinazer];
+            Asset<Texture2D> glowMask = FargoTexture.EModeResprites.NPC_125_glow.Asset;
+            Vector2 retiPosition = npc.Center - screenPos - new Vector2(0, npc.gfxOffY);
+
+            DrawData retiDrawData = new(retinazer.Value, retiPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, SpriteEffects.None, 0);
+            retiDrawData.Draw(sb);
+
+            DrawData glowMaskData = retiDrawData with { texture = glowMask.Value, color = npc.GetNPCColorTintedByBuffs(Color.White) };
+            glowMaskData.Draw(sb);
+
+            Asset<Texture2D> deathRayLight = FargoTexture.EModeResprites.NPC_125_alphaGlow.Asset;
+
+            Color colorToUse = (reti.DeathrayState == 2 || reti.DeathrayState == 3) ? Color.Red : Phase2? Color.Yellow : Color.Purple;
+            Color rayGlowColor = npc.GetNPCColorTintedByBuffs(colorToUse * extraneousLightValue) with { A = 0 };
+
+            DrawData laserGlow = retiDrawData with { texture = deathRayLight.Value, color = rayGlowColor };
+            laserGlow.Draw(sb);
+
+            return false;
         }
 
         private static WrapperShaderData<ShaderEffect.Auras.TwinsAuraShader.Parameters> TwinsAuraShader;
@@ -1070,6 +1105,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (ai_ShotTimer >= delay)
                             {
                                 ai_ShotTimer = 0f;
+                                extraneousLightValue += 1;
                                 Vector2 shootPos = new Vector2(npc.position.X + (float)npc.width * 0.5f, npc.position.Y + (float)npc.height * 0.5f);
                                 float targetX = player.Center.X - shootPos.X;
                                 float targetY = player.Center.Y - shootPos.Y;
@@ -1228,7 +1264,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 else if (npc.ai[0] > 2) //dashing
                 {
                     if (FlameWheelSpreadTimer > 0) //cooldown before attacking again
-                    {
+                    {   
                         P3DashPhaseDelay = Math.Min(FlameWheelSpreadTimer, 75);
                         FlameWheelSpreadTimer = 0;
                         if (Main.netMode == NetmodeID.Server)
@@ -1259,21 +1295,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     else
                     {
-                        if (npc.HasValidTarget && ++ProjectileTimer > 2) //cursed flamethrower when dashing
+                        extraneousLightValue += 1;
+                        if (npc.HasValidTarget && npc.ai[2] == 0) //cursed flamethrower when dashing
                         {
-                            float dashTime = 50f;
-                            float extension = MathF.Sin(MathF.PI * npc.ai[2] / dashTime);
-                            if (extension < 0)
-                                extension = 0;
-                            ProjectileTimer = 0;
                             if (FargoSoulsUtil.HostCheck)
-                            {
-                                Vector2 position = npc.Center + Vector2.UnitY.RotatedBy(npc.rotation) * npc.width / 2;
-                                float speed = extension * 12.5f;
-                                float rotationVariance = 9f * extension * 0.75f;
-                                Vector2 velocity = speed * npc.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-rotationVariance, rotationVariance)));
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), position, velocity, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                            }
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);                   
                         }
                     }
                 }
@@ -1468,6 +1494,35 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadGoreRange(recolor, 143, 146);
 
             LoadSpecial(recolor, ref TextureAssets.Chain12, ref FargowiltasSouls.TextureBuffer.Chain12, "Chain12");
+        }
+
+        public float extraneousLightValue;
+        public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
+        {
+            if (!FargoSoulsUtil.EModeRespritesActive)
+                return true;
+
+            Asset<Texture2D> spazmatism = TextureAssets.Npc[NPCID.Spazmatism];
+            Asset<Texture2D> glowMask = FargoTexture.EModeResprites.NPC_126_glow.Asset;
+            Vector2 spazPosition = npc.Center - screenPos - new Vector2(0, npc.gfxOffY);
+
+            extraneousLightValue = MathHelper.Clamp(extraneousLightValue, 0, 1);
+            if (!Main.gamePaused)
+                extraneousLightValue -= 0.08f;
+
+            DrawData spazDrawData = new(spazmatism.Value, spazPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, SpriteEffects.None, 0);
+            spazDrawData.Draw(sb);
+
+            DrawData glowMaskData = spazDrawData with { texture = glowMask.Value, color = npc.GetNPCColorTintedByBuffs(Color.White) };
+            glowMaskData.Draw(sb);
+
+            Asset<Texture2D> alphaMask = FargoTexture.EModeResprites.NPC_126_alphaGlow.Asset;
+
+            Color alphaColor = npc.GetNPCColorTintedByBuffs(Color.Green * extraneousLightValue) with { A = 0 };
+
+            DrawData alphaMaskData = spazDrawData with { texture = alphaMask.Value, color = alphaColor };
+            alphaMaskData.Draw(sb);
+            return false;
         }
 
         public static bool CircularHitbox(NPC npc, Vector2 boxPos, Vector2 boxDim)

@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             spriteBatch.GraphicsDevice.RasterizerState = rasterizerState;
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, anisotropicClamp, DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
 
-            hoveredSnippet = FargoSoulsUtil.DrawTaggedText(spriteBatch, FontAssets.MouseText.Value, textSnippets, textPos, Color.White, maxWidth);
+            hoveredSnippet = FargoSoulsUtil.DrawTaggedText(spriteBatch, FontAssets.MouseText.Value, textSnippets, textPos, Color.White, Vector2.One, maxWidth);
 
             rasterizerState = spriteBatch.GraphicsDevice.RasterizerState;
 

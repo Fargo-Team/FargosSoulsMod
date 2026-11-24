@@ -165,6 +165,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             base.SetDefaults(npc);
 
             npc.lifeMax *= 2;
+            if (npc.damage < 20)
+                npc.damage = 20;
         }
 
         public override void AI(NPC npc)

@@ -14,13 +14,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class LesserFairy : ModNPC
     {
-        public override string Texture => "Terraria/Images/NPC_75";
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.HomingPixie.KEY;
 
         public int counter;
 
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.Pixie];
+            Main.npcFrameCount[NPC.type] = 4;
+            NPCID.Sets.TrailingMode[Type] = 2;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
@@ -111,7 +112,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void FindFrame(int frameHeight)
         {
-            if (++NPC.frameCounter >= 4)
+            if (NPC.frameCounter >= 4)
             {
                 NPC.frame.Y += frameHeight;
                 NPC.frameCounter = 0;
@@ -139,24 +140,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture = Terraria.GameContent.TextureAssets.Npc[Type].Value;
-
             Color color26 = drawColor;
             color26 = NPC.GetAlpha(color26);
-
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
-
-                DrawData data = new(texture, NPC.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, NPC.gfxOffY), NPC.frame, color26, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, effects, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.DeepPink).UseSecondaryColor(Color.Pink);
-                GameShaders.Misc["LCWingShader"].Apply(data);
-                data.Draw(Main.spriteBatch);
-            }
-            Main.spriteBatch.ResetToDefault();
-
             Main.EntitySpriteDraw(texture, NPC.Center - Main.screenPosition + new Vector2(0f, NPC.gfxOffY), NPC.frame, color26, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, effects, 0);
             return false;
         }

@@ -34,6 +34,7 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -119,7 +120,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
-        public int ApprenticeItemUse;
+
+        public List<int>? ApprenticeForceList = new List<int>();
 
         public bool FossilQuickswap;
         public bool SpectreQuickswap;
@@ -224,7 +226,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void LoadData(TagCompound tag)
         {
-            FargoUIManager.Close<ActiveSkillMenu>();
+            FargoUIManager.Close<ActiveSkillUI>();
 
             var playerData = tag.GetList<string>($"{Mod.Name}.{Player.name}.Data");
             MutantsPactSlot = playerData.Contains("MutantsPactSlot");
@@ -385,6 +387,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalEnchantActive = false;
             ChlorophyteEnchantActive = false;
 
+
+
+            ApprenticeForceList = new List<int>();
+            ApprenticeBuffActive = false;
             MonkEnchantActive = false;
             ShinobiEnchantActive = false;
             PlatinumEffect = null;
@@ -406,7 +412,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             RangedSoul = false;
             SummonSoul = false;
             ColossusSoul = false;
-            SupersonicSoul = false;
             WorldShaperSoul = false;
             FlightMasterySoul = false;
             BuilderMode = false;
@@ -510,7 +515,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             Oiled = false;
             Slimed = false;
             noDodge = false;
-            NoMomentum = false;
             Bloodthirsty = false;
             DisruptedFocus = false;
             BaronsBurden = false;
@@ -559,6 +563,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             //IronEnchantShield = false;
             WizardedItem = null;
             WizardBuffItem = null;
+
+
 
             EquippedEnchants.Clear();
 
@@ -1442,41 +1448,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 FargoSoulsUtil.NewSummonProjectile(Player.GetSource_Accessory(item), Player.Center, -Vector2.UnitY, proj, damage, knockback, Main.myPlayer);
             }
-        }
-
-        private void KillPets()
-        {
-            int petId = Player.miscEquips[0].buffType;
-            int lightPetId = Player.miscEquips[1].buffType;
-
-            Player.buffImmune[petId] = true;
-            Player.buffImmune[lightPetId] = true;
-
-            Player.ClearBuff(petId);
-            Player.ClearBuff(lightPetId);
-
-            //memorizes Player selections
-            if (!WasAsocial)
-            {
-                HidePetToggle0 = Player.hideMisc[0];
-                HidePetToggle1 = Player.hideMisc[1];
-
-                WasAsocial = true;
-            }
-
-            //disables pet and light pet too!
-            if (!Player.hideMisc[0])
-            {
-                Player.TogglePet();
-            }
-
-            if (!Player.hideMisc[1])
-            {
-                Player.ToggleLight();
-            }
-
-            Player.hideMisc[0] = true;
-            Player.hideMisc[1] = true;
         }
 
         public static void Squeak(Vector2 center, float volume = 1f)

@@ -80,7 +80,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(1);
-            NPC.boss = true;
 
             NPC.trapImmune = true;
 
@@ -217,7 +216,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         if (++NPC.ai[2] > 75 && NPC.ai[1] > 100)
                         {
                             NPC.ai[2] = 0;
-                            SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
+                            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot, NPC.Center);
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 int max = 1;
@@ -302,12 +301,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.OnFire, 300);
             if (WorldSavingSystem.EternityMode)
-            {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-                //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
-            }
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override void HitEffect(NPC.HitInfo hit)

@@ -1,5 +1,6 @@
  
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -47,8 +48,8 @@ namespace FargowiltasSouls.Content.Buffs
                     player.controlLeft = true;
             }
 
-            if (player.buffTime[buffIndex] > 2)
-                player.FargoSouls().NoMomentum = true;
+            if (player.buffTime[buffIndex] > 2 && player.TryGetModPlayer(out SupersonicPlayer sPlayer))
+                sPlayer.NoMomentum = true;
 
             if (player.buffTime[buffIndex] == 2 && player.FargoSouls().BerserkedFromAgitation)
             {

@@ -21,6 +21,7 @@ VagrantSoul: {
 WorldGen: {
 	// Pyramid: Burying a sarcophagus
 	// SquirrelWorkshop: Constructing a hideout
+	// SnatcherDen: Digging Dens
 }
 
 Revived: 你复活了！

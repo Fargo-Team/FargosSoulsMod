@@ -35,16 +35,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Projectile.timeLeft = 600;
             Projectile.coldDamage = true;
         }
-
+        bool accel = false;
         public override void OnSpawn(IEntitySource source)
         {
             if (source is EntitySource_Parent parent && parent.Entity is NPC nPC && nPC.type == ModContent.NPCType<DeviBoss>())
+            {
                 CooldownSlot = ImmunityCooldownID.Bosses;
+                accel = true;
+            }
+                
 
             Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
         }
+        public ref float HomingTime => ref Projectile.ai[2];
         public override void AI()
         {
+            HomingTime = HomingTime == 0 ? 60 : HomingTime;
             if (Projectile.localAI[0] == 0f)
             {
                 Projectile.localAI[0] = 1f;
@@ -56,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             //Main.dust[index2].velocity.X *= 0.3f;
             //Main.dust[index2].velocity.Y *= 0.3f;
 
-            if (--Projectile.ai[1] > -60f && Projectile.ai[1] < 0f) //homing for 1sec, with delay
+            if (--Projectile.ai[1] > -HomingTime && Projectile.ai[1] < 0f) //homing for 1sec, with delay
             {
                 Player player = FargoSoulsUtil.PlayerExists(Projectile.ai[0]);
                 if (player != null && player.active && !player.dead)
@@ -73,8 +79,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
                     Projectile.netUpdate = true;
                 }
 
+                if (Projectile.velocity == Vector2.Zero)
+                    Projectile.velocity = Vector2.UnitX * 0.1f;
                 if (Projectile.velocity.Length() < 8f)
                     Projectile.velocity *= 1.03f;
+            }
+            else
+            {
+                if (accel)
+                {
+                    if (Projectile.velocity == Vector2.Zero)
+                        Projectile.velocity = Vector2.UnitX * 0.1f;
+                    if (Projectile.velocity.Length() < 10f)
+                        Projectile.velocity *= 1.03f;
+                }
             }
 
             Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;

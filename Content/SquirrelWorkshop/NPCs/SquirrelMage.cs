@@ -171,30 +171,28 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             for (int i = 0; i < 100; i++)
                             {
                                 var pos = NPC.HasPlayerTarget ? Main.player[NPC.target].Center : NPC.Center;
-                                var origin = pos;
-                                pos += Main.rand.NextVector2Unit() * Main.rand.Next(200, 800);
-                                pos.X += Math.Sign(pos.X - origin.X) * 80;
+                                Vector2 chosenTile = Vector2.Zero;
+                                bool e = NPC.AI_AttemptToFindTeleportSpot(ref chosenTile, (int)(pos.X / 16), (int)(pos.Y / 16));
+                                Vector2 origin = pos;
+                                pos = chosenTile * 16;
                                 bool done = false;
-                                if (Collision.CanHitLine(pos, 0, 0, origin, 0, 0))
+                                for (int j = 0; j < 100; j++)
                                 {
-                                    for (int j = 0; j < 100; j++)
+                                    NPC.Bottom = FargoSoulsUtil.FindGround(pos, true) - Vector2.UnitY * 8;
+                                    NPC.position.X += Main.rand.NextFloat(-16f, 16f);
+
+                                    if (i < 50 && !SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[NPC.Top.ToTileCoordinates()].WallType))
+                                        continue;
+
+                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(origin).NonZeroSign();
+                                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
                                     {
-                                        NPC.Bottom = FargoSoulsUtil.FindGround(pos, true) - Vector2.UnitY * 8;
-                                        NPC.position.X += Main.rand.NextFloat(-16f, 16f);
-
-                                        if (i < 50 && !SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[NPC.Top.ToTileCoordinates()].WallType))
-                                            continue;
-
-                                        NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(origin).NonZeroSign();
-                                        if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
-                                        {
-                                            done = true;
-                                            break;
-                                        }
-                                    }
-                                    if (done)
+                                        done = true;
                                         break;
+                                    }
                                 }
+                                if (done)
+                                    break;
                             }
                             SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
                             NPC.netUpdate = true;

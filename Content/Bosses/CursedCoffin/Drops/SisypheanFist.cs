@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Item.useAnimation = 85;
             Item.channel = true;
             Item.noMelee = true;
-            Item.useStyle = ItemUseStyleID.Shoot;
+            Item.useStyle = ItemUseStyleID.HiddenAnimation;
             Item.shoot = ModContent.ProjectileType<SandstoneBoulder>();
             Item.DamageType = DamageClass.Melee;
             Item.rare = ItemRarityID.Green;
@@ -46,8 +46,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
         public override bool CanUseItem(Player player)
         {
             // Stupid grounded checks
-            bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0;
-            bool notPlatforms = !TileID.Sets.Platforms[Framing.GetTileSafely(player.Bottom).TileType] || !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomLeft).TileType] || !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomRight).TileType];
+            bool notWaterWalking = !((player.waterWalk || player.waterWalk2) && Collision.WetCollision(player.position + new Vector2(0, 12), player.width, player.height) && !Collision.WetCollision(player.position, player.width, player.height));
+            bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0 && notWaterWalking;
+            bool notPlatforms = !TileID.Sets.Platforms[Framing.GetTileSafely(player.Bottom).TileType] && !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomLeft).TileType] && !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomRight).TileType];
 
             return grounded && notPlatforms && base.CanUseItem(player);
         }
@@ -100,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                     Projectile.tileCollide = true;
                     Projectile.friendly = true;
                     Timer = 0;
-                    player.FargoSouls().NoUsingItems = player.itemAnimationMax;
+                    player.SetDummyItemTime(player.itemAnimationMax);
                     SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.8f }, Projectile.Center);
                     return;
                 }

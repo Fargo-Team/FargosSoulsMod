@@ -1,73 +1,19 @@
 ﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.1.2">
-  <Import Project="..\tModLoader.targets" />
-  <PropertyGroup>
-    <AssemblyName>FargowiltasSouls</AssemblyName>
-	  <LangVersion>preview</LangVersion>
-	  <Nullable>enable</Nullable>
-	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-  </PropertyGroup>
+
 	<PropertyGroup>
+		<AssemblyName>FargowiltasSouls</AssemblyName>
+		<LangVersion>preview</LangVersion>
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
 		<TmlBuildBootstrapFeatures>tomat.enablemod;lolxd87.splashskip;tomat.assethotreloading</TmlBuildBootstrapFeatures>
 	</PropertyGroup>
-  <ItemGroup>
-    <AdditionalFiles Remove="compile_temp\**" />
-    <AdditionalFiles Remove="Content\Items\Items\**" />
-    <AdditionalFiles Remove="Content\Projectiles\Eternity\Accessories\**" />
-    <AdditionalFiles Remove="Content\Projectiles\Masomode\**" />
-    <AdditionalFiles Remove="Content\WorldGen\**" />
-    <Compile Remove="compile_temp\**" />
-    <Compile Remove="Content\Items\Items\**" />
-    <Compile Remove="Content\Projectiles\Eternity\Accessories\**" />
-    <Compile Remove="Content\Projectiles\Masomode\**" />
-    <Compile Remove="Content\WorldGen\**" />
-    <Compile Remove="Folders to Port\**" />
-    <EmbeddedResource Remove="compile_temp\**" />
-    <EmbeddedResource Remove="Content\Items\Items\**" />
-    <EmbeddedResource Remove="Content\Projectiles\Eternity\Accessories\**" />
-    <EmbeddedResource Remove="Content\Projectiles\Masomode\**" />
-    <EmbeddedResource Remove="Content\WorldGen\**" />
-    <EmbeddedResource Remove="Folders to Port\**" />
-    <None Remove="compile_temp\**" />
-    <None Remove="Content\Items\Items\**" />
-    <None Remove="Content\Projectiles\Eternity\Accessories\**" />
-    <None Remove="Content\Projectiles\Masomode\**" />
-    <None Remove="Content\WorldGen\**" />
-    <None Remove="Folders to Port\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="Daybreak">
-      <HintPath>lib\refs\Daybreak.dll</HintPath>
-    </Reference>
-    <Reference Include="Luminance">
-      <HintPath>Luminance.dll</HintPath>
-    </Reference>
-    <Reference Include="Fargowiltas">
-      <HintPath>Fargowiltas.dll</HintPath>
-    </Reference>
-    <Reference Include="StructureHelper">
-      <HintPath>StructureHelper.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Content\Items\Placables\SquirrelWorkshop\" />
-    <Folder Include="Properties\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <LocalizationCompile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <AdditionalFiles Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <ShaderCompile Remove="Common\Graphics\Particles\BaseParticleTypes\**" />
-  </ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Daybreak" HintPath="lib\refs\Daybreak.dll"/>
+		<Reference Include="Luminance" HintPath="Luminance.dll"/>
+		<Reference Include="Fargowiltas" HintPath="Fargowiltas.dll"/>
+		<Reference Include="StructureHelper" HintPath="StructureHelper.dll"/>
+	</ItemGroup>
+
 </Project>

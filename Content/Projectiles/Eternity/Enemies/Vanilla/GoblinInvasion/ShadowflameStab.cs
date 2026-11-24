@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Color color = Color.Lerp(Color.MediumPurple, Color.MediumPurple * 0, x * x * x * x);
             float angle = MathHelper.ToRadians(MathHelper.Lerp(20, 0, x * x * x * x));
 
-            Asset<Texture2D> extra98 = TextureAssets.Extra[98];
+            Asset<Texture2D> extra98 = TextureAssets.Extra[ExtrasID.SharpTears];
             Vector2 origin = new Vector2(extra98.Width() / 2, 14);
             float rot1 = Projectile.rotation + angle / 2 + MathHelper.PiOver2;
             float rot2 = Projectile.rotation - angle / 2 + MathHelper.PiOver2;

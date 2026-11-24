@@ -70,7 +70,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(4);
-            NPC.boss = true;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

@@ -1,6 +1,4 @@
-﻿ 
-using FargowiltasSouls.Content.Buffs.Eternity;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -12,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviLostSoul : ModProjectile
     {
-
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviLostSoul.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 1;

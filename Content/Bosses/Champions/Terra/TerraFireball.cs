@@ -70,11 +70,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 600);
             if (WorldSavingSystem.EternityMode)
-            {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-            }
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override Color? GetAlpha(Color lightColor)

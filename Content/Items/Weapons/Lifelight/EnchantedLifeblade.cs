@@ -385,7 +385,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         blendState: BlendState.AlphaBlend, effect: eff.Shader);
                 }
 
-                Main.spriteBatch.Restart(sb with { SamplerState = Main.DefaultSamplerState });
+                Main.spriteBatch.Restart(sb with { SamplerState = Main.DefaultSamplerState, TransformMatrix = FargoSoulsUtil.VanillaTransformationMatrix });
 
                 Main.EntitySpriteDraw(Target.Target, Vector2.Zero + off, Target.Target.Bounds, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0);
 

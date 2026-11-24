@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -12,8 +11,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 {
     public class EarthFireball : DemonFireball
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.DD2BetsyFireball);
-
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.PalladOrb.KEY;
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            Main.projFrames[Type] = 4;
+        }
 
         public override void SetDefaults()
         {
@@ -23,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             Projectile.timeLeft = 1200;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-
+            Projectile.scale = 2;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
         ref float DoHoming => ref Projectile.ai[0];
@@ -32,10 +35,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void AI()
         {
-            // Projectile.tileCollide = TileCollide == 1;
+            Projectile.Animate(4);
 
             if (Timer++ == 0)
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { MaxInstances = 3}, Projectile.Center);
 
             if (DoHoming == 1f)
             {
@@ -56,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 }
             }
 
-            Projectile.rotation += 0.4f;
+            Projectile.rotation += 0.1f * Projectile.velocity.X.NonZeroSign();
         }
 
         public override void OnKill(int timeLeft)
@@ -66,14 +69,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            //Projectile.timeLeft = 0;
-
-            target.AddBuff(BuffID.OnFire, 120);
             if (WorldSavingSystem.EternityMode)
-            {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-                //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
-            }
+            else target.AddBuff(BuffID.OnFire, 120);
         }
     }
 }

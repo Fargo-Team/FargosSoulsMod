@@ -1,14 +1,16 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Forces;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -62,16 +64,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             NPC.damage = 130;
             NPC.defense = 60;
             NPC.lifeMax = 210000;
-            NPC.HitSound = SoundID.NPCHit5;
-            NPC.DeathSound = SoundID.NPCDeath7;
+            NPC.HitSound = SoundID.NPCHit52;
+            NPC.DeathSound = SoundID.NPCDeath55;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
             NPC.knockBackResist = 0f;
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(6);
-            NPC.boss = true;
-
 
             NPC.dontTakeDamage = false;
         }
@@ -83,8 +83,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void AI()
         {
-
             EModeGlobalNPC.championBoss = NPC.whoAmI;
+            Main.dayTime = false;
+            Main.time = 16200; //midnight
 
             Player player = Main.player[NPC.target];
             Vector2 targetPos;
@@ -117,7 +118,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                         if (NPC.Distance(targetPos) > 50)
                             Movement(targetPos, 0.2f, 24f);
                     }
-                    int idleTime = WorldSavingSystem.MasochistModeReal ? 20 : 60;
+                    int idleTime = WorldSavingSystem.MasochistModeReal ? 20 : 45;
 
 
                     if (++NPC.ai[1] > idleTime)
@@ -131,8 +132,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     }
                     break;
 
-                case 1: //dungeon guardians
-                    targetPos = player.Center + NPC.DirectionFrom(player.Center) * 400f;
+                case 1: //dungeon guardians (lost medias)
+                    /*targetPos = player.Center + NPC.DirectionFrom(player.Center) * 400f;
                     if (NPC.Distance(targetPos) > 50)
                         Movement(targetPos, 0.2f, 24f);
 
@@ -203,7 +204,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     {
                         SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                     }
-                    else if (NPC.ai[1] > endTime)
+                    else if (NPC.ai[1] > endTime)*/
                     {
                         NPC.TargetClosest();
                         NPC.ai[0]++;
@@ -217,50 +218,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 case 2:
                     goto case 0;
 
-                case 3: //curving flamebursts
-                    targetPos = player.Center + NPC.DirectionFrom(player.Center) * 600f;
-                    if (NPC.Distance(targetPos) > 50)
-                        Movement(targetPos, 0.1f, 24f);
-
-                    if (WorldSavingSystem.MasochistModeReal) //faster
-                        NPC.ai[2] += 0.5f;
-
-                    if (++NPC.ai[2] > 60)
-                    {
-                        NPC.ai[2] = 0;
-
-                        SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            for (int j = 0; j < 3; j++)
-                            {
-                                for (int i = 0; i < 20; i++)
-                                {
-                                    Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI / 6 * (Main.rand.NextDouble() - 0.5) + 2 * Math.PI / 3 * j);
-                                    float ai0 = Main.rand.NextFloat(1.04f, 1.06f);
-                                    float ai1 = Main.rand.NextFloat(0.05f);
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<ShadowFlameburst>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3), 0f, Main.myPlayer, ai0, ai1);
-                                }
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 300)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    break;
-
-                case 4:
-                    goto case 0;
-
-                case 5: //flaming scythe shadow orbs
+                case 3: //ninja star shadow orbs
                     targetPos = player.Center + NPC.DirectionFrom(player.Center) * 400f;
                     if (NPC.Distance(targetPos) > 50)
                         Movement(targetPos, 0.3f, 24f);
@@ -282,7 +240,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                             Vector2 dir = shotVel.SafeNormalize(Vector2.Zero).RotatedBy(a * MathHelper.PiOver2);
                             for (int i = 0; i < 3; i++)
                             {
-                                Dust.NewDust(NPC.Center + dir * NPC.width / 2 - Vector2.One * 15, 30, 30, DustID.Shadowflame, shotVel.X * Main.rand.NextFloat(0.8f, 1f), shotVel.Y * Main.rand.NextFloat(0.8f, 1f), Scale: 2f);
+                                Dust d = Dust.NewDustDirect(NPC.Center + dir * NPC.width / 2 - Vector2.One * 15, 30, 30, DustID.Shadowflame, shotVel.X * Main.rand.NextFloat(0.8f, 1f), shotVel.Y * Main.rand.NextFloat(0.8f, 1f), Scale: 2f);
+                                d.noGravity = true;
                             }
                         }
 
@@ -310,18 +269,61 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     }
                     break;
 
+                case 4: //dark artist shots
+                    targetPos = player.Center + NPC.DirectionFrom(player.Center) * 600f;
+                    if (NPC.Distance(targetPos) > 50)
+                        Movement(targetPos, 0.1f, 24f);
+
+                    if (WorldSavingSystem.MasochistModeReal) //faster
+                        NPC.ai[2] += 0.5f;
+
+                    if (++NPC.ai[2] > 60)
+                    {
+                        NPC.ai[2] = 0;
+
+                        SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot, NPC.Center);
+
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            for (int j = 0; j < 3; j++)
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI / 6 * (Main.rand.NextDouble() - 0.5) + 2 * Math.PI / 3 * j);
+                                    float ai0 = Main.rand.NextFloat(1.04f, 1.06f);
+                                    float ai1 = Main.rand.NextFloat(0.05f);
+                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel * 30, vel, ModContent.ProjectileType<ShadowFlameburst>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3), 0f, Main.myPlayer, ai0, ai1);
+                                }
+                            }
+                        }
+                    }
+
+                    if (++NPC.ai[1] > 300)
+                    {
+                        NPC.TargetClosest();
+                        NPC.ai[0]++;
+                        NPC.ai[1] = 0;
+                        NPC.ai[2] = 0;
+                        NPC.ai[3] = 0;
+                        NPC.netUpdate = true;
+                    }
+                    break;
+
+                case 5:
+                    goto case 0;
+
                 case 6:
                     if (NPC.ai[1] == 1 && FargoSoulsUtil.HostCheck)
                     {
-                        SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.NPCDeath60 with { Pitch = 0.5f}, NPC.Center);
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -5);
                     }
                     goto case 0;
 
-                case 7: //dash for tentacles
+                case 7: //spooky scythe dash
                     if (++NPC.ai[2] == 1)
                     {
-                        SoundEngine.PlaySound(SoundID.NPCHit6, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.NPCHit56, NPC.Center);
                         NPC.velocity = (player.Center - NPC.Center) / 20f;
                         NPC.velocity.ClampLength(0, 50);
                         NPC.netUpdate = true;
@@ -331,30 +333,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                             NPC.velocity /= 2;
                         }
                         else
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -25);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<ShadowSpinScythe>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, -25);
                     }
                     else if (NPC.ai[2] == 31)
                     {
                         NPC.velocity = Vector2.Zero;
                         NPC.netUpdate = true;
-                    }
-                    else if (NPC.ai[2] == 38)
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Vector2 vel = new Vector2(12f, 0f).RotatedByRandom(2 * Math.PI);
-                            for (int i = 0; i < 20; i++)
-                            {
-                                Vector2 speed = vel.RotatedBy(2 * Math.PI / 6 * (i + Main.rand.NextDouble() - 0.5));
-                                float ai1 = Main.rand.Next(10, 80) * (1f / 1000f);
-                                if (Main.rand.NextBool())
-                                    ai1 *= -1f;
-                                float ai0 = Main.rand.Next(10, 80) * (1f / 1000f);
-                                if (Main.rand.NextBool())
-                                    ai0 *= -1f;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ProjectileID.ShadowFlame, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0, ai1);
-                            }
-                        }
                     }
                     else if (NPC.ai[2] > 60)
                     {
@@ -383,27 +367,42 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     if (NPC.Distance(targetPos) > 50)
                         Movement(targetPos, 0.3f, 24f);
 
+                    if (GlobalTimer.Value % 5 == 0)
+                    {
+                        ParticleSpawnSettings p = new() { SpawnPosition = NPC.Center + NPC.velocity, Lifetime = 20, DrawColor = Color.Black, Scale = new(10f), AdjustToLightColor = false, Velocity = NPC.velocity };
+                        SmokeParticleEmitter.SpawnSmoke(p, false, scaleChangeRate: 0.01f, drawLayer: Common.Graphics.Layering.DrawLayer.AfterProjectiles);
+                    }
+
                     if (NPC.ai[2] == 0)
                     {
                         NPC.ai[2] = 1;
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            for (int i = 0; i < 10; i++)
+                            for (int i = 0; i < 20; i++)
                             {
-                                for (int j = 0; j < 2; j++) //do twice as many in p3
-                                {
-
-                                    Vector2 spawnPos = player.Center + Main.rand.NextFloat(500, 700) * Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * 2 * Math.PI);
-                                    Vector2 vel = NPC.velocity.RotatedBy(Main.rand.NextDouble() * Math.PI * 2);
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, vel, ModContent.ProjectileType<ShadowClone>(),
-                                        FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, windup + 30 * i);
-                                }
+                                Vector2 spawnPos = player.Center + Main.rand.NextFloat(500, 700) * Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * 2 * Math.PI);
+                                Vector2 vel = NPC.velocity.RotatedBy(Main.rand.NextDouble() * Math.PI * 2);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, vel, ModContent.ProjectileType<ShadowClone>(),
+                                    FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, windup + 30 * (i % 10));
                             }
                         }
                     }
 
                     if (++NPC.ai[1] > 300 + windup)
                     {
+                        //aura farm teleport before resetting pattern
+                        for (int i = 0; i < 30; i++)
+                        {
+                            if (i == 15)
+                            {
+                                NPC.Center = player.Center - NPC.DirectionFrom(player.Center) * 400f;
+                                SoundEngine.PlaySound(SoundID.Item131, NPC.Center);
+                            }
+                            Vector2 vel = Main.rand.NextVector2Circular(16, 16);
+                            ParticleSpawnSettings p = new() { SpawnPosition = NPC.Center + vel * 3 + NPC.velocity, Lifetime = Main.rand.Next(40, 61), DrawColor = Color.Black, Scale = new(7f), AdjustToLightColor = false, Velocity = vel + NPC.velocity };
+                            SmokeParticleEmitter.SpawnSmoke(p, false, scaleChangeRate: 0.15f, drawLayer: Common.Graphics.Layering.DrawLayer.AfterProjectiles);
+                        }
+
                         NPC.TargetClosest();
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -419,6 +418,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             }
 
         }
+
+        /*public override bool CanHitPlayer(Player target, ref int cooldownSlot)
+        {
+            cooldownSlot = ImmunityCooldownID.Bosses;
+            return base.CanHitPlayer(target, ref cooldownSlot);
+        }*/
 
         public override void FindFrame(int frameHeight)
         {
@@ -465,7 +470,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.Blackout, 300);
+            target.AddBuff(BuffID.Obstructed, 60);
         }
 
         public override void BossLoot(ref int potionType)
@@ -513,8 +518,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
             if (!NPC.IsABestiaryIconDummy)
             {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
+                Main.spriteBatch.PrepareForShaders();
             }
 
             ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.VoidDye);
@@ -524,7 +528,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
             for (int i = 0; i < NPCID.Sets.TrailCacheLength[NPC.type]; i++)
             {
-                Color color27 = Color.White * 0.25f;
+                Color color27 = Color.Lerp(Color.Black, Color.White, 0.5f) * 0.15f;
                 color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
                 Vector2 value4 = NPC.oldPos[i];
                 float num165 = NPC.rotation; //NPC.oldRot[i];
@@ -535,8 +539,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
             if (!NPC.IsABestiaryIconDummy)
             {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                Main.spriteBatch.ResetToDefault();
             }
             return false;
         }

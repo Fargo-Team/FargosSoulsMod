@@ -1,10 +1,13 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
@@ -18,6 +21,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override Color nameColor => new(155, 92, 176);
 
+        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+        {
+            base.SafeModifyTooltips(tooltips);
+            FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
+            if (localSoulsPlayer.ApprenticeForceList != null)
+            {
+                foreach (int force in localSoulsPlayer.ApprenticeForceList)
+                {
+                    ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
+                    if (forceItem is SpiritForce) //different tooltip for changed homing behavior
+                        tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.DarkArtistEffect")}"));
+                    else tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+                }
+            }
+        }
 
         public override void SetDefaults()
         {
@@ -33,7 +51,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             modPlayer.ApprenticeEnchantActive = true;
             modPlayer.DarkArtistEnchantActive = true;
             player.AddEffect<ApprenticeSupport>(Item);
-            player.AddEffect<DarkArtistMinion>(Item);
         }
 
 
@@ -54,31 +71,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .Register();
         }
 
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 400 : 250);
+
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return DarkArtistMinion.BaseDamage(Main.LocalPlayer);
-        }
-    }
-    public class DarkArtistMinion : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
-        public override int ToggleItemType => ModContent.ItemType<DarkArtistEnchant>();
-        public override bool MinionEffect => true;
-        public static int BaseDamage(Player player) => (int)(72 * player.ActualClassDamage(DamageClass.Summon));
-        public override void PostUpdateEquips(Player player)
-        {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<FlameburstMinion>()] == 0 && FargoSoulsPlayer.ApprenticeSupportItem != null)
-            {
-                //spawn tower boi
-                if (player.whoAmI == Main.myPlayer)
-                {
-                    Projectile proj = Projectile.NewProjectileDirect(GetSource_EffectItem(player), player.Center, Vector2.Zero, ModContent.ProjectileType<FlameburstMinion>(), 0, 0f, player.whoAmI);
-                    proj.netUpdate = true; // TODO make this proj sync meme
-                }
-            } 
+            return BaseDamage(Main.LocalPlayer);
         }
     }
 }

@@ -87,6 +87,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     offset += 150;
                     Projectile.ai[0] += 0.01f;
                     Projectile.Center = npc.Center + offset * Projectile.ai[0].ToRotationVector2();
+                    // Clamps within world bounds
+                    if (Projectile.position.X <= Main.leftWorld)
+                        Projectile.position.X = Main.leftWorld + 16;
+                    if (Projectile.position.X + Projectile.width >= Main.rightWorld)
+                        Projectile.position.X = Main.rightWorld - Projectile.width - 16;
+                    if (Projectile.position.Y <= Main.topWorld)
+                        Projectile.position.Y = Main.topWorld + 16;
+                    if (Projectile.position.Y + Projectile.height >= Main.bottomWorld)
+                        Projectile.position.Y = Main.bottomWorld - Projectile.height - 16;
                 }
                 else
                 {

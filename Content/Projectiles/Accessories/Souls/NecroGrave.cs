@@ -1,9 +1,7 @@
-﻿ 
-using FargowiltasSouls.Content.Items;
+﻿using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -91,9 +89,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (Main.LocalPlayer.Alive() && Main.LocalPlayer.Hitbox.Intersects(Projectile.Hitbox) && player.HasEffect<NecroEffect>())
             {
-                if (player.HasEffect<ShadowForceTendrilEffect>())
-                    player.FargoSouls().AncientShadowCounter += 1f;
-
                 if (player.HasEffectEnchant<NecroEffect>())
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0, -12), ModContent.ProjectileType<DungeonGuardianNecro>(), (int)Projectile.ai[0], 1, Projectile.owner);
 
@@ -130,14 +125,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Main.player[Projectile.owner].FargoSouls().ForceEffect<NecroEnchant>() ? FargoTexture.Content.Projectiles.Accessories.Souls.NecroGraveForce.Asset.Value : Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Vector2 drawPosition = Projectile.Center - Main.screenPosition;
-            int num156 = texture.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Color color = Projectile.GetAlpha(lightColor);
-
-            Main.EntitySpriteDraw(texture, drawPosition, rectangle, color, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture);
             return false;
         }
     }

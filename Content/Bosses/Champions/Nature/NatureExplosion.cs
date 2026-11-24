@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -51,44 +52,37 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         {
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-            target.AddBuff(BuffID.OnFire, 300);
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_OgreGroundPound, Projectile.Center);
 
-            for (int i = 0; i < 60; i++)
+            SoundEngine.PlaySound(new SoundStyle("Fargowiltas/Assets/Sounds/CityBusterExplosion") with { Pitch = 1f, Volume = 0.4f }, Projectile.Center);
+
+            Projectile.position.X = Projectile.position.X + Projectile.width / 2f;
+            Projectile.position.Y = Projectile.position.Y + Projectile.height / 2f;
+            Projectile.position.X = Projectile.position.X - Projectile.width / 2f;
+            Projectile.position.Y = Projectile.position.Y - Projectile.height / 2f;
+
+            int max = 4;
+            for (int i = 0; i < max; i++)
             {
-                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2).RotatedByRandom(MathHelper.TwoPi);
-                if (!Collision.SolidCollision(pos, 1, 1))
-                    Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, 0, 0, -1, 1, 1);
+                float rot = i * MathHelper.Pi / max;
+                SparkParticle p = new(Projectile.Center, rot.ToRotationVector2() * 0.01f, Color.OrangeRed, new Vector2(5f, 5f), 30);
+                p.Spawn();
             }
 
-            for (int num615 = 0; num615 < 45; num615++)
-            {
-                int num616 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, Scale: 1.5f);
-                Main.dust[num616].velocity *= 1.4f;
-            }
+            new AlphaBloomParticle(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30).Spawn();
 
-            for (int num617 = 0; num617 < 60; num617++)
+            for (int i = 0; i < 200; i++)
             {
-                int num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SolarFlare, Alpha: 100, Scale: 1.5f);
-                Main.dust[num618].noGravity = true;
-                Main.dust[num618].velocity *= 7f;
-                num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork, Alpha: 100, Scale: 1.5f);
-                Main.dust[num618].velocity *= 3f;
-            }
-
-            const int num226 = 80;
-            for (int num227 = 0; num227 < num226; num227++)
-            {
-                Vector2 vector6 = Vector2.UnitX * 40f;
-                vector6 = vector6.RotatedBy((num227 - (num226 / 2 - 1)) * 6.28318548f / num226, default) + Projectile.Center;
-                Vector2 vector7 = vector6 - Projectile.Center;
-                int num228 = Dust.NewDust(vector6 + vector7, 0, 0, DustID.Torch, 0f, 0f, 0, default, 3f);
-                Main.dust[num228].noGravity = true;
-                Main.dust[num228].velocity = vector7;
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SolarFlare, Scale: 3f);
+                d.noGravity = true;
+                d.velocity = Main.rand.NextVector2CircularEdge(40, 40) * Main.rand.NextFloat(0.6f, 1f);
             }
         }
     }

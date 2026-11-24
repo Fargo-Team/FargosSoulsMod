@@ -47,12 +47,11 @@ ApprenticeEnchant: {
 	DisplayName: Apprentice Enchantment
 	Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Consumables are consumed, mana is spent, and ammo is selected
+		Attacks are accompanied by a magical fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'A long way to perfection'
 		'''
-	WizardEffect: Secondary weapon damage increased to a third
+	WizardEffect: Increased base fireball damage
 }
 
 AshWoodEnchant: {
@@ -181,12 +180,11 @@ DarkArtistEnchant: {
 	DisplayName: Dark Artist Enchantment
 	Tooltip:
 		'''
-		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
-		The previously held weapon will deal 1/5th of the damage
-		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
+		Attacks are accompanied by a weakly homing fireball
+		The fireball gains unique effects depending on the force that each equipped enchantment crafts into
 		'The shadows hold more than they seem'
 		'''
-	WizardEffect: Secondary weapon damage increased to a third
+	WizardEffect: Increased base fireball damage
 }
 
 EbonwoodEnchant: {
@@ -751,7 +749,7 @@ ValhallaKnightEnchant: {
 		Allows the usage of hooks without dismounting
 		'Valhalla calls'
 		'''
-	WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
+	WizardEffect: Increased acceleration boost to 2x
 }
 
 VortexEnchant: {
@@ -836,6 +834,7 @@ CosmoForce: {
 		[i:FargowiltasSouls/MeteorEnchant] Increases movement speed, acceleration, and provides light
 		'Been around since the Big Bang'
 		'''
+	ApprenticeEffect: Fireball temporarily increases damage by 6% on hit
 }
 
 EarthForce: {
@@ -857,6 +856,7 @@ EarthForce: {
 		[i:FargowiltasSouls/CobaltEnchant] Increases jump height and speed, hold down to fall faster
 		'Gaia's blessing shines upon you'
 		'''
+	ApprenticeEffect: Fireball inflicts damage over time on enemies
 }
 
 LifeForce: {
@@ -879,6 +879,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Increases the damage of friendly bees
 		'Do not shake!!'
 		'''
+	ApprenticeEffect: Fireball drops a small health pickup on hit
 }
 
 NatureForce: {
@@ -894,21 +895,22 @@ NatureForce: {
 		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 life and consuming them builds up spores and grants Mushroom Power
 		'Tapped into every secret of the wilds'
 		'''
+	ApprenticeEffect: Fireball is stronger when initially formed
 }
 
 DeathForce: {
 	DisplayName: Force of Death
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant] Every 10 seconds hitting an enemy fires Shadow Tendrils
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant][i:FargowiltasSouls/NinjaEnchant] Every 10 seconds hitting an enemy fires Shadow Tendrils
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
-		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
-		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers Shadow Tendrils over time 
-		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
+		[i:FargowiltasSouls/NecroEnchant] Killing enemies empowers Shadow Tendrils
+		[i:FargowiltasSouls/DarkArtistEnchant] The more forces you equip, the stronger your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		'''
+	ApprenticeEffect: Fireball temporarily increases critical strike chance by 6% on hit
 }
 
 SpiritForce: {
@@ -920,6 +922,8 @@ SpiritForce: {
 		[i:FargowiltasSouls/TikiEnchant] Increases whip range by 20%, whips scale with any class, and empower your projectiles they hit
 		'Ascend from this mortal realm'
 		'''
+	ApprenticeEffect: Fireball homes in on nearby enemies
+	DarkArtistEffect: Fireball homing strength increased
 }
 
 TerraForce: {
@@ -934,6 +938,7 @@ TerraForce: {
 		'The land lends its strength'
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/IronEnchant] Your reforges always grant a great prefix for +50% cost, increases item grab range"
+	ApprenticeEffect: Fireball explodes on hit
 }
 
 TimberForce: {
@@ -948,6 +953,7 @@ TimberForce: {
 		[i:FargowiltasSouls/WoodEnchant] You gain a shop discount based on bestiary completion (works in inventory and vanity)
 		'It reeks of wood glue'
 		'''
+	ApprenticeEffect: Fireball has a shorter cooldown
 }
 
 WillForce: {
@@ -961,6 +967,7 @@ WillForce: {
 		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop extra loot
 		'A mind of unbreakable determination'
 		'''
+	ApprenticeEffect: Fireball reduces defense of enemies
 }
 
 AnabasisCell: {
@@ -1865,8 +1872,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
 		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
-		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly
-		[i:FargowiltasSouls/DeathForce] Swap weapons to continue firing, and slain enemies empower Terra Bolts
+		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, killing enemies empower Terra Bolts, 
 		[i:FargowiltasSouls/SpiritForce] Healing potions can overheal up to 150 above max life, and your whips empower hit minions and projectiles
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero life, you will revive with 300 life
 		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
@@ -2677,9 +2683,10 @@ TwinRangs: {
 	DisplayName: Twinrangs
 	Tooltip:
 		'''
-		Throws Spazmarangs that rapidly tears enemies apart
-		<right> to throw a Retirang that fires lasers towards the nearest enemy
-		Only 3 Retirangs can exist at any given time
+		Throws [c/ffaaaa:retinarangs] that orbit you when returning and fire lasers at the closest target
+		Up to {0} [c/ffaaaa:retinarangs] can orbit at a time
+		<right> to throw long-range [c/aaffaa:spazmarangs], which can ricochet off [c/ffaaaa:retinarangs] upon returning
+		After a ricochet, [c/aaffaa:spazmarangs] charge the strongest foe for high damage and inflict Cursed Inferno
 		'Prepare for trouble!'
 		'''
 }
@@ -2728,11 +2735,11 @@ SnowballStaff: {
 }
 
 TheLightningRod: {
-	DisplayName: The Lightning Rod
+	DisplayName: Lightning Glaive
 	Tooltip:
 		'''
-		Charges power as it is spun
-		Damage decreases per hit when thrown
+		Throw a spinning glaive that eviscerates an area
+		The glaive zaps the closest enemy with electricity while spinning
 		'''
 }
 
@@ -4585,4 +4592,53 @@ TailWhip: {
 TrojanSquirrelUnfinished: {
 	DisplayName: Trojan Squirrel Unfinished
 	Tooltip: "'hi blast'"
+}
+
+ApprenticeBooster: {
+	DisplayName: Apprentice Booster
+	Tooltip: ""
+}
+
+TheCreationOfSquirrel: {
+	DisplayName: The Creation of Squirrel
+	Tooltip: "'Donald Mor.'"
+}
+
+AcornSign: {
+	DisplayName: Acorn Sign
+	Tooltip: ""
+}
+
+BurstingBulb: {
+	DisplayName: Bursting Bulb
+	Tooltip:
+		'''
+		Explodes into a cloud of venomous gas
+		Only one cloud can exist at a time
+		'''
+}
+
+JadeDragon: {
+	DisplayName: Jade Dragon
+	Tooltip:
+		'''
+		Uses gel for ammo
+		Ignores 3 points of enemy defense
+		Fresh flames briefly inflict Venom
+		'''
+}
+
+DragonSnatcherMask: {
+	DisplayName: Dragon Snatcher Mask
+	Tooltip: ""
+}
+
+DragonSnatcherRelic: {
+	DisplayName: Dragon Snatcher Relic
+	Tooltip: ""
+}
+
+DragonSeed: {
+	DisplayName: Dragon Seed
+	Tooltip: ""
 }

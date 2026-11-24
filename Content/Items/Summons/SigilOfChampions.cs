@@ -1,4 +1,4 @@
- 
+using System.Collections.Generic;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
@@ -10,8 +10,6 @@ using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -70,7 +68,6 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         private void PrintChampMessage(string key)
         {
-            //using the raw name SigilOfChampions here because ChampionySigil runs this code too, can't use "Name"
             Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Items.SigilOfChampions.Message.{key}"), new Color(175, 75, 255));
         }
 
@@ -125,14 +122,14 @@ namespace FargowiltasSouls.Content.Items.Summons
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<WillChampion>());
                 }
-                else if (player.ZoneHallow && Main.dayTime)
+                else if (player.ZoneHallow)
                 {
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Life");
                     else
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<LifeChampion>());
                 }
-                else if ((player.ZoneCorrupt || player.ZoneCrimson) && !Main.dayTime) //night
+                else if (player.ZoneCorrupt || player.ZoneCrimson) //night
                 {
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Shadow");
@@ -140,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Summons
                         FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<ShadowChampion>());
                 }
                 else if (!player.ZoneHallow && !player.ZoneCorrupt && !player.ZoneCrimson
-                    && !player.ZoneDesert && !player.ZoneSnow && !player.ZoneJungle && Main.dayTime) //purity day
+                    && !player.ZoneDesert && !player.ZoneSnow && !player.ZoneJungle) //purity day
                 {
                     if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                         PrintChampMessage("Timber");
@@ -155,17 +152,6 @@ namespace FargowiltasSouls.Content.Items.Summons
             }
 
             return true;
-        }
-
-        public override void SafeModifyTooltips(List<TooltipLine> list)
-        {
-            foreach (TooltipLine line2 in list)
-            {
-                if (line2.Mod == "Terraria" && line2.Name == "ItemName")
-                {
-                    line2.OverrideColor = Main.DiscoColor;
-                }
-            }
         }
 
         public override void AddRecipes()

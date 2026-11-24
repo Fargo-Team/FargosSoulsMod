@@ -21,6 +21,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
     {
         public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon.BoneFlail.KEY;
 
+        public static readonly SoundStyle FlailLoop = new("FargowiltasSouls/Assets/Sounds/Enemies/AngryBones/FlailLoop");
+
         public static Asset<Texture2D> Chain, Handle;
 
         public override void Load()
@@ -30,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         }
 
         public ref float TypeCache => ref Projectile.localAI[0];
-        //public ref float FlailType => ref Projectile.localAI[1];
+        public ref float Bounces => ref Projectile.localAI[1];
         public int FlailType;
         public ref float OwnerIndex => ref Projectile.ai[0];
         public ref float AttackTimer => ref Projectile.ai[1];
@@ -57,14 +59,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         {
             writer.Write(Projectile.localAI[0]);
             writer.Write(Projectile.localAI[1]);
-            writer.Write(Projectile.localAI[2]);
+            //writer.Write(Projectile.localAI[2]);
             writer.Write(FlailType);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Projectile.localAI[0] = reader.ReadSingle();
             Projectile.localAI[1] = reader.ReadSingle();
-            Projectile.localAI[2] = reader.ReadSingle();
+            //Projectile.localAI[2] = reader.ReadSingle();
             FlailType = reader.ReadInt32();
         }
         public override bool PreDraw(ref Color lightColor)
@@ -167,6 +169,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             SoundEngine.PlaySound(SoundID.Dig);
+            if (++Bounces >= 6)
+                Projectile.Kill();
+            
             if (oldVelocity.Y != Projectile.velocity.Y)
                 Projectile.velocity.Y = -oldVelocity.Y;
             if (oldVelocity.X != Projectile.velocity.X)
@@ -179,6 +184,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             return false;
         }
         public static int SwingTime => 200;
+        public bool playedSoundLoop;
         public override void AI()
         {
             if ((int)OwnerIndex >= 0 && (Main.npc[(int)OwnerIndex] == null || !Main.npc[(int)OwnerIndex].active || !AngryBones.AllBones.Contains(Main.npc[(int)OwnerIndex].type)))
@@ -221,7 +227,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     _ => 0
                 };
                 if (AttackState == 0)
-                {
+                {   
+
+                    if (!playedSoundLoop)
+                    {
+                        playedSoundLoop = true;
+                        SoundEngine.PlaySound(FlailLoop with { Volume = 0.55f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+                        {
+                            s.Position = Projectile.Center;
+                            if (Main.gameMenu || !Projectile.Alive() || AttackState != 0)
+                            {
+                                playedSoundLoop = false;
+                                return false;
+                            }
+
+                            return true;
+                        });
+                    }
                     owner.knockBackResist = 0.3f;
                     Projectile.tileCollide = false;
                     Projectile.rotation += MathHelper.ToRadians(15) * owner.direction;

@@ -1,9 +1,8 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -15,164 +14,227 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
     public class Spazmarang : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.Spazmarang.KEY;
+        bool init = false;
+        ref float Timer => ref Projectile.ai[0];
+        bool Ricochet
+        {
+            get => Projectile.ai[1] > 0; 
+            set => Projectile.ai[1] = value ? 1 : 0;
+        }
+        ref float HitstopTimer => ref Projectile.ai[2];
+        readonly int ReturnTime = TwinRangs.SpazmarangData.ReturnTime;
+        Player Owner => Main.player[Projectile.owner];
+        Vector2 OriginalVelocity;
+        Vector2 GoalPos;
+        float maxSpeed;
         public override void SetStaticDefaults()
         {
+            ProjectileID.Sets.NoMeleeSpeedVelocityScaling[Type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Projectile.type] = 2;
         }
-
         public override void SetDefaults()
         {
             Projectile.DamageType = DamageClass.Melee;
             Projectile.friendly = true;
             Projectile.light = 0.4f;
-            Projectile.scale = 1.2f;
-
-            Projectile.width = 50;
-            Projectile.height = 50;
+            Projectile.width = 72;
+            Projectile.height = 72;
             Projectile.penetrate = -1;
             Projectile.aiStyle = -1;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 7;
-            Projectile.timeLeft = 250;
+            Projectile.localNPCHitCooldown = TwinRangs.SpazmarangData.ImmunityFrames;
+            Projectile.timeLeft = TwinRangs.SpazmarangData.Lifetime;
+            Projectile.tileCollide = false;
+            Projectile.FargoSouls().CanSplit = false;
         }
-
+        void Initialize()
+        {
+            OriginalVelocity = Projectile.velocity;
+            maxSpeed = OriginalVelocity.Length();
+            GoalPos = Owner.Center;
+        }
         public override void AI()
         {
-            if (Projectile.ai[0] == 0)
-            {
-                Projectile.ai[1]++;
-                if (Projectile.ai[1] >= 30)
-                {
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.velocity * 0.4f, 1 / 10f);
-                }
-                if (Projectile.ai[1] >= 60)
-                {
-                    Projectile.ai[0] = 1;
-                    Projectile.ai[1] = 0;
-                    Projectile.netUpdate = true;
-                }
-                Projectile.rotation = MathHelper.Lerp(Projectile.rotation, Projectile.rotation * 2, 1 / 60f);
 
+            if (Ricochet)
+            {
+                Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), DustID.CursedTorch, Main.rand.NextVector2Circular(5, 5), Scale: Main.rand.NextFloat(1,2));
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox),
+                    Velocity = new Vector2(2).RotatedBy(Main.rand.NextFloat(0, MathHelper.TwoPi)),
+                    DrawColor = Color.Lime,
+                    Scale = new(0.4f),
+                    Lifetime = 20
+                });
+                return;
             }
 
-            if (Projectile.ai[0] == 1)
+            if (!init)
             {
-                Projectile.extraUpdates = 0;
-                Projectile.timeLeft = 2;
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(Main.player[Projectile.owner].Center) * 25, 0.2f);
+                Initialize();
+                init = true;
+            }
 
-                //kill when back to player
-                if (Projectile.Distance(Main.player[Projectile.owner].Center) <= 30)
+            // Movement Logic
+            float completion = Math.Clamp(Timer / ReturnTime, 0, 1);
+            if (completion > 0.5f)
+                GoalPos = Owner.Center;
+
+            float dist = Projectile.Distance(GoalPos);
+            if (completion >= 1)
+            {
+                maxSpeed += 0.1f;
+                if (dist < 32)
+                {
                     Projectile.Kill();
-
-            }
-
-            if (Projectile.ai[0] == 2)
-            {
-                Projectile.rotation += 0.64f;
-                Projectile.velocity *= 0;
-                NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 75, false, true));
-                if (n.Alive())
-                {
-                    Projectile.velocity += n.velocity;
-                }
-
-                if (Projectile.timeLeft <= 10)
-                {
-                    Projectile.ai[0] = 1;
+                    return;
                 }
             }
-
-            if (Projectile.ai[0] != 2)
-                Projectile.rotation += 0.42f;
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 75, false, true));
-            if (n.Alive())
+            Projectile.velocity = Vector2.Lerp(OriginalVelocity, Projectile.SafeDirectionTo(GoalPos) * maxSpeed, completion);
+            if (completion > 1 && Projectile.velocity.Length() > dist)
             {
-                for (int i = 0; i < Main.maxProjectiles; i++)
+                Projectile.velocity.Normalize();
+                Projectile.velocity *= dist;
+            }
+            if ((int)Timer == (int)(ReturnTime / 2)) //Peak of arc resets iframes so that it can hit again on returning
+                Projectile.ResetLocalNPCHitImmunity();
+            Timer++;
+            Projectile.rotation += 0.5f;
+
+            //Ricochet
+            if (completion >= 0.5f)
+                foreach (var retinarang in Main.ActiveProjectiles)
                 {
-                    Projectile projectile = Main.projectile[i];
-                    if (projectile.type == ModContent.ProjectileType<Spazmarang>() && projectile.active && projectile.ai[0] == 2)
+                    if (retinarang.type != TwinRangs.RetirangData.ID || retinarang.owner != Projectile.owner || !retinarang.Colliding(retinarang.Hitbox, Projectile.Hitbox))
+                        continue;
+                    (retinarang.ModProjectile as Retirang)!.RangIndex = -1;
+
+
+                    var particlePos = Vector2.Lerp(Projectile.Center, retinarang.Center, 0.5f);
+                    for (var i = 0; i < 3; i++)
                     {
-                        float scale = Main.rand.NextFloat(0.25f, 0.35f);
-                        Particle p1 = new RectangleParticle(n.Center, (n.Center - Projectile.Center) * 0.2f + Main.rand.NextVector2Circular(5, 15), Color.Green, scale, 25, true);
-                        Particle p2 = new RectangleParticle(n.Center, (n.Center - Projectile.Center) * 0.2f + Main.rand.NextVector2Circular(5, 15), Color.Green, scale, 25, true);
-                        Particle p3 = new RectangleParticle(n.Center, (n.Center - Projectile.Center) * 0.2f + Main.rand.NextVector2Circular(5, 15), Color.Green, scale, 25, true);
-                        p1.Spawn();
-                        p2.Spawn();
-                        p3.Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = particlePos,
+                            Velocity = Owner.DirectionFrom(particlePos).RotatedByRandom(1.5f) * Main.rand.NextFloat(4, 6),
+                            DrawColor = Color.Red,
+                            Scale = new(0.4f),
+                            Lifetime = 12
+                        });
 
-
-                        SoundEngine.PlaySound(SoundID.Item22, Projectile.Center);
-                        target.AddBuff(BuffID.CursedInferno, 120);
-                        return;
-
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = particlePos,
+                            Velocity = Owner.DirectionTo(particlePos).RotatedByRandom(1.5f) * Main.rand.NextFloat(4, 6),
+                            DrawColor = Color.Lime,
+                            Scale = new(0.4f),
+                            Lifetime = 12
+                        });
                     }
-                }
+                    for (var i = 0; i < 5; i++)
+                    {
 
-            }
-            if (n.Alive() && (n.type != NPCID.GolemFistLeft || n.type != NPCID.GolemFistRight || n.type != ModContent.NPCType<CrystalLeaf>()))
-            {
-                if (Projectile.timeLeft >= 10)
-                {
-                    Projectile.ai[0] = 2;
-                }
-            }
-            target.AddBuff(BuffID.CursedInferno, 120);
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = particlePos,
+                            Velocity = Owner.DirectionTo(particlePos).RotatedBy(Main.rand.NextFloat(0, MathHelper.TwoPi)) * Main.rand.NextFloat(4,8),
+                            DrawColor = Main.rand.NextBool(3) ? Color.LightYellow : Color.DarkGray,
+                            Scale = new(0.4f),
+                            Lifetime = 7
+                        });
+                    }
+                    SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Pitch = 1 });
 
+                    NPC? n = SpazTargeting();
+                    if (n!.Alive())
+                    {
+                        Projectile.velocity = Projectile.SafeDirectionTo(n.Center) * maxSpeed * TwinRangs.SpazmarangData.DashVelocityMult;
+                        Ricochet = true;
+                        Projectile.numHits = 0;
+                        Projectile.ResetLocalNPCHitImmunity();
+                        Projectile.rotation = Projectile.velocity.ToRotation() + MathF.PI;
+                        Projectile.frame = 1;
+                    }
+                    else
+                    {
+                        Projectile.velocity = Owner.DirectionTo(Projectile.Center) * maxSpeed * TwinRangs.SpazmarangData.DashVelocityMult;
+                        Ricochet = true;
+                        Projectile.numHits = 0;
+                        Projectile.ResetLocalNPCHitImmunity();
+                        Projectile.rotation = Projectile.velocity.ToRotation() + MathF.PI;
+                        Projectile.frame = 1;
+                    }
+                    break;
+
+                }
         }
-
-        public override bool OnTileCollide(Vector2 oldVelocity)
+        NPC? SpazTargeting()
         {
-            Projectile.tileCollide = false;
+            NPC? target = null;
+            float range = 1600;
+            foreach (NPC n in Main.ActiveNPCs)
+            {
+                if (!n.CanBeChasedBy())
+                    continue;
+                var location = Vector2.Clamp(Projectile.Center, n.TopLeft, n.BottomRight);
+                var dis = n.Distance(location) - n.life;
+                if (dis < range)
+                {
+                    range = dis;
+                    target = n;
+                }
+            }
+            return target;
+        }
+        public override bool ShouldUpdatePosition()
+        {
+            if (HitstopTimer <= 0)
+                return true;
+            HitstopTimer--;
             return false;
         }
-
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (!Ricochet)
+                return;
+            target.AddBuff(BuffID.CursedInferno, TwinRangs.SpazmarangData.CusedInfernoDuration);
+            HitstopTimer = TwinRangs.SpazmarangData.DashHitstopFrames * Projectile.MaxUpdates;
+        }
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (Ricochet)
+                modifiers.SourceDamage *= TwinRangs.SpazmarangData.DashDamageMult;
+            modifiers.SourceDamage *= MathF.Pow(1 - TwinRangs.SpazmarangData.MultihitPenalty, Projectile.numHits);
+        }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
-            //smaller tile hitbox
-            width = 22;
-            height = 22;
+            width = height = 22;
             return true;
         }
-
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D SpazmaSaw = FargoTexture.Content.Projectiles.Weapons.BossWeapons.SpazmarangSaw.Asset.Value;
-            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Rectangle rectangle2 = new(0, y3, SpazmaSaw.Width, num156);
-            Vector2 origin22 = rectangle2.Size() / 2f;
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
-            float scale = 1;
-            scale = MathHelper.Lerp(Projectile.scale, 2f, 0.5f);
-
-            float opacity = 1;
-            opacity = MathHelper.Lerp(0, 1, 0.1f);
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            var tex = FargoTexture.Content.Projectiles.Weapons.BossWeapons.SpazmarangSaw.Asset.Value;
+            if (Ricochet)
             {
-                Color color27 = color26 * 0.4f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + Projectile.rotation.ToRotationVector2() * 26, null, Color.White, Projectile.rotation, tex.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
             }
-
-            if (Projectile.ai[0] <= 2)
+            tex = TextureAssets.Projectile[Projectile.type].Value;
+            var frame = tex.Frame(1, 2, 0, Projectile.frame);
+            var origin = frame.Size() * 0.5f;
+            var color = Projectile.GetAlpha(lightColor);
+            
+            for (int i = ProjectileID.Sets.TrailCacheLength[Projectile.type] - 1; i >= 0; i--)
             {
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+                Color trailColor = color * 0.4f;
+                trailColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                Main.EntitySpriteDraw(tex, Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), frame, trailColor, Projectile.oldRot[i], origin, Projectile.scale, SpriteEffects.None, 0);
             }
+            Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), frame, color, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None, 0);
+
 
             return false;
         }

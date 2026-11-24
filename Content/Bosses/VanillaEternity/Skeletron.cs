@@ -52,8 +52,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-            if (npc.damage < 34)
-                npc.damage = 34;
+            if (npc.damage < 36)
+                npc.damage = 36;
             npc.lifeMax = (int)(npc.lifeMax * 0.85f);
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -931,8 +931,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-            if (npc.damage < 30)
-                npc.damage = 30;
+            if (npc.damage < 36)
+                npc.damage = 36;
             npc.lifeMax = (int)(npc.lifeMax * 1.75f);
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)

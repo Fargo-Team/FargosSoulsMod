@@ -68,9 +68,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         //        #region souls
 
 
-        public bool extraCarpetDuration = true;
-
-
 
         //        #endregion
 

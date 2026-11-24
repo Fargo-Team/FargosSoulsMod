@@ -2266,6 +2266,17 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         );
                     p.Spawn();
                     p.Position -= p.Velocity * 4; //implosion
+
+                    if (i % 4 == 0)
+                    {
+                        Dust c = Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2Circular(100, 100), DustID.Pixie, Scale: 2.5f);
+                        c.velocity = Main.rand.NextVector2CircularEdge(20f, 15f) * Main.rand.NextFloat(0.1f, 1f);
+
+                        int desiredVanillaDustTexture = DustID.Firefly;
+                        int frameX = desiredVanillaDustTexture * 10 % 1000;
+                        int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                        c.frame = new Rectangle(frameX, frameY, 8, 8);
+                    }
                 }
                 return;
             }

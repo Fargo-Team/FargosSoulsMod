@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             Projectile.rotation = mouthdir;
 
             //suck in enemies
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.type != owner.type && (n.lifeMax <= owner.lifeMax || n.type == NPCID.BloodEelHead)))
+            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.type != owner.type && !n.immortal && !n.dontTakeDamage && !n.dontTakeDamageFromHostiles && (n.lifeMax <= owner.lifeMax || n.type == NPCID.BloodEelHead)))
             {
                 if (mouthpos.Distance(n.Center) < owner.width / 2)
                 {

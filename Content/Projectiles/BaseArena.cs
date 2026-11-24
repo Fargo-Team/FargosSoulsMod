@@ -118,11 +118,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
                         if (dustType > 0)
                         {
-                            for (int i = 0; i < 20; i++)
+                            for (int i = 0; i < 10; i++)
                             {
-                                int d = Dust.NewDust(player.position, player.width, player.height, dustType, 0f, 0f, 0, default, 2.5f);
-                                Main.dust[d].noGravity = true;
-                                Main.dust[d].velocity *= 5f;
+                                Dust d = Dust.NewDustDirect(player.position, player.width, player.height, dustType, 0f, 0f, 0, default, 1.5f);
+                                d.noGravity = true;
+                                d.velocity += movement.RotatedByRandom(MathHelper.PiOver2);
                             }
                         }
                         if (speed <= 60f)

@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
             for (int i = 0; i < 20; i++)
             {
                 Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;
-                Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale);
+                Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale * 1.5f);
                 d.velocity = Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 4;
                 d.noGravity = true;
             }

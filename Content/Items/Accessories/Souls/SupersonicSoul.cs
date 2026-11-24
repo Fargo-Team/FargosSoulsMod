@@ -56,13 +56,31 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<MasoAeolusFlower>(item);
             //player.AddEffect<ZephyrJump>(item);
 
-            modPlayer.SupersonicSoul = true;
+            if (player.TryGetModPlayer(out SupersonicPlayer sPlayer))
+            {
+                sPlayer.SupersonicSoul = true;
+                sPlayer.hideVisual = hideVisual;
+                if (player.AddEffect<NoMomentum>(item))
+                    sPlayer.NoMomentum = true;
+                //magic carpet
+                if (player.AddEffect<SupersonicCarpet>(item))
+                {
+                    player.carpet = true;
+
+                    if (player.canCarpet)
+                    {
+                        sPlayer.extraCarpetDuration = true;
+                    }
+                    else if (sPlayer.extraCarpetDuration)
+                    {
+                        sPlayer.extraCarpetDuration = false;
+                        player.carpetTime = 1000;
+                    }
+                }
+            }
 
             //calculated to match flight mastery soul, 7.5 same as aeolus
             player.accRunSpeed = player.AddEffect<RunSpeed>(item) ? 15.6f : 7.5f;
-
-            if (player.AddEffect<NoMomentum>(item))
-                modPlayer.NoMomentum = true;
 
             player.moveSpeed += moveSpeed;
 
@@ -88,24 +106,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 player.GetJumpState<SupersonicJump2>().Enable();
                 player.GetJumpState<SupersonicJump3>().Enable();
                 player.GetJumpState<SupersonicJump4>().Enable();
-            }
-
-            //magic carpet
-            if (player.whoAmI == Main.myPlayer && player.AddEffect<SupersonicCarpet>(item))
-            {
-                player.carpet = true;
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                    NetMessage.SendData(MessageID.SyncPlayer, number: player.whoAmI);
-
-                if (player.canCarpet)
-                {
-                    modPlayer.extraCarpetDuration = true;
-                }
-                else if (modPlayer.extraCarpetDuration)
-                {
-                    modPlayer.extraCarpetDuration = false;
-                    player.carpetTime = 1000;
-                }
             }
 
             //ninja gear
@@ -302,4 +302,31 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class SupersonicJump2 : SupersonicJump1 { }
     public class SupersonicJump3 : SupersonicJump1 { }
     public class SupersonicJump4 : SupersonicJump1 { }
+
+    public class SupersonicPlayer : ModPlayer
+    {
+        public bool SupersonicSoul;
+        public bool hideVisual;
+        public bool NoMomentum;
+        // Don't reset this
+        public bool extraCarpetDuration;
+        public override void ResetEffects()
+        {
+            SupersonicSoul = false;
+            hideVisual = false;
+            NoMomentum = false;
+        }
+        public override void UpdateDead()
+        {
+            ResetEffects();
+        }
+        public override void PreUpdate()
+        {
+            if (Player.ghost)
+            {
+                UpdateDead();
+                return;
+            }
+        }
+    }
 }

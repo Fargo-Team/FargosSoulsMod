@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Content.Patreon.Potato;
+using FargowiltasSouls.Content.Patreon.Tiger;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -51,6 +52,7 @@ namespace FargowiltasSouls.Content.Patreon
 
         public bool GooboSr;
         public bool CryptGirl38;
+        public bool Acid;
 
 
 
@@ -128,6 +130,7 @@ namespace FargowiltasSouls.Content.Patreon
             Exertype = false;
             GooboSr = false;
             CryptGirl38 = false;
+            Acid = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -335,6 +338,13 @@ namespace FargowiltasSouls.Content.Patreon
                     CryptGirl38 = true;
                     Player.GetDamage(DamageClass.Summon) -= 0.5f;
                     break;
+                case "Acid":
+                    Acid = true;
+                    Player.GetDamage(DamageClass.Summon) += 0.1f;
+                    Player.maxMinions += 3;
+                    Player.maxTurrets += 3;
+                    Player.aggro -= 400;
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -492,7 +502,15 @@ namespace FargowiltasSouls.Content.Patreon
                     yield return new Item(ModContent.ItemType<ShowtimeBow>());
                     yield return new Item(ModContent.ItemType<ChibiHat>());
                 }
-                
+                if (Player.name.Equals("Acid", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.PapyrusScarab);
+                    yield return new Item(ItemID.FleshMask);
+                    yield return new Item(ItemID.AcidDye);
+
+                    yield return new Item(ModContent.ItemType<TouhouStaff>());
+                }
+
 
             }
 

@@ -374,10 +374,13 @@ namespace FargowiltasSouls //lets everything access it without using
                 {
                     if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
                         continue;
-                    if (n.CanBeChasedBy() && n.DistanceSQ(location) < range
+                    if (!n.CanBeChasedBy())
+                        continue;
+                    var dis = n.DistanceSQ(location);
+                    if (dis < range
                         && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0) || (ignoreSightForWallHackers && n.noTileCollide)))
                     {
-                        range = n.DistanceSQ(location);
+                        range = dis;
                         closestNpc = n;
                     }
                 }

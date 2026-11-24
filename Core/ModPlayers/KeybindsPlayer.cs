@@ -3,6 +3,7 @@
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -37,7 +38,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             #region ignores stuns
 
             if (FargowiltasSouls.ActiveSkillMenuKey.JustPressed && Player.whoAmI == Main.myPlayer)
-                CombinedUI.ToggleUI<ActiveSkillMenu>();
+                CombinedUI.ToggleUI<ActiveSkillUI>();
 
             if (FargowiltasSouls.SoulToggleKey.JustPressed && Player.whoAmI == Main.myPlayer)
                 CombinedUI.ToggleUI<SoulTogglerUI>();

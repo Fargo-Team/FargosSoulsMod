@@ -2019,24 +2019,24 @@ namespace FargowiltasSouls //lets everything access it without using
         #endregion
 
         #region UI
-        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 pos, Color baseColor, float maxWidth = -1)
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 pos, Color baseColor, Vector2 baseScale, float maxWidth = -1)
         {
             TextSnippet[] textSnippets = ChatManager.ParseMessage(text, Color.White).ToArray();
             ChatManager.ConvertNormalSnippets(textSnippets);
-            return DrawTaggedText(spriteBatch, font, textSnippets, pos, baseColor, maxWidth);
+            return DrawTaggedText(spriteBatch, font, textSnippets, pos, baseColor, baseScale, maxWidth);
         }
 
-        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 pos, Color baseColor, float maxWidth = -1)
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 pos, Color baseColor, Vector2 baseScale, float maxWidth = -1)
         {
             int hoveredSnippet = -1;
 
             foreach (Vector2 direction in ChatManager.ShadowDirections)
             {
-                ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets, pos + (2f * direction),
-                    Color.Black, 0f, Vector2.Zero, Vector2.One, out var _, maxWidth, true);
+                ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets, pos + (1.5f * direction),
+                    Color.Black, 0f, Vector2.Zero, baseScale, out var _, maxWidth, true);
             }
             ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets,
-                pos, baseColor, 0f, Vector2.Zero, Vector2.One, out hoveredSnippet, maxWidth, false);
+                pos, baseColor, 0f, Vector2.Zero, baseScale, out hoveredSnippet, maxWidth, false);
 
             return hoveredSnippet;
         }
@@ -2047,6 +2047,8 @@ namespace FargowiltasSouls //lets everything access it without using
             lineCount = (int)(size.Y / font.LineSpacing);
             return size.Y;
         }
+
+        public static string GetControlText(string key) => Language.GetTextValue($"Mods.FargowiltasSouls.UI.Controls.{key}");
         #endregion
     }
 }

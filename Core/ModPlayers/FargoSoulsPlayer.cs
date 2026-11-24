@@ -34,6 +34,7 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -225,7 +226,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void LoadData(TagCompound tag)
         {
-            FargoUIManager.Close<ActiveSkillMenu>();
+            FargoUIManager.Close<ActiveSkillUI>();
 
             var playerData = tag.GetList<string>($"{Mod.Name}.{Player.name}.Data");
             MutantsPactSlot = playerData.Contains("MutantsPactSlot");

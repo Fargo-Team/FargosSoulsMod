@@ -41,6 +41,11 @@ TitleLinks: {
 	Github: Github
 }
 
+Controls: {
+	// LeftClick: Left Click
+	// RightClick: Right Click
+}
+
 ExpandedStandard:
 	'''
 	Выключает режим Вечность или Мазохиста.
@@ -96,9 +101,6 @@ DisplayEquipped: Показать экипированные
 SearchText: Поиск...
 MainMenu: Fargo's
 BaronMenu: Прилив
-DisabledUnequipped: Отключено: Не экипировано
-ActiveSkills: Активные умения
-AvailableSkills: Доступные умения
 SelectDifficulty: Выбрать сложность
 NoRespawn: "{0}: Вы можете возродиться только один раз за битву!"
 GameModeCategory: Режимы игры
@@ -139,4 +141,16 @@ Categories: {
 	Ranged: Стрелок
 	Magic: Маг
 	Summon: Призыватель
+}
+
+ActiveSkillsUI: {
+	// ActiveSkills: Active Skills
+	// AvailableSkills: Available Skills
+	// DisabledUnequipped: Disabled: Not equipped
+	// DragSkill: Drag Skill
+	// UnbindSkill: Unbind Skill
+	// Unbound: Unbound
+	// SkillUnbound: Skill is not bound!
+	// SkillBound: Skill is bound to {0}!
+	// SkillUnequipped: Skill is not equipped!
 }

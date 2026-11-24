@@ -165,6 +165,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             void Vineburst()
             {
+                // don't even joke with me lad
+                SoundEngine.PlaySound(SoundID.Item5, npc.Center);
+                SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                 SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                 int areas = WorldSavingSystem.MasochistModeReal ? 4 : 3;
                 if (FargoSoulsUtil.HostCheck)
@@ -486,6 +489,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             //SoundEngine.PlaySound(SoundID.Roar, npc.Center);
 
                             int areas = 3;
+                            // don't even joke with me lad
+                            SoundEngine.PlaySound(SoundID.Item5, npc.Center);
+                            SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                             SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                             if (FargoSoulsUtil.HostCheck)
                             {

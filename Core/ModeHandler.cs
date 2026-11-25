@@ -41,6 +41,7 @@ namespace FargowiltasSouls.Core
 
         public static bool HasHandledEternityIntro { get; set; }
 
+        // 34 pixels of the button height + 6 pixels padding
         private const float extra_size = 40;
 
         private static UIWorldCreation? creationUi;
@@ -108,6 +109,8 @@ namespace FargowiltasSouls.Core
                 i => i.MatchLdfld<UIWorldCreationPreview>(nameof(UIWorldCreationPreview._difficulty))
             );
 
+            // Match after the switch but before the next br to run stuff in the fallback
+            // case, the more correct way of doing this kinda edit would be editing the operand of the switch opcode.
             c.GotoNext(
                 MoveType.After,
                 i => i.MatchSwitch(out _)
@@ -130,7 +133,7 @@ namespace FargowiltasSouls.Core
                         return;
                     }
 
-                    // Swap for maso assets if needed.
+                    // Swap for masochist mode assets if needed.
                     var eternityBg = FargoTexture.UI.DifficultyPreview1.Asset.Value;
 
                     sb.Draw(eternityBg, position, Color.White);
@@ -192,6 +195,7 @@ namespace FargowiltasSouls.Core
 
             orig(self, container, accumulatedHeight, clickEvent, tagGroup, usableWidthPercent);
 
+            // GroupOptionButton<>._iconTexture is readonly, nothing we can't solve though.
             var iconTextureInfo = typeof(GroupOptionButton<ModeType>)
                .GetField(
                     nameof(GroupOptionButton<>._iconTexture),

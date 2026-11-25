@@ -250,7 +250,7 @@ namespace FargowiltasSouls.Core
 
             var masoText = Mods.FargowiltasSouls.UI.MasochistShort.GetText();
             var masoDesc = Mods.FargowiltasSouls.UI.MasochistDescriptionShort.GetText();
-            var masoIcon = FargoTexture.UI.MasochistModeIcon.Asset;
+            var masoIcon = FargoTexture.UI.MasochistModeIcon_WorldCreation.Asset;
 
             var masoColor = MasochistColor;
 

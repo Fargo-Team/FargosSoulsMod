@@ -1,4 +1,6 @@
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
@@ -145,10 +147,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     {
                         if (AttackTimer < 20)
                         {
-                            SparkParticle p = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120, npc.velocity.RotatedBy(MathHelper.ToRadians(140)) * 2, Color.White, 1, 10);
-                            SparkParticle p2 = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120, npc.velocity.RotatedBy(MathHelper.ToRadians(-140)) * 2, Color.White, 1, 10);
-                            p.Spawn();
-                            p2.Spawn();
+                            ParticleSpawnSettings settings = new()
+                            {
+                                SpawnPosition = npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120,
+                                Velocity = npc.velocity.RotatedBy(MathHelper.ToRadians(140)) * 2,
+                                DrawColor = Color.White,
+                                Scale = new(1f),
+                                Lifetime = 10
+                            };
+                            SparkParticleEmitter.SpawnSpark(settings);
+                            SparkParticleEmitter.SpawnSpark(settings with { Velocity = npc.velocity.RotatedBy(MathHelper.ToRadians(-140)) * 2 });
                         }
                         movement(target.Center);
                         AttackTimer++;

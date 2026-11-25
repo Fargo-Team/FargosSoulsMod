@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
@@ -37,8 +38,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 telegraphTimer++;
                 if (Main.rand.NextBool(30))
                 {
-                    Particle spark = new SparkParticle(Projectile.Center + Vector2.UnitY * (900 - Main.rand.Next(30, 300)), -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(3, 13), Color.Cyan, Main.rand.NextFloat(0.3f, 0.7f), Main.rand.Next(10, 25));
-                    spark.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = Projectile.Center + Vector2.UnitY * (900 - Main.rand.Next(30, 300)),
+                        Velocity = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(3, 13),
+                        DrawColor = Color.Cyan,
+                        Scale = new(Main.rand.NextFloat(0.3f, 0.7f)),
+                        Lifetime = Main.rand.Next(10, 25)
+                    });
                 }
 
                 return false;

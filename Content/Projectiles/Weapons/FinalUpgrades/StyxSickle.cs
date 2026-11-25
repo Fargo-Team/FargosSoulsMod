@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -76,9 +77,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         {
             for (int i = 0; i < 4; i++)
             {
-                Particle p = new SparkParticle(Projectile.Center, Projectile.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), Color.OrangeRed, Main.rand.NextFloat(0.4f, 0.7f), 15, true, Color.White);
-                p.Scale.Y *= 0.5f;
-                p.Spawn();
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = Projectile.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f),
+                    DrawColor = Color.OrangeRed,
+                    Scale = new(Main.rand.NextFloat(0.4f, 0.7f), Main.rand.NextFloat(0.4f, 0.7f) * 0.5f),
+                    Lifetime = 15
+                }, Color.White);
             }
         }
 

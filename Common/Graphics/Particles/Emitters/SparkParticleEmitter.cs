@@ -36,7 +36,7 @@ public static class SparkParticleEmitter
         GlobalParticleSystem.AddParticleToSystem(particle, drawLayer, pixelated);
     }
 
-    public static void SpawnSparkWthBloom(ParticleSpawnSettings settings, Color? bloomColor = null, float bloomOpacity = 0.2f, Vector2? bloomScale = null, Func<float, float>? easingFunction = null, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
+    public static void SpawnSparkWithBloom(ParticleSpawnSettings settings, Color? bloomColor = null, float bloomOpacity = 0.2f, Vector2? bloomScale = null, Func<float, float>? easingFunction = null, bool pixelated = false, DrawLayer drawLayer = DrawLayer.AfterDusts)
     {
         FadeInOutBackglowParticle particle = GlobalParticlePools.FadeInOutBackglowParticlePool.RequestParticle();
         particle.SetBasicInfo(SparkParticleTexture);

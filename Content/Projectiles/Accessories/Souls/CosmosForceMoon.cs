@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Items.Misc;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
@@ -162,8 +163,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             SoundEngine.PlaySound(SoundID.Item89, Projectile.position);
 
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                ScreenShakeSystem.StartShake(4, shakeStrengthDissipationIncrement: 4f / 30);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(Projectile.Center, 4, 8);
 
             if (Projectile.owner == Main.myPlayer)
             {

@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
@@ -118,8 +119,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static void WhileDashing(Player player)
         {
-            Particle bub = new SparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f), Color.DeepPink, 0.5f, 10, true, Color.Pink);
-            bub.Spawn();
+            SparkParticleEmitter.SpawnSparkWithBloom(new()
+            {
+                SpawnPosition = player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)),
+                Velocity = -(player.velocity * 0.1f),
+                DrawColor = Color.DeepPink,
+                Scale = new(0.5f),
+                Lifetime = 10
+            }, Color.Pink);
 
             player.velocity *= 0.95f;
             if (player.FargoSouls().CrystalAssassinDiagonal)

@@ -6,7 +6,6 @@ using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -79,7 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 MaxDistance -= 150;
             }
 
-            var baronAI = baron.As<BanishedBaron>();
+            var baronAI = baron.ModNPC as BanishedBaron;
             if (baronAI.State == (int)BanishedBaron.StateEnum.P2TornadoPush)
             {
                 float smallDistance = 400;

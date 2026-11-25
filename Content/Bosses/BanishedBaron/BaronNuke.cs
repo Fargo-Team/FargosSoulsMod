@@ -1,12 +1,14 @@
-﻿using System;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -183,7 +185,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(FargosSoundRegistry.BaronNukeExplosion with { PauseBehavior = PauseBehavior.PauseWithGame}, Projectile.Center);
-            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+            CameraSystem.StartScreenshake(Projectile.Center, 10, 60);
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
 
@@ -226,8 +228,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 vel = vel * 0.6f + 0.4f * sparkVel * vel.SafeNormalize(Vector2.UnitX);
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
                 offset /= 30;
-                Particle p = new SparkParticle(center + offset, vel, Color.OrangeRed, 1f, sparkDuration, true, Color.Red);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = center + offset,
+                    Velocity = vel,
+                    DrawColor = Color.OrangeRed,
+                    Scale = new(1f),
+                    Lifetime = sparkDuration
+                }, Color.Red);
             }
 
             // smoke
@@ -287,7 +296,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = color26 * 0.5f;

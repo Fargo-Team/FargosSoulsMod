@@ -1,7 +1,8 @@
-using Fargowiltas.Content.NPCs.MutantNPC;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -540,7 +541,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     NPC.velocity *= 0.9f;
                     if (WorldSavingSystem.EternityMode && NPC.localAI[3] <= 1) // emode p1, repositions
                     {
-                        Vector2 desiredPos = player.Center + new Vector2(player.HorizontalDirectionTo(NPC.Center) * 600, -240);
+                        Vector2 desiredPos = player.Center + new Vector2(player.DirectionTo(NPC.Center).X.NonZeroSign() * 600, -240);
                         Movement(desiredPos, 1.5f, true);
                     }
 
@@ -643,10 +644,15 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     for (int i = 0; i < 2; i++)
                     {
-                        Particle p = new SparkParticle(NPC.Center - NPC.velocity, -NPC.velocity * 0.1f, Color.OrangeRed, (1f + 4f * (1f - NPC.ai[1] / 30f)) / 2f, 35, true, Color.White);
-                        p.Position -= NPC.velocity * i;
-                        p.Scale.Y *= 2;
-                        p.Spawn();
+                        float particleScale = (1f + 4f * (1f - NPC.ai[1] / 30f)) / 2f;
+                        SparkParticleEmitter.SpawnSparkWithBloom(new()
+                        {
+                            SpawnPosition = NPC.Center - (NPC.velocity * i),
+                            Velocity = -NPC.velocity * 0.1f,
+                            DrawColor = Color.OrangeRed,
+                            Scale = new(particleScale, particleScale * 2f),
+                            Lifetime = 35
+                        }, Color.White);
                     }
 
                     int delay = NPC.localAI[3] <= 1 ? 5 : 5;
@@ -985,8 +991,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             Color purpl = new(102f / 255f, 84f / 255f, 150f / 255f);
                             for (int i = 0; i < 20; i++)
                             {
-                                Particle p = new SparkParticle(NPC.Center, dustVel.RotatedByRandom(MathHelper.ToRadians(60)) * Main.rand.NextFloat(3, 8), purpl, Main.rand.NextFloat(2f, 3f), 80, true, Color.White);
-                                p.Spawn();
+                                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                                {
+                                    SpawnPosition = NPC.Center - (NPC.velocity * i),
+                                    Velocity = dustVel.RotatedByRandom(MathHelper.ToRadians(60)) * Main.rand.NextFloat(3, 8),
+                                    DrawColor = purpl,
+                                    Scale = new(Main.rand.NextFloat(2f, 3f)),
+                                    Lifetime = 80
+                                }, Color.White);
                             }
 
                             for (int i = 1; i <= max + 2; i++)
@@ -1208,8 +1220,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     if (timer < telegraphTime) // reposition to side of player
                     {
-                        Vector2 target = player.Center + player.HorizontalDirectionTo(NPC.Center) * Vector2.UnitX * 700 + Vector2.UnitY * 100;
-                        NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        Vector2 target = player.Center + player.DirectionTo(NPC.Center).X * Vector2.UnitX * 700 + Vector2.UnitY * 100;
+                        NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
                         lockedDir = NPC.direction;
 
                         NPC.velocity = Vector2.Lerp(NPC.velocity, (target - NPC.Center) / 10f, 0.1f);

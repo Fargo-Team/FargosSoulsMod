@@ -1,5 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -118,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void OnKill(int timeLeft)
         {
-            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+            CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
             foreach (Projectile p in Main.projectile.Where(p => p.active && !p.hostile && p.owner == Main.myPlayer && p.minion && p.minionSlots > 0 && FargoSoulsUtil.IsSummonDamage(p, false, false) && Projectile.Colliding(Projectile.Hitbox, p.Hitbox)))
             {
@@ -126,7 +128,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 {
                     Vector2 vel = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 15f;
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6f * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
-                    new SparkParticle(p.Center, p.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), Color.Brown, Main.rand.NextFloat(0.6f, 1f), 50, false).Spawn();
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = p.Center,
+                        Velocity = p.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f),
+                        DrawColor = Color.Brown,
+                        Scale = new(Main.rand.NextFloat(0.6f, 1f)),
+                        Lifetime = 50
+                    });
                 }
                 p.Kill();
 

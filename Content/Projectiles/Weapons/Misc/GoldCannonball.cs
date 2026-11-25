@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
-using System.IO;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -69,8 +70,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 for (int i = 0; i < 4; i++)
                 {
                     float rot = i * MathHelper.PiOver4;
-                    SparkParticle p = new(Projectile.Center, rot.ToRotationVector2(), Color.Gold, new Vector2(0.8f, 2.5f), 10);
-                    p.Spawn();
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = rot.ToRotationVector2(),
+                        DrawColor = Color.Gold,
+                        Scale = new Vector2(0.8f, 2.5f),
+                        Lifetime = 10,
+                    });
                 }
 
             }
@@ -101,8 +109,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 for (int i = 0; i < 4; i++)
                 {
                     float rot = i * MathHelper.PiOver4;
-                    SparkParticle p = new(Projectile.Center, rot.ToRotationVector2(), Color.Gold, new Vector2(0.8f, 2.5f), 10);
-                    p.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = rot.ToRotationVector2(),
+                        DrawColor = Color.Gold,
+                        Scale = new Vector2(0.8f, 2.5f),
+                        Lifetime = 10,
+                    });
                 }
                 for (int i = 0; i < 10; i++)
                 {

@@ -1,4 +1,5 @@
 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -105,7 +106,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                             float num2 = Main.rand.NextFloat();
                             Vector2 vel = (f - MathHelper.Pi).ToRotationVector2() * (10f * 4f + 8f * num2 * 8f);
                             ParticleSpawnSettings p = new() { SpawnPosition = dustTarget + f.ToRotationVector2() * (110 * 4f + 110 * num2 * 8f), Velocity = vel * 0.6f, DrawColor = Color.Lerp(Color.White, Color.Orange, 0.5f) * 0.7f, Lifetime = 40, AdjustToLightColor = true, Scale = new(1f, 2f), Rotation = vel.ToRotation() + MathHelper.PiOver2, Opacity = Projectile.Opacity};
-                            SparkParticleEmitter.SpawnSparkWthBloom(p, Color.Yellow, 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
+                            SparkParticleEmitter.SpawnSparkWithBloom(p, Color.Yellow, 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
 
                             //ParticleSpawnSettings p = new() { SpawnPosition = dustTarget + f.ToRotationVector2() * (110 * 4f + 110 * num2 * 8f), Velocity = vel * 0.3f, DrawColor = Color.Lerp(Color.White, Color.Orange, 0.5f) * Projectile.Opacity, Lifetime = 40, AdjustToLightColor = true, Scale = new(0.5f, 0.5f), Rotation = vel.ToRotation() + MathHelper.PiOver2, Opacity = Projectile.Opacity };
                             //BloomParticleEmitter.SpawnScalingBloom(p, pixelated: true, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
@@ -147,8 +148,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             }
             else
             {
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                 if (FargoSoulsUtil.HostCheck) //chain explosions
                 {

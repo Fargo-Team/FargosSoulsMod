@@ -1,5 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -42,7 +43,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             for (int i = 0; i < 16; i++)
             {
                 Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver4) * Main.rand.NextFloat(0.5f, 1f);
-                new SparkParticle(Projectile.Center + vel, vel, Color.Silver, 1.5f * Main.rand.NextFloat(0.8f, 1.2f), 60).Spawn();
+
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Projectile.Center + vel,
+                    Velocity = vel,
+                    DrawColor = Color.Silver,
+                    Scale = new(1.5f * Main.rand.NextFloat(0.8f, 1.2f)),
+                    Lifetime = 60,
+                });
             }
         }
 

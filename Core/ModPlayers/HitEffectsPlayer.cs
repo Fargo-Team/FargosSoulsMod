@@ -1,6 +1,6 @@
-﻿using System;
-using System.Linq;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -18,6 +18,8 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -470,8 +472,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                     for (int i = 0; i < 8; i++)
                     {
                         Vector2 velocity = 8 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 8 * i);
-                        Particle p = new SparkParticle(Player.Center + velocity, velocity, Color.Crimson, 1, 30);
-                        p.Spawn();
+
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = Player.Center + velocity,
+                            Velocity = velocity,
+                            DrawColor = Color.Crimson,
+                            Scale = new Vector2(1),
+                            Lifetime = 30,
+                        });
                     }
 
                     return true;
@@ -549,7 +558,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             Player.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(Player.name)), 22222222, 0);
                             Projectile.NewProjectile(Player.GetSource_Death(), Player.Center, Vector2.Zero, ModContent.ProjectileType<TwentyTwo>(), 0, 0f, Main.myPlayer);
-                            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                            CameraSystem.StartScreenshake(Player.Center, 10, 3);
                         }
                     }
                 }

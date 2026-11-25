@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
@@ -11,6 +12,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
@@ -56,7 +58,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                             Main.dust[dustId].noGravity = true;
                             float scale = Main.rand.NextFloat(2, 4);
 
-                            new SparkParticle(npc.Center + 5 * Vector2.UnitX.RotatedBy(rot), scale * Vector2.UnitX.RotatedBy(rot), Color.Lerp(Color.SkyBlue, Color.Blue, 0.8f), 0.1f * scale, 15).Spawn();
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = npc.Center + 5 * Vector2.UnitX.RotatedBy(rot),
+                                Velocity = scale * Vector2.UnitX.RotatedBy(rot),
+                                DrawColor = Color.Lerp(Color.SkyBlue, Color.Blue, 0.8f),
+                                Scale = new(0.1f * scale),
+                                Lifetime = 15
+                            });
                         }
 
                         SoundEngine.PlaySound(SoundID.MaxMana with { MaxInstances = 2 }, npc.Center);
@@ -78,7 +87,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 wasInvul = true;
 
                 float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                new SparkParticle(npc.Center + 50 * Vector2.UnitX.RotatedBy(randRot), -8 * Vector2.UnitX.RotatedBy(randRot), Color.Lerp(Color.SkyBlue, Color.Blue, 0.6f), 0.2f, 5).Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = npc.Center + 50 * Vector2.UnitX.RotatedBy(randRot),
+                    Velocity = -8 * Vector2.UnitX.RotatedBy(randRot),
+                    DrawColor = Color.Lerp(Color.SkyBlue, Color.Blue, 0.6f),
+                    Scale = new(0.2f),
+                    Lifetime = 5
+                });
                 Lighting.AddLight(npc.Center, TorchID.Blue);
             }
             else

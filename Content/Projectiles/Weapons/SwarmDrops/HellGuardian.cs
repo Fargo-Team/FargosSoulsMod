@@ -46,9 +46,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Projectile.rotation += 0.25f * Math.Sign(Projectile.velocity.X);
 
-            var metaball = ModContent.GetInstance<HellZoneMetaball>();
             Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.height / 3f);
-            metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f) + Projectile.velocity * 0.3f, Projectile.width * 1.5f - 2f);
+            SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f) + Projectile.velocity * 0.3f, 0.953f, true);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

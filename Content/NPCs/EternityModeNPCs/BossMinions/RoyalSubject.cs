@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -109,7 +110,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     NPC.velocity.Y = 0;
 
                     if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                        new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                    {
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                            Velocity = -NPC.velocity,
+                            DrawColor = Color.Goldenrod,
+                            Scale = new(0.5f),
+                            Lifetime = 14
+                        });
+                    }
                 }
                 else
                 {

@@ -1,5 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -31,8 +32,14 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             else
             {
                 float rotation = Main.rand.NextFloat(0, 2 * MathHelper.Pi);
-                Particle spark = new SparkParticle(npc.Center, (8f * Vector2.UnitX).RotatedBy(rotation), Color.OrangeRed, 0.15f, 5);
-                spark.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = npc.Center,
+                    Velocity = (8f * Vector2.UnitX).RotatedBy(rotation),
+                    DrawColor = Color.OrangeRed,
+                    Scale = new(0.15f),
+                    Lifetime = 5
+                });
             }
         }
 

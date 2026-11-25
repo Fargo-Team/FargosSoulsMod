@@ -1,11 +1,10 @@
-﻿using System;
-using System.Linq;
-using Fargowiltas;
+﻿using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
@@ -28,6 +27,9 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
+using System.Drawing;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -385,8 +387,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                         else if (Player.HasEffect<SupremeDashEffect>())
                             color = Color.Lerp(Color.GhostWhite, Color.Transparent, 0.5f);
                         Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * i / 10).RotatedByRandom(MathHelper.Pi / 10) * Main.rand.NextFloat(3, 8);
-                        Particle p = new SparkParticle(Player.Center, vel, color, 1, 30);
-                        p.Spawn();
+
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = Player.Center,
+                            Velocity = vel,
+                            DrawColor = color,
+                            Scale = new Vector2(1),
+                            Lifetime = 30,
+                        });
                     }
                 }
             }
@@ -450,9 +459,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
                     float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
                     Color c = Color.Lerp(Color.Black, Color.White, 0.25f) * lightLevel;
-                    Particle p = new SparkParticle(pos + vel, vel, c, 0.4f, Main.rand.Next(30, 61), false);
-                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.velocity.X.NonZeroSign();
-                    p.Spawn();
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = pos + vel,
+                        Velocity = vel,
+                        DrawColor = c,
+                        Scale = new Vector2(0.4f),
+                        Lifetime = Main.rand.Next(30, 61),
+                        Rotation = 10 * -vel.Y.NonZeroSign() * Player.velocity.X.NonZeroSign()
+                    });
                 }
             }
             else if (DashSpinRotation != 0)

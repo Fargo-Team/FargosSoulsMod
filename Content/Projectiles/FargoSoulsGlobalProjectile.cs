@@ -4,6 +4,7 @@ using Fargowiltas.Content.Projectiles.Explosives;
  
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
@@ -409,9 +410,14 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     for (int i = 0; i < 3; i++)
                     {
-                        Particle p = new SparkParticle(projectile.Center + projectile.velocity * 4,
-                            projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.7f, 1f), Color.OrangeRed, Main.rand.NextFloat(0.75f, 1.25f), 20, true, Color.Red);
-                        p.Spawn();
+                        SparkParticleEmitter.SpawnSparkWithBloom(new()
+                        {
+                            SpawnPosition = projectile.Center + projectile.velocity * 4,
+                            Velocity = projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.7f, 1f),
+                            DrawColor = Color.OrangeRed,
+                            Scale = new(Main.rand.NextFloat(0.75f, 1.25f)),
+                            Lifetime = 20
+                        }, Color.Red);
                     }
                     projectile.active = false;
                 }

@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Core;
@@ -79,7 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
                     if (Projectile.ai[2] <= 0) // damage the crystal
                     {
-                        FargoSoulsUtil.ScreenshakeRumble(1.5f);
+                        CameraSystem.StartUniversalScreenshake(1.5f, 5);
                         SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Volume = 2f }, p.Center);
                         crystal.SimpleStrikeNPC(WorldSavingSystem.MasochistModeReal ? 1000 : 400, (int)p.HorizontalDirectionTo(crystal.Center));
                         Projectile.ai[2] = 90;

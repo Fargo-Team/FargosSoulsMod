@@ -1,7 +1,7 @@
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -201,8 +201,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             if (!FargoSoulsUtil.HostCheck)
                 return;
-            if (!Main.dedServ)
-                ScreenShakeSystem.StartShake(5, shakeStrengthDissipationIncrement: 10f / 30);
+
+            CameraSystem.StartScreenshake(Projectile.Center, 5, 3);
             if (!Main.dedServ)
                 SoundEngine.PlaySound(SoundID.Thunder with { Volume = 0.8f, Pitch = 0.5f }, Projectile.Center);
             for (int i = 0; i < 8; i++)

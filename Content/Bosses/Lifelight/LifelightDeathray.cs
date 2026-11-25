@@ -1,7 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
-
-
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -136,8 +135,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 if (Main.rand.NextBool(3))
                     color = Color.Lerp(color, Color.Pink, Main.rand.NextFloat(0f, 0.6f));
 
-                new SparkParticle(position, velocity, color, Main.rand.NextFloat(1.5f, 1.9f), Main.rand.Next(25, 45),
-                    true, Color.PaleGoldenrod).Spawn();
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = position,
+                    Velocity = velocity,
+                    DrawColor = color,
+                    Scale = new(Main.rand.NextFloat(1.5f, 1.9f)),
+                    Lifetime = Main.rand.Next(25, 45)
+                }, Color.PaleGoldenrod);
             }
         }
     }

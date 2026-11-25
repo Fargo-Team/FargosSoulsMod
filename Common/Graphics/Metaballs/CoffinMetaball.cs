@@ -1,82 +1,81 @@
-﻿using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Metaballs
 {
-    public class CoffinMetaball : MetaballType
+    public class CoffinMetaball : Metaball
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
+        public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.CoffinSoulPixel.Asset.Value];
 
-        public override bool ShouldRender => ActiveParticleCount >= 1;
+        public override bool ShouldRender => CoffinMetaballParticle.CoffinMetaball.Count >= 1;
 
-        public override Color EdgeColor => Color.Lerp(Color.MediumPurple, Color.White, 0.5f);
-
-        public override Func<Texture2D>[] LayerTextures =>
-        [
-        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CoffinSoulPixel").Value
-        ];
-
-        public override bool LayerIsFixedToScreen(int layerIndex) => true;
-
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
-        public override bool DrawnManually => true;
-        public override void Load()
+        internal override void Update()
         {
-            On_Main.DrawNPCs += DrawMetaballs;
-            base.Load();
+            foreach (var p in CoffinMetaballParticle.CoffinMetaball)
+                p.Update();
+
+            CoffinMetaballParticle.CoffinMetaball.RemoveAll(p => p.Size <= 0);
         }
 
-        private static void DrawMetaballs(On_Main.orig_DrawNPCs orig, Main self, bool behindTiles)
+        internal override void PreDrawCallContent()
         {
-            var metaball = ModContent.GetInstance<CoffinMetaball>();
-            if (metaball.ShouldRender)
-            {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                metaball.RenderLayerWithShader();
-                Main.spriteBatch.ResetToDefault();
-            }
+            foreach (var p in CoffinMetaballParticle.CoffinMetaball)
+                p.Draw();
+        }
 
-            orig(self, behindTiles);
-        }
-        public override void UpdateParticle(MetaballInstance particle)
+        internal override void ClearInstances()
         {
-            ref float timer = ref particle.ExtraInfo[0];
-            if (++timer > 2)
-                particle.Size *= 0.92f;
-            particle.Velocity *= 0.99f;
-            particle.Velocity.Y += particle.ExtraInfo[1];
+            CoffinMetaballParticle.CoffinMetaball.Clear();
         }
+
+        public override bool FixedToScreen => true;
+        public override Color EdgeColor(int drawLayer) => Color.Lerp(Color.MediumPurple, Color.White, 0.5f);
+
+        public override DrawLayer[] DrawLayers => [DrawLayer.BeforeTiles_Solid, DrawLayer.BeforeNPCs];
+
     }
 
-    public class CoffinMetaballAfterNPC : MetaballType
+    public class CoffinMetaballParticle
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
+        internal static List<CoffinMetaballParticle> CoffinMetaball { get; private set; } = [];
 
-        public override bool ShouldRender => ActiveParticleCount >= 1;
+        public float Size;
+        public Vector2 Velocity;
+        public Vector2 Center;
 
-        public override Color EdgeColor => Color.Lerp(Color.MediumPurple, Color.White, 0.5f);
+        //public DrawLayer Layer;
 
-        public override Func<Texture2D>[] LayerTextures =>
-        [
-        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CoffinSoulPixel").Value
-        ];
-
-        public override bool LayerIsFixedToScreen(int layerIndex) => true;
-
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
-        public override bool DrawnManually => false;
-        public override void UpdateParticle(MetaballInstance particle)
+        private CoffinMetaballParticle(Vector2 center, Vector2 velocity, float size/*, DrawLayer drawLayer*/)
         {
-            ref float timer = ref particle.ExtraInfo[0];
-            if (++timer > 2)
-                particle.Size *= 0.92f;
-            particle.Velocity *= 0.99f;
-            particle.Velocity.Y += particle.ExtraInfo[1];
+            Size = size;
+            Velocity = velocity;
+            Center = center;
+            //Layer = drawLayer;
+        }
+
+        public void Update()
+        {
+            Size *= 0.92f;
+            Velocity *= 0.99f;
+            Center += Velocity;
+        }
+
+        public static void SpawnParticle(Vector2 center, Vector2 velocity, float size)
+        {
+            CoffinMetaball.Add(new(center, velocity, size/*, layer*/));
+        }
+
+        public void Draw()
+        {
+            Texture2D circle = FargoTexture.Metaballs.BasicCircle.Asset.Value;
+            ModContent.GetInstance<CoffinMetaball>().AddMetaballFill(new(circle, Center - Main.screenPosition, null, 0f, circle.Size() / 2f, Size, SpriteEffects.None), 1);
         }
     }
 }

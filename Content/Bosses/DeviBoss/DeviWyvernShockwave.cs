@@ -1,5 +1,4 @@
-﻿using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -65,7 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (Projectile.velocity.Length() < maxspd)
                 Projectile.velocity *= accel;
             else
-                Projectile.velocity = Projectile.velocity.ClampLength(0, maxspd);
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, maxspd);
 
         }
 

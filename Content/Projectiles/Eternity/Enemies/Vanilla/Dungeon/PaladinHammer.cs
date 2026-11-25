@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -37,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             if (Projectile.timeLeft < 30 && Projectile.Opacity == 0)
             {
                 if (Projectile.timeLeft > 15)
-                    FargoSoulsUtil.ScreenshakeRumble(1);
+                    CameraSystem.StartUniversalScreenshake(1, 5);
                 Vector2 pos = Projectile.Center + new Vector2(Main.rand.NextFloat(-100, 100), 0);
 
                 for (int j = 0; j < 100; j++)

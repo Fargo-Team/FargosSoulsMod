@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -172,8 +173,14 @@ namespace FargowiltasSouls.Content.Patreon.Potato
             for (int j = 0; j < 3; j++)
             {
                 Vector2 pos = projectile.Center + Main.rand.NextVector2Circular(projectile.width / 2, projectile.height / 2);
-                Particle p = new SparkParticle(pos, Vector2.Normalize(pos - projectile.Center) * Main.rand.NextFloat(2, 5), Color.Lerp(Color.Orange, Color.Red, Main.rand.NextFloat()), 0.2f, 20);
-                p.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = pos,
+                    Velocity = Vector2.Normalize(pos - projectile.Center) * Main.rand.NextFloat(2, 5),
+                    DrawColor = Color.Lerp(Color.Orange, Color.Red, Main.rand.NextFloat()),
+                    Scale = new(0.2f),
+                    Lifetime = 20
+                });
             }
             SoundEngine.PlaySound(RazorContainerTink with { Volume = 0.25f }, projectile.Center);
             projectile.velocity = velocity;

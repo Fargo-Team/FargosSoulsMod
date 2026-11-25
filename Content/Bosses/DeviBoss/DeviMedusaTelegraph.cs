@@ -1,6 +1,5 @@
 ﻿ 
 using FargowiltasSouls.Content.Bosses.DeviBoss;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -105,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             NPC parent = FargoSoulsUtil.NPCExists(npc);
             if (parent != null && parent.type == ModContent.NPCType<DeviBoss>())
             {
-                if (!parent.As<DeviBoss>().CanPetrify(Main.LocalPlayer))
+                if (!(parent.ModNPC as DeviBoss).CanPetrify(Main.LocalPlayer))
                 {
                     if (stareFade < 1)
                         stareFade += 0.1f;

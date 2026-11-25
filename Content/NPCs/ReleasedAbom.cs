@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
 using FargowiltasSouls.Core.Systems;
@@ -192,7 +193,7 @@ namespace FargowiltasSouls.Content.NPCs
 
             if (NPC.velocity.Y == 0 && landsound == false)
             {
-                FargoSoulsUtil.ScreenshakeRumble(5);
+                CameraSystem.StartUniversalScreenshake(5, 5);
                 SoundEngine.PlaySound(FargosSoundRegistry.MutantLand, NPC.Center);
                 NPC.ai[0] = 2;
                 landsound = true;

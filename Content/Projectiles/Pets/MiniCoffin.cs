@@ -57,8 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 Vector2 pos = Projectile.position;
                 pos += Main.rand.NextVector2FromRectangle(new(0, 0, Projectile.width, Projectile.height));
 
-                var metaball = ModContent.GetInstance<CoffinMetaball>();
-                metaball.CreateParticle(pos, Projectile.velocity / 2, Main.rand.NextFloat(4, 18), extraInfo0: -14, extraInfo1: -0.1f);
+                CoffinMetaballParticle.SpawnParticle(pos, Projectile.velocity / 2, 0.2f);
             }
 
             if (++Projectile.frameCounter > 8)

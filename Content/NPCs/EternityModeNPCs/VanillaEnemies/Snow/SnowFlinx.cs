@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -71,17 +72,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 {
                     SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.5f }, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item51 with { Volume = 0.5f }, npc.Center);
-                    if (!Main.dedServ)
+
+                    int minDistance = 700;
+                    float rumble = 2f;
+                    float dist = npc.Distance(Main.LocalPlayer.Center);
+                    if (dist > minDistance)
                     {
-                        int minDistance = 700;
-                        float rumble = 2f;
-                        float dist = npc.Distance(Main.LocalPlayer.Center);
-                        if (dist > minDistance)
-                        {
-                            rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
-                        }
-                        FargoSoulsUtil.ScreenshakeRumble(rumble);
+                        rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
                     }
+                    CameraSystem.StartUniversalScreenshake(rumble, 5);
+                    
                     
                     npc.velocity = 6 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
                     npc.rotation = npc.velocity.ToRotation() + MathHelper.PiOver2;

@@ -252,6 +252,11 @@ namespace FargowiltasSouls
                 Filters.Scene["FargowiltasSouls:Vortex"] = new Filter(Filters.Scene["MonolithVortex"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Nebula"] = new Filter(Filters.Scene["MonolithNebula"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Stardust"] = new Filter(Filters.Scene["MonolithStardust"].GetShader(), EffectPriority.Medium);
+
+                var edgeShader = FargowiltasSouls.Instance.Assets.Request<Effect>("Assets/Effects/Shaders/MaskEdge", AssetRequestMode.ImmediateLoad);
+                GameShaders.Misc["FargowiltasSouls:MaskEdge"] = new MiscShaderData(edgeShader, "EdgePass");
+                var maskShader = FargowiltasSouls.Instance.Assets.Request<Effect>("Assets/Effects/Shaders/Masking", AssetRequestMode.ImmediateLoad);
+                GameShaders.Misc["FargowiltasSouls:Masking"] = new MiscShaderData(maskShader, "MaskingPass");
                 #endregion shaders
             }
         }

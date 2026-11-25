@@ -1,11 +1,12 @@
-﻿using System;
-using System.IO;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -306,8 +307,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                             {
                                 NPC.localAI[0] = 0;
 
-                                if (!Main.dedServ && Main.LocalPlayer.active)
-                                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                                if (Main.LocalPlayer.active)
+                                    CameraSystem.StartScreenshake(NPC.Center, 10, 3);
 
                                 if (FargoSoulsUtil.HostCheck) // fireballs
                                 {

@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Projectiles.Enemies;
@@ -246,7 +247,14 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                             if (Math.Abs(NPC.velocity.X) > 5 && Main.rand.NextBool(5))
                             {
-                                new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.WhiteSmoke, 0.25f, 10).Spawn();
+                                SparkParticleEmitter.SpawnSpark(new()
+                                {
+                                    SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                    Velocity = -NPC.velocity,
+                                    DrawColor = Color.WhiteSmoke,
+                                    Scale = new Vector2(0.25f),
+                                    Lifetime = 10,
+                                });
                             }
                             // jump/collision checks
 

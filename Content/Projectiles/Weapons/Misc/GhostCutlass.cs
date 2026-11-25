@@ -1,8 +1,8 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Particles;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -66,8 +66,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.ai[0] = Projectile.timeLeft;
             Projectile.ai[1] = 3;
             Vector2 pos = target.position + new Vector2(Main.rand.NextFloat(0, target.width), Main.rand.NextFloat(0, target.height));
-            SparkParticle p = new(pos, pos.DirectionTo(target.Center) * 6, Color.Aqua, new Vector2(0.8f, 1), 10);
-            p.Spawn();
+
+            SparkParticleEmitter.SpawnSpark(new()
+            {
+                SpawnPosition = pos,
+                Velocity = pos.DirectionTo(target.Center) * 6,
+                DrawColor = Color.Aqua,
+                Scale = new Vector2(0.8f, 1),
+                Lifetime = 10,
+            });
 
             SoundEngine.PlaySound(SoundID.Item1 with { Pitch = 1, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest, Volume = 2 }, target.Center);
             SoundEngine.PlaySound(SoundID.NPCHit18 with { Pitch = 0.1f, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest, Volume = 0.5f}, target.Center);

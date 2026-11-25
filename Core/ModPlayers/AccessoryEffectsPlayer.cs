@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -22,11 +21,15 @@ using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -218,9 +221,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                             Color color = Color.Lime;
                             if (p % 2 == 0)
                                 color = Color.DeepPink;
-                            Particle s = new SparkParticle(Main.npc[i].Center, Main.rand.NextVector2CircularEdge(speed, speed) + Main.npc[i].velocity, color, 1f, 60, true, Color.White);
                             if (!Main.npc[i].buffImmune[ModContent.BuffType<MagicalCurseBuff>()])
-                                s.Spawn();
+                            {
+                                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                                {
+                                    SpawnPosition = Main.npc[i].Center,
+                                    Velocity = Main.rand.NextVector2CircularEdge(speed, speed) + Main.npc[i].velocity,
+                                    DrawColor = color,
+                                    Scale = new Vector2(1f),
+                                    Lifetime = 60,
+                                }, Color.White);
+                            }
                         }
                     }
                 }
@@ -234,11 +245,23 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color color = Color.Lime;
                     if (i % 2 == 0)
                         color = Color.DeepPink;
+                    // did this previous implementation ever work?? the method only runs for a frame..
+                    /* 
                     Particle s = new SparkParticle(Player.Bottom, Vector2.UnitX.RotatedBy(MathHelper.PiOver4 * i) * 5, color, 1f, 60, true, Color.White);
                     s.Velocity.Y -= 5;
                     if (s.Velocity.Y == 0)
                         s.Lifetime = 0; //kills bottom particle, pattern should look like a leaf or bulb kinda
                     s.Spawn();
+                    */
+
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = Player.Bottom,
+                        Velocity = Vector2.UnitX.RotatedBy(MathHelper.PiOver4 * i) * 5,
+                        DrawColor = color,
+                        Scale = new Vector2(1f),
+                        Lifetime = 60,
+                    }, Color.White);
                 }
             }
         }
@@ -249,8 +272,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.SetCooldown<BombKeyEffect>(3600);
 
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(Player.Center, 10, 3);
 
                 const int invulTime = 90;
                 Player.immune = true;
@@ -379,8 +402,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (Player.HasEffect<LihzahrdBoulders>())
                     {
-                        if (!Main.dedServ)
-                            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                        CameraSystem.StartScreenshake(Player.Center, 10, 3);
 
                         Player.SetImmuneTimeForAllTypes(Player.longInvince ? 30 : 20);
 
@@ -595,8 +617,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color color = Color.OrangeRed;
                     if (i % 2 == 0)
                         color = new Color(30, 0, 60);
-                    Particle s = new SparkParticle(Player.Center, Vector2.UnitX.RotatedBy(MathHelper.Pi / 8 * i) * 15, color, 2f, 60);
-                    s.Spawn();
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = Player.Center,
+                        Velocity = Vector2.UnitX.RotatedBy(MathHelper.Pi / 8 * i) * 15,
+                        DrawColor = color,
+                        Scale = new Vector2(2f),
+                        Lifetime = 60,
+                    });
                 }
 
                 Projectile.NewProjectile(Player.GetSource_EffectItem<PumpkingsCapeEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<Pumpscare>(), 0, 0f, Main.myPlayer);

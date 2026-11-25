@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -78,7 +79,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     if (AttackTimer <= 300)
                     {
                         SoundEngine.PlaySound(SoundID.Item14, npc.Center);
-                        FargoSoulsUtil.ScreenshakeRumble(2f);
+                        CameraSystem.StartUniversalScreenshake(2, 5);
                     }
                     if (FargoSoulsUtil.HostCheck)
                     {

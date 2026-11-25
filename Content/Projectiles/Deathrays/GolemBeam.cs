@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
@@ -101,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
                 if (Projectile.localAI[0] == descendTime && !Main.dedServ && Main.LocalPlayer.active)
                 {
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                    CameraSystem.StartScreenshake(npc.Center, 10, 3);
                     for (int i = -1; i <= 1; i += 2)
                     {
                         for (int j = 0; j < 50; j++)

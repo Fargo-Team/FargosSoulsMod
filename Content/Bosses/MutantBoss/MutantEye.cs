@@ -97,10 +97,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.frame = 0;
             }
 
-            var metaball = ModContent.GetInstance<MutantEyeMetaball>();
             Vector2 pos = Projectile.Center;
             pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            metaball.CreateParticle(pos, Projectile.velocity / 2, 2, Projectile.width);
+            MutantEyeMetaballParticle.SpawnParticle(pos, Projectile.velocity, 0.03125f, 0.1875f);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

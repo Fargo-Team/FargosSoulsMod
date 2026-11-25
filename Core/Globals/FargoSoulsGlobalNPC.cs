@@ -527,9 +527,8 @@ namespace FargowiltasSouls.Core.Globals
             {
                 if (Main.rand.NextBool(3) && !Main.gamePaused)
                 {
-                    var metaball = ModContent.GetInstance<HellZoneMetaball>();
                     Vector2 metaPos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
-                    metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(0.1f, 0.1f) * (SoulBurn ? 30 : 1), 50);
+                    SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(0.1f, 0.1f) * (SoulBurn ? 30 : 1), 0.78f, true);
                 }
                 Lighting.AddLight(npc.Center, TorchID.Ice);
             }
@@ -595,9 +594,8 @@ namespace FargowiltasSouls.Core.Globals
 
                     if (Main.rand.NextBool(8))
                     {
-                        var metaball = ModContent.GetInstance<CosmosMetaball>();
                         Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox) + npc.velocity;
-                        metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 2, 30, -Main.rand.NextFloat() / 12);
+                        CosmosMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 0.1f, 1.6f, -Main.rand.NextFloat() / 12);
                     }
                 }
             }
@@ -610,7 +608,7 @@ namespace FargowiltasSouls.Core.Globals
                     Color c = Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
 
                     ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
-                    SparkParticleEmitter.SpawnSparkWthBloom(p, bloomScale: new(0.375f, 0.75f));
+                    SparkParticleEmitter.SpawnSparkWithBloom(p, bloomScale: new(0.375f, 0.75f));
                 }
                 Lighting.AddLight(npc.Center, TorchID.Ichor);
                 drawColor.B = (byte)(drawColor.B * 0.66f);

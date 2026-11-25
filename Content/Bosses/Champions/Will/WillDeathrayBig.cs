@@ -1,6 +1,7 @@
 ﻿
 
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
@@ -109,7 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
             if (Main.LocalPlayer.active && !Main.dedServ)
             {
-                FargoSoulsUtil.ScreenshakeRumble(5);
+                CameraSystem.StartUniversalScreenshake(5, 5);
 
                 if (Projectile.localAI[0] < maxTime / 2)
                 {

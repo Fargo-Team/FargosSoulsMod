@@ -1,5 +1,6 @@
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -109,9 +110,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                             d.velocity -= Projectile.velocity / Main.rand.Next(8, 13);
                             d.noGravity = true;
                         }
-                        Particle p = new SparkParticle(pawpos, -Projectile.velocity / Main.rand.Next(8, 13) + Main.rand.NextVector2Circular(2, 2), Color.Black, 0.5f, 30);
-                        p.RotationSpeed = Main.rand.NextFloat(-1f, 1f);
-                        p.Spawn();
+
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = pawpos,
+                            Velocity = -Projectile.velocity / Main.rand.Next(8, 13) + Main.rand.NextVector2Circular(2, 2),
+                            DrawColor = Color.Black,
+                            Scale = new(0.5f),
+                            Lifetime = 30,
+                            Rotation = Main.rand.NextFloat(-1f, 1f)
+                        });
                     }
 
                     if (++ExplosionTimer >= 420)

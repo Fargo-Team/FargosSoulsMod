@@ -1,5 +1,6 @@
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Core;
@@ -106,8 +107,15 @@ namespace FargowiltasSouls.Content.Projectiles
                         float sparkTime = 15;
                         Vector2 sparkVel = (Projectile.Center - sparkCenter) / sparkTime;
                         float sparkScale = 2f - modifier * 1.2f;
-                        Particle spark = new SparkParticle(sparkCenter, sparkVel, color, sparkScale, (int)sparkTime);
-                        spark.Spawn();
+
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = sparkCenter,
+                            Velocity = sparkVel,
+                            DrawColor = color,
+                            Scale = new(sparkScale),
+                            Lifetime = (int)sparkTime
+                        });
                     }
                     break;
 
@@ -168,8 +176,14 @@ namespace FargowiltasSouls.Content.Projectiles
                         float sparkTime = 15;
                         Vector2 sparkVel = (Projectile.Center - sparkCenter) / sparkTime;
                         float sparkScale = 2f - modifier * 1.2f;
-                        Particle spark = new SparkParticle(sparkCenter, sparkVel, color, sparkScale, (int)sparkTime);
-                        spark.Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = sparkCenter,
+                            Velocity = sparkVel,
+                            DrawColor = color,
+                            Scale = new(sparkScale),
+                            Lifetime = (int)sparkTime
+                        });
                     }
                     break;
 

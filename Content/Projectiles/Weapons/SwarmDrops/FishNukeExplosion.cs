@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -46,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void AI()
         {
             if (!Projectile.hostile && Projectile.Distance(Main.LocalPlayer.Center) < 2000)
-                ScreenShakeSystem.StartShake(1, shakeStrengthDissipationIncrement: 10f / 30);
+                CameraSystem.StartScreenshake(Projectile.Center, 1, 3);
 
             Projectile.rotation = Projectile.ai[2];
             vfxinterpolant++;

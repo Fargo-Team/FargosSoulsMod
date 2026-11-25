@@ -1,7 +1,7 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Core.Graphics;
@@ -126,8 +126,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 SoundEngine.PlaySound(FargosSoundRegistry.Fizzle with { Volume = 0.4f }, player.Center);
                 for (int i = 0; i < 4; i++)
                 {
-                    Particle p = new SparkParticle(player.Bottom, -player.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(1f, 2f), Color.OrangeRed, 0.5f, 60);
-                    p.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = player.Bottom,
+                        Velocity = -player.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(1f, 2f),
+                        DrawColor = Color.OrangeRed,
+                        Scale = new(0.5f),
+                        Lifetime = 60
+                    });
                 }
             }
             if (sp.SquirrelRunTimer >= 60 * 3)

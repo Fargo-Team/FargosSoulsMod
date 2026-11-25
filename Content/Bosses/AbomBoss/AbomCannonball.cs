@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -101,7 +102,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (timeLeft > 0)
             {
                 SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-                ScreenShakeSystem.StartShake(5, shakeStrengthDissipationIncrement: 10f / 30);
+                CameraSystem.StartScreenshake(Projectile.Center, 5, 3);
 
                 Projectile.FargoSouls().GrazeCD = 0;
 
@@ -153,7 +154,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Vector2 drawPos = Projectile.Center;
             drawPos += Projectile.rotation.ToRotationVector2() * Projectile.scale * 4f; //offset axis of rotation so spin is more obvious
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 4f * Projectile.scale;

@@ -1,9 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -48,8 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
         public override void AI()
         {
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(6, 5);
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {

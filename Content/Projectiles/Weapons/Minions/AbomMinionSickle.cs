@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -73,8 +74,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Color yeller = Color.Yellow;
             for (int i = 0; i < 2; i++)
             {
-                Particle p = new SparkParticle(Projectile.Center, Projectile.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), yeller, Main.rand.NextFloat(0.6f, 1f), 50, true, Color.White);
-                p.Spawn();
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = Projectile.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f),
+                    DrawColor = yeller,
+                    Scale = new(Main.rand.NextFloat(0.6f, 1f)),
+                    Lifetime = 50
+                }, Color.White);
             }
         }
     }

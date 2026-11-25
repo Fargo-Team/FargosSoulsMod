@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -152,7 +153,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             else if (pColor.HasValue && Timer > timer)
             {
                 Vector2 pos = npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY;
-                new SparkParticle(pos, -1 * Vector2.UnitY, pColor.Value, 0.2f, 9).Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = pos,
+                    Velocity = -1 * Vector2.UnitY,
+                    DrawColor = pColor.Value,
+                    Scale = new(0.2f),
+                    Lifetime = 9
+                });
             }
         }
 
@@ -237,7 +245,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     for (int i = 0; i < 20; i++)
                     {
                         float rot = MathHelper.TwoPi * i / 20;
-                        new SparkParticle(npc.Center, 6 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 0.3f, 9).Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.Center,
+                            Velocity = 6 * Vector2.UnitX.RotatedBy(rot),
+                            DrawColor = Color.Purple,
+                            Scale = new(0.3f),
+                            Lifetime = 9
+                        });
                     }
                 }
                 if (Timer % 90 == 44)

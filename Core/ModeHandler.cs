@@ -8,6 +8,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
@@ -57,6 +58,113 @@ namespace FargowiltasSouls.Core
             On_UIWorldCreation.ClickDifficultyOption += ClickDifficultyOption_ClearModDifficulties;
 
             On_AWorldListItem.GetDifficulty += On_AWorldListItem_GetDifficulty;
+
+            On_UIWorldCreationPreview.DrawSelf += DrawSelf_SeyDifficulty;
+            IL_UIWorldCreationPreview.DrawSelf += DrawSelf_EternityPreview;
+        }
+
+        private static void DrawSelf_SeyDifficulty(On_UIWorldCreationPreview.orig_DrawSelf orig, UIWorldCreationPreview self, SpriteBatch sb)
+        {
+            if (!EternityMode && !MasochistMode)
+            {
+                orig(self, sb);
+                return;
+            }
+
+            // Arbitrary value to force the fallback case.
+            var prior = self._difficulty;
+            self._difficulty = byte.MaxValue;
+            try
+            {
+                orig(self, sb);
+            }
+            finally
+            {
+                self._difficulty = prior;
+            }
+        }
+
+        private static void DrawSelf_EternityPreview(ILContext il)
+        {
+            var c = new ILCursor(il);
+
+            var sbIndex = -1;       // arg
+            var positionIndex = -1; // loc
+            var colorIndex = -1;    // loc
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchLdloca(out positionIndex)
+            );
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchCall<Color>($"get_{nameof(Color.White)}"),
+                i => i.MatchStloc(out colorIndex)
+            );
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchLdfld<UIWorldCreationPreview>(nameof(UIWorldCreationPreview._difficulty))
+            );
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchSwitch(out _)
+            );
+
+            c.FindNext(
+                out _,
+                i => i.MatchLdarg(out sbIndex)
+            );
+
+            c.EmitLdarg(sbIndex);
+            c.EmitLdloc(positionIndex);
+            c.EmitLdloca(colorIndex);
+
+            c.EmitDelegate(
+                static (SpriteBatch sb, Vector2 position, ref Color color) =>
+                {
+                    if (!EternityMode && !MasochistMode)
+                    {
+                        return;
+                    }
+
+                    // Swap for maso assets if needed.
+                    var eternityBg = FargoTexture.UI.DifficultyPreview1.Asset.Value;
+
+                    sb.Draw(eternityBg, position, Color.White);
+                    color = Color.DarkGray;
+                }
+            );
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchLdfld<UIWorldCreationPreview>(nameof(UIWorldCreationPreview._difficulty))
+            );
+
+            c.GotoNext(
+                MoveType.After,
+                i => i.MatchSwitch(out _)
+            );
+
+            c.EmitLdarg(sbIndex);
+            c.EmitLdloc(positionIndex);
+            c.EmitLdloca(colorIndex);
+
+            c.EmitDelegate(
+                static (SpriteBatch sb, Vector2 position, ref Color color) =>
+                {
+                    if (!EternityMode && !MasochistMode)
+                    {
+                        return;
+                    }
+
+                    var eternityBg = FargoTexture.UI.DifficultyPreview2.Asset.Value;
+
+                    sb.Draw(eternityBg, position, color);
+                }
+            );
         }
 
         private static void ClickDifficultyOption_ClearModDifficulties(On_UIWorldCreation.orig_ClickDifficultyOption orig, UIWorldCreation self, UIMouseEvent evt, UIElement listeningElement)
@@ -114,7 +222,7 @@ namespace FargowiltasSouls.Core
 
             var eternityText = Mods.FargowiltasSouls.UI.EternityShort.GetText();
             var eternityDesc = Mods.FargowiltasSouls.UI.EternityDescriptionShort.GetText();
-            var eternityIcon = FargoTexture.UI.EternityModeIcon.Asset;
+            var eternityIcon = FargoTexture.UI.EternityModeIcon_WorldCreation.Asset;
 
             var eternityColor = EternityColor;
 

@@ -1,5 +1,7 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
@@ -265,8 +267,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 HitPlayer = true;
 
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
-                NPC.rotation = NPC.rotation.ToRotationVector2().RotateTowards(0f, 0.15f).ToRotation();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
+                NPC.rotation = NPC.rotation.AngleTowards(0f, 0.15f) * NPC.rotation.ToRotationVector2().Length();
                 NPC.velocity.X *= 0.9f;
 
                 SlamSnow();
@@ -292,8 +294,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             else
             {
 
-                NPC.rotation = NPC.rotation.ToRotationVector2().RotateTowards(0f, 0.15f).ToRotation();
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.rotation = NPC.rotation.AngleTowards(0f, 0.15f) * NPC.rotation.ToRotationVector2().Length();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
                 ShellInterpolate = MathHelper.Lerp(1, 0, (Timer - startTime) / endlag);
 
                 NPC.noTileCollide = false;
@@ -331,13 +333,21 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     new SmokeCloudParticle(projPos, dustVel, Color.HotPink, 30, 0.2f, 1f).Spawn();
                     projPos.Y -= 8;
                     projPos.X += Main.rand.NextFloat(-14, 14);
-                    new SparkParticle(projPos, dustVel, Color.HotPink, 0.5f, 15, true, Color.White).Spawn();
+
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = projPos,
+                        Velocity = dustVel,
+                        DrawColor = Color.HotPink,
+                        Scale = new(0.5f),
+                        Lifetime = 15
+                    }, Color.White);
                 }
 
             }
 
-            NPC.direction = NPC.spriteDirection = (int)NPC.HorizontalDirectionTo(player.Center);
-            NPC.velocity.X += NPC.HorizontalDirectionTo(player.Center) * 0.02f;
+            NPC.direction = NPC.spriteDirection = (int)NPC.DirectionTo(player.Center).X.NonZeroSign();
+            NPC.velocity.X += NPC.DirectionTo(player.Center).X.NonZeroSign() * 0.02f;
             NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -1, 1);
             if (NPC.collideX)
             {
@@ -386,9 +396,9 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.noTileCollide = true;
                 NPC.noGravity = true;
 
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
 
-                Vector2 desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 400;
+                Vector2 desiredPos = player.Center + Vector2.UnitX * NPC.DirectionTo(player.Center).X.NonZeroSign() * 400;
                 Movement(desiredPos, 20f, 1f);
 
                 ShellInterpolate = (float)Timer * 2f / prepTime;
@@ -423,7 +433,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             else if (substate == 2) // line up for slam
             {
                 Vector2 desiredPos = player.Center - Vector2.UnitY * 400;
-                NPC.rotation = NPC.rotation.ToRotationVector2().RotateTowards(NPC.DirectionTo(desiredPos).ToRotation(), 0.1f).ToRotation();
+                NPC.rotation = NPC.rotation.AngleTowards(NPC.DirectionTo(desiredPos).ToRotation(), 0.1f) * NPC.rotation.ToRotationVector2().Length();
                 NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.DirectionTo(desiredPos) * Math.Min(18f, NPC.Distance(desiredPos)), 0.1f);
                 //Movement(desiredPos, speedMultiplier: 2.4f);
                 if (NPC.Distance(player.Center) < 400)
@@ -444,8 +454,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 HitPlayer = true;
                 
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
-                NPC.rotation = NPC.rotation.ToRotationVector2().RotateTowards(0f, 0.15f).ToRotation();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
+                NPC.rotation = NPC.rotation.AngleTowards(0f, 0.15f) * NPC.rotation.ToRotationVector2().Length();
                 NPC.velocity.X *= 0.9f;
 
                 SlamSnow();
@@ -474,8 +484,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             }
             else // endlag
             {
-                NPC.rotation = NPC.rotation.ToRotationVector2().RotateTowards(0f, 0.15f).ToRotation();
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.rotation = NPC.rotation.AngleTowards(0f, 0.15f) * NPC.rotation.ToRotationVector2().Length();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
                 ShellInterpolate = MathHelper.Lerp(1, 0, Timer / endlag);
 
                 NPC.noTileCollide = false;
@@ -558,14 +568,14 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             }
             else if (substate == 2 || substate == 3) // slam 1 and slam 2
             {
-                NPC.velocity.X += xAcc * NPC.HorizontalDirectionTo(player.Center);
+                NPC.velocity.X += xAcc * NPC.DirectionTo(player.Center).X.NonZeroSign();
                 NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -maxVelX, maxVelX);
                 if (SlamHandling())
                     return;
             }
             else if (substate == 4) // await final slam telegraph
             {
-                NPC.velocity.X += xAcc * NPC.HorizontalDirectionTo(player.Center);
+                NPC.velocity.X += xAcc * NPC.DirectionTo(player.Center).X.NonZeroSign();
                 NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -maxVelX, maxVelX);
 
                 if (Timer > 20)
@@ -623,8 +633,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             else // endlag
             {
                 NPC.velocity.X *= 0.9f;
-                NPC.rotation = NPC.rotation.ToRotationVector2().RotateTowards(0f, 0.3f).ToRotation();
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.rotation = NPC.rotation.AngleTowards(0f, 0.3f) * NPC.rotation.ToRotationVector2().Length();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
                 ShellInterpolate = MathHelper.Lerp(1, 0, Timer / endlag);
 
                 NPC.noTileCollide = false;
@@ -965,7 +975,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 {
                     rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
                 }
-                FargoSoulsUtil.ScreenshakeRumble(rumble);
+                CameraSystem.StartUniversalScreenshake(rumble, 5);
             }
         }
         private static bool Grounded(NPC npc) => npc.velocity.Y == 0 || NPCInAnyTiles(npc);

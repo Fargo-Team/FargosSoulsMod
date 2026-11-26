@@ -1,6 +1,5 @@
 ﻿
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -96,7 +95,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<AbomDeathray>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0], Projectile.ai[1]);
                 if (p.IsWithinBounds(Main.maxProjectiles))
                 {
-                    Main.projectile[p].As<AbomDeathray>().fadeStart = true;
+                    var deathray = Main.projectile[p]?.ModProjectile as AbomDeathray;
+                    deathray?.fadeStart = true;
                 }
             }
         }

@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -194,7 +195,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             if (Timer == 1)
                 BeginAnimation(npc, (int)AnimStates.Concentrating);
-            new SparkParticle(npc.Center - 6 * npc.direction * Vector2.UnitX - 9 * Vector2.UnitY, -5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Pink, 0.2f, 8).Spawn();
+
+            SparkParticleEmitter.SpawnSpark(new()
+            {
+                SpawnPosition = npc.Center - 6 * npc.direction * Vector2.UnitX - 9 * Vector2.UnitY,
+                Velocity = -5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                DrawColor = Color.Pink,
+                Scale = new(0.2f),
+                Lifetime = 8
+            });
             if (FargoSoulsUtil.HostCheck && Timer % 45 == 1 && Timer < 45 * 10 && npc.HasValidTarget)
             {
                 Player player = Main.player[npc.target];

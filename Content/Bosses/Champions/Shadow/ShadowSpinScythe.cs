@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 {
     public class ShadowSpinScythe : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.SpookySpinScythe.KEY;
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.DeathSpinScythe.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 100;
@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.hostile = true;
-            Projectile.Opacity = 0.66f;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
         public ref float Owner => ref Projectile.ai[0];

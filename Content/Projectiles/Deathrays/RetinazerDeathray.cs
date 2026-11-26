@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Layering;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
@@ -68,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (WorldSavingSystem.MasochistModeReal)
             {
                 maxScale = 5f;
-                FargoSoulsUtil.ScreenshakeRumble(6);
+                CameraSystem.StartUniversalScreenshake(6, 5);
             }
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)

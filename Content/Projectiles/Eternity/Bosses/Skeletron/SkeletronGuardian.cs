@@ -104,10 +104,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
             if (Projectile.Opacity > 0.75f)
             {
-                var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
                 //metaPos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
-                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, Projectile.width * 1.2f);
+                SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, 0.7875f);
             }
 
             Projectile.frameCounter++;

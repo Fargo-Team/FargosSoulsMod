@@ -1,62 +1,92 @@
-﻿using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Metaballs
 {
-    public class MutantEyeMetaball : MetaballType
+    public class MutantEyeMetaball : Metaball
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
+        public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.CosmosMetaballLayer.Asset.Value];
 
-        public override bool ShouldRender => ActiveParticleCount >= 1;
+        public override bool ShouldRender => true;
 
-        public override Color EdgeColor => Color.DodgerBlue;
+        public override Color EdgeColor(int drawLayer) => Color.DodgerBlue;
 
-        public override Func<Texture2D>[] LayerTextures =>
-        [
-        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CosmosMetaballLayer").Value
-        ];
+        public override DrawLayer[] DrawLayers => [DrawLayer.BeforeNPCs, DrawLayer.AfterNPCs];
 
-        public override bool LayerIsFixedToScreen(int layerIndex) => true;
+        public override bool FixedToScreen => true;
 
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 7f && particle.ExtraInfo[0] == 0;
-        public override bool DrawnManually => true;
-        public override void Load()
+        internal override void Update()
         {
-            On_Main.DrawNPCs += DrawMetaballs;
-            base.Load();
+            foreach (var p in MutantEyeMetaballParticle.MutantEyeMetaball)
+                p.Update();
+
+            MutantEyeMetaballParticle.MutantEyeMetaball.RemoveAll(p => p.Size <= 0.01f);
         }
 
-        private static void DrawMetaballs(On_Main.orig_DrawNPCs orig, Main self, bool behindTiles)
+        internal override void PreDrawCallContent()
         {
-            var metaball = ModContent.GetInstance<MutantEyeMetaball>();
-            if (metaball.ShouldRender)
-            {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                metaball.RenderLayerWithShader();
-                Main.spriteBatch.ResetToDefault();
-            }
-
-            orig(self, behindTiles);
+            foreach (var p in MutantEyeMetaballParticle.MutantEyeMetaball)
+                p.Draw();
         }
-        public override void UpdateParticle(MetaballInstance particle)
+
+        internal override void ClearInstances()
         {
-            ref float sizeToGrow = ref particle.ExtraInfo[0];
-            if (particle.Size < sizeToGrow)
+            MutantEyeMetaballParticle.MutantEyeMetaball.Clear();
+        }
+
+    }
+
+    public class MutantEyeMetaballParticle
+    {
+        internal static List<MutantEyeMetaballParticle> MutantEyeMetaball { get; private set; } = [];
+
+        public float Size;
+        public Vector2 Velocity;
+        public Vector2 Center;
+
+        public float SizeToGrow;
+
+        private MutantEyeMetaballParticle(Vector2 center, Vector2 velocity, float size, float sizeToGrow)
+        {
+            Size = size;
+            Velocity = velocity;
+            Center = center;
+            SizeToGrow = sizeToGrow;
+        }
+
+        public void Update()
+        {
+            Center += Velocity;
+            if (Size < SizeToGrow)
             {
-                particle.Size *= 1.5f;
-                particle.Velocity += Main.rand.NextVector2Circular(0.3f, 0.3f);
+                Size *= 1.5f;
+                Velocity += Main.rand.NextVector2Circular(0.3f, 0.3f);
             }
             else
             {
-                sizeToGrow = 0;
-                particle.Size *= 0.9f;
-                particle.Velocity *= 0.9f;
+                SizeToGrow = 0;
+                Size *= 0.9f;
+                Velocity *= 0.9f;
             }
+        }
+
+        public static void SpawnParticle(Vector2 center, Vector2 velocity, float size, float sizeToGrow)
+        {
+            MutantEyeMetaball.Add(new(center, velocity, size, sizeToGrow));
+        }
+
+        public void Draw()
+        {
+            Texture2D baseTex = FargoTexture.Metaballs.BasicCircle.Asset.Value;
+
+            ModContent.GetInstance<MutantEyeMetaball>().AddMetaballFill(new(baseTex, Center - Main.screenPosition, null, 0f, baseTex.Size() / 2f, Size, SpriteEffects.None), 1);
         }
     }
 }

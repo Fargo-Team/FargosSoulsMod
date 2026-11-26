@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using Luminance.Core.Graphics;
@@ -77,8 +78,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.hide = false;
                 Projectile.position.Y -= 144 * Projectile.scale;
 
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder") { Volume = 0.8f, Pitch = 0.5f }, Projectile.Center);

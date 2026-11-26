@@ -10,6 +10,7 @@ using FargowiltasSouls.Content.Items.Armor.Eternal;
 using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Summons;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.EModeAdvisor;
 using FargowiltasSouls.Core.Systems;
 using System;

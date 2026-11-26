@@ -41,6 +41,11 @@ TitleLinks: {
 	// Github: Github
 }
 
+Controls: {
+	// LeftClick: Left Click
+	// RightClick: Right Click
+}
+
 ExpandedStandard:
 	'''
 	禁用永恒或受虐模式
@@ -92,9 +97,6 @@ DisplayEquipped: 显示已装备的饰品效果
 SearchText: 搜索……
 MainMenu: Fargo's
 // BaronMenu: Riptide
-DisabledUnequipped: 禁用：未装备
-ActiveSkills: 主动技能
-AvailableSkills: 可用技能
 SelectDifficulty: 选择难度
 NoRespawn: 禁止重生：在{0}多人模式中每个玩家每场Boss战只能重生一次！
 // GameModeCategory: Game Modes
@@ -135,4 +137,16 @@ Categories: {
 	// Ranged: Ranged
 	// Magic: Magic
 	// Summon: Summoner
+}
+
+ActiveSkillsUI: {
+	// ActiveSkills: Active Skills
+	// AvailableSkills: Available Skills
+	// DisabledUnequipped: Disabled: Not equipped
+	// DragSkill: Drag Skill
+	// UnbindSkill: Unbind Skill
+	// Unbound: Unbound
+	// SkillUnbound: Skill is not bound!
+	// SkillBound: Skill is bound to {0}!
+	// SkillUnequipped: Skill is not equipped!
 }

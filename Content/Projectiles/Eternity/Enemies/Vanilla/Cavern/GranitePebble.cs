@@ -1,5 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -96,8 +97,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                     {
                         float sparkRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
 
-
-                        new SparkParticle(Projectile.Center + 5 * Vector2.UnitX.RotatedBy(sparkRot), 3 * Vector2.UnitX.RotatedBy(sparkRot), Color.Lerp(Color.SkyBlue, Color.Blue, 0.8f), 0.3f, 15).Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = Projectile.Center + 5 * Vector2.UnitX.RotatedBy(sparkRot),
+                            Velocity = 3 * Vector2.UnitX.RotatedBy(sparkRot),
+                            DrawColor = Color.Lerp(Color.SkyBlue, Color.Blue, 0.8f),
+                            Scale = new(0.3f),
+                            Lifetime = 15
+                        });
                     }
 
                     State = 2;

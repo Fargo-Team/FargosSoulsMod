@@ -1,5 +1,4 @@
 using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;

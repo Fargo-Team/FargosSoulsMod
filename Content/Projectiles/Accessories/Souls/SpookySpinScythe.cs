@@ -190,7 +190,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D t = TextureAssets.Projectile[Type].Value;
+            Texture2D t = (Main.player[Projectile.owner] != null && Main.player[Projectile.owner].HasEffect<ShadowForceDashEffect>()) ? FargoTexture.Content.Projectiles.Accessories.Souls.DeathSpinScythe.Asset.Value : TextureAssets.Projectile[Type].Value;
             SpriteEffects effects = Direction > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Main.EntitySpriteDraw(t, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2, Projectile.scale, effects);
             return false;

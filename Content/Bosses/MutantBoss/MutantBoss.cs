@@ -1,7 +1,8 @@
-using Fargowiltas.Content.NPCs.MutantNPC;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
  
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -1460,8 +1461,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[1] == 20)
             {
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(NPC.Center, 10, 3);
 
                 //moon chain explosions
                 int explosions = 0;
@@ -1535,8 +1536,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[2] == 0)
             {
-                if (NPC.ai[1] < 60 && !Main.dedServ && Main.LocalPlayer.active)
-                    FargoSoulsUtil.ScreenshakeRumble(6);
+                if (NPC.ai[1] < 60 && Main.LocalPlayer.active)
+                    CameraSystem.StartUniversalScreenshake(6, 5);
             }
             else
             {
@@ -2435,8 +2436,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[1] == chainTimeToTravel + wofTimeToTravel)
             {
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(NPC.Center, 10, 3);
             }
 
             float trueWaitTime = waitTime;
@@ -2451,7 +2452,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!Main.dedServ && Main.LocalPlayer.active)
                 {
                     SoundEngine.PlaySound(SoundID.NPCDeath10, NPC.Center);
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                    CameraSystem.StartScreenshake(NPC.Center, 10, 3);
                 }
 
                 ChooseNextAttack(11, 13, 19, 21, 24, 33, 41, 42, 44, 45);
@@ -2610,8 +2611,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 120 : 180))
             {
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    FargoSoulsUtil.ScreenshakeRumble(5);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartUniversalScreenshake(5, 5);
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -2971,7 +2972,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 if (NPC.ai[1] == startup + flyOverTime + burstWindup)
                 {
-                    FargoSoulsUtil.ScreenshakeRumble(7f);
+                    CameraSystem.StartUniversalScreenshake(7, 5);
                     NPC.velocity.Y = -15f;
 
                     if (FargoSoulsUtil.HostCheck)
@@ -3550,8 +3551,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 DramaticTransition(true);
             }
 
-            if (NPC.ai[1] < 60 && !Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            if (NPC.ai[1] < 60 && Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(6, 5);
 
             if (NPC.ai[1] == 360)
             {

@@ -756,7 +756,7 @@ ValhallaKnightEnchant: {
 		Allows the usage of hooks without dismounting
 		'Valhalla calls'
 		''' */
-	// WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
+	// WizardEffect: Increased acceleration boost to 2x
 }
 
 VortexEnchant: {

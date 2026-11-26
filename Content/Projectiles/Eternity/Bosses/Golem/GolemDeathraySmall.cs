@@ -91,14 +91,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             int direction = Math.Sign(Projectile.velocity.Y);
             int amount = 2;
-            float scale = 50;
+            float scale = 0.25f;
 
             for (int i = 0; i < amount; i++)
             {
                 Vector2 velocity = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(5, 0.5f)) * direction;
                 Vector2 spawnPos = Projectile.Center + Main.rand.NextVector2Circular(10, 10);
 
-                ModContent.GetInstance<FlameMetaball>().CreateParticle(spawnPos, velocity, scale);
+                GolemFlameMetaballParticle.SpawnParticle(spawnPos, velocity, scale);
             }
         }
         private static Core.WrapperShaderData<ShaderEffect.Projectiles.GolemGeyserShader.Parameters> Shader;

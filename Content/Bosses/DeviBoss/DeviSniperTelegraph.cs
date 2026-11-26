@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -96,8 +97,15 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 for (int i = 0; i < 5; i++)
                 {
                     Vector2 vel = dir.RotateRandom(MathHelper.PiOver2 * 0.35f) * Main.rand.NextFloat(8f, 20f);
-                    SparkParticle p = new(sparkpos - Vector2.One * 5 + Main.rand.NextVector2Square(10, 10), vel, Color.OrangeRed, 0.5f, 15);
-                    p.Spawn();
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = sparkpos - Vector2.One * 5 + Main.rand.NextVector2Square(10, 10),
+                        Velocity = vel,
+                        DrawColor = Color.OrangeRed,
+                        Scale = new(0.5f),
+                        Lifetime = 15
+                    });
                 }
             }
         }

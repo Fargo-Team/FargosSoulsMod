@@ -1,6 +1,8 @@
 ﻿using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.NPCs;
@@ -922,7 +924,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (DeathTimer == 100 || DeathTimer == 200 || DeathTimer == 250)
             {
                 screenshake += 2;
-                FargoSoulsUtil.ScreenshakeRumble(screenshake);
+                CameraSystem.StartUniversalScreenshake(screenshake, 5);
                 SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 0.6f }, npc.Center);
             }
 
@@ -931,20 +933,37 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 Vector2 pos = npc.Center + 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
                 scaleMult = (DeathTimer - 180) / 23f;
-                p = new SparkParticle(pos, Vector2.UnitX.RotatedBy((pos - npc.Center).ToRotation()), Color.Teal, scaleMult * 0.1f, 10);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = pos,
+                    Velocity = Vector2.UnitX.RotatedBy((pos - npc.Center).ToRotation()),
+                    DrawColor = Color.Teal,
+                    Scale = new(scaleMult * 0.1f),
+                    Lifetime = 10
+                });
             }
 
             if (DeathTimer >= 270)
             {
                 // eye glow
                 scaleMult = (DeathTimer - 270) / 14f;
-                p = new SparkParticle(mutantEyePos, Vector2.UnitY, Color.Teal, 1.5f, 120);
-                p.Scale *= scaleMult;
-                p.Spawn();
-                p = new SparkParticle(mutantEyePos, Vector2.UnitX, Color.Teal, 1.5f, 120);
-                p.Scale *= scaleMult;
-                p.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = mutantEyePos,
+                    Velocity = Vector2.UnitY,
+                    DrawColor = Color.Teal,
+                    Scale = new(1.5f * scaleMult),
+                    Lifetime = 120
+                });
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = mutantEyePos,
+                    Velocity = Vector2.UnitX,
+                    DrawColor = Color.Teal,
+                    Scale = new(1.5f * scaleMult),
+                    Lifetime = 120
+                });
 
                 // explosions
                 if (DeathTimer % 5 == 0)
@@ -957,13 +976,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         proj.scale *= 0.43f * scaleMult;
                     }
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
-                    FargoSoulsUtil.ScreenshakeRumble((DeathTimer - 270) / 15f);
+                    CameraSystem.StartUniversalScreenshake((DeathTimer - 270) / 15f, 5);
                 }
             }
             // grand finale
             if (DeathTimer == 298)
             {
-                FargoSoulsUtil.ScreenshakeRumble(7f);
+                CameraSystem.StartUniversalScreenshake(7, 5);
                 SoundEngine.PlaySound(FargosSoundRegistry.MutantKSKill, npc.Center);
             }
         }

@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
@@ -136,14 +137,32 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 for (int i = 0; i < 5; i++)
                 {
                     Vector2 position = player.Center + new Vector2(0, Main.rand.NextFloat(20, 40)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle green = new SparkParticle(position, (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f, Color.LightSeaGreen, 0.5f, 20);
-                    green.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = position,
+                        Velocity = (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f,
+                        DrawColor = Color.LightSeaGreen,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                     position = player.Center + new Vector2(0, Main.rand.NextFloat(20, 40)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle red = new SparkParticle(position, (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f, Color.Red, 0.5f, 20);
-                    red.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = position,
+                        Velocity = (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f,
+                        DrawColor = Color.Red,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                     position = player.Center + new Vector2(0, Main.rand.NextFloat(20, 40)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle white = new SparkParticle(position, (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f, Color.White, 0.5f, 20);
-                    white.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = position,
+                        Velocity = (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f,
+                        DrawColor = Color.White,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                 }
             }
         }

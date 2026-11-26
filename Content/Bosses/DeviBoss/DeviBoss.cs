@@ -1168,7 +1168,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Projectile? proj = null;
                 foreach (var p in Main.ActiveProjectiles)
                 {
-                    if (p.TypeAlive<DeviMedusaTelegraph>() && p.As<DeviMedusaTelegraph>().npc == NPC.whoAmI)
+                    if (p.TypeAlive<DeviMedusaTelegraph>() && (p.ModProjectile as DeviMedusaTelegraph)?.npc == NPC.whoAmI)
                     {
                         proj = p;
                         break;
@@ -1336,7 +1336,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             float f = Main.rand.NextFloat() * 6.283185f;
                             float num2 = Main.rand.NextFloat();
                             ParticleSpawnSettings p = new() { SpawnPosition = NPC.Center + f.ToRotationVector2() * (110 + 600 * num2), Velocity = (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), DrawColor = Color.Lerp(Color.White, Color.DeepPink, Main.rand.NextFloat()) * 0.4f, Lifetime = 40, AdjustToLightColor = true, Scale = new(0.33f, 1f)};
-                            SparkParticleEmitter.SpawnSparkWthBloom(p, Color.DeepPink, 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeNPCs);
+                            SparkParticleEmitter.SpawnSparkWithBloom(p, Color.DeepPink, 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeNPCs);
                         }
                     }
                 }

@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -267,8 +267,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                 }
 
-                if (Strength >= 5 && !Main.dedServ && Main.LocalPlayer.active && Main.LocalPlayer.Distance(Projectile.Center) < 1600)
-                    ScreenShakeSystem.StartShake(2, shakeStrengthDissipationIncrement: 0.1f);
+                if (Strength >= 5 && Main.LocalPlayer.active && Main.LocalPlayer.Distance(Projectile.Center) < 1600)
+                    CameraSystem.StartScreenshake(Projectile.Center, 2, 10);
 
 
                 if (Projectile.velocity.X != oldVelocity.X)
@@ -356,7 +356,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.MutantSword, Projectile.Center);
                     if (Main.LocalPlayer.active && Main.LocalPlayer.Distance(Projectile.Center) < 1600)
-                        ScreenShakeSystem.StartShake(2 * Strength, shakeStrengthDissipationIncrement: 10f / 30);
+                        CameraSystem.StartScreenshake(Projectile.Center, 2 * Strength, 3);
                 }
 
                 int max = 2 * (int)Strength;

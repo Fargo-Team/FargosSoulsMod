@@ -1,9 +1,7 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -24,6 +22,9 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -342,8 +343,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     {
                         NPC.ai[1] = 1;
 
-                        if (!Main.dedServ && Main.LocalPlayer.active)
-                            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                        if (Main.LocalPlayer.active)
+                            CameraSystem.StartScreenshake(NPC.Center, 10, 3);
 
                         SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
 
@@ -382,8 +383,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                         SoundEngine.PlaySound(new SoundStyle("Fargowiltas/Assets/Sounds/CityBusterExplosion") with { Pitch = 1f, Volume = 0.6f }, NPC.Center);
 
-                        if (!Main.dedServ && Main.LocalPlayer.active)
-                            ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                        if (Main.LocalPlayer.active)
+                            CameraSystem.StartScreenshake(NPC.Center, 10, 3);
 
                         if (NPC.ai[3] == 0) //solar
                         {
@@ -757,8 +758,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
                                 if (WorldSavingSystem.EternityMode && NPC.localAI[2] != 0f) //emode p2, do chain blasts
                                 {
-                                    if (!Main.dedServ && Main.LocalPlayer.active)
-                                        ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                                    if (Main.LocalPlayer.active)
+                                        CameraSystem.StartScreenshake(NPC.Center, 10, 3);
                                     SoundEngine.PlaySound(new SoundStyle("Fargowiltas/Assets/Sounds/CityBusterExplosion") with { Pitch = 1f, Volume = 0.4f }, NPC.Center);
                                     if (FargoSoulsUtil.HostCheck) //chain explosions
                                     {
@@ -1792,7 +1793,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 glowColor *= NPC.Opacity;
 
-                spriteBatch.UseBlendState(BlendState.Additive);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             }
 
             if (NPC.localAI[2] != 0 || Animation == -4f)
@@ -1819,7 +1821,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             if (!NPC.IsABestiaryIconDummy)
             {
-                spriteBatch.UseBlendState(BlendState.NonPremultiplied);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             }
 
             Main.EntitySpriteDraw(npcTex, drawPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
@@ -1828,7 +1831,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 Main.EntitySpriteDraw(npcGlow2, drawPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glowColor, NPC.rotation, origin2, NPC.scale, effects, 0);
 
-                spriteBatch.UseBlendState(BlendState.Additive);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
                 Main.EntitySpriteDraw(npcGlow2, drawPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glowColor, NPC.rotation, origin2, NPC.scale, effects, 0);
 

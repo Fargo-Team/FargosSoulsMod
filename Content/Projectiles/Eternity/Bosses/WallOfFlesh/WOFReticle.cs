@@ -1,4 +1,5 @@
- 
+
+using FargowiltasSouls.Common.Graphics.Camera;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -74,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), spawnPos, vel / 3, ModContent.ProjectileType<WOFChain>(), Projectile.damage, 0f, Main.myPlayer, Projectile.Center.X, Projectile.Center.Y, randAngle);
 
-                    FargoSoulsUtil.ScreenshakeRumble(4);
+                    CameraSystem.StartUniversalScreenshake(4, 5);
 
                     SoundEngine.PlaySound(SoundID.NPCDeath13 with { Volume = 0.5f }, Projectile.Center);
 

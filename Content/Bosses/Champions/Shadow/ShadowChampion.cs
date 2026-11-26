@@ -84,6 +84,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
         public override void AI()
         {
             EModeGlobalNPC.championBoss = NPC.whoAmI;
+            Main.dayTime = false;
+            Main.time = 16200; //midnight
 
             Player player = Main.player[NPC.target];
             Vector2 targetPos;
@@ -468,7 +470,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.Blackout, 300);
+            target.AddBuff(BuffID.Obstructed, 60);
         }
 
         public override void BossLoot(ref int potionType)

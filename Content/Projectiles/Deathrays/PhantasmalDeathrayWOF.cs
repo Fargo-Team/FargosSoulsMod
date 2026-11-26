@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -62,10 +62,10 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (WorldSavingSystem.MasochistModeReal)
             {
                 maxScale = 5f;
-                FargoSoulsUtil.ScreenshakeRumble(6);
+                CameraSystem.StartUniversalScreenshake(6, 5);
             }
             else
-                FargoSoulsUtil.ScreenshakeRumble(3);
+                CameraSystem.StartUniversalScreenshake(3, 5);
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
             {

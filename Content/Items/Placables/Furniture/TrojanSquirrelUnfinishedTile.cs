@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class TrojanSquirrelUnfinished : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.TrojanSquirrelUnfinished.KEY;
 
         public override void SetDefaults()
@@ -22,6 +23,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
     }
     public class TrojanSquirrelUnfinishedTile : ModTile
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.TrojanSquirrelUnfinishedTile.KEY;
         public override void SetStaticDefaults()
         {

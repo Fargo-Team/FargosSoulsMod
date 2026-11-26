@@ -1,4 +1,4 @@
-using System;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
@@ -7,6 +7,7 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -69,7 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
 
             if (Main.LocalPlayer.active)
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
             if (FargoSoulsUtil.HostCheck)
             {
@@ -119,8 +120,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 vel = vel * 0.6f + 0.4f * sparkVel * vel.SafeNormalize(Vector2.UnitX);
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
                 offset /= 30;
-                Particle p = new SparkParticle(Projectile.Center + offset, vel, Color.DarkGoldenrod, 1f, sparkDuration, true, Color.Goldenrod);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = Projectile.Center + offset,
+                    Velocity = vel,
+                    DrawColor = Color.DarkGoldenrod,
+                    Scale = new(1f),
+                    Lifetime = sparkDuration
+                }, Color.Goldenrod);
             }
 
             // smoke

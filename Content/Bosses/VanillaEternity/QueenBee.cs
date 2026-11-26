@@ -1,4 +1,5 @@
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -266,7 +267,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     npc.velocity.Y = 0;
 
                                     if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                                        new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                    {
+                                        SparkParticleEmitter.SpawnSpark(new()
+                                        {
+                                            SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                            Velocity = -npc.velocity,
+                                            DrawColor = Color.Goldenrod,
+                                            Scale = new(0.5f),
+                                            Lifetime = 14
+                                        });
+                                    }
                                 }
                                 else
                                 {
@@ -276,7 +286,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     npc.rotation = dashDir.ToRotation();
 
                                     if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                                        new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                    {
+                                        SparkParticleEmitter.SpawnSpark(new()
+                                        {
+                                            SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                            Velocity = -npc.velocity,
+                                            DrawColor = Color.Goldenrod,
+                                            Scale = new(0.5f),
+                                            Lifetime = 14
+                                        });
+                                    }
                                 }
                                 Dashing = true;
                             }
@@ -371,7 +390,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.rotation = (dashDir * NPC.direction).ToRotation();
 
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                {
+                                    SparkParticleEmitter.SpawnSpark(new()
+                                    {
+                                        SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                        Velocity = -npc.velocity,
+                                        DrawColor = Color.Goldenrod,
+                                        Scale = new(0.5f),
+                                        Lifetime = 14
+                                    });
+                                }
 
                                 Dashing = true;
                             }
@@ -448,7 +476,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 Dashing = true;
 
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(4))
-                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                {
+                                    SparkParticleEmitter.SpawnSpark(new()
+                                    {
+                                        SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                        Velocity = -npc.velocity,
+                                        DrawColor = Color.Goldenrod,
+                                        Scale = new(0.5f),
+                                        Lifetime = 14
+                                    });
+                                }
 
                                 int freq = WorldSavingSystem.MasochistModeReal ? 7 : 9;
                                 if (Timer % freq == 0)
@@ -615,7 +652,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 Dashing = true;
 
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                {
+                                    SparkParticleEmitter.SpawnSpark(new()
+                                    {
+                                        SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                        Velocity = -npc.velocity,
+                                        DrawColor = Color.Goldenrod,
+                                        Scale = new(0.5f),
+                                        Lifetime = 14
+                                    });
+                                }
                             }
                             else
                             {
@@ -696,7 +742,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
 
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                {
+                                    SparkParticleEmitter.SpawnSpark(new()
+                                    {
+                                        SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                        Velocity = -npc.velocity,
+                                        DrawColor = Color.Goldenrod,
+                                        Scale = new(0.5f),
+                                        Lifetime = 14
+                                    });
+                                }
                             }
                             else
                             {
@@ -819,7 +874,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
 
                                 if (Timer > telegraphTime + 2 && Main.rand.NextBool(2))
-                                    new SparkParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), -NPC.velocity, Color.Goldenrod, 0.5f, 14).Spawn();
+                                {
+                                    SparkParticleEmitter.SpawnSpark(new()
+                                    {
+                                        SpawnPosition = Main.rand.NextVector2FromRectangle(NPC.Hitbox),
+                                        Velocity = -npc.velocity,
+                                        DrawColor = Color.Goldenrod,
+                                        Scale = new(0.5f),
+                                        Lifetime = 14
+                                    });
+                                }
                             }
                             else
                             {

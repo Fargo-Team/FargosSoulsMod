@@ -2,6 +2,7 @@ using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -400,8 +401,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 for (int j = 0; j < 11; j++)
                 {
-                    SparkParticle p = new SparkParticle(Main.rand.NextVector2FromRectangle(segment.Hitbox), Main.rand.NextVector2Circular(8, 8), Color.Cyan, 1f, 20, true, Color.DarkBlue);
-                    p.Spawn();
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = Main.rand.NextVector2FromRectangle(segment.Hitbox),
+                        Velocity = Main.rand.NextVector2Circular(8, 8),
+                        DrawColor = Color.Cyan,
+                        Scale = new(1f),
+                        Lifetime = 20
+                    }, Color.DarkBlue);
                 }
             }
         }

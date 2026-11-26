@@ -1,6 +1,8 @@
 ﻿
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -90,11 +92,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
             {
                 int startTime = 60;
-                Vector2 startPos = p.Center + Vector2.UnitX * p.HorizontalDirectionTo(npc.Center) * 410f - Vector2.UnitY * 220f;
+                Vector2 startPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 410f - Vector2.UnitY * 220f;
 
                 if (ItemTime < startTime)
                 {
-                    npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.HorizontalDirectionTo(p.Center).NonZeroSign();
+                    npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.DirectionTo(p.Center).X.NonZeroSign();
                     SavedDirection = Projectile.direction;
                     Projectile.velocity = -Vector2.UnitY;
                     HitboxOffset = 110;
@@ -127,7 +129,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             npc.velocity *= 0.95f;
                         }
 
-                        Vector2 dir = Vector2.UnitX * npc.HorizontalDirectionTo(p.Center);
+                        Vector2 dir = Vector2.UnitX * npc.DirectionTo(p.Center).X.NonZeroSign();
                         LockAngle = dir.ToRotation();
 
                         float lerper = SmootherStep(0, 1, (float)swingTimer / windupTime);
@@ -161,8 +163,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (swingTimer == windupTime + slamTime)
                         {
 
-                            if (!Main.dedServ && Main.LocalPlayer.active)
-                                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                            if (Main.LocalPlayer.active)
+                                CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                             int sparkDuration = 40;
                             float radius = 400f;
@@ -175,8 +177,15 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 vel = vel * 0.6f + 0.4f * sparkVel * vel.SafeNormalize(Vector2.UnitX);
                                 Vector2 sparkoff = Main.rand.NextVector2Circular(radius, radius);
                                 sparkoff /= 30;
-                                Particle par = new SparkParticle(Projectile.Center + sparkoff, vel, Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat()), 1f, sparkDuration, true, Color.White);
-                                par.Spawn();
+
+                                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                                {
+                                    SpawnPosition = Projectile.Center + sparkoff,
+                                    Velocity = vel,
+                                    DrawColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat()),
+                                    Scale = new(1f),
+                                    Lifetime = sparkDuration
+                                }, Color.White);
                             }
 
                             for (int i = 0; i < 60f; i++)
@@ -262,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
 
                 if (Animation >= 1)
-                    npc.As<DeviBoss>().hatless = true;
+                    (npc.ModNPC as DeviBoss)?.hatless = true;
                 GetFrame();
             }
             else

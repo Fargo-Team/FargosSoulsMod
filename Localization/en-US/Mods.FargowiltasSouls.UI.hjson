@@ -41,6 +41,11 @@ TitleLinks: {
 	Github: Github
 }
 
+Controls: {
+	LeftClick: Left Click
+	RightClick: Right Click
+}
+
 ExpandedStandard:
 	'''
 	Disables Eternity or Masochist Mode.
@@ -95,9 +100,6 @@ DisplayEquipped: Display Equipped
 SearchText: Search...
 MainMenu: Fargo's
 BaronMenu: Riptide
-DisabledUnequipped: Disabled: Not equipped
-ActiveSkills: Active Skills
-AvailableSkills: Available Skills
 SelectDifficulty: Select Difficulty
 NoRespawn: Respawn prevented: Only one respawn per boss in {0} multiplayer!
 GameModeCategory: Game Modes
@@ -138,4 +140,16 @@ Categories: {
 	Ranged: Ranged
 	Magic: Magic
 	Summon: Summoner
+}
+
+ActiveSkillsUI: {
+	ActiveSkills: Active Skills
+	AvailableSkills: Available Skills
+	DisabledUnequipped: Disabled: Not equipped
+	DragSkill: Drag Skill
+	UnbindSkill: Unbind Skill
+	Unbound: Unbound
+	SkillUnbound: Skill is not bound!
+	SkillBound: Skill is bound to {0}!
+	SkillUnequipped: Skill is not equipped!
 }

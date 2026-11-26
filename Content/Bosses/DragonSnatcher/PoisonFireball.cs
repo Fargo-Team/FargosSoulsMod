@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -17,6 +16,7 @@ using Terraria.Graphics;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Fargowiltas.Assets.Textures.FargoMutantAssets;
 
 namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
@@ -57,19 +57,21 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             float x = (200 - Projectile.timeLeft) / 200f;
             float whiteness = (MathF.Sin(x * 40 * x - 1.5f) + 1) / 2;
 
-            Main.spriteBatch.PrepareForShaders();
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             ArmorShaderData shader2 = GameShaders.Armor.GetShaderFromItemId(ItemID.SilverDye);
             shader2.Apply(Projectile, new Terraria.DataStructures.DrawData?());
             
             Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, source, Color.Orange with { A = 80}, Projectile.rotation, source.Size() / 2, Projectile.scale + whiteness/3, SpriteEffects.None);
             Main.spriteBatch.ResetToDefault();
 
-            
 
-            
-            
-                Main.spriteBatch.PrepareForShaders();
-                ArmorShaderData shader3 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+
+
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+            ArmorShaderData shader3 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                 shader3.Apply(Projectile, new Terraria.DataStructures.DrawData?());
                 //float z = 1 - Projectile.timeLeft / 60f;
 

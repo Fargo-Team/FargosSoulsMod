@@ -132,7 +132,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 else if (timer < slashStart)
                 {
                     float progress = (timer - windbackStart) / (slashStart - windbackStart);
-                    rotation = (-Vector2.UnitY).RotateTowards(slashStartDir.ToRotation(), MathHelper.SmoothStep(0, 1, progress)).ToRotation();
+                    float originalAngle = -Vector2.UnitY.ToRotation();
+                    rotation = originalAngle.AngleTowards(slashStartDir.ToRotation(), MathHelper.SmoothStep(0, 1, progress)) * -Vector2.UnitY.Length();
                     swordLerp = progress;
                 }
                 else if (timer < slashEnd)
@@ -172,7 +173,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 {
 
                     float progress = (timer - windbackStart2) / (slashStart2 - windbackStart2);
-                    rotation = rotation.ToRotationVector2().RotateTowards(slashStartDir2.ToRotation(), 0.025f).ToRotation();
+                    rotation = rotation.AngleTowards(slashStartDir2.ToRotation(), 0.025f) * rotation.ToRotationVector2().Length();
                 }
                 else if (timer < slashEnd2)
                 {
@@ -447,8 +448,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (drawHandle)
             {
                 var spef = projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
 
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 // glow
                 for (int j = 0; j < 12; j++)
                 {

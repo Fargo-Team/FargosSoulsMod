@@ -1,7 +1,8 @@
 using Fargowiltas.Content.Items.Misc;
 using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -324,7 +325,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
-                        ScreenShakeSystem.StartShake(15, shakeStrengthDissipationIncrement: 15f / 90);
+                        CameraSystem.StartScreenshake(npc.Center, 15, 6);
                 }
             }
 
@@ -380,7 +381,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
-                        ScreenShakeSystem.StartShake(15, shakeStrengthDissipationIncrement: 15f / 90);
+                        CameraSystem.StartScreenshake(npc.Center, 15, 6);
                 }
             }
 
@@ -410,7 +411,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                         if (Main.LocalPlayer.active)
-                            ScreenShakeSystem.StartShake(20, shakeStrengthDissipationIncrement: 20f / 180);
+                            CameraSystem.StartScreenshake(npc.Center, 20, 9);
                     }
                 }
             }
@@ -692,8 +693,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (TelegraphTimer % frequency == 0)
                     {
-                        Particle p = new SparkParticle(eyeCenter + offset, vel, color, Main.rand.NextFloat(1.25f, 2f), 20);
-                        p.Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = eyeCenter + offset,
+                            Velocity = vel,
+                            DrawColor = color,
+                            Scale = new(Main.rand.NextFloat(1.25f, 2f)),
+                            Lifetime = 20
+                        });
                     }
                 }
 

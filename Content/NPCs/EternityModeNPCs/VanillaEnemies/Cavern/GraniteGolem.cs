@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
@@ -68,7 +69,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                             Main.dust[dustId].noGravity = true;
                             float scale = Main.rand.NextFloat(2, 4);
 
-                            new SparkParticle(npc.Center + 5 * Vector2.UnitX.RotatedBy(rot), scale * Vector2.UnitX.RotatedBy(rot), Color.Lerp(Color.SkyBlue, Color.Blue, 0.8f), 0.1f * scale, 15).Spawn();
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = npc.Center + 5 * Vector2.UnitX.RotatedBy(rot),
+                                Velocity = scale * Vector2.UnitX.RotatedBy(rot),
+                                DrawColor = Color.Lerp(Color.SkyBlue, Color.Blue, 0.8f),
+                                Scale = new(0.1f * scale),
+                                Lifetime = 15
+                            });
                         }
 
                         SoundEngine.PlaySound(SoundID.MaxMana with { MaxInstances = 2 }, npc.Center);

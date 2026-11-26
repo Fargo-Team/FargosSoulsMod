@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -482,8 +483,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (AI_Timer == 180)
             {
 
-                if (!Main.dedServ)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 60);
+                CameraSystem.StartScreenshake(NPC.Center, 10, 6);
 
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<CrystallineEffigy>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight], ref droppedSummon, WorldSavingSystem.EternityMode);
 
@@ -661,8 +661,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                     SoundEngine.PlaySound(SoundID.Item92 with { Pitch = -0.5f }, NPC.Center);
 
-                    if (!Main.dedServ)
-                        ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 60);
+                    CameraSystem.StartScreenshake(NPC.Center, 10, 6);
 
                     if (FargoSoulsUtil.HostCheck)
                     {

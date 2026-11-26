@@ -1,9 +1,10 @@
-﻿using System;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -74,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             => Projectile.Distance(FargoSoulsUtil.ClosestPointInHitbox(targetHitbox, Projectile.Center)) < projHitbox.Width / 2;
         public override void OnKill(int timeLeft)
         {
-            ScreenShakeSystem.StartShake(2f);
+            CameraSystem.StartScreenshake(Projectile.Center, 2, 5);
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
             if (FargoSoulsUtil.HostCheck)
             {

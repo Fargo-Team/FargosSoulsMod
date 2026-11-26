@@ -1027,7 +1027,8 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                 //MouthOpenness =100;
                 if (TrailOpacity > 0f)
                 {
-                    Main.spriteBatch.UseBlendState(BlendState.Additive);
+                    Main.spriteBatch.End();
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                     for (int i = 0; i < NPCID.Sets.TrailCacheLength[Type]; i++)
                     {
                         Color trailColor = color * TrailOpacity;

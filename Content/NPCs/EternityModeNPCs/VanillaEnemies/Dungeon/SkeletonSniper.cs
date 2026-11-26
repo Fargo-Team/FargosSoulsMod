@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -74,9 +75,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 if (shootTimer == 300 - soundTimer && !Main.dedServ)
                 {
                     soundTimer /= 2;
-                    Particle p = new SparkParticle(npc.Top + new Vector2(-2 * npc.direction, 8), Vector2.One.RotatedBy(Main.rand.NextFloat(0, MathF.PI)) * 0.1f, Color.Yellow, 0.5f, 20);
-
-                    p.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = npc.Top + new Vector2(-2 * npc.direction, 8),
+                        Velocity = Vector2.One.RotatedBy(Main.rand.NextFloat(0, MathF.PI)) * 0.1f,
+                        DrawColor = Color.Yellow,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                     SoundEngine.PlaySound(SoundID.NPCHit4 with { SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest }, npc.Center);
                 }
                 npc.velocity.X = 0;

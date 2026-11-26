@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -20,6 +18,10 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -29,6 +31,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using static FargowiltasSouls.FargowiltasSouls;
+using static Terraria.NPC.NPCNameFakeLanguageCategoryPassthrough;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -381,7 +384,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (NPC.life <= 0)
             {
-                ScreenShakeSystem.StartShake(15, shakeStrengthDissipationIncrement: 15f / 60);
+                CameraSystem.StartScreenshake(NPC.Center, 15, 4);
                 for (int i = 1; i <= 7; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
@@ -677,8 +680,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             //hold pan until cutscene ends.
             if (CalamityFables != null && LockVector1 != player.Center)
             {
-                CameraPanSystem.PanTowards(LockVector1, 0.7f);
-                CameraPanSystem.ZoomIn(0.7f / 4);
+                CameraSystem.SlideCameraToPosition(LockVector1, 0.5f);
+                CameraSystem.ZoomIn(0.5f / 3f);
             }
 
             if (Timer == 60)
@@ -728,7 +731,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer < 135)
             {
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center), 6);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.DirectionTo(player.Center).X, 6);
             }
             else if (Timer < 150)
             {
@@ -737,7 +740,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, up, 15);
             }
             if (!Wet())
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center), 2);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.DirectionTo(player.Center).X, 2);
 
             if (Timer == 1)
             {
@@ -779,8 +782,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer < transTime)
             {
-                if (!Main.dedServ && false)
-                    FargoSoulsUtil.ScreenshakeRumble(6);
+                CameraSystem.StartUniversalScreenshake(6, 5);
                 if (Main.LocalPlayer.wet)
                 {
                     Main.LocalPlayer.velocity.Y -= 0.05f;
@@ -844,8 +846,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             camInterpolant += 0.03f;
             camInterpolant = MathHelper.Clamp(camInterpolant, 0, 0.7f);
-            CameraPanSystem.PanTowards(NPC.Center, camInterpolant);
-            CameraPanSystem.ZoomIn(0.7f / 8);
+            CameraSystem.SlideCameraToPosition(NPC.Center, camInterpolant);
+            CameraSystem.ZoomIn(0.7f / 8);
 
             if (Timer == 120)
             {
@@ -863,7 +865,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1) || Timer > AnimTime)
             {
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                CameraSystem.StartScreenshake(NPC.Center, 10, 3);
 
                 int ExplosionDiameter = 500;
 
@@ -968,7 +970,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 float ramp = MathHelper.Clamp((Timer - startup) / (chaseTime * 0.7f), 0, 1);
                 NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
-                NPC.velocity = NPC.velocity.ClampLength(0f, 24f);
+                NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, 24);
 
                 if (Timer > startup + chaseTime / 4 && Timer % 35 == 30)
                 {
@@ -1052,8 +1054,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Vector2 v = NPC.rotation.ToRotationVector2().RotatedBy(rot * MathHelper.PiOver2 * 0.8f);
                     float offset = 0.5f + Math.Abs(rot) / 2;
 
-                    SparkParticle p = new(NPC.Center + v * offset * 50, v * offset * Main.rand.NextFloat(12f, 24f), Color.OrangeRed, Main.rand.NextFloat(0.8f, 1.2f), 12, true, Color.Red);
-                    p.Spawn();
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = NPC.Center + v * offset * 50,
+                        Velocity = v * offset * Main.rand.NextFloat(12f, 24f),
+                        DrawColor = Color.OrangeRed,
+                        Scale = new(Main.rand.NextFloat(0.8f, 1.2f)),
+                        Lifetime = 12
+                    }, Color.Red);
                 }
             }
 
@@ -1110,7 +1118,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     float ramp = MathHelper.Clamp((Timer - startup) / (accelTime * 0.7f), 0, 1);
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, max);
                 }
                 else
                 {
@@ -1165,7 +1173,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     float ramp = MathHelper.Clamp((Timer - d2startTime) / (accelTime * 0.7f), 0, 1);
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, max);
                 }
 
                 if (Timer > d2startTime + accelTime * 0.75f && Collision.SolidCollision(NPC.Center + NPC.velocity, 1, 1))
@@ -1220,7 +1228,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 new ScreamParticle(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                 LockVector1 = player.Center;
-                ScreenShakeSystem.StartShakeAtPoint(NPC.Center, 4f);
+                CameraSystem.StartScreenshake(NPC.Center, 4, 5);
             }
 
             if (Timer >= windup && Timer < windup + freq * amt && Timer % freq == 0)
@@ -1228,7 +1236,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 int i = (int)((Timer - windup) / freq);
                 i -= 2;
 
-                Vector2 pos = LockVector1 + Vector2.UnitX * spacing * i * NPC.HorizontalDirectionTo(LockVector1);
+                Vector2 pos = LockVector1 + Vector2.UnitX * spacing * i * NPC.DirectionTo(LockVector1).X.NonZeroSign();
                 pos.Y -= 500;
 
                 int maxDistY = 550 + 500;
@@ -1326,7 +1334,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer < windupTime)
             {
-                Vector2 pos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 700;
+                Vector2 pos = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * 700;
                 Movement(pos, 15f, 1.2f);
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 4);
 
@@ -1384,19 +1392,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile arena = Main.projectile[ArenaProjID];
             if (Timer > windupTime + 15 && AI3 == 0 && arena != null && arena.active && arena.type == ModContent.ProjectileType<BaronArenaWhirlpool>())
             {
-                var whirlpool = arena.As<BaronArenaWhirlpool>();
+                var whirlpool = arena.ModProjectile as BaronArenaWhirlpool;
                 Vector2 center = arena.Center;
 
                 if (dir < 0)
                 {
-                    if (NPC.Center.X < center.X - whirlpool.WaterwallDistance + NPC.width)
+                    if (NPC.Center.X < center.X - whirlpool?.WaterwallDistance + NPC.width)
                     {
                         AI3 = 1;
                     }
                 }
                 else if (dir > 0)
                 {
-                    if (NPC.Center.X > center.X + whirlpool.WaterwallDistance - NPC.width)
+                    if (NPC.Center.X > center.X + whirlpool?.WaterwallDistance - NPC.width)
                     {
                         AI3 = -1;
                     }
@@ -1459,7 +1467,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.25f);
                 NPC.velocity = NPC.velocity.Length() * NPC.rotation.ToRotationVector2();
                 NPC.velocity += NPC.rotation.ToRotationVector2() * 1f;
-                NPC.velocity = NPC.velocity.ClampLength(0, 34f);
+                NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, 34f); //ClampLength(0, 34f);
             }
             else if (Timer > windupTime + dashDuration && !Desperation)
             {
@@ -1498,7 +1506,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 int dirY = (NPC.Center.Y - player.Center.Y).NonZeroSign();
 
-                Vector2 target = player.Center + dirY * Vector2.UnitY * 500 + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 140;
+                Vector2 target = player.Center + dirY * Vector2.UnitY * 500 + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * 140;
 
                 Movement(target, 20f, 3);
 
@@ -1553,7 +1561,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     float max = 40f;
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, max);
                 }
                 else
                 {
@@ -1619,7 +1627,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     float max = 40f;
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, max);
                 }
                 else
                 {
@@ -1663,7 +1671,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 dashTimer %= dashTime;
                 if (dashTimer < windupTime)
                 {
-                    Vector2 target = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 700 + Vector2.UnitY * 400 * Math.Sign(NPC.Center.Y - player.Center.Y);
+                    Vector2 target = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * 700 + Vector2.UnitY * 400 * Math.Sign(NPC.Center.Y - player.Center.Y);
 
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, new(player.Center.X, MathHelper.Lerp(target.Y, player.Center.Y, 0.25f)), 7);
 
@@ -1713,7 +1721,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     float max = 25f;
                     //NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.25f);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, max);
                 }
             }
             if (Timer > startup + dashTime * dashes + 20)
@@ -1739,7 +1747,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 4);
 
-                Vector2 target = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 640;
+                Vector2 target = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * 640;
                 Movement(target, 20f, 3f);
             }
             if (Timer >= startup)
@@ -1750,7 +1758,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 7);
 
-                    Vector2 target = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 640;
+                    Vector2 target = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X * 640;
                     Movement(target, 20f, 3f);
 
                     if (dashTimer > windupTime - 10)
@@ -1800,7 +1808,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     float max = 40f;
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.25f);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(NPC.velocity.Length(), 0, max);
                 }
             }
             if (Timer > startup + dashTime * dashes + 20)
@@ -1860,13 +1868,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer == 1)
             {
-                LockVector1 = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 450;
+                LockVector1 = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * 450;
                 //go towards center of arena so you don't get fucked by arena border and can't go around
                 Projectile arena = Main.projectile[ArenaProjID];
                 if (arena != null && arena.active && arena.type == ModContent.ProjectileType<BaronArenaWhirlpool>())
                 {
                     Vector2 center = arena.Center;
-                    var whirlpool = arena.As<BaronArenaWhirlpool>();
+                    var whirlpool = arena.ModProjectile as BaronArenaWhirlpool;
                     float minDistance = NPC.width * 4f;
                     if (center.X - whirlpool.WaterwallDistance + minDistance >= center.X + whirlpool.WaterwallDistance - minDistance)
                         LockVector1.X = center.X;
@@ -1963,8 +1971,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             for (int i = 0; i < 12; i++)
             {
                 Vector2 vel = NPC.rotation.ToRotationVector2().RotatedByRandom(MathHelper.PiOver2 * 0.38f) * Main.rand.NextFloat(14f, 30f) * -1;
-                SparkParticle p = new SparkParticle(NPC.Center - NPC.rotation.ToRotationVector2() * NPC.width * 0.45f, vel, Color.Pink, 1f, 15, true, Color.Red);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = NPC.Center - NPC.rotation.ToRotationVector2() * NPC.width * 0.45f,
+                    Velocity = vel,
+                    DrawColor = Color.Pink,
+                    Scale = new(1f),
+                    Lifetime = 15
+                }, Color.Red);
             }
 
         }

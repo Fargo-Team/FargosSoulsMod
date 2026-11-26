@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Projectiles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -157,8 +158,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
         public override void OnKill(int timeleft)
         {
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
             MakeDust();
 

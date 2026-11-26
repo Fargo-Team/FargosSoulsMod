@@ -1,9 +1,10 @@
 ﻿
-using System;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -74,8 +75,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                     vel = vel * 0.6f + 0.4f * sparkVel * vel.SafeNormalize(Vector2.UnitX);
                     Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
                     offset /= 30;
-                    Particle p = new SparkParticle(center + offset, vel, Color.Goldenrod, 1f, sparkDuration, true, Color.Red);
-                    p.Spawn();
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = center + offset,
+                        Velocity = vel,
+                        DrawColor = Color.Goldenrod,
+                        Scale = new(1f),
+                        Lifetime = sparkDuration
+                    }, Color.Red);
                 }
 
                 for (int i = 0; i < sparkAmt; i++)

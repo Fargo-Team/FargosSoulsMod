@@ -1,5 +1,4 @@
 ﻿using System;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;

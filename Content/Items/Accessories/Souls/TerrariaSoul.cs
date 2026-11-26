@@ -1,14 +1,17 @@
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,8 +20,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Buffs.Souls;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
@@ -237,8 +238,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             hitTimer++;
 
             // cosmos
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                ScreenShakeSystem.StartShake(1, shakeStrengthDissipationIncrement: 4f / 30);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(target.Center, 1, 8);
 
             int solar = ModContent.ItemType<SolarBooster>();
             int vortex = ModContent.ItemType<VortexBooster>();

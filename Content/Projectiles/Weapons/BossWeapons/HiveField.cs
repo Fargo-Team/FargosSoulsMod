@@ -1,5 +1,4 @@
 using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

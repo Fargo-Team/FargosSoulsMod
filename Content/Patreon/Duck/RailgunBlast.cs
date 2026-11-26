@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -48,8 +49,8 @@ namespace FargowiltasSouls.Content.Patreon.Duck
 
             Player player = Main.player[Projectile.owner];
 
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(6, 5);
 
             Projectile.velocity = Projectile.velocity.SafeNormalize(-Vector2.UnitY);
 

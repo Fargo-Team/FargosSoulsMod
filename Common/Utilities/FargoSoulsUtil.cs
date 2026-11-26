@@ -1,7 +1,7 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
@@ -374,10 +374,13 @@ namespace FargowiltasSouls //lets everything access it without using
                 {
                     if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
                         continue;
-                    if (n.CanBeChasedBy() && n.DistanceSQ(location) < range
+                    if (!n.CanBeChasedBy())
+                        continue;
+                    var dis = n.DistanceSQ(location);
+                    if (dis < range
                         && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0) || (ignoreSightForWallHackers && n.noTileCollide)))
                     {
-                        range = n.DistanceSQ(location);
+                        range = dis;
                         closestNpc = n;
                     }
                 }
@@ -711,72 +714,6 @@ namespace FargowiltasSouls //lets everything access it without using
                     dust.color = color;
             }
         }
-        /// <summary>
-        /// Makes an aura out of particles, same form as old dust auras.
-        /// Different particle types:
-        /// 0/default: circular bloom "ball"
-        /// 1: small sparkle
-        /// </summary>
-        public static void AuraParticles(Entity entity, float distance, Color color = default, bool reverse = false, float scaleModifier = 1f, int particleType = 0)
-        {
-            const int baseDistance = 500;
-            const int baseMax = 20;
-
-            int pMax = (int)(distance / baseDistance * baseMax);
-            if (pMax < 10)
-                pMax = 10;
-            if (pMax > 40)
-                pMax = 40;
-
-            float scale = distance / baseDistance;
-            if (scale < 0.75f)
-                scale = 0.75f;
-            if (scale > 2f)
-                scale = 2f;
-
-            for (int i = 0; i < pMax; i++)
-            {
-                Vector2 spawnPos = entity.Center + Main.rand.NextVector2CircularEdge(distance, distance);
-                Vector2 offset = spawnPos - Main.LocalPlayer.Center;
-                if (Math.Abs(offset.X) > Main.screenWidth * 0.6f || Math.Abs(offset.Y) > Main.screenHeight * 0.6f) //dont spawn dust if its pointless
-                    continue;
-                Particle p;
-                switch (particleType)
-                {
-                    case 1:
-                        {
-                            p = new SmallSparkle(
-                            worldPosition: spawnPos,
-                            velocity: entity.velocity,
-                            drawColor: color != default ? color : Color.White,
-                            scale: scale * scaleModifier,
-                            lifetime: 30,
-                            rotation: Main.rand.NextFloat(MathHelper.TwoPi),
-                            rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 32, MathHelper.Pi / 32)
-                            );
-                            break;
-                        }
-                    default:
-                        {
-                            p = new ExpandingBloomParticle(
-                            position: spawnPos,
-                            velocity: entity.velocity,
-                            drawColor: color != default ? color : Color.White,
-                            startScale: Vector2.One * scale * scaleModifier,
-                            endScale: Vector2.One * 0,
-                            lifetime: 30
-                            );
-                            break;
-                        }
-                }
-                p.Spawn();
-                if (Main.rand.NextBool(3))
-                {
-                    p.Velocity += Vector2.Normalize(entity.Center - p.Position) * Main.rand.NextFloat(5f) * (reverse ? -1f : 1f);
-                    p.Position += p.Velocity * 5f;
-                }
-            }
-        }
 
         public static bool OnSpawnEnchCanAffectProjectile(Projectile projectile, bool allowMinions)
         {
@@ -990,14 +927,6 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static bool AprilFools => DateTime.Today.Month == 4 && DateTime.Today.Day <= 1;
         public static string TryAprilFoolsTexture => AprilFools ? "_April" : "";
-
-        public static void ScreenshakeRumble(float strength)
-        {
-            if (ScreenShakeSystem.OverallShakeIntensity < strength)
-            {
-                ScreenShakeSystem.SetUniversalRumble(strength, MathF.Tau, null, 0.2f);
-            }
-        }
 
         public static Vector2 EyePosition(this Player player)
         {
@@ -2019,24 +1948,24 @@ namespace FargowiltasSouls //lets everything access it without using
         #endregion
 
         #region UI
-        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 pos, Color baseColor, float maxWidth = -1)
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 pos, Color baseColor, Vector2 baseScale, float maxWidth = -1)
         {
             TextSnippet[] textSnippets = ChatManager.ParseMessage(text, Color.White).ToArray();
             ChatManager.ConvertNormalSnippets(textSnippets);
-            return DrawTaggedText(spriteBatch, font, textSnippets, pos, baseColor, maxWidth);
+            return DrawTaggedText(spriteBatch, font, textSnippets, pos, baseColor, baseScale, maxWidth);
         }
 
-        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 pos, Color baseColor, float maxWidth = -1)
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 pos, Color baseColor, Vector2 baseScale, float maxWidth = -1)
         {
             int hoveredSnippet = -1;
 
             foreach (Vector2 direction in ChatManager.ShadowDirections)
             {
-                ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets, pos + (2f * direction),
-                    Color.Black, 0f, Vector2.Zero, Vector2.One, out var _, maxWidth, true);
+                ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets, pos + (1.5f * direction),
+                    Color.Black, 0f, Vector2.Zero, baseScale, out var _, maxWidth, true);
             }
             ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets,
-                pos, baseColor, 0f, Vector2.Zero, Vector2.One, out hoveredSnippet, maxWidth, false);
+                pos, baseColor, 0f, Vector2.Zero, baseScale, out hoveredSnippet, maxWidth, false);
 
             return hoveredSnippet;
         }
@@ -2047,6 +1976,8 @@ namespace FargowiltasSouls //lets everything access it without using
             lineCount = (int)(size.Y / font.LineSpacing);
             return size.Y;
         }
+
+        public static string GetControlText(string key) => Language.GetTextValue($"Mods.FargowiltasSouls.UI.Controls.{key}");
         #endregion
     }
 }

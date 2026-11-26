@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -153,8 +154,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 //Vector2 mountsize = new Vector2(Main.rand.Next(0, player.mount._data.textureWidth + player.mount._data.xOffset), Main.rand.Next(0, player.mount._data.textureHeight + player.mount._data.yOffset))
                 Vector2 spawnrectangle = new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height));
-                Particle spark = new SparkParticle(player.position + spawnrectangle, -player.velocity * 0.6f, Color.Black, 1, 100);
-                spark.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = player.position + spawnrectangle,
+                    Velocity = -player.velocity * 0.6f,
+                    DrawColor = Color.Black,
+                    Scale = new(1f),
+                    Lifetime = 100
+                });
             }
         }
     }

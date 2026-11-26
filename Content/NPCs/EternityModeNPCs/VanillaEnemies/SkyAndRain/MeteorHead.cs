@@ -1,4 +1,5 @@
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Luminance.Core.Graphics;
@@ -86,9 +87,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 ParticleTimer--;
                 for (int i = -1; i < 2; i += 2)
                 {
-                    Particle p = new SparkParticle(npc.Center - npc.velocity, -npc.velocity.RotatedBy(i * Math.PI / 20), Color.OrangeRed, 1f, 40);
                     if (ParticleTimer % 2 == 0)
-                        p.Spawn();
+                    {
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.Center - npc.velocity,
+                            Velocity = -npc.velocity.RotatedBy(i * Math.PI / 20),
+                            DrawColor = Color.OrangeRed,
+                            Scale = new(1f),
+                            Lifetime = 40
+                        });
+                    }
                 }
             }
 

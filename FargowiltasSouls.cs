@@ -97,7 +97,7 @@ namespace FargowiltasSouls
         /// Toggles unfinished contentpieces.
         /// Disable locally when building for Patreon Betas.
         /// </summary>
-        public static bool LoadWIP => true;
+        public static bool LoadWIP => false;
 
 
         //internal static ModKeybind FreezeKey;

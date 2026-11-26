@@ -35,16 +35,19 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         internal static List<Rectangle> _rooms = [];
         public static List<Rectangle> SquirrelWorkshopRooms = [];
 
+        public static Rectangle FinalRoomRectangle;
+
         public override void SaveWorldData(TagCompound tag)
         {
             tag["SquirrelWorkshopRooms"] = SquirrelWorkshopRooms;
+            tag["SquirrelWorkshopFinalRoom"] = FinalRoomRectangle;
         }
         public override void LoadWorldData(TagCompound tag)
         {
             if (tag.TryGet("SquirrelWorkshopRooms", out List<Rectangle> list))
-            {
-                SquirrelWorkshopRooms = list;
-            }
+                SquirrelWorkshopRooms = list;       
+            if (tag.TryGet("SquirrelWorkshopFinalRoom", out Rectangle rect))
+                FinalRoomRectangle = rect;
         }
         public override void PreWorldGen()
         {
@@ -140,6 +143,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             // do not add tree to valid rooms list.
             if (path != "Content/SquirrelWorkshop/Entrance1")
                 SquirrelWorkshopRooms.Add(rect);
+
+            if (path == "Content/SquirrelWorkshop/Rooms/FinalRoom")
+                FinalRoomRectangle = rect;
 
             if (GenVars.structures != null)
                 GenVars.structures.AddProtectedStructure(rect);

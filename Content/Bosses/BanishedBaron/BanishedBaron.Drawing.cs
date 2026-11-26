@@ -366,6 +366,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
+            /*
             if (State == (int)StateEnum.P2LaserSweep && AI3 > 0) // laser telegraph
             {
                 float opacity = AI3;
@@ -373,6 +374,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 Main.EntitySpriteDraw(line.Value, bodyPos + NPC.rotation.ToRotationVector2() * NPC.width * 0.45f, null, Color.Pink * opacity, dir, new Vector2(0, line.Height() * 0.5f), new Vector2(0.25f, NPC.scale * 6), SpriteEffects.None);
             }
+            */
             return false;
         }
 

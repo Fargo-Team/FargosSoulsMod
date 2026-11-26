@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 behindNPCs.Add(index);
         }
         private static Core.WrapperShaderData<ShaderEffect.Trails.RetinazerDeathray.Parameters>? Deathray;
-        public virtual float WidthFunction(float x)
+        public float WidthFunction(float x)
         {
             float width = Projectile.width * Projectile.scale;
             float s = 0.08f;

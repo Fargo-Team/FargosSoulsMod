@@ -1,7 +1,13 @@
-﻿using System;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class BaronDeathray : BaseDeathray
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
+        public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public BaronDeathray() : base(300, drawDistance: 3500) { }
 
@@ -19,7 +25,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         }
         const int MaxLength = 2000;
         int Length = 10;
-
+        private float startOpacity = 1;
+        private float endOpacity = -10;
         public override void AI()
         {
             Vector2? vector78 = null;
@@ -28,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Projectile.rotation = baron.rotation + MathHelper.PiOver2;
                 Projectile.velocity = baron.rotation.ToRotationVector2();
-                Projectile.Center = baron.Center + (baron.width * 0.4f) * baron.rotation.ToRotationVector2();
+                Projectile.Center = baron.Center + (baron.width * 0.3f) * baron.rotation.ToRotationVector2();
                 maxTime = Projectile.ai[2];
             }
             else
@@ -107,8 +114,71 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                     num3 = num809;
                 }
             }
+
             //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
             //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
+            if (endOpacity < 0)
+            {
+                endOpacity++;
+            }
+            if (Projectile.localAI[0] >= 200)
+            {
+                endOpacity = 1;
+                startOpacity--;
+            }
+
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            return false;
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BaronDeathray.Parameters>? Deathray;
+        public float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale;
+            return width;
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = new Color(221, 105, 216, 255);
+            return col;
+        }
+        public void DrawFunc(Projectile p)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.Trails.BaronDeathray.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Deathray.Parameters.mainColor = new Vector4(1, 0.655f, 0.82f, 1);
+            Deathray.Parameters.opacity1 = startOpacity;
+            Deathray.Parameters.opacity2 = endOpacity;
+
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = p.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+        }
+
+        public override void Load()
+        {
+            DrawAtLayerSystem.OnAfterNPCs += StartSpriteBatchDrawFunc;
+        }
+
+        private static void StartSpriteBatchDrawFunc()
+        {
+            foreach (var p in Main.ActiveProjectiles)
+            {
+                if (p.ModProjectile is BaronDeathray mproj)
+                {
+                    Main.spriteBatch.Begin();
+                    mproj.DrawFunc(p);
+                    Main.spriteBatch.End();
+                }
+            }
         }
     }
 }

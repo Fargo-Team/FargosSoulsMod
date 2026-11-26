@@ -1904,9 +1904,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     NPC.netUpdate = true;
                     new ScreamParticle(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
                     LockVector2 = player.Center;
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.rotation.ToRotationVector2(), ModContent.ProjectileType<BaronEyeFlash>(), 0, 0f, Main.myPlayer, ai0: NPC.whoAmI);
                 }
-                AI3 = MathHelper.SmoothStep(0, 1, (Timer - PositioningTime) / WindupTime); // telegraph opacity
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.DirectionTo(LockVector2).X + 1f * Vector2.UnitY * Math.Sign(NPC.Center.Y - LockVector2.Y), 1f);
+                //AI3 = MathHelper.SmoothStep(0, 1, (Timer - PositioningTime) / WindupTime); // telegraph opacity
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(LockVector2) + 1f * Vector2.UnitY * Math.Sign(NPC.Center.Y - LockVector2.Y), 1f);
             }
             else if (Timer < PositioningTime + WindupTime + AttackTime) //rotate back with attack deathray
             {

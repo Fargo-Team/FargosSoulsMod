@@ -495,6 +495,7 @@ namespace FargowiltasSouls.Content.UI
             }
         }
         public virtual void PreDraw(SpriteBatch spriteBatch, Vector2 position) { }
+        public static bool Drawing = false;
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             Vector2 position = GetDimensions().Position();
@@ -533,9 +534,12 @@ namespace FargowiltasSouls.Content.UI
                 var item = ContentSamples.ItemsByType[ItemType];
 
                 Main.LocalPlayer.mouseInterface = true;
+                Main.HoverItem = item.Clone();
+                Drawing = true;
                 Main.instance.MouseTextHackZoom(item.Name, item.rare);
             }
         }
+
 
         public override void LeftDoubleClick(UIMouseEvent evt)
         {
@@ -545,6 +549,28 @@ namespace FargowiltasSouls.Content.UI
                 PlayerInput.Triggers.JustPressed.KeyStatus[queryKey] = true;
                 recipeBrowserPlayer.ProcessTriggers(PlayerInput.Triggers.JustPressed);
             }
+        }
+    }
+    public class CraftingTreeHoverFix : ModSystem // This is stupid. But it works.
+    {
+        public override void Load()
+        {
+            On_Main.DrawPendingMouseText += DrawPendingMouseText;
+        }
+        public static void DrawPendingMouseText(On_Main.orig_DrawPendingMouseText orig)
+        {
+            var item = Main.HoverItem;
+            if (CraftingTreeItem.Drawing)
+                Main.HoverItem = new Item();
+
+            orig();
+
+            if (CraftingTreeItem.Drawing)
+            {
+                CraftingTreeItem.Drawing = false;
+                Main.HoverItem = item;
+            }
+
         }
     }
 }

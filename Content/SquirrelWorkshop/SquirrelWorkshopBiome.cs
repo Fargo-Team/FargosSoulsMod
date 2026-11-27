@@ -22,13 +22,12 @@ public class SquirrelWorkshopBiome : ModBiome
 
     public override string BackgroundPath => FargoTexture.UI.MapBackgrounds.SquirrelWorkshopMapBackground.KEY;
 
-    public override int Music
-    
+    public override int Music  
     {
         get
         {
-            /* if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
-                return MusicLoader.GetMusicSlot(musicMod, "Assets/Music/SquirrelWorkshop"); */
+            if (ModLoader.TryGetMod(FargowiltasSouls.MusicMod.Name, out Mod musicMod))
+                return MusicLoader.GetMusicSlot(musicMod, "Assets/Music/SquirrelWorkshop");
             return MusicID.OtherworldlyUnderground;
         }
     }

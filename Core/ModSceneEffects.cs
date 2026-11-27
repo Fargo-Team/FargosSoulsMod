@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Core
                     }
                     else if (Phase >= 1)
                     {
-                        music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/ShiftingSands");
+                        music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/CursedCoffin");
                         if (Main.musicFade[music] < 0.5f)
                             Main.musicFade[music] = 0.5f;
                     }

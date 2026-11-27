@@ -105,11 +105,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             SettingText.TextOriginX = 0.5f;
             InnerSettingsPanel.Append(SettingText);
 
-            CloseButton = new UICloseButton();
-            CloseButton.Left.Set(-14, 1f);
-            CloseButton.Top.Set(-8, 0);
-            CloseButton.OnLeftClick += CloseButton_OnLeftClick;
-
             BuildPresetPanel();
 
             InnerPanel.Append(InnerSettingsPanel);
@@ -119,7 +114,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
 
             BackPanel.Append(InnerPanel);
-            BackPanel.Append(CloseButton);
             Append(BackPanel);
         }
 
@@ -195,10 +189,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             BackPanel.Append(PresetPanel);
         }
 
-        private void CloseButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
-        {
-            FargoUIManager.Close<SoulTogglerUI>();
-        }
         private void DisplayAllButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
         {
             DisplayAllButton.DisplayAll = !DisplayAllButton.DisplayAll;

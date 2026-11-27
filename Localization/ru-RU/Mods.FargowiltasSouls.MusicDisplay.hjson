@@ -3,9 +3,14 @@ NutsAndBolts: {
 	Author: от ProduceVGM
 }
 
-ShiftingSands: {
-	DisplayName: Shifting Sands
-	Author: от Zentaque и Azathoth
+SpiritedSands: {
+	// DisplayName: Spirited Sands
+	// Author: by ScubaDrivur
+}
+
+SquirrelWorkshop: {
+	// DisplayName: TBA
+	// Author: by ScubaDrivur
 }
 
 SparklyStrawberrySunrise: {

@@ -1,11 +1,16 @@
 NutsAndBolts: {
-	// DisplayName: Nuts and Bolts
-	// Author: by ProduceVGM
+	// DisplayName: Nuts and Bolts (Reinvented)
+	// Author: by ProduceVGM & ScubaDrivur
 }
 
-ShiftingSands: {
-	// DisplayName: Shifting Sands
-	// Author: by Zentaque & Azathoth
+SpiritedSands: {
+	// DisplayName: Spirited Sands
+	// Author: by ScubaDrivur
+}
+
+SquirrelWorkshop: {
+	// DisplayName: TBA
+	// Author: by ScubaDrivur
 }
 
 SparklyStrawberrySunrise: {

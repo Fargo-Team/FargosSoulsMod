@@ -4678,3 +4678,8 @@ DragonSeed: {
 	DisplayName: Драконье семечко
 	// Tooltip: ""
 }
+
+SquirrelWorkshopPin: {
+	// DisplayName: Squirrel Workshop Pin
+	// Tooltip: ""
+}

@@ -4642,3 +4642,8 @@ DragonSeed: {
 	DisplayName: Dragon Seed
 	Tooltip: ""
 }
+
+SquirrelWorkshopPin: {
+	DisplayName: Workshop Pin
+	Tooltip: ""
+}

@@ -89,6 +89,7 @@ namespace FargowiltasSouls
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
         public static Mod CalamityFables;
+        public static Mod SpiritReforged;
         public static Mod RemnantsMod;
         public static Mod RecipeBrowser;
 
@@ -176,6 +177,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
             ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
+            ModLoader.TryGetMod("SpiritReforged", out SpiritReforged);
 
             TrojanSquirrel.LoadHeadIcon();
             DeviBoss.LoadHeadIcon();

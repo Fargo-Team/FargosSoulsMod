@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 VisualScale += 0.01f;
             else VisualScale = 1;
 
-            if (!WorldSavingSystem.MasochistModeReal)
+            if (!ModeHandler.MasochistMode)
             {
                 Player player = Main.LocalPlayer;
                 if (player.active && !player.dead && !player.ghost)
@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     if (distance > threshold && distance < threshold * 1.4f)
                     {
                         player.AddBuff(BuffID.Bleeding, 240);
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             player.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
 
                         Vector2 pos = Main.rand.NextVector2FromRectangle(player.Hitbox) + (player.position - player.oldPosition);
@@ -92,14 +92,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         }
         public override bool CanHitPlayer(Player target)
         {
-            return WorldSavingSystem.MasochistModeReal ? base.CanHitPlayer(target) : false;
+            return ModeHandler.MasochistMode ? base.CanHitPlayer(target) : false;
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             base.OnHitPlayer(target, info);
 
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

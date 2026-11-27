@@ -1,6 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -120,7 +121,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                     MakeDust();
                     SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         ShootLightning();
                 }
             }
@@ -227,7 +228,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
             }

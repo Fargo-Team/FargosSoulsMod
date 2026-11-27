@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     {
                         CameraSystem.StartUniversalScreenshake(1.5f, 5);
                         SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Volume = 2f }, p.Center);
-                        crystal.SimpleStrikeNPC(WorldSavingSystem.MasochistModeReal ? 1000 : 400, (int)p.HorizontalDirectionTo(crystal.Center));
+                        crystal.SimpleStrikeNPC(ModeHandler.MasochistMode ? 1000 : 400, (int)p.HorizontalDirectionTo(crystal.Center));
                         Projectile.ai[2] = 90;
                     }
                 }

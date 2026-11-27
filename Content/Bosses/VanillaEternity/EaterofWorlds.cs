@@ -436,7 +436,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     //SoundEngine.PlaySound(SoundID.ForceRoar, NPC.Center);
                     UTurnTotalSpacingDistance = HeadCount / 2;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         UTurnTotalSpacingDistance /= 2;
 
                     int headCounter = 0; //determine position of this head in the group
@@ -448,7 +448,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             EaterofWorldsHead gNPC = Main.npc[i].GetGlobalNPC<EaterofWorldsHead>();
                             gNPC.AttackTimer = 0;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 gNPC.AttackTimer += 20;
                             gNPC.UTurnTotalSpacingDistance = UTurnTotalSpacingDistance;
                             gNPC.UTurnIndividualSpacingPosition = headCounter * flip;

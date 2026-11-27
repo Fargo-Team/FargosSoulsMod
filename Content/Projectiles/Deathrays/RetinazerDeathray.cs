@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Velocity = Vector2.Zero,//new Vector2(MathHelper.Clamp(npc.ai[3], -1, 1) * 20, 0).RotatedBy(npc.rotation),
                 DrawColor = Color.Lerp(Color.DarkRed, Color.Red, 0.65f) * 0.7f,
                 Lifetime = 5,
-                Scale = WorldSavingSystem.MasochistModeReal ? new Vector2(2f, 2f) : new Vector2(0.5f, 0.5f),
+                Scale = ModeHandler.MasochistMode ? new Vector2(2f, 2f) : new Vector2(0.5f, 0.5f),
                 Rotation = Main.rand.NextFloat(MathHelper.PiOver2)
             }; 
 

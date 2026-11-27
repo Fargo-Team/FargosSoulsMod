@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -175,17 +175,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     Vector2 pos = npc.Bottom - Vector2.UnitY * 16;
                     Projectile.NewProjectile(npc.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<RockSlam>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 3f, Main.myPlayer);
 
-                    if (!Main.dedServ)
+                    int minDistance = 700;
+                    float rumble = 3f;
+                    float dist = npc.Distance(Main.LocalPlayer.Center);
+                    if (dist > minDistance)
                     {
-                        int minDistance = 700;
-                        float rumble = 3f;
-                        float dist = npc.Distance(Main.LocalPlayer.Center);
-                        if (dist > minDistance)
-                        {
-                            rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
-                        }
-                        FargoSoulsUtil.ScreenshakeRumble(rumble);
+                        rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
                     }
+                    CameraSystem.StartUniversalScreenshake(rumble, 5);
+                    
                 }
                 
             }

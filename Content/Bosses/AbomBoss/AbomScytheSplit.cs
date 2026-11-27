@@ -1,4 +1,5 @@
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
@@ -47,8 +48,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Color purpl = new(102f / 255f, 84f / 255f, 150f / 255f);
             for (int i = 0; i < sparkMax; i++)
             {
-                Particle p = new SparkParticle(Projectile.Center, Main.rand.NextVector2CircularEdge(speed, speed) * Main.rand.NextFloat(0.4f, 0.7f), purpl, Main.rand.NextFloat(1f, 1.5f), 17, true, Color.White);
-                p.Spawn();
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = Main.rand.NextVector2CircularEdge(speed, speed) * Main.rand.NextFloat(0.4f, 0.7f),
+                    DrawColor = purpl,
+                    Scale = new(Main.rand.NextFloat(1f, 1.5f)),
+                    Lifetime = 17
+                }, Color.White);
             }
 
             if (Projectile.ai[1] >= 0)

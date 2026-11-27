@@ -1,9 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Fargowiltas.Content.Projectiles;
-
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
@@ -34,6 +30,10 @@ using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -1418,8 +1418,8 @@ namespace FargowiltasSouls.Content.Projectiles
                             ? Main.rand.NextFloat(6f, 9f)
                             : Main.rand.NextFloat(4f, 6f);
 
-                        if (!Main.dedServ && Main.LocalPlayer.active)
-                            FargoSoulsUtil.ScreenshakeRumble(4);
+                        if (Main.LocalPlayer.active)
+                            CameraSystem.StartUniversalScreenshake(4, 5);
                     }
                     break;
 

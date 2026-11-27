@@ -1047,7 +1047,7 @@ MasterBeam.DisplayName: Луч Властителя
 TailWhipProj.DisplayName: Хвостохлыст
 EridanusExplosion.DisplayName: Пуля Космоса
 EridanusMeteor.DisplayName: Метеор Космоса
-// GlaiveLightning.DisplayName: Glaive Lightning
+GlaiveLightning.DisplayName: Молния глефы
 ApprenticeFireball.DisplayName: Огненный шар ученика
 ApprenticeExplosion.DisplayName: Взрыв ученика
 // DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
@@ -1065,12 +1065,14 @@ ApprenticeExplosion.DisplayName: Взрыв ученика
 // DeviAxeDash.DisplayName: Devi Axe Dash
 // DeviAxeSlam.DisplayName: Devi Axe Slam
 // SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
-// PoisonCloud.DisplayName: Venom Cloud
-// PoisonFireball.DisplayName: Venomous Fireball
-// PoisonFlamethrower.DisplayName: Venomous Flames
-// VenomDrop.DisplayName: Venom Drop
-// SnatcherSeed.DisplayName: Snatcher Seed
-// VenomousFlames.DisplayName: Venomous Flames
-// BurstingBulbProjectile.DisplayName: Bursting Bulb
-// BurstingBulbCloud.DisplayName: Venom Cloud
-// BurstingBulbShockwave.DisplayName: Shockwave
+PoisonCloud.DisplayName: Ядовитое облако
+PoisonFireball.DisplayName: Ядовитый огненный шар
+PoisonFlamethrower.DisplayName: Ядовитое пламя
+VenomDrop.DisplayName: Капля яда
+SnatcherSeed.DisplayName: Семечко хватателя
+VenomousFlames.DisplayName: Ядовитое пламя
+BurstingBulbProjectile.DisplayName: Разрывной бутон
+BurstingBulbCloud.DisplayName: Ядовитое облако
+BurstingBulbShockwave.DisplayName: Ударная волна
+// ShadowNinjaStar.DisplayName: Shadow Ninja Star
+// ShadowSpinScythe.DisplayName: Shadow Spin Scythe

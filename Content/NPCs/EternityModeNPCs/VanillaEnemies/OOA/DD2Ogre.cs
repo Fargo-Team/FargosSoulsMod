@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
@@ -271,7 +272,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         for (int i = 0; i < 20; i++)
                         {
                             float rot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                            new SparkParticle((npc.Center + 10 * Vector2.UnitY) + 50 * Vector2.UnitX.RotatedBy(rot), -2 * Vector2.UnitX.RotatedBy(rot), Color.White, 0.6f, 25).Spawn();
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = (npc.Center + 10 * Vector2.UnitY) + 50 * Vector2.UnitX.RotatedBy(rot),
+                                Velocity = -2 * Vector2.UnitX.RotatedBy(rot),
+                                DrawColor = Color.White,
+                                Scale = new(0.6f),
+                                Lifetime = 25
+                            });
                         }
                     }
                 }
@@ -302,7 +310,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     npc.velocity.X *= 0.9f;
                     for (int i = 0; i < 3; i++)
                     {
-                        new SparkParticle(npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + npc.velocity, -1 * Main.rand.NextFloat(1, 3) * Vector2.UnitY, Color.White, 0.3f, 9).Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + npc.velocity,
+                            Velocity = -1 * Main.rand.NextFloat(1, 3) * Vector2.UnitY,
+                            DrawColor = Color.White,
+                            Scale = new(0.3f),
+                            Lifetime = 9
+                        });
                     }
                 }
 
@@ -389,7 +404,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         npc.velocity.X *= 0.9f;
                         for (int i = 0; i < 3; i++)
                         {
-                            new SparkParticle(npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + npc.velocity, -1 * Main.rand.NextFloat(1, 3) * Vector2.UnitY, Color.White, 0.3f, 9).Spawn();
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + npc.velocity,
+                                Velocity = -1 * Main.rand.NextFloat(1, 3) * Vector2.UnitY,
+                                DrawColor = Color.White,
+                                Scale = new(0.3f),
+                                Lifetime = 9
+                            });
                         }
                     }
                     if (Collision.SolidCollision(npc.position + npc.velocity, npc.width, npc.height))
@@ -419,7 +441,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 {
                     npc.velocity.X = 20 * npc.direction;
                     for (int i = 0; i < 2; i++)
-                        new SparkParticle(npc.Top - npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY, -npc.direction * Main.rand.NextFloat(1, 3) * Vector2.UnitX, Color.White, 0.7f, 13).Spawn();
+                    {
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.Top - npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY,
+                            Velocity = -npc.direction * Main.rand.NextFloat(1, 3) * Vector2.UnitX,
+                            DrawColor = Color.White,
+                            Scale = new(0.7f),
+                            Lifetime = 13
+                        });
+                    }
                 }
                 if (Timer > 15)
                 {
@@ -432,7 +463,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     npc.velocity.X *= 0.9f;
                     for (int i = 0; i < 3; i++)
                     {
-                        new SparkParticle(npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + npc.velocity, -1 * Main.rand.NextFloat(1, 3) * Vector2.UnitY, Color.White, 0.3f, 9).Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + npc.velocity,
+                            Velocity = -1 * Main.rand.NextFloat(1, 3) * Vector2.UnitY,
+                            DrawColor = Color.White,
+                            Scale = new(0.3f),
+                            Lifetime = 9
+                        });
                     }
                 }
                 if (Collision.SolidCollision(npc.position + npc.velocity, npc.width, npc.height))

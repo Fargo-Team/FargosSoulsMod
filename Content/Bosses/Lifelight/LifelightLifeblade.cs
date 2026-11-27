@@ -1,5 +1,6 @@
 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -103,7 +104,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
                     if (KillTimer > DashTime) // not right after spawn
                     {
-                        new SparkParticle(Projectile.Center, -Projectile.velocity * 0.01f, Color.DeepPink, 1, 20, true, Color.Pink).Spawn();
+                        SparkParticleEmitter.SpawnSparkWithBloom(new()
+                        {
+                            SpawnPosition = Projectile.Center,
+                            Velocity = -Projectile.velocity * 0.01f,
+                            DrawColor = Color.DeepPink,
+                            Scale = new(1),
+                            Lifetime = 20
+                        }, Color.Pink);
                         Projectile.velocity += Projectile.velocity.SafeNormalize(Vector2.Zero) * 1.8f;
 
                     }

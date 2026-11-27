@@ -1,9 +1,7 @@
-﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls;
- 
+﻿using System;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -12,7 +10,6 @@ using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -179,118 +176,118 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             }
         }
     }
-}
-public class ShadowForceDashEffect : AccessoryEffect
-{
-    public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
-    public override int ToggleItemType => ModContent.ItemType<DeathForce>();
-    public override void PostUpdateEquips(Player player)
+    public class ShadowForceDashEffect : AccessoryEffect
     {
-        FargoSoulsPlayer farg = player.FargoSouls();
-        if (farg.IFrameDashTimer > 0)
-            farg.IFrameDashTimer--;
-        if (player.whoAmI == Main.myPlayer)
-            CooldownBarManager.Activate("DeathForceIframeCooldown", FargoTexture.Content.Items.Accessories.Enchantments.ShinobiEnchant.Asset.Value, new(147, 91, 24),
-                () => 1 - farg.IFrameDashTimer / 250f, activeFunction: player.HasEffect<ShadowForceDashEffect>);
-        if (farg.IFrameDashTimer == 1 && player.HasEffect<MonkDashEffect>())
+        public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
+        public override int ToggleItemType => ModContent.ItemType<DeathForce>();
+        public override void PostUpdateEquips(Player player)
         {
-            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { Pitch = -0.5f });
-            Particle boom = new AlphaBloomParticle(player.Center, Vector2.Zero, Color.Black, Vector2.One * 8, Vector2.One * 1, 40, false);
-            boom.Spawn();
-            for (int i = 0; i < 10; i++)
+            FargoSoulsPlayer farg = player.FargoSouls();
+            if (farg.IFrameDashTimer > 0)
+                farg.IFrameDashTimer--;
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("DeathForceIframeCooldown", FargoTexture.Content.Items.Accessories.Enchantments.ShinobiEnchant.Asset.Value, new(147, 91, 24),
+                    () => 1 - farg.IFrameDashTimer / 250f, activeFunction: player.HasEffect<ShadowForceDashEffect>);
+            if (farg.IFrameDashTimer == 1 && player.HasEffect<MonkDashEffect>())
             {
-                Vector2 pos = player.Center + new Vector2(0, Main.rand.NextFloat(20, 100)).RotatedByRandom(MathHelper.TwoPi);
-                Particle boom2 = new AlphaBloomParticle(pos, (player.Center - pos).SafeNormalize(Vector2.Zero) * 2, Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 50, false);
-                boom2.Spawn();
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { Pitch = -0.5f });
+                Particle boom = new AlphaBloomParticle(player.Center, Vector2.Zero, Color.Black, Vector2.One * 8, Vector2.One * 1, 40, false);
+                boom.Spawn();
+                for (int i = 0; i < 10; i++)
+                {
+                    Vector2 pos = player.Center + new Vector2(0, Main.rand.NextFloat(20, 100)).RotatedByRandom(MathHelper.TwoPi);
+                    Particle boom2 = new AlphaBloomParticle(pos, (player.Center - pos).SafeNormalize(Vector2.Zero) * 2, Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 50, false);
+                    boom2.Spawn();
+                }
+            }
+            if (farg.IsDashingTimer <= 0)
+                farg.IFrameDash = false;
+            if (player.GetCooldown<ShadowForceDashEffect>() > 0)
+            {
+                Color color = Color.Purple;
+                if (farg.IFrameDash)
+                {
+                    player.immuneNoBlink = true;
+                    player.immuneTime = 5;
+                    player.immune = true;
+                    player.AddImmuneTime(ImmunityCooldownID.Bosses, 1);
+                    color = Color.Black;
+                    Particle part = new AlphaSparkParticle(player.oldPosition + player.Size * 0.5f, player.velocity * 0.4f, Color.Black, 1, 10, false);
+                    part.Spawn();
+                    player.Yoraiz0rEye();
+                }
+                player.IncrementCooldownTowards<ShadowForceDashEffect>(-1, 0);
+
+                Particle bub = new AlphaSparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f), color, 0.5f, 10, false);
+                bub.Spawn();
             }
         }
-        if (farg.IsDashingTimer <= 0)
-            farg.IFrameDash = false;
-        if (player.GetCooldown<ShadowForceDashEffect>() > 0)
+        public override void DrawEffects(Player player, PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
-            Color color = Color.Purple;
+            FargoSoulsPlayer farg = player.FargoSouls();
             if (farg.IFrameDash)
             {
-                player.immuneNoBlink = true;
-                player.immuneTime = 5;
-                player.immune = true;
-                player.AddImmuneTime(ImmunityCooldownID.Bosses, 1);
-                color = Color.Black;
-                Particle part = new AlphaSparkParticle(player.oldPosition + player.Size * 0.5f, player.velocity * 0.4f, Color.Black, 1, 10, false);
-                part.Spawn();
-                player.Yoraiz0rEye();
+                float jerp = player.GetCooldown<ShadowForceDashEffect>() / 10f;
+                jerp = MathHelper.Clamp(jerp, 0f, 1f);
+                r = MathHelper.Lerp(r, 0, jerp);
+                g = MathHelper.Lerp(g, 0, jerp);
+                b = MathHelper.Lerp(b, 0, jerp);
             }
-            player.IncrementCooldownTowards<ShadowForceDashEffect>(-1, 0);
-
-            Particle bub = new AlphaSparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f), color, 0.5f, 10, false);
-            bub.Spawn();
         }
-    }
-    public override void DrawEffects(Player player, PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
-    {
-        FargoSoulsPlayer farg = player.FargoSouls();
-        if (farg.IFrameDash)
+        public static void AddDash(Player player)
         {
-            float jerp = player.GetCooldown<ShadowForceDashEffect>() / 10f;
-            jerp = MathHelper.Clamp(jerp, 0f, 1f);
-            r = MathHelper.Lerp(r, 0, jerp);
-            g = MathHelper.Lerp(g, 0, jerp);
-            b = MathHelper.Lerp(b, 0, jerp);
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            modPlayer.FargoDash = DashManager.DashType.Shadow;
         }
-    }
-    public static void AddDash(Player player)
-    {
-        FargoSoulsPlayer modPlayer = player.FargoSouls();
-        modPlayer.FargoDash = DashManager.DashType.Shadow;
-    }
-    public static void ShadowDash(Player player, int dir)
-    {
-        player.SetCooldown<ShadowForceDashEffect>(30);
-
-
-        FargoSoulsPlayer modPlayer = player.FargoSouls();
-        float dashSpeed = 25f;
-        if (player.HasEffect<CrystalDiagonalDash>())
+        public static void ShadowDash(Player player, int dir)
         {
-            player.velocity.Y *= 0;
-            if (player.controlUp)
-                player.velocity.Y = dashSpeed * -0.5f;
-            else if (player.controlDown)
-                player.velocity.Y = dashSpeed * 0.7f;
-            else
-                player.velocity.Y = float.Epsilon;
-        }
-        player.velocity.X = dashSpeed * dir;
-        if (modPlayer.IsDashingTimer < 30)
-            modPlayer.IsDashingTimer = 30;
-        player.dashDelay = 60;
-        if (Main.netMode == NetmodeID.MultiplayerClient)
-            NetMessage.SendData(MessageID.PlayerControls, number: player.whoAmI);
+            player.SetCooldown<ShadowForceDashEffect>(30);
 
-        if (player.FargoSouls().IFrameDashTimer <= 0 && player.HasEffect<MonkDashEffect>())
-        {
-            player.FargoSouls().IFrameDash = true;
-            player.FargoSouls().IFrameDashTimer = 250;
-            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Pitch = -0.5f });
 
-            Particle boom = new AlphaBloomParticle(player.Center, Vector2.Zero, Color.Black, Vector2.One * 1, Vector2.One * 10, 20, false);
-            boom.Spawn();
-            for (int i = 0; i < 10; i++)
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            float dashSpeed = 25f;
+            if (player.HasEffect<CrystalDiagonalDash>())
             {
-                Particle boom2 = new AlphaBloomParticle(player.Center, -player.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-30, 30))) * Main.rand.NextFloat(0.1f, 0.4f), Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 100, false);
-                boom2.Spawn();
+                player.velocity.Y *= 0;
+                if (player.controlUp)
+                    player.velocity.Y = dashSpeed * -0.5f;
+                else if (player.controlDown)
+                    player.velocity.Y = dashSpeed * 0.7f;
+                else
+                    player.velocity.Y = float.Epsilon;
             }
+            player.velocity.X = dashSpeed * dir;
+            if (modPlayer.IsDashingTimer < 30)
+                modPlayer.IsDashingTimer = 30;
+            player.dashDelay = 60;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                NetMessage.SendData(MessageID.PlayerControls, number: player.whoAmI);
 
-            if (player.HasEffect<SpookyEffect>())
+            if (player.FargoSouls().IFrameDashTimer <= 0 && player.HasEffect<MonkDashEffect>())
             {
-                float melee = player.ActualClassDamage(DamageClass.Melee);
-                float summon = player.ActualClassDamage(DamageClass.Summon);
-                int scytheDmg = (int)(2800 * (((melee + summon - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
-                int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai0: 1, ai2: 10);
-                if (proj.IsWithinBounds(Main.maxProjectiles))
-                    Main.projectile[proj].DamageType = DamageClass.Generic;
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                    NetMessage.SendData(MessageID.SyncProjectile, number: proj);
+                player.FargoSouls().IFrameDash = true;
+                player.FargoSouls().IFrameDashTimer = 250;
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Pitch = -0.5f });
+
+                Particle boom = new AlphaBloomParticle(player.Center, Vector2.Zero, Color.Black, Vector2.One * 1, Vector2.One * 10, 20, false);
+                boom.Spawn();
+                for (int i = 0; i < 10; i++)
+                {
+                    Particle boom2 = new AlphaBloomParticle(player.Center, -player.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-30, 30))) * Main.rand.NextFloat(0.1f, 0.4f), Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 100, false);
+                    boom2.Spawn();
+                }
+
+                if (player.HasEffect<SpookyEffect>())
+                {
+                    float melee = player.ActualClassDamage(DamageClass.Melee);
+                    float summon = player.ActualClassDamage(DamageClass.Summon);
+                    int scytheDmg = (int)(2800 * (((melee + summon - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
+                    int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai0: 1, ai2: 10);
+                    if (proj.IsWithinBounds(Main.maxProjectiles))
+                        Main.projectile[proj].DamageType = DamageClass.Generic;
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                        NetMessage.SendData(MessageID.SyncProjectile, number: proj);
+                }
             }
         }
     }

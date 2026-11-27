@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -80,7 +81,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                             WorldGen.KillTile(x, y, true, true);
                         }
                     }
-                    new SparkParticle(npc.Top + 2 * -npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY, -npc.direction * Vector2.UnitX, Color.Pink, 0.1f, 4).Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = npc.Top + 2 * -npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY,
+                        Velocity = -npc.direction * Vector2.UnitX,
+                        DrawColor = Color.Pink,
+                        Scale = new(0.1f),
+                        Lifetime = 4
+                    });
                 }
                 npc.ai[1] = 30; // kill heal
             }

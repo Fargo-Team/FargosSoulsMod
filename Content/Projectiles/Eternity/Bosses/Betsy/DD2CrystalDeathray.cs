@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Deathrays;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -41,8 +42,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             NPC npc = Main.npc[(int)Projectile.ai[0]];
 
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(6, 5);
 
             Projectile.velocity = Projectile.velocity.SafeNormalize(-Vector2.UnitY);
 

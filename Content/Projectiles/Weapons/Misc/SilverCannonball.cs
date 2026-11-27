@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
-using System.IO;
- 
+﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -73,8 +74,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     d.velocity -= Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(2f, 8f);
                 }
 
-                SparkParticle p = new(Projectile.Center + Projectile.DirectionTo(target.Center) * Projectile.width / 2, Projectile.DirectionTo(target.Center).RotatedBy(MathHelper.PiOver2) * 0.1f, Color.Silver, new Vector2(0.8f, 2), 10);
-                p.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Projectile.Center + Projectile.DirectionTo(target.Center) * Projectile.width / 2,
+                    Velocity = Projectile.DirectionTo(target.Center).RotatedBy(MathHelper.PiOver2) * 0.1f,
+                    DrawColor = Color.Silver,
+                    Scale = new Vector2(0.8f, 2),
+                    Lifetime = 10,
+                });
                 Projectile.velocity = new Vector2(Projectile.velocity.X < 0 ? -0.01f : 0, 0);
             }
         }
@@ -107,8 +114,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 if (oldVelocity.Y > Projectile.velocity.Y) rot = MathHelper.PiOver2;
                 else if (oldVelocity.Y < Projectile.velocity.Y) rot = -MathHelper.PiOver2;
                 else if (oldVelocity.X < Projectile.velocity.X) rot = MathHelper.Pi;
-                SparkParticle p = new(Projectile.Center + rot.ToRotationVector2(), (rot + MathHelper.PiOver2).ToRotationVector2() * 0.1f, Color.Silver, new Vector2(0.8f, 2), 10);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Projectile.Center + rot.ToRotationVector2(),
+                    Velocity = (rot + MathHelper.PiOver2).ToRotationVector2() * 0.1f,
+                    DrawColor = Color.Silver,
+                    Scale = new Vector2(0.8f, 2),
+                    Lifetime = 10,
+                });
                 for (int i = 0; i < 10; i++)
                 {
                     Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.BubbleBurst_White, Scale: 1.6f);

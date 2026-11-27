@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.UI;
+﻿/*
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -161,6 +162,20 @@ namespace FargowiltasSouls.Content.UI
             FargoSoulsPlayer sPlayer = Main.LocalPlayer.FargoSouls();
             AccessoryEffectPlayer aPlayer = Main.LocalPlayer.AccessoryEffects();
 
+            
+            for (int i = 0; i < sPlayer.ActiveSkills.Length; i++)
+            {
+                var skill = sPlayer.ActiveSkills[i];
+                if (skill != null && !aPlayer.Equipped(skill))
+                {
+                    sPlayer.ActiveSkills[i] = null;
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                        sPlayer.SyncActiveSkill(i);
+                }
+            }
+            
+
             // Equipped boxes
             float spacing = 6;
             float boxWidth = 42;
@@ -237,3 +252,4 @@ namespace FargowiltasSouls.Content.UI
         }
     }
 }
+*/

@@ -1,6 +1,7 @@
 ﻿using Daybreak.Common.Rendering;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -39,9 +40,9 @@ namespace FargowiltasSouls.Content.Sky
 
         public override Color OnTileColor(Color inColor) => Color.Lerp(inColor, MainColor, opacity - 0.65f);
 
-        public override void Update(Microsoft.Xna.Framework.GameTime gameTime)
+        public override void Update(GameTime gameTime)
         {
-            bool active = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.lifeLightBoss, ModContent.NPCType<Lifelight>());
+            bool active = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.lifeLightBoss, ModContent.NPCType<Lifelight>()) || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<LifeChampion>());
             float inc = 0.01f;
 
             if (active)

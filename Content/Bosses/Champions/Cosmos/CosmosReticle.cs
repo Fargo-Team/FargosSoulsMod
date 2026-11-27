@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     {
                         Vector2 velocity = -12 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 8 * i);
                         ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center - velocity * 15, Velocity = velocity, DrawColor = MeteorEnchantMeatball.OrangeColor * 0.75f, AdjustToLightColor = false, Scale = new(1f, 2.5f), Lifetime = 30 };
-                        SparkParticleEmitter.SpawnSparkWthBloom(p, Color.HotPink * 0.75f, bloomScale: new(1));
+                        SparkParticleEmitter.SpawnSparkWithBloom(p, Color.HotPink * 0.75f, bloomScale: new(1));
                     }
                 }
 

@@ -1,5 +1,6 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -190,7 +191,7 @@ namespace FargowiltasSouls.Core.Systems
                                 FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.ShiftingSands", Color.Goldenrod);
                                 if (Main.netMode == NetmodeID.Server)
                                     NetMessage.SendData(MessageID.WorldData);
-                                ScreenShakeSystem.StartShake(5f, shakeStrengthDissipationIncrement: 5f / 200);
+                                CameraSystem.StartScreenshake(player.Center, 5, 200);
 
                                 for (int x = -10; x < 10; x++)
                                 {

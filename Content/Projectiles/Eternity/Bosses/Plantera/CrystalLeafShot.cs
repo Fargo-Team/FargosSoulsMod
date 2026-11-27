@@ -124,17 +124,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
             if (Projectile.ai[1] > netWindow || hasRedirect)
             {
-                var metaball = ModContent.GetInstance<PlanteraMetaballPink>();
                 Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4f, Projectile.width / 4f);
                 pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
-                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * 0.65f, Projectile.width * 0.8f, hasRedirect ? 1 : 0);
+                PlanteraMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * -0.65f, 0.5625f, true);
             }
             else
             {
-                var metaball = ModContent.GetInstance<PlanteraMetaball>();
                 Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4f, Projectile.width / 4f);
                 pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
-                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * 0.65f, Projectile.width * 0.8f, hasRedirect ? 1 : 0);
+                PlanteraMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * -0.65f, 0.5625f);
             }
 
             VanillaAIStyleCrystalLeafShot();

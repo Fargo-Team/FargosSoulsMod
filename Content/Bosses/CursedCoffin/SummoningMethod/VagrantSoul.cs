@@ -229,11 +229,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 
             NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
 
-            var metaball = ModContent.GetInstance<CoffinMetaball>();
             Vector2 pos = NPC.Center;
             pos += Main.rand.NextVector2Circular(NPC.width / 5, NPC.width / 5);
             pos += NPC.velocity.SafeNormalize(Vector2.Zero) * NPC.width / 2;
-            metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * NPC.velocity * 0.35f, NPC.width * 0.8f, extraInfo1: -0.04f);
+            CoffinMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * NPC.velocity * 0.35f, 0.3f);
 
             if (State == (int)States.GoToUrn)
             {
@@ -368,11 +367,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             {
                 SoundEngine.PlaySound(CursedCoffin.SpiritDroneSFX, NPC.Center);
 
-                var metaball = ModContent.GetInstance<CoffinMetaball>();
                 Vector2 pos = NPC.Center;
                 pos += Main.rand.NextVector2Circular(NPC.width / 5, NPC.width / 5);
                 pos += NPC.velocity.SafeNormalize(Vector2.Zero) * NPC.width / 2;
-                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(3f, 3f) + 1f * NPC.velocity * 0.35f, NPC.width * 1.2f, extraInfo1: -0.04f);
+                CoffinMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(3f, 3f) + 1f * NPC.velocity * 0.35f, 0.4f);
             }
         }
         public void Projectiles()

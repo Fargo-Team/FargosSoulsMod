@@ -41,8 +41,11 @@ TitleLinks: {
 	Github: Github
 }
 
-// EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
-// MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Master & Eternity Mode)
+Controls: {
+	LeftClick: ЛКМ
+	RightClick: ПКМ
+}
+
 ExpandedStandard:
 	'''
 	Выключает режим Вечность или Мазохиста.
@@ -52,7 +55,7 @@ ExpandedEternity:
 	'''
 	[c/00FFFF:Новый режим, сложнее режима эксперта, для ветеранов Террарии. Предполагаемый опыт модов Fargo.]
 	Мир должен быть в режиме эксперта
-	Включает режим Мазохиста, если мир в режиме Мастера или выше
+	Включает режим Мазохиста, если мир в режиме мастера или выше
 	'''
 ExpandedMasochist:
 	'''
@@ -98,9 +101,6 @@ DisplayEquipped: Показать экипированные
 SearchText: Поиск...
 MainMenu: Fargo's
 BaronMenu: Прилив
-DisabledUnequipped: Отключено: Не экипировано
-ActiveSkills: Активные умения
-AvailableSkills: Доступные умения
 SelectDifficulty: Выбрать сложность
 NoRespawn: "{0}: Вы можете возродиться только один раз за битву!"
 GameModeCategory: Режимы игры
@@ -111,8 +111,8 @@ TogglesEternity:
 	'''
 SquirrelWorkshop: Беличья мастерская
 TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
-// SnatcherDen: Snatcher Dens
-// TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
+SnatcherDen: Берлоги хватателей
+TogglesSnatcherDen: Переключает берлоги хватателей, маленькие структуры для подземного минибосса джунглей.
 SquirrelWorkshopGen: Строим беличье убежище
 ChestLootChanges: Предметы в сундуках
 TogglesChestLootChanges: Переключает различные изменения, касающиеся новых предметов в сундуках.
@@ -121,10 +121,10 @@ ChestLootChangesGen: Прячем больше драгоценностей
 EModeAdvisor: {
 	Summon: Как призвать
 	NoneText: Нет рекомендаций
-	NoDeviTip: Ээм... Не могу даже ничего придумать тут. Прости!
-	NotUnlockedDevi_0: Эм, давай попробуем чуть позже!
+	NoDeviTip: Э-эм... Не могу даже ничего придумать тут. Прости!
+	NotUnlockedDevi_0: Эм, давай вернёмся к этому позже!
 	NotUnlockedDevi_1: Мы ещё к такому не готовы...
-	NotUnlockedDevi_2: А этим займётся уже ты в будущем!
+	NotUnlockedDevi_2: А этим займётся уже будущий ты!
 	NotUnlockedDevi_3: Я обязательно расскажу тебе о нём, но потом...
 	DeviPoke_0: Эй!
 	DeviPoke_1: Хватит!
@@ -141,4 +141,16 @@ Categories: {
 	Ranged: Стрелок
 	Magic: Маг
 	Summon: Призыватель
+}
+
+ActiveSkillsUI: {
+	ActiveSkills: Активные умения
+	AvailableSkills: Доступные умения
+	DisabledUnequipped: Выключено: Не экипировано
+	DragSkill: Перетащите умение
+	UnbindSkill: Убрать умение
+	Unbound: Не назнач.
+	SkillUnbound: Умение не привязано!
+	SkillBound: Умение привязано к {0}!
+	SkillUnequipped: Умение не экипировано!
 }

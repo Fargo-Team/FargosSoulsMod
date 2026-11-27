@@ -1,8 +1,7 @@
-﻿
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -137,7 +136,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             base.OnHitPlayer(target, info);
-            if (ModeHandler.EternityMode)
+            if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
         private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.Parameters> Shader;

@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -59,13 +59,13 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 });
             }
             float maxScale = 1f;
-            if (ModeHandler.MasochistMode)
+            if (WorldSavingSystem.MasochistModeReal)
             {
                 maxScale = 5f;
-                FargoSoulsUtil.ScreenshakeRumble(6);
+                CameraSystem.StartUniversalScreenshake(6, 5);
             }
             else
-                FargoSoulsUtil.ScreenshakeRumble(3);
+                CameraSystem.StartUniversalScreenshake(3, 5);
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
             {
@@ -137,20 +137,20 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity *= 3f;
             }
-            if (ModeHandler.MasochistMode && Projectile.Colliding(Projectile.Hitbox, Main.LocalPlayer.Hitbox))
+            if (WorldSavingSystem.MasochistModeReal && Projectile.Colliding(Projectile.Hitbox, Main.LocalPlayer.Hitbox))
             {
                 Main.LocalPlayer.velocity += Projectile.velocity.SafeNormalize(Vector2.Zero) * 1.2f;
             }
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            if (ModeHandler.MasochistMode)
+            if (WorldSavingSystem.MasochistModeReal)
                 modifiers.Knockback *= 0;
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 10);
-            if (ModeHandler.MasochistMode && Main.zenithWorld)
+            if (WorldSavingSystem.MasochistModeReal && Main.zenithWorld)
                 target.AddBuff(ModContent.BuffType<UnstableBuff>(), 300);
         }
 

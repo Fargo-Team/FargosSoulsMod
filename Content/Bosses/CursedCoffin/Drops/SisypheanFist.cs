@@ -1,7 +1,7 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.BossBags;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                 {
                     Rot = player.direction * (MathHelper.Pi - Timer * MathHelper.Pi / 30f);
                     if (Projectile.owner == Main.myPlayer)
-                        FargoSoulsUtil.ScreenshakeRumble(0.5f);
+                        CameraSystem.StartUniversalScreenshake(0.5f, 5);
                 }
                 Vector2 holdOffset = new Vector2(0f, -25f).RotatedBy(Rot);
                 player.itemRotation = Rot + MathHelper.Pi;
@@ -179,7 +179,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                 if (Main.myPlayer == Projectile.owner)
                 {
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, -14f).RotatedBy(direction), ModContent.ProjectileType<SandstoneShrapnel>(), damage, 0.25f, Projectile.owner, ai1: Main.rand.Next(1, 5));
-                    ScreenShakeSystem.StartShake(1.5f, shakeStrengthDissipationIncrement: 0.1f);
+                    CameraSystem.StartScreenshake(Projectile.Center, 1.5f, 10);
                 }
             }
             base.OnKill(timeLeft);

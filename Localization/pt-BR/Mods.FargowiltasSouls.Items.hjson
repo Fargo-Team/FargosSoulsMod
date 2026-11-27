@@ -756,7 +756,7 @@ ValhallaKnightEnchant: {
 		Allows the usage of hooks without dismounting
 		'Valhalla calls'
 		''' */
-	// WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
+	// WizardEffect: Increased acceleration boost to 2x
 }
 
 VortexEnchant: {
@@ -4745,5 +4745,10 @@ DragonSnatcherRelic: {
 
 DragonSeed: {
 	// DisplayName: Dragon Seed
+	// Tooltip: ""
+}
+
+SquirrelWorkshopPin: {
+	// DisplayName: Squirrel Workshop Pin
 	// Tooltip: ""
 }

@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
@@ -541,8 +542,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 center = CoffinArena.FightCenter;
                     const int ProjCount = 20;
 
-                    if (!Main.dedServ)
-                        ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 20);
+                    CameraSystem.StartScreenshake(NPC.Center, 10, 2);
 
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2OgreSmash, 0, 0, Main.myPlayer);

@@ -1,5 +1,6 @@
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -114,7 +115,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 {
                     if (Active(effect) && effect.ActiveSkill)
                     {
-                        FargoUIManager.Open<ActiveSkillMenu>();
+                        FargoUIManager.Open<ActiveSkillUI>();
                         modPlayer.HasEquippedSkill = true;
                     }
                 }

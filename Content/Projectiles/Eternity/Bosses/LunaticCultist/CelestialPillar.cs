@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -145,9 +145,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
-            if (Main.LocalPlayer.active && !Main.dedServ)
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-            
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
+
             if (FargoSoulsUtil.HostCheck)
             {
                 const int max = 22;

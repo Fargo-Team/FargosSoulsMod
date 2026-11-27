@@ -66,9 +66,8 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.Bosses.DragonSnatcher;
+using FargowiltasSouls.Core;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -91,6 +90,7 @@ namespace FargowiltasSouls
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
         public static Mod CalamityFables;
+        public static Mod SpiritReforged;
         public static Mod RemnantsMod;
         public static Mod RecipeBrowser;
 
@@ -178,6 +178,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
             ModLoader.TryGetMod("Remnants", out RemnantsMod);
             ModLoader.TryGetMod("RecipeBrowser", out RecipeBrowser);
+            ModLoader.TryGetMod("SpiritReforged", out SpiritReforged);
 
             TrojanSquirrel.LoadHeadIcon();
             DeviBoss.LoadHeadIcon();
@@ -225,21 +226,15 @@ namespace FargowiltasSouls
             if (Main.netMode != NetmodeID.Server)
             {
                 #region shaders
-
-                //loading refs for shaders
-                Ref<Effect> lcRef = new(Assets.Request<Effect>("Assets/Effects/Armor/LifeChampionShader", AssetRequestMode.ImmediateLoad).Value);
-                Ref<Effect> wcRef = new(Assets.Request<Effect>("Assets/Effects/Armor/WillChampionShader", AssetRequestMode.ImmediateLoad).Value);
-                Ref<Effect> gaiaRef = new(Assets.Request<Effect>("Assets/Effects/Armor/GaiaShader", AssetRequestMode.ImmediateLoad).Value);
-
                 //loading shaders from refs
-                GameShaders.Misc["LCWingShader"] = new MiscShaderData(lcRef, "LCWings");
-                GameShaders.Armor.BindShader(ModContent.ItemType<LifeDye>(), new ArmorShaderData(lcRef, "LCArmor").UseColor(new Color(1f, 0.647f, 0.839f)).UseSecondaryColor(Color.Goldenrod));
+                GameShaders.Misc["LCWingShader"] = new MiscShaderData(AssetReferences.Assets.Effects.Armor.LifeChampionShader.Asset, "LCWings");
+                GameShaders.Armor.BindShader(ModContent.ItemType<LifeDye>(), new ArmorShaderData(AssetReferences.Assets.Effects.Armor.LifeChampionShader.Asset, "LCArmor").UseColor(new Color(1f, 0.647f, 0.839f)).UseSecondaryColor(Color.Goldenrod));
 
-                GameShaders.Misc["WCWingShader"] = new MiscShaderData(wcRef, "WCWings");
-                GameShaders.Armor.BindShader(ModContent.ItemType<WillDye>(), new ArmorShaderData(wcRef, "WCArmor").UseColor(Color.DarkOrchid).UseSecondaryColor(Color.LightPink).UseImage("Images/Misc/noise"));
+                GameShaders.Misc["WCWingShader"] = new MiscShaderData(AssetReferences.Assets.Effects.Armor.WillChampionShader.Asset, "WCWings");
+                GameShaders.Armor.BindShader(ModContent.ItemType<WillDye>(), new ArmorShaderData(AssetReferences.Assets.Effects.Armor.WillChampionShader.Asset, "WCArmor").UseColor(Color.DarkOrchid).UseSecondaryColor(Color.LightPink).UseImage("Images/Misc/noise"));
 
-                GameShaders.Misc["GaiaShader"] = new MiscShaderData(gaiaRef, "GaiaGlow");
-                GameShaders.Armor.BindShader(ModContent.ItemType<GaiaDye>(), new ArmorShaderData(gaiaRef, "GaiaArmor").UseColor(new Color(0.44f, 1, 0.09f)).UseSecondaryColor(new Color(0.5f, 1f, 0.9f)));
+                GameShaders.Misc["GaiaShader"] = new MiscShaderData(AssetReferences.Assets.Effects.Armor.GaiaShader.Asset, "GaiaGlow");
+                GameShaders.Armor.BindShader(ModContent.ItemType<GaiaDye>(), new ArmorShaderData(AssetReferences.Assets.Effects.Armor.GaiaShader.Asset, "GaiaArmor").UseColor(new Color(0.44f, 1, 0.09f)).UseSecondaryColor(new Color(0.5f, 1f, 0.9f)));
 
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"] = new MiscShaderData(Main.PixelShaderRef, "QueenSlime");
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"].UseImage1(Assets.Request<Texture2D>("Assets/Textures/EModeResprites/QueenSlimePalettes/EternityQueenSlime"));
@@ -253,6 +248,11 @@ namespace FargowiltasSouls
                 Filters.Scene["FargowiltasSouls:Vortex"] = new Filter(Filters.Scene["MonolithVortex"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Nebula"] = new Filter(Filters.Scene["MonolithNebula"].GetShader(), EffectPriority.Medium);
                 Filters.Scene["FargowiltasSouls:Stardust"] = new Filter(Filters.Scene["MonolithStardust"].GetShader(), EffectPriority.Medium);
+
+                var edgeShader = FargowiltasSouls.Instance.Assets.Request<Effect>("Assets/Effects/Shaders/MaskEdge", AssetRequestMode.ImmediateLoad);
+                GameShaders.Misc["FargowiltasSouls:MaskEdge"] = new MiscShaderData(edgeShader, "EdgePass");
+                var maskShader = FargowiltasSouls.Instance.Assets.Request<Effect>("Assets/Effects/Shaders/Masking", AssetRequestMode.ImmediateLoad);
+                GameShaders.Misc["FargowiltasSouls:Masking"] = new MiscShaderData(maskShader, "MaskingPass");
                 #endregion shaders
             }
         }

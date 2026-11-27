@@ -1,5 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
@@ -88,7 +89,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
                 Projectile.rotation += MathHelper.Lerp(0f, 1.03f, Projectile.ai[1] - 60);
                 if (Projectile.ai[1] >= 90)
-                    new SparkParticle(Projectile.Center, 5 * Vector2.UnitX.RotatedBy(Main.rand.NextFloat(0, MathHelper.TwoPi)), Color.Brown, 0.3f, 7).Spawn();
+                {
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = 5 * Vector2.UnitX.RotatedBy(Main.rand.NextFloat(0, MathHelper.TwoPi)),
+                        DrawColor = Color.Brown,
+                        Scale = new(0.3f),
+                        Lifetime = 7
+                    });
+                }
             }
             else
             {
@@ -142,7 +152,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             Projectile.velocity.Y += 0.35f;
             Projectile.rotation = Projectile.velocity.ToRotation();
 
-            new SparkParticle(Projectile.Center, Projectile.velocity, Color.Lerp(Color.Orange, Color.Red, 0.5f), 0.3f, 4).Spawn();
+            SparkParticleEmitter.SpawnSpark(new()
+            {
+                SpawnPosition = Projectile.Center,
+                Velocity = Projectile.velocity,
+                DrawColor = Color.Lerp(Color.Orange, Color.Red, 0.5f),
+                Scale = new(0.3f),
+                Lifetime = 4
+            });
             Dust.NewDust(Projectile.Center, 1, 1, DustID.Torch, Scale: 0.2f);
         }
 

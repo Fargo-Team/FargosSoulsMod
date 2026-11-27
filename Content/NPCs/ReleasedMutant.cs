@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -103,7 +104,7 @@ namespace FargowiltasSouls.Content.NPCs
             {
                 if (NPC.velocity.Y == 0)
                 {
-                    FargoSoulsUtil.ScreenshakeRumble(5);
+                    CameraSystem.StartUniversalScreenshake(5, 5);
                     SoundEngine.PlaySound(FargosSoundRegistry.MutantLand, NPC.Center);
                     NPC.ai[0] = 1;
                     Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom, new Vector2(5, 0), Main.rand.Next(11, 14), Scale: 0.8f);

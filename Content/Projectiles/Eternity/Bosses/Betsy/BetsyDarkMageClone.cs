@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -62,7 +63,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 }
 
                 Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
-                new SparkParticle(Projectile.Center + new Vector2(-15 * Projectile.direction, 5) - 3 * sparkDir, -3 * sparkDir, Color.Pink * 0.6f, 0.2f, 8).Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Projectile.Center + new Vector2(-15 * Projectile.direction, 5) - 3 * sparkDir,
+                    Velocity = -3 * sparkDir,
+                    DrawColor = Color.Pink * 0.6f,
+                    Scale = new(0.2f),
+                    Lifetime = 8
+                });
 
                 Vector2 chargeCenter = Projectile.Center - 100 * Vector2.UnitY;
                 float scale = MathHelper.Clamp(timer / 240f, 0f, 2f);

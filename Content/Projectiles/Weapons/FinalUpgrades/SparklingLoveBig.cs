@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -140,8 +140,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void OnKill(int timeleft)
         {
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 60);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(Projectile.Center, 10, 6);
 
 
             MakeDust();

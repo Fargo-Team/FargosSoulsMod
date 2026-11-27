@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas;
-using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;

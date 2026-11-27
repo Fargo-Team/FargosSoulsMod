@@ -1,8 +1,8 @@
 ﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (Projectile.localAI[0] == 0)
                 {
                     Projectile.localAI[0] = 1;
-                    if (ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.MasochistModeReal)
                         Projectile.localAI[0] = 30;
                     Projectile.localAI[1] = Projectile.DirectionFrom(npc.Center).ToRotation();
                     if (FargoSoulsUtil.HostCheck)
@@ -124,17 +124,17 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -14);
 
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    float baseRotation = ModeHandler.EternityMode ? Main.rand.NextFloat(MathHelper.TwoPi) : 0;
+                    float baseRotation = WorldSavingSystem.EternityMode ? Main.rand.NextFloat(MathHelper.TwoPi) : 0;
 
                     int max = 8;
-                    if (ModeHandler.EternityMode)
+                    if (WorldSavingSystem.EternityMode)
                         max = 12;
-                    if (ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.MasochistModeReal)
                         max = 8; //lowered because maso doubles down on it
 
                     for (int i = 0; i < max; i++)
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, speed, ModContent.ProjectileType<GlowLine>(), Projectile.damage, 0f, Main.myPlayer, 2, rotation - MathHelper.PiOver2);
                     }
 
-                    if (ModeHandler.MasochistMode)
+                    if (WorldSavingSystem.MasochistModeReal)
                     {
                         for (int i = 0; i < max; i++)
                         {

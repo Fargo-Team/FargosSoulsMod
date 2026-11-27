@@ -88,9 +88,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             {
                 for (int it = 0; it < 3; it++)
                 {
-                    var metaball = ModContent.GetInstance<CoffinMetaball>();
                     Vector2 pos = new Vector2(i * 16, j * 16) + Main.rand.NextVector2Square(16, 16);
-                    metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f), 24, extraInfo1: -0.04f);
+                    CoffinMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f), 0.8f);
                 }
             }
 

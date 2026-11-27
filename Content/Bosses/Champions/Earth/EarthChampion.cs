@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
@@ -7,7 +8,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -125,8 +125,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                     NPC.ai[1] = 0;
                     NPC.netUpdate = true;
 
-                    if (!Main.dedServ && Main.LocalPlayer.active)
-                        ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                    if (Main.LocalPlayer.active)
+                        CameraSystem.StartScreenshake(NPC.Center, 10, 3);
 
                     if (FargoSoulsUtil.HostCheck)
                     {

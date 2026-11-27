@@ -757,7 +757,7 @@ ValhallaKnightEnchant: {
 		Позволяет использовать крюки на средствах перемещения
 		«Вальгалла зовёт»
 		'''
-	WizardEffect: Ускорение средств перемещения увеличено до x2 и бонус лечения увеличен до 20%
+	WizardEffect: Ускорение средств перемещения увеличено до x2
 }
 
 VortexEnchant: {
@@ -2717,9 +2717,10 @@ TwinRangs: {
 	DisplayName: Близнеранги
 	Tooltip:
 		'''
-		Нажмите ЛКМ, чтобы кинуть Спазмаранг, который разрывает врагов
-		Нажмите ПКМ, чтобы запустить Ретиранг, который стреляет лазерами в ближайших врагов
-		Только 3 Ретиранга могут существовать одновременно
+		Бросает [c/ffaaaa:ретинаранги], вращающиеся вокруг вас по возвращении и стреляющие в ближающего врага
+		Вокруг вас может кружить до {0} [c/ffaaaa:ретинарангов]
+		Нажмите <right>, чтобы бросить далеко летящий [c/aaffaa:спазмаранг], отскакивающие от [c/ffaaaa:ретинарангов] по возвращении
+		Отскочив, [c/aaffaa:спазмаранги] летят в самого сильного врага, наносят огромный урон и накладывают «Проклятое пекло»
 		«Проблем хотите?»
 		'''
 }
@@ -2768,11 +2769,11 @@ SnowballStaff: {
 }
 
 TheLightningRod: {
-	DisplayName: Посох-громоотвод
+	DisplayName: Молниеносная глефа
 	Tooltip:
 		'''
-		Заряжается, пока раскручивается
-		Пока летит, урон будет уменьшаться с каждым ударом
+		Бросает крутящуюся глефу, бьющую по площади
+		Глефа пускает молнии в ближайшего врага
 		'''
 }
 
@@ -4645,35 +4646,40 @@ AcornSign: {
 }
 
 BurstingBulb: {
-	// DisplayName: Bursting Bulb
-	/* Tooltip:
+	DisplayName: Разрывной бутон
+	Tooltip:
 		'''
-		Explodes into a cloud of venomous gas
-		Only one cloud can exist at a time
-		''' */
+		Выпускает бутоны, разрывающиеся облаками ядовитого газа
+		Может существовать только одно облако
+		'''
 }
 
 JadeDragon: {
-	// DisplayName: Jade Dragon
-	/* Tooltip:
+	DisplayName: Нефритовый дракон
+	Tooltip:
 		'''
-		Uses gel for ammo
-		Ignores 3 points of enemy defense
-		Fresh flames briefly inflict Venom
-		''' */
+		Использует гель в качестве боеприпасов
+		Игнорирует 3 единицы защиты врага
+		Только вылетевшее пламя ненадолго накладывает на врагов «Кислотный яд»
+		'''
 }
 
 DragonSnatcherMask: {
-	// DisplayName: Dragon Snatcher Mask
+	DisplayName: Маска Драконьего хватателя
 	// Tooltip: ""
 }
 
 DragonSnatcherRelic: {
-	// DisplayName: Dragon Snatcher Relic
+	DisplayName: Реликвия Драконьего хватателя
 	// Tooltip: ""
 }
 
 DragonSeed: {
-	// DisplayName: Dragon Seed
+	DisplayName: Драконье семечко
+	// Tooltip: ""
+}
+
+SquirrelWorkshopPin: {
+	// DisplayName: Squirrel Workshop Pin
 	// Tooltip: ""
 }

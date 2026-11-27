@@ -1,8 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -72,8 +73,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             for (int i = 0; i < max; i++)
             {
                 float rot = i * MathHelper.Pi / max;
-                SparkParticle p = new(Projectile.Center, rot.ToRotationVector2() * 0.01f, Color.OrangeRed, new Vector2(5f, 5f), 30);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = rot.ToRotationVector2() * 0.01f,
+                    DrawColor = Color.OrangeRed,
+                    Scale = new(5f),
+                    Lifetime = 30
+                });
             }
 
             new AlphaBloomParticle(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30).Spawn();

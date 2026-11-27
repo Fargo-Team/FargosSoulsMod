@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -59,8 +60,15 @@ namespace FargowiltasSouls.Content.Projectiles
             for (int i = 0; i < max; i++)
             {
                 float rot = i * MathHelper.Pi / max;
-                SparkParticle p = new(Projectile.Center, rot.ToRotationVector2() * 0.01f, Color.OrangeRed, new Vector2(5f, 5f), 30);
-                p.Spawn();
+
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = rot.ToRotationVector2() * 0.01f,
+                    DrawColor = Color.OrangeRed,
+                    Scale = new(5f),
+                    Lifetime = 30
+                });
             }
 
             new AlphaBloomParticle(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30).Spawn();

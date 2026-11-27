@@ -186,10 +186,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 
                 if (ThrowState < ExplosionDelay)
                 {
-                    var metaball = ModContent.GetInstance<CoffinMetaball>();
                     Vector2 pos = Projectile.Center;
                     pos += Main.rand.NextVector2Circular(14f, 14f);
-                    metaball.CreateParticle(pos, Main.rand.NextVector2Circular(2f, 2f) - Vector2.UnitY * 2f, 16f, extraInfo1: -0.04f);
+                    CoffinMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(2f, 2f) - Vector2.UnitY * 2f, 0.2f);
 
                 }
                 else if (ThrowState == ExplosionDelay)
@@ -203,10 +202,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 
                     for (int i = 0; i < 30; i++)
                     {
-                        var metaball = ModContent.GetInstance<CoffinMetaball>();
                         Vector2 pos = Projectile.Center;
                         pos += Main.rand.NextVector2Circular(radius / 5, radius / 5);
-                        metaball.CreateParticle(pos, (pos - Projectile.Center) * 0.18f, 20f, extraInfo1: -0.04f);
+                        CoffinMetaballParticle.SpawnParticle(pos, (pos - Projectile.Center) * 0.18f, 0.3f);
                     }
                 }
                 else if (ThrowState > ExplosionDelay + 2)

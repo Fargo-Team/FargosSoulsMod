@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
@@ -194,8 +195,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeLeft)
         {
-            if (Main.LocalPlayer.active && !Main.dedServ)
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
             SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
             if (FargoSoulsUtil.HostCheck && explode)

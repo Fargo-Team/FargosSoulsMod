@@ -1,5 +1,6 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -121,7 +122,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
                 new SmokeCloudParticle(projPos, dustVel + player.velocity, Color.HotPink, 30, 0.2f, 1f).Spawn();
                 projPos.Y -= 8;
                 projPos.X += Main.rand.NextFloat(-7, 7);
-                new SparkParticle(projPos + player.velocity, dustVel, Color.HotPink, 0.5f, 15, true, Color.White).Spawn();
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                {
+                    SpawnPosition = projPos + player.velocity,
+                    Velocity = dustVel,
+                    DrawColor = Color.HotPink,
+                    Scale = new(0.5f),
+                    Lifetime = 15
+                }, Color.White);
             }
 
             if (progress > 0.9f)

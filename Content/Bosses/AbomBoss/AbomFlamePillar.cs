@@ -1,9 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -20,7 +19,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomFlamePillar : BaseDeathray
     {
-        public PixelationPrimitiveLayer LayerToRenderTo => PixelationPrimitiveLayer.AfterProjectiles;
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public AbomFlamePillar() : base(240, drawDistance: 6000) { }
         private Vector2 spawnPos;
@@ -32,8 +30,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         }
         public override void AI()
         {
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(5);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(5, 5);
 
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
@@ -47,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (closestDeathray != null)
                 {
                     float spd = MathF.Min(18, MathF.Abs(closestDeathray.Center.X - Projectile.Center.X));
-                    Vector2 vel = spd * Vector2.UnitX * Projectile.HorizontalDirectionTo(closestDeathray.Center);
+                    Vector2 vel = spd * Vector2.UnitX * Projectile.DirectionTo(closestDeathray.Center).X;
                     Projectile.Center += vel;
                     spawnPos += vel;
                 }
@@ -147,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (ModeHandler.EternityMode)
+            if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 

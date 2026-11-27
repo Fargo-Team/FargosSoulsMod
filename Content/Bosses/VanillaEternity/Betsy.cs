@@ -1,4 +1,6 @@
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy;
@@ -289,7 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f, Volume = 2f }, npc.Center);
                         SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f, Volume = 2f }, npc.Center);
-                        FargoSoulsUtil.ScreenshakeRumble(1.5f);
+                        CameraSystem.StartUniversalScreenshake(1.5f, 5);
                     }
 
                     if (Timer == 5)
@@ -588,7 +590,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 WorldGen.KillTile(x + i, y + j, true, true);
                             }
                         }
-                        FargoSoulsUtil.ScreenshakeRumble(6f);
+                        CameraSystem.StartUniversalScreenshake(6, 5);
                         SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact with { Volume = 3f }, npc.Center);
                         npc.velocity.Y *= -0.2f;
                         frameY = 4;
@@ -959,7 +961,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f, Volume = 2f }, npc.Center);
                             SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f, Volume = 2f }, npc.Center);
-                            FargoSoulsUtil.ScreenshakeRumble(1.5f);
+                            CameraSystem.StartUniversalScreenshake(1.5f, 5);
                         }
 
                         if (Timer % 6 == 0)
@@ -1050,7 +1052,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (n.velocity.Length() == 0)
                                     continue;
                                 if (Timer % 2 == 0)
-                                    new SparkParticle(n.Top - (n.width * n.spriteDirection) * Vector2.UnitX + Main.rand.Next(0, n.height) * Vector2.UnitY, Main.rand.NextFloat(1, 3) * Vector2.UnitX.RotatedBy(n.rotation), Color.Purple, 0.5f, 14).Spawn();
+                                {
+                                    SparkParticleEmitter.SpawnSpark(new()
+                                    {
+                                        SpawnPosition = n.Top - (n.width * n.spriteDirection) * Vector2.UnitX + Main.rand.Next(0, n.height) * Vector2.UnitY,
+                                        Velocity = Main.rand.NextFloat(1, 3) * Vector2.UnitX.RotatedBy(n.rotation),
+                                        DrawColor = Color.Purple,
+                                        Scale = new(0.5f),
+                                        Lifetime = 14
+                                    });
+                                }
                                 n.position.X += (speedMult - 1) * n.velocity.X;
                                 if (n.noGravity)
                                     n.position.Y += (speedMult - 1) * n.velocity.Y;
@@ -1199,7 +1210,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 Vector2 cPos = crystal.Center - crystal.height / 2 * Vector2.UnitY;
                 float cRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                new SparkParticle(cPos + 100 * Vector2.UnitX.RotatedBy(cRot), -10 * Vector2.UnitX.RotatedBy(cRot), Color.White, 0.3f, 9).Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = cPos + 100 * Vector2.UnitX.RotatedBy(cRot),
+                    Velocity = -10 * Vector2.UnitX.RotatedBy(cRot),
+                    DrawColor = Color.White,
+                    Scale = new(0.3f),
+                    Lifetime = 9
+                });
                 frameY = Math.Min(3, (int)Math.Floor(Timer / 6f));
 
                 if (frameY == 3)
@@ -1415,8 +1433,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 //float rot = Main.rand.NextFloat(0, MathHelper.TwoPi);
                 float rot = MathHelper.TwoPi * (i / count) + Main.rand.NextFloat(-0.02f, 0.02f);
-                SparkParticle p = new SparkParticle(mouthPos, 60 * Vector2.UnitX.RotatedBy(rot), color * opac * 0.5f, 0.5f, 8);
-                p.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = mouthPos,
+                    Velocity = 60 * Vector2.UnitX.RotatedBy(rot),
+                    DrawColor = color * opac * 0.5f,
+                    Scale = new(0.5f),
+                    Lifetime = 8
+                });
             }
 
         }

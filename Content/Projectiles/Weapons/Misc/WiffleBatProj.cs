@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -225,7 +226,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, p.whoAmI);
 
                         FreezeTime = 4;
-                        ScreenShakeSystem.StartShake(1, shakeStrengthDissipationIncrement: 0.09f);
+                        CameraSystem.StartScreenshake(Projectile.Center, 1, 111);
                     }
                 }
             }

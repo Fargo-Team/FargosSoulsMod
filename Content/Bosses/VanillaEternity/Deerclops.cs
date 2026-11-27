@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -427,8 +428,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (EnteredPhase3)
                     {
-                        if (!Main.dedServ)
-                            FargoSoulsUtil.ScreenshakeRumble(6);
+                        CameraSystem.StartUniversalScreenshake(6, 5);
 
                         if (npc.ai[1] > 30) //roaring
                         {

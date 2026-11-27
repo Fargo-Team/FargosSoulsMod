@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -94,8 +95,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     //Charged particles
                     float rotation = Main.rand.NextFloat(0, 2 * MathHelper.Pi);
                     Vector2 pos = player.Center + 24 * Vector2.UnitX.RotatedBy(rotation);
-                    Particle spark = new SparkParticle(pos, -(0.8f * Vector2.UnitX).RotatedBy(rotation), Color.OrangeRed, 0.4f, 10);
-                    spark.Spawn();
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = pos,
+                        Velocity = -(0.8f * Vector2.UnitX).RotatedBy(rotation),
+                        DrawColor = Color.OrangeRed,
+                        Scale = new(0.4f),
+                        Lifetime = 10
+                    });
                 }
             }
             else if (player.GetCooldown<SolarFlareEffect>() >= Cooldown)

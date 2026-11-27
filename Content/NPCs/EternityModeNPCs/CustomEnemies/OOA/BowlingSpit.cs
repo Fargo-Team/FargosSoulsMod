@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
@@ -65,7 +66,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
             else if (state == 0)
             {
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-                FargoSoulsUtil.ScreenshakeRumble(2);
+                CameraSystem.StartUniversalScreenshake(2, 5);
                 for (int i = 0; i < 10; i++)
                 {
                     int type = Main.rand.NextFromList(GoreID.Smoke1, GoreID.Smoke2, GoreID.Smoke3);

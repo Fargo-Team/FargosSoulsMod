@@ -67,11 +67,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             Projectile.Animate(6);
 
-            var metaball = ModContent.GetInstance<CoffinMetaball>();
             Vector2 pos = Projectile.Center;
             pos += Main.rand.NextVector2Circular(Projectile.width / 5, Projectile.width / 5);
             pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2;
-            metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * Projectile.velocity * 0.35f, Projectile.width * 0.8f, extraInfo1: -0.04f);
+            CoffinMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * Projectile.velocity * 0.35f, Projectile.scale * 0.5f);
 
             if (Projectile.ai[1] != 0)
                 Projectile.velocity.Y += Projectile.ai[1]; //ai1 is Y-acceleration

@@ -1,7 +1,9 @@
 using Daybreak.Common.Mathematics;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
@@ -266,12 +268,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else if (timer <= dashStart + dashWindup + dashTime)
                     {
                         VelocityOverride += npc.DirectionTo(Target.Center) * 1.25f;
-                        var metaball = ModContent.GetInstance<SkeletronMetaball>();
 
                         for (int i = 0; i < 4; i++)
                         {
                             Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
-                            metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f), NPC.width * 0.8f);
+                            SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f), 1);
                         }
 
                         int freq = 10;
@@ -335,9 +336,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     if (BabyGuardianTimer < 60 && Skipped)
                     {
-                        var metaball = ModContent.GetInstance<SkeletronMetaball>();
                         Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
-                        metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
+                        SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, 0.8125f);
                     }
                     if (--BabyGuardianTimer < 0)
                     {
@@ -461,9 +461,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             for (int i = 0; i < 30; i++)
             {
-                var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
-                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
+                SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, 0.8125f);
             }
         }
 
@@ -501,9 +500,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             for (int i = 0; i < 30; i++)
             {
-                var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
-                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
+                SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(10f, 10f) + NPC.velocity * 0.65f, 0.8125f);
             }
         }
 
@@ -860,13 +858,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 GrowHands(NPC, secondSet: false);
                 SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
-                ScreenShakeSystem.StartShake(8, shakeStrengthDissipationIncrement: 10f / 30);
+                CameraSystem.StartScreenshake(NPC.Center, 8, 3);
 
                 for (int i = 0; i < 30; i++)
                 {
-                    var metaball = ModContent.GetInstance<SkeletronMetaball>();
                     Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
-                    metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(20f, 20f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
+                    SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(20f, 20f) + NPC.velocity * 0.65f, 0.8125f);
                 }
             }
             else if (P1Timer < idleTime + endlagTime)
@@ -1114,9 +1111,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * (float)i / sparks).RotatedByRandom(MathHelper.Pi / sparks);
                         vel *= Main.rand.NextFloat(3, 8);
-                        Particle p = new SparkParticle(npc.Center + vel * 4, vel, Color.Red, 1, LungeWindup);
-                        p.Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.Center + vel * 4,
+                            Velocity = vel,
+                            DrawColor = Color.Red,
+                            Scale = new(1),
+                            Lifetime = LungeWindup
+                        });
                         Timer = 1;
+
                     }
 
                     NetSync(npc);
@@ -1391,8 +1395,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * (float)i / sparks).RotatedByRandom(MathHelper.Pi / sparks);
                             vel *= Main.rand.NextFloat(3, 8);
-                            Particle p = new SparkParticle(npc.Center + vel * 4, vel, Color.Red, 1, 30);
-                            p.Spawn();
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = npc.Center + vel * 4,
+                                Velocity = vel,
+                                DrawColor = Color.Red,
+                                Scale = new(1),
+                                Lifetime = 30
+                            });
                             Timer = 1;
                         }
                     }
@@ -1439,9 +1449,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             void Metaballs()
             {
-                var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = npc.Center + Main.rand.NextVector2Circular(npc.width / 4f, npc.width / 4f);
-                metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f), npc.width * 1f);
+                SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f), 1.25f);
                 didMetaball = true;
             }
             if (collisionCooldown > 0)

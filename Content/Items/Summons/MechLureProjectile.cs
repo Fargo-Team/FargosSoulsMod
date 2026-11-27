@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -94,10 +94,10 @@ namespace FargowiltasSouls.Content.Items.Summons
             if (FargowiltasSouls.CalamityFables != null)
             {
                 panInterpolant += 0.01f;
-                if (panInterpolant >= 0.7f)
-                    panInterpolant = 0.7f;
-                CameraPanSystem.PanTowards(Projectile.Center, panInterpolant);
-                CameraPanSystem.ZoomIn(panInterpolant / 4);
+                if (panInterpolant >= 0.5f)
+                    panInterpolant = 0.5f;
+                CameraSystem.SlideCameraToPosition(Projectile.Center, panInterpolant);
+                CameraSystem.ZoomIn(panInterpolant / 3f);
             }
 
             if (baronID >= 0 && baronID < Main.maxNPCs)

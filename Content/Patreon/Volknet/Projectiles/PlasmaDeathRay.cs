@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -42,8 +43,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             CastLights();
 
-            if (!Main.dedServ)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            CameraSystem.StartUniversalScreenshake(6, 5);
 
             if (Projectile.ai[1] < LaserWidth / 2)       //20
             {

@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Fargowiltas;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Sounds;
@@ -34,6 +31,7 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -41,6 +39,9 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -51,6 +52,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Default;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Core.Systems.DashManager;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -225,7 +227,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void LoadData(TagCompound tag)
         {
-            FargoUIManager.Close<ActiveSkillMenu>();
+            FargoUIManager.Close<ActiveSkillUI>();
 
             var playerData = tag.GetList<string>($"{Mod.Name}.{Player.name}.Data");
             MutantsPactSlot = playerData.Contains("MutantsPactSlot");
@@ -925,7 +927,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         c = Main.hslToRgb(0f, 1f, MathHelper.Lerp(0f, 0.9f, amount4));
                     }
                     ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
-                    SparkParticleEmitter.SpawnSparkWthBloom(p, bloomScale: new(0.375f, 0.75f));
+                    SparkParticleEmitter.SpawnSparkWithBloom(p, bloomScale: new(0.375f, 0.75f));
                 }
                 fullBright = true;
                 Lighting.AddLight(Player.Center, TorchID.Ichor);
@@ -1035,7 +1037,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
                     new ElectricSpark(pos, -pos.DirectionTo(Player.Center) * Main.rand.NextFloat(5, 10) + (Player.position - Player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
 
-                    new SparkParticle(pos, Vector2.UnitY * Main.rand.NextFloat(-2, 2), c, 1f, 30, true, c).Spawn();
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = pos,
+                        Velocity = Vector2.UnitY * Main.rand.NextFloat(-2, 2),
+                        DrawColor = c,
+                        Scale = new Vector2(1f),
+                        Lifetime = 30,
+                    }, c);
                 }
                 r *= 0.15f;
                 g *= 0.03f;
@@ -1056,9 +1065,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (Main.rand.NextBool(5))
                     {
-                        var metaball = ModContent.GetInstance<CosmosMetaball>();
                         Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
-                        metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 2, 30, -Main.rand.NextFloat() / 12);
+                        CosmosMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 0.1f, 1.6f, -Main.rand.NextFloat() / 18);
                     }
                 }
 

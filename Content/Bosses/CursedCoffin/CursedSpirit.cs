@@ -367,10 +367,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             if (SlowChargeStates.Contains(State) && NPC.Opacity == 1 && NPC.scale > 0.99f && !Collision.SolidTiles(NPC.position + NPC.velocity, NPC.width, NPC.height))
             {
-                var metaball = ModContent.GetInstance<CoffinMetaball>();
                 Vector2 pos = NPC.Center;
                 pos += Main.rand.NextVector2Circular(NPC.width / 3, NPC.width / 3);
-                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * NPC.velocity * 0.35f, NPC.width * 0.25f, extraInfo0: -13, extraInfo1: -0.04f);
+                CoffinMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * NPC.velocity * 0.35f, 0.8f);
             }
         }
         void SlamSupport(NPC owner)

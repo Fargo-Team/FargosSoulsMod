@@ -1,7 +1,6 @@
-﻿
+﻿ 
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -42,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             int time = 360;
             int maxScale = 3;
-            float rotationMult = ModeHandler.MasochistMode ? 1.4f : 1f;
+            float rotationMult = WorldSavingSystem.MasochistModeReal ? 1.4f : 1f;
 
             if (Projectile.ai[1] == 0)
                 time = 30;
@@ -186,9 +185,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 {
                     Suck();
 
-                    int lightningTime = ModeHandler.EternityMode && Projectile.ai[1] != 1f ? 6 : 15;
-                    if (ModeHandler.MasochistMode)
-                        lightningTime = ModeHandler.EternityMode && Projectile.ai[1] != 1f ? 5 : 8;
+                    int lightningTime = WorldSavingSystem.EternityMode && Projectile.ai[1] != 1f ? 6 : 15;
+                    if (WorldSavingSystem.MasochistModeReal)
+                        lightningTime = WorldSavingSystem.EternityMode && Projectile.ai[1] != 1f ? 5 : 8;
 
                     if (Projectile.localAI[0] % lightningTime == 0) //shoot lightning out, rotate 48 degrees per second by default
                     {
@@ -213,7 +212,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     }
 
                     //emode, ai1 check is a phase 2 check
-                    if (ModeHandler.EternityMode && Projectile.ai[1] != 1f && Projectile.localAI[0] % 75 == 0)
+                    if (WorldSavingSystem.EternityMode && Projectile.ai[1] != 1f && Projectile.localAI[0] % 75 == 0)
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
@@ -243,7 +242,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (ModeHandler.EternityMode)
+            if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
 

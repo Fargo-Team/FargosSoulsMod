@@ -5,8 +5,7 @@ using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Sky;
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -74,12 +73,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             float modifier = 1f - ((float)baron.life / p2MaxLife);
             float distanceDecrease = 280 * modifier;
             float MaxDistance = (float)BaseMaxDistance - distanceDecrease;
-            if (ModeHandler.MasochistMode)
+            if (WorldSavingSystem.MasochistModeReal)
             {
                 MaxDistance -= 150;
             }
 
-            var baronAI = baron.As<BanishedBaron>();
+            var baronAI = baron.ModNPC as BanishedBaron;
             if (baronAI.State == (int)BanishedBaron.StateEnum.P2TornadoPush)
             {
                 float smallDistance = 400;
@@ -103,13 +102,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 Projectile.Center = Projectile.Center.X * Vector2.UnitX + player.Center.Y * Vector2.UnitY;
 
-                int wallAttackTime = ModeHandler.MasochistMode ? 55 : ModeHandler.EternityMode ? 70 : 80;
+                int wallAttackTime = WorldSavingSystem.MasochistModeReal ? 55 : WorldSavingSystem.EternityMode ? 70 : 80;
                 if (State == 1 && Timer % wallAttackTime == 0)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
                         int side = FargoSoulsUtil.NonZeroSign(player.Center.X - Projectile.Center.X);
-                        if (ModeHandler.MasochistMode) //sides alternate in maso
+                        if (WorldSavingSystem.MasochistModeReal) //sides alternate in maso
                         {
                             side = Timer % (wallAttackTime * 2) == 0 ? 1 : -1;
                         }

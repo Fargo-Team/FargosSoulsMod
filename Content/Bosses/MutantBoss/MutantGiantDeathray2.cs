@@ -1,6 +1,7 @@
 ﻿
 
 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -71,8 +72,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             base.AI();
 
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(6, 5);
 
             Projectile.timeLeft = 2;
 

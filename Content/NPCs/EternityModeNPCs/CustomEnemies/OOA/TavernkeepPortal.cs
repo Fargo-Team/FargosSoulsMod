@@ -1,17 +1,20 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Drawing;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
 {
@@ -54,7 +57,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                 {
                     float rot = Main.rand.NextFloat(0, MathHelper.TwoPi);
                     Vector2 rotX = Vector2.UnitX.RotatedBy(rot);
-                    new SparkParticle(center + posOffset * rotX, vel * rotX, color, scale, lifeTime).Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = center + posOffset * rotX,
+                        Velocity = vel * rotX,
+                        DrawColor = color,
+                        Scale = new(scale),
+                        Lifetime = lifeTime
+                    });
                 }
             }
 
@@ -81,8 +91,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                     {
                         if (timer % 3 == 0)
                         {
-                            new SparkParticle(NPC.Center, 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Purple, 0.3f, 30).Spawn();
-                            new SparkParticle(NPC.Center, 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Lerp(Color.Purple, Color.Pink, 0.3f), 0.3f, 30).Spawn();
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = NPC.Center,
+                                Velocity = 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                                DrawColor = Color.Purple,
+                                Scale = new(0.3f),
+                                Lifetime = 30
+                            });
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = NPC.Center,
+                                Velocity = 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                                DrawColor = Color.Lerp(Color.Purple, Color.Pink, 0.3f),
+                                Scale = new(0.3f),
+                                Lifetime = 30
+                            });
                         }
 
                         if (timer > 60)
@@ -100,7 +124,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                         if (timer % 45 == 0)
                         {
                             SoundEngine.PlaySound(SoundID.DD2_EtherianPortalDryadTouch with { Pitch = 0.5f }, NPC.Center);
-                            FargoSoulsUtil.ScreenshakeRumble(1.5f);
+                            CameraSystem.StartUniversalScreenshake(1.5f, 5);
 
                             Vector2 value = new Vector2(0, NPC.height / 8);
                             SparkCircle(NPC.Center, 10, Color.Purple, 5, 3, 0.3f, 20);
@@ -180,7 +204,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                             SoundEngine.PlaySound(SoundID.DD2_EtherianPortalDryadTouch with { Pitch = 0.5f }, NPC.Center);
                             for (int i = 0; i < 3; i++)
                                 SoundEngine.PlaySound(SoundID.DD2_BetsyDeath with { Pitch = -0.2f, Volume = 2f, Variants = [1] }); // play globally
-                            FargoSoulsUtil.ScreenshakeRumble(1.5f);
+                            CameraSystem.StartUniversalScreenshake(1.5f, 5);
                             SparkCircle(NPC.Center, 10, Color.Purple, 5, 3, 0.3f, 30);
                             SparkCircle(NPC.Center, 10, Color.Lerp(Color.Purple, Color.Pink, 0.3f), 5, 2, 0.3f, 15);
                             timer = 0;
@@ -190,7 +214,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                     }
                 case 6:
                     {
-                        FargoSoulsUtil.ScreenshakeRumble(0.8f);
+                        CameraSystem.StartUniversalScreenshake(0.8f, 5);
                         if (timer > 340)
                         {
                             NPC.active = false;

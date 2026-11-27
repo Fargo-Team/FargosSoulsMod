@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -79,7 +80,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 // Shout visual
                 Vector2 mouthPos = npc.Center + new Vector2(npc.spriteDirection * 30, 5);
                 float rot = MathHelper.PiOver2 - npc.spriteDirection * MathHelper.PiOver2 + Main.rand.NextFloat(-MathHelper.Pi / 3, MathHelper.Pi / 3);
-                new SparkParticle(mouthPos + 10 * Vector2.UnitX.RotatedBy(rot), 3 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 0.3f, 8).Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = mouthPos + 10 * Vector2.UnitX.RotatedBy(rot),
+                    Velocity = 3 * Vector2.UnitX.RotatedBy(rot),
+                    DrawColor = Color.Purple,
+                    Scale = new(0.3f),
+                    Lifetime = 8
+                });
 
                 const float speedMult = 2f;
                 foreach (NPC n in Main.ActiveNPCs)
@@ -90,7 +98,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         if (n.velocity.Length() == 0)
                             continue;
                         if (timeElapsed % 2 == 0)
-                            new SparkParticle(n.Top - (n.width * n.spriteDirection) * Vector2.UnitX + Main.rand.Next(0, n.height) * Vector2.UnitY, Main.rand.NextFloat(1, 3) * Vector2.UnitX.RotatedBy(n.rotation), Color.Purple, 0.5f, 14).Spawn();
+                        {
+                            SparkParticleEmitter.SpawnSpark(new()
+                            {
+                                SpawnPosition = n.Top - (n.width * n.spriteDirection) * Vector2.UnitX + Main.rand.Next(0, n.height) * Vector2.UnitY,
+                                Velocity = Main.rand.NextFloat(1, 3) * Vector2.UnitX.RotatedBy(n.rotation),
+                                DrawColor = Color.Purple,
+                                Scale = new(0.5f),
+                                Lifetime = 14
+                            });
+                        }
                         n.position.X += (speedMult - 1) * n.velocity.X;
                         if (n.noGravity)
                             n.position.Y += (speedMult - 1) * n.velocity.Y;

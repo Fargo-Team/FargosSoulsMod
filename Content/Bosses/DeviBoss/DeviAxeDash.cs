@@ -92,11 +92,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 if (ItemTime < startTime)
                 {
-                    npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.HorizontalDirectionTo(p.Center).NonZeroSign();
+                    npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.DirectionTo(p.Center).X.NonZeroSign();
                     Projectile.velocity = -Vector2.UnitY;
                     HitboxOffset = 110;
 
-                    Vector2 desiredPos = p.Center + Vector2.UnitX * p.HorizontalDirectionTo(npc.Center) * 300;
+                    Vector2 desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 300;
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1f, 1f);
 
                     LockAngle = (Vector2.UnitX * npc.direction).ToRotation();
@@ -123,11 +123,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         }
                         if (dashTimer < windupTime)
                         {
-                            npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.HorizontalDirectionTo(p.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.DirectionTo(p.Center).X.NonZeroSign();
                             SavedDirection = Projectile.direction;
                             Projectile.spriteDirection = SavedDirection * SwingSide;
                             if (Math.Abs(npc.Center.X - p.Center.X) > 500)
-                                npc.velocity.X += npc.HorizontalDirectionTo(p.Center) * 1f;
+                                npc.velocity.X += npc.DirectionTo(p.Center).X.NonZeroSign() * 1f;
                             if (Math.Abs(npc.Center.Y - p.Center.Y) > 400f)
                                 npc.velocity.Y += Math.Sign(p.Center.Y - npc.Center.Y) * 1f;
                             npc.velocity *= 0.95f;
@@ -179,7 +179,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             sine *= sine * sine;
                             Projectile.velocity = (Projectile.velocity.ToRotation() + SavedDirection * SwingSide * sine * rotFactor).ToRotationVector2();
 
-                            if (swingTimer == windupTime + (int)(dashTime * 0.4f) && npc.As<DeviBoss>().Phase >= 2)
+                            if (swingTimer == windupTime + (int)(dashTime * 0.4f) && (npc.ModNPC as DeviBoss)?.Phase >= 2)
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                 {
@@ -217,7 +217,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
 
                 if (Animation >= 1)
-                    npc.As<DeviBoss>().hatless = true;
+                    (npc.ModNPC as DeviBoss)?.hatless = true;
                 ItemTime++;
                 GetFrame();
             }

@@ -143,8 +143,17 @@ namespace FargowiltasSouls.Core.Globals
                 if (BeetleOffenseAura)
                 {
                     Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(1.6f, 2.4f));
-                    Particle p = new SparkParticle(pos + npc.velocity, vel, Color.DarkRed, scale, 30);
-                    if (Main.rand.NextBool(5)) p.Spawn();
+                    if (Main.rand.NextBool(5))
+                    {
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = pos + npc.velocity,
+                            Velocity = vel,
+                            DrawColor = Color.DarkRed,
+                            Scale = new Vector2(scale),
+                            Lifetime = 30,
+                        });
+                    }
 
                     //ai speed increase to slime/fighter ai
                     if (npc.aiStyle == NPCAIStyleID.Slime && !npc.noGravity)
@@ -199,8 +208,15 @@ namespace FargowiltasSouls.Core.Globals
                         Vector2 pos = target.position + new Vector2(Main.rand.Next(0, target.width), Main.rand.Next(0, target.height));
                         Vector2 vel = Main.rand.NextVector2CircularEdge(5, 5) * Main.rand.NextFloat(0.8f, 1.2f);
                         float scale = Main.rand.NextFloat(0.4f, 0.8f);
-                        Particle p = new SparkParticle(pos, vel, Color.DarkRed, scale, Main.rand.Next(60, 90));
-                        p.Spawn();
+
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = pos,
+                            Velocity = vel,
+                            DrawColor = Color.DarkRed,
+                            Scale = new Vector2(scale),
+                            Lifetime = Main.rand.Next(60, 90),
+                        });
                     }
 
                     if (!Main.dedServ)

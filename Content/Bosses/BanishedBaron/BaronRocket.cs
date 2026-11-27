@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 if (Projectile.velocity.Length() < 24)
                     Projectile.velocity *= 1.05f;
-                Projectile.velocity = Projectile.velocity.ClampLength(0, 24);
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, 24);
             }
             if (VPattern) // funky accelerating rocket
             {
@@ -112,13 +112,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Projectile.velocity *= 0.9f;
                 }
-                Projectile.velocity = Projectile.velocity.ClampLength(0, 30);
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, 30);
             }
             if (Projectile.ai[0] == 4) //accelerating torpedo p1
             {
                 if (Projectile.velocity.Length() < 30)
                     Projectile.velocity *= 1.05f;
-                Projectile.velocity = Projectile.velocity.ClampLength(0, 30);
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, 30);
             }
             if (Projectile.ai[0] == 3 || Projectile.ai[0] == 1 || Projectile.ai[0] == 5) //homing rocket or torpedo
             {

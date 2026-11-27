@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -250,7 +251,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 pos.X += Main.rand.NextFloat(-50, 50);
                                 Vector2 velocity = Main.rand.NextVector2Circular(2, 10);
                                 velocity.Y = Math.Abs(velocity.Y) * -1;
-                                ModContent.GetInstance<FlameMetaball>().CreateParticle(pos, velocity, Main.rand.Next(25, 50));
+                                GolemFlameMetaballParticle.SpawnParticle(pos, velocity, Main.rand.NextFloat(0.25f, 0.5f));
                             }
                         }
                         else if (StompAttackCounter == 2) //empty jump
@@ -264,8 +265,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             if (npc.HasPlayerTarget)
                             {
-                                if (!Main.dedServ)
-                                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 20);
+                                CameraSystem.StartScreenshake(npc.Center, 10, 2);
 
                                 if (FargoSoulsUtil.HostCheck)
                                 {
@@ -373,7 +373,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Vector2 pos = npc.Bottom + new Vector2(i * npc.width * 0.42f, -npc.height * 0.08f);
                             pos.X += Main.rand.NextFloat(-30, 30);
                             Vector2 velocity = Main.rand.NextVector2Circular(2, 1);
-                            ModContent.GetInstance<FlameMetaball>().CreateParticle(pos, velocity, Main.rand.Next(12, 25));
+                            GolemFlameMetaballParticle.SpawnParticle(pos, velocity, Main.rand.NextFloat(0.12f, 0.25f));
                         }
                     }
                     else if (!cancel && StompAttackCounter == 2) // rocks

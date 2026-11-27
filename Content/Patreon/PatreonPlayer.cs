@@ -55,6 +55,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Acid;
         public bool Nahp;
         public bool Deni;
+        public bool Asmodeus;
 
 
         public int LuminaPotionStacks;
@@ -133,6 +134,7 @@ namespace FargowiltasSouls.Content.Patreon
             Acid = false;
             Nahp = false;
             Deni = false;
+            Asmodeus = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -357,6 +359,10 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.npcTypeNoAggro[NPCID.Demon] = true;
                     Player.npcTypeNoAggro[NPCID.VoodooDemon] = true;
                     break;
+                case "Asmodeus":
+                    Asmodeus = true;
+                    Player.GetDamage(DamageClass.Magic) += (int)(Player.statManaMax2 / 10) * 0.01f;
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -538,11 +544,11 @@ namespace FargowiltasSouls.Content.Patreon
                     yield return new Item(ItemID.PrinceCape);
                     yield return new Item(ItemID.PurpleandBlackDye, 3);
                 }
-
+                if (Player.name.Equals("Asmodeus", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.FoodBarbarianWings);
+                }
             }
-
-
-
         }
         public static void AddDash_Eight3One(Player player)
         {
@@ -688,6 +694,10 @@ namespace FargowiltasSouls.Content.Patreon
             if (Nahp && hit.DamageType == DamageClass.Ranged && Main.rand.Next(7) == 0)
             {
                 target.AddBuff(BuffID.ShadowFlame, 300);
+            }
+            if (Asmodeus)
+            {
+                target.AddBuff(BuffID.OnFire3, 300);
             }
         }
 

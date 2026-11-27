@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool CryptGirl38;
         public bool Acid;
         public bool Nahp;
-
+        public bool Deni;
 
 
         public int LuminaPotionStacks;
@@ -132,6 +132,7 @@ namespace FargowiltasSouls.Content.Patreon
             CryptGirl38 = false;
             Acid = false;
             Nahp = false;
+            Deni = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -350,6 +351,11 @@ namespace FargowiltasSouls.Content.Patreon
                     Nahp = true;
                     Player.moveSpeed += 0.1f;
                     Player.GetCritChance(DamageClass.Generic) += 7;
+                    break;
+                case "Deni":
+                    Deni = true;
+                    Player.npcTypeNoAggro[NPCID.Demon] = true;
+                    Player.npcTypeNoAggro[NPCID.VoodooDemon] = true;
                     break;
                 default:
                     nameFound = false;

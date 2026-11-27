@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Reflection;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Systems
@@ -43,7 +44,10 @@ namespace FargowiltasSouls.Core.Systems
                 player.dashType = 1;
                 modPlayer.XolrDashActive = true;
             }
-
+            if (player.name == "Hoshimi Miyabi" && player.dashType == 0)
+            {
+                player.dashType = DashID.CrystalAssassin;
+            }
             if (player.name == "Eight3One")
             {
                 PatreonPlayer.AddDash_Eight3One(player);

@@ -48,6 +48,15 @@ namespace FargowiltasSouls.Content.Patreon
             }
 
         }
+
+        // Used to prevent them from firing projectiles with Deni's passive enemy effect
+        public override bool PreAI(NPC npc)
+        {
+            if ((npc.type == NPCID.Demon || npc.type == NPCID.VoodooDemon) && Main.player[npc.target].npcTypeNoAggro[npc.type])
+                npc.ai[0] = 0f;
+            return base.PreAI(npc);
+        }
+
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             base.ModifyNPCLoot(npc, npcLoot);

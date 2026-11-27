@@ -215,11 +215,6 @@ namespace FargowiltasSouls.Core.Systems
                 }
             }
 
-            if (deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()))
-            {
-                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, Main.spawnTileY * 16, ModContent.NPCType<UnconsciousDeviantt>());
-            }
-
             if (ModeHandler.EternityMode)
             {
                 if (Main.bloodMoon)

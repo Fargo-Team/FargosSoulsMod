@@ -13,10 +13,12 @@ global using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.MutantNPC;
+using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.DragonSnatcher;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
@@ -42,6 +44,7 @@ using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
@@ -66,8 +69,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
-using FargowiltasSouls.Content.Bosses.DragonSnatcher;
-using FargowiltasSouls.Core;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -849,17 +850,17 @@ namespace FargowiltasSouls
                                 }
 
                                 if (diff == 0)
-                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.None, true, player.Center);
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.None);
 
                                 if (diff != 0)
                                 {
                                     //WorldSavingSystem.SpawnedDevi = true;
-                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity, true, player.Center);
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity);
                                 }
                                 if (diff == 2)
                                 {
                                     //WorldSavingSystem.SpawnedDevi = true;
-                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist, true, player.Center);
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist);
                                 }
 
                                 NetMessage.SendData(MessageID.WorldData); //sync world

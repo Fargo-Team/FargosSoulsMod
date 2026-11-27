@@ -19,16 +19,12 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 using static Terraria.GameContent.UI.States.UIWorldCreation;
+using Terraria.Chat;
 
 namespace FargowiltasSouls.Core
 {
     public class ModeHandler : ModSystem
     {
-        public static readonly SoundStyle DifficultyDeactivation = AssetReferences.Assets.Sounds.DifficultyDeactivate.Asset;
-        public static readonly SoundStyle EternityActivation = AssetReferences.Assets.Sounds.DifficultyEmode.Asset;
-
-        public static readonly SoundStyle MasochistActivation = AssetReferences.Assets.Sounds.DifficultyMaso.Asset;
-
         public static readonly Color EternityColor = new(0, 255, 255);
 
         public static readonly Color MasochistColor = new(51, 255, 190);
@@ -60,11 +56,11 @@ namespace FargowiltasSouls.Core
 
             On_AWorldListItem.GetDifficulty += On_AWorldListItem_GetDifficulty;
 
-            On_UIWorldCreationPreview.DrawSelf += DrawSelf_SeyDifficulty;
+            On_UIWorldCreationPreview.DrawSelf += DrawSelf_SetDifficulty;
             IL_UIWorldCreationPreview.DrawSelf += DrawSelf_EternityPreview;
         }
 
-        private static void DrawSelf_SeyDifficulty(On_UIWorldCreationPreview.orig_DrawSelf orig, UIWorldCreationPreview self, SpriteBatch sb)
+        private static void DrawSelf_SetDifficulty(On_UIWorldCreationPreview.orig_DrawSelf orig, UIWorldCreationPreview self, SpriteBatch sb)
         {
             if (!EternityMode && !MasochistMode)
             {
@@ -134,7 +130,7 @@ namespace FargowiltasSouls.Core
                     }
 
                     // Swap for masochist mode assets if needed.
-                    var eternityBg = FargoTexture.UI.DifficultyPreview1.Asset.Value;
+                    var eternityBg = FargoTexture.UI.DifficultyModes.DifficultyPreview1Eternity.Asset.Value;
 
                     sb.Draw(eternityBg, position, Color.White);
                     color = Color.DarkGray;
@@ -163,9 +159,9 @@ namespace FargowiltasSouls.Core
                         return;
                     }
 
-                    var eternityBg = FargoTexture.UI.DifficultyPreview2.Asset.Value;
+                    var eternityFg = FargoTexture.UI.DifficultyModes.DifficultyPreview2Eternity.Asset.Value;
 
-                    sb.Draw(eternityBg, position, color);
+                    sb.Draw(eternityFg, position, color);
                 }
             );
         }
@@ -226,7 +222,7 @@ namespace FargowiltasSouls.Core
 
             var eternityText = Mods.FargowiltasSouls.UI.EternityShort.GetText();
             var eternityDesc = Mods.FargowiltasSouls.UI.EternityDescriptionShort.GetText();
-            var eternityIcon = FargoTexture.UI.EternityModeIcon_WorldCreation.Asset;
+            var eternityIcon = FargoTexture.UI.DifficultyModes.EternityModeIcon.Asset;
 
             var eternityColor = EternityColor;
 
@@ -250,7 +246,7 @@ namespace FargowiltasSouls.Core
 
             var masoText = Mods.FargowiltasSouls.UI.MasochistShort.GetText();
             var masoDesc = Mods.FargowiltasSouls.UI.MasochistDescriptionShort.GetText();
-            var masoIcon = FargoTexture.UI.MasochistModeIcon_WorldCreation.Asset;
+            var masoIcon = FargoTexture.UI.DifficultyModes.MasochistModeIcon.Asset;
 
             var masoColor = MasochistColor;
 
@@ -279,7 +275,6 @@ namespace FargowiltasSouls.Core
             if (element is not GroupOptionButton<ModeType> opt)
                 return;
             
-            // TODO: SFX?
             switch (opt._myOption)
             {
                 // Eternity
@@ -439,7 +434,17 @@ namespace FargowiltasSouls.Core
         }
 
         public override void PostUpdateWorld() => HandleModeUpdates();
+        public override void PostUpdateNPCs()
+        {
+            if (FargoUtils.AnyBossAlive() || !(EternityMode || MasochistMode))
+                return;
 
+            if (!HasHandledEternityIntro)
+                HandleEternityIntro();
+
+            if (WorldSavingSystem.deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()) && FargoSoulsUtil.HostCheck)
+                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, (Main.spawnTileY - 1) * 16, ModContent.NPCType<UnconsciousDeviantt>());
+        }
         public enum ModeType
         {   
             None,
@@ -448,7 +453,7 @@ namespace FargowiltasSouls.Core
         }
         
         public static void HandleModeUpdates()
-        {   
+        {
             // Pause mode updates while a boss is alive.
             if (FargoUtils.AnyBossAlive())
                 return;
@@ -456,7 +461,7 @@ namespace FargowiltasSouls.Core
             // Disable all modes if world is not Expert or higher.
             if (!FargoSoulsUtil.WorldIsExpertOrHarder() && (EternityMode || MasochistMode))
             {
-                HandleModeToggling(ModeType.None, true);
+                HandleModeToggling(ModeType.None);
                 FargoSoulsUtil.PrintLocalization($"Mods.{FargowiltasSouls.Instance.Name}.Message.WorldUpdatingSystem.EternityWrongDifficulty", new Color(175, 75, 255));
                 return;
             }
@@ -464,15 +469,12 @@ namespace FargowiltasSouls.Core
             // Downgrade to Eternity if the world is Expert or lower and Masochist was enabled prior.
             if (!FargoSoulsUtil.WorldIsMaster() && MasochistMode)
             {
-                HandleModeToggling(ModeType.Eternity, true);
+                HandleModeToggling(ModeType.Eternity);
                 return;
             }
 
             if (Main.getGoodWorld && EternityMode && !MasochistMode)
                 HandleModeToggling(ModeType.Masochist);
-
-            if (!HasHandledEternityIntro)
-                HandleEternityIntro();
 
             if (!EternityMode && MasochistMode)
             {
@@ -484,23 +486,26 @@ namespace FargowiltasSouls.Core
 
         public static void HandleEternityIntro()
         {
-            HasHandledEternityIntro = true;
-            if (Main.netMode == NetmodeID.Server)
-                NetMessage.SendData(MessageID.WorldData);
             int deviType = ModContent.NPCType<UnconsciousDeviantt>();
             if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
             {
-                WorldSavingSystem.SpawnedDevi = true;
+                Vector2 worldSpawn = new Vector2(Main.spawnTileX, Main.spawnTileY) * 16;
+                Vector2 spawnPos = (Main.zenithWorld || Main.remixWorld) ? worldSpawn : worldSpawn - 1000 * Vector2.UnitY;
 
-                Vector2 spawnPos = (Main.zenithWorld || Main.remixWorld) ? Main.LocalPlayer.Center : Main.LocalPlayer.Center - 1000 * Vector2.UnitY;
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(Main.LocalPlayer.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, deviType);
+                {
+                    NPC.NewNPC(Main.LocalPlayer.GetSource_Misc(""), (int)spawnPos.X, (int)spawnPos.Y, deviType);
+                }
 
                 FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
+                WorldSavingSystem.SpawnedDevi = true;
             }
+            HasHandledEternityIntro = true;
+            if (Main.netMode == NetmodeID.Server)
+                NetMessage.SendData(MessageID.WorldData);
         }
 
-        public static void HandleModeToggling(ModeType type, bool playSound = false, Vector2? soundPosition = null)
+        public static void HandleModeToggling(ModeType type)
         {   
             switch (type)
             {
@@ -511,9 +516,6 @@ namespace FargowiltasSouls.Core
 
                         if (MasochistMode)
                             MasochistMode = false;
-
-                        if (!Main.dedServ && playSound)
-                            SoundEngine.PlaySound(DifficultyDeactivation with { Volume = 0.5f }, soundPosition);
                     } 
                     break;
 
@@ -526,12 +528,10 @@ namespace FargowiltasSouls.Core
                             MasochistMode = false;
                         
 
-                        HandleEternityIntro();
+                        if (!Main.dedServ)
+                            HandleEternityIntro();
 
                         FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.EternityOn", new Color(175, 75, 255));
-
-                        if (!Main.dedServ && playSound)
-                            SoundEngine.PlaySound(EternityActivation with { Volume = 0.3f }, soundPosition);
                     }
                     break;
 
@@ -543,15 +543,13 @@ namespace FargowiltasSouls.Core
                         if (!MasochistMode)
                             MasochistMode = true;
 
-                        HandleEternityIntro();
+                        if (!Main.dedServ)
+                            HandleEternityIntro();
 
                         FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.MasochistOn{(Main.zenithWorld ? "Zenith" : "")}", new Color(51, 255, 191, 0));
 
                         if (Main.getGoodWorld)
                             FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.MasochistFTWWarning", new Color(51, 255, 191, 0));
-
-                        if (!Main.dedServ && playSound)
-                            SoundEngine.PlaySound(MasochistActivation with { Volume = 0.3f }, soundPosition);
                     }
                     break;
             }

@@ -10,13 +10,16 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs
 {
@@ -132,6 +135,15 @@ namespace FargowiltasSouls.Content.NPCs
         }
 
         public bool hitChatButton;
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(slidingInterpolant);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            slidingInterpolant = reader.ReadSingle();
+        }
         public override void AI()
         {
             //DrawOffsetY = 2;
@@ -150,7 +162,7 @@ namespace FargowiltasSouls.Content.NPCs
                         //NPC.rotation = 15 * NPC.direction;
                         NPC.netUpdate = true;
 
-                        if (!hasPlayedLoop)
+                        if (!hasPlayedLoop && FargoSoulsUtil.HostCheck)
                         {
                             hasPlayedLoop = true;
                             SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)

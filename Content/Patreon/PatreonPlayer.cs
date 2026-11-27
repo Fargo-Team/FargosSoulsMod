@@ -56,6 +56,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Nahp;
         public bool Deni;
         public bool Asmodeus;
+        public bool Swagatha;
 
 
         public int LuminaPotionStacks;
@@ -135,6 +136,7 @@ namespace FargowiltasSouls.Content.Patreon
             Nahp = false;
             Deni = false;
             Asmodeus = false;
+            Swagatha = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -363,6 +365,9 @@ namespace FargowiltasSouls.Content.Patreon
                     Asmodeus = true;
                     Player.GetDamage(DamageClass.Magic) += (int)(Player.statManaMax2 / 10) * 0.01f;
                     break;
+                case "Swagatha":
+                    Swagatha = true;
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -547,6 +552,11 @@ namespace FargowiltasSouls.Content.Patreon
                 if (Player.name.Equals("Asmodeus", StringComparison.OrdinalIgnoreCase))
                 {
                     yield return new Item(ItemID.FoodBarbarianWings);
+                }
+                if (Player.name.Equals("Swagatha", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.PlatinumCoin, 3000);
+                    yield return new Item(ItemID.PiggyBank);
                 }
             }
         }

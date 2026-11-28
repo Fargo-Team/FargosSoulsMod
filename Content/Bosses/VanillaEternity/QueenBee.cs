@@ -981,6 +981,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+                return true;
             var tex = TextureAssets.Npc[npc.type].Value;
             if (Dashing)
             {
@@ -996,7 +998,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Main.spriteBatch.ResetToDefault();
             }
 
-            spriteBatch.Draw(tex, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+            spriteBatch.Draw(tex, npc.Center - screenPos + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
             return false;
         }
         void StateReset(bool randomizeState = true)

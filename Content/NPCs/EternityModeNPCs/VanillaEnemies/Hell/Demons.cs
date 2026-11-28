@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     npc.target = devil.target;
 
 
-                    if (Counter < 0) // dash attack
+                    if (Counter < 0 && !Main.player[npc.target].npcTypeNoAggro[npc.type]) // dash attack
                     {
                         if (!npc.HasPlayerTarget)
                         {
@@ -221,7 +221,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
                 else
                 {
-                    if (npc.ai[0] == 295f && Counter == 0 && npc.HasPlayerTarget && Main.player[npc.target].Distance(npc.Center) < 800 && lineOfSight)
+                    if (npc.ai[0] == 295f && Counter == 0 && npc.HasPlayerTarget && Main.player[npc.target].Distance(npc.Center) < 800 && lineOfSight && !Main.player[npc.target].npcTypeNoAggro[npc.type])
                     {
                         Counter = -1;
                         npc.netUpdate = true;

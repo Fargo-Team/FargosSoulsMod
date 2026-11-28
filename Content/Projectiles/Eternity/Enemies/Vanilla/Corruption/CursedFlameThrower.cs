@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Core.Globals;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -86,6 +88,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
                 Projectile.Kill();
                 return;
             }
+
+            // if deathray attack end early and don't deal damage
+            if (npc.ai[0] > 4f && npc.ai[1] == 0)
+                Projectile.ai[1] = 1;
             
             if (npc.ai[2] > 50)
                 Projectile.ai[1] = 1;

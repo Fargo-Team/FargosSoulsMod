@@ -543,7 +543,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (BleedingOut)
                 DamageOverTime(Main.hardMode ? 80 : 20, true);
 
-            if (Player.HasEffect<AshWoodEffect>() || Oiled) //i dont think theres a better way to do this
+            if (Player.HasEffect<AshWoodEffect>() || Oiled || Player.Patreon().Deni) //i dont think theres a better way to do this
             {
                 int regen = 0;
                 if (Player.onFire) regen += 8;
@@ -555,7 +555,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (regen != 0)
                 {
-                    if (Player.HasEffect<AshWoodEffect>())
+                    if (Player.HasEffect<AshWoodEffect>() || Player.Patreon().Deni)
                     {
                         Player.lifeRegen += regen;
                         if (Player.lifeRegen > 0)

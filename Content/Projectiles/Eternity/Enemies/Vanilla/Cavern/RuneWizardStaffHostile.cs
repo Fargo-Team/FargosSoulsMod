@@ -285,6 +285,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 var center = Projectile.GetDrawPosition();
 
                 var staffTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand.Asset.Value;
+                var staffGlowTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand_glow.Asset.Value;
 
                 int staffWidth = staffTex.Width / 4;
                 int staffHeight = staffTex.Height / 6;
@@ -294,6 +295,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 staffOrigin = Projectile.spriteDirection == -1 ? Vector2.UnitY * 0 : Vector2.UnitY * staffFrame.Height;
 
                 Main.EntitySpriteDraw(staffTex, staffCenter, staffFrame, color, staffRot, staffOrigin, Projectile.scale, spef, 0);
+                Main.EntitySpriteDraw(staffGlowTex, staffCenter, staffFrame, Projectile.GetAlpha(Color.White), staffRot, staffOrigin, Projectile.scale, spef, 0);
             }
             else
             {

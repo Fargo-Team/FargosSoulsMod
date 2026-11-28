@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
 
         public override void OnLoad()
         {
-            CombinedUI.AddUI<ActiveSkillUI>(Language.GetText("Mods.FargowiltasSouls.UI.ActiveSkillMenu"), 4);
+            CombinedUI.AddUI<ActiveSkillUI>(FargoTexture.UI.CombinedUI.ActiveSkillMenu.KEY, Language.GetText("Mods.FargowiltasSouls.UI.ActiveSkillMenu"), 4);
         }
         public override void UpdateUI()
         {
@@ -139,10 +139,6 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
             InfoPanel.Left.Set(-infoWidth, 1f);
             InfoPanel.Top.Set(0f, 0f);
 
-            CloseButton = new UICloseButton();
-            CloseButton.Left.Set(8, 0f);
-            CloseButton.Top.Set(4, 0);
-            CloseButton.OnLeftClick += CloseButton_OnLeftClick;
 
             /*
             var keybindsTexture = Main.Assets.Request<Texture2D>("Images/UI/Settings_Inputs", (AssetRequestMode)1);
@@ -164,7 +160,6 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
             AddTitles();
             SkillBackPanel.Append(SkillPanel);
             SkillBackPanel.Append(scrollbar);
-            BackPanel.Append(CloseButton);
             // BackPanel.Append(OpenKeybindsButton);
 
             UpdateSkillList();
@@ -196,12 +191,6 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
             title2.Top.Set(-4, 0);
             SkillBackPanel.Append(title2);
         }
-
-        private void CloseButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
-        {
-            FargoUIManager.Close<ActiveSkillUI>();
-        }
-
         public void UpdateSkillList()
         {
             if ((Main.gameMenu || Main.dedServ))

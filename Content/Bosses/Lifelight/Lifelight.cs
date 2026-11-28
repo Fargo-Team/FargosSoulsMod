@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
@@ -2711,6 +2712,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             LeadingConditionRule rule = new(new Conditions.NotExpert());
 
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<LifelightMask>(), 7));
+            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BeaconofLight>(), 7));
 
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<EnchantedLifeblade>(), ModContent.ItemType<Lightslinger>(), ModContent.ItemType<CrystallineCongregation>(), ModContent.ItemType<KamikazePixieStaff>()));
             rule.OnSuccess(ItemDropRule.Common(ItemID.SoulofLight, 1, 1, 3));

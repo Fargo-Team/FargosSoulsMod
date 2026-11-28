@@ -3,6 +3,7 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Lifelight;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
@@ -42,8 +43,11 @@ namespace FargowiltasSouls.Content.Sky
 
         public override void Update(GameTime gameTime)
         {
-            bool active = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.lifeLightBoss, ModContent.NPCType<Lifelight>()) || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<LifeChampion>());
+            bool npcAlive = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.lifeLightBoss, ModContent.NPCType<Lifelight>()) || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<LifeChampion>());
             float inc = 0.01f;
+
+            BeaconofLightPlayer p = Main.LocalPlayer.GetModPlayer<BeaconofLightPlayer>();
+            bool active = npcAlive || p.beaconofLight > 0;
 
             if (active)
             {
@@ -99,7 +103,7 @@ namespace FargowiltasSouls.Content.Sky
 
                 filter.TrySetParameter("strength", 0.25f);
                 filter.TrySetParameter("scroll", new Vector2(0.1f * float.Sin(Main.GlobalTimeWrappedHourly * 0.0001f), 0));
-                filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 1);
+                filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 1, SamplerState.LinearWrap);
                 filter.Activate();
             }
         }

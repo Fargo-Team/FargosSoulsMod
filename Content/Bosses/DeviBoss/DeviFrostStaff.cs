@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
     public class DeviFrostStaff : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLoveAlt.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 1;
@@ -246,6 +246,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             var center = Projectile.GetDrawPosition();
 
             var staffTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand.Asset.Value;
+            var staffGlowTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand_glow.Asset.Value;
 
             int staffWidth = staffTex.Width / 4;
             int staffHeight = staffTex.Height / 6;
@@ -255,7 +256,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             var staffCenter = center;
 
             Main.EntitySpriteDraw(staffTex, staffCenter, staffFrame, color, staffRot, staffOrigin, Projectile.scale, spef, 0);
-
+            Main.EntitySpriteDraw(staffGlowTex, staffCenter, staffFrame, Projectile.GetAlpha(Color.White), staffRot, staffOrigin, Projectile.scale, spef, 0);
             return false;
         }
     }

@@ -54,10 +54,14 @@ namespace FargowiltasSouls.Content.Patreon
         public bool CryptGirl38;
         public bool Acid;
         public bool Nahp;
-
+        public bool Deni;
+        public bool Asmodeus;
+        public bool Swagatha;
+        public bool Miyabi;
 
 
         public int LuminaPotionStacks;
+        public int MiyabiDashBuffTimer;
         #endregion
 
         #region Items
@@ -132,6 +136,10 @@ namespace FargowiltasSouls.Content.Patreon
             CryptGirl38 = false;
             Acid = false;
             Nahp = false;
+            Deni = false;
+            Asmodeus = false;
+            Swagatha = false;
+            Miyabi = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -163,6 +171,8 @@ namespace FargowiltasSouls.Content.Patreon
                 CompOrbDrainCooldown -= 1;
             if (RazorCD > 0)
                 RazorCD--;
+            if (MiyabiDashBuffTimer > 0)
+                MiyabiDashBuffTimer--;
 
             bool nameFound = true;
 
@@ -351,6 +361,29 @@ namespace FargowiltasSouls.Content.Patreon
                     Player.moveSpeed += 0.1f;
                     Player.GetCritChance(DamageClass.Generic) += 7;
                     break;
+                case "Deni":
+                    Deni = true;
+                    Player.npcTypeNoAggro[NPCID.Demon] = true;
+                    Player.npcTypeNoAggro[NPCID.VoodooDemon] = true;
+                    break;
+                case "Asmodeus":
+                    Asmodeus = true;
+                    Player.GetDamage(DamageClass.Magic) += (int)(Player.statManaMax2 / 10) * 0.01f;
+                    break;
+                case "Swagatha":
+                    Swagatha = true;
+                    break;
+                case "Hoshimi Miyabi": // get yo big ass ears out of the caption GOD
+                    Miyabi = true;
+                    if (Player.dashDelay == -1)
+                        MiyabiDashBuffTimer = 120;
+                    if (MiyabiDashBuffTimer > 0)
+                    {
+                        Player.GetDamage(DamageClass.Melee) += 0.2f;
+                        Player.GetCritChance(DamageClass.Melee) += 5;
+                        Player.GetAttackSpeed(DamageClass.Melee) += 0.1f;
+                    }
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -394,6 +427,14 @@ namespace FargowiltasSouls.Content.Patreon
                 needsAfterimage = true;
                 numAfterImages = 6;
                 afterimageColor1 = Color.DarkViolet;
+                afterImageInterval = 2;
+            }
+
+            if (Miyabi)
+            {
+                needsAfterimage = true;
+                numAfterImages = 6;
+                afterimageColor1 = new Color(51, 85, 132);
                 afterImageInterval = 2;
             }
 
@@ -532,11 +573,21 @@ namespace FargowiltasSouls.Content.Patreon
                     yield return new Item(ItemID.PrinceCape);
                     yield return new Item(ItemID.PurpleandBlackDye, 3);
                 }
-
+                if (Player.name.Equals("Asmodeus", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.FoodBarbarianWings);
+                }
+                if (Player.name.Equals("Swagatha", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.PlatinumCoin, 3000);
+                    yield return new Item(ItemID.PiggyBank);
+                }
+                if (Player.name.Equals("Hoshimi Miyabi", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.Katana);
+                    yield return new Item(ItemID.WispinaBottle);
+                }
             }
-
-
-
         }
         public static void AddDash_Eight3One(Player player)
         {
@@ -682,6 +733,14 @@ namespace FargowiltasSouls.Content.Patreon
             if (Nahp && hit.DamageType == DamageClass.Ranged && Main.rand.Next(7) == 0)
             {
                 target.AddBuff(BuffID.ShadowFlame, 300);
+            }
+            if (Asmodeus)
+            {
+                target.AddBuff(BuffID.OnFire3, 300);
+            }
+            if (Miyabi && hit.DamageType == DamageClass.Melee)
+            {
+                target.AddBuff(BuffID.Frostburn, 300);
             }
         }
 
@@ -894,7 +953,7 @@ namespace FargowiltasSouls.Content.Patreon
                     drawingAfterimage = true;
                     var count = modPlayer.afterimagePositions.Count;
                     //Only draw every second position
-                    for (var i = 0; i < count; i += afterImageInterval)
+                    for (var i = 1; i <= count; i += afterImageInterval)
                     {
                         //Assign a color to afterimageColor here
                         if (afterimageColor2 == default || i % (afterImageInterval * 2) == 0) //switch off colors if set
@@ -906,7 +965,7 @@ namespace FargowiltasSouls.Content.Patreon
                             afterimageColor = afterimageColor2;
                         }
 
-                        self.DrawPlayer(camera, drawPlayer, modPlayer.afterimagePositions[i], modPlayer.afterimageRotations[i], modPlayer.afterimageOrigins[i]);
+                        self.DrawPlayer(camera, drawPlayer, modPlayer.afterimagePositions[i], modPlayer.afterimageRotations[i], modPlayer.afterimageOrigins[i], (float)(1 - (i / (float)(count + 1))));
                     }
                 }
             }

@@ -1,9 +1,9 @@
-SoulToggler: "[s:FargowiltasSouls/EffectToggler] Effect Toggles"
-ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Active Skills"
-CraftingTreeMenu: "[s:FargowiltasSouls/CraftingTreeMenu] Crafting Tree"
+SoulToggler: Effect Toggles
+ActiveSkillMenu: Active Skills
+CraftingTreeMenu: Crafting Tree
 
 DeviQuestBoard: {
-	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Quest Board"
+	Menu: Quest Board
 	Title: Quest Board
 	InfoBlank: Select a Quest!
 	TaskButton: Tasks

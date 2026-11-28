@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.UI
         public UICloseButton CloseButton;
         public override void OnLoad()
         {
-            CombinedUI.AddUI<CraftingTreeMenu>(Language.GetText("Mods.FargowiltasSouls.UI.CraftingTreeMenu"), 4);
+            CombinedUI.AddUI<CraftingTreeMenu>(FargoTexture.UI.CombinedUI.CraftingTreeMenu.KEY, Language.GetText("Mods.FargowiltasSouls.UI.CraftingTreeMenu"), 4);
         }
         public override void UpdateUI()
         {

@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Sky
 
                 filter.TrySetParameter("strength", 0.25f);
                 filter.TrySetParameter("scroll", new Vector2(0.1f * float.Sin(Main.GlobalTimeWrappedHourly * 0.0001f), 0));
-                filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 1);
+                filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 1, SamplerState.LinearWrap);
                 filter.Activate();
             }
         }

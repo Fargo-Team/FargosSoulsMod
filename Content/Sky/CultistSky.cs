@@ -16,12 +16,15 @@ namespace FargowiltasSouls.Content.Sky
     {
         private bool isActive = false;
         public float intensity = 0f;
+        public float healthRatio;
 
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
             MysteriousMonolithPlayer p = Main.LocalPlayer.GetModPlayer<MysteriousMonolithPlayer>();
-            bool enable = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss) || p.mysteriousMonolith > 0;
+            bool alive = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss);
+
+            bool enable = alive || p.mysteriousMonolith > 0;
             if (enable)
             {
                 intensity += increment;
@@ -39,6 +42,16 @@ namespace FargowiltasSouls.Content.Sky
                     Deactivate();
                 }
             }
+
+            if (alive)
+            {
+                var n = Main.npc[EModeGlobalNPC.cultBoss];
+                healthRatio = float.Lerp(healthRatio, n.life / (float)n.lifeMax, 0.1f);
+            }
+            else
+            {
+                healthRatio = float.Lerp(healthRatio, 0, 0.1f);
+            }
         }
         private static WrapperShaderData<ShaderEffect.Sky.CultistSkyShader.Parameters> Shader;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
@@ -46,43 +59,35 @@ namespace FargowiltasSouls.Content.Sky
             if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
                 return;
 
-            Vector2 auraPos = Main.screenPosition + new Vector2(Main.screenWidth / 2, Main.screenHeight * 1.6f);
-            float radius = Main.screenWidth * 3f / 2;
-            var target = Main.LocalPlayer;
-            var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoTexture.Noise.BlurryPerlinNoise.Asset;
-            var maxOpacity = intensity * 1f;
+            bool monolith = !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss);
 
-            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                return;
+            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
+            var pixel = TextureAssets.MagicPixel.Value;
+            var color = Color.Lerp(Color.SkyBlue, Color.PaleTurquoise, float.Sin(Main.GlobalTimeWrappedHourly)).ToVector4();
 
             Shader ??= ShaderEffect.Sky.CultistSkyShader.CreateAutoloadPass();
 
-            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.radius = radius;
-            Shader.Parameters.anchorPoint = auraPos;
-            Shader.Parameters.screenPosition = Main.screenPosition;
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.DottedNoise.Asset.Value;
+            spriteBatch.GraphicsDevice.Textures[2] = FargoTexture.Noise.CracksNoise.Asset.Value;
+            spriteBatch.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
+
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.opacity = intensity;
+            Shader.Parameters.mainColor = color;
             Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.maxOpacity = maxOpacity;
+            Shader.Parameters.wind = 0.05f;
+            Shader.Parameters.cracking = monolith ? 0 : 1 - healthRatio;
 
-            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+            spriteBatch.Draw(pixel, rekt, Color.Lerp(Color.RoyalBlue, Color.Black, 0.85f) * intensity);
 
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
 
             Shader.Apply();
+            spriteBatch.Draw(pixel, rekt, default);
 
-            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
-            Main.spriteBatch.Draw(blackTile.Value, rekt, default);
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-            return;
-        }
-
-        public override float GetCloudAlpha()
-        {
-            return 1f - intensity;
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
         }
 
         public override void Activate(Vector2 position, params object[] args)
@@ -124,7 +129,7 @@ namespace FargowiltasSouls.Content.Sky
                 return;
 
             CultistSky instance = (CultistSky)SkyManager.Instance[SkyName];
-            Color newColor = Color.Lerp(Color.DarkCyan, Color.Black, 0.35f);
+            Color newColor = Color.Lerp(Color.DeepSkyBlue, Color.Black, 0.65f);
             float tileBrightness = 35f;
 
             backgroundColor = Color.Lerp(backgroundColor, newColor, instance.intensity);

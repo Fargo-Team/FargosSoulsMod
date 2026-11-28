@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             var tex = FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyePupil2.Asset;
 
-            Main.EntitySpriteDraw(tex.Value, EyeCenter + Projectile.velocity - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY, null, Color.White, 0f, tex.Value.Size() / 2, Projectile.scale, SpriteEffects.None, 0f);
+            Main.EntitySpriteDraw(tex.Value, EyeCenter + Projectile.velocity - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY, null, Color.White * Projectile.Opacity, 0f, tex.Value.Size() / 2, Projectile.scale, SpriteEffects.None, 0f);
 
             return false;
         }

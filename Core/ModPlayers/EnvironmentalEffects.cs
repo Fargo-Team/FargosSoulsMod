@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void PreUpdate()
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (!Player.Alive())
@@ -388,7 +388,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Main.IsItStorming && !Player.ZoneSnow && !Player.ZoneSandstorm)
                     LightningCounter++;
 
-                int lighntningMinSeconds = WorldSavingSystem.MasochistModeReal ? 10 : 17;
+                int lighntningMinSeconds = ModeHandler.MasochistMode ? 10 : 17;
                 if (LightningCounter >= FargoSoulsUtil.SecondsToFrames(lighntningMinSeconds))
                 {
                     Point tileCoordinates = Player.Top.ToTileCoordinates();
@@ -398,7 +398,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
 
                     bool foundMetal = false;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         foundMetal = true;
 
                     /* TODO: make this work
@@ -421,7 +421,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                     */
 
-                    if (FargoUtils.AnyBossAlive() && !WorldSavingSystem.MasochistModeReal)
+                    if (FargoUtils.AnyBossAlive() && !ModeHandler.MasochistMode)
                     {
                         LightningCounter = 0;
                     }

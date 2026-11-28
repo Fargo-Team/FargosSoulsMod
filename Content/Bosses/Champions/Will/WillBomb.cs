@@ -2,8 +2,8 @@ using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
             if (FargoSoulsUtil.HostCheck)
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<WillRitual>(), Projectile.damage, 0f, Main.myPlayer, 0f, Projectile.ai[1]);
 
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))

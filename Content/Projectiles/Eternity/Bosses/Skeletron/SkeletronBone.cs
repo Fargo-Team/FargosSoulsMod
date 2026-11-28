@@ -1,8 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -52,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
         {
             bool recolor =
                 Projectile.ai[0] == 1 &&
-                SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             Texture2D texture = recolor ? FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronBone_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
             FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, Color.White * Projectile.Opacity, texture, additiveTrail: true);

@@ -1,6 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -142,7 +143,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 300);
             }

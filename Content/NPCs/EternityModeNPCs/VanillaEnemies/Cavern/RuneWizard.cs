@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         }
                         npc.netUpdate = true;
                     }
-                    int startup = WorldSavingSystem.MasochistModeReal ? 100 : 140;
+                    int startup = ModeHandler.MasochistMode ? 100 : 140;
                     if (AttackTimer == startup)
                     {
                         // teleport
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
                     if (AttackTimer > startup && proj == null)
                         AttackTimer++;
-                    if (AttackTimer >= startup + (WorldSavingSystem.MasochistModeReal ? 120 : 180))
+                    if (AttackTimer >= startup + (ModeHandler.MasochistMode ? 120 : 180))
                     {
                         Attack = 1;
                         AttackTimer = 0;

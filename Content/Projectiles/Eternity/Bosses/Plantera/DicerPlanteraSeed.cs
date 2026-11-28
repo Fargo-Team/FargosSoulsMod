@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.IO;
@@ -43,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             if (SpriteType == -1)
                 SpriteType = Main.rand.Next(1, 6);
 
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             if (recolor)
                 Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
             else

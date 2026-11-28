@@ -5,6 +5,7 @@ using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Sky;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -73,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             float modifier = 1f - ((float)baron.life / p2MaxLife);
             float distanceDecrease = 280 * modifier;
             float MaxDistance = (float)BaseMaxDistance - distanceDecrease;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 MaxDistance -= 150;
             }
@@ -102,13 +103,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 Projectile.Center = Projectile.Center.X * Vector2.UnitX + player.Center.Y * Vector2.UnitY;
 
-                int wallAttackTime = WorldSavingSystem.MasochistModeReal ? 55 : WorldSavingSystem.EternityMode ? 70 : 80;
+                int wallAttackTime = ModeHandler.MasochistMode ? 55 : ModeHandler.EternityMode ? 70 : 80;
                 if (State == 1 && Timer % wallAttackTime == 0)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
                         int side = FargoSoulsUtil.NonZeroSign(player.Center.X - Projectile.Center.X);
-                        if (WorldSavingSystem.MasochistModeReal) //sides alternate in maso
+                        if (ModeHandler.MasochistMode) //sides alternate in maso
                         {
                             side = Timer % (wallAttackTime * 2) == 0 ? 1 : -1;
                         }

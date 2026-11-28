@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.velocity = -Vector2.UnitY;
             }
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<MutantBoss>());
-            if (npc != null && !npc.dontTakeDamage && (!WorldSavingSystem.MasochistModeReal || Variant > 0))
+            if (npc != null && !npc.dontTakeDamage && (!ModeHandler.MasochistMode || Variant > 0))
             {
                 Projectile.Center = npc.Center;
             }

@@ -284,7 +284,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.ai[2] -= TungstenEffect.TungstenIncreaseWeaponSize(player.FargoSouls()) - 1;
             }
 
-            if (WorldSavingSystem.EternityMode && projectile.type == ProjectileID.PalladiumPike)
+            if (ModeHandler.EternityMode && projectile.type == ProjectileID.PalladiumPike)
                 scale += 0.4f;
 
             if (player.FargoSouls().Atrophied)

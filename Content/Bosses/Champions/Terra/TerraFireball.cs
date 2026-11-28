@@ -1,6 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void AI()
         {
-            int rampupTime = WorldSavingSystem.MasochistModeReal ? 75 : 150;
+            int rampupTime = ModeHandler.MasochistMode ? 75 : 150;
 
             Projectile.rotation += 0.3f;
 
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             else target.AddBuff(BuffID.OnFire, 300);
         }

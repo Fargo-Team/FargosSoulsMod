@@ -215,7 +215,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     timer++;
                 else
                     timer = 0;
-                float delay = WorldSavingSystem.MasochistModeReal ? 22 : 25;
+                float delay = ModeHandler.MasochistMode ? 22 : 25;
                 float progress = timer / delay;
                 Stretch = FargoSoulsUtil.SineInOut(2 * progress);
                 Stretch = MathF.Pow(Stretch, 0.5f);
@@ -294,7 +294,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int j = -1; j < 2; j += 2)
                         {
-                            int count = WorldSavingSystem.MasochistModeReal ? 3 : 2;
+                            int count = ModeHandler.MasochistMode ? 3 : 2;
                             for (int i = 0; i < count; i++)
                             {
                                 float xS = (float)(i + 1) / count;
@@ -320,7 +320,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 Timer++;
                 float delay = 25;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     delay -= 10;
                 }
@@ -412,7 +412,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 Timer--;
                 float delay = 25;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     delay -= 5;
                 }
@@ -504,10 +504,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float speedScale = 2f - NPC.GetLifePercent();
             Timer += speedScale;
         }
-        private int explosionTelegraphTime => WorldSavingSystem.MasochistModeReal ? 35 : 70;
+        private int explosionTelegraphTime => ModeHandler.MasochistMode ? 35 : 70;
         public void Explosion()
         {
-            int explosionTime = WorldSavingSystem.MasochistModeReal ? 35 : 70;
+            int explosionTime = ModeHandler.MasochistMode ? 35 : 70;
             if (Timer == 0)
             {
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/KingSlime/KSCharge"), NPC.Center);
@@ -599,7 +599,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.velocity.X = 0;
                 Timer++;
                 float delay = 25;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     delay -= 10;
                 }
@@ -652,7 +652,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public void CheckExplosion()
         {
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 if (Cycle == 2) // after big jump
                 {
@@ -990,7 +990,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public static Color GetRandomDustColor(byte alpha)
         {
             Color color = new(0, 80, 255, 100);
-            if (SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode)
+            if (SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode)
                 color = Main.rand.NextFromList(Color.Blue, Color.LightGreen, Color.Magenta, Color.Pink, Color.LightGray, Color.Red);
             color.A = alpha;
             return color;
@@ -1004,7 +1004,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public static void KingSlime_VanillaHitEffect(On_NPC.orig_VanillaHitEffect orig, NPC self, int hitDirection, double dmg, bool instantKill)
         {
-            if (self != null && self.type == NPCID.KingSlime && !Main.gameMenu && WorldSavingSystem.EternityMode && self.TryGetGlobalNPC(out KingSlime ks) && ks.RunEmodeAI)
+            if (self != null && self.type == NPCID.KingSlime && !Main.gameMenu && ModeHandler.EternityMode && self.TryGetGlobalNPC(out KingSlime ks) && ks.RunEmodeAI)
             {
                 if (ks.DeathTimer >= 0)
                     return;

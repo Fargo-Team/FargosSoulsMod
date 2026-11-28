@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -93,7 +92,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         {
             base.Update(gameTime); // don't remove.
 
-            bool conditions = Main.playerInventory; //&&  WorldSavingSystem.EternityMode;
+            bool conditions = Main.playerInventory; //&&  ModeHandler.EternityMode;
 
             // Checking ContainsPoint and then setting mouseInterface to true is very common. This causes clicks on this UIElement to not cause the player to use current items. 
             if (ContainsPoint(Main.MouseScreen) && conditions)
@@ -159,10 +158,10 @@ namespace FargowiltasSouls.Content.UI.Elements
             if (IsMouseHovering && !dragging)
             {
                 Vector2 textPosition = Main.MouseScreen + new Vector2(21, 21);
-                string text = WorldSavingSystem.MasochistModeReal ? TextMaso : WorldSavingSystem.EternityMode ? TextEMode : TextDisabled;
-                if (WorldSavingSystem.MasochistModeReal)
+                string text = ModeHandler.MasochistMode ? TextMaso : ModeHandler.EternityMode ? TextEMode : TextDisabled;
+                if (ModeHandler.MasochistMode)
                     text = $"[c/33ffbe:{text}]";
-                else if (WorldSavingSystem.EternityMode)
+                else if (ModeHandler.EternityMode)
                     text = $"[c/00FFFF:{text}]";
 
                 if (Masochist.CanToggleEternity())
@@ -171,10 +170,10 @@ namespace FargowiltasSouls.Content.UI.Elements
 
                 if (Main.keyState.IsKeyDown(Keys.LeftShift))
                 {
-                    string difText = WorldSavingSystem.MasochistModeReal ? TextExpandedMaso : TextExpandedEternity;
+                    string difText = ModeHandler.MasochistMode ? TextExpandedMaso : TextExpandedEternity;
                     text += $"\n{difText}";
                     text += $"\n{TextExpandedFeatures}";
-                    if (WorldSavingSystem.MasochistModeReal && Main.netMode != NetmodeID.SinglePlayer)
+                    if (ModeHandler.MasochistMode && Main.netMode != NetmodeID.SinglePlayer)
                         text += $"\n{TextMasoMultiplayer}";
                 }
                 else
@@ -185,13 +184,13 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             // Drawing
             Vector2 position = style.Center();
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 spriteBatch.Draw(MasochistModeIcon, position, null, Color.White, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
                 if (IsMouseHovering)
                     spriteBatch.Draw(MasochistModeIcon_Hover, position, null, Color.White, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }
-            else if (WorldSavingSystem.EternityMode)
+            else if (ModeHandler.EternityMode)
             {
                 spriteBatch.Draw(EternityModeIcon, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
                 if (IsMouseHovering)

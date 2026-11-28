@@ -215,45 +215,7 @@ namespace FargowiltasSouls.Core.Systems
                 }
             }
 
-            if (deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()))
-            {
-                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, Main.spawnTileY * 16, ModContent.NPCType<UnconsciousDeviantt>());
-            }
-
-            if (ShouldBeEternityMode)
-            {
-                if (EternityMode && !FargoSoulsUtil.WorldIsExpertOrHarder())
-                {
-                    EternityMode = false;
-                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.EternityWrongDifficulty", new Color(175, 75, 255));
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.WorldData);
-                    if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.3f}, Main.LocalPlayer.Center);
-                }
-                else if (!EternityMode && FargoSoulsUtil.WorldIsExpertOrHarder() && !FargoUtils.AnyBossAlive())
-                {
-                    EternityMode = true;
-                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.EternityOn", new Color(175, 75, 255));
-                    if (Main.masterMode && !CanPlayMaso)
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.EternityMasterWarning", new Color(255, 255, 0));
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.WorldData);
-                    if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyEmode") with { Volume = 0.3f }, Main.LocalPlayer.Center);
-                }
-            }
-            else if (EternityMode)
-            {
-                EternityMode = false;
-                FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.EternityOff", new Color(175, 75, 255));
-                if (Main.netMode == NetmodeID.Server)
-                    NetMessage.SendData(MessageID.WorldData);
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.5f}, Main.LocalPlayer.Center);
-            }
-
-            if (EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 if (Main.bloodMoon)
                 {
@@ -266,31 +228,9 @@ namespace FargowiltasSouls.Core.Systems
                             NetMessage.SendData(MessageID.WorldData);
                     }
                 }
-
-                if (!MasochistModeReal && EternityMode && CanActuallyPlayMaso && !FargoUtils.AnyBossAlive())
-                {
-                    MasochistModeReal = true;
-                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MasochistOn{(Main.zenithWorld ? "Zenith" : "")}", new Color(51, 255, 191, 0));
-                    if (Main.getGoodWorld)
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MasochistFTWWarning", new Color(51, 255, 191, 0));
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.WorldData);
-                    if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyMaso") with { Volume = 0.3f }, Main.LocalPlayer.Center);
-                }
             }
 
-            if (MasochistModeReal && !(EternityMode && CanActuallyPlayMaso))
-            {
-                MasochistModeReal = false;
-                FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MasochistOff", new Color(51, 255, 191, 0));
-                if (Main.netMode == NetmodeID.Server)
-                    NetMessage.SendData(MessageID.WorldData);
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/DifficultyDeactivate") with { Volume = 0.5f}, Main.LocalPlayer.Center);
-            }
-
-            if (EternityMode)
+            if (ModeHandler.EternityMode)
                 PostUpdateWorld_Eternity();
         }
 
@@ -506,6 +446,5 @@ namespace FargowiltasSouls.Core.Systems
                 }
             }
         }
-        public static bool CanActuallyPlayMaso => (FargoSoulsUtil.WorldIsMaster() && CanPlayMaso) || Main.zenithWorld;
     }
 }

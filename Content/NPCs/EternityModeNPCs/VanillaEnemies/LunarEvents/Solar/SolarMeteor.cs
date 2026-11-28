@@ -1,5 +1,5 @@
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(BuffID.BrokenArmor, 300);
             target.AddBuff(BuffID.OnFire, 300);
             Projectile.timeLeft = 0;

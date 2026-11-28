@@ -3,7 +3,6 @@ using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -84,7 +83,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             }
             else
             {
-                int telegraphTime = WorldSavingSystem.MasochistModeReal ? 28 : 38;
+                int telegraphTime = ModeHandler.MasochistMode ? 28 : 38;
                 int dashTime = 120;
                 Timer++;
                 if (Timer < telegraphTime)
@@ -216,7 +215,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Texture2D texture = recolor ? ModContent.Request<Texture2D>(Texture + "22").Value : Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;

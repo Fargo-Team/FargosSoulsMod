@@ -4,6 +4,7 @@ using Fargowiltas.Content.Items.Summons.VanillaCopy;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -46,7 +47,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void OnSpawn(Item item, IEntitySource source)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (source != null && source.Context == FavorablePrefixContext)
             {
@@ -73,7 +74,7 @@ namespace FargowiltasSouls.Content.Items
         private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
         {
             orig(self, item);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (item.prefix == PrefixID.Guarding && !Main.hardMode)
                 self.statDefense -= 1;
@@ -99,7 +100,7 @@ namespace FargowiltasSouls.Content.Items
         public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
         {
             base.ModifyTooltips(item, tooltips);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }
@@ -192,13 +193,13 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void PickAmmo(Item weapon, Item ammo, Player player, ref int type, ref float speed, ref StatModifier damage, ref float knockback)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
             base.UpdateAccessory(item, player, hideVisual);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }
@@ -213,7 +214,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void HoldItem(Item item, Player player)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 base.HoldItem(item, player);
                 return;
@@ -244,7 +245,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override bool CanUseItem(Item item, Player player)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return base.CanUseItem(item, player);
             }
@@ -304,7 +305,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void ModifyItemScale(Item item, Player player, ref float scale)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             string extra = string.Empty;
@@ -322,7 +323,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override bool? UseItem(Item item, Player player)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.UseItem(item, player);
             EModePlayer ePlayer = player.Eternity();
 
@@ -356,12 +357,12 @@ namespace FargowiltasSouls.Content.Items
         }
         public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
             switch (item.type)
             {
                 case ItemID.Cutlass:
-                    if (player.ownedProjectileCounts[item.shoot] == 0 && WorldSavingSystem.EternityMode)
+                    if (player.ownedProjectileCounts[item.shoot] == 0 && ModeHandler.EternityMode)
                     {
                         Projectile.NewProjectile(source, position, velocity, type, (int)(damage*1.3f), knockback, player.whoAmI, ai2: player.FargoSouls().swingDirection * player.direction);
                         
@@ -374,7 +375,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void ModifyHitNPC(Item item, Player player, NPC target, ref NPC.HitModifiers modifiers)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             EModePlayer ePlayer = player.Eternity();
             switch (item.type)
@@ -389,7 +390,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             EModePlayer ePlayer = player.Eternity();
             switch (item.type)
@@ -432,7 +433,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override float UseSpeedMultiplier(Item item, Player player)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.UseSpeedMultiplier(item, player);
             switch (item.type)
             {
@@ -467,7 +468,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             switch (item.type)
             {

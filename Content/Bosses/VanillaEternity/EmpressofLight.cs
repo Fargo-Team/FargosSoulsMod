@@ -1,9 +1,9 @@
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private float startRotation;
         public Vector2 targetPos;
 
-        private static int SwordWallCap => WorldSavingSystem.MasochistModeReal ? 4 : 3;
+        private static int SwordWallCap => ModeHandler.MasochistMode ? 4 : 3;
         public bool DoParallelSwordWalls => P2SwordsAttackCounter % SwordWallCap > 0;
         public bool Ritual = false;
 
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.LocalPlayer.active && Main.dayTime && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
                 Main.LocalPlayer.FargoSouls().noDodge = true;
 
-            bool useP2Attacks = npc.ai[3] != 0 || WorldSavingSystem.MasochistModeReal;
+            bool useP2Attacks = npc.ai[3] != 0 || ModeHandler.MasochistMode;
             switch ((int)npc.ai[0])
             {
                 //0 spawn
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
 
                 case 2: //homing bolts, ends at ai1=130
-                    if (useP2Attacks && npc.ai[1] > 80 && !WorldSavingSystem.MasochistModeReal)
+                    if (useP2Attacks && npc.ai[1] > 80 && !ModeHandler.MasochistMode)
                         npc.ai[1] -= 0.5f; //p2, more delay before next attack
                     break;
 
@@ -134,14 +134,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (npc.ai[1] == 20)
                             startRotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
-                        if (npc.ai[1] >= (WorldSavingSystem.MasochistModeReal ? 20 : 35) && npc.ai[1] <= 60)
+                        if (npc.ai[1] >= (ModeHandler.MasochistMode ? 20 : 35) && npc.ai[1] <= 60)
                         {
                             npc.position -= npc.velocity;
                             npc.velocity = Vector2.Zero;
 
                             if (npc.ai[1] % 5 == 0)
                             {
-                                float swords = WorldSavingSystem.MasochistModeReal ? 20f : 16f;
+                                float swords = ModeHandler.MasochistMode ? 20f : 16f;
                                 for (float i = 0; i < 1; i += 1f / swords)
                                 {
                                     Vector2 spinningpoint = Vector2.UnitY.RotatedBy(MathHelper.PiOver2 + MathHelper.TwoPi * i + startRotation);
@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
 
                 case 6: //sun rays
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                     {
                         if (npc.ai[1] == 0 && AttackTimer == 0 && Main.projectile.Count(p => p.active && p.type == ProjectileID.HallowBossRainbowStreak) > 20)
                         {
@@ -173,7 +173,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 case 7: //sword walls, ends at ai1=260
                     {
-                        int start = WorldSavingSystem.MasochistModeReal ? -15 : -45;
+                        int start = ModeHandler.MasochistMode ? -15 : -45;
 
                         if (npc.ai[1] == 0)
                         {
@@ -221,7 +221,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
 
                 case 11: //p2 direct sword trail
-                    if ((WorldSavingSystem.MasochistModeReal || npc.ai[1] > 40) && npc.ai[1] % 3 == 0 && npc.HasValidTarget) //add perpendicular swords
+                    if ((ModeHandler.MasochistMode || npc.ai[1] > 40) && npc.ai[1] % 3 == 0 && npc.HasValidTarget) //add perpendicular swords
                     {
                         Vector2 offset = Main.player[npc.target].velocity;
                         if (offset == Vector2.Zero || offset.Length() < 1)
@@ -258,7 +258,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 float ai1 = (npc.ai[1] - delay) / max;
 
-                                if (WorldSavingSystem.MasochistModeReal)
+                                if (ModeHandler.MasochistMode)
                                 {
                                     float math = MathHelper.TwoPi / max * (npc.ai[1] - delay);
                                     Vector2 boltVel = -Vector2.UnitY.RotatedBy(-math);
@@ -272,7 +272,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                         }
 
-                        if (npc.ai[1] > delay + max && !WorldSavingSystem.MasochistModeReal)
+                        if (npc.ai[1] > delay + max && !ModeHandler.MasochistMode)
                             npc.ai[1] -= 0.65f; //more delay before next attack
                     }
                     break;
@@ -290,7 +290,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         private static void TryRandom(NPC npc)
         {
-            if (WorldSavingSystem.MasochistModeReal && npc.life < npc.lifeMax / 2) //RANDOM ATTACKS
+            if (ModeHandler.MasochistMode && npc.life < npc.lifeMax / 2) //RANDOM ATTACKS
             {
                 npc.ai[2] += Main.rand.Next(3);
                 npc.netUpdate = true;
@@ -303,7 +303,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void SwordCircle(NPC npc, float stop)
         {
             Ritual = true;
-            int spinTime = WorldSavingSystem.MasochistModeReal ? 210 : 160;
+            int spinTime = ModeHandler.MasochistMode ? 210 : 160;
             float spins = 1.5f;
             int startDelay = 60;
             if (AttackTimer == 0)
@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (AttackTimer > startDelay && AttackTimer <= spinTime * spins + startDelay && AttackTimer % 2 == 0)
             {
                 int max = 2;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     max = 3;
                     if (Main.getGoodWorld)
@@ -343,7 +343,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 for (int i = 0; i < max; i++)
                 {
-                    int direction = WorldSavingSystem.MasochistModeReal ? -1 : 1;
+                    int direction = ModeHandler.MasochistMode ? -1 : 1;
                     float increment = MathHelper.TwoPi / spinTime * AttackTimer * direction;
                     Vector2 offsetDirection = Vector2.UnitX.RotatedBy(startRotation + increment + MathHelper.TwoPi / max * i);
                     Vector2 spawnPos = targetPos + radius * offsetDirection;
@@ -352,7 +352,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 appearVel = -vel;
-                        appearVel *= WorldSavingSystem.MasochistModeReal ? 7.5f : 2.5f;
+                        appearVel *= ModeHandler.MasochistMode ? 7.5f : 2.5f;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos - appearVel * 60, appearVel, ProjectileID.FairyQueenLance, FargoSoulsUtil.ScaledProjectileDamage(BaseProjDmg(npc), 1.5f), 0f, Main.myPlayer, vel.ToRotation(), ai1);
                     }
                 }
@@ -397,7 +397,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             const int delay = 15;
-            int attackTime = WorldSavingSystem.MasochistModeReal ? 30 : 45;
+            int attackTime = ModeHandler.MasochistMode ? 30 : 45;
 
             int effectiveTimer = AttackTimer - delay;
             if (effectiveTimer == -1)
@@ -409,7 +409,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 const float coverage = 1200f;
 
-                int interval = WorldSavingSystem.MasochistModeReal ? 1 : 2;
+                int interval = ModeHandler.MasochistMode ? 1 : 2;
                 if (effectiveTimer % interval == 0)
                 {
                     for (int i = -1; i <= 1; i += 2)
@@ -472,7 +472,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Vector2 vel = (startRotation + MathHelper.Pi).ToRotationVector2();
                         Vector2 appearVel = vel.RotatedBy(-MathHelper.PiOver2);
-                        appearVel *= WorldSavingSystem.MasochistModeReal ? 2f : 1f;
+                        appearVel *= ModeHandler.MasochistMode ? 2f : 1f;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos - 60f * appearVel, appearVel, ProjectileID.FairyQueenLance, FargoSoulsUtil.ScaledProjectileDamage(BaseProjDmg(npc), 1.5f), 0f, Main.myPlayer, vel.ToRotation(), ai1);
                     }
 
@@ -480,7 +480,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     startRotation += MathHelper.PiOver2 * (Main.rand.NextBool() ? -1 : 1);
                     if (Main.rand.NextBool())
                         startRotation += MathHelper.Pi;
-                    startRotation += MathHelper.ToRadians(WorldSavingSystem.MasochistModeReal ? 30 : 15) * Main.rand.NextFloat(-1, 1);
+                    startRotation += MathHelper.ToRadians(ModeHandler.MasochistMode ? 30 : 15) * Main.rand.NextFloat(-1, 1);
 
                     //whooshy sound effect
                     if (AttackTimer % waveDelay * 4 == 0)
@@ -498,7 +498,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Vector2 vel = (startRotation + MathHelper.Pi).ToRotationVector2();
                         Vector2 appearVel = vel.RotatedBy(-MathHelper.PiOver2);
-                        appearVel *= WorldSavingSystem.MasochistModeReal ? 1.5f : 1f;
+                        appearVel *= ModeHandler.MasochistMode ? 1.5f : 1f;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos - 60f * appearVel, appearVel, ProjectileID.FairyQueenLance, FargoSoulsUtil.ScaledProjectileDamage(BaseProjDmg(npc), 1.5f), 0f, Main.myPlayer, vel.ToRotation(), ai1);
                     }
                 }
@@ -511,7 +511,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     AttackTimer += 9000;
             }
 
-            int waves = WorldSavingSystem.MasochistModeReal ? 12 : 8;
+            int waves = ModeHandler.MasochistMode ? 12 : 8;
             if (AttackTimer < waveDelay * waves + waveDelay * 2)
                 npc.ai[1] = stop; //stop vanilla ai from progressing
         }
@@ -534,7 +534,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     DashCounter = dashValue;
                     npc.ai[2] -= 1;
                 }
-                else if (WorldSavingSystem.MasochistModeReal && npc.life < npc.lifeMax / 2) //RANDOM ATTACKS
+                else if (ModeHandler.MasochistMode && npc.life < npc.lifeMax / 2) //RANDOM ATTACKS
                 {
                     npc.ai[2] += Main.rand.Next(3);
                 }
@@ -603,10 +603,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.ai[1] >= 40)
             {
-                if (doSunWings || !WorldSavingSystem.MasochistModeReal)
+                if (doSunWings || !ModeHandler.MasochistMode)
                     npc.ai[1] -= 0.33f; //extend the dash
 
-                if (!WorldSavingSystem.MasochistModeReal)
+                if (!ModeHandler.MasochistMode)
                     npc.velocity.Y = 0;
 
                 if (doSunWings && useP2Attacks && ++AttackTimer % 15 == 0) //extra swords, p2 only

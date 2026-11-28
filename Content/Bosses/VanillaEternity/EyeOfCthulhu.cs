@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -20,7 +19,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.EyeofCthulhu);
 
-        public static bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+        public static bool recolor => SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
         public bool DroppedSummon;
 
@@ -105,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public Vector2 Forward => (NPC.rotation + MathHelper.PiOver2).ToRotationVector2();
         public Vector2 EyeCenter => NPC.Center + Forward * NPC.height * 0.5f;
-        public static int XAmount => WorldSavingSystem.MasochistModeReal ? 8 : 8;
+        public static int XAmount => ModeHandler.MasochistMode ? 8 : 8;
         public static int DustType => recolor ? DustID.Vortex : DustID.RedTorch;
         public void DefaultRotation(Vector2? direction = null, float rotLerp = 0.05f)
         {
@@ -197,7 +196,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
 
-            float shotTime = WorldSavingSystem.MasochistModeReal ? 60 * 1f : 60 * 2.5f;
+            float shotTime = ModeHandler.MasochistMode ? 60 * 1f : 60 * 2.5f;
             if (NPC.Distance(Target.Center) > distance + 400 && Timer < shotTime)
                 Timer--;
             if (Timer >= shotTime - 60 && Timer < shotTime)
@@ -207,7 +206,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Main.dust[index].noGravity = true;
                 Main.dust[index].velocity = Forward.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(5, 10);
             }
-            float spread = WorldSavingSystem.MasochistModeReal ? 1f : 1.2f;
+            float spread = ModeHandler.MasochistMode ? 1f : 1.2f;
             if (Timer == (int)shotTime)
             {
                 Vector2 projCenter = EyeCenter;
@@ -235,7 +234,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         ModContent.ProjectileType<PhantasmalBoltEoC>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                 }
             }
-            float endTime = WorldSavingSystem.MasochistModeReal ? 60 * 2f : 60 * 3.5f;
+            float endTime = ModeHandler.MasochistMode ? 60 * 2f : 60 * 3.5f;
             if (++Timer > (int)endTime)
             {
                 GoToState(States.Dashes);
@@ -256,8 +255,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public void Dashes()
         {
 
-            int dashTime = WorldSavingSystem.MasochistModeReal ? 52 : 60;
-            int dashes = WorldSavingSystem.MasochistModeReal ? 4 : 3;
+            int dashTime = ModeHandler.MasochistMode ? 52 : 60;
+            int dashes = ModeHandler.MasochistMode ? 4 : 3;
             float endTime = dashTime * dashes - 2;
 
             if (Timer % dashTime == 0)
@@ -319,7 +318,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float speed = 0.32f;
             Movement(pos, maxSpeed: 32, speedMultiplier: speed);
 
-            int freq = WorldSavingSystem.MasochistModeReal ? 52 : 65;
+            int freq = ModeHandler.MasochistMode ? 52 : 65;
             if (Timer % freq == freq - 5)
             {
                 if (FargoSoulsUtil.HostCheck)
@@ -381,7 +380,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 float rotationSpeed = MathHelper.Lerp(0, 0.53f, Timer / transitionTime);
                 int phaser = 4;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     phaser = 3;
                 if (Timer >= 20 && Timer % 20 == 0)
                 {
@@ -404,8 +403,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                int dashTime = WorldSavingSystem.MasochistModeReal ? 65 : 82;
-                int dashes = WorldSavingSystem.MasochistModeReal ? 4 : 3;
+                int dashTime = ModeHandler.MasochistMode ? 65 : 82;
+                int dashes = ModeHandler.MasochistMode ? 4 : 3;
                 int endlag = 32;
 
                 int endlagStart = transitionTime + dashTime * dashes - 2;
@@ -497,7 +496,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
@@ -563,7 +562,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
@@ -651,7 +650,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 Movement(pos, maxSpeed: 32, speedMultiplier: spd);
 
-                int freq = WorldSavingSystem.MasochistModeReal ? 24 : 32;
+                int freq = ModeHandler.MasochistMode ? 24 : 32;
                 if (Timer % freq == freq - 3)
                 {
                     if (FargoSoulsUtil.HostCheck)
@@ -680,8 +679,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             int prepTime = 45;
             int startupTime = 90;
-            int telegraphTime = WorldSavingSystem.MasochistModeReal ? 20 : 30;
-            int delayBetweenProjAndDashTime = WorldSavingSystem.MasochistModeReal ? 0 : 50;
+            int telegraphTime = ModeHandler.MasochistMode ? 20 : 30;
+            int delayBetweenProjAndDashTime = ModeHandler.MasochistMode ? 0 : 50;
             int dashTime = 20;
             int dashes = 4;
             int endTime = 40;
@@ -702,7 +701,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 DefaultRotation(direction: NPC.DirectionTo(targetCenter - Vector2.UnitY * 180f), rotLerp: 0.22f);
 
                 // in emode, align for dash to pass directly over a stationary player instead of avoiding them
-                float horizOffset = WorldSavingSystem.MasochistModeReal ? 400 : 400 + 160;
+                float horizOffset = ModeHandler.MasochistMode ? 400 : 400 + 160;
                 Vector2 startPos = targetCenter - NPC.HorizontalDirectionTo(targetCenter) * Vector2.UnitX * horizOffset - Vector2.UnitY * 400;
                 float speed = 2f;
                 Movement(startPos, maxSpeed: 32, speedMultiplier: speed);

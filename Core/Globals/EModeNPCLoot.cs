@@ -700,7 +700,7 @@ namespace FargowiltasSouls.Core.Globals
     {
         public bool CanDrop(DropAttemptInfo info) =>
             !info.IsInSimulation &&
-            WorldSavingSystem.EternityMode &&
+            ModeHandler.EternityMode &&
             info.npc.type switch
             {
                 NPCID.KingSlime => !NPC.downedSlimeKing,

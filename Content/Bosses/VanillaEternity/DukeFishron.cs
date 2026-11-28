@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -77,7 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
             //if in p3, did 1 dash, waiting while spectral sharks attack
-            if (!WorldSavingSystem.MasochistModeReal && !IsEX && npc.ai[0] == 10 && npc.ai[3] == 1 && npc.ai[2] == 0)
+            if (!ModeHandler.MasochistMode && !IsEX && npc.ai[0] == 10 && npc.ai[3] == 1 && npc.ai[2] == 0)
                 return false;
 
             return base.CanHitPlayer(npc, target, ref cooldownSlot);
@@ -413,7 +414,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     case 2: //p1 bubbles
                         if (npc.ai[2] == 0f && FargoSoulsUtil.HostCheck)
                         {
-                            int max = WorldSavingSystem.MasochistModeReal ? 5 : 3;
+                            int max = ModeHandler.MasochistMode ? 5 : 3;
                             for (int i = 0; i < max; i++)
                             {
                                 if (FargoSoulsUtil.HostCheck)
@@ -464,7 +465,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             GeneralTimer = 0;
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                if (WorldSavingSystem.MasochistModeReal)
+                                if (ModeHandler.MasochistMode)
                                 {
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Normalize(npc.velocity).RotatedBy(Math.PI / 2),
                                         ModContent.ProjectileType<RazorbladeTyphoon2>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, .03f);
@@ -495,7 +496,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             if (npc.ai[2] == delayForTornadoSpawn)
                             {
-                                int max = WorldSavingSystem.MasochistModeReal ? 5 : 5;
+                                int max = ModeHandler.MasochistMode ? 5 : 5;
                                 for (int i = 0; i < max; i++)
                                 {
                                     if (FargoSoulsUtil.HostCheck)
@@ -509,7 +510,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             if (npc.ai[2] == delayForTornadoSpawn && FargoSoulsUtil.HostCheck)
                             {
-                                if (WorldSavingSystem.MasochistModeReal)
+                                if (ModeHandler.MasochistMode)
                                 {
                                     Vector2 spawnPos = Vector2.UnitX * npc.direction;
                                     spawnPos = spawnPos.RotatedBy(npc.rotation);
@@ -548,7 +549,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         if (npc.ai[2] == 120)
                         {
-                            int max = WorldSavingSystem.MasochistModeReal ? npc.lifeMax / 2 : npc.lifeMax / 3;
+                            int max = ModeHandler.MasochistMode ? npc.lifeMax / 2 : npc.lifeMax / 3;
                             int heal = max - npc.life;
                             npc.life = max;
                             CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
@@ -597,7 +598,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 void Checks(int delay)
                                 {
-                                    int max = WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                                    int max = ModeHandler.MasochistMode ? 5 : 4;
                                     int P3TimerOffset = P3Timer - 30;
                                     if (P3TimerOffset >= delay && P3TimerOffset < spectralFishronDelay * max + delay && P3TimerOffset % spectralFishronDelay == 0 && FargoSoulsUtil.HostCheck)
                                     {
@@ -686,7 +687,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                             Main.projectile[p].timeLeft = 90;
                                     }
                                 }
-                                else if (WorldSavingSystem.MasochistModeReal)
+                                else if (ModeHandler.MasochistMode)
                                 {
                                     for (int i = -1; i <= 1; i += 2)
                                     {
@@ -722,7 +723,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else if (npc.ai[2] == 16f)
                         {
-                            int max = WorldSavingSystem.MasochistModeReal ? 3 : 2;
+                            int max = ModeHandler.MasochistMode ? 3 : 2;
                             for (int j = -max; j <= max; j++)
                             {
                                 Vector2 vel = npc.DirectionFrom(Main.player[npc.target].Center).RotatedBy(MathHelper.PiOver2 / max * j);

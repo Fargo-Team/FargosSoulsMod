@@ -1,7 +1,7 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Vortex;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }
@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             {
                 base.AI(npc);
             }
-            if (!WorldSavingSystem.EternityMode || !SpawnedDuringLunarEvent)
+            if (!ModeHandler.EternityMode || !SpawnedDuringLunarEvent)
             {
                 return;
             }
@@ -265,7 +265,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }
@@ -277,7 +277,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             base.ModifyHitByAnything(npc, player, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 return;
             }

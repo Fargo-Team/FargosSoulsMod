@@ -19,6 +19,7 @@ using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.PumpkinMoon;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
@@ -202,10 +203,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             if (FargoSoulsUtil.HostCheck)
             {
-                if (WorldSavingSystem.EternityMode && NPC.localAI[3] == 2 && FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<AbomRitual>()) == null)
+                if (ModeHandler.EternityMode && NPC.localAI[3] == 2 && FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<AbomRitual>()) == null)
                     ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
-                if (WorldSavingSystem.MasochistModeReal && NPC.localAI[3] > 0 && FargoSoulsUtil.ProjectileExists(ritualProjMaso, ModContent.ProjectileType<AbomRitualMaso>()) == null)
+                if (ModeHandler.MasochistMode && NPC.localAI[3] > 0 && FargoSoulsUtil.ProjectileExists(ritualProjMaso, ModContent.ProjectileType<AbomRitualMaso>()) == null)
                     ritualProjMaso = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomRitualMaso>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                 if (Main.getGoodWorld && NPC.localAI[3] == 2 && FargoSoulsUtil.ProjectileExists(ritualProjFTW, ModContent.ProjectileType<AbomRitualFTW>()) == null)
@@ -218,10 +219,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             if (Main.LocalPlayer.active && NPC.Distance(Main.LocalPlayer.Center) < 3000f)
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<AbomPresenceBuff>(), 2);
 
-                if (NPC.life == 1 && WorldSavingSystem.MasochistModeReal)
+                if (NPC.life == 1 && ModeHandler.MasochistMode)
                 {
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
                 }
@@ -374,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     if (NPC.localAI[2] == 0) //store rotation offset
                     {
                         NPC.localAI[2] = player.SafeDirectionTo(NPC.Center).ToRotation()
-                            + MathHelper.ToRadians(WorldSavingSystem.EternityMode ? 90 : 70) * Main.rand.NextFloat(-1, 1);
+                            + MathHelper.ToRadians(ModeHandler.EternityMode ? 90 : 70) * Main.rand.NextFloat(-1, 1);
                         NPC.netUpdate = true;
                     }
 
@@ -425,7 +426,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (NPC.ai[3] == 0)
                         {
                             NPC.ai[3] = 1;
-                            if (WorldSavingSystem.MasochistModeReal) //phase 2 saucers
+                            if (ModeHandler.MasochistMode) //phase 2 saucers
                             {
                                 int max = NPC.localAI[3] > 1 ? 6 : 2;
                                 for (int i = 0; i < max; i++)
@@ -439,7 +440,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     if (NPC.ai[1] == 120 - AbomStyxGazer.TelegraphTime)
                     {
-                        if (NPC.ai[2] < (WorldSavingSystem.MasochistModeReal ? 7 : 5) && FargoSoulsUtil.HostCheck)
+                        if (NPC.ai[2] < (ModeHandler.MasochistMode ? 7 : 5) && FargoSoulsUtil.HostCheck)
                         {
                             //float rotation = MathHelper.Pi * 1f * (NPC.Center.X < player.Center.X ? 1 : -1);
                             float rotation = MathHelper.Pi * 1f * AbomStyxGazer.Direction;
@@ -453,9 +454,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     {
                         NPC.netUpdate = true;
                         //NPC.TargetClosest();
-                        NPC.ai[1] = WorldSavingSystem.MasochistModeReal ? 45 : 30;
+                        NPC.ai[1] = ModeHandler.MasochistMode ? 45 : 30;
                         NPC.localAI[2] = 0;
-                        if (++NPC.ai[2] > (WorldSavingSystem.MasochistModeReal ? 7 : 5))
+                        if (++NPC.ai[2] > (ModeHandler.MasochistMode ? 7 : 5))
                         {
                             NPC.ai[0]++;
                             NPC.ai[1] = 0;
@@ -477,10 +478,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (!AliveCheck(player) || Phase2Check())
                             break;
                         NPC.velocity = NPC.SafeDirectionTo(player.Center);
-                        NPC.velocity *= NPC.localAI[3] > 1 && WorldSavingSystem.EternityMode ? 2f : 6f;
+                        NPC.velocity *= NPC.localAI[3] > 1 && ModeHandler.EternityMode ? 2f : 6f;
 
                         int max = NPC.localAI[3] > 1 ? 7 : 6;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             max++;
 
                         if (--NPC.ai[1] < 0)
@@ -498,7 +499,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                                 if (NPC.localAI[3] > 1) //p2
                                 {
-                                    float baseDelay = NPC.localAI[3] > 1 ? WorldSavingSystem.MasochistModeReal ? 60 : 90 : 20;
+                                    float baseDelay = NPC.localAI[3] > 1 ? ModeHandler.MasochistMode ? 60 : 90 : 20;
                                     float extendedDelay = NPC.localAI[3] > 1 ? 90 : 40;
                                     float speed = NPC.localAI[3] > 1 ? 20 : 10;
                                     float offset = NPC.ai[2] % 2 == 0 ? 0 : 0.5f;
@@ -539,7 +540,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         break;
 
                     NPC.velocity *= 0.9f;
-                    if (WorldSavingSystem.EternityMode && NPC.localAI[3] <= 1) // emode p1, repositions
+                    if (ModeHandler.EternityMode && NPC.localAI[3] <= 1) // emode p1, repositions
                     {
                         Vector2 desiredPos = player.Center + new Vector2(player.DirectionTo(NPC.Center).X.NonZeroSign() * 600, -240);
                         Movement(desiredPos, 1.5f, true);
@@ -548,16 +549,16 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     int windup = 30;
                     if (NPC.ai[2] == 0 && NPC.localAI[3] <= 1) //first dash waits a bit for scythes to clear in p1
                         windup = 60;
-                    if (WorldSavingSystem.EternityMode && NPC.localAI[3] <= 1) // emode p1 version, repositions before each
+                    if (ModeHandler.EternityMode && NPC.localAI[3] <= 1) // emode p1 version, repositions before each
                         windup = 60;
-                    if (NPC.ai[2] == 0 && NPC.localAI[3] > 1 && WorldSavingSystem.EternityMode) //delay on first entry here
+                    if (NPC.ai[2] == 0 && NPC.localAI[3] > 1 && ModeHandler.EternityMode) //delay on first entry here
                         windup = 240;
 
                     if (NPC.ai[2] == 0) //first dash only
                     {
                         if (NPC.localAI[3] > 1) //emode modified tells
                         {
-                            if (NPC.ai[1] == 30 && WorldSavingSystem.EternityMode)
+                            if (NPC.ai[1] == 30 && ModeHandler.EternityMode)
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 3, NPC.whoAmI);
                         }
 
@@ -615,7 +616,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                             if (NPC.localAI[3] > 1)
                             {
-                                if (WorldSavingSystem.EternityMode)
+                                if (ModeHandler.EternityMode)
                                     NPC.velocity *= 1.2f;
 
                                 const int ring = 128;
@@ -785,7 +786,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextVector2CircularEdge(20, 20), ModContent.ProjectileType<AbomFlocko3>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, offset);
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextVector2CircularEdge(20, 20), ModContent.ProjectileType<AbomFlocko3>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, -offset);
 
-                            if (!WorldSavingSystem.MasochistModeReal)
+                            if (!ModeHandler.MasochistMode)
                             {
                                 for (int i = -1; i <= 1; i += 2)
                                 {
@@ -883,8 +884,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         {
                             NPC.localAI[2] = 0;
 
-                            int max = WorldSavingSystem.EternityMode ? 5 : 3;
-                            if (NPC.localAI[3] <= 1 || WorldSavingSystem.MasochistModeReal) //p1 or maso
+                            int max = ModeHandler.EternityMode ? 5 : 3;
+                            if (NPC.localAI[3] <= 1 || ModeHandler.MasochistMode) //p1 or maso
                                 max += 2;
                             for (int i = 0; i < max; i++)
                             {
@@ -939,7 +940,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         NPC.ai[2] = 0;
                         NPC.ai[3] = 0;
                         //NPC.TargetClosest();
-                        if (NPC.localAI[3] > 1 && WorldSavingSystem.EternityMode) //if in maso p2, do super attacks
+                        if (NPC.localAI[3] > 1 && ModeHandler.EternityMode) //if in maso p2, do super attacks
                         {
 
                             if (NPC.localAI[1] == 0)
@@ -1296,7 +1297,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         ai0 *= MathHelper.ToRadians(270) / 120;
                         Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(-ai0 * 60);
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<AbomSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, ai0, NPC.whoAmI, ai2: 1);
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -vel, ModContent.ProjectileType<AbomSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, ai0, NPC.whoAmI, ai2: 1);
                     }
                     */
@@ -1415,7 +1416,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 case 19: //prepare to dash
                     NPC.direction = NPC.spriteDirection = Math.Sign(NPC.ai[2] - NPC.Center.X);
 
-                    int SpinTime = WorldSavingSystem.MasochistModeReal ? 100 : 60;
+                    int SpinTime = ModeHandler.MasochistMode ? 100 : 60;
                     if (NPC.ai[1] == 0)
                     {
                         if (FargoSoulsUtil.HostCheck)
@@ -1425,7 +1426,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                             float ai0 = horizontalModifier * MathHelper.Pi / SpinTime * verticalModifier;
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.UnitX * -horizontalModifier, ModContent.ProjectileType<AbomSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, ai0, NPC.whoAmI);
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -Vector2.UnitX * -horizontalModifier, ModContent.ProjectileType<AbomSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f * 3 / 8), 0f, Main.myPlayer, ai0, NPC.whoAmI);
                         }
                     }
@@ -1493,7 +1494,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 playerInvulTriggered = true;
 
             //drop summon
-            EModeUtils.DropSummon(NPC, ModContent.ItemType<AbomsCurse>(), WorldSavingSystem.DownedAbom, ref droppedSummon, WorldSavingSystem.EternityMode && NPC.downedMoonlord);
+            EModeUtils.DropSummon(NPC, ModContent.ItemType<AbomsCurse>(), WorldSavingSystem.DownedAbom, ref droppedSummon, ModeHandler.EternityMode && NPC.downedMoonlord);
         }
 
         private bool AliveCheck(Player player)
@@ -1554,7 +1555,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (NPC.localAI[3] > 1)
                 return false;
 
-            if (NPC.life < NPC.lifeMax * (WorldSavingSystem.MasochistModeReal ? 0.85f : (WorldSavingSystem.EternityMode ? 0.66 : 0.50)) && Main.expertMode)
+            if (NPC.life < NPC.lifeMax * (ModeHandler.MasochistMode ? 0.85f : (ModeHandler.EternityMode ? 0.66 : 0.50)) && Main.expertMode)
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -1643,7 +1644,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
@@ -1660,7 +1661,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             }
             if (FargoSoulsUtil.HostCheck && NPC.ai[0] > -2)
             {
-                NPC.ai[0] = WorldSavingSystem.MasochistModeReal ? -2 : -4;
+                NPC.ai[0] = ModeHandler.MasochistMode ? -2 : -4;
                 NPC.ai[1] = 0;
                 NPC.ai[2] = 0;
                 NPC.ai[3] = 0;
@@ -1676,7 +1677,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             base.OnKill();
 
-            if (!playerInvulTriggered && WorldSavingSystem.EternityMode)
+            if (!playerInvulTriggered && ModeHandler.EternityMode)
             {
                 Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, ModContent.ItemType<BrokenHilt>());
             }
@@ -1752,7 +1753,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             Color color = NPC.GetAlpha(drawColor);
 
-            bool glowAura = NPC.localAI[3] == 2 && WorldSavingSystem.EternityMode;
+            bool glowAura = NPC.localAI[3] == 2 && ModeHandler.EternityMode;
 
             if (glowAura)
             {

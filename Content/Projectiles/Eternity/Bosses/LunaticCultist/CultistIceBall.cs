@@ -1,6 +1,6 @@
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
             NPC npc = Main.npc[ownerID];
             if (npc.HasPlayerTarget)
             {
-                float lerpStrength = WorldSavingSystem.MasochistModeReal ? 0.04f : 0.035f;
+                float lerpStrength = ModeHandler.MasochistMode ? 0.04f : 0.035f;
                 Rotation = Vector2.Lerp(Rotation.ToRotationVector2(), npc.DirectionTo(Main.player[npc.target].Center), lerpStrength).ToRotation();
             }
             Projectile.velocity = (npc.Center + Rotation.ToRotationVector2() * 80) - Projectile.Center;
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 180);
         }
 

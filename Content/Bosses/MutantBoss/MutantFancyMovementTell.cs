@@ -1,5 +1,5 @@
- 
-using FargowiltasSouls.Core.Systems;
+
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (Projectile.velocity.Length() > 40)
                         Projectile.velocity = dir * 40;
                 }
-                float rotationModifier = (WorldSavingSystem.MasochistModeReal ? 0.026f : 0.0005f) * Flip;
+                float rotationModifier = (ModeHandler.MasochistMode ? 0.026f : 0.0005f) * Flip;
                 Projectile.velocity = Projectile.velocity.RotatedBy(MathHelper.PiOver2 * rotationModifier);
 
                 if (Projectile.velocity != Vector2.Zero)
@@ -92,9 +92,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (Projectile.velocity != Vector2.Zero)
                 {
                     const float maxExpectedDistance = 1200;
-                    float numberOfUndulations = WorldSavingSystem.MasochistModeReal ? 1.6f : 2f;
-                    float baseAmp = WorldSavingSystem.MasochistModeReal ? 120f : 80f;
-                    float ampBonus = WorldSavingSystem.MasochistModeReal ? 4f : 1.75f;
+                    float numberOfUndulations = ModeHandler.MasochistMode ? 1.6f : 2f;
+                    float baseAmp = ModeHandler.MasochistMode ? 120f : 80f;
+                    float ampBonus = ModeHandler.MasochistMode ? 4f : 1.75f;
 
                     // need to undo the previous tick's undulation so that we're back along the original "line" of the real velocity
                     float oldWaveAmp = baseAmp * (1f + ampBonus * Distance / maxExpectedDistance);

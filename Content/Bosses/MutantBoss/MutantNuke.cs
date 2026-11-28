@@ -1,10 +1,10 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.timeLeft = WorldSavingSystem.MasochistModeReal ? 120 : 180;
+            Projectile.timeLeft = ModeHandler.MasochistMode ? 120 : 180;
             CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 return;
             }
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld)
             {
                 if (++Projectile.localAI[2] > MutantBoss.HyperMax + 1)
                 {
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 

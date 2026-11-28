@@ -14,7 +14,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
@@ -244,7 +243,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         private void ApplyDR(Player player, float dr, ref Player.HurtModifiers modifiers)
         {
             player.endurance += dr;
-            if (WorldSavingSystem.EternityMode && Fargowiltas.Fargowiltas.CalamityMod == null)
+            if (ModeHandler.EternityMode && Fargowiltas.Fargowiltas.CalamityMod == null)
             {
                 //Formula that emulates multiplicative DR scaling
                 //This formula essentially assumes each DR source is 15 %, and scales your DR so each additional 15 % reduces your damage taken by 15 % compared to the previous value
@@ -543,7 +542,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Main.myPlayer == Player.whoAmI)
             {
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
+                if (ModeHandler.MasochistMode && Main.getGoodWorld && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
                 {
                     if (!Player.HasBuff(ModContent.BuffType<TimeFrozenBuff>()))
                     {

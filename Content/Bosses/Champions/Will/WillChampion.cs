@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -179,12 +180,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                                 if (FargoSoulsUtil.HostCheck)
                                 {
-                                    int max = WorldSavingSystem.EternityMode ? 10 : 8;
+                                    int max = ModeHandler.EternityMode ? 10 : 8;
                                     float offset = NPC.localAI[0] > 0 && player.velocity != Vector2.Zero //aim to intercept
                                         ? Main.rand.NextFloat((float)Math.PI * 2) : player.velocity.ToRotation();
 
                                     float spin = 0f;
-                                    if (WorldSavingSystem.MasochistModeReal) // evil spin
+                                    if (ModeHandler.MasochistMode) // evil spin
                                     {
                                         spin = Main.rand.NextBool() ? 1 : -1;
                                         spin *= MathF.Tau / 280;
@@ -278,7 +279,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                                 SoundEngine.PlaySound(SoundID.NPCHit14, NPC.Center);
 
 
-                                if (WorldSavingSystem.MasochistModeReal) // evil
+                                if (ModeHandler.MasochistMode) // evil
                                 {   
                                     // dont spawn javelins while typhoons are alive
                                     foreach (var projectile in Main.ActiveProjectiles)
@@ -483,7 +484,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                 case 4: //fireballs
                     {
-                        int telegraphTime = WorldSavingSystem.MasochistModeReal ? 25 : 45;
+                        int telegraphTime = ModeHandler.MasochistMode ? 25 : 45;
                         Vector2 vel = player.Center - NPC.Center;
                         NPC.rotation = vel.ToRotation();
 
@@ -662,7 +663,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
                 target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);

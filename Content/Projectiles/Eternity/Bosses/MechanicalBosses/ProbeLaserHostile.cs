@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -74,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
         public override bool? CanDamage() => Projectile.timeLeft > 10 * (Projectile.extraUpdates + 1);
         public override bool PreDraw(ref Color lightColor)
         {
-            var resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            var resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             Texture2D texture = resprite ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>(Texture + "_Vanilla").Value;
 
             FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, lightColor, texture);

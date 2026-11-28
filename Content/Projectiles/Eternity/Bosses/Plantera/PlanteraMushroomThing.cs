@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -30,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
         public override void AI()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             if (recolor)
                 Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
             else
@@ -77,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Texture2D texture = recolor ? TextureAssets.Projectile[Type].Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/Plantera/" + Name + "Vanilla").Value;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)

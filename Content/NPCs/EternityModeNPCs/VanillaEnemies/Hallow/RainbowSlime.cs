@@ -2,8 +2,8 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -242,7 +242,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                         {
                             NPC slime = Main.npc[slimeIndex];
                             slime.GetGlobalNPC<RainbowSlime>().SpawnedByOtherSlime = true;
-                            if (!MasoSlime && WorldSavingSystem.MasochistModeReal)
+                            if (!MasoSlime && ModeHandler.MasochistMode)
                                 slime.GetGlobalNPC<RainbowSlime>().MasoSlime = true;
                             slime.GetGlobalNPC<RainbowSlime>().ThirdJumpCount = i + 1;
                             slime.velocity = new Vector2(5 * i, -14);

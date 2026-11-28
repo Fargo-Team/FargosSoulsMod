@@ -1,6 +1,6 @@
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -116,8 +116,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                                 Height = MathHelper.Lerp(Height, player.Center.Y - Math.Min(500, minDistance), 0.1f);
 
                             float x = parent.Center.X;
-                            float interval = WorldSavingSystem.MasochistModeReal ? 235 : 300;
-                            float divisor = WorldSavingSystem.MasochistModeReal ? 135 : 150;
+                            float interval = ModeHandler.MasochistMode ? 235 : 300;
+                            float divisor = ModeHandler.MasochistMode ? 135 : 150;
                             x += Index * 300;
                             x += MathF.Sin(MathF.Tau * Timer / divisor) * 200;
                             float y = Height;

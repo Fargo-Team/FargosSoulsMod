@@ -1,8 +1,8 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     break;
                 case 10:
                     {
-                        float divisor = WorldSavingSystem.MasochistModeReal ? 2f : 3f;
+                        float divisor = ModeHandler.MasochistMode ? 2f : 3f;
                         float speed = (Timer - 25) / divisor;
                         const int cap = 24;
                         if (speed > cap)
@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     {
                         if (Projectile.velocity.Length() < 30f)
                             Projectile.velocity *= 1.08f;
-                        if (WorldSavingSystem.EternityMode && ++Timer < 60)
+                        if (ModeHandler.EternityMode && ++Timer < 60)
                             Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 0.01f);
                     }
                     break;
@@ -229,7 +229,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         else
                         {
                             int mashCap = coffin.MashTimer;
-                            if (WorldSavingSystem.MasochistModeReal) // practically inescapable on maso
+                            if (ModeHandler.MasochistMode) // practically inescapable on maso
                                 mashCap += 666;
 
                             Vector2 arenaCenter = CoffinArena.FightCenter;

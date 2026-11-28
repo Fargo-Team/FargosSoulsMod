@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             //target.AddBuff(BuffID.Frostburn, 90);
-            //if (WorldSavingSystem.MasochistModeReal)
+            //if (ModeHandler.MasochistMode)
             //    target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
         }
 

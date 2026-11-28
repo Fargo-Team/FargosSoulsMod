@@ -1,8 +1,7 @@
 ﻿using Fargowiltas.Common.Configs;
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -50,7 +49,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 default: break;
             }
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 secs *= 1.5f;
 
             if (Projectile.alpha == 0 && debuff > 0)

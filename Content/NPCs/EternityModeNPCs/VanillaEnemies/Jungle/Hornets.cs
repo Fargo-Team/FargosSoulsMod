@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             ShootTimer++;
             ShootTimer %= (timeMax + 1);
             //put here so they dont all dash at once after you get swarming
-            if (++Timer > (WorldSavingSystem.MasochistModeReal ? 240 : 420))
+            if (++Timer > (ModeHandler.MasochistMode ? 240 : 420))
             {
                 Timer = 0;
             }

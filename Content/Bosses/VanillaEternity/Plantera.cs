@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                 SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                 SoundEngine.PlaySound(SoundID.Item5, npc.Center);
-                int areas = WorldSavingSystem.MasochistModeReal ? 4 : 3;
+                int areas = ModeHandler.MasochistMode ? 4 : 3;
                 if (FargoSoulsUtil.HostCheck)
                 {
                     for (int i = 0; i < areas; i++)
@@ -209,7 +209,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             else if (RingTossTimer == 120)
             {
 
-                //if (WorldSavingSystem.MasochistModeReal)
+                //if (ModeHandler.MasochistMode)
                 //    RingTossTimer = 0; //instantly spawn next set of crystals
 
                 npc.netUpdate = true;
@@ -219,7 +219,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     float speed = 8f;
                     Vector2 direction;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         direction = FargoSoulsUtil.PredictiveAim(npc.Center, player.Center, player.velocity, speed * 2);
                         direction.Normalize();
@@ -260,7 +260,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (projectile.Alive() && projectile.type == ModContent.ProjectileType<PlanteraSpikevine>())
                     {
                         npc.velocity *= 0f;
-                        if (npc.life < (int)(npc.lifeMax * 0.7f) && !WorldSavingSystem.MasochistModeReal) // Slightly nerfs seed fire rate during spikevines
+                        if (npc.life < (int)(npc.lifeMax * 0.7f) && !ModeHandler.MasochistMode) // Slightly nerfs seed fire rate during spikevines
                             npc.localAI[1] -= 1f;
                         break;
                     }
@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (CrystalRedirectTimer >= 2) // every 3 throws, redirect instead of throwing
                     {
                         SoundEngine.PlaySound(SoundID.Zombie21 with { Pitch = -0.3f }, npc.Center);
-                        bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                        bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
                         Color color = recolor ? Color.DeepSkyBlue : Color.LimeGreen;
                         Color color2 = recolor ? Color.DarkBlue : Color.ForestGreen;
                         Particle particle = new ExpandingBloomParticle(npc.Center, Vector2.Zero, color, Vector2.Zero, Vector2.One * 100f, 20, true, color2);
@@ -305,7 +305,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (--DicerTimer < 0)
                 {
                     DicerTimer = 150 * 4 + 25;
-                    if (WorldSavingSystem.MasochistModeReal && npc.HasValidTarget && FargoSoulsUtil.HostCheck)
+                    if (ModeHandler.MasochistMode && npc.HasValidTarget && FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.Zero, ModContent.ProjectileType<DicerPlantera>(), npc.defDamage / 4, 0f, Main.myPlayer, 0, 0);
                         for (int i = 0; i < 3; i++)
@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 void SpawnOuterLeafRing()
                 {
-                    int max = WorldSavingSystem.MasochistModeReal ? 10 : 8;
+                    int max = ModeHandler.MasochistMode ? 10 : 8;
                     const float distance = 250;
                     float rotation = 2f * (float)Math.PI / max;
                     for (int i = 0; i < max; i++)
@@ -413,7 +413,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (AttackCycle == 0) // vine cone
                     {
                         float slowdown = Math.Min(0.9f, -TentacleTimer / 60f);
-                        //if (WorldSavingSystem.MasochistModeReal && slowdown > 0.75f)
+                        //if (ModeHandler.MasochistMode && slowdown > 0.75f)
                         //    slowdown = 0.75f;
                         npc.position -= npc.velocity * slowdown;
 
@@ -470,7 +470,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             TentacleTimer = 260 + Main.rand.Next(120);
                             AttackCycle++;
 
-                            if (!WorldSavingSystem.MasochistModeReal)
+                            if (!ModeHandler.MasochistMode)
                                 npc.velocity = Vector2.Zero;
 
                             npc.netUpdate = true;
@@ -530,7 +530,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (AttackCycle >= 3)
                                 AttackCycle = 0;
 
-                            if (!WorldSavingSystem.MasochistModeReal)
+                            if (!ModeHandler.MasochistMode)
                                 npc.velocity = Vector2.Zero;
 
                             npc.netUpdate = true;
@@ -544,7 +544,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.position -= npc.velocity * (IsVenomEnraged ? 0.1f : 0.2f);
                 }
 
-                //if (WorldSavingSystem.MasochistModeReal && --TentacleTimerMaso < 0)
+                //if (ModeHandler.MasochistMode && --TentacleTimerMaso < 0)
                 //{
                 //    TentacleTimerMaso = 420;
                 //    if (FargoSoulsUtil.HostCheck)

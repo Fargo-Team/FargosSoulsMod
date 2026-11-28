@@ -1,11 +1,10 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -126,10 +125,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             base.OnHitPlayer(target, info);
 
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
 
-            if (WorldSavingSystem.MasochistModeReal && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5)
+            if (ModeHandler.MasochistMode && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5)
             {
                 if (!target.HasBuff(ModContent.BuffType<TimeFrozenBuff>()))
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/ZaWarudo"), target.Center);

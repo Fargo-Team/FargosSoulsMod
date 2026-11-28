@@ -2,7 +2,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
     public class LifeDeathray2 : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
-        public LifeDeathray2() : base(WorldSavingSystem.MasochistModeReal ? 55 : 30) { }
+        public LifeDeathray2() : base(ModeHandler.MasochistMode ? 55 : 30) { }
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
     }

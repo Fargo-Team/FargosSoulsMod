@@ -1,5 +1,5 @@
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Projectile.tileCollide = false;
                 Projectile.velocity = Vector2.Zero;
 
-                //if (++Projectile.localAI[1] > 60 || !WorldSavingSystem.EternityMode)
+                //if (++Projectile.localAI[1] > 60 || !ModeHandler.EternityMode)
                 //{
                 Projectile.ai[0] = 2f;
                 Projectile.netUpdate = true;
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 {
                     var vel = npc.DirectionTo(Projectile.Center) * 0.1f / Projectile.MaxUpdates;
                     vel.Y *= 0.4f;
-                    if (WorldSavingSystem.MasochistModeReal && !(npc.As<TrojanSquirrelArms>().body.HasPlayerTarget && Main.player[npc.As<TrojanSquirrelArms>().body.target].Bottom.Y < npc.Center.Y))
+                    if (ModeHandler.MasochistMode && !(npc.As<TrojanSquirrelArms>().body.HasPlayerTarget && Main.player[npc.As<TrojanSquirrelArms>().body.target].Bottom.Y < npc.Center.Y))
                         vel.Y *= 0.72f;
                     vel.X *= 1.1f;
                     npc.As<TrojanSquirrelArms>().body.velocity += vel;
@@ -169,13 +169,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            if (npc == null || !WorldSavingSystem.EternityMode)
+            if (npc == null || !ModeHandler.EternityMode)
                 return base.Colliding(projHitbox, targetHitbox);
 
             return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), ChainOrigin, Projectile.Center);
         }
 
-        protected virtual bool flashingZapEffect => false; //WorldSavingSystem.EternityMode && Projectile.timeLeft % 10 < 5;
+        protected virtual bool flashingZapEffect => false; //ModeHandler.EternityMode && Projectile.timeLeft % 10 < 5;
 
         public override bool PreDraw(ref Color lightColor)
         {

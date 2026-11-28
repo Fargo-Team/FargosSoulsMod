@@ -1,7 +1,6 @@
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -174,7 +173,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            var recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            var recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             var baseTexture = FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraSpikevine.KEY;
             var variant = recolor ? "" : "Vanilla";

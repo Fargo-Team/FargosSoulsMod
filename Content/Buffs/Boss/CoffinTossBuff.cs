@@ -1,7 +1,7 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
                 player.DelBuff(buffIndex);
                 player.ClearBuff(ModContent.BuffType<StunnedBuff>());
                 SoundEngine.PlaySound(SoundID.NPCHit18, player.Center);
-                float multiplier = WorldSavingSystem.MasochistModeReal ? 1f : 0.05f; // markiplier
+                float multiplier = ModeHandler.MasochistMode ? 1f : 0.05f; // markiplier
                 player.velocity *= -multiplier;
                 player.fullRotation = 0;
             }

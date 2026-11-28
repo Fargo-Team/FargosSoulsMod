@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -88,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             Timer++;
             if (Timer < 90) //fade in, moving into position
             {
-                Projectile.alpha -= WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                Projectile.alpha -= ModeHandler.MasochistMode ? 5 : 4;
                 if (Projectile.alpha < 0)
                 {
                     Projectile.alpha = 0;
@@ -145,7 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 {
                     FinalPhaseDashStageDuration = 0;
                     FinalPhaseBerserkDashesComplete = true;
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                         FinalPhaseAttackCounter++;
                     Projectile.velocity *= 0.75f;
                     Projectile.netUpdate = true;
@@ -206,11 +205,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 }
                 else
                 {
-                    alphaCounter += WorldSavingSystem.MasochistModeReal ? 16 : 4;
+                    alphaCounter += ModeHandler.MasochistMode ? 16 : 4;
                     if (alphaCounter > 255)
                     {
                         alphaCounter = 255;
-                        if (WorldSavingSystem.MasochistModeReal && Timer < threshold)
+                        if (ModeHandler.MasochistMode && Timer < threshold)
                             Timer = threshold;
                     }
 
@@ -241,7 +240,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Texture2D tex = TextureAssets.Npc[NPCID.EyeofCthulhu].Value;
             int sizeY = tex.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;

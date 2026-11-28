@@ -1,6 +1,6 @@
- 
+
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.penetrate = -1;
             Projectile.hostile = true;
             Projectile.alpha = 255;
-            Projectile.timeLeft = WorldSavingSystem.MasochistModeReal ? 120 : 150;
+            Projectile.timeLeft = ModeHandler.MasochistMode ? 120 : 150;
             //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 

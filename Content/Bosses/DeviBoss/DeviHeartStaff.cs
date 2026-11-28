@@ -3,7 +3,7 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -88,9 +88,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         Vector2 spawnVel = Projectile.DirectionTo(p.Center) * 24f;
                         int boost = 0;
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             boost += 1;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             boost += 1;
 
                         int hearts = 5 + boost;
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (--ItemTime < 0)
                     {
                         npc.netUpdate = true;
-                        ItemTime = p2 ? 120 : WorldSavingSystem.MasochistModeReal ? 65 : 75;
+                        ItemTime = p2 ? 120 : ModeHandler.MasochistMode ? 65 : 75;
                         if (++SubTimer > casts)
                         {
                             Projectile.Kill();

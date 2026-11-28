@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
 
-        public static int TelegraphTime => WorldSavingSystem.MasochistModeReal ? 30 : 30;
+        public static int TelegraphTime => ModeHandler.MasochistMode ? 30 : 30;
         public int maxTime = 60;
 
         public override void SetDefaults()
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 

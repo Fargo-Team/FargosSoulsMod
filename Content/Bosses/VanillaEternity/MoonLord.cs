@@ -11,7 +11,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -110,7 +109,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 return false;
             return base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
@@ -477,7 +476,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                             }
 
-                            if (WorldSavingSystem.MasochistModeReal && AttackTimer > 300)
+                            if (ModeHandler.MasochistMode && AttackTimer > 300)
                             {
                                 AttackTimer -= 540;
 
@@ -514,12 +513,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 const float maxRampup = 3;
                 float lerp = (float)npc.life / npc.lifeMax;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     lerp = MathF.Pow(lerp, 1.5f);
                 float increment = (int)Math.Round(MathHelper.Lerp(maxRampup, 1, lerp));
                 if (increment < 2)
                 {
-                    increment += WorldSavingSystem.MasochistModeReal ? 0.5f : 0.25f;
+                    increment += ModeHandler.MasochistMode ? 0.5f : 0.25f;
                     if (increment > 2)
                         increment = 2;
                 }
@@ -539,7 +538,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.netUpdate = true;
                     NetSync(npc);
 
-                    if (WorldSavingSystem.MasochistModeReal && Main.zenithWorld)
+                    if (ModeHandler.MasochistMode && Main.zenithWorld)
                     {
                         switch (VulnerabilityState)
                         {
@@ -703,7 +702,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return true;
 
             //EVIL EVIL EVIL change
-            if (WorldSavingSystem.MasochistModeReal && Main.zenithWorld)
+            if (ModeHandler.MasochistMode && Main.zenithWorld)
                 return true;
 
             if (!SpawnSynchronized && ++OnSpawnCounter > 2) //sync to other eyes of same core when spawned

@@ -10,9 +10,9 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -233,7 +233,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             float modifier = (float)npc.life / npc.lifeMax;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 modifier = 0;
                             int starMax = (int)(7f - 6f * modifier);
 
@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
 
                 //spawn 4 more limbs
-                float threshold = WorldSavingSystem.MasochistModeReal ? 0.8f : 0.6f;
+                float threshold = ModeHandler.MasochistMode ? 0.8f : 0.6f;
                 if (!FullySpawnedLimbs && npc.life < npc.lifeMax * threshold && npc.ai[1] == 0f && npc.ai[3] >= 0f) // cannot go p3 while spinning
                 {
                     if (limbTimer == 0)
@@ -422,7 +422,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool AppliesToEntity(NPC entity, bool lateInstantiation) => entity.type is NPCID.PrimeCannon or NPCID.PrimeLaser or NPCID.PrimeSaw or NPCID.PrimeVice;
         public override void SetDefaults(NPC entity)
         {
-            NPCID.Sets.ImmuneToRegularBuffs[entity.type] = WorldSavingSystem.EternityMode && entity.TryGetGlobalNPC(out PrimeLimb limb) && limb.RunEmodeAI;
+            NPCID.Sets.ImmuneToRegularBuffs[entity.type] = ModeHandler.EternityMode && entity.TryGetGlobalNPC(out PrimeLimb limb) && limb.RunEmodeAI;
         }
     }
     public class PrimeLimb : EModeNPCBehaviour
@@ -483,7 +483,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.damage = (int)(npc.damage * 1.2f);
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 npc.lifeMax = (int)(npc.lifeMax * 1.5);
         }
 
@@ -728,7 +728,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     npc.ai[2] = head.ai[1] == 1 || head.ai[1] == 2 ? 0 : -90;
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         npc.ai[2] += 60;
 
                     npc.netUpdate = true;

@@ -1,7 +1,7 @@
 using Fargowiltas;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 tpDust();
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int guys = WorldSavingSystem.MasochistModeReal ? 2 : 1;
+                    int guys = ModeHandler.MasochistMode ? 2 : 1;
                     for (int i = 0; i < guys; i++)
                     {
                         Vector2 spot = npc.Center;

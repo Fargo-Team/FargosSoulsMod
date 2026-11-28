@@ -1,11 +1,10 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
         private ref float ColorAI => ref Projectile.ai[2];
         public float ColorType
         {
-            get => Projectile.friendly || (WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors) || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) ? ColorAI : Red;
+            get => Projectile.friendly || (ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors) || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) ? ColorAI : Red;
         }
         public override void SetStaticDefaults()
         {

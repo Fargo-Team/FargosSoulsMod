@@ -1,5 +1,5 @@
-﻿ 
-using FargowiltasSouls.Core.Systems;
+﻿
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             {
                 if (++Projectile.ai[0] < 61)
                 {
-                    Projectile.velocity *= WorldSavingSystem.MasochistModeReal ? 1.06f : 1.05f;
+                    Projectile.velocity *= ModeHandler.MasochistMode ? 1.06f : 1.05f;
                 }
 
                 if (npc != null && Projectile.Center.Y > Main.player[npc.target].Center.Y + 280) //break when far below player

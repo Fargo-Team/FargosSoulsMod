@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void SetDefaults(NPC npc)
         {
-            if (!WorldSavingSystem.EternityMode) return;
+            if (!ModeHandler.EternityMode) return;
 
             npc.value = (int)(npc.value * 1.3);
             // gives twins a boss bar which does not add both eyes' health, since they share health
@@ -107,9 +107,9 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
         {
-            if (!WorldSavingSystem.EternityMode) return;
+            if (!ModeHandler.EternityMode) return;
 
-            if (WorldSavingSystem.MasochistModeReal && npc.lifeMax > 1) // un-stat-bloat-ening
+            if (ModeHandler.MasochistMode && npc.lifeMax > 1) // un-stat-bloat-ening
             {
                 //npc.lifeMax = (int)(npc.lifeMax * 0.9f);
                 npc.damage = (int)(npc.damage * 0.9f);
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override bool PreAI(NPC npc)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.PreAI(npc);
 
             if (!npc.dontTakeDamage)
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (BeetleTimer > 0)
@@ -245,13 +245,13 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             OnHitEither(npc, Main.player[projectile.owner], damageDone);
         }
         public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             OnHitEither(npc, player, damageDone);
         }
@@ -259,7 +259,7 @@ namespace FargowiltasSouls.Core.Globals
         public static bool DemonCondition(Player player) => !Main.remixWorld || MathF.Abs(player.Center.X / 16f - Main.spawnTileX) > Main.maxTilesX / 3;
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 if ((player.ZoneTowerSolar && NPC.ShieldStrengthTowerSolar == 0)
                     || (player.ZoneTowerVortex && NPC.ShieldStrengthTowerVortex == 0)
@@ -336,7 +336,7 @@ namespace FargowiltasSouls.Core.Globals
 
 
             //ETERNITY MODE
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 //all the pre hardmode
                 if (!Main.hardMode)
@@ -519,7 +519,7 @@ namespace FargowiltasSouls.Core.Globals
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && mutantBoss != -1)
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<ScremPainting>());
@@ -541,7 +541,7 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {
-            if (npc.boss && npc.life <= 0 && WorldSavingSystem.EternityMode)
+            if (npc.boss && npc.life <= 0 && ModeHandler.EternityMode)
             {
                 if (npc.ModNPC == null || npc.ModNPC.Mod == Mod)
                 {
@@ -1017,7 +1017,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void ModifyHitPlayer(NPC npc, Player target, ref Player.HurtModifiers modifiers)
         {
-            if (WorldSavingSystem.EternityMode && BeetleOffenseAura)
+            if (ModeHandler.EternityMode && BeetleOffenseAura)
             {
                 modifiers.FinalDamage *= 1.4f;
             }
@@ -1025,7 +1025,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 if (BeetleDefenseAura)
                     modifiers.FinalDamage *= 0.75f;
@@ -1033,7 +1033,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (PaladinsShield)
                     modifiers.FinalDamage *= 0.5f;
 
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoUtils.AnyBossAlive() && npc.DistanceSQ(Main.npc[FargoGlobalNPC.Boss].Center) < 9000000f)
+                if (ModeHandler.MasochistMode && Main.getGoodWorld && FargoUtils.AnyBossAlive() && npc.DistanceSQ(Main.npc[FargoGlobalNPC.Boss].Center) < 9000000f)
                     modifiers.FinalDamage *= 0.9f;
             }
 
@@ -1117,7 +1117,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
             if (BeetleTimer > 0 && !npc.IsABestiaryIconDummy)
@@ -1146,7 +1146,7 @@ namespace FargowiltasSouls.Core.Globals
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
             bool ret = base.CanHitPlayer(npc, target, ref cooldownSlot);
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return ret;
             if (npc.type is NPCID.Sharkron or NPCID.Sharkron2)
             {

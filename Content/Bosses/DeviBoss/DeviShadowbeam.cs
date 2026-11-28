@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.CloneDefaults(ProjectileID.ShadowBeamHostile);
             AIType = ProjectileID.ShadowBeamHostile;
 
-            Projectile.timeLeft = WorldSavingSystem.MasochistModeReal ? 1200 : 420;
+            Projectile.timeLeft = ModeHandler.MasochistMode ? 1200 : 420;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 

@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
@@ -39,11 +38,11 @@ namespace FargowiltasSouls.Core.Globals
         public override GlobalNPC NewInstance(NPC target)
         {
             TryLoadSprites(target);
-            if (!WorldSavingSystem.EternityVanillaBehaviour && target.ModNPC == null)
+            if (!ModeHandler.EternityVanillaBehaviour && target.ModNPC == null)
             {
                 return null;
             }
-            return WorldSavingSystem.EternityMode && Matcher.Satisfies(target.type) ? base.NewInstance(target) : null;
+            return ModeHandler.EternityMode && Matcher.Satisfies(target.type) ? base.NewInstance(target) : null;
         }
 
         public bool FirstTick = true; //trying to set this false on spawn before it triggers results in a null instance error and other issues, assumedly because of the NewInstance method, so don't do that
@@ -144,7 +143,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (!Main.dedServ)
             {
-                bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
                 if (recolor || FargowiltasSouls.Instance.LoadedNewSprites)
                 {
                     FargowiltasSouls.Instance.LoadedNewSprites = true;

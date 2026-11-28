@@ -1,8 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -33,8 +32,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.width = 28;
             NPC.height = 28;
             NPC.damage = 60;
-            NPC.defense = WorldSavingSystem.MasochistModeReal ? 9999 : 20;
-            NPC.lifeMax = WorldSavingSystem.MasochistModeReal ? 9999 : 800;
+            NPC.defense = ModeHandler.MasochistMode ? 9999 : 20;
+            NPC.lifeMax = ModeHandler.MasochistMode ? 9999 : 800;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 NPC.lifeMax = 9999;
                 NPC.life = 9999;
@@ -75,7 +74,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public float rotater;
         public override void AI()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             if (NPC.buffType[0] != 0)
                 NPC.DelBuff(0);
             NPC plantera = FargoSoulsUtil.NPCExists(NPC.ai[0], NPCID.Plantera);
@@ -184,7 +183,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             if (NPC.life <= 0)
             {
-                bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
                 for (int index1 = 0; index1 < 30; ++index1)
                 {
                     int dustID = recolor ?
@@ -210,7 +209,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override bool? DrawHealthBar(byte hbPos, ref float scale, ref Vector2 Pos)
         {
-            return !WorldSavingSystem.MasochistModeReal;
+            return !ModeHandler.MasochistMode;
         }
 
         public override Color? GetAlpha(Color drawColor)
@@ -224,7 +223,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Npc[Type].Value : FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeafVanilla.Asset.Value;
 
             Rectangle rectangle = NPC.frame;

@@ -1,8 +1,8 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using System;
 using System.Linq;
 using Terraria;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Buffs
     {
         public override void ModifyBuffText(int type, ref string buffName, ref string tip, ref int rare)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 switch (type)
                 {
@@ -78,18 +78,18 @@ namespace FargowiltasSouls.Content.Buffs
             {
                 case BuffID.Slimed:
                     Main.buffNoTimeDisplay[type] = false;
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                         player.FargoSouls().Slimed = true;
                     break;
 
                 case BuffID.OnFire:
-                    if (WorldSavingSystem.EternityMode && Main.raining && player.position.Y < Main.worldSurface * 16
+                    if (ModeHandler.EternityMode && Main.raining && player.position.Y < Main.worldSurface * 16
                         && Framing.GetTileSafely(player.Center).WallType == WallID.None && player.buffTime[buffIndex] > 2)
                         player.buffTime[buffIndex] -= 1;
                     break;
 
                 case BuffID.Chilled:
-                    if (WorldSavingSystem.EternityMode && player.buffTime[buffIndex] > 60 * 15)
+                    if (ModeHandler.EternityMode && player.buffTime[buffIndex] > 60 * 15)
                         player.buffTime[buffIndex] = 60 * 15;
                     break;
 
@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Buffs
                 default:
                     break;
             }
-            if ((WorldSavingSystem.EternityMode || modPlayer.UsingAnkh) && player.buffTime[buffIndex] > 5 && Main.debuff[type] && emodePlayer.ShorterDebuffsTimer <= 0
+            if ((ModeHandler.EternityMode || modPlayer.UsingAnkh) && player.buffTime[buffIndex] > 5 && Main.debuff[type] && emodePlayer.ShorterDebuffsTimer <= 0
                 && !Main.buffNoTimeDisplay[type]
                 && type != BuffID.Tipsy && (!BuffID.Sets.NurseCannotRemoveDebuff[type] || type == BuffID.ManaSickness || type == BuffID.PotionSickness)
                 && !DebuffsToLetDecreaseNormally.Contains(type)
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Buffs
                     break;
 
                 case BuffID.OnFire:
-                    if (WorldSavingSystem.EternityMode && Main.raining && npc.position.Y < Main.worldSurface * 16
+                    if (ModeHandler.EternityMode && Main.raining && npc.position.Y < Main.worldSurface * 16
                         && Framing.GetTileSafely(npc.Center).WallType == WallID.None && npc.buffTime[buffIndex] > 2)
                         npc.buffTime[buffIndex] -= 1;
                     break;

@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         ArmsAnimationType = 0;
                         ArmsAnimationAngle = 1;
 
-                        NPC.ai[1] += WorldSavingSystem.EternityMode ? 1.5f : 1f;
+                        NPC.ai[1] += ModeHandler.EternityMode ? 1.5f : 1f;
 
                         if (body.dontTakeDamage)
                             NPC.ai[1] += 1f;
@@ -155,13 +155,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         }
 
                         int start = 90;
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             start -= 30;
-                        if (WorldSavingSystem.MasochistModeReal || body.dontTakeDamage)
+                        if (ModeHandler.MasochistMode || body.dontTakeDamage)
                             start -= 30;
                         int end = 270;
 
-                        int teabagInterval = start / (WorldSavingSystem.MasochistModeReal ? 3 : 2);
+                        int teabagInterval = start / (ModeHandler.MasochistMode ? 3 : 2);
 
                         if (NPC.ai[1] < start) //better for animation
                         {
@@ -247,12 +247,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         int start = 100;
                         int end = 370;
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                         {
                             start -= 30;
                             end -= 30;
                         }
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             end -= 60;
 
                         body.velocity.X *= 0.98f;
@@ -292,7 +292,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (NPC.ai[1] > start && NPC.ai[1] % 4 == 0)
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.Minigun, GetShootPos());
-                            int freq = WorldSavingSystem.MasochistModeReal ? 12 : 16;
+                            int freq = ModeHandler.MasochistMode ? 12 : 16;
                             if (NPC.ai[1] % freq == 0)
                             {
                                 Vector2 pos = GetShootPos();
@@ -302,7 +302,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 float ratio = (NPC.ai[1] - start) / (end - start);
 
                                 Vector2 distance = Vector2.UnitX * NPC.direction;
-                                distance.Y -= 0.4f + (WorldSavingSystem.EternityMode ? ratio : 0);
+                                distance.Y -= 0.4f + (ModeHandler.EternityMode ? ratio : 0);
                                 distance *= 1f + ratio * 3f;
 
                                 distance *= 5;

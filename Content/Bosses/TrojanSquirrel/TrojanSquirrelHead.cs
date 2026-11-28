@@ -1,5 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 case (int)StateEnum.Idle:
                     if (body.ai[0] == 0 && body.localAI[0] <= 0)
                     {
-                        NPC.ai[1] += WorldSavingSystem.EternityMode ? 1.5f : 1f;
+                        NPC.ai[1] += ModeHandler.EternityMode ? 1.5f : 1f;
 
                         if (body.dontTakeDamage)
                             NPC.ai[1] += 1f;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     break;
 
                 case (int)StateEnum.Acorns: //acorn spray
-                    if (NPC.ai[1] == 0 && !WorldSavingSystem.MasochistModeReal)
+                    if (NPC.ai[1] == 0 && !ModeHandler.MasochistMode)
                     {
                         //telegraph
                         SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
@@ -98,12 +98,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         pos.X += 22 * NPC.direction; //FUCKING LAUGH
                         pos.Y += 22;
                     }
-                    int atkFreq = body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 45 : 45;
+                    int atkFreq = body.dontTakeDamage || ModeHandler.MasochistMode ? 45 : 45;
                     if (++NPC.ai[1] % atkFreq == 0)
                     {
                         int atkC = (int)(NPC.ai[1] / atkFreq);
                         bool doAttack = true;
-                        if (!WorldSavingSystem.MasochistModeReal && NPC.localAI[1] == 0)
+                        if (!ModeHandler.MasochistMode && NPC.localAI[1] == 0)
                         {
                             NPC.localAI[1] = 1;
                             doAttack = false; //skip the first normally
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                             const float gravity = 0.2f;
                             float time = 100f;
-                            int mult = WorldSavingSystem.MasochistModeReal ? 110 : 75;
+                            int mult = ModeHandler.MasochistMode ? 110 : 75;
                             Vector2 distance = Main.player[NPC.target].Center + Vector2.UnitX * NPC.direction * mult * (4 - atkC) - pos;// + player.velocity * 30f;
                             int minDist = 240;
                             distance.X = Math.Max(Math.Abs(distance.X), minDist) * Math.Sign(distance.X);
@@ -153,7 +153,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         int duration = 60 * 4;
                         int freq = 80;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             freq = (int)(freq * 3f / 4);
                             duration = (int)(duration * 3f / 4);
@@ -428,7 +428,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             float time = origTime;
             if (body.dontTakeDamage)
                 time -= 10;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 time -= 10;
 
             gravity *= origTime / time;

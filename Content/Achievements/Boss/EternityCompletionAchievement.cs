@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Achievements
             if (player.whoAmI != Main.myPlayer)
                 return;
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (npcId == ModContent.NPCType<MutantBoss>())

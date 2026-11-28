@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             NPC segment = FargoSoulsUtil.NPCExists(NPC.ai[1], ModContent.NPCType<TerraChampion>(), ModContent.NPCType<TerraChampionBody>());
             NPC head = FargoSoulsUtil.NPCExists(NPC.ai[3], ModContent.NPCType<TerraChampion>());
-            if (segment == null || head == null || WorldSavingSystem.EternityMode && segment.life < segment.lifeMax / 10)
+            if (segment == null || head == null || ModeHandler.EternityMode && segment.life < segment.lifeMax / 10)
             {
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
 

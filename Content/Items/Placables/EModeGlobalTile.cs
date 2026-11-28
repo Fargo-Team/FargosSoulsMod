@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Placables
         internal static int? CaptureTileTypeBeingMined = null;
         public override void NearbyEffects(int i, int j, int type, bool closer)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (type == TileID.LihzahrdAltar && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Items.Placables
 
         public override bool CanExplode(int i, int j, int type)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.CanExplode(i, j, type);
 
 
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Placables
 
         public override bool CanKillTile(int i, int j, int type, ref bool blockDamaged)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return base.CanKillTile(i, j, type, ref blockDamaged);
 
 
@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Items.Placables
 
         public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (type == TileID.ShadowOrbs && Main.invasionType == 0 && !NPC.downedGoblins && WorldGen.shadowOrbSmashed)
@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Placables
         }
         public override void RandomUpdate(int i, int j, int type)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (type == TileID.Trees && WorldGen.IsTileALeafyTreeTop(i, j))
             {

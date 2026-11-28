@@ -1,9 +1,9 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Common
         public override bool IsVisibleWhenNotEnabled() => false;
         public override bool IsEnabled()
         {
-            return WorldSavingSystem.EternityMode && Player.FargoSouls().MutantsPactSlot;
+            return ModeHandler.EternityMode && Player.FargoSouls().MutantsPactSlot;
         }
         public override string FunctionalTexture => FargoTexture.UI.EnchantSlotIcon.KEY;
         //public override string FunctionalBackgroundTexture => "FargowiltasSouls/Assets/UI/EnchantSlotBackground";

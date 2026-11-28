@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.Magmaw;
-using FargowiltasSouls.Core.Systems;
 using System;
 using System.Drawing;
 using System.Linq;
@@ -300,17 +299,17 @@ namespace FargowiltasSouls.Core
                     NPC? nPC = ModSceneUtils.SearchForNPC(type);
                     var AttackChoice = nPC?.ai[0];
 
-                    if (WorldSavingSystem.MasochistModeReal && musicMod.Version >= Version.Parse("0.1.1.3") && AttackChoice < -1) // Masochist+ Desparation
+                    if (ModeHandler.MasochistMode && musicMod.Version >= Version.Parse("0.1.1.3") && AttackChoice < -1) // Masochist+ Desparation
                     {
                         music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/StoriaShort");
                     }
-                    else if (WorldSavingSystem.EternityMode && (AttackChoice >= 10 || AttackChoice < 0)) // EMode+ Phase 2/Masochist Phase 3 Transition
+                    else if (ModeHandler.EternityMode && (AttackChoice >= 10 || AttackChoice < 0)) // EMode+ Phase 2/Masochist Phase 3 Transition
                     {
-                        bool storia = WorldSavingSystem.MasochistModeReal && musicMod.Version >= Version.Parse("0.1.1");
+                        bool storia = ModeHandler.MasochistMode && musicMod.Version >= Version.Parse("0.1.1");
                         music = storia ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Storia") : MusicLoader.GetMusicSlot(musicMod, "Assets/Music/rePrologue");
                     }
                     else // Phase 1 and non-EMode Phase 2
-                        music = MusicLoader.GetMusicSlot(musicMod, WorldSavingSystem.MasochistModeReal ? "Assets/Music/rePrologue" : "Assets/Music/SteelRed");
+                        music = MusicLoader.GetMusicSlot(musicMod, ModeHandler.MasochistMode ? "Assets/Music/rePrologue" : "Assets/Music/SteelRed");
                 }
                 return music;
             }

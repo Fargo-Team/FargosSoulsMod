@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 return;
             }
 
-            int timeToDet = WorldSavingSystem.MasochistModeReal ? 120 : 180;
+            int timeToDet = ModeHandler.MasochistMode ? 120 : 180;
             if (Projectile.ai[1] == 1)
             {
                 if (timer < 0)
@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             }
             Projectile.timeLeft++;
 
-            int timeToDet = WorldSavingSystem.MasochistModeReal ? 120 : 180;
+            int timeToDet = ModeHandler.MasochistMode ? 120 : 180;
             float ai2;
             float retractTime = 20;
             if (Projectile.ai[1] == 0)

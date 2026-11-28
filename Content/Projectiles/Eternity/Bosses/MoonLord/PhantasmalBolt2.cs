@@ -1,6 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
         }
         private static void VanillaAI_Detour(On_Projectile.orig_VanillaAI orig, Projectile self)
         {
-            if ((self.type is ProjectileID.PhantasmalBolt or ProjectileID.PhantasmalEye or ProjectileID.PhantasmalSphere || self.type == ModContent.ProjectileType<PhantasmalBolt2>()) && WorldSavingSystem.EternityMode)
+            if ((self.type is ProjectileID.PhantasmalBolt or ProjectileID.PhantasmalEye or ProjectileID.PhantasmalSphere || self.type == ModContent.ProjectileType<PhantasmalBolt2>()) && ModeHandler.EternityMode)
             {
                 ShouldOverrideDust = true;
             }

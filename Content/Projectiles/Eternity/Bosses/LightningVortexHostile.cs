@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
 
         public override void AI()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             if (NPC.AnyNPCs(NPCID.TheDestroyer) && recolor || FargowiltasSouls.Instance.TryFind("MutantBoss", out ModNPC mutant) && NPC.AnyNPCs(mutant.Type))
                 DrawColor = new Color(231, 174, 254);
 

@@ -12,7 +12,6 @@ using FargowiltasSouls.Content.Patreon.Shucks;
 using FargowiltasSouls.Content.Patreon.Squeaker;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
-using FargowiltasSouls.Core.Systems;
 using System;
 using System.Linq;
 using Terraria;
@@ -94,7 +93,7 @@ namespace FargowiltasSouls.Content.Patreon
 
                 case NPCID.KingSlime:
                     AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonKingSlime && WorldSavingSystem.EternityMode,
+                        () => SoulConfig.Instance.PatreonKingSlime && ModeHandler.EternityMode,
                         ModContent.ItemType<MedallionoftheFallenKing>(),
                         10,
                         "PatreonEMode");
@@ -108,7 +107,7 @@ namespace FargowiltasSouls.Content.Patreon
 
                 case NPCID.MoonLordCore:
                     AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonDevious && WorldSavingSystem.EternityMode,
+                        () => SoulConfig.Instance.PatreonDevious && ModeHandler.EternityMode,
                         ModContent.ItemType<DeviousAestheticus>(),
                         10,
                         "PatreonEMode");
@@ -116,7 +115,7 @@ namespace FargowiltasSouls.Content.Patreon
 
                 case NPCID.SkeletronPrime:
                     AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonPrime && WorldSavingSystem.EternityMode,
+                        () => SoulConfig.Instance.PatreonPrime && ModeHandler.EternityMode,
                         ModContent.ItemType<PrimeStaff>(),
                         5,
                         "PatreonEMode");
@@ -136,7 +135,7 @@ namespace FargowiltasSouls.Content.Patreon
             if (npc.type == ModContent.NPCType<MutantBoss>())
             {
                 AddPatreonDrop(
-                    () => SoulConfig.Instance.PatreonDogs && !npc.As<MutantBoss>().playerInvulTriggered && Main.getGoodWorld && Main.masterMode && WorldSavingSystem.MasochistModeReal,
+                    () => SoulConfig.Instance.PatreonDogs && !npc.As<MutantBoss>().playerInvulTriggered && Main.getGoodWorld && Main.masterMode && ModeHandler.MasochistMode,
                     ModContent.ItemType<TigerFood>(),
                     1,
                     "PatreonEMode");

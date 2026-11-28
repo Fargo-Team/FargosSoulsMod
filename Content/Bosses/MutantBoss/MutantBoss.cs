@@ -209,7 +209,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreAI()
         {
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 if (!Main.dedServ && !Main.LocalPlayer.ItemTimeIsZero && (Main.LocalPlayer.HeldItem.type == ItemID.RodofDiscord || Main.LocalPlayer.HeldItem.type == ItemID.RodOfHarmony))
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeFrozenBuff>(), 600);
@@ -370,7 +370,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             ShouldMoveArena = true;
 
             //in emode p2
-            if (WorldSavingSystem.EternityMode && (AttackChoice < 0 || AttackChoice > 10 || AttackChoice == 10 && NPC.ai[1] > 150))
+            if (ModeHandler.EternityMode && (AttackChoice < 0 || AttackChoice > 10 || AttackChoice == 10 && NPC.ai[1] > 150))
             {
                 Main.dayTime = false;
                 Main.time = 16200; //midnight, for empress visuals
@@ -385,7 +385,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (AttackChoice < -1 && NPC.life > 1) //in desperation
             {
                 int time = /*480 +*/ 240 + 420 + 480 + 1020 - 60;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     time = Main.getGoodWorld ? 4520 : 3870;
                 int drain = NPC.lifeMax / time;
                 NPC.life -= drain;
@@ -396,13 +396,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (player.immune || player.hurtCooldowns[0] != 0 || player.hurtCooldowns[1] != 0)
                 playerInvulTriggered = true;
             //drop summon
-            if (WorldSavingSystem.EternityMode && NPC.HasPlayerTarget)
+            if (ModeHandler.EternityMode && NPC.HasPlayerTarget)
             {
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<MutantsCurse>(), WorldSavingSystem.DownedMutant, ref droppedSummon, NPC.downedMoonlord);
             }
 
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && ++hyper > HyperMax + 1)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld && ++hyper > HyperMax + 1)
             {
                 hyper = 0;
                 NPC.AI();
@@ -411,7 +411,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void PostAI()
         {
-            NPC.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = WorldSavingSystem.MasochistModeReal || AttackChoice < 0;
+            NPC.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = ModeHandler.MasochistMode || AttackChoice < 0;
         }
 
         #region helper functions
@@ -432,11 +432,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
                 NPC.life = NPC.lifeMax;
 
-                if (player.FargoSouls().TerrariaSoul && WorldSavingSystem.MasochistModeReal)
+                if (player.FargoSouls().TerrariaSoul && ModeHandler.MasochistMode)
                     EdgyBossText(GFBQuote(1));
             }
 
-            if (WorldSavingSystem.MasochistModeReal && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
+            if (ModeHandler.MasochistMode && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<MutantPresenceBuff>(), 2);
 
             Main.dayTime = false;
@@ -459,7 +459,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         //if (FargowiltasSouls.Instance.MasomodeEXLoaded) Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModLoader.GetMod("MasomodeEX").ProjectileType("MutantText"), 0, 0f, Main.myPlayer, NPC.whoAmI);
 
-                        if (WorldSavingSystem.AngryMutant && WorldSavingSystem.MasochistModeReal)
+                        if (WorldSavingSystem.AngryMutant && ModeHandler.MasochistMode)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<BossRush>(), 0, 0f, Main.myPlayer, NPC.whoAmI);
                     }
                 }
@@ -482,11 +482,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Main.LocalPlayer.AddBuff(ModContent.BuffType<MutantPresenceBuff>(), 2);
                     }
 
-                    if (WorldSavingSystem.EternityMode && AttackChoice < 0 && AttackChoice > -6)
+                    if (ModeHandler.EternityMode && AttackChoice < 0 && AttackChoice > -6)
                     {
                         //Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
                         Main.LocalPlayer.FargoSouls().Graze = false;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
                             Main.LocalPlayer.AddBuff(ModContent.BuffType<MutantDesperationBuff>(), 2);
@@ -506,7 +506,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (FargoSoulsUtil.HostCheck) //checks for needed projs
             {
-                if (WorldSavingSystem.EternityMode && AttackChoice != -7 && (AttackChoice < 0 || AttackChoice > 10) && FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) == null)
+                if (ModeHandler.EternityMode && AttackChoice != -7 && (AttackChoice < 0 || AttackChoice > 10) && FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) == null)
                     ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                 if (FargoSoulsUtil.ProjectileExists(ringProj, ModContent.ProjectileType<MutantRitual5>()) == null)
@@ -543,10 +543,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 text += f.ToString() + " ";
             Main.NewText($"history: {text}");*/
 
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 //become more likely to use randoms as life decreases
-                bool useRandomizer = PhaseState >= 3 && (WorldSavingSystem.MasochistModeReal || Main.rand.NextFloat(0.8f) + 0.2f > (float)Math.Pow((float)NPC.life / NPC.lifeMax, 2));
+                bool useRandomizer = PhaseState >= 3 && (ModeHandler.MasochistMode || Main.rand.NextFloat(0.8f) + 0.2f > (float)Math.Pow((float)NPC.life / NPC.lifeMax, 2));
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -583,7 +583,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (FargoSoulsUtil.HostCheck)
             {
-                int maxMemory = WorldSavingSystem.MasochistModeReal ? 12 : 18;
+                int maxMemory = ModeHandler.MasochistMode ? 12 : 18;
 
                 //after doing this many attacks, shorten queue so i can be more random again
                 //dont clear entire queue, keep the most recent attacks. this way i dont immediately reuse an attack when i refresh
@@ -598,7 +598,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     attackHistory.Dequeue();
             }
 
-            endTimeVariance = WorldSavingSystem.MasochistModeReal ? Main.rand.NextFloat(-0.5f, 1f) : 0;
+            endTimeVariance = ModeHandler.MasochistMode ? Main.rand.NextFloat(-0.5f, 1f) : 0;
 
             //NPC.ai[2] = 32; // debug. set this to force an attack to repeat.
         }
@@ -748,7 +748,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             float turnaroundModifier = 1f;
             float maxSpeed = 24;
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 speed *= 2;
                 turnaroundModifier *= 2f;
@@ -830,7 +830,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void EModeSpecialEffects()
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 //because this breaks the background???
                 /*if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
@@ -893,14 +893,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[3] == 0)
             {
-                NPC.ai[3] = WorldSavingSystem.MasochistModeReal ? Main.rand.Next(2, 6) : Main.rand.Next(3, 5);
+                NPC.ai[3] = ModeHandler.MasochistMode ? Main.rand.Next(2, 6) : Main.rand.Next(3, 5);
                 NPC.netUpdate = true;
             }
 
             if (PhaseState > 0) //dont begin proper ai timer until in range to begin fight
                 NPC.ai[1]++;
 
-            int attackTime = WorldSavingSystem.MasochistModeReal ? 150 : 180;
+            int attackTime = ModeHandler.MasochistMode ? 150 : 180;
 
             if (NPC.ai[1] < attackTime - 5) //track player up until just before attack
             {
@@ -911,7 +911,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 NPC.netUpdate = true;
                 //NPC.TargetClosest();
-                NPC.ai[1] = attackTime - (WorldSavingSystem.MasochistModeReal ? 90 : 120);
+                NPC.ai[1] = attackTime - (ModeHandler.MasochistMode ? 90 : 120);
                 if (++NPC.ai[2] > NPC.ai[3])
                 {
                     P1NextAttackOrMasoOptions(AttackChoice);
@@ -921,7 +921,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     Vector2 vel = NPC.localAI[0].ToRotationVector2() * 25f;
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantSpearThrown>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, ai2: 1);
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(vel), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -Vector2.Normalize(vel), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
@@ -955,7 +955,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (timer == 1 || timer == sphereTime - 1)
                 {
                     NPC.netUpdate = true;
-                    int max = WorldSavingSystem.MasochistModeReal ? 7 : 5;
+                    int max = ModeHandler.MasochistMode ? 7 : 5;
                     float speed = 5f;
                     float sign = 1f;
                     SpawnSphereRing(max, speed, (int)(0.8 * FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage)), 1f * sign, alt: 1);
@@ -1020,10 +1020,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, Vector2.Zero,
                                 ModContent.ProjectileType<MutantPenetratorNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
-                        int projs = WorldSavingSystem.MasochistModeReal ? 12 : 12;
+                        int projs = ModeHandler.MasochistMode ? 12 : 12;
                         for (int i = 0; i < projs; i++)
                         {
-                            int extras = WorldSavingSystem.MasochistModeReal ? 2 : 1;
+                            int extras = ModeHandler.MasochistMode ? 2 : 1;
                             for (int j = -extras; j <= extras; j++)
                             {
                                 float angle = MathHelper.TwoPi * (float)i / projs;
@@ -1043,7 +1043,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 else
                 {
                     NPC.velocity = Vector2.Zero;
-                    int extraEndlag = WorldSavingSystem.MasochistModeReal ? 0 : 30;
+                    int extraEndlag = ModeHandler.MasochistMode ? 0 : 30;
                     if (timer >= sphereTime + divePrepTime + diveTime + extraEndlag)
                     {
                         P1NextAttackOrMasoOptions(AttackChoice);
@@ -1079,7 +1079,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[3] == 0)
             {
-                NPC.ai[3] = WorldSavingSystem.MasochistModeReal ? Main.rand.Next(2, 6) : Main.rand.Next(3, 5);
+                NPC.ai[3] = ModeHandler.MasochistMode ? Main.rand.Next(2, 6) : Main.rand.Next(3, 5);
                 NPC.netUpdate = true;
             }
 
@@ -1093,7 +1093,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             NPC.ai[1]++;
 
-            int attackTime = WorldSavingSystem.MasochistModeReal ? 150 : 180;
+            int attackTime = ModeHandler.MasochistMode ? 150 : 180;
 
             if (NPC.ai[1] < attackTime - 5) //track player up until just before attack
             {
@@ -1104,7 +1104,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 NPC.netUpdate = true;
                 //NPC.TargetClosest();
-                NPC.ai[1] = attackTime - (WorldSavingSystem.MasochistModeReal ? 90 : 120);
+                NPC.ai[1] = attackTime - (ModeHandler.MasochistMode ? 90 : 120);
                 if (++NPC.ai[2] > NPC.ai[3])
                 {
                     P1NextAttackOrMasoOptions(AttackChoice);
@@ -1114,7 +1114,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     Vector2 vel = NPC.localAI[0].ToRotationVector2() * 25f;
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantSpearThrown>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, ai2: 1);
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(vel), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -Vector2.Normalize(vel), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
@@ -1160,7 +1160,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 ShouldMoveArena = false;
                 NPC.velocity *= 0.8f;
-                int freq = WorldSavingSystem.MasochistModeReal ? 4 : 5;
+                int freq = ModeHandler.MasochistMode ? 4 : 5;
                 if (NPC.ai[1] % freq == 0)
                 {
                     SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
@@ -1169,7 +1169,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int max = WorldSavingSystem.MasochistModeReal ? 4 : 4;
+                        int max = ModeHandler.MasochistMode ? 4 : 4;
                         float spd = 10f;
                         for (int i = 0; i < max; i++)
                         {
@@ -1233,13 +1233,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     NPC.netUpdate = true;
                     AttackChoice++;
                     NPC.ai[1] = 0;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 45f : 30f;
+                    float speed = ModeHandler.MasochistMode ? 45f : 30f;
                     NPC.velocity = speed * NPC.SafeDirectionTo(player.Center + player.velocity);
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearDash>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -Vector2.Normalize(NPC.velocity), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
@@ -1391,7 +1391,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 targetPos.Y -= 210 * sign;
                 Movement(targetPos, 1.2f);
 
-                if ((++NPC.localAI[0] > 30 || WorldSavingSystem.MasochistModeReal) && NPC.Distance(targetPos) < 64)
+                if ((++NPC.localAI[0] > 30 || ModeHandler.MasochistMode) && NPC.Distance(targetPos) < 64)
                 {
                     NPC.velocity = Vector2.Zero;
                     NPC.netUpdate = true;
@@ -1466,9 +1466,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 //moon chain explosions
                 int explosions = 0;
-                if (WorldSavingSystem.EternityMode && AttackChoice != 9 || WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.EternityMode && AttackChoice != 9 || ModeHandler.MasochistMode)
                     explosions = 8;
-                else if (WorldSavingSystem.EternityMode)
+                else if (ModeHandler.EternityMode)
                     explosions = 5;
                 if (explosions > 0)
                 {
@@ -1504,7 +1504,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     P1NextAttackOrMasoOptions(AttackChoice);
                 }
-                else if (WorldSavingSystem.MasochistModeReal && NPC.localAI[2] < 3 * (endTimeVariance + 0.5))
+                else if (ModeHandler.MasochistMode && NPC.localAI[2] < 3 * (endTimeVariance + 0.5))
                 {
                     AttackChoice--;
                     NPC.ai[1] = 0;
@@ -1559,7 +1559,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 FargoSoulsUtil.ClearAllProjectiles(2, NPC.whoAmI);
 
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     DramaticTransition(false, NPC.ai[2] == 0);
 
@@ -1567,7 +1567,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual2>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual3>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
@@ -1586,7 +1586,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     //Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -22);
                 }
 
-                if (WorldSavingSystem.EternityMode && WorldSavingSystem.SkipMutantP1 <= 10)
+                if (ModeHandler.EternityMode && WorldSavingSystem.SkipMutantP1 <= 10)
                 {
                     WorldSavingSystem.SkipMutantP1++;
                     if (Main.netMode == NetmodeID.Server)
@@ -1605,7 +1605,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > 270)
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     NPC.life = NPC.lifeMax;
                     AttackChoice = Main.rand.Next(new int[] { /*11, */13, 16, 19, 20, 21, 24, 26, 29, 31, 35, 37, 39, 42, 11 }); //force a random choice
@@ -1663,8 +1663,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (NPC.localAI[1] == 0) //max number of attacks
             {
-                if (WorldSavingSystem.EternityMode)
-                    NPC.localAI[1] = Main.rand.Next(WorldSavingSystem.MasochistModeReal ? 3 : 5, 9);
+                if (ModeHandler.EternityMode)
+                    NPC.localAI[1] = Main.rand.Next(ModeHandler.MasochistMode ? 3 : 5, 9);
                 else
                     NPC.localAI[1] = 5;
             }
@@ -1710,7 +1710,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             int endTime = 60;
             if (NPC.ai[2] == NPC.localAI[1] - 1)
                 endTime = 80;
-            if (WorldSavingSystem.MasochistModeReal && (NPC.ai[2] == 0 || NPC.ai[2] >= NPC.localAI[1]))
+            if (ModeHandler.MasochistMode && (NPC.ai[2] == 0 || NPC.ai[2] >= NPC.localAI[1]))
                 endTime = 0;
             if (++NPC.ai[1] > endTime)
             {
@@ -1778,7 +1778,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 EdgyBossText(GFBQuote(11));
 
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     NPC.ai[2] = Main.rand.NextFloat(MathHelper.Pi);
             }
 
@@ -1792,9 +1792,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (FargoSoulsUtil.HostCheck)
                 {
                     int max = 4;
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                         max += 1;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         max += 1;
                     for (int i = 0; i < max; i++)
                     {
@@ -1806,7 +1806,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[3] > endTime)
             {
-                ChooseNextAttack(13, 19, 20, 21, 24, WorldSavingSystem.MasochistModeReal ? 31 : 26, 33, 41, 44);
+                ChooseNextAttack(13, 19, 20, 21, 24, ModeHandler.MasochistMode ? 31 : 26, 33, 41, 44);
             }
         }
 
@@ -1829,7 +1829,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Clone(-1, 1, pillarAttackDelay * 4);
                     Clone(1, -1, pillarAttackDelay * 2);
                     Clone(1, 1, pillarAttackDelay * 3);
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         //Clone(1, 1, pillarAttackDelay * 6);
                         if (Main.getGoodWorld)
@@ -1898,7 +1898,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Movement(targetPos, 1f);
 
             int endTime = 240 + pillarAttackDelay * 4;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 //endTime += pillarAttackDelay;
                 if (Main.getGoodWorld)
@@ -1920,7 +1920,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         ModContent.ProjectileType<MutantPillar>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f), 0, Main.myPlayer, 3, NPC.whoAmI);
                 }
             }
-            else if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == pillarAttackDelay * 5)
+            else if (ModeHandler.MasochistMode && NPC.ai[1] == pillarAttackDelay * 5)
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -1928,7 +1928,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         ModContent.ProjectileType<MutantPillar>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f), 0, Main.myPlayer, 1, NPC.whoAmI);
                 }
             }
-            /*else if (Main.getGoodWorld && WorldSavingSystem.MasochistModeReal && NPC.ai[1] == pillarAttackDelay * 9)
+            /*else if (Main.getGoodWorld && ModeHandler.MasochistMode && NPC.ai[1] == pillarAttackDelay * 9)
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -1947,7 +1947,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 float ai1 = 0;
 
-                if (WorldSavingSystem.MasochistModeReal) //begin attack much faster
+                if (ModeHandler.MasochistMode) //begin attack much faster
                 {
                     ai1 = 30;
                     NPC.ai[1] = 30;
@@ -1956,7 +1956,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (FargoSoulsUtil.HostCheck)
                 {
                     int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, -Vector2.UnitY, ModContent.ProjectileType<MutantEyeOfCthulhu>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, ai1);
-                    if (WorldSavingSystem.MasochistModeReal && p != Main.maxProjectiles)
+                    if (ModeHandler.MasochistMode && p != Main.maxProjectiles)
                         Main.projectile[p].timeLeft -= 30;
                 }
 
@@ -1992,7 +1992,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!AliveCheck(player))
                     return;
                 NPC.ai[3] = 1;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     NPC.localAI[0] = Main.rand.Next(2);
 
                 if (FargoSoulsUtil.HostCheck)
@@ -2035,10 +2035,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.localAI[1] == 0) //max number of attacks
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     NPC.localAI[1] = Main.rand.Next(3, 9);
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         if (NPC.localAI[0] == 0)
                             NPC.localAI[1] = Main.rand.Next(5, 9);
@@ -2052,21 +2052,21 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            if (++NPC.ai[1] > (WorldSavingSystem.EternityMode ? 5 : 20))
+            if (++NPC.ai[1] > (ModeHandler.EternityMode ? 5 : 20))
             {
                 NPC.netUpdate = true;
                 AttackChoice++;
                 NPC.ai[1] = 0;
                 if (++NPC.ai[2] > NPC.localAI[1])
                 {
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         ChooseNextAttack(11, 13, 19, 20, 28, 31, 33, 35, 39, 42, 44);
                     else
                         ChooseNextAttack(11, 26, 28, 29, 31, 35, 37, 39, 42, 44);
                 }
                 else
                 {
-                    NPC.velocity = NPC.SafeDirectionTo(player.Center) * (WorldSavingSystem.MasochistModeReal ? 60f : 45f);
+                    NPC.velocity = NPC.SafeDirectionTo(player.Center) * (ModeHandler.MasochistMode ? 60f : 45f);
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer);
@@ -2084,7 +2084,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (!AliveCheck(player))
                 return;
 
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 Vector2 targetPos = player.Center + NPC.DirectionFrom(player.Center) * 500;
                 if (Math.Abs(targetPos.X - player.Center.X) < 150) //avoid crossing up player
@@ -2109,8 +2109,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.localAI[1] == 0) //max number of attacks
             {
-                if (WorldSavingSystem.EternityMode)
-                    NPC.localAI[1] = Main.rand.Next(WorldSavingSystem.MasochistModeReal ? 3 : 5, 9);
+                if (ModeHandler.EternityMode)
+                    NPC.localAI[1] = Main.rand.Next(ModeHandler.MasochistMode ? 3 : 5, 9);
                 else
                     NPC.localAI[1] = 5;
 
@@ -2124,11 +2124,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.netUpdate = true;
                 NPC.ai[1] = 30;
                 int cap = 3;
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     cap += 2;
                 }
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     cap += 2;
                     NPC.ai[1] += 15; //faster
@@ -2148,7 +2148,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         Vector2 vel = NPC.DirectionFrom(player.Center).RotatedByRandom(MathHelper.ToRadians(120)) * 10f;
                         float ai1 = 0.8f + 0.4f * NPC.ai[2] / 5f;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             ai1 += 0.4f;
                         float appearance = NPC.localAI[2];
                         if (FargoSoulsUtil.AprilFools)
@@ -2186,13 +2186,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++NPC.ai[2] > NPC.localAI[1])
                 {
                     shouldAttack = false;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         ChooseNextAttack(11, 19, 20, 28, 29, 31, 33, 35, 37, 39, 42, 44, 45);
                     else
                         ChooseNextAttack(11, 19, 20, 26, 26, 26, 28, 29, 31, 33, 35, 37, 39, 42, 44);
                 }
 
-                if ((shouldAttack || WorldSavingSystem.MasochistModeReal) && FargoSoulsUtil.HostCheck)
+                if ((shouldAttack || ModeHandler.MasochistMode) && FargoSoulsUtil.HostCheck)
                 {
                     Vector2 vel = NPC.SafeDirectionTo(player.Center + player.velocity * 30f) * 30f;
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(vel), ModContent.ProjectileType<MutantDeathray2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.8f), 0f, Main.myPlayer);
@@ -2200,7 +2200,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantSpearThrown>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target);
                 }
             }
-            else if (NPC.ai[1] == 1 && (NPC.ai[2] < NPC.localAI[1] || WorldSavingSystem.MasochistModeReal) && FargoSoulsUtil.HostCheck)
+            else if (NPC.ai[1] == 1 && (NPC.ai[2] < NPC.localAI[1] || ModeHandler.MasochistMode) && FargoSoulsUtil.HostCheck)
             {
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.SafeDirectionTo(player.Center + player.velocity * 30f), ModContent.ProjectileType<MutantDeathrayAim>(), 0, 0f, Main.myPlayer, 60f, NPC.whoAmI);
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearAim>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 2);
@@ -2214,7 +2214,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!AliveCheck(player))
                     return;
 
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     NPC.ai[1] = 31; //skip the pause, skip the telegraph
             }
 
@@ -2241,7 +2241,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Movement(targetPos, 1.2f, false);
             }
 
-            if (++NPC.ai[1] > 150 || WorldSavingSystem.MasochistModeReal && NPC.Distance(targetPos) < 64)
+            if (++NPC.ai[1] > 150 || ModeHandler.MasochistMode && NPC.Distance(targetPos) < 64)
             {
                 NPC.netUpdate = true;
                 AttackChoice++;
@@ -2274,7 +2274,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             int endTime = 60 + 180 + 150;
 
-            if (NPC.ai[3] > (WorldSavingSystem.MasochistModeReal ? 45 : 60) && NPC.ai[3] < 60 + 180 && ++NPC.ai[1] > 10)
+            if (NPC.ai[3] > (ModeHandler.MasochistMode ? 45 : 60) && NPC.ai[3] < 60 + 180 && ++NPC.ai[1] > 10)
             {
                 NPC.ai[1] = 0;
                 if (FargoSoulsUtil.HostCheck)
@@ -2294,7 +2294,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     SpawnRay(NPC.Center, 8 * NPC.ai[2], rotation);
                     SpawnRay(NPC.Center, -8 * NPC.ai[2] + 180, -rotation);
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Vector2 spawnPos = NPC.Center + NPC.ai[2] * -1200 * Vector2.UnitY;
                         SpawnRay(spawnPos, 8 * NPC.ai[2] + 180, rotation);
@@ -2322,7 +2322,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 SpawnPrime(15, 0);
             }
 
-            //if (WorldSavingSystem.MasochistModeReal && NPC.ai[3] == endTime - 40)
+            //if (ModeHandler.MasochistMode && NPC.ai[3] == endTime - 40)
             //{
             //    Vector2 aimPoint = NPC.Center - Vector2.UnitY * NPC.ai[2] * 600;
             //    for (int i = -3; i <= 3; i++)
@@ -2335,13 +2335,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[3] > endTime)
             {
-                //if (WorldSavingSystem.MasochistModeReal) //maso prime jumpscare after rays
+                //if (ModeHandler.MasochistMode) //maso prime jumpscare after rays
                 //{
                 //    for (int i = 0; i < 60; i++)
                 //        SpawnPrime(45, 90);
                 //}
 
-                if (WorldSavingSystem.EternityMode) //use full moveset
+                if (ModeHandler.EternityMode) //use full moveset
                 {
                     ChooseNextAttack(11, 13, 16, 19, 21, 24, 28, 29, 33, 35, 37, 39, 41, 42, 45);
                 }
@@ -2365,10 +2365,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             const int wofTimeToTravel = 75;
 
             float waitTime = chainTimeToTravel + wofTimeToTravel + 360;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 waitTime += 300 * endTimeVariance;
 
-            float xWallStopOffset = WorldSavingSystem.MasochistModeReal ? 450 : 500;
+            float xWallStopOffset = ModeHandler.MasochistMode ? 450 : 500;
 
             NPC.ai[3] = xWallStopOffset; //for wof eyes to know
 
@@ -2442,7 +2442,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             float trueWaitTime = waitTime;
             //to reduce the overlap when in maso ftw. doesnt fully negate it, leaves a bit of overlap
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld)
             {
                 trueWaitTime *= 1.25f;
                 trueWaitTime -= 60 * 1.25f;
@@ -2491,7 +2491,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     NPC.ai[2] = Main.rand.NextBool() ? 1 : 0;
                 }
                 const int fishronDelay = 3;
-                int maxFishronSets = WorldSavingSystem.MasochistModeReal ? 3 : 2;
+                int maxFishronSets = ModeHandler.MasochistMode ? 3 : 2;
                 if (NPC.ai[1] % fishronDelay == 0 && NPC.ai[1] <= fishronDelay * maxFishronSets)
                 {
                     if (FargoSoulsUtil.HostCheck)
@@ -2520,7 +2520,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, player.Center);
                 }
                 const int handDelay = 4;
-                float hands = WorldSavingSystem.MasochistModeReal ? 8 : 8;
+                float hands = ModeHandler.MasochistMode ? 8 : 8;
                 if (NPC.ai[1] <= hands * handDelay && NPC.ai[1] % handDelay == 0)
                 {
                     if (FargoSoulsUtil.HostCheck)
@@ -2542,9 +2542,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
 
-            if (++NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 60 : 120))
+            if (++NPC.ai[1] > (ModeHandler.MasochistMode ? 60 : 120))
             {
-                ChooseNextAttack(13, 19, 20, 21, WorldSavingSystem.MasochistModeReal ? 44 : 26, 28, 33, 35, 39, 41, 42, 44, 11, 16);
+                ChooseNextAttack(13, 19, 20, 21, ModeHandler.MasochistMode ? 44 : 26, 28, 33, 35, 39, 41, 42, 44, 11, 16);
             }
         }
 
@@ -2572,11 +2572,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (FargoSoulsUtil.HostCheck)
                 {
                     float gravity = 0.2f;
-                    float time = WorldSavingSystem.MasochistModeReal ? 120f : 180f;
+                    float time = ModeHandler.MasochistMode ? 120f : 180f;
                     Vector2 distance = player.Center - NPC.Center;
                     distance.X /= time;
                     distance.Y = distance.Y / time - 0.5f * gravity * time;
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, distance, ModContent.ProjectileType<MutantNuke>(), WorldSavingSystem.MasochistModeReal ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f) : 0, 0f, Main.myPlayer, gravity);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, distance, ModContent.ProjectileType<MutantNuke>(), ModeHandler.MasochistMode ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f) : 0, 0f, Main.myPlayer, gravity);
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantFishronRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3f), 0f, Main.myPlayer, NPC.whoAmI);
                 }
                 AttackChoice++;
@@ -2605,11 +2605,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 ? player.Center + 300f * Vector2.UnitX * Math.Sign(NPC.Center.X - player.Center.X)
                 : NPC.Center + 30 * NPC.DirectionFrom(player.Center).RotatedBy(MathHelper.ToRadians(60) * Math.Sign(player.Center.X - NPC.Center.X));
             Movement(target, 0.1f);
-            int maxSpeed = WorldSavingSystem.MasochistModeReal ? 3 : 2;
+            int maxSpeed = ModeHandler.MasochistMode ? 3 : 2;
             if (NPC.velocity.Length() > maxSpeed)
                 NPC.velocity = Vector2.Normalize(NPC.velocity) * maxSpeed;
 
-            if (NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 120 : 180))
+            if (NPC.ai[1] > (ModeHandler.MasochistMode ? 120 : 180))
             {
                 if (Main.LocalPlayer.active)
                     CameraSystem.StartUniversalScreenshake(5, 5);
@@ -2635,7 +2635,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > 360 + 210 * endTimeVariance)
             {
-                ChooseNextAttack(11, 13, 16, 19, 24, WorldSavingSystem.MasochistModeReal ? 26 : 29, 28, 35, 37, 39, 41, 42);
+                ChooseNextAttack(11, 13, 16, 19, 24, ModeHandler.MasochistMode ? 26 : 29, 28, 35, 37, 39, 41, 42);
             }
         }
 
@@ -2650,7 +2650,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 targetPos.Y -= 300;
             Movement(targetPos, 2f);
 
-            if (++NPC.ai[2] > 30 || WorldSavingSystem.MasochistModeReal && NPC.Distance(targetPos) < 64)
+            if (++NPC.ai[2] > 30 || ModeHandler.MasochistMode && NPC.Distance(targetPos) < 64)
             {
                 AttackChoice++;
                 NPC.ai[1] = 0;
@@ -2706,7 +2706,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     }
                 }
 
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     NPC.ai[1] += 20; //less startup
                     NPC.ai[2] += 20; //stay synced
@@ -2721,7 +2721,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     void Slime(Vector2 pos, float off, Vector2 vel)
                     {
                         //dont flip in maso wave 3
-                        int flip = WorldSavingSystem.MasochistModeReal && NPC.ai[2] < 180 * 2 && Main.rand.NextBool() ? -1 : 1;
+                        int flip = ModeHandler.MasochistMode && NPC.ai[2] < 180 * 2 && Main.rand.NextBool() ? -1 : 1;
                         Vector2 spawnPos = pos + off * Vector2.UnitY * flip;
                         float ai0 = FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) == null ? 0f : NPC.Distance(Main.projectile[ritualProj].Center);
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, vel * flip * 2 /* x2 to compensate for removed extraUpdates */, ModContent.ProjectileType<MutantSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
@@ -2758,13 +2758,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             const int masoMovingRainAttackTime = 180 * 3 - 60;
-            if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == 120 && NPC.ai[2] < masoMovingRainAttackTime && Main.rand.NextBool(3))
+            if (ModeHandler.MasochistMode && NPC.ai[1] == 120 && NPC.ai[2] < masoMovingRainAttackTime && Main.rand.NextBool(3))
                 NPC.ai[2] = masoMovingRainAttackTime;
 
             NPC.velocity = Vector2.Zero;
 
             const int timeToMove = 240;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 if (NPC.ai[2] == masoMovingRainAttackTime)
                 {
@@ -2793,11 +2793,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             int endTime = 180 * 3;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 endTime += timeToMove + (int)(300 * endTimeVariance) - 30;
             if (++NPC.ai[2] > endTime)
             {
-                ChooseNextAttack(19, 20, WorldSavingSystem.MasochistModeReal ? 26 : 29, 28, 33, 37, 39, 41, 42, 45);
+                ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 26 : 29, 28, 33, 37, 39, 41, 42, 45);
             }
         }
 
@@ -2828,7 +2828,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 for (float i = -1540; i <= 1540; i += spacing / 2) //spawn telegraphs
                 {
                     j++;
-                    if (WorldSavingSystem.MasochistModeReal
+                    if (ModeHandler.MasochistMode
                         ? Math.Abs(i) > spacing * 1f && Math.Abs(i) < spacing * 2f
                         : Math.Abs(i) < spacing * 1.5f && j % 2 == 0)
                         continue;
@@ -2840,7 +2840,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             const int masoMovingRainAttackTime = 60;
-            int timeToMove = WorldSavingSystem.MasochistModeReal ? 420 : 360;
+            int timeToMove = ModeHandler.MasochistMode ? 420 : 360;
             int endTime = masoMovingRainAttackTime + timeToMove + (int)(100 * endTimeVariance);
 
             if (NPC.ai[1] > masoMovingRainAttackTime && NPC.ai[1] % 6 == 0) //rain down slime balls
@@ -2867,7 +2867,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Vector2 vel = yDir * 20;
                         Slime(pos, 0f, yDir * 20f);
                     }
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         for (float i = -spacing / 2; i <= spacing / 2; i += spacing)
                         {
@@ -2890,7 +2890,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[1] > masoMovingRainAttackTime && --NPC.ai[2] < 0)
             {
-                float safespotMoveSpeed = WorldSavingSystem.MasochistModeReal ? 6f : 4f;
+                float safespotMoveSpeed = ModeHandler.MasochistMode ? 6f : 4f;
 
                 if (--NPC.localAI[2] < 0) //reset and recalibrate for the other direction
                 {
@@ -2904,7 +2904,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     float distanceToTravel = MathHelper.Lerp(minRequiredDistance, distanceToBorder, Main.rand.NextFloat(0.6f));
 
                     NPC.localAI[2] = distanceToTravel / safespotMoveSpeed;
-                    NPC.ai[2] = WorldSavingSystem.MasochistModeReal ? 15 : 30; //adds a pause when turning around
+                    NPC.ai[2] = ModeHandler.MasochistMode ? 15 : 30; //adds a pause when turning around
                 }
 
                 //move the safespot
@@ -2932,7 +2932,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 // movement code shamelessly snatched from emode Queen Slime AI
                 float desiredX = player.Center.X;
                 float desiredY = player.Center.Y - 400;
-                float xAccel = WorldSavingSystem.MasochistModeReal ? 0.8f : 0.6f;
+                float xAccel = ModeHandler.MasochistMode ? 0.8f : 0.6f;
                 int xMax = 24;
                 NPC.velocity.X += Math.Sign(desiredX - NPC.Center.X) * xAccel;
                 NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -xMax, xMax);
@@ -2947,7 +2947,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Vector2 aimedVelocity = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * 11f;
                         Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, aimedVelocity, ModContent.ProjectileType<MutantQueenGel>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
-                        int numGel = WorldSavingSystem.MasochistModeReal ? 12 : 10;
+                        int numGel = ModeHandler.MasochistMode ? 12 : 10;
                         for (int i = 0; i < numGel; i++)
                         {
                             float rotation = MathHelper.TwoPi / numGel * i;
@@ -2977,7 +2977,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        for (int i = 0; i < (WorldSavingSystem.MasochistModeReal ? 100 : 80); i++)
+                        for (int i = 0; i < (ModeHandler.MasochistMode ? 100 : 80); i++)
                         {
                             Vector2 spawnPos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
                             Vector2 vel = -Vector2.UnitY.RotatedByRandom(MathHelper.Pi * 0.155f) * Main.rand.NextFloat(32f, 45f);
@@ -3004,7 +3004,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             targetPos.Y -= 400;
             Movement(targetPos, 0.9f);
 
-            if (++NPC.ai[1] > 60 || WorldSavingSystem.MasochistModeReal && NPC.Distance(targetPos) < 32) //dive here
+            if (++NPC.ai[1] > 60 || ModeHandler.MasochistMode && NPC.Distance(targetPos) < 32) //dive here
             {
                 NPC.velocity.X = 35f * (NPC.position.X < player.position.X ? 1 : -1);
                 NPC.velocity.Y = 10f;
@@ -3061,8 +3061,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.ai[1] = 0;
                 float rotationPerTick = MathHelper.ToRadians(90) / 240 * NPC.ai[2];
                 float rotation = rotationPerTick * (NPC.ai[3] - 45);
-                int max = WorldSavingSystem.MasochistModeReal ? 11 : 10;
-                float speed = WorldSavingSystem.MasochistModeReal ? 11f : 10f;
+                int max = ModeHandler.MasochistMode ? 11 : 10;
+                float speed = ModeHandler.MasochistMode ? 11f : 10f;
                 SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), -1f, rotation, alt: rotationPerTick);
                 SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, rotation, alt: rotationPerTick);
             }
@@ -3071,7 +3071,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[3] > endTime)
             {
-                ChooseNextAttack(13, 19, 20, WorldSavingSystem.MasochistModeReal ? 13 : 26, WorldSavingSystem.MasochistModeReal ? 44 : 33, 41, 44, 16);
+                ChooseNextAttack(13, 19, 20, ModeHandler.MasochistMode ? 13 : 26, ModeHandler.MasochistMode ? 44 : 33, 41, 44, 16);
             }
         }
 
@@ -3098,12 +3098,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.localAI[0] = MathHelper.WrapAngle((NPC.Center - player.Center).ToRotation()); //remember initial angle offset
 
                 //random max number of attacks
-                if (WorldSavingSystem.EternityMode)
-                    NPC.localAI[1] = Main.rand.Next(WorldSavingSystem.MasochistModeReal ? 3 : 5, 9);
+                if (ModeHandler.EternityMode)
+                    NPC.localAI[1] = Main.rand.Next(ModeHandler.MasochistMode ? 3 : 5, 9);
                 else
                     NPC.localAI[1] = 5;
 
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     NPC.localAI[1] += Main.rand.Next(6);
                     if (Main.getGoodWorld)
@@ -3129,24 +3129,24 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++NPC.ai[2] > NPC.localAI[1])
                 {
                     if (Main.getGoodWorld) // Can't combo into slime rain in ftw
-                        ChooseNextAttack(19, 20, WorldSavingSystem.MasochistModeReal ? 44 : 26, 28, 31, 33, 42, 44, 45, 11);
+                        ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 44 : 26, 28, 31, 33, 42, 44, 45, 11);
                     else
-                        ChooseNextAttack(19, 20, WorldSavingSystem.MasochistModeReal ? 44 : 26, 28, 31, 33, 35, 42, 44, 45, 11);
+                        ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 44 : 26, 28, 31, 33, 35, 42, 44, 45, 11);
                     shouldAttack = false;
                 }
 
-                if (shouldAttack || WorldSavingSystem.MasochistModeReal)
+                if (shouldAttack || ModeHandler.MasochistMode)
                 {
                     SpawnSpearTossDirectP2Attack();
                 }
             }
-            else if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == 165)
+            else if (ModeHandler.MasochistMode && NPC.ai[1] == 165)
             {
                 SpawnSpearTossDirectP2Attack();
             }
             else if (NPC.ai[1] == 151)
             {
-                if (NPC.ai[2] > 0 && (NPC.ai[2] < NPC.localAI[1] || WorldSavingSystem.MasochistModeReal) && FargoSoulsUtil.HostCheck)
+                if (NPC.ai[2] > 0 && (NPC.ai[2] < NPC.localAI[1] || ModeHandler.MasochistMode) && FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearAim>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 1);
             }
             else if (NPC.ai[1] == 1)
@@ -3236,7 +3236,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (!AliveCheck(player))
                 return;
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
             {
                 AttackChoice++; //dont do this attack in expert
                 return;
@@ -3245,7 +3245,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             //Vector2 targetPos = player.Center + 360 * NPC.DirectionFrom(player.Center).RotatedBy(MathHelper.ToRadians(10)); Movement(targetPos, 0.25f);
             NPC.velocity = Vector2.Zero;
 
-            int attackThreshold = WorldSavingSystem.MasochistModeReal ? 48 : 60;
+            int attackThreshold = ModeHandler.MasochistMode ? 48 : 60;
             int timesToAttack = 4 + (int)Math.Round(3 * endTimeVariance);
             int startup = 90;
 
@@ -3277,7 +3277,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 const int maxHorizSpread = 1600 * 2;
                 const int arenaRadius = 1200;
-                int max = WorldSavingSystem.MasochistModeReal ? 16 : 12;
+                int max = ModeHandler.MasochistMode ? 16 : 12;
                 float gap = maxHorizSpread / max;
 
                 float attackAngle = NPC.ai[3];// + Main.rand.NextFloat(MathHelper.ToDegrees(10)) * (Main.rand.NextBool() ? -1 : 1);
@@ -3309,7 +3309,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     float Ai1 = swordCounter++ / (max * 2f + 1);
 
                     Vector2 randomOffset = Main.rand.NextVector2Unit();
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         if (randomOffset.Length() < 0.5f)
                             randomOffset = 0.5f * randomOffset.SafeNormalize(Vector2.UnitX);
@@ -3319,7 +3319,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Sword(spawnPos, attackAngle + MathHelper.PiOver4, Ai1, randomOffset);
                     Sword(spawnPos, attackAngle - MathHelper.PiOver4, Ai1, randomOffset);
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Sword(spawnPos + mirrorLength * (attackAngle + MathHelper.PiOver4).ToRotationVector2(), attackAngle + MathHelper.PiOver4 + MathHelper.Pi, Ai1, randomOffset);
                         Sword(spawnPos + mirrorLength * (attackAngle - MathHelper.PiOver4).ToRotationVector2(), attackAngle - MathHelper.PiOver4 + MathHelper.Pi, Ai1, randomOffset);
@@ -3346,7 +3346,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (Main.rand.NextBool())
                         offset *= -1;
 
-                    //if (WorldSavingSystem.MasochistModeReal) //block one side so only one real exit exists
+                    //if (ModeHandler.MasochistMode) //block one side so only one real exit exists
                     //    target += Main.rand.NextFloat(600) * safeAngle.ToRotationVector2();
 
                     Vector2 spawnPos = target + offset;
@@ -3365,7 +3365,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.localAI[1] = player.Center.Y;
             }
 
-            if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == swordSwarmTime + 30)
+            if (ModeHandler.MasochistMode && NPC.ai[1] == swordSwarmTime + 30)
             {
                 for (int i = -1; i <= 1; i += 2)
                 {
@@ -3373,9 +3373,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            if (++NPC.ai[1] > swordSwarmTime + (WorldSavingSystem.MasochistModeReal ? 60 : 30))
+            if (++NPC.ai[1] > swordSwarmTime + (ModeHandler.MasochistMode ? 60 : 30))
             {
-                ChooseNextAttack(11, 13, 16, 21, WorldSavingSystem.MasochistModeReal ? 26 : 24, 28, 29, 35, 37, 39, 41, 45);
+                ChooseNextAttack(11, 13, 16, 21, ModeHandler.MasochistMode ? 26 : 24, 28, 29, 35, 37, 39, 41, 45);
             }
         }
 
@@ -3392,7 +3392,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
 
             int attackDelay = 16;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 attackDelay = 14;
 
             if (NPC.ai[1] < attackDelay - 10)
@@ -3409,9 +3409,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             int attacksToDo = 12 + 1;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 attacksToDo += 4;
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld)
                 attacksToDo += 8;
             int attackEndTime = attackDelay * attacksToDo + 50 + attackDelay * (int)Math.Round(4 * endTimeVariance);
             int endTime = attackEndTime + 60;
@@ -3458,13 +3458,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 float xSpeedWhenAttacking = 16f;
 
                 float i = NPC.ai[3];
-                int sides = /*WorldSavingSystem.MasochistModeReal ? 2 :*/ 1;
+                int sides = /*ModeHandler.MasochistMode ? 2 :*/ 1;
                 for (int side = 0; side < sides; side++)
                 {
-                    //if (WorldSavingSystem.MasochistModeReal) i *= -1;
+                    //if (ModeHandler.MasochistMode) i *= -1;
                     for (int j = -1; j <= 1; j += 2) //flappy bird tubes
                     {
-                        float gapRadiusHeight = WorldSavingSystem.MasochistModeReal ? 130 : 142;
+                        float gapRadiusHeight = ModeHandler.MasochistMode ? 130 : 142;
                         Vector2 sansTargetPos = centerPoint;
                         const int timeToReachMiddle = 60;
                         sansTargetPos.X += xSpeedWhenAttacking * timeToReachMiddle * i;
@@ -3507,7 +3507,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             float maxFailSafeWaitTime = 90;
             float timeToWait = MathHelper.Lerp(minWaitTime, maxFailSafeWaitTime, (float)NPC.life / NPC.lifeMax);
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 minWaitTime = timeToWait = 15;
                 maxFailSafeWaitTime = 60;
@@ -3515,7 +3515,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > maxFailSafeWaitTime || (NPC.Distance(targetPos) < 200 && NPC.ai[1] > timeToWait))
             {
-                NPC.velocity *= WorldSavingSystem.MasochistModeReal ? 0.25f : 0.75f;
+                NPC.velocity *= ModeHandler.MasochistMode ? 0.25f : 0.75f;
 
                 AttackChoice = NPC.ai[2];
                 NPC.ai[1] = 0;
@@ -3616,7 +3616,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    float speed = WorldSavingSystem.MasochistModeReal && NPC.localAI[0] <= 40 ? 4f : 2f;
+                    float speed = ModeHandler.MasochistMode && NPC.localAI[0] <= 40 ? 4f : 2f;
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed * Vector2.UnitX.RotatedBy(NPC.ai[2]), ModContent.ProjectileType<MutantMark1>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                 }
                 NPC.ai[1] = 1;
@@ -3630,9 +3630,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (NPC.localAI[0]++ == 40 || NPC.localAI[0] == 80 || NPC.localAI[0] == 120)
                 {
                     NPC.netUpdate = true;
-                    NPC.ai[2] -= NPC.ai[3] / (WorldSavingSystem.MasochistModeReal ? 3 : 2);
+                    NPC.ai[2] -= NPC.ai[3] / (ModeHandler.MasochistMode ? 3 : 2);
                 }
-                else if (NPC.localAI[0] >= (WorldSavingSystem.MasochistModeReal ? 160 : 120))
+                else if (NPC.localAI[0] >= (ModeHandler.MasochistMode ? 160 : 120))
                 {
                     NPC.netUpdate = true;
                     AttackChoice--;
@@ -3650,7 +3650,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         void MyBallsP3()
         {
             int endTime = 360 + 120;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 endTime += 360;
 
             int attackEndTime = endTime - 120;
@@ -3683,8 +3683,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.ai[1] = 0;
                 float rotationPerTick = MathHelper.ToRadians(90) / 240 * NPC.ai[2];
                 float rotation = rotationPerTick * (NPC.ai[3] - 45);
-                int max = WorldSavingSystem.MasochistModeReal ? 11 : 10;
-                float speed = WorldSavingSystem.MasochistModeReal ? 11f : 10f;
+                int max = ModeHandler.MasochistMode ? 11 : 10;
+                float speed = ModeHandler.MasochistMode ? 11f : 10f;
                 SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), -1f, rotation, alt: rotationPerTick);
                 SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, rotation, alt: rotationPerTick);
             }
@@ -3714,7 +3714,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         void BoundaryBulletHellP3()
         {
             int endTime = 360;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 endTime += 360;
 
             if (NPC.localAI[0] == 0)
@@ -3730,12 +3730,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
                 NPC.ai[1] = 0;
-                NPC.ai[2] += (float)Math.PI / 5 / 420 * NPC.ai[3] * NPC.localAI[0] * (WorldSavingSystem.MasochistModeReal ? 2f : 1);
+                NPC.ai[2] += (float)Math.PI / 5 / 420 * NPC.ai[3] * NPC.localAI[0] * (ModeHandler.MasochistMode ? 2f : 1);
                 if (NPC.ai[2] > (float)Math.PI)
                     NPC.ai[2] -= (float)Math.PI * 2;
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int max = WorldSavingSystem.MasochistModeReal ? 10 : 8;
+                    int max = ModeHandler.MasochistMode ? 10 : 8;
                     for (int i = 0; i < max; i++)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(0f, -6f).RotatedBy(NPC.ai[2] + MathHelper.TwoPi / max * i),
@@ -3802,7 +3802,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            bool harderRings = WorldSavingSystem.MasochistModeReal && NPC.ai[2] >= 420 - 90;
+            bool harderRings = ModeHandler.MasochistMode && NPC.ai[2] >= 420 - 90;
             int ringTime = harderRings ? 100 : 120;
             if (++NPC.ai[1] > ringTime)
             {
@@ -3821,7 +3821,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (NPC.ai[2] == 0)
             {
-                if (!WorldSavingSystem.MasochistModeReal)
+                if (!ModeHandler.MasochistMode)
                     NPC.localAI[1] = 1;
             }
             else if (NPC.ai[2] == 420 - 90) //dramatic telegraph
@@ -3884,7 +3884,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             int endTime = 1020;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 endTime += 180;
             if (++NPC.ai[2] > endTime && NPC.life <= 1)
             {
@@ -3899,7 +3899,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.netUpdate = true;
 
                 //bias it in one direction
-                NPC.ai[3] += MathHelper.ToRadians(20) * (WorldSavingSystem.MasochistModeReal ? 1 : -1);
+                NPC.ai[3] += MathHelper.ToRadians(20) * (ModeHandler.MasochistMode ? 1 : -1);
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -3928,7 +3928,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            SpinLaser(WorldSavingSystem.MasochistModeReal && NPC.ai[2] >= 420);
+            SpinLaser(ModeHandler.MasochistMode && NPC.ai[2] >= 420);
 
             if (AliveCheck(player))
                 NPC.localAI[2] = 0;
@@ -3945,7 +3945,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPC.ai[3] -= (float)Math.PI / 6f / 60f;
             NPC.velocity = Vector2.Zero;
             //in maso, if player got timestopped at very end of final spark, fucking kill them
-            bool killPlayer = WorldSavingSystem.MasochistModeReal && Main.player[NPC.target].HasBuff(ModContent.BuffType<TimeFrozenBuff>());
+            bool killPlayer = ModeHandler.MasochistMode && Main.player[NPC.target].HasBuff(ModContent.BuffType<TimeFrozenBuff>());
             if (killPlayer)
             {
                 if (++NPC.ai[2] > 15)
@@ -4035,7 +4035,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 
@@ -4059,7 +4059,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPC.active = true;
             if (FargoSoulsUtil.HostCheck && AttackChoice > -1)
             {
-                AttackChoice = WorldSavingSystem.EternityMode ? AttackChoice >= 10 ? -1 : 10 : -6;
+                AttackChoice = ModeHandler.EternityMode ? AttackChoice >= 10 ? -1 : 10 : -6;
                 NPC.ai[1] = 0;
                 NPC.ai[2] = 0;
                 NPC.ai[3] = 0;
@@ -4078,12 +4078,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             base.OnKill();
 
-            if (WorldSavingSystem.MasochistModeReal || (!playerInvulTriggered && WorldSavingSystem.EternityMode))
+            if (ModeHandler.MasochistMode || (!playerInvulTriggered && ModeHandler.EternityMode))
             {
                 Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, ModContent.ItemType<BrokenSpearhead>());
             }
 
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 if (Main.LocalPlayer.active)
                 {
@@ -4091,7 +4091,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.MasochistModeUnlocked"), new Color(51, 255, 191, 0));
                     Main.LocalPlayer.FargoSouls().Toggler.CanPlayMaso = true;
                 }
-                WorldSavingSystem.CanPlayMaso = true;
             }
 
             WorldSavingSystem.SkipMutantP1 = 0;
@@ -4218,7 +4217,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     || (NPC.ai[0] == 12 && NPC.ai[1] > 370 && NPC.ai[1] < 460)
                     || (NPC.ai[0] == -5 && NPC.ai[2] > 420 - 90 && NPC.ai[2] < 420);
 
-            bool forcedMasoEye = WorldSavingSystem.MasochistModeReal;
+            bool forcedMasoEye = ModeHandler.MasochistMode;
 
             if (eyeGlare || forcedMasoEye)
             {

@@ -534,6 +534,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 ArmAnimationTimeOverride = windup + endlag;
                 StartArmAnimation(ArmAnimationID.Scream);
+                HeadFrameType = (int)HeadAnimationID.Scream;
 
                 //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
                 //p.Spawn();
@@ -577,6 +578,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 ArmAnimationTimeOverride = Duration;
                 StartArmAnimation(ArmAnimationID.Scream);
+                HeadFrameType = (int)HeadAnimationID.Scream;
 
                 //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
                 //p.Spawn();
@@ -1177,6 +1179,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             return false;
         }
 
+        public int roarLoops;
         public override void FindFrame(int frameHeight)
         {
             if (NPC.IsABestiaryIconDummy)
@@ -1216,15 +1219,21 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     break;
                 case 2: //scream
                     {
-                        if (HeadFrame < 10)
-                            HeadFrame = 10;
+                        if (HeadFrame < 11)
+                            HeadFrame = 11;
                         if (++HeadFrameCounter >= 5)
                         {
                             HeadFrameCounter = 0;
-                            if (HeadFrame++ >= 17)
+                            if (HeadFrame++ >= 16)
                             {
-                                HeadFrame = 0;
-                                HeadFrameType = 0;
+                                roarLoops++;
+                                HeadFrame = 13;
+                                if (roarLoops >= 3)
+                                {
+                                    roarLoops = 0;
+                                    HeadFrame = 0;
+                                    HeadFrameType = 0;
+                                }
                             }
                         }
                     }

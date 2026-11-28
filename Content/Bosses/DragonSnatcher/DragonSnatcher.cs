@@ -968,17 +968,18 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
         {
             rotation = NPC.rotation + MathHelper.ToRadians(90);
         }
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        public override bool PreDraw(SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> snatcher = TextureAssets.Npc[Type];
             Asset<Texture2D> vine = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_Vine.Asset;
-            Asset<Texture2D> leaf = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_Leaf.Asset;
+            Asset<Texture2D> leafFront = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_LeafFront.Asset;
+            Asset<Texture2D> leafBack = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_LeafBack.Asset;
             Color color = NPC.GetNPCColorTintedByBuffs(drawColor);
             if (NPC.IsABestiaryIconDummy)
             {
                 bool preview = NPC.IsBestiaryDummy(true, out bool hover);
 
-                NPC.position += Main.screenPosition + new Vector2(7,-4);
+                NPC.position += new Vector2(7,-4);
                 if (hover || !preview)
                     NPC.ai[2]++;
                 else
@@ -986,9 +987,9 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                 MouthOpenness = MathHelper.Lerp(-5, 5, MathF.Sin(NPC.ai[2]/40));
                 NPC.rotation = MathHelper.ToRadians(-25);
 
-                Main.EntitySpriteDraw(vine.Value, NPC.Center - Main.screenPosition + new Vector2(vine.Height()-4,0).RotatedBy(NPC.rotation), null, drawColor, NPC.rotation + MathHelper.ToRadians(90), vine.Size() / 2, 1, SpriteEffects.None);
-                Main.EntitySpriteDraw(vine.Value, NPC.Center - Main.screenPosition + new Vector2(vine.Height()*2-4, 0).RotatedBy(NPC.rotation), null, drawColor, NPC.rotation + MathHelper.ToRadians(90), vine.Size() / 2, 1, SpriteEffects.None);
-                Main.EntitySpriteDraw(vine.Value, NPC.Center - Main.screenPosition + new Vector2(vine.Height() * 3 - 4, 0).RotatedBy(NPC.rotation), null, drawColor, NPC.rotation + MathHelper.ToRadians(90), vine.Size() / 2, 1, SpriteEffects.None);
+                sb.Draw(vine.Value, NPC.Center - screenPos + new Vector2(vine.Height()-4,0).RotatedBy(NPC.rotation), null, drawColor, NPC.rotation + MathHelper.ToRadians(90), vine.Size() / 2, 1, SpriteEffects.None, 0);
+                sb.Draw(vine.Value, NPC.Center - screenPos + new Vector2(vine.Height()*2-4, 0).RotatedBy(NPC.rotation), null, drawColor, NPC.rotation + MathHelper.ToRadians(90), vine.Size() / 2, 1, SpriteEffects.None, 0);
+                sb.Draw(vine.Value, NPC.Center - screenPos + new Vector2(vine.Height() * 3 - 4, 0).RotatedBy(NPC.rotation), null, drawColor, NPC.rotation + MathHelper.ToRadians(90), vine.Size() / 2, 1, SpriteEffects.None, 0);
             }
             
 
@@ -1021,7 +1022,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                             sizeFactor = segment.Position.Distance(VerletChain[i - 1].Position) / (vine.Height() / chainSegmenting - 2);
                         }
 
-                        Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, vineSource, segmentColor * NPC.Opacity, rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(NPC.scale, sizeFactor), SpriteEffects.None);
+                        sb.Draw(vine.Value, segment.Position - screenPos, vineSource, segmentColor * NPC.Opacity, rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(NPC.scale, sizeFactor), SpriteEffects.None, 0);
                     }
                 //jaw
                 //MouthOpenness =100;
@@ -1038,46 +1039,49 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                         oldPos += NPC.Size / 2;
                         float oldRot = NPC.oldRot[i];
 
-                        Main.EntitySpriteDraw(snatcher.Value, oldPos - Main.screenPosition + new Vector2(-10, 0).RotatedBy(oldRot), redPixel, trailColor, oldRot - MathHelper.ToRadians(210), new Vector2(2, 2), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None);
-                        Main.EntitySpriteDraw(snatcher.Value, oldPos - Main.screenPosition + new Vector2(-10, 0).RotatedBy(oldRot), redPixel, trailColor, oldRot - MathHelper.ToRadians(150), new Vector2(2, 0), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None);
-                        Main.EntitySpriteDraw(snatcher.Value, oldPos - Main.screenPosition + new Vector2(20, 0).RotatedBy(oldRot), redPixel, trailColor, oldRot, new Vector2(2, 1), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None);
+                        Vector2 trailPosition = oldPos - screenPos;
+                        sb.Draw(snatcher.Value, trailPosition + new Vector2(-10, 0).RotatedBy(oldRot), redPixel, trailColor, oldRot - MathHelper.ToRadians(210), new Vector2(2, 2), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None, 0);
+                        sb.Draw(snatcher.Value, trailPosition + new Vector2(-10, 0).RotatedBy(oldRot), redPixel, trailColor, oldRot - MathHelper.ToRadians(150), new Vector2(2, 0), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None, 0);
+                        sb.Draw(snatcher.Value, trailPosition + new Vector2(20, 0).RotatedBy(oldRot), redPixel, trailColor, oldRot, new Vector2(2, 1), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None, 0);
 
-                        Main.EntitySpriteDraw(snatcher.Value, oldPos - Main.screenPosition + new Vector2(20, 0).RotatedBy(oldRot), jawSource1, NPC.GetAlpha(trailColor),
-                            NPC.rotation + MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness / 100f), jawSource1.Size(), NPC.scale, SpriteEffects.None);
-                        Main.EntitySpriteDraw(snatcher.Value, oldPos - Main.screenPosition + new Vector2(20, 0).RotatedBy(oldRot), jawSource2, NPC.GetAlpha(trailColor),
-                            NPC.rotation - MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness / 100f), new Vector2(jawSource2.Width, 0), NPC.scale, SpriteEffects.None);
-                        Main.EntitySpriteDraw(snatcher.Value, oldPos - Main.screenPosition + new Vector2(3, 0).RotatedBy(oldRot), eyeSource, NPC.GetAlpha(trailColor), oldRot, eyeSource.Size() / 2, NPC.scale, SpriteEffects.None);
+                        sb.Draw(snatcher.Value, trailPosition + new Vector2(20, 0).RotatedBy(oldRot), jawSource1, NPC.GetAlpha(trailColor),
+                            NPC.rotation + MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness / 100f), jawSource1.Size(), NPC.scale, SpriteEffects.None, 0);
+                        sb.Draw(snatcher.Value, trailPosition + new Vector2(20, 0).RotatedBy(oldRot), jawSource2, NPC.GetAlpha(trailColor),
+                            NPC.rotation - MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness / 100f), new Vector2(jawSource2.Width, 0), NPC.scale, SpriteEffects.None, 0);
+                        sb.Draw(snatcher.Value, trailPosition + new Vector2(3, 0).RotatedBy(oldRot), eyeSource, NPC.GetAlpha(trailColor), oldRot, eyeSource.Size() / 2, NPC.scale, SpriteEffects.None, 0);
                     }
                     Main.spriteBatch.ResetToDefault();
                 }
-                Main.EntitySpriteDraw(snatcher.Value, NPC.Center - Main.screenPosition + new Vector2(-10,0).RotatedBy(NPC.rotation), redPixel, color, NPC.rotation - MathHelper.ToRadians(210), new Vector2(2, 2), new Vector2(8,MouthOpenness > 50 ? 14 : 8), SpriteEffects.None);
-                Main.EntitySpriteDraw(snatcher.Value, NPC.Center - Main.screenPosition + new Vector2(-10, 0).RotatedBy(NPC.rotation), redPixel, color, NPC.rotation - MathHelper.ToRadians(150), new Vector2(2, 0), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None);
-                Main.EntitySpriteDraw(snatcher.Value, NPC.Center - Main.screenPosition + new Vector2(20, 0).RotatedBy(NPC.rotation), redPixel, color, NPC.rotation, new Vector2(2, 1), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None);
+                Vector2 position = NPC.Center - screenPos;
+                sb.Draw(snatcher.Value, position + new Vector2(-10,0).RotatedBy(NPC.rotation), redPixel, color, NPC.rotation - MathHelper.ToRadians(210), new Vector2(2, 2), new Vector2(8,MouthOpenness > 50 ? 14 : 8), SpriteEffects.None, 0);
+                sb.Draw(snatcher.Value, position + new Vector2(-10, 0).RotatedBy(NPC.rotation), redPixel, color, NPC.rotation - MathHelper.ToRadians(150), new Vector2(2, 0), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None, 0);
+                sb.Draw(snatcher.Value, position + new Vector2(20, 0).RotatedBy(NPC.rotation), redPixel, color, NPC.rotation, new Vector2(2, 1), new Vector2(8, MouthOpenness > 50 ? 14 : 8), SpriteEffects.None, 0);
 
-                Main.EntitySpriteDraw(snatcher.Value, NPC.Center - Main.screenPosition + new Vector2(20, 0).RotatedBy(NPC.rotation), jawSource1, NPC.GetAlpha(color),
-                    NPC.rotation + MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness / 100f), jawSource1.Size(), NPC.scale, SpriteEffects.None);
-                Main.EntitySpriteDraw(snatcher.Value, NPC.Center - Main.screenPosition + new Vector2(20, 0).RotatedBy(NPC.rotation), jawSource2, NPC.GetAlpha(color),
-                    NPC.rotation - MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness/100f), new Vector2(jawSource2.Width, 0), NPC.scale, SpriteEffects.None);
-                Main.EntitySpriteDraw(snatcher.Value, NPC.Center - Main.screenPosition + new Vector2(3, 0).RotatedBy(NPC.rotation), eyeSource, NPC.GetAlpha(color), NPC.rotation, eyeSource.Size() / 2, NPC.scale, SpriteEffects.None);
+                sb.Draw(snatcher.Value, position + new Vector2(20, 0).RotatedBy(NPC.rotation), jawSource1, NPC.GetAlpha(color),
+                    NPC.rotation + MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness / 100f), jawSource1.Size(), NPC.scale, SpriteEffects.None, 0);
+                sb.Draw(snatcher.Value, position + new Vector2(20, 0).RotatedBy(NPC.rotation), jawSource2, NPC.GetAlpha(color),
+                    NPC.rotation - MathHelper.Lerp(0, MathHelper.ToRadians(50), MouthOpenness/100f), new Vector2(jawSource2.Width, 0), NPC.scale, SpriteEffects.None, 0);
+                sb.Draw(snatcher.Value, position + new Vector2(3, 0).RotatedBy(NPC.rotation), eyeSource, NPC.GetAlpha(color), NPC.rotation, eyeSource.Size() / 2, NPC.scale, SpriteEffects.None, 0);
             }
             float leafx = LeafCloseness / 100f;
-            //right side leaves
-
             Color leafColor = NPC.GetNPCColorTintedByBuffs(Lighting.GetColor(OriginPoint.ToTileCoordinates()));
-            Main.EntitySpriteDraw(leaf.Value, OriginPoint - Main.screenPosition + leafOffset, null, NPC.GetAlpha(leafColor),
-                Utils.AngleLerp(MathHelper.ToRadians(30), MathHelper.ToRadians(-50), leafx), new Vector2(2, leaf.Height() - 2), NPC.scale, SpriteEffects.None);
-            Main.EntitySpriteDraw(leaf.Value, OriginPoint - Main.screenPosition +  leafOffset, null, NPC.GetAlpha(leafColor),
-                Utils.AngleLerp(0, MathHelper.ToRadians(-40), leafx), new Vector2(2, leaf.Height() - 2), NPC.scale, SpriteEffects.None);
 
-            //left side leaves
-            Main.EntitySpriteDraw(leaf.Value, OriginPoint - Main.screenPosition + leafOffset, null, NPC.GetAlpha(leafColor),
-                Utils.AngleLerp(MathHelper.ToRadians(-30), MathHelper.ToRadians(50), leafx), new Vector2(leaf.Width() - 2, leaf.Height() - 2), NPC.scale, SpriteEffects.FlipHorizontally);
-            Main.EntitySpriteDraw(leaf.Value, OriginPoint - Main.screenPosition + leafOffset, null, NPC.GetAlpha(leafColor),
-                Utils.AngleLerp(0, MathHelper.ToRadians(40), leafx), new Vector2(leaf.Width() - 2, leaf.Height() - 2), NPC.scale, SpriteEffects.FlipHorizontally);
+            int frame = (int)MathHelper.Lerp(0, 4, leafx + 0.2f);
+            frame = (int)MathHelper.Clamp(frame, 0, 4); // just in case
+            Rectangle frontLeafRect = new(0, 38 * frame, 66, 38);
+            Vector2 frontLeaforigin = frontLeafRect.Size() / 2f;
+            Rectangle backLeafRect = new(0, 44 * frame, 86, 44);
+            Vector2 backLeaforigin = backLeafRect.Size() / 2f;
+
+            Vector2 leafPosition = OriginPoint - Main.screenPosition;
+
+            sb.Draw(leafBack.Value, leafPosition - new Vector2(0, 16), backLeafRect, NPC.GetAlpha(leafColor),
+                0, backLeaforigin, NPC.scale, SpriteEffects.FlipHorizontally, 0);
+
+            sb.Draw(leafFront.Value, leafPosition - new Vector2(0, 10), frontLeafRect, NPC.GetAlpha(leafColor),
+                0, frontLeaforigin, NPC.scale, SpriteEffects.FlipHorizontally, 0);
 
 
-
-            
             return false;
         }
     }

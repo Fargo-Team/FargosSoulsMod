@@ -1,6 +1,6 @@
- 
+
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -69,9 +69,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 {
                     Vector2 vectorToIdlePosition = Main.player[(int)PlayerIndex].Center - Projectile.Center;
                     float num = vectorToIdlePosition.Length();
-                    float speed = WorldSavingSystem.MasochistModeReal ? 24f : 22f;
+                    float speed = ModeHandler.MasochistMode ? 24f : 22f;
                     float inertia = 15f;
-                    float deadzone = WorldSavingSystem.MasochistModeReal ? 150f : 180f;
+                    float deadzone = ModeHandler.MasochistMode ? 150f : 180f;
                     if (num > deadzone && home)
                     {
                         vectorToIdlePosition.Normalize();
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
         public override bool PreDraw(ref Color lightColor)

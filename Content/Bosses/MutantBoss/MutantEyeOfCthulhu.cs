@@ -1,7 +1,7 @@
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (p != Main.maxProjectiles)
                 {
                     Main.projectile[p].timeLeft = Projectile.timeLeft + 180 + 30 + 150; //+ 60 + 240;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         Main.projectile[p].timeLeft -= 30;
                 }
             }
@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (p != Main.maxProjectiles)
                         Main.projectile[p].timeLeft = Projectile.timeLeft + 180 + 30;
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MutantScythe2>(), Projectile.damage, 0, Main.myPlayer, accel, angle);
                         if (p != Main.maxProjectiles)
@@ -225,7 +225,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 

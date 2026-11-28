@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
@@ -121,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void OnKill(int timeLeft)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             for (int i = 0; i < 25; i++)
             {
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, recolor ? DustID.RedTorch : DustID.DungeonSpirit);

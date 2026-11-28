@@ -1,7 +1,7 @@
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.PumpkinM
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
             {
                 target.AddBuff(BuffID.Bleeding, 240);
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
             }
             else

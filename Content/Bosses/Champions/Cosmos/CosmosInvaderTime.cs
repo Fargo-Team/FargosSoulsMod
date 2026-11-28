@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             base.SetDefaults();
             Projectile.scale = 0f;
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 Projectile.FargoSouls().GrazeCheck = Projectile => false;
         }
 
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void AI()
         {
             const int startup = 60;
-            float multiplier = WorldSavingSystem.MasochistModeReal ? 1.15f : 1f;
+            float multiplier = ModeHandler.MasochistMode ? 1.15f : 1f;
             if (Projectile.localAI[0]++ == 0)
                 Projectile.timeLeft = (int)(Projectile.timeLeft / multiplier);
 

@@ -4,6 +4,7 @@ using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -442,7 +443,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 npc.velocity = spd * npc.direction * Vector2.UnitX;
 
-                bool condition = Timer == 3 || Timer == 58 || (WorldSavingSystem.MasochistModeReal && Timer == 30);
+                bool condition = Timer == 3 || Timer == 58 || (ModeHandler.MasochistMode && Timer == 30);
 
                 if (condition)
                 {
@@ -608,7 +609,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (SubState == 4) // stun
             {
-                int recoverTime = WorldSavingSystem.MasochistModeReal ? 120 : 240;
+                int recoverTime = ModeHandler.MasochistMode ? 120 : 240;
                 if (InPhase2)
                     recoverTime = (int)(recoverTime * 0.3f);
                 npc.velocity *= 0.9f;
@@ -926,7 +927,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             Vector2 targetPos = crystal.Center;
             float dist = 0f;
-            EModeDD2Event.BetsyOOAKillsNeeded = WorldSavingSystem.MasochistModeReal ? 100 : 50;
+            EModeDD2Event.BetsyOOAKillsNeeded = ModeHandler.MasochistMode ? 100 : 50;
 
             if (EModeDD2Event.BetsyOOAKills >= EModeDD2Event.BetsyOOAKillsNeeded) // end event
             {
@@ -1141,14 +1142,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
-                    float divisor = WorldSavingSystem.MasochistModeReal ? 9f : 6f;
+                    float divisor = ModeHandler.MasochistMode ? 9f : 6f;
                     frameY = Math.Min(9, 4 + (int)Math.Floor(Timer / divisor));
 
                     if (frameY == 9)
                     {
                         npc.velocity = 30 * npc.direction * Vector2.UnitX;
 
-                        int freq = WorldSavingSystem.MasochistModeReal ? 7 : 10;
+                        int freq = ModeHandler.MasochistMode ? 7 : 10;
                         if (Timer % freq == 0)
                         {
                             if (FargoSoulsUtil.HostCheck)

@@ -2,8 +2,8 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             target.velocity.X = Projectile.velocity.X < 0 ? -15f : 15f;
             target.velocity.Y = -10f;
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             Projectile.timeLeft = 0;
         }
@@ -212,7 +212,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (Projectile.ai[2] == 1)
                 {
                     max = 18;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         max = 20;
                         if (Main.getGoodWorld)
@@ -220,7 +220,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     }
                 }
                 float rotationInterval = 2f * (float)Math.PI / max;
-                float speed = WorldSavingSystem.MasochistModeReal && Projectile.ai[2] == 0 ? 5.5f : 5f;
+                float speed = ModeHandler.MasochistMode && Projectile.ai[2] == 0 ? 5.5f : 5f;
                 for (int j = 0; j < 3; j++)
                 {
                     float baseRotation = Projectile.rotation;

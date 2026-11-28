@@ -1,7 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     {
                         Vector2 vel = Projectile.ai[1] == 0 ? Vector2.Normalize(Projectile.velocity) : Projectile.SafeDirectionTo(Main.player[p].Center);
                         vel *= 30f;
-                        int max = Projectile.ai[1] == 0 ? 6 : WorldSavingSystem.MasochistModeReal ? 10 : 8;
+                        int max = Projectile.ai[1] == 0 ? 6 : ModeHandler.MasochistMode ? 10 : 8;
                         for (int i = 0; i < max; i++)
                         {
                             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel.RotatedBy(MathHelper.TwoPi / max * i), ModContent.ProjectileType<AbomSickle3>(), Projectile.damage, Projectile.knockBack, Projectile.owner, p);
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 

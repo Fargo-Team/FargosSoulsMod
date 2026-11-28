@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -302,10 +303,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             Vector2 desiredPos = Target.Center;
             NPC.velocity = Vector2.Lerp(NPC.velocity, FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.15f, 0.15f), 0.5f);
             NPC.velocity += NPC.DirectionTo(Target.Center) * 0.1f;
-            float cap = WorldSavingSystem.MasochistModeReal ? 7f : 5f;
+            float cap = ModeHandler.MasochistMode ? 7f : 5f;
             NPC.velocity = NPC.velocity.ClampLength(0, cap);
 
-            if (!WorldSavingSystem.EternityMode) // no attacks in non-emode, only chase
+            if (!ModeHandler.EternityMode) // no attacks in non-emode, only chase
                 return;
             if (++Timer > FollowTime + 180 - 120 * (1f - NPC.GetLifePercent()))
             {
@@ -326,7 +327,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         public void Dashing()
         {
             int telegraphTime = 30;
-            int dashTime = WorldSavingSystem.MasochistModeReal ? 40 : 66;
+            int dashTime = ModeHandler.MasochistMode ? 40 : 66;
             int endTime = 20;
 
             if (Timer == telegraphTime + 5)
@@ -348,7 +349,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             }
             else
             {
-                NPC.velocity += NPC.DirectionTo(Target.Center) * (WorldSavingSystem.MasochistModeReal ? 0.55f : 0.4f);
+                NPC.velocity += NPC.DirectionTo(Target.Center) * (ModeHandler.MasochistMode ? 0.55f : 0.4f);
             }
             Timer++;
             if (Timer > telegraphTime + dashTime)
@@ -388,7 +389,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                 Vector2 desiredVel = desiredDir * 12;
                 NPC.velocity = Vector2.Lerp(NPC.velocity, desiredVel, 0.1f);
 
-                int div = WorldSavingSystem.MasochistModeReal ? 4 : 6;
+                int div = ModeHandler.MasochistMode ? 4 : 6;
                 if (Timer % div == 0)
                 {
                     SoundEngine.PlaySound(CursedCoffin.SoulShotSFX, NPC.Center);

@@ -5,7 +5,7 @@ using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -29,10 +29,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public static int positionTime => 20;
         public static int startTime => 10;
-        public static int windbackTime => WorldSavingSystem.MasochistModeReal ? 40 : 60;
+        public static int windbackTime => ModeHandler.MasochistMode ? 40 : 60;
         public static int slashTimeMaso => 70;
         public static int slashTimeEmode => 70;
-        public static int slashTime => WorldSavingSystem.MasochistModeReal ? slashTimeMaso : slashTimeEmode;
+        public static int slashTime => ModeHandler.MasochistMode ? slashTimeMaso : slashTimeEmode;
 
         public bool soundCheck = false;
 
@@ -337,7 +337,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<AbomBlast>(), 0, 0f, Projectile.owner);
 
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 

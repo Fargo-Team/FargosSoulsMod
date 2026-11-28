@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -72,7 +71,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                     Projectile.ai[0] = Player.FindClosest(Projectile.Center, 0, 0);
                 }
             }
-            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             int dustID = recolor ? DustID.Shadowflame : DustID.Torch;
             if (Projectile.alpha <= 0) //vanilla display code
             {
@@ -163,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                     Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
                 Main.dust[dust].velocity *= 1.4f;
             }
-            int dustID = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors ? DustID.Shadowflame : DustID.Torch;
+            int dustID = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors ? DustID.Shadowflame : DustID.Torch;
             for (int i = 0; i < 10; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
@@ -184,7 +183,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            if (WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors)
+            if (ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors)
                 texture2D13 = FargoTexture.Content.Projectiles.Eternity.Bosses.Betsy.BetsyPhoenix_Recolor.Asset.Value;
 
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw

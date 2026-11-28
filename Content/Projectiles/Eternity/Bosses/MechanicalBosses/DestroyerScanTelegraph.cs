@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -87,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
         private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.DestroyerScanTelegraph.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Color color = Color.DeepSkyBlue;
             if (!recolor)
                 color = Color.Red;

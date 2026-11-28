@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             else target.AddBuff(BuffID.OnFire, 300);
         }

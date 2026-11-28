@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -413,7 +413,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                         velocity: new Vector2(Main.rand.NextFloat(-5, 5) * 2, Main.rand.NextFloat(-5, 5) * 2));
                                 }
 
-                                if (WorldSavingSystem.MasochistModeReal && !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
+                                if (ModeHandler.MasochistMode && !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
                                 {
                                     NPC.SpawnWOF(Main.player[npc.target].Center);
                                 }

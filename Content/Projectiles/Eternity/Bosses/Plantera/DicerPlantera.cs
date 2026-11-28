@@ -1,6 +1,5 @@
- 
+
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -74,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
         public override void AI()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
 

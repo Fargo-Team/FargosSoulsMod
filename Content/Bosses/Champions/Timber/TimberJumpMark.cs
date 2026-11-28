@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                 }
 
-                int max = WorldSavingSystem.MasochistModeReal ? 18 : 6;
+                int max = ModeHandler.MasochistMode ? 18 : 6;
                 if (++Projectile.localAI[1] > max)
                     Projectile.Kill();
             }

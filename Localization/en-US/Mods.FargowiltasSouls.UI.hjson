@@ -46,6 +46,8 @@ Controls: {
 	RightClick: Right Click
 }
 
+EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
+MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Eternity & Master Mode)
 ExpandedStandard:
 	'''
 	Disables Eternity or Masochist Mode.

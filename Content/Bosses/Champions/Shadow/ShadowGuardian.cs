@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             }
             else
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
                     if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))

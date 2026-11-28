@@ -1,5 +1,5 @@
 ﻿using Fargowiltas;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Common.Utilities
     {
         public static void DropSummon(NPC npc, int itemType, bool downed, ref bool droppedSummonFlag, bool prerequisite = true)
         {
-            if (WorldSavingSystem.EternityMode && prerequisite && !downed && FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && !droppedSummonFlag)
+            if (ModeHandler.EternityMode && prerequisite && !downed && FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && !droppedSummonFlag)
             {
 
                 Player player = Main.player[npc.target];
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Common.Utilities
 
         public static void DropSummon(NPC npc, string itemName, bool downed, ref bool droppedSummonFlag, bool prerequisite = true)
         {
-            if (WorldSavingSystem.EternityMode && prerequisite && !downed && FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && !droppedSummonFlag)
+            if (ModeHandler.EternityMode && prerequisite && !downed && FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && !droppedSummonFlag)
             {
                 Player player = Main.player[npc.target];
                 int type = ModContent.TryFind("Fargowiltas", itemName, out ModItem modItem) ? modItem.Type : -1;

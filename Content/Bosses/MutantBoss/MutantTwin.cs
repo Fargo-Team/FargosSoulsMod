@@ -2,7 +2,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 {
                                     float offset = wholeAttackOffset + Main.rand.NextFloat(0.15f);
 
-                                    float speedModifier = j * (WorldSavingSystem.MasochistModeReal ? 1.1f : 1f);
+                                    float speedModifier = j * (ModeHandler.MasochistMode ? 1.1f : 1f);
 
                                     Vector2 projDir = (MathHelper.PiOver4 / 2 * i + Projectile.rotation + offset).ToRotationVector2();
                                     Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, projDir * 1f * speedModifier, ModContent.ProjectileType<MechElectricOrbSpaz>(),
@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 

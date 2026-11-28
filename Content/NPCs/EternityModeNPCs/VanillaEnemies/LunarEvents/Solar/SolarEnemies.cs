@@ -1,8 +1,8 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.LunarEvents.Solar;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss) && npc.Distance(Main.npc[EModeGlobalNPC.cultBoss].Center) < 3000)
             {
                 IsCultistProjectile = true;
-                if (!WorldSavingSystem.MasochistModeReal)
+                if (!ModeHandler.MasochistMode)
                     npc.damage = (int)(npc.damage * .6);
             }
         }
@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             base.AI(npc);
 
-            if (IsCultistProjectile && !WorldSavingSystem.MasochistModeReal)
+            if (IsCultistProjectile && !ModeHandler.MasochistMode)
                 npc.position += npc.velocity * Math.Min(0.5f, ++Timer / 60f - 1f);
         }
     }

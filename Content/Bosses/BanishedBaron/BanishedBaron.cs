@@ -14,6 +14,7 @@ using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -315,7 +316,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 360);
         }
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
@@ -689,7 +690,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronSummon"), NPC.Center);
 
                 new ScreamParticle(NPC.Center, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
-                EModeUtils.DropSummon(NPC, ModContent.ItemType<MechLure>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], ref droppedSummon, WorldSavingSystem.EternityMode);
+                EModeUtils.DropSummon(NPC, ModContent.ItemType<MechLure>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], ref droppedSummon, ModeHandler.EternityMode);
 
                 string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
                 string composerName = "Zentaque & Azathoth";
@@ -935,7 +936,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             int startup = 30;
             int chaseTime = 120;
-            int endlagTime = WorldSavingSystem.MasochistModeReal ? 30 : 80;
+            int endlagTime = ModeHandler.MasochistMode ? 30 : 80;
             if (Timer < startup)
             {
                 if (Timer == startup - 15)
@@ -1008,7 +1009,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 ThrusterFrameType = (int)ThrusterAnimationID.Spinning;
                 WingFrameType = (int)WingAnimationID.Spinning;
-                int spd = WorldSavingSystem.MasochistModeReal ? 7 : 3;
+                int spd = ModeHandler.MasochistMode ? 7 : 3;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, spd);
                 NPC.velocity *= 0.94f;
             }
@@ -1025,12 +1026,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int dashTime = 50;
             int midTime = 28;
             int dash2Time = 50;
-            int endlag = WorldSavingSystem.MasochistModeReal ? 15 : 40;
+            int endlag = ModeHandler.MasochistMode ? 15 : 40;
             int dashEndTime = startup + dashTime + midTime + dash2Time;
 
             void Rockets()
             {
-                if (!WorldSavingSystem.MasochistModeReal)
+                if (!ModeHandler.MasochistMode)
                     return;
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
 
@@ -1196,7 +1197,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else
             {
-                int spd = WorldSavingSystem.MasochistModeReal ? 8 : 3;
+                int spd = ModeHandler.MasochistMode ? 8 : 3;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, spd);
                 NPC.velocity *= 0.93f;
             }
@@ -1210,7 +1211,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1SeafloorMines()
         {
             int windup = 20;
-            int waitTime = 25 + (WorldSavingSystem.MasochistModeReal ? 75 : 140) + 15;
+            int waitTime = 25 + (ModeHandler.MasochistMode ? 75 : 140) + 15;
 
             int freq = 12;
             int amt = 4;
@@ -1269,7 +1270,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1Shockwave()
         {
             int windupTime = 150;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 30 : 50;
+            int endTime = ModeHandler.MasochistMode ? 30 : 50;
             int freqMin = 30;
             int freqMax = 5;
 
@@ -1287,7 +1288,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 HeadFrameType = (int)HeadAnimationID.LaserPrep;
                 Vector2 pos = player.Center;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     pos += player.velocity * 15;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, pos, 1.5f);
                 NPC.velocity += NPC.rotation.ToRotationVector2() * 0.4f;
@@ -1362,7 +1363,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 P2DashPoof();
                 P2DashPoof();
 
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     AI2 = 1;
 
                 EngineFrameType = (int)EngineAnimationID.ThrusterLoop;
@@ -1544,7 +1545,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                     NPC.velocity = NPC.rotation.ToRotationVector2() * 20;
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         SoundEngine.PlaySound(SoundID.Item63, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
@@ -1610,7 +1611,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                     NPC.velocity = NPC.rotation.ToRotationVector2() * 20;
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         SoundEngine.PlaySound(SoundID.Item63, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
@@ -1647,7 +1648,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else
             {
-                int spd = WorldSavingSystem.MasochistModeReal ? 8 : 3;
+                int spd = ModeHandler.MasochistMode ? 8 : 3;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, spd);
                 NPC.velocity *= 0.93f;
             }
@@ -1660,7 +1661,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P2RocketStorm()
         {
             float startup = 0;
-            float windupTime = WorldSavingSystem.MasochistModeReal ? 60 : 80;
+            float windupTime = ModeHandler.MasochistMode ? 60 : 80;
             float endlagTime = 70;
             float dashTime = windupTime + endlagTime;
             int dashes = 2;
@@ -1703,7 +1704,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 else
                 {
 
-                    int freq = WorldSavingSystem.MasochistModeReal ? 9 : 11;
+                    int freq = ModeHandler.MasochistMode ? 9 : 11;
                     if (Timer % freq == 0)
                     {
                         SoundEngine.PlaySound(SoundID.Item61, NPC.Center);
@@ -1739,7 +1740,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 HeadFrameType = (int)HeadAnimationID.Roar;
                 WillburFrameType = (int)WillburAnimationID.Happy;
             }
-            float windupTime = WorldSavingSystem.MasochistModeReal ? 40 : 50;
+            float windupTime = ModeHandler.MasochistMode ? 40 : 50;
             float endlagTime = 30;
             float dashTime = windupTime + endlagTime;
             int dashes = 3;
@@ -1786,7 +1787,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 else
                 {
 
-                    if ((WorldSavingSystem.MasochistModeReal || Timer > startup + dashTime) && Math.Abs(NPC.Center.X - player.Center.X) < 300)
+                    if ((ModeHandler.MasochistMode || Timer > startup + dashTime) && Math.Abs(NPC.Center.X - player.Center.X) < 300)
                     {
                         if (Timer % 4 == 0)
                         {
@@ -1861,7 +1862,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             HeadFrameType = (int)HeadAnimationID.LaserLoop;
 
             const int PositioningTime = 60;
-            int WindupTime = WorldSavingSystem.MasochistModeReal ? 85 : 95;
+            int WindupTime = ModeHandler.MasochistMode ? 85 : 95;
             int AttackTime = 120;
             const int Endlag = 10;
             const float MaxRot = MathHelper.Pi / 5;
@@ -1913,7 +1914,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 AI3 = 0;
                 NPC.velocity *= 0.8f;
-                float RotationSpeed = WorldSavingSystem.EternityMode ? 2.1f : 1.5f;
+                float RotationSpeed = ModeHandler.EternityMode ? 2.1f : 1.5f;
                 float atkTimer = Timer - PositioningTime - WindupTime;
                 float speeduptime = 40;
                 if (atkTimer < speeduptime)

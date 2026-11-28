@@ -4,8 +4,8 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Patreon.Duck;
 using FargowiltasSouls.Content.SquirrelWorkshop;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using MonoMod.Cil;
 using System;
 using System.Linq;
@@ -154,7 +154,7 @@ namespace FargowiltasSouls
         }
         public static bool StopDeerclopsSlow(NPC deerclops)
         {
-            if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour)
+            if (!ModeHandler.EternityMode || !ModeHandler.EternityVanillaBehaviour)
                 return false;
             return deerclops.TryGetGlobalNPC(out Deerclops emodeClops) && emodeClops.RunEmodeAI;
         }
@@ -358,7 +358,7 @@ namespace FargowiltasSouls
                 return;
             }
             // Emit a delegate checking for Eternity Mode being disabled, then AND with the previous Expert Mode value.
-            cursor.EmitDelegate<Func<bool>>(() => !WorldSavingSystem.EternityMode);
+            cursor.EmitDelegate<Func<bool>>(() => !ModeHandler.EternityMode);
             cursor.Emit(OpCodes.And);
         }
     }
@@ -570,7 +570,7 @@ namespace FargowiltasSouls
                 {
                     float regenMultiplier = 1;
 
-                    if (WorldSavingSystem.EternityMode) // portion of mana regen potion -> base stats
+                    if (ModeHandler.EternityMode) // portion of mana regen potion -> base stats
                     {
                         bool manaRegenCondition = player.IsStandingStillForSpecialEffects || player.grappling[0] >= 0 || player.manaRegenBuff;
                         float regenDelayDeduction = 0;

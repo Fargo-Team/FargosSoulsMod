@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -55,7 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         private void MakeDust()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             for (int i = 0; i < 10; i++)
             {
@@ -93,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             SpriteEffects effects = SpriteEffects.None;
 
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             var color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.Orange);
             Color color26 = color * Projectile.Opacity * 0.75f;
             color26.A = 20;

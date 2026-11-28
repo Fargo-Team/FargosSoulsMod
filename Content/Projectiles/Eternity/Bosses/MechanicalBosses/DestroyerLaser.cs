@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -96,13 +95,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 
         public override Color? GetAlpha(Color lightColor)
         {
-            bool destroyerResprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors && Projectile.ai[1] == NPCID.TheDestroyer; // if resprites and comes from destroyer
+            bool destroyerResprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors && Projectile.ai[1] == NPCID.TheDestroyer; // if resprites and comes from destroyer
             return (destroyerResprite ? Color.Cyan : Color.Red) * Projectile.Opacity;
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            var resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            var resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             Texture2D texture = resprite ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>(Texture + "_Vanilla").Value;
 
             var rotation = Projectile.rotation - MathHelper.PiOver2 * 3;

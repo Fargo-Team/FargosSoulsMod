@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             NPC.aiStyle = NPCAIStyleID.Passive;
             AIType = NPCID.Squirrel;
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 NPC.aiStyle = NPCAIStyleID.Herpling;
                 AIType = NPCID.Herpling;
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 NPC.SimpleStrikeNPC(NPC.lifeMax, 0, false, 0, null, false, 0, true);
             }
 
-            if (!NPC.dontTakeDamage && WorldSavingSystem.EternityMode)
+            if (!NPC.dontTakeDamage && ModeHandler.EternityMode)
             {
                 Vector2 nextPos = NPC.position;
                 nextPos.X += NPC.velocity.X * 1.5f;

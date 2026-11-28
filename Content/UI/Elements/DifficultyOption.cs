@@ -1,8 +1,10 @@
-﻿using Fargowiltas.Content.Projectiles;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
  
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.NPCs;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -77,19 +79,16 @@ namespace FargowiltasSouls.Content.UI.Elements
 
     public class VanillaDifficultyOption : DifficultyOption
     {
-        public static void DisableEternity()
+        public static void DisableEternity() 
         {
-            if (!Masochist.CanToggleEternity())
+            if (FargoUtils.AnyBossAlive())
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                WorldSavingSystem.ShouldBeEternityMode = false;
+                ModeHandler.HandleModeToggling(ModeHandler.ModeType.None);
             }
             else
             {
-                if (WorldSavingSystem.ShouldBeEternityMode)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Deactivate") with { Volume = 0.2f });
-
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
@@ -118,7 +117,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public static void EnableEternity()
         {
-            if (!Masochist.CanToggleEternity())
+            if (FargoUtils.AnyBossAlive())
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
@@ -137,27 +136,15 @@ namespace FargowiltasSouls.Content.UI.Elements
                 if (changed)
                     FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Expert", new Color(175, 75, 255));
 
-                WorldSavingSystem.ShouldBeEternityMode = true;
+                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity);
             }
             else
             {
-                if (Main.GameMode != GameModeID.Expert || !WorldSavingSystem.ShouldBeEternityMode)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Emode") with { Volume = 0.3f });
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
                 netMessage.Write((byte)1); // 1 = set to emode
                 netMessage.Send();
-            }
-            int deviType = ModContent.NPCType<UnconsciousDeviantt>();
-            if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
-            {
-                WorldSavingSystem.SpawnedDevi = true;
-
-                Vector2 spawnPos = (Main.zenithWorld || Main.remixWorld) ? Main.LocalPlayer.Center : Main.LocalPlayer.Center - 1000 * Vector2.UnitY;
-                Projectile.NewProjectile(Main.LocalPlayer.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, deviType);
-
-                FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
             }
         }
         public override void OnClicked()
@@ -183,7 +170,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public static void EnableMasochist()
         {
-            if (!Masochist.CanToggleEternity())
+            if (FargoUtils.AnyBossAlive())
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
@@ -202,28 +189,15 @@ namespace FargowiltasSouls.Content.UI.Elements
                 if (changed)
                     FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Master", new Color(175, 75, 255));
 
-                WorldSavingSystem.ShouldBeEternityMode = true;
+                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist);
             }
             else
             {
-                if (Main.GameMode != GameModeID.Master || !WorldSavingSystem.ShouldBeEternityMode)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + "Maso") with { Volume = 0.3f });
-
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
                 netMessage.Write((byte)2); // 2 = set to emode
                 netMessage.Send();
-            }
-            int deviType = ModContent.NPCType<UnconsciousDeviantt>();
-            if (!WorldSavingSystem.SpawnedDevi && !NPC.AnyNPCs(deviType))
-            {
-                WorldSavingSystem.SpawnedDevi = true;
-
-                Vector2 spawnPos = (Main.zenithWorld || Main.remixWorld) ? Main.LocalPlayer.Center : Main.LocalPlayer.Center - 1000 * Vector2.UnitY;
-                Projectile.NewProjectile(Main.LocalPlayer.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, deviType);
-
-                FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
             }
         }
         public override void OnClicked()

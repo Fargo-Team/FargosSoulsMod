@@ -1,6 +1,6 @@
- 
+
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             {
                 if (Timer < StartTime + ReactTime)
                 {
-                    float TrackingSpeed = WorldSavingSystem.MasochistModeReal ? 1 : 0.2f;
+                    float TrackingSpeed = ModeHandler.MasochistMode ? 1 : 0.2f;
                     RotateTowards(player.Center, TrackingSpeed);
                 }
                 if (Timer == StartTime + 1)

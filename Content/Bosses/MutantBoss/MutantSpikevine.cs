@@ -1,9 +1,9 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
- 
+
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
         public override void AI()
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 if (Projectile.velocity.Length() > 40)
                     Projectile.velocity = dir * 40;
             }
-            float rotationModifier = (WorldSavingSystem.MasochistModeReal ? 0.026f : 0.0005f) * Flip;
+            float rotationModifier = (ModeHandler.MasochistMode ? 0.026f : 0.0005f) * Flip;
             Projectile.velocity = Projectile.velocity.RotatedBy(MathHelper.PiOver2 * rotationModifier);
             int mutantID = (int)MutantID;
             if (Timer >= 60 && mutantID.IsWithinBounds(Main.maxNPCs) && Projectile.velocity != Vector2.Zero)
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = true; // SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = true; // SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
 
             Vector2 position = Projectile.Center;
             int index = 0;

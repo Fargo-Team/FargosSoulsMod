@@ -1,8 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         protected void TryLifeSteal(Vector2 pos, int playerWhoAmI)
         {
-            if (WorldSavingSystem.MasochistModeReal && npc is NPC)
+            if (ModeHandler.MasochistMode && npc is NPC)
             {
                 float healPercent = npc.localAI[3] <= 1 ? 2.5f : 5f;
                 int totalHealPerHit = (int)(npc.lifeMax * healPercent / 100);
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1f;
-                if (!WorldSavingSystem.MasochistModeReal || Variant > 0)
+                if (!ModeHandler.MasochistMode || Variant > 0)
                 {
                     //bullshit to make it play the maso sound on the final throw of predictives
                     if (Projectile.ai[1] != -2)
@@ -157,7 +157,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
                 else
                 {
-                    if ((Projectile.ai[1] <= 0f || WorldSavingSystem.MasochistModeReal) && --Projectile.localAI[0] < 0)
+                    if ((Projectile.ai[1] <= 0f || ModeHandler.MasochistMode) && --Projectile.localAI[0] < 0)
                     {
                         if (Projectile.ai[1] == -2)
                         {
@@ -174,7 +174,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 }
                             }
                         }
-                        else if (WorldSavingSystem.MasochistModeReal)
+                        else if (ModeHandler.MasochistMode)
                         {
                             Projectile.localAI[0] = 2;
 
@@ -212,7 +212,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<MutantBombSmall>(), 0, 0f, Projectile.owner);
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
 
             TryLifeSteal(target.Center, target.whoAmI);

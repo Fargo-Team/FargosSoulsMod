@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
         {
             ref float kobold = ref Projectile.ai[0];
             ref float timer = ref Projectile.ai[1];
-            Projectile.ai[2] = WorldSavingSystem.MasochistModeReal ? 90 : 120;
+            Projectile.ai[2] = ModeHandler.MasochistMode ? 90 : 120;
 
             if (kobold < 0 || kobold > Main.maxProjectiles)
             {

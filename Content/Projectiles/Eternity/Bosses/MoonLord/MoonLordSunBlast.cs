@@ -3,8 +3,8 @@ using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -135,12 +135,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             }
             else
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                 else target.AddBuff(BuffID.OnFire, 300);
             }

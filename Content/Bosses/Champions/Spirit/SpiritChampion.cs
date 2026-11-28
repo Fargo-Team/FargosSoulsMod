@@ -179,7 +179,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
                     if (++NPC.ai[1] > 300)
                     {
-                        if (FargoSoulsUtil.HostCheck && WorldSavingSystem.MasochistModeReal) // extra hand that always grabs you
+                        if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode) // extra hand that always grabs you
                         {
 
                             int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
@@ -291,7 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
                     if (NPC.ai[1] == 0) //respawn dead hands
                     {
-                        int size = WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                        int size = ModeHandler.MasochistMode ? 5 : 4;
                         bool[] foundHand = new bool[size];
 
                         for (int i = 0; i < Main.maxNPCs; i++)
@@ -306,7 +306,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                                     foundHand[2] = Main.npc[i].ai[2] == 1f && Main.npc[i].ai[3] == -1f;
                                 if (!foundHand[3])
                                     foundHand[3] = Main.npc[i].ai[2] == 1f && Main.npc[i].ai[3] == 1f;
-                                if (WorldSavingSystem.MasochistModeReal && !foundHand[4])
+                                if (ModeHandler.MasochistMode && !foundHand[4])
                                     foundHand[4] = Main.npc[i].ai[0] == 3f || Main.npc[i].ai[3] == 1f;
                             }
                         }
@@ -357,7 +357,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
                                 }
                             }
-                            if (WorldSavingSystem.MasochistModeReal && !foundHand[4])
+                            if (ModeHandler.MasochistMode && !foundHand[4])
                             {
                                 int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
                                 if (n != Main.maxNPCs)
@@ -404,7 +404,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         if (FargoSoulsUtil.HostCheck)
                         {
                             SoundEngine.PlaySound(SoundID.Item2, NPC.Center);
-                            int crosses = WorldSavingSystem.MasochistModeReal ? 12 : 3;
+                            int crosses = ModeHandler.MasochistMode ? 12 : 3;
                             for (int i = 0; i < crosses; i++)
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
@@ -689,7 +689,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         if (NPC.ai[1] % 30 == 0 && FargoSoulsUtil.HostCheck)
                         {
                             SoundEngine.PlaySound(SoundID.Item2, NPC.Center);
-                            int crossbones = WorldSavingSystem.MasochistModeReal ? 3 : 2;
+                            int crossbones = ModeHandler.MasochistMode ? 3 : 2;
                             for (int i = 0; i < crossbones; i++)
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
@@ -720,7 +720,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     goto case 0;
             }
 
-            if (NPC.localAI[2] != 0 && WorldSavingSystem.EternityMode) //aura
+            if (NPC.localAI[2] != 0 && ModeHandler.EternityMode) //aura
             {
                 float range = NPC.Distance(player.Center);
                 if (range > auraDistance && range < 3000)
@@ -751,7 +751,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override bool CheckDead()
         {
-           /* if (NPC.localAI[3] != 2f && WorldSavingSystem.EternityMode)
+           /* if (NPC.localAI[3] != 2f && ModeHandler.EternityMode)
             {
                 NPC.active = true;
                 NPC.life = 1;
@@ -806,7 +806,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
             }
@@ -886,7 +886,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
             Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
 
-            if (NPC.localAI[2] != 0 && WorldSavingSystem.EternityMode) //aura
+            if (NPC.localAI[2] != 0 && ModeHandler.EternityMode) //aura
             {
                 Color outerColor = Color.LightYellow;
                 outerColor.A = 0;

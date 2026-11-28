@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                 if (target.velocity.Y == 0f && Math.Abs(target.velocity.X) > 1f)
                     target.velocity.X /= 2f;
 
-                if (!WorldSavingSystem.MasochistModeReal)
+                if (!ModeHandler.MasochistMode)
                     FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Bleeding, 600);
                 else target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
             }

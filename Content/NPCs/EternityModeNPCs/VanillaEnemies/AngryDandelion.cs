@@ -1,6 +1,6 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => lateInstantiation && entity.type == ProjectileID.DandelionSeed;
         public override void OnHitPlayer(Projectile projectile, Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(BuffID.Dazed, 60);
         }
     }

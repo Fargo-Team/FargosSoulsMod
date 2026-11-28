@@ -13,10 +13,12 @@ global using Vector2 = Microsoft.Xna.Framework.Vector2;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.MutantNPC;
+using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.DragonSnatcher;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
@@ -41,6 +43,8 @@ using FargowiltasSouls.Content.Sky.Mutant;
 using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Content.UI.MainMenus;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
@@ -65,8 +69,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
-using FargowiltasSouls.Content.Bosses.DragonSnatcher;
-using FargowiltasSouls.Core;
 
 [assembly: InternalsVisibleTo("Fargowiltas")]
 [assembly: InternalsVisibleTo("FargowiltasMusic")]
@@ -505,9 +507,6 @@ namespace FargowiltasSouls
             string genToggle = "AddWorldGenToggle";
             string newFeature = "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures";
             string ui = "Mods.FargowiltasSouls.UI.";
-            // emode world gen screen toggle
-            Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-            BOBW?.Call(genToggle, Name, newFeature, ui + "Eternity", ui + "TogglesEternity", new Color(28, 222, 152), "FargowiltasSouls/Assets/Textures/UI/EternityModeIcon", true, setEmode, true, 99f);
 
             Action<bool> chestLootChanges = (value) =>
             {
@@ -585,7 +584,7 @@ namespace FargowiltasSouls
             SyncOneToggle,
             SyncDefaultToggles,
             SyncActiveSkill,
-            SyncCanPlayMaso,
+            SyncCanPlayMaso, //unused, can be replaced with something else if neccessary.
             SyncNanoCoreMode,
             HealNPC,
             SyncSnatcherGrab,
@@ -710,13 +709,6 @@ namespace FargowiltasSouls
                             modPlayer.Toggler_ExtraAttacksDisabled = reader.ReadBoolean();
                             modPlayer.Toggler_MinionsDisabled = reader.ReadBoolean();
                             modPlayer.Toggler_ExtraJumpsDisabled = reader.ReadBoolean();
-                        }
-                        break;
-
-                    case PacketID.SyncCanPlayMaso: //server acknowledges a CanPlayMaso player
-                        if (Main.netMode == NetmodeID.Server)
-                        {
-                            WorldSavingSystem.CanPlayMaso = reader.ReadBoolean();
                         }
                         break;
 
@@ -857,32 +849,21 @@ namespace FargowiltasSouls
                                         FargoSoulsUtil.PrintLocalization($"Mods.Fargowiltas.Items.ModeToggle.{toggle}", new Color(175, 75, 255));
                                 }
 
-                                WorldSavingSystem.ShouldBeEternityMode = diff != 0;
+                                if (diff == 0)
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.None);
+
                                 if (diff != 0)
                                 {
-                                    WorldSavingSystem.SpawnedDevi = true;
+                                    //WorldSavingSystem.SpawnedDevi = true;
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity);
+                                }
+                                if (diff == 2)
+                                {
+                                    //WorldSavingSystem.SpawnedDevi = true;
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist);
                                 }
 
                                 NetMessage.SendData(MessageID.WorldData); //sync world
-                            }
-                            else
-                            {
-                                string mode;
-                                float volume = 0.5f;
-                                switch (diff)
-                                {
-                                    case 1:
-                                        mode = "Emode";
-                                        break;
-                                    case 2:
-                                        mode = "Maso";
-                                        break;
-                                    default:
-                                        mode = "Deactivate";
-                                        volume = 1;
-                                        break;
-                                }
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Difficulty" + mode) with { Volume = volume });
                             }
                         }
                         break;

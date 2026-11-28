@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -152,7 +153,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             if (NPC.HasValidTarget && player.Center.Y >= Main.worldSurface * 16 && !player.ZoneUnderworldHeight)
                 NPC.timeLeft = 600;
 
-            if (WorldSavingSystem.EternityMode && NPC.ai[1] != -1 && NPC.life < NPC.lifeMax / 10)
+            if (ModeHandler.EternityMode && NPC.ai[1] != -1 && NPC.life < NPC.lifeMax / 10)
             {
                 SoundEngine.PlaySound(SoundID.ForceRoarPitched, player.Center);
                 NPC.life = NPC.lifeMax / 10;
@@ -259,7 +260,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                         float rotationDifference = MathHelper.WrapAngle(NPC.velocity.ToRotation() - NPC.SafeDirectionTo(player.Center).ToRotation());
                         bool inFrontOfMe = Math.Abs(rotationDifference) < MathHelper.ToRadians(90 / 2);
 
-                        int timeToProceed = WorldSavingSystem.MasochistModeReal ? 180 : 270;
+                        int timeToProceed = ModeHandler.MasochistMode ? 180 : 270;
                         bool proceed = NPC.localAI[0] > timeToProceed && (NPC.localAI[0] > timeToProceed + 60 || inFrontOfMe);
 
                         if (proceed)
@@ -347,7 +348,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                         {
                             SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
 
-                            NPC.localAI[2] = WorldSavingSystem.MasochistModeReal ? 20 : 10;
+                            NPC.localAI[2] = ModeHandler.MasochistMode ? 20 : 10;
 
                             if (FargoSoulsUtil.HostCheck)
                             {

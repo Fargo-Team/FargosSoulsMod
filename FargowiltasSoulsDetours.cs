@@ -18,6 +18,7 @@ using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.MainMenus;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Reworks;
@@ -230,7 +231,7 @@ namespace FargowiltasSouls
         private void TileCollisionNPC(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
         {
             bool disableVanillaCollision = false;
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 switch (self.type)
                 {
@@ -253,7 +254,7 @@ namespace FargowiltasSouls
         {
             bool shouldAllow = (context == -10 || context == -11) && LoaderManager.Get<AccessorySlotLoader>().ModSlotCheck(checkItem, slot, context) && SoulsItemSets.AllowedSoulItemExceptions[checkItem.type];
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return orig(inv, context, slot, checkItem);
 
             if (shouldAllow)
@@ -501,7 +502,7 @@ namespace FargowiltasSouls
                 // draw our maso you can't respawn text
                 num += 60;
                 num2 = 0.5f;
-                string mode = WorldSavingSystem.MasochistModeReal ? Language.GetTextValue("Mods.FargowiltasSouls.UI.Masochist") : Language.GetTextValue("Mods.FargowiltasSouls.UI.Eternity");
+                string mode = ModeHandler.MasochistMode ? Language.GetTextValue("Mods.FargowiltasSouls.UI.Masochist") : Language.GetTextValue("Mods.FargowiltasSouls.UI.Eternity");
                 string text = Language.GetTextValue("Mods.FargowiltasSouls.UI.NoRespawn", mode);
                 DynamicSpriteFontExtensionMethods.DrawString(Main.spriteBatch, FontAssets.DeathText.Value, text,
                     new Vector2((float)(Main.screenWidth / 2) - FontAssets.DeathText.Value.MeasureString(text).X * num2 / 2, (float)(Main.screenHeight / 2) + num),
@@ -569,7 +570,7 @@ namespace FargowiltasSouls
         public static void CombinedHooks_ModifyHitNPCWithProj(Orig_CombinedHooks_ModifyHitNPCWithProj orig, Projectile projectile, NPC nPC, ref NPC.HitModifiers modifiers)
         {
             // Whip tag damage nerf
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 int tags = 0;
                 for (int i = 0; i < nPC.buffType.Length; i++)
@@ -605,7 +606,7 @@ namespace FargowiltasSouls
 
         private static int AI_123_Deerclops_TryMakingSpike_FindBestY(On_NPC.orig_AI_123_Deerclops_TryMakingSpike_FindBestY orig, NPC self, ref Point sourceTileCoords, int x)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return orig(self, ref sourceTileCoords, x);
 
             int num = sourceTileCoords.Y;
@@ -673,13 +674,13 @@ namespace FargowiltasSouls
         private static void PreventGillsDrowning(On_Player.orig_CheckDrowning orig, Player player)
         {
             bool hadGills = false;
-            if (WorldSavingSystem.EternityMode && Main.getGoodWorld && player.HasEffect<ChalicePotionEffect>())
+            if (ModeHandler.EternityMode && Main.getGoodWorld && player.HasEffect<ChalicePotionEffect>())
             {
                 hadGills = player.gills;
                 player.gills = false;
             }
             orig(player);
-            if (WorldSavingSystem.EternityMode && Main.getGoodWorld && player.HasEffect<ChalicePotionEffect>())
+            if (ModeHandler.EternityMode && Main.getGoodWorld && player.HasEffect<ChalicePotionEffect>())
             {
                 player.gills = hadGills;
             }
@@ -720,7 +721,7 @@ namespace FargowiltasSouls
 
         public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC npc)
         {
-            if (WorldSavingSystem.EternityMode && WorldSavingSystem.EternityVanillaBehaviour)
+            if (ModeHandler.EternityMode && ModeHandler.EternityVanillaBehaviour)
             {
                 if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand)
                     return;
@@ -939,7 +940,7 @@ namespace FargowiltasSouls
         }
         public static void MakeCommonTilesEasierToBreak(Orig_PickPowerCheck orig, Tile target, int pickPower, ref int damage)
         {
-            if (!Main.getGoodWorld && WorldSavingSystem.EternityMode && SoulsTileSets.CommonTiles[target.TileType])
+            if (!Main.getGoodWorld && ModeHandler.EternityMode && SoulsTileSets.CommonTiles[target.TileType])
             {
                 damage *= 2;
             }
@@ -947,7 +948,7 @@ namespace FargowiltasSouls
         }
         private void StatusPlayer(On_Projectile.orig_StatusPlayer orig, Projectile self, int playerIndex)
         {
-            if (WorldSavingSystem.EternityMode && WorldSavingSystem.EternityVanillaBehaviour)
+            if (ModeHandler.EternityMode && ModeHandler.EternityVanillaBehaviour)
             {
                 if (self.type == ProjectileID.DeerclopsIceSpike && self.GetSourceNPC()?.type == NPCID.Deerclops)
                     return; // Remove annoying Frozen debuff from EMode+ Deer spikes

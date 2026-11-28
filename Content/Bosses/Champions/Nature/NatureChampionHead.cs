@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     targetPos = player.Center - Vector2.UnitY * 250f;
                     Movement(targetPos, 0.2f, 24f);
 
-                    float freq = WorldSavingSystem.MasochistModeReal ? 10 : 17;
+                    float freq = ModeHandler.MasochistMode ? 10 : 17;
                     if (++NPC.ai[2] % freq == 0) //ichor periodically
                     {
                         if (NPC.localAI[0] > 60 && FargoSoulsUtil.HostCheck)
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<NatureExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
-                            int max = WorldSavingSystem.MasochistModeReal ? 16 : 12;
+                            int max = ModeHandler.MasochistMode ? 16 : 12;
                             for (int i = 0; i < max; i++)
                             {
                                 Vector2 speed = 1f * NPC.SafeDirectionTo(player.Center).RotatedBy(2 * Math.PI / max * i);
@@ -237,7 +237,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                 case 2: //chlorophyte
                     targetPos = player.Center;
-                    float accel = WorldSavingSystem.MasochistModeReal ? 0.14f : 0.12f;
+                    float accel = ModeHandler.MasochistMode ? 0.14f : 0.12f;
                     Movement(targetPos, accel, 24f);
 
                     if (NPC.ai[2] == 0)
@@ -294,7 +294,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                 }
                             }
                         }
-                        int endTime = WorldSavingSystem.MasochistModeReal ? 48 : 60;
+                        int endTime = ModeHandler.MasochistMode ? 48 : 60;
                         if (NPC.ai[2] > endTime)
                             NPC.ai[2] = 0;
 
@@ -317,7 +317,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                         NPC.direction = NPC.spriteDirection = NPC.Center.X < body.Center.X ? 1 : -1;
 
-                        if (WorldSavingSystem.MasochistModeReal && NPC.ai[2] < 15)
+                        if (ModeHandler.MasochistMode && NPC.ai[2] < 15)
                             NPC.ai[2] = 15;
 
                         if (++NPC.ai[2] == 90)
@@ -340,7 +340,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                     ModContent.ProjectileType<NatureDeathray>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3), 0f, Main.myPlayer, ai0, NPC.whoAmI);
                             }
                         }
-                        int endTime = WorldSavingSystem.MasochistModeReal ? 250 : 330;
+                        int endTime = ModeHandler.MasochistMode ? 250 : 330;
                         if (++NPC.localAI[0] > endTime)
                         {
                             NPC.ai[0] = 0;

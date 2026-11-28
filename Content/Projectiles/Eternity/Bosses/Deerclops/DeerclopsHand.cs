@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
                     if (player.active && !player.dead && !player.ghost && Projectile.Colliding(Projectile.Hitbox, player.Hitbox))
                     {
                         player.frozen = true;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             player.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 2);
                         player.AddBuff(ModContent.BuffType<GrabbedHarmlessBuff>(), 2);
 
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Frostburn, 120);
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
         }
 

@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -153,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, -1, -4);
 
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<LifeRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
                     }
                 }
@@ -242,7 +243,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         SoundEngine.PlaySound(FargosSoundRegistry.LifelightScreech1 with { Pitch = -0.66f }, NPC.Center);
                         SoundEngine.PlaySound(FargosSoundRegistry.NekomiCharge, NPC.Center);
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             int heal = NPC.lifeMax / 3 - NPC.life;
                             NPC.life += heal;
@@ -280,7 +281,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     targetPos.Y -= 300;
                     Movement(targetPos, 0.18f, 24f, true);
 
-                    int idleTime = WorldSavingSystem.MasochistModeReal ? 70 : 120;
+                    int idleTime = ModeHandler.MasochistMode ? 70 : 120;
 
                     if (++NPC.ai[1] > idleTime)
                     {
@@ -292,7 +293,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         NPC.netUpdate = true;
                     }
 
-                    if (NPC.life < NPC.lifeMax * .33 && WorldSavingSystem.EternityMode)
+                    if (NPC.life < NPC.lifeMax * .33 && ModeHandler.EternityMode)
                     {
                         NPC.ai[0] = -2;
                         NPC.ai[1] = 0;
@@ -303,7 +304,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     break;
 
                 case 1: //boundary
-                    float speedMult = WorldSavingSystem.MasochistModeReal ? 1.5f : 1f;
+                    float speedMult = ModeHandler.MasochistMode ? 1.5f : 1f;
                     NPC.velocity *= 0.95f;
                     if (++NPC.ai[1] > 2)
                     {
@@ -315,7 +316,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         if (FargoSoulsUtil.HostCheck)
                         {
                             int max = 4;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 max *= 2;
                             float speed = 6f * speedMult;
                             for (int i = 0; i < max; i++)
@@ -366,7 +367,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             targetPos = new Vector2(player.Center.X, NPC.ai[2] + 1100);
                             float speedMod = 1.2f;
                             float maxSpeed = 24f;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                             {
                                 speedMod *= 1.5f;
                                 maxSpeed *= 1.5f;
@@ -374,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             Movement(targetPos, speedMod, maxSpeed, contactDamage: true);
 
                             int telegraph = 30;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 telegraph = (int)(telegraph / 1.5f);
                             if (Math.Abs(player.Center.X - NPC.Center.X) < NPC.width / 2
                                 && ++NPC.ai[1] > telegraph) //in position under player
@@ -391,7 +392,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         {
                             NPC.velocity.X *= 0.95f;
                             NPC.velocity.Y += 0.6f;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 NPC.velocity.Y += 0.3f;
                         }
                     }
@@ -415,7 +416,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                                     target: NPC.target, velocity: velocity);
                             }
                             SpawnFairy();
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 SpawnFairy();
                         }
 
@@ -468,7 +469,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             int max = 30;
                             int increment = 180;
                             projTarget.Y += Main.rand.NextFloat(increment);
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                             {
                                 max = (int)(max * 1.25f);
                                 increment = (int)(increment / 1.25f);
@@ -525,7 +526,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             NPC.netUpdate = true;
                             NPC.ai[2] = 0;
 
-                            if (FargoSoulsUtil.HostCheck && WorldSavingSystem.MasochistModeReal)
+                            if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode)
                             {
                                 //spawn anywhere above self
                                 Vector2 target = new Vector2(Main.rand.NextFloat(1000), 0).RotatedBy(Main.rand.NextDouble() * -Math.PI);
@@ -671,7 +672,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            if (NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax * .33 && WorldSavingSystem.EternityMode)
+            if (NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax * .33 && ModeHandler.EternityMode)
             {
                 modifiers.SetMaxDamage(1);
                 modifiers.DisableCrit();
@@ -680,7 +681,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 

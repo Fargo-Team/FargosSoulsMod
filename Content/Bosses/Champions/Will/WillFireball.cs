@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -66,14 +65,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         {
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
             }
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
@@ -84,7 +83,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors)
             {
                 texture2D13 = TextureAssets.Projectile[ProjectileID.DD2BetsyFireball].Value;
             }

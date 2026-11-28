@@ -1,12 +1,11 @@
 using Daybreak.Common.Rendering;
- 
+
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -146,7 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             Projectile.Center = npc.Center;
 
                             maxTime = npc.localAI[2] == 1 ? 30 : 60;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 maxTime = (int)(maxTime / 1.5f);
 
                             if (npc.ai[1] == 0)
@@ -352,7 +351,7 @@ namespace FargowiltasSouls.Content.Projectiles
         private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.DestroyerCircleTelegraph.Parameters> DestroyerCircleShader;
         public void DrawDestroyerTelegraph()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Color color = Color.DeepSkyBlue;
             if (!recolor)
                 color = Color.Red;

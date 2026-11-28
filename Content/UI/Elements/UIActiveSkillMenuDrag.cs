@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         {
             base.Update(gameTime); // don't remove.
 
-            bool conditions = true; //&&  WorldSavingSystem.EternityMode;
+            bool conditions = true; //&&  ModeHandler.EternityMode;
 
             // Checking ContainsPoint and then setting mouseInterface to true is very common. This causes clicks on this UIElement to not cause the player to use current items. 
             if (ContainsPoint(Main.MouseScreen) && conditions)

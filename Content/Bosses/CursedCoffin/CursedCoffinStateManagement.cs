@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.WorldGeneration;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Common.StateMachines;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -97,9 +97,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             StateMachine.RegisterTransition(BehaviorStates.WavyShotCircle, BehaviorStates.WavyShotSlam, false, () =>
             {
-                int telegraphTime = WorldSavingSystem.MasochistModeReal ? 60 : 70;
-                bool phase2InitialCondition = Timer > telegraphTime + (WorldSavingSystem.MasochistModeReal || AI3 < 1 ? 20 : 50);
-                bool phase2SecondaryCondition = AI3 < 1 && WorldSavingSystem.MasochistModeReal;
+                int telegraphTime = ModeHandler.MasochistMode ? 60 : 70;
+                bool phase2InitialCondition = Timer > telegraphTime + (ModeHandler.MasochistMode || AI3 < 1 ? 20 : 50);
+                bool phase2SecondaryCondition = AI3 < 1 && ModeHandler.MasochistMode;
                 return phase2InitialCondition && !phase2SecondaryCondition;
             },
             () =>
@@ -195,7 +195,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             StateMachine.StateStack.Clear();
 
             // Get the correct attack list, and remove the last attack to avoid repeating it.
-            List<BehaviorStates> attackList = Attacks.Where(attack => attack != (BehaviorStates)LastAttackChoice && !(attack == BehaviorStates.RandomStuff && !WorldSavingSystem.EternityMode)).ToList();
+            List<BehaviorStates> attackList = Attacks.Where(attack => attack != (BehaviorStates)LastAttackChoice && !(attack == BehaviorStates.RandomStuff && !ModeHandler.EternityMode)).ToList();
 
             // Fill a list of indices.
             var indices = new List<int>();
@@ -223,7 +223,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     return BehaviorStates.HoveringForSlam;
                 }
                 // Phase 2: ghost
-                float threshold = WorldSavingSystem.MasochistModeReal ? 0.75f : WorldSavingSystem.EternityMode ? 0.6f : 0.5f;
+                float threshold = ModeHandler.MasochistMode ? 0.75f : ModeHandler.EternityMode ? 0.6f : 0.5f;
                 // Transition to phase 2 if required.
                 if (Phase < 2 && NPC.GetLifePercent() <= threshold)
                 {

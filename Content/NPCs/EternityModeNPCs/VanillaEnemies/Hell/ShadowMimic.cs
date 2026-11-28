@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -190,7 +191,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         return value;
                     }
 
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                     {
                         ChestVisibility(X, Y, hide: true);
                         if (!hide)
@@ -315,7 +316,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             if (WorldUpdatingSystem.ShadowMimic == -1)
                 return base.IsTileDangerous(i, j, type, player);
 
-            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && WorldSavingSystem.EternityMode)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && ModeHandler.EternityMode)
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
                 if (AppliesToTile(point.X, point.Y, out bool hide) && !hide)
@@ -330,7 +331,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             if (WorldUpdatingSystem.ShadowMimic == -1)
                 return base.CanKillTile(i, j, type, ref blockDamaged);
 
-            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && WorldSavingSystem.EternityMode)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && ModeHandler.EternityMode)
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
                 if (AppliesToTile(point.X, point.Y, out _))
@@ -450,7 +451,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             // Mimics normally set ai[3] in AI, which is what determines whether it's a surface/underground-cavern/underworld mimic
             // So underworld position check is necessary as SetDefaults and OnSpawn run before AI
-            if (WorldSavingSystem.EternityMode && (npc.ai[3] == 3f || npc.position.ToTileCoordinates().Y > Main.UnderworldLayer))
+            if (ModeHandler.EternityMode && (npc.ai[3] == 3f || npc.position.ToTileCoordinates().Y > Main.UnderworldLayer))
             {
                 AttackType = ItemID.FlowerofFire; // Only finished attack rn
                 RunEmodeAI = true;

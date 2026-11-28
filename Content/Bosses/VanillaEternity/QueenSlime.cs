@@ -6,7 +6,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenSlime;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -337,8 +336,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC.ai[0] = 4; // afterimages
 
             // go straight above player, then slam straight down 
-            int slamPrepTime = WorldSavingSystem.MasochistModeReal ? 18 : 25;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 20 : 20;
+            int slamPrepTime = ModeHandler.MasochistMode ? 18 : 25;
+            int endTime = ModeHandler.MasochistMode ? 20 : 20;
             int abovePlayer = 250;
             if (Timer == 0) // moving to slam
             {
@@ -376,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int j = -1; j <= 1; j += 2)
                         {
-                            int start = WorldSavingSystem.MasochistModeReal ? -2 : -1;
+                            int start = ModeHandler.MasochistMode ? -2 : -1;
                             for (int i = start; i < 5; i++)
                             {
                                 float angle = (i + 5) / 14f;
@@ -432,8 +431,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC.ai[0] = 4; // afterimages
 
             // go straight above player, then slam straight down 
-            int slamPrepTime = WorldSavingSystem.MasochistModeReal ? 18 : 25;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 20 : 20;
+            int slamPrepTime = ModeHandler.MasochistMode ? 18 : 25;
+            int endTime = ModeHandler.MasochistMode ? 20 : 20;
             int abovePlayer = 250;
             if (Timer == 0) // moving to slam
             {
@@ -565,7 +564,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     //NPC.velocity.X *= -0.7f;
                     Timer++;
 
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                         shotTimer *= -1;
                     shotTimer = shotTimer.NonZeroSign();
                     minionDir = NPC.HorizontalDirectionTo(Target.Center);
@@ -590,7 +589,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            int projs = WorldSavingSystem.MasochistModeReal ? 7 : 7;
+                            int projs = ModeHandler.MasochistMode ? 7 : 7;
                             for (int i = 0; i < projs; i++)
                             {
                                 float rot = -Vector2.UnitY.RotatedBy(MathHelper.PiOver2 * (i - projs / 2) / (projs / 2)).RotatedByRandom(MathHelper.PiOver2 * 0.1f).ToRotation();
@@ -719,7 +718,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         npc.velocity = Vector2.Zero;
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             StompTimer = 25;
                         }
@@ -744,7 +743,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 for (int i = 0; i < max; i++)
                                 {
                                     Vector2 vel = Main.rand.NextFloat(5f, 15f) * j * baseVel.RotatedBy(MathHelper.PiOver4 * rot / max * i * -j);
-                                    vel *= WorldSavingSystem.MasochistModeReal ? 2f : 1.5f;
+                                    vel *= ModeHandler.MasochistMode ? 2f : 1.5f;
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ProjectileID.QueenSlimeMinionBlueSpike, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                                 }
                             }
@@ -888,7 +887,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 float attackTimer = Timer - windup;
                 float progress = attackTimer / attackLength;
-                int freq = WorldSavingSystem.MasochistModeReal ? 5 : 6;
+                int freq = ModeHandler.MasochistMode ? 5 : 6;
                 if (attackTimer % freq == 0)
                 {
                     if (FargoSoulsUtil.HostCheck)
@@ -990,7 +989,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float desiredX = Target.Center.X;
             float desiredY = Target.Center.Y - 280 + 120 * MathF.Sin(Timer / (cycleTime * 0.3f));
-            float xAccel = WorldSavingSystem.MasochistModeReal ? 0.58f : 0.4f;
+            float xAccel = ModeHandler.MasochistMode ? 0.58f : 0.4f;
             int xMax = 18;
             NPC.velocity.X += Math.Sign(desiredX - NPC.Center.X) * xAccel;
             NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -xMax, xMax);
@@ -1225,7 +1224,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             if (resprite)
             {
                 queenSlimeBuffer = GameShaders.Misc["QueenSlime"];
@@ -1512,7 +1511,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 npc.knockBackResist = 0;
         }
 
@@ -1537,7 +1536,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             base.AI(npc);
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
                 {

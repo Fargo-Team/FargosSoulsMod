@@ -37,8 +37,6 @@ namespace FargowiltasSouls.Core.Systems
         private static bool downedBetsy;
         private static bool downedBrain;
         private static bool downedEater;
-        private static bool shouldBeEternityMode;
-        private static bool masochistModeReal;
         private static bool canPlayMaso = true;
         private static bool downedFishronEX;
         internal static bool downedDevi;
@@ -60,12 +58,6 @@ namespace FargowiltasSouls.Core.Systems
         private static bool tavernkeepPortalEvent;
         internal static bool deviUnconscious;
 
-        public static bool QueueEnableEternityMode;
-
-        public static bool EternityMode { get; set; }
-
-        public static bool EternityVanillaBehaviour { get; set; }
-
         public static bool DownedAnyBoss { get => downedAnyBoss; set => downedAnyBoss = value; }
 
         public static int SkipMutantP1 { get => skipMutantP1; set => skipMutantP1 = value; }
@@ -77,12 +69,6 @@ namespace FargowiltasSouls.Core.Systems
         public static bool ShiftingSandEvent { get => shiftingSandEvent; set => shiftingSandEvent = value; }
 
         public static bool[] DownedBoss { get => downedBoss; set => downedBoss = value; }
-
-        public static bool ShouldBeEternityMode { get => shouldBeEternityMode; set => shouldBeEternityMode = value; }
-
-        public static bool MasochistModeReal { get => masochistModeReal; set => masochistModeReal = value; }
-
-        public static bool CanPlayMaso { get => canPlayMaso; set => canPlayMaso = value; }
 
         public static bool DownedFishronEX { get => downedFishronEX; set => downedFishronEX = value; }
 
@@ -129,11 +115,6 @@ namespace FargowiltasSouls.Core.Systems
             DownedBrain = false;
             DownedEater = false;
 
-            ShouldBeEternityMode = false;
-            EternityMode = false;
-            EternityVanillaBehaviour = true;
-            CanPlayMaso = true;
-            MasochistModeReal = false;
             DownedFishronEX = false;
             DownedDevi = false;
             DownedAbom = false;
@@ -177,18 +158,6 @@ namespace FargowiltasSouls.Core.Systems
 
             if (DownedEater)
                 downed.Add("eater");
-
-            if (ShouldBeEternityMode)
-                downed.Add("shouldBeEternityMode");
-
-            if (EternityMode)
-                downed.Add("eternity");
-
-            if (CanPlayMaso)
-                downed.Add("CanPlayMaso");
-
-            if (MasochistModeReal)
-                downed.Add("getReal");
 
             if (DownedFishronEX)
                 downed.Add("downedFishronEX");
@@ -262,11 +231,6 @@ namespace FargowiltasSouls.Core.Systems
             DownedBetsy = downed.Contains("betsy");
             DownedBrain = downed.Contains("brain");
             DownedEater = downed.Contains("eater");
-            ShouldBeEternityMode = downed.Contains("shouldBeEternityMode");
-            EternityMode = downed.Contains("eternity") || downed.Contains("masochist");
-            EternityVanillaBehaviour = true;
-            CanPlayMaso = true; // downed.Contains("CanPlayMaso");
-            MasochistModeReal = downed.Contains("getReal");
             DownedFishronEX = downed.Contains("downedFishronEX");
             DownedDevi = downed.Contains("downedDevi");
             DownedAbom = downed.Contains("downedAbom");
@@ -321,7 +285,7 @@ namespace FargowiltasSouls.Core.Systems
 
             BitsByte flags = reader.ReadByte();
             DownedBetsy = flags[0];
-            EternityMode = flags[1];
+            //EternityMode = flags[1];
             DownedFishronEX = flags[2];
             DownedDevi = flags[3];
             DownedAbom = flags[4];
@@ -333,9 +297,9 @@ namespace FargowiltasSouls.Core.Systems
             flags = reader.ReadByte();
             ReceivedTerraStorage = flags[0];
             SpawnedDevi = flags[1];
-            MasochistModeReal = flags[2];
-            CanPlayMaso = flags[3];
-            ShouldBeEternityMode = flags[4];
+            //MasochistModeReal = flags[2];
+            //CanPlayMaso = flags[3];
+            //ShouldBeEternityMode = flags[4];
             DownedAnyBoss = flags[5];
             WOFDroppedDeviGift2 = flags[6];
 
@@ -347,8 +311,6 @@ namespace FargowiltasSouls.Core.Systems
 
                 DownedBoss[i] = flags[bits];
             }
-
-            EternityVanillaBehaviour = reader.ReadBoolean();
 
             DungeonBrickType = reader.ReadString();
             CoffinArenaCenter = reader.ReadVector2().ToPoint();
@@ -374,7 +336,7 @@ namespace FargowiltasSouls.Core.Systems
             writer.Write(new BitsByte
             {
                 [0] = DownedBetsy,
-                [1] = EternityMode,
+                //[1] = EternityMode,
                 [2] = DownedFishronEX,
                 [3] = DownedDevi,
                 [4] = DownedAbom,
@@ -387,9 +349,9 @@ namespace FargowiltasSouls.Core.Systems
             {
                 [0] = ReceivedTerraStorage,
                 [1] = SpawnedDevi,
-                [2] = MasochistModeReal,
-                [3] = CanPlayMaso,
-                [4] = ShouldBeEternityMode,
+                //[2] = MasochistModeReal,
+                //[3] = CanPlayMaso,
+                //[4] = ShouldBeEternityMode,
                 [5] = DownedAnyBoss,
                 [6] = WOFDroppedDeviGift2,
             });
@@ -408,8 +370,6 @@ namespace FargowiltasSouls.Core.Systems
                 bitsByte[bit] = DownedBoss[i];
             }
             writer.Write(bitsByte);
-
-            writer.Write(EternityVanillaBehaviour);
 
             writer.Write(DungeonBrickType);
             writer.WriteVector2(CoffinArenaCenter.ToVector2());

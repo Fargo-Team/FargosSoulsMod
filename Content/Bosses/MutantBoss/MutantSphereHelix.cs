@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -52,9 +52,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.velocity != Vector2.Zero)
             {
                 const float maxExpectedDistance = 1200;
-                float numberOfUndulations = WorldSavingSystem.MasochistModeReal ? 1.6f : 2f;
-                float baseAmp = WorldSavingSystem.MasochistModeReal ? 120f : 80f;
-                float ampBonus = WorldSavingSystem.MasochistModeReal ? 4f : 1.75f;
+                float numberOfUndulations = ModeHandler.MasochistMode ? 1.6f : 2f;
+                float baseAmp = ModeHandler.MasochistMode ? 120f : 80f;
+                float ampBonus = ModeHandler.MasochistMode ? 4f : 1.75f;
 
                 // need to undo the previous tick's undulation so that we're back along the original "line" of the real velocity
                 float oldWaveAmp = baseAmp * (1f + ampBonus * Distance / maxExpectedDistance);
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                     target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             }
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);

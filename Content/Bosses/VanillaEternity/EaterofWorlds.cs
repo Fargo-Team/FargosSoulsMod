@@ -5,6 +5,7 @@ using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corruption;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EaterOfWorlds;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -380,7 +381,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 int waitTime;
                 int heads = HeadCount;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                 {
                     waitTime = 15;
                 }
@@ -435,7 +436,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     //SoundEngine.PlaySound(SoundID.ForceRoar, NPC.Center);
                     UTurnTotalSpacingDistance = HeadCount / 2;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         UTurnTotalSpacingDistance /= 2;
 
                     int headCounter = 0; //determine position of this head in the group
@@ -447,7 +448,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             EaterofWorldsHead gNPC = Main.npc[i].GetGlobalNPC<EaterofWorldsHead>();
                             gNPC.AttackTimer = 0;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 gNPC.AttackTimer += 20;
                             gNPC.UTurnTotalSpacingDistance = UTurnTotalSpacingDistance;
                             gNPC.UTurnIndividualSpacingPosition = headCounter * flip;
@@ -599,7 +600,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (Timer == prepTime + upTime)
             {
-                int projCount = WorldSavingSystem.MasochistModeReal ? 16 : 12;
+                int projCount = ModeHandler.MasochistMode ? 16 : 12;
                 projCount /= HeadCount;
                 if (projCount < 1)
                     projCount = 1;
@@ -687,7 +688,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
                         if (FargoSoulsUtil.HostCheck && SpawnTimer >= 120)
                         {
-                            int amt = WorldSavingSystem.MasochistModeReal ? 2 : 1;
+                            int amt = ModeHandler.MasochistMode ? 2 : 1;
                             if (HeadCount < 4)
                                 amt += 4 - HeadCount;
                             for (int i = -amt; i <= amt; i++)
@@ -730,7 +731,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     //SoundEngine.PlaySound(SoundID.ForceRoar, NPC.Center);
                     UTurnTotalSpacingDistance = HeadCount / 2;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         UTurnTotalSpacingDistance /= 2;
 
                     int headCounter = 0; //determine position of this head in the group
@@ -741,7 +742,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             EaterofWorldsHead gNPC = Main.npc[i].GetGlobalNPC<EaterofWorldsHead>();
                             gNPC.AttackTimer = 0;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 gNPC.AttackTimer += 60;
                             gNPC.UTurnTotalSpacingDistance = UTurnTotalSpacingDistance;
                             gNPC.UTurnIndividualSpacingPosition = headCounter;
@@ -843,7 +844,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (AttackTimer < 240) //cancel early and turn once we fly past player
             {
-                if (NPC.Center.Y < Target.Center.Y - (WorldSavingSystem.MasochistModeReal ? 200 : 450))
+                if (NPC.Center.Y < Target.Center.Y - (ModeHandler.MasochistMode ? 200 : 450))
                     AttackTimer = 239;
             }
             else if (AttackTimer == 240) //recalculate velocity to u-turn and dive back down in the same spacing over player
@@ -1012,7 +1013,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Movement(target, speed, 0.4f, 1f, turn);
 
                     //AttackTimer++;
-                    int x = WorldSavingSystem.MasochistModeReal ? 10 : 14;
+                    int x = ModeHandler.MasochistMode ? 10 : 14;
                     if (Timer >= dashEndlag)
                         x -= 4;
                     int freq = x + HeadCount * x;
@@ -1020,7 +1021,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     float telegraph = 25;
                     dir = NPC.velocity.SafeNormalize(dir);
                     float shotSpeed = 12;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         shotSpeed = 15;
                     if (Timer % freq < offset && Timer % freq > ((offset - telegraph) % freq))
                     {
@@ -1243,7 +1244,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.scale *= 2;
 
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 npc.dontTakeDamage = true;
         }
 

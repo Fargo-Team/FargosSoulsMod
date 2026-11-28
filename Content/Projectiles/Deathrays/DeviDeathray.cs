@@ -1,6 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             if (Length < MaxLength)
             {
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+                if (ModeHandler.MasochistMode && Main.getGoodWorld)
                     Length += 100;
                 else
                     Length += 50;

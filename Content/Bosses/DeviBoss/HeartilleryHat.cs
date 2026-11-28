@@ -1,7 +1,7 @@
 ﻿using System;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Projectile.spriteDirection = Projectile.direction = (cycle < MathHelper.Pi ? 1 : -1) * npc.direction;
                 Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, targetPos, Projectile.velocity, 2f, 2f);
 
-                int freq = WorldSavingSystem.MasochistModeReal ? 6 : 7;
+                int freq = ModeHandler.MasochistMode ? 6 : 7;
                 if (Math.Abs(cos) < 0.9f && Timer % freq == 0)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb, Projectile.Center);

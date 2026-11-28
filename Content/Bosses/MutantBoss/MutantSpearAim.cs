@@ -1,7 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<MutantBombSmall>(), 0, 0f, Projectile.owner);
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             float windupFraction = 0.5f;
             float extensionFraction;
             //dont do it for predictive aim
-            if (!WorldSavingSystem.MasochistModeReal && Projectile.ai[1] <= 1)
+            if (!ModeHandler.MasochistMode && Projectile.ai[1] <= 1)
             {
                 if (timeFraction > windupFraction) // rear back
                 {

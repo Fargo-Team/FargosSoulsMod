@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
-using Terraria;
+﻿using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
 
@@ -7,7 +6,7 @@ namespace FargowiltasSouls.Core.ItemDropRules.Conditions
 {
     public class LockOutsideofCelebSeed : IItemDropRuleCondition
     {
-        public bool CanDrop(DropAttemptInfo info) => !info.IsInSimulation && (Main.tenthAnniversaryWorld || !WorldSavingSystem.EternityMode);
+        public bool CanDrop(DropAttemptInfo info) => !info.IsInSimulation && (Main.tenthAnniversaryWorld || !ModeHandler.EternityMode);
 
         public bool CanShowItemDropInUI() => true;
 

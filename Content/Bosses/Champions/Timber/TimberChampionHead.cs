@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -148,8 +149,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         NPC.velocity *= 0.9f;
                     }
 
-                    int startRain = WorldSavingSystem.MasochistModeReal ? 120 : 150;
-                    int endRain = WorldSavingSystem.MasochistModeReal ? 270 : 300;
+                    int startRain = ModeHandler.MasochistMode ? 120 : 150;
+                    int endRain = ModeHandler.MasochistMode ? 270 : 300;
 
                     if (++NPC.ai[1] < startRain)
                     {
@@ -230,7 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         const int snowballThreshold = 2;
 
-                        if (NPC.ai[3] > snowballThreshold && WorldSavingSystem.EternityMode) //snowball shotgun
+                        if (NPC.ai[3] > snowballThreshold && ModeHandler.EternityMode) //snowball shotgun
                         {
                             bool feedbackFX = NPC.ai[2] == 1;
 
@@ -274,9 +275,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                 NPC.ai[2] = 0;
                                 NPC.ai[3]++;
                                 const float gravity = 0.2f;
-                                float time = WorldSavingSystem.MasochistModeReal ? 40f : 30f;
+                                float time = ModeHandler.MasochistMode ? 40f : 30f;
                                 Vector2 distance = player.Center - NPC.Center;
-                                if (WorldSavingSystem.MasochistModeReal)
+                                if (ModeHandler.MasochistMode)
                                     distance.X += player.velocity.X * time;
                                 distance.X /= time;
                                 distance.Y = distance.Y / time - 0.5f * gravity * time;
@@ -313,7 +314,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     break;
 
                 case 6:
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                         NPC.ai[1] -= 0.5f; //more time to kill lesser squrrls
                     goto case 0;
 
@@ -327,7 +328,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         if (NPC.ai[1] < noMoreChainsTime)
                         {
                             NPC.position += (player.position - player.oldPosition) / 2;
-                            if (WorldSavingSystem.EternityMode)
+                            if (ModeHandler.EternityMode)
                             {
                                 targetPos = player.Center + 150 * NPC.DirectionFrom(player.Center).RotatedBy(MathHelper.ToRadians(10));
                                 NPC.velocity = NPC.SafeDirectionTo(targetPos) * NPC.velocity.Length();
@@ -423,7 +424,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         int attackInterval = 6;
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             targetPos = player.Center;
                             targetPos.X += player.velocity.X * 45f;
@@ -466,7 +467,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                             NPC.ai[1]++;
 
-                            int end = WorldSavingSystem.MasochistModeReal ? 180 : 240;
+                            int end = ModeHandler.MasochistMode ? 180 : 240;
 
                             if (NPC.ai[1] % attackInterval == 0)
                             {
@@ -555,7 +556,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             float gravity = 0.6f;
             const float origTime = 75;
             float time = 60;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 time /= 2;
 
             gravity *= origTime / time;

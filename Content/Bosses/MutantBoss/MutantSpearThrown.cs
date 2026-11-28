@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 if (--Projectile.localAI[0] < 0)
                 {
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Projectile.localAI[0] = 3;
 
@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (Projectile.localAI[0] == 0)
                     Projectile.localAI[0] = Main.rand.Next(7);
 
-                int freq = WorldSavingSystem.MasochistModeReal ? 3 : 4;
+                int freq = ModeHandler.MasochistMode ? 3 : 4;
                 if (++Projectile.localAI[0] % freq == 0)
                 {
                     if (FargoSoulsUtil.HostCheck)
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1f;
-                SoundEngine.PlaySound(WorldSavingSystem.MasochistModeReal ? FargosSoundRegistry.PenetratorExplosion : FargosSoundRegistry.PenetratorThrow, Projectile.Center);
+                SoundEngine.PlaySound(ModeHandler.MasochistMode ? FargosSoundRegistry.PenetratorExplosion : FargosSoundRegistry.PenetratorThrow, Projectile.Center);
             }
 
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.ToRadians(135f);
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<MutantBombSmall>(), 0, 0f, Projectile.owner);
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
 
             TryLifeSteal(target.Center, target.whoAmI);

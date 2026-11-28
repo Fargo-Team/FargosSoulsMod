@@ -8,7 +8,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -228,7 +227,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     int addedThreshold = 180;
                                     if (EnteredPhase3)
                                         addedThreshold -= 30;
-                                    if (WorldSavingSystem.MasochistModeReal)
+                                    if (ModeHandler.MasochistMode)
                                         addedThreshold -= 30;
 
                                     if (TeleportTimer > TeleportThreshold + addedThreshold)
@@ -292,7 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (HandsCooldown <= 0)
                             {
                                 npc.velocity.X = 0;
-                                int attackDuration = WorldSavingSystem.MasochistModeReal ? 105 : 115;
+                                int attackDuration = ModeHandler.MasochistMode ? 105 : 115;
                                 int attackStart = 10;
                                 int endlag = 30;
                                 void SpawnHand(Vector2 dir)
@@ -343,7 +342,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (npc.ai[1] < 30)
                     {
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             npc.ai[1] += 0.5f;
                             npc.frameCounter += 0.5;
@@ -360,7 +359,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FirstFrameOfRubble)
                     {
                         FirstFrameOfRubble = false;
-                        float mult = Main.getGoodWorld ? WorldSavingSystem.MasochistModeReal ? 0f : 0f : 0.3f;
+                        float mult = Main.getGoodWorld ? ModeHandler.MasochistMode ? 0f : 0f : 0.3f;
                         npc.ai[1] = (int)(-telegraphTime * mult);
                     }
                     if (timer < telegraphTime)
@@ -404,7 +403,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case 3: //roar at 30, ends at ai1=60
                     WalkingSpeedUpTimer = 0;
 
-                    if (!WorldSavingSystem.MasochistModeReal && npc.ai[1] < 30)
+                    if (!ModeHandler.MasochistMode && npc.ai[1] < 30)
                     {
                         npc.ai[1] -= 0.5f;
                         npc.frameCounter -= 0.5;
@@ -480,7 +479,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.direction = LockDirection;
                         Vector2 eye = npc.Center + new Vector2(64 * npc.direction, -24f) * npc.scale;
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             const int desiredStartup = 40; //effectively changes startup from 50 to this value
                             const int threshold = 50 - desiredStartup / 2;
@@ -494,13 +493,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 const float baseIncrement = 0.33f;
                                 float increment = baseIncrement;
-                                //if (WorldSavingSystem.MasochistModeReal) increment *= 2;
+                                //if (ModeHandler.MasochistMode) increment *= 2;
 
                                 if (npc.ai[1] == 70) //shoot laser
                                 {
                                     float time = (90 - 70) / baseIncrement - 5;
                                     time *= 5; //account for the ray having extra updates
-                                    float rotation = MathHelper.Pi * (WorldSavingSystem.MasochistModeReal ? 1f : 0.8f) / time * -npc.direction;
+                                    float rotation = MathHelper.Pi * (ModeHandler.MasochistMode ? 1f : 0.8f) / time * -npc.direction;
 
                                     if (FargoSoulsUtil.HostCheck)
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), eye, Vector2.UnitY, ModContent.ProjectileType<DeerclopsDeathray>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 2f), 0f, Main.myPlayer, rotation, time);
@@ -612,7 +611,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             target.AddBuff(BuffID.Frostburn, 180);
             target.AddBuff(BuffID.BrokenArmor, 90);
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);
         }
 

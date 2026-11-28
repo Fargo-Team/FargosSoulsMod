@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void AI()
         {
-            float time = WorldSavingSystem.MasochistModeReal ? 12 : 20;
+            float time = ModeHandler.MasochistMode ? 12 : 20;
             if (++Projectile.ai[0] > time)
             {
                 Projectile.ai[0] = 0;

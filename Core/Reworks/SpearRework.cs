@@ -1,8 +1,6 @@
 ﻿using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Steamworks;
@@ -113,7 +111,7 @@ namespace FargowiltasSouls.Core.Reworks
             #endregion
         }
         public static bool Reworked(int spearType) => spearType > 0 && SpearReworksEnabled && ReworkedSpears.Contains(spearType);
-        public static bool SpearReworksEnabled => WorldSavingSystem.EternityMode && SoulConfig.Instance.WeaponReworks;
+        public static bool SpearReworksEnabled => ModeHandler.EternityMode && SoulConfig.Instance.WeaponReworks;
 
         public override void AI(Projectile projectile)
         {

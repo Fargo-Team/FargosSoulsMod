@@ -1,10 +1,9 @@
 ﻿
- 
+
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -44,7 +43,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                 }
 
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
-                    && WorldSavingSystem.MasochistModeReal && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5)
+                    && ModeHandler.MasochistMode && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5)
                 {
                     filter.SetFocusPosition(Main.npc[EModeGlobalNPC.mutantBoss].Center);
                 }

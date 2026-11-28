@@ -1,8 +1,8 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -104,16 +104,16 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 Projectile.rotation = Projectile.DirectionTo(Main.player[mutant.target].Center).ToRotation();
                                 MouthDust();
 
-                                int timeInterval = WorldSavingSystem.MasochistModeReal && Main.getGoodWorld ? 24 : 30;
+                                int timeInterval = ModeHandler.MasochistMode && Main.getGoodWorld ? 24 : 30;
                                 int attacksToDo = 4;
                                 if (Timer % timeInterval == 1 && FargoSoulsUtil.HostCheck)
                                 {
-                                    float spacing = WorldSavingSystem.MasochistModeReal ? 250 : 300;
+                                    float spacing = ModeHandler.MasochistMode ? 250 : 300;
                                     int step = (int)Timer / timeInterval % attacksToDo;
                                     float halfOffset = (int)Timer / timeInterval % (attacksToDo * 2) >= attacksToDo ? spacing / 2 : 0;
                                     for (int j = -1; j <= 1; j += 2)
                                     {
-                                        if (j == -1 && !WorldSavingSystem.MasochistModeReal)
+                                        if (j == -1 && !ModeHandler.MasochistMode)
                                             continue;
                                         Vector2 spawnPos = Projectile.Center;
                                         spawnPos.X += Projectile.direction * (spacing * step - halfOffset);
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 const int waveTime = 120;
                                 float sineTimer = Timer;
                                 if (useAltBehavior) sineTimer += waveTime / 2;
-                                float offset = WorldSavingSystem.MasochistModeReal ? 0.2f : 1.5f;
+                                float offset = ModeHandler.MasochistMode ? 0.2f : 1.5f;
                                 float oscillation = -maxRotationToDo * Projectile.direction * (offset + (float)Math.Sin(MathHelper.TwoPi / waveTime * sineTimer));
                                 Projectile.rotation += oscillation;
                             }
@@ -161,12 +161,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                                 MouthDust();
 
-                                int attackThreshold = WorldSavingSystem.MasochistModeReal && Main.getGoodWorld ? 8 : 10;
+                                int attackThreshold = ModeHandler.MasochistMode && Main.getGoodWorld ? 8 : 10;
                                 if (Timer % attackThreshold == 0 && FargoSoulsUtil.HostCheck)
                                 {
                                     const int max = 1;
                                     Vector2 baseTarget = mutant.Center;
-                                    baseTarget.Y -= 16 * (WorldSavingSystem.MasochistModeReal ? 30 : 40);
+                                    baseTarget.Y -= 16 * (ModeHandler.MasochistMode ? 30 : 40);
                                     float xVariance = mutant.ai[3];
                                     if (Main.rand.NextBool(6))
                                     {
@@ -229,7 +229,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (target.FargoSouls().BetsyDashing)
                 return;
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 

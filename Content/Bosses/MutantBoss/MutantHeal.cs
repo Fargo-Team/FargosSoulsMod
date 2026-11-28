@@ -1,9 +1,9 @@
-﻿ 
+﻿
 
 
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     ai0 -= 1;
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Projectile.Kill();
                         return;

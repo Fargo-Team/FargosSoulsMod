@@ -1,5 +1,5 @@
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int maxGhosts = WorldSavingSystem.MasochistModeReal ? 8 : 6;
+                    int maxGhosts = ModeHandler.MasochistMode ? 8 : 6;
                     for (int i = 0; i < maxGhosts; i++)
                     {
                         int flip = i % 2 == 0 ? -1 : 1;
@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     gunRotations[i] += flip * MathHelper.Pi * 1.75f / 240 * Main.rand.NextFloat(0.9f, 1.1f);
                 }
 
-                bool shouldKeepFiring = BehaviorTimer < -60 || WorldSavingSystem.MasochistModeReal;
+                bool shouldKeepFiring = BehaviorTimer < -60 || ModeHandler.MasochistMode;
                 if (ratio >= 1f && shouldKeepFiring)
                 {
                     AmIShooting = 1;
@@ -222,7 +222,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     if (BehaviorTimer > ramTime + 60)
                     {
                         //random bombardment
-                        if (BehaviorTimer < ramTime + ballsTime && BehaviorTimer % (WorldSavingSystem.MasochistModeReal ? 1 : 2) == 0)
+                        if (BehaviorTimer < ramTime + ballsTime && BehaviorTimer % (ModeHandler.MasochistMode ? 1 : 2) == 0)
                             ShootCannonball(Main.player[abom.target].Center, true);
 
                         //directly target player, force movement
@@ -287,7 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 

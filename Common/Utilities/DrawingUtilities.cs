@@ -4,7 +4,6 @@ using System.Reflection;
 using Daybreak.Common.Rendering;
 using FargowiltasSouls.Common.Graphics.Primitives;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -280,6 +279,6 @@ namespace FargowiltasSouls
 
         public static float MonitorResScale(Texture2D texture) => MonitorResOffset(texture).X;
 
-        public static bool EModeRespritesActive => WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+        public static bool EModeRespritesActive => ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
     }
 }

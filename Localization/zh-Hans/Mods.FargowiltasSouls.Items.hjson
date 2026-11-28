@@ -4733,11 +4733,6 @@ TailWhip: {
 		''' */
 }
 
-TrojanSquirrelUnfinished: {
-	// DisplayName: Trojan Squirrel Unfinished
-	// Tooltip: "'hi blast'"
-}
-
 ApprenticeBooster: {
 	// DisplayName: Apprentice Booster
 	// Tooltip: ""
@@ -4790,4 +4785,9 @@ DragonSeed: {
 SquirrelWorkshopPin: {
 	// DisplayName: Workshop Pin
 	// Tooltip: ""
+}
+
+BeaconofLight: {
+	// DisplayName: Beacon of Light
+	// Tooltip: Harness a fraction of the Hallow's power
 }

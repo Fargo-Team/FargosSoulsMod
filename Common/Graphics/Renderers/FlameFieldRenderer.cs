@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,17 +13,18 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 {
     public class FlameFieldRenderer : ModSystem
     {
-        public static ManagedRenderTarget RenderTarget;
+        public static RenderTarget2D RenderTarget;
         public int LastAbomDirection;
 
         public override void Load()
         {
             if (!Main.dedServ)
             {
+                var gd = Main.graphics.GraphicsDevice;
                 Main.QueueMainThreadAction(() =>
                 {
-                    RenderTarget = new(true, ManagedRenderTarget.CreateScreenSizedTarget);
-                    RenderTargetManager.RenderTargetUpdateLoopEvent += PrepareTarget;
+                    RenderTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
+                    Main.OnPreDraw += PrepareTarget;
                 });
             }
 
@@ -64,7 +66,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         }
         private static Core.WrapperShaderData<ShaderEffect.Projectiles.GenericDeathray.Parameters> GenericDeathray;
         private static Core.WrapperShaderData<ShaderEffect.Projectiles.FlameFieldShader.Parameters> FlameField;
-        private void PrepareTarget()
+        private void PrepareTarget(GameTime gameTime)
         {
             var projectiles = Main.projectile.Where(match => match.active && match.type == ModContent.ProjectileType<AbomDeathray>());
             if (!projectiles.Any())

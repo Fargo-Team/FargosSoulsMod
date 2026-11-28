@@ -46,17 +46,18 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
     public class ScreamParticleRenderer : ManualParticleRenderer<ScreamParticle>
     {
-        public static ManagedRenderTarget RenderTarget;
+        public static RenderTarget2D RenderTarget;
         public int Count => Particles.Count;
 
         public override void Load()
         {
             if (!Main.dedServ)
             {
+                var gd = Main.graphics.GraphicsDevice;
                 Main.QueueMainThreadAction(() =>
                 {
-                    RenderTarget = new(true, ManagedRenderTarget.CreateScreenSizedTarget);
-                    RenderTargetManager.RenderTargetUpdateLoopEvent += PrepareRenderTarget;
+                    RenderTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
+                    Main.OnPreDraw += PrepareRenderTarget;
                 });
             }
         }
@@ -83,7 +84,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White * particle.Settings.Opacity, 0, origin, particle.BurstScale, SpriteEffects.None, 0);
         }
 
-        private void PrepareRenderTarget()
+        private void PrepareRenderTarget(GameTime gameTime)
         {
             var instance = ModContent.GetInstance<ScreamParticleRenderer>();
             if (instance?.Particles.Count == 0)

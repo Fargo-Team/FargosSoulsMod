@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             public Vector2 Scale = scale;
         }
 
-        internal static ManagedRenderTarget DarknessTarget;
+        internal static RenderTarget2D DarknessTarget;
         private static Asset<Texture2D> LightTexture;
         private static List<SpotLight> ActiveSpotlights = [];
 
@@ -56,10 +56,11 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             {
                 LightTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/AdditiveTextures/Spotlight");
 
+                var gd = Main.graphics.GraphicsDevice;
                 Main.QueueMainThreadAction(() =>
                 {
-                    DarknessTarget = new(true, ManagedRenderTarget.CreateScreenSizedTarget);
-                    RenderTargetManager.RenderTargetUpdateLoopEvent += PrepareRenderTarget;
+                    DarknessTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
+                    Main.OnPreDraw += PrepareRenderTarget;
                 });
             }
         }
@@ -70,7 +71,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         }
 
         #region Render Target
-        private void PrepareRenderTarget()
+        private void PrepareRenderTarget(GameTime gametime)
         {
             if (!IsActive)
                 return;

@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (ItemTime < startTime + totDashTime * 3)
                     {
                         if (dashTimer == 0)
-                        {
+                        {   
                             npc.velocity.Y = Main.rand.NextFloat(10, 26) * (Main.rand.NextBool() ? 1 : -1);
                             if (npc.Center.Y > p.Center.Y + 200)
                                 npc.velocity.Y = -Main.rand.NextFloat(20f, 30f);
@@ -123,6 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         }
                         if (dashTimer < windupTime)
                         {
+                            Animation = 2;
                             npc.direction = npc.spriteDirection = Projectile.direction = Projectile.spriteDirection = npc.DirectionTo(p.Center).X.NonZeroSign();
                             SavedDirection = Projectile.direction;
                             Projectile.spriteDirection = SavedDirection * SwingSide;
@@ -143,6 +144,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         }
                         else
                         {
+                            Animation = 3;
                             if (dashTimer == windupTime)
                                 npc.velocity *= 0f;
                             npc.direction = npc.spriteDirection = SavedDirection;
@@ -257,6 +259,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             {
                 Projectile.Animate(LoopFrametime);
             }
+            else if (Animation == 3)
+                Projectile.frame = 0;
             if (Animation == 0 && Projectile.scale >= 0.95f) // start transform anim
             {
                 Animation = 1;
@@ -288,13 +292,15 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             var center = Projectile.GetDrawPosition();
 
             float transLerp = 0f;
-            if (Animation == 2)
+            if (Animation >= 2)
                 transLerp = 1f;
             if (Animation == 1)
                 transLerp = (float)(Projectile.frame * TransformFrametime + Projectile.frameCounter) / (float)(Main.projFrames[Type] * TransformFrametime);
 
             var staffTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand.Asset.Value;
+            var staffGlowTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingWand_glow.Asset.Value;
             var hatTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingAxehead.Asset.Value;
+            var hatGlowTex = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingAxehead_glow.Asset.Value;
 
             int staffWidth = staffTex.Width / 4;
             int staffHeight = staffTex.Height / Main.projFrames[Type];
@@ -316,8 +322,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             hatOrigin += Vector2.UnitX * staffFrame.Width * (1f - originLerp);
 
             Main.EntitySpriteDraw(staffTex, staffCenter, staffFrame, color, staffRot, staffOrigin, Projectile.scale, spef, 0);
+            Main.EntitySpriteDraw(staffGlowTex, staffCenter, staffFrame, Projectile.GetAlpha(Color.White), staffRot, staffOrigin, Projectile.scale, spef, 0);
             if (Animation != 0)
+            {
                 Main.EntitySpriteDraw(hatTex, hatCenter, hatFrame, color, hatRot, hatOrigin, Projectile.scale, spef, 0);
+                Main.EntitySpriteDraw(hatGlowTex, hatCenter, hatFrame, Projectile.GetAlpha(Color.White), hatRot, hatOrigin, Projectile.scale, spef, 0);
+            }
 
             return false;
         }

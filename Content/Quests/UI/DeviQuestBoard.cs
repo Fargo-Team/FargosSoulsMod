@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Quests.UI
         public override void OnLoad()
         {
             if (DeviQuest.ShouldLoad)
-                CombinedUI.AddUI<DeviQuestBoard>(Language.GetText("Mods.FargowiltasSouls.UI.DeviQuestBoard.Menu"), 5);
+                CombinedUI.AddUI<DeviQuestBoard>(FargoTexture.UI.CombinedUI.DeviQuestBoard.KEY, Language.GetText("Mods.FargowiltasSouls.UI.DeviQuestBoard.Menu"), 5);
         }
 
         public override void UpdateUI()

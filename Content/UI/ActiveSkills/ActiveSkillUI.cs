@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
 
         public override void OnLoad()
         {
-            CombinedUI.AddUI<ActiveSkillUI>(Language.GetText("Mods.FargowiltasSouls.UI.ActiveSkillMenu"), 4);
+            CombinedUI.AddUI<ActiveSkillUI>(FargoTexture.UI.CombinedUI.ActiveSkillMenu.KEY, Language.GetText("Mods.FargowiltasSouls.UI.ActiveSkillMenu"), 4);
         }
         public override void UpdateUI()
         {

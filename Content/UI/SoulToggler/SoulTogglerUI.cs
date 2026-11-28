@@ -197,7 +197,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         public override void OnLoad()
         {
-            CombinedUI.AddUI<SoulTogglerUI>(Language.GetText("Mods.FargowiltasSouls.UI.SoulToggler"), 3);
+            CombinedUI.AddUI<SoulTogglerUI>(FargoTexture.UI.CombinedUI.EffectToggler.KEY, Language.GetText("Mods.FargowiltasSouls.UI.SoulToggler"), 3);
         }
         public override void UpdateUI()
         {

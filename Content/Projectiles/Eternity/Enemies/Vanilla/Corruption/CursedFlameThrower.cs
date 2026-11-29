@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
             Projectile.aiStyle = -1;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
+            Projectile.ai[2] = -1;
         }
         public override void SetStaticDefaults()
         {
@@ -76,30 +77,36 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
         public override void AI()
         {
             int index = NPC.FindFirstNPC(NPCID.Spazmatism);
-            if (!index.IsWithinBounds(Main.maxNPCs))
+            if (index.IsWithinBounds(Main.maxNPCs))
+            {
+                NPC npc = Main.npc[index];
+                if (!(npc == null || !npc.active || npc.type != NPCID.Spazmatism))
+                {
+                    // if deathray attack end early and don't deal damage
+                    if (npc.ai[0] > 4f && npc.ai[1] == 0)
+                        Projectile.ai[1] = 1;
+
+                    if (npc.ai[2] > 50)
+                        Projectile.ai[1] = 1;
+
+                    Projectile.timeLeft++;
+                    Projectile.Center = npc.Center + npc.velocity.SafeNormalize(Vector2.UnitY) * 62;
+                    if (Projectile.ai[1] != 1)
+                        Projectile.rotation = npc.rotation + MathHelper.PiOver2;
+                }
+            }
+
+            else if (((int)Projectile.ai[2]).IsWithinBounds(Main.maxNPCs) && Main.npc[(int)Projectile.ai[2]] is NPC npc && npc != null && npc.active && npc.type == NPCID.Clinger)
+            {
+                Projectile.Center = npc.Center + npc.rotation.ToRotationVector2() * 30;
+                if (Projectile.ai[1] != 1)
+                    Projectile.rotation = npc.rotation;
+            }
+            else
             {
                 Projectile.Kill();
                 return;
             }
-
-            NPC npc = Main.npc[index];
-            if (npc == null || !npc.active || npc.type != NPCID.Spazmatism)
-            {   
-                Projectile.Kill();
-                return;
-            }
-
-            // if deathray attack end early and don't deal damage
-            if (npc.ai[0] > 4f && npc.ai[1] == 0)
-                Projectile.ai[1] = 1;
-            
-            if (npc.ai[2] > 50)
-                Projectile.ai[1] = 1;
-
-            Projectile.timeLeft++;
-            Projectile.Center = npc.Center + npc.velocity.SafeNormalize(Vector2.UnitY) * 62;
-            if (Projectile.ai[1] != 1)
-                Projectile.rotation = npc.rotation + MathHelper.PiOver2;
 
             Projectile.ai[0] += Projectile.ai[1] == 1 ? 0.45f : 0.3f;
             if (Projectile.ai[0] > halfRangeReduced * 1.1f && Projectile.ai[1] != 1)
@@ -129,6 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
                 Vector2 endPosition = projectilePosition + rotationVector * halfRange * 2;
                 float lerpValue = range + iteration * 0.06666667f;
                 int fat = (int)(lerpValue / 0.06666667f);
+                if (Projectile.ai[2] >= 0 && iteration+5 < 30 - (Projectile.timeLeft/4f)) continue;
                 lerpValue %= 1f;
                 if ((lerpValue <= range % 1f || Projectile.ai[0] >= halfRangeReduced) && (lerpValue >= range % 1f || Projectile.ai[0] < fullRangeReduced - halfRangeReduced))
                 {

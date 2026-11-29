@@ -853,6 +853,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int IntangibleTimer;
         public bool GoIntangibleAfterCoil;
         public int DisabledTime;
+        public int SpawnImmuneTime;
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -891,6 +892,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool SafePreAI(NPC npc)
         {
             bool result = base.SafePreAI(npc);
+
+            if (SpawnImmuneTime < 60 * 10)
+                SpawnImmuneTime++;
 
             if (npc.type == NPCID.TheDestroyerBody || npc.type == NPCID.TheDestroyerTail)
             {
@@ -1052,7 +1056,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 modifiers.FinalDamage *= 0.6f;
             }
 
-            if (Main.npc.Count(n => n.active && n.type == npc.type && n.Distance(npc.Center) < npc.width * 0.75) > 4)
+            if (SpawnImmuneTime < 60 * 10 && Main.npc.Count(n => n.active && n.type == npc.type && n.DistanceSQ(npc.Center) < (npc.width * 0.75f).Squared()) > 4)
             {
                 modifiers.Null();
             }

@@ -4637,7 +4637,11 @@ DragonSnatcherRelic: {
 
 DragonSeed: {
 	DisplayName: Dragon Seed
-	Tooltip: ""
+	Tooltip:
+	'''
+	Summons Dragon Snatcher
+	Drops rarely from any enemy in the jungle
+	'''
 }
 
 SquirrelWorkshopPin: {

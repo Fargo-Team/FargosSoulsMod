@@ -43,19 +43,6 @@ namespace FargowiltasSouls.Content.BossBars
                 life = npc.life + lifeSegments;
                 lifeMax = npc.lifeMax + trojanSquirrel.lifeMaxHead + trojanSquirrel.lifeMaxArms;
             }
-            else if (npc.type == NPCID.LunarTowerStardust)
-            {
-                int cellLife = 0;
-                int cellLifeMax = 0;
-                foreach (NPC n in Main.npc.Where(n => n.active && n.type == ModContent.NPCType<StardustMinion>() && n.ai[2] == npc.whoAmI && n.frame.Y == 0)) //frame check is to check if big
-                {
-                    cellLife += n.life;
-                    cellLifeMax += n.lifeMax;
-                }
-                life = npc.life + cellLife;
-                lifeMax = npc.lifeMax + cellLifeMax;
-                return true;
-            }
             else
             {
                 retval = false;

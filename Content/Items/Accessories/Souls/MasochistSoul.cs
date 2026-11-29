@@ -221,8 +221,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //sadism
             player.buffImmune[ModContent.BuffType<AnticoagulationBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<AntisocialBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<AtrophiedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
             player.buffImmune[ModContent.BuffType<ClippedWingsBuff>()] = true;
@@ -232,14 +230,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[ModContent.BuffType<FusedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
             player.buffImmune[ModContent.BuffType<MidasBuff>()] = true;
             player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
             player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<ReverseManaFlowBuff>()] = true;
             player.buffImmune[ModContent.BuffType<RottingBuff>()] = true;
             player.buffImmune[ModContent.BuffType<ShadowflameBuff>()] = true;
             player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;

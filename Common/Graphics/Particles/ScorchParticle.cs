@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             }
             else
             {
-                Velocity += Velocity * 0.05f;
+                //Velocity += Velocity * 0.05f;
             }
         }
 

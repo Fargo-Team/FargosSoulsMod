@@ -1198,15 +1198,16 @@ VerdantDoomsayerMask: {
 	// DisplayName: Verdant Doomsayer Mask
 	/* Tooltip:
 		'''
-		Grants immunity to knockback, Celestial Pillar debuffs and various arcane debuffs (hold [c/FF3399:{0}] to view all)
+		Grants immunity to knockback and various arcane debuffs (hold [c/FF3399:{0}] to view all)
+		[i:FargowiltasSouls/VerdantDoomsayerMask] Solar, Vortex, Nebula and Stardust Resonance affects all classes
 		[i:FargowiltasSouls/CelestialRune] You fire additional projectiles depending on current weapon class
 		[i:FargowiltasSouls/MagicalBulb] Increases life regeneration based on how much light you receive
 		'Always watching'
 		''' */
 	/* RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/VerdantDoomsayerMask] Atrophied, Jammed, Reverse Mana Flow, and Antisocial
 		Grants immunity to [i:FargowiltasSouls/MagicalBulb] Venom, Ivy Venom, [i:FargowiltasSouls/LihzahrdTreasureBox] Daybroken, Fused, and [i:FargowiltasSouls/CelestialRune] Marked for Death
+		[i:FargowiltasSouls/VerdantDoomsayerMask] Solar, Vortex, Nebula and Stardust Resonance affects all classes
 		[i:FargowiltasSouls/CelestialRune] You fire additional projectiles depending on current weapon class
 		[i:FargowiltasSouls/MagicalBulb] Increases life regeneration based on how much light you receive
 		'Always watching'
@@ -1946,7 +1947,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
 		[i:FargowiltasSouls/PureHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
 		[i:FargowiltasSouls/LithosphericLantern] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
-		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
+		[i:FargowiltasSouls/VerdantDoomsayerMask] Celestial Pillar resonance affects all classes, Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/MarkoftheMaster] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/MarkoftheMaster] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
 		[i:FargowiltasSouls/MarkoftheMaster] Summons a superpowered Eternal Eye to protect you

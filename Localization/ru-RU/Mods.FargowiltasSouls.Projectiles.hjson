@@ -1045,6 +1045,11 @@ TrueEyeMinion.DisplayName: Глаз Вечности
 PhantasmalEyeShot.DisplayName: Глаз Вечности
 MasterBeam.DisplayName: Луч Властителя
 TailWhipProj.DisplayName: Хвостохлыст
+// StormDiverShot.DisplayName: Storm Diver Shot
+// StormDiverChargedShot.DisplayName: Storm Diver Charged Shot
+// VortexianLaser.DisplayName: Vortexian Laser
+// AlienQueenShot.DisplayName: Alien Queen Shot
+// SolarBomb.DisplayName: Solar Bomb
 EridanusExplosion.DisplayName: Пуля Космоса
 EridanusMeteor.DisplayName: Метеор Космоса
 GlaiveLightning.DisplayName: Молния глефы
@@ -1076,3 +1081,4 @@ BurstingBulbCloud.DisplayName: Ядовитое облако
 BurstingBulbShockwave.DisplayName: Ударная волна
 // ShadowNinjaStar.DisplayName: Shadow Ninja Star
 // ShadowSpinScythe.DisplayName: Shadow Spin Scythe
+// StargazerLaser.DisplayName: Stargazer Laser

@@ -170,6 +170,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 d.position -= vel * 4;
                 d.noGravity = true;
             }
+
         }
         public override bool? CanHitNPC(NPC target)
         {

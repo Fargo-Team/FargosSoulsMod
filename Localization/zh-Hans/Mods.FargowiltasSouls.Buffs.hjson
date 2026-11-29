@@ -173,16 +173,6 @@ AnticoagulationBuff: {
 	Description: 生命流失，受伤时鲜血四溅，敌怪会吸收你溅出的鲜血并变得更强
 }
 
-AntisocialBuff: {
-	DisplayName: 社恐
-	Description: 你朋友很少，鞭子伤害也很低
-}
-
-AtrophiedBuff: {
-	DisplayName: 萎缩
-	Description: 你的肌肉正在退化
-}
-
 BerserkedBuff: {
 	DisplayName: 狂暴
 	Description: 攻击欲望增强，防御力减少，你控几不住你记己
@@ -251,11 +241,6 @@ IvyVenomBuff: {
 	DisplayName: 常春藤毒素
 	Description: 流失生命, 持续时间超过20秒时变为神经毒素
 	Transform: 你身上的常春藤毒素转变为了神经毒素！！
-}
-
-JammedBuff: {
-	DisplayName: 卡壳
-	Description: 你的远程武器出故障了
 }
 
 BoneFractureBuff: {
@@ -335,11 +320,6 @@ PungentGazeBuff: {
 RefreshedBuff: {
 	DisplayName: 焕然一新
 	Description: 机动性提升，飞行时间延长
-}
-
-ReverseManaFlowBuff: {
-	DisplayName: 魔力逆流
-	Description: 你的魔法武器会锁定一段时间魔力 // for patch
 }
 
 RottingBuff: {
@@ -830,4 +810,24 @@ ApprenticeBuff: {
 ApprenticeWillBuff: {
 	// DisplayName: Apprentice Will Buff
 	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
+}
+
+NebulaResonance: {
+	// DisplayName: Nebula Resonance
+	// Description: 1.3x magic damage
+}
+
+SolarResonance: {
+	// DisplayName: Solar Resonance
+	// Description: 1.3x melee damage
+}
+
+StardustResonance: {
+	// DisplayName: Stardust Resonance
+	// Description: 1.3x summon damage
+}
+
+VortexResonance: {
+	// DisplayName: Vortex Resonance
+	// Description: 1.3x ranged damage
 }

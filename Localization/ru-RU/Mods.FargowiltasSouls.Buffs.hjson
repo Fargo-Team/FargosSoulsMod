@@ -173,16 +173,6 @@ AnticoagulationBuff: {
 	Description: При получении урона проливаете кровь, которая усиляет врагов
 }
 
-AntisocialBuff: {
-	DisplayName: Необщительность
-	Description: У вас меньше друзей и урона хлыстов
-}
-
-AtrophiedBuff: {
-	DisplayName: Атрофия
-	Description: Ваши мышцы деградируют
-}
-
 BerserkedBuff: {
 	DisplayName: Свирепость
 	Description: Скорость атаки увеличена, защита снижена, вы не можете себя контролировать
@@ -251,11 +241,6 @@ IvyVenomBuff: {
 	DisplayName: Яд плюща
 	Description: Вы теряете здоровье, яд плюща станет нейротоксином на 20-й секунде
 	Transform: Ваш яд плюща стал нейротоксином!!
-}
-
-JammedBuff: {
-	DisplayName: Заклинило
-	Description: Ваше стрелковое оружие неисправно
 }
 
 BoneFractureBuff: {
@@ -339,11 +324,6 @@ PungentGazeBuff: {
 RefreshedBuff: {
 	DisplayName: Освежение
 	Description: Мобильность и время полёта увеличены
-}
-
-ReverseManaFlowBuff: {
-	DisplayName: Обратный поток маны
-	Description: Ваши магические оружия ненадолго останавливает вашу ману
 }
 
 RottingBuff: {
@@ -834,4 +814,24 @@ ApprenticeBuff: {
 ApprenticeWillBuff: {
 	DisplayName: Воля ученика
 	Description: Ваша броня ослабела
+}
+
+NebulaResonance: {
+	// DisplayName: Nebula Resonance
+	// Description: 1.3x magic damage
+}
+
+SolarResonance: {
+	// DisplayName: Solar Resonance
+	// Description: 1.3x melee damage
+}
+
+StardustResonance: {
+	// DisplayName: Stardust Resonance
+	// Description: 1.3x summon damage
+}
+
+VortexResonance: {
+	// DisplayName: Vortex Resonance
+	// Description: 1.3x ranged damage
 }

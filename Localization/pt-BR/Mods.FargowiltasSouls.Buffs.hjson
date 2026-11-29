@@ -173,16 +173,6 @@ AnticoagulationBuff: {
 	// Description: You shed blood when hurt that empowers enemies
 }
 
-AntisocialBuff: {
-	// DisplayName: Antisocial
-	// Description: You have less friends and whip damage
-}
-
-AtrophiedBuff: {
-	// DisplayName: Atrophied
-	// Description: Your muscles are deteriorating
-}
-
 BerserkedBuff: {
 	// DisplayName: Berserked
 	// Description: Increased attack speed, decreased defense, and you cannot control yourself
@@ -253,11 +243,6 @@ IvyVenomBuff: {
 	Transform: A sua Peçonha de Hera se tornou Neurotoxina!!
 }
 
-JammedBuff: {
-	// DisplayName: Jammed
-	// Description: Your ranged weapons are faulty
-}
-
 BoneFractureBuff: {
 	// DisplayName: Bone Fracture
 	// Description: Item speed reduced
@@ -300,7 +285,7 @@ NeurotoxinBuff: {
 }
 
 PoweroftheCosmosBuff: {
-	// DisplayName: Power of the Cosmos
+	// DisplayName: Cosmic Resonance
 	/* Description:
 		'''
 		Weapons matching Moon Lord's lunar phase deal 1.75x damage!
@@ -339,11 +324,6 @@ PungentGazeBuff: {
 RefreshedBuff: {
 	// DisplayName: Refreshed
 	// Description: Increased mobility and flight time
-}
-
-ReverseManaFlowBuff: {
-	// DisplayName: Reverse Mana Flow
-	// Description: Your magic weapons lock your mana for a duration
 }
 
 RottingBuff: {
@@ -834,4 +814,24 @@ ApprenticeBuff: {
 ApprenticeWillBuff: {
 	// DisplayName: Apprentice Will Buff
 	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
+}
+
+NebulaResonance: {
+	// DisplayName: Nebula Resonance
+	// Description: 1.3x magic damage
+}
+
+SolarResonance: {
+	// DisplayName: Solar Resonance
+	// Description: 1.3x melee damage
+}
+
+StardustResonance: {
+	// DisplayName: Stardust Resonance
+	// Description: 1.3x summon damage
+}
+
+VortexResonance: {
+	// DisplayName: Vortex Resonance
+	// Description: 1.3x ranged damage
 }

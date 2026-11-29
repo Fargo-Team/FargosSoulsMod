@@ -1045,6 +1045,11 @@ TrueEyeMinion.DisplayName: Eternal Eye
 PhantasmalEyeShot.DisplayName: Eternal Eye
 MasterBeam.DisplayName: Master Beam
 TailWhipProj.DisplayName: Tail Whip
+StormDiverShot.DisplayName: Storm Diver Shot
+StormDiverChargedShot.DisplayName: Storm Diver Charged Shot
+VortexianLaser.DisplayName: Vortexian Laser
+AlienQueenShot.DisplayName: Alien Queen Shot
+SolarBomb.DisplayName: Solar Bomb
 EridanusExplosion.DisplayName: Eridanus Bullet
 EridanusMeteor.DisplayName: Eridanus Meteor
 GlaiveLightning.DisplayName: Glaive Lightning
@@ -1076,3 +1081,4 @@ BurstingBulbCloud.DisplayName: Venom Cloud
 BurstingBulbShockwave.DisplayName: Shockwave
 ShadowNinjaStar.DisplayName: Shadow Ninja Star
 ShadowSpinScythe.DisplayName: Shadow Spin Scythe
+StargazerLaser.DisplayName: Stargazer Laser

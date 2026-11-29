@@ -132,13 +132,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
             target.velocity.Y = -10f;
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
-            switch ((int)Projectile.ai[0])
-            {
-                case 0: target.AddBuff(ModContent.BuffType<ReverseManaFlowBuff>(), 360); break; //nebula
-                case 1: target.AddBuff(ModContent.BuffType<AtrophiedBuff>(), 360); break; //solar
-                case 2: target.AddBuff(ModContent.BuffType<JammedBuff>(), 360); break; //vortex
-                default: target.AddBuff(ModContent.BuffType<AntisocialBuff>(), 360); break; //stardust
-            }
             Projectile.timeLeft = 0;
         }
 

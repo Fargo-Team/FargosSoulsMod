@@ -1132,22 +1132,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.timeLeft = 30;
                     break;
 
-                case ProjectileID.TowerDamageBolt:
-                    if (!firstTickAICheckDone)
-                    {
-                        NPC npc = FargoSoulsUtil.NPCExists(projectile.ai[0], NPCID.LunarTowerNebula, NPCID.LunarTowerSolar, NPCID.LunarTowerStardust, NPCID.LunarTowerVortex);
-                        if (npc != null)
-                        {
-                            //not kill, because kill decrements shield
-                            if (projectile.Distance(npc.Center) > 4000)
-                                projectile.active = false;
-                            int p = Player.FindClosest(projectile.Center, 0, 0);
-                            if (p != -1 && !(Main.player[p].active && npc.Distance(Main.player[p].Center) < 4000))
-                                projectile.active = false;
-                        }
-                    }
-                    break;
-
                 case ProjectileID.Sharknado: //this only runs after changes in preAI() finish blocking it
                 case ProjectileID.Cthulunado:
                     EModeCanHurt = true;
@@ -2140,20 +2124,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.DD2DrakinShot:
                     target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 240);
-                    break;
-
-                case ProjectileID.NebulaSphere:
-                case ProjectileID.NebulaLaser:
-                case ProjectileID.NebulaBolt:
-                    target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
-                    target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
-                    break;
-
-                case ProjectileID.StardustJellyfishSmall:
-                case ProjectileID.StardustSoldierLaser:
-                case ProjectileID.Twinkle:
-                    target.AddBuff(BuffID.Obstructed, 20);
-                    target.AddBuff(BuffID.Blackout, 300);
                     break;
 
                 case ProjectileID.Sharknado:

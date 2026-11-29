@@ -54,23 +54,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public override void OnKill(int timeLeft)
         {
-            switch (Projectile.ai[0])
-            {
-                case 1: //solar pillar flamepillar
-                    {
-                        SoundEngine.PlaySound(SoundID.Item34, Projectile.Center);
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<SolarFlamePillar>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
-                        }
-                        break;
-                    }
-                default:
-                    {
-                        Main.NewText("you shouldn't be seeing this, show javyz");
-                        break;
-                    }
-            }
+
 
         }
     }

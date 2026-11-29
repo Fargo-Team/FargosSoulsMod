@@ -375,7 +375,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             ChlorophyteEnchantActive = false;
 
 
-
+            VerdantMask = false;
             ApprenticeForceList = new List<int>();
             ApprenticeBuffActive = false;
             MonkEnchantActive = false;

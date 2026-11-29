@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
+            fargoPlayer.VerdantMask = false;
 
             //magical bulb
             MagicalBulb.AddEffects(player, Item);
@@ -54,12 +55,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //celestial rune
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
             player.AddEffect<CelestialRuneAttacks>(Item);
-
-            //chalice
-            player.buffImmune[ModContent.BuffType<AtrophiedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<ReverseManaFlowBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<AntisocialBuff>()] = true;
 
         }
         public override void AddRecipes()

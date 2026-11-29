@@ -74,13 +74,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
         {
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 300);
-            switch ((int)Projectile.ai[0])
-            {
-                case 0: target.AddBuff(ModContent.BuffType<ReverseManaFlowBuff>(), 180); break; //nebula
-                case 1: target.AddBuff(ModContent.BuffType<AtrophiedBuff>(), 180); break; //solar
-                case 2: target.AddBuff(ModContent.BuffType<JammedBuff>(), 180); break; //vortex
-                default: target.AddBuff(ModContent.BuffType<AntisocialBuff>(), 180); break; //stardust
-            }
         }
 
         public override Color? GetAlpha(Color lightColor)

@@ -239,6 +239,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Probes;
 
         //verdant doomsayer mask
+        public bool VerdantMask;
         public bool PlanterasChild;
         public Item LihzahrdTreasureBoxItem;
         public int GroundPound;

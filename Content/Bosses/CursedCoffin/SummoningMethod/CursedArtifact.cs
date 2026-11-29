@@ -1,9 +1,6 @@
 using Fargowiltas.Common.Systems;
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.WorldGeneration;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -13,7 +10,7 @@ using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
-{ 
+{
     public class CursedArtifact : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.SummoningMethod.CursedArtifact.KEY;
@@ -25,6 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             Item.ResearchUnlockCount = 1;
 
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<InstaCoffinChamber>();
+            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
         }
 
         public override void SetDefaults()

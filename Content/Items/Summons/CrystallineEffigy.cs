@@ -1,6 +1,4 @@
- 
 using FargowiltasSouls.Content.Bosses.Lifelight;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -16,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 5;
+            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
         }
 
         public override void SetDefaults()

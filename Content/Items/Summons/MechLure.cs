@@ -1,5 +1,4 @@
-﻿ 
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
+﻿using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
@@ -16,6 +15,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 5;
+            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
         }
 
         public override void SetDefaults()

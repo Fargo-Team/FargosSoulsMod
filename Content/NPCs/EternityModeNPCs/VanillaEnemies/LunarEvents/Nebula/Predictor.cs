@@ -3,6 +3,7 @@ using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -136,7 +137,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public override void PostAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour || !applies)
+            if (!ModeHandler.EternityMode || !ModeHandler.EternityVanillaBehaviour || !applies)
                 return;
             if (projectile.ai[0] == 10f)
                 savedDir = projectile.velocity.SafeNormalize(Vector2.Zero);

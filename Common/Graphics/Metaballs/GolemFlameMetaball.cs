@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
         }
         public override void PrepareShaderForTarget(int layerIndex)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Shader ??= ShaderEffect.FlameMetaballShader.CreateAutoloadPass();
             var texture = FargoTexture.Noise.HarshNoise.Asset;
             Main.graphics.GraphicsDevice.Textures[1] = texture.Value;

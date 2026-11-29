@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public static void DoDeathEvents(On_NPC.orig_DoDeathEvents orig, NPC self, Player closestPlayer)
         {
-            if (WorldSavingSystem.EternityMode) // prevent npcs from counting to pillar progress
+            if (ModeHandler.EternityMode) // prevent npcs from counting to pillar progress
             {
                 if (self.type is NPCID.SolarDrakomireRider or NPCID.SolarSpearman)
                     return;
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             if (spawnInfo.Player.ZoneTowerSolar)
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
             if (player.ZoneTowerSolar)
             {
@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         public static int VortexPillarHealth => 20;
         public static int NebulaPillarHealth => 25;
         public static int StardustPillarHealth => 50;
-        public static bool Condition => WorldSavingSystem.EternityMode;
+        public static bool Condition => ModeHandler.EternityMode;
         public override void Load()
         {
             On_SolarFlarePillarBigProgressBar.GetCurrentShieldValue += SolarFlare_GetCurrentShieldValue;

@@ -3,6 +3,7 @@ using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -77,12 +78,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public override void PostAI(Projectile projectile)
         {
-            if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour || !applies)
+            if (!ModeHandler.EternityMode || !ModeHandler.EternityVanillaBehaviour || !applies)
                 return;
         }
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
-            if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour || !applies)
+            if (!ModeHandler.EternityMode || !ModeHandler.EternityVanillaBehaviour || !applies)
                 return true;
 
             Vector2 vec = (projectile.rotation - MathHelper.PiOver2 * projectile.spriteDirection).ToRotationVector2();

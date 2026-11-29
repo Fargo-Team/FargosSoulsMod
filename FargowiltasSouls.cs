@@ -44,7 +44,6 @@ using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;

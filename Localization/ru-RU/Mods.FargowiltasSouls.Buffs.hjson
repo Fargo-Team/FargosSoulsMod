@@ -285,7 +285,7 @@ NeurotoxinBuff: {
 }
 
 PoweroftheCosmosBuff: {
-	DisplayName: Силы Космоса
+	DisplayName: Космический резонанс
 	Description:
 		'''
 		Оружия, совпадающие с фазой Лунного лорда, наносят в 1,75 раза больше урона!
@@ -817,21 +817,21 @@ ApprenticeWillBuff: {
 }
 
 NebulaResonance: {
-	// DisplayName: Nebula Resonance
-	// Description: 1.3x magic damage
+	DisplayName: Резонанс туманности
+	Description: Магический урон увеличен в 1,3 раза
 }
 
 SolarResonance: {
-	// DisplayName: Solar Resonance
-	// Description: 1.3x melee damage
+	DisplayName: Резонанс солнца
+	Description: Ближний урон увеличен в 1,3 раза
 }
 
 StardustResonance: {
-	// DisplayName: Stardust Resonance
-	// Description: 1.3x summon damage
+	DisplayName: Резонанс звёздной пыли
+	Description: Призывательный урон увеличен в 1,3 раза
 }
 
 VortexResonance: {
-	// DisplayName: Vortex Resonance
-	// Description: 1.3x ranged damage
+	DisplayName: Резонанс вихря
+	Description: Стрелковый урон увеличен в 1,3 раза
 }

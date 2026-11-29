@@ -1618,6 +1618,7 @@ SaucerControlConsole: {
 		'Basta mantê-lo no modo avião'
 		'''
 	// VanityTooltip: Press the Ammo Cycle key to cycle ammos
+	// NerfTooltip: Reduced damage before Golem is defeated
 }
 
 SecurityWallet: {

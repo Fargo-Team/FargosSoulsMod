@@ -9,13 +9,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class SaucerRocket : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_448";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.SaucerMissile);
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 3;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.MinionShot[Projectile.type] = true;
+            Main.projFrames[Type] = 3;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionShot[Type] = true;
         }
 
         public override void SetDefaults()
@@ -143,8 +143,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Vector2 vel = (Main.rand.NextFloat() * ((float)Math.PI * 2f) + i * ((float)Math.PI * 2f)).ToRotationVector2() * (4f + Main.rand.NextFloat() * 2f);
                         int c = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel + Vector2.UnitY * -1f, Projectile.ai[2] == 8 ? ProjectileID.ClusterSnowmanFragmentsII : ProjectileID.ClusterSnowmanFragmentsI, Projectile.damage / 2, 0f, Projectile.owner);
                         Main.projectile[c].timeLeft -= Main.rand.Next(30);
-                        Main.projectile[c].usesIDStaticNPCImmunity = true;
-                        Main.projectile[c].idStaticNPCHitCooldown = 10; //todo: shared static
                     }
                 }
             }
@@ -173,6 +171,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override Color? GetAlpha(Color lightColor)
         {
             return Color.White * Projectile.Opacity;
+        }
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            modifiers.ScalingArmorPenetration += MiniSaucer.ScalingArmorPenetration;
         }
     }
 }

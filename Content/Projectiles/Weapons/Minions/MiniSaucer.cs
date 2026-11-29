@@ -1,9 +1,10 @@
- 
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -15,9 +16,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
 
         public override void SetDefaults()
@@ -40,14 +41,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         private bool hoverleft;
         private bool reposition;
         private Vector2 hoverrng;
-        public static Item FakeItem = null; // fake item exclusively used so that the accessory consumes ammo using vanilla method
+        public static Item? FakeItem = null; // fake item exclusively used so that the accessory consumes ammo using vanilla method
 
         public void ConsumeAmmo(int ammoid)
         {
             if (FakeItem == null || FakeItem.useAmmo != ammoid)
             {
-                FakeItem = new Item();
-                FakeItem.useAmmo = Main.LocalPlayer.FindAmmo([AmmoID.Arrow, AmmoID.Bullet, AmmoID.Rocket, AmmoID.CandyCorn, AmmoID.Stake]).ammo;
+                FakeItem = new Item
+                {
+                    useAmmo = Main.LocalPlayer.FindAmmo([AmmoID.Arrow, AmmoID.Bullet, AmmoID.Rocket, AmmoID.CandyCorn, AmmoID.Stake]).ammo
+                };
             }
             if (Main.rand.NextBool(3)) //66% chance to not consume
                 Main.player[Projectile.owner].PickAmmo(FakeItem, out int _, out float _, out int _, out float _, out int _);
@@ -73,49 +76,61 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             };
         }
 
+        public static class AttackCooldown
+        {
+            public static int Bullets => 12;
+            public static int Arrows => 40;
+            public static int Rockets => 120;
+        }
+
+        public static class AttackMode
+        {
+            public const int Default = 0;
+            public const int Bullets = 1;
+            public const int Arrows = 2;
+            public const int Rockets = 3;
+        }
+
+        public static string ShotSourceString => "MiniSaucerShot";
+        public static float ScalingArmorPenetration => 0.33f;
+
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            NPC target = null;
+            NPC? target = null;
             Item ammo = player.FindAmmo([AmmoID.Arrow, AmmoID.Bullet, AmmoID.Rocket, AmmoID.CandyCorn, AmmoID.Stake]);
-            int damage = (int)((UfoMinionEffect.BaseDamage(player) + ammo.damage) * player.ActualClassDamage(DamageClass.Ranged));
+            int damage = (int)player.GetTotalDamage(DamageClass.Ranged).ApplyTo(UfoMinionEffect.BaseDamage(player) + ammo.damage);
             float shotspeed = ammo.shootSpeed + 14;
-            bool sotm = player.FargoSouls().SoulofTheMaster;
 
-            int switcher = (ammo.ammo == AmmoID.Bullet || ammo.ammo == AmmoID.CandyCorn) ? 1 : (ammo.ammo == AmmoID.Arrow || ammo.ammo == AmmoID.Stake) ? 2 : ammo.ammo == AmmoID.Rocket ? 3 : 4;
-            if (player.active && !player.dead && player.FargoSouls().MiniSaucer)
+            int switcher = (ammo.ammo == AmmoID.Bullet || ammo.ammo == AmmoID.CandyCorn) ? AttackMode.Bullets : (ammo.ammo == AmmoID.Arrow || ammo.ammo == AmmoID.Stake) ? AttackMode.Arrows : ammo.ammo == AmmoID.Rocket ? AttackMode.Rockets : AttackMode.Default;
+            if (player.Alive() && player.FargoSouls().MiniSaucer)
                 Projectile.timeLeft = 2;
 
-            if (HitTarget.IsWithinBounds(Main.maxNPCs) && Main.npc[HitTarget] is NPC npc && npc.active && npc.CanBeChasedBy())
+            if (HitTarget.IsWithinBounds(Main.maxNPCs) && Main.npc[HitTarget] is NPC npc && npc.CanBeChasedBy())
                 target = npc;
 
 
-            if (target != null && PlayerHitTimer > 0 && switcher != 4)
+            if (target != null && PlayerHitTimer > 0 && switcher != AttackMode.Default)
             {
                 PlayerHitTimer--;
                 AttackTimer++;
                 switch (switcher) //attacks
                 {
-                    case 1: //bullets
+                    case AttackMode.Bullets:
                         HoveringMovement(target.Top, target.Center);
-                        if (AttackTimer >= (sotm ? 16 : 12) && Projectile.owner == Main.myPlayer)
+                        if (AttackTimer >= AttackCooldown.Bullets)
                         {
                             AttackTimer = 0;
-                            int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity, Vector2.UnitX.RotatedBy(Projectile.rotation + MathHelper.PiOver2) * shotspeed, ammo.shoot, damage, ammo.knockBack / 2, player.whoAmI);
-                            if (p != Main.maxProjectiles)
+                            if (Projectile.owner == Main.myPlayer)
                             {
-                                if ((Main.projectile[p].penetrate > 1 || Main.projectile[p].penetrate <= -1) && !Main.projectile[p].usesIDStaticNPCImmunity && !Main.projectile[p].usesLocalNPCImmunity)
-                                {
-                                    Main.projectile[p].usesIDStaticNPCImmunity = true;
-                                    Main.projectile[p].idStaticNPCHitCooldown = 10; //todo: shared static iframes between different proj types
-                                }
+                                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(ShotSourceString), Projectile.Center + Projectile.velocity, Vector2.UnitX.RotatedBy(Projectile.rotation + MathHelper.PiOver2) * shotspeed, ammo.shoot, damage, ammo.knockBack / 2, player.whoAmI);
+                                ConsumeAmmo(ammo.ammo);
                             }
                             SoundEngine.PlaySound(SoundID.Item11 with { Volume = 0.5f }, Projectile.Center);
-                            ConsumeAmmo(ammo.ammo);
                         }
                         break;
 
-                    case 2: //arrows
+                    case AttackMode.Arrows:
                         if (reposition)
                         {
                             float reporng = 64;
@@ -126,31 +141,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, pos + hoverrng, Projectile.velocity, 1.5f, 1.5f);
                         Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.DirectionTo(target.Center).ToRotation() - MathHelper.PiOver2, 0.2f);
 
-                        if (Projectile.Distance(pos + hoverrng) < 64f)
+                        if (Projectile.DistanceSQ(pos + hoverrng) < 64f.Squared())
                         {
-                            if (AttackTimer >= (sotm ? 40 : 30) && AttackTimer % 6 == 0 && Projectile.owner == Main.myPlayer)
+                            if (AttackTimer >= AttackCooldown.Arrows / 2 && AttackTimer % (AttackCooldown.Arrows / 10) == 0)
                             {
-                                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity, Vector2.UnitX.RotatedBy(Projectile.rotation + MathHelper.PiOver2) * shotspeed, ammo.shoot, damage, ammo.knockBack / 2, player.whoAmI);
-                                if (p != Main.maxProjectiles)
+                                if (Projectile.owner == Main.myPlayer)
                                 {
-                                    if ((Main.projectile[p].penetrate > 1 || Main.projectile[p].penetrate <= -1) && !Main.projectile[p].usesIDStaticNPCImmunity && !Main.projectile[p].usesLocalNPCImmunity)
-                                    {
-                                        Main.projectile[p].usesIDStaticNPCImmunity = true;
-                                        Main.projectile[p].idStaticNPCHitCooldown = 10; //todo: shared static iframes between different proj types
-                                    }
+                                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(ShotSourceString), Projectile.Center + Projectile.velocity, Vector2.UnitX.RotatedBy(Projectile.rotation + MathHelper.PiOver2) * shotspeed, ammo.shoot, damage, ammo.knockBack / 2, player.whoAmI);
+                                    ConsumeAmmo(ammo.ammo);
                                 }
                                 SoundEngine.PlaySound(SoundID.Item5 with { Volume = 0.5f }, Projectile.Center);
-                                ConsumeAmmo(ammo.ammo);
                             }
                         }
-                        if (AttackTimer >= 60)
+                        if (AttackTimer >= AttackCooldown.Arrows)
                         {
                             AttackTimer = 0;
                             reposition = true;
                         }
                         break;
 
-                    case 3: //rockets
+                    case AttackMode.Rockets:
                         if (reposition)
                         {
                             if (hoverleft) hoverleft = false;
@@ -160,7 +170,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         float rotation;
                         Vector2 corner = hoverleft ? target.TopLeft : target.TopRight;
                         Vector2 dest = new(corner.X + target.width * 3 * (hoverleft ? 1 : -1), corner.Y - target.height * 1.5f);
-                        if (Projectile.Center.Distance(dest) > 4f)
+                        if (Projectile.Center.DistanceSQ(dest) > 4f.Squared())
                         {
                             Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, dest, Projectile.velocity, 1f, 1.5f);
                             rotation = dest.X > Projectile.Center.X ? 0.5f : -0.5f;
@@ -173,21 +183,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         }
                         Projectile.rotation = Projectile.rotation.AngleLerp(rotation, 0.2f);
 
-                        if (AttackTimer >= (sotm ? 80 : 60) && AttackTimer % 12 == 0 && Projectile.owner == Main.myPlayer)
+                        if (AttackTimer >= AttackCooldown.Rockets / 2 && AttackTimer % (AttackCooldown.Rockets / 10) == 0)
                         {
-                            int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity, Vector2.UnitX.RotatedBy(Projectile.rotation).RotatedByRandom(MathHelper.TwoPi) * shotspeed, ModContent.ProjectileType<SaucerRocket>(), damage, ammo.knockBack / 2, player.whoAmI, target.whoAmI, 20f, RocketTypeAi(ammo.type));
-                            if (p != Main.maxProjectiles)
+                            if (Projectile.owner == Main.myPlayer)
                             {
-                                if ((Main.projectile[p].penetrate > 1 || Main.projectile[p].penetrate <= -1) && !Main.projectile[p].usesIDStaticNPCImmunity && !Main.projectile[p].usesLocalNPCImmunity)
-                                {
-                                    Main.projectile[p].usesIDStaticNPCImmunity = true;
-                                    Main.projectile[p].idStaticNPCHitCooldown = 10; //todo: shared static iframes between different proj types
-                                }
+                                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity, Vector2.UnitX.RotatedBy(Projectile.rotation).RotatedByRandom(MathHelper.TwoPi) * shotspeed, ModContent.ProjectileType<SaucerRocket>(), damage, ammo.knockBack / 2, player.whoAmI, target.whoAmI, 20f, RocketTypeAi(ammo.type));
+                                ConsumeAmmo(ammo.ammo);
                             }
                             SoundEngine.PlaySound(SoundID.Item39, Projectile.Center);
-                            ConsumeAmmo(ammo.ammo);
                         }
-                        if (AttackTimer >= 120)
+                        if (AttackTimer >= AttackCooldown.Rockets)
                         {
                             AttackTimer = 0;
                             reposition = true;
@@ -206,7 +211,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 HoveringMovement(player.Top, player.Center);
             }
 
-            if (Projectile.Distance(player.Center) > 2000)
+            float dist = Projectile.DistanceSQ(player.Center);
+            if ((switcher == AttackMode.Default && dist > 2000f.Squared()) || (switcher != AttackMode.Default && dist > 3500f.Squared()))
             {
                 AttackTimer = 0;
                 Projectile.Center = player.Center;
@@ -239,5 +245,70 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
+    }
+    public class MiniSaucerGlobalProjectile : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+        public bool SharedIFrames;
+        public bool SourceWasSaucer;
+        public int Frames = 10;
+        public override void OnSpawn(Projectile projectile, IEntitySource source)
+        {
+            if (source?.Context == MiniSaucer.ShotSourceString
+                || (source is EntitySource_Parent e && e.Entity is Projectile p
+                    && (p.type == ModContent.ProjectileType<SaucerRocket>() || p.GetGlobalProjectile(this).SourceWasSaucer)))
+            {
+                SourceWasSaucer = true;
+                if (!projectile.usesLocalNPCImmunity
+                    && (projectile.penetrate > 1 || projectile.penetrate <= -1 || ImmunitySystem.ExemptTypes[projectile.type]))
+                {
+                    SharedIFrames = true;
+                    projectile.usesIDStaticNPCImmunity = false;
+                    if (projectile.idStaticNPCHitCooldown != -1)
+                    {
+                        Frames = projectile.idStaticNPCHitCooldown;
+                        projectile.idStaticNPCHitCooldown = -1;
+                    }
+                    projectile.usesLocalNPCImmunity = true;
+                    projectile.localNPCHitCooldown = Frames;
+                }
+            }
+        }
+        public override bool? CanHitNPC(Projectile projectile, NPC target)
+        {
+            if (SharedIFrames && ImmunitySystem.PerIDStaticNPCImmunity[projectile.type, target.whoAmI] > Main.GameUpdateCount)
+                return false;
+            return base.CanHitNPC(projectile, target);
+        }
+        public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (SourceWasSaucer)
+            {
+                modifiers.ScalingArmorPenetration += MiniSaucer.ScalingArmorPenetration;
+            }
+        }
+        public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (SharedIFrames)
+                ImmunitySystem.PerIDStaticNPCImmunity[projectile.type, target.whoAmI] = Main.GameUpdateCount + (uint)Frames;
+        }
+        public override GlobalProjectile Clone(Projectile? from, Projectile to)
+        {
+            var saucerGlobal = (MiniSaucerGlobalProjectile)base.Clone(from, to);
+            saucerGlobal.SharedIFrames = SharedIFrames;
+            saucerGlobal.SourceWasSaucer = SourceWasSaucer;
+            saucerGlobal.Frames = Frames;
+            return saucerGlobal;
+        }
+    }
+
+    // This system makes it so projectiles fired from
+    // Mini Saucer don't conflict with ones that aren't,
+    // while maintaining ID static IFrame functionality.
+    [ReinitializeDuringResizeArrays]
+    public class ImmunitySystem : ModSystem
+    {
+        public static uint[,] PerIDStaticNPCImmunity = new uint[ProjectileLoader.ProjectileCount, Main.maxNPCs];
+        public static bool[] ExemptTypes = SoulsProjectileSets.ProjectileFactory.CreateBoolSet(false, ProjectileID.ExplosiveBullet);
     }
 }

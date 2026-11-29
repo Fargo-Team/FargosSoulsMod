@@ -1,16 +1,15 @@
-﻿ 
-using FargowiltasSouls.Common.Collections;
+﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
@@ -36,6 +35,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.value = Item.sellPrice(0, 6);
         }
 
+        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+        {
+            if (!NPC.downedGolemBoss && tooltips.FindIndex(line => line.Name == "Tooltip4") is int insert && insert != -1)
+            {
+                tooltips.Insert(insert, new("NerfTooltip", Language.GetTextValue($"Mods.FargowiltasSouls.Items." + Name + ".NerfTooltip")));
+            }
+        }
+
         public override void UpdateInventory(Player player)
         {
             //player.AddEffect<AmmoCycleEffect>(Item);
@@ -59,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             damageClass = DamageClass.Ranged;
             tooltipColor = null;
             scaling = null;
-            return (int)((UfoMinionEffect.BaseDamage(player) + player.FindAmmo([AmmoID.Arrow, AmmoID.Bullet, AmmoID.Rocket]).damage) * player.ActualClassDamage(DamageClass.Ranged));
+            return (int)player.GetTotalDamage(DamageClass.Ranged).ApplyTo(UfoMinionEffect.BaseDamage(player) + player.FindAmmo([AmmoID.Arrow, AmmoID.Bullet, AmmoID.Rocket]).damage);
         }
     }
     public class UfoMinionEffect : AccessoryEffect
@@ -74,13 +81,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (item != null || (projectile != null && projectile.FargoSouls().ItemSource)) // TODO: mark projectiles created by saucer so i dont need to use itemsource
+            if (target.CanBeChasedBy() && (item != null || (projectile != null && !projectile.GetGlobalProjectile<MiniSaucerGlobalProjectile>().SourceWasSaucer)))
             {
                 for (int i = 0; i < Main.maxProjectiles; i++) //make minion attack when you attack a given enemy
                 {
                     if (Main.projectile[i].ai[0] == 0 && Main.projectile[i].type == ModContent.ProjectileType<MiniSaucer>() && Main.projectile[i].owner == player.whoAmI && Main.projectile[i].active)
                     {
-                        Main.projectile[i].As<MiniSaucer>().HitTarget = target.whoAmI;
+                        if (target.realLife != -1 && Main.npc[target.realLife].CanBeChasedBy())
+                        {
+                            Main.projectile[i].As<MiniSaucer>().HitTarget = target.realLife;
+                        }
+                        else
+                        {
+                            Main.projectile[i].As<MiniSaucer>().HitTarget = target.whoAmI;
+                        }
                         Main.projectile[i].ai[0] = 20;
                         if (Main.projectile[i].localAI[0] == 0 && !Main.dedServ)
                             SoundEngine.PlaySound(SoundID.Zombie68, Main.projectile[i].Center);

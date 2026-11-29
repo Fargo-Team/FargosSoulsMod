@@ -1571,6 +1571,7 @@ SaucerControlConsole: {
 		«Просто оставьте её в режиме полёта»
 		'''
 	VanityTooltip: Нажмите клавишу смены боеприпасов, чтобы переключить используемые боеприпасы
+	// NerfTooltip: Reduced damage before Golem is defeated
 }
 
 SecurityWallet: {

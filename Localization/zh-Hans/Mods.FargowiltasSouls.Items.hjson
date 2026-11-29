@@ -1641,6 +1641,7 @@ SaucerControlConsole: {
 		“请保持飞行模式”
 		'''
 	VanityTooltip: 按下“弹药切换”键循环切换弹药
+	// NerfTooltip: Reduced damage before Golem is defeated
 }
 
 SecurityWallet: {

@@ -1545,11 +1545,12 @@ SaucerControlConsole: {
 		Grants immunity to Distorted and Unstable
 		Summons a friendly Mini Saucer that shoots enemies struck by you
 		Mini Saucer fires bullets, arrows, or rockets from your inventory
+		Projectiles ignore 33% of enemy defense
 		66% chance to not consume ammo
-		Reduced damage before Golem is defeated
 		'Just keep it in airplane mode'
 		'''
 	VanityTooltip: Press the Ammo Cycle key to cycle ammos
+	NerfTooltip: Reduced damage before Golem is defeated
 }
 
 SecurityWallet: {

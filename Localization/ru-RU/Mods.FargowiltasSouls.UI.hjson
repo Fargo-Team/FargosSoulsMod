@@ -1,9 +1,9 @@
-SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
-ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
-CraftingTreeMenu: "[s:FargowiltasSouls/CraftingTreeMenu] Дерево создания"
+SoulToggler: Переключатель эффектов
+ActiveSkillMenu: Активные умения
+CraftingTreeMenu: Дерево создания
 
 DeviQuestBoard: {
-	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Доска с заданиями"
+	Menu: Доска с заданиями
 	Title: Доска с заданиями
 	InfoBlank: Выбери задание!
 	TaskButton: Задания
@@ -46,8 +46,8 @@ Controls: {
 	RightClick: ПКМ
 }
 
-// EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
-// MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Eternity & Master Mode)
+EternityDescriptionShort: Пора проверить ваши умения. (Включает режим эксперта.)
+MasochistDescriptionShort: Больно не будет! (Включает режим мастера и Вечность.)
 ExpandedStandard:
 	'''
 	Выключает режим Вечность или Мазохиста.

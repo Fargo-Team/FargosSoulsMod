@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
             //EModeGlobalNPC.Aura(npc, 400, BuffID.BrokenArmor, false, 37);
 
-            if (npc.GetLifePercent() < 0.5f && Timer == 0f)
+            /*if (npc.GetLifePercent() < 0.5f && Timer == 0f)
             {
                 Timer = 1; // activate shade dash
                 //npc.dontTakeDamage = true; // immaterial until shade dash ends
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                         //npc.dontTakeDamage = false;
                     }
                 }
-            }
+            }*/
         }
 
         public override void OnKill(NPC npc)
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture = TextureAssets.Npc[NPCID.PossessedArmor].Value;
+            /*Texture2D texture = TextureAssets.Npc[NPCID.PossessedArmor].Value;
             SpriteEffects spriteEffects = npc.spriteDirection > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             for (int i = 0; i < UsedDashPositions; i++)
             {
@@ -97,15 +97,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (Timer > 0)
             {
                 //Main.spriteBatch.UseBlendState(BlendState.Additive);
-            }
+            }*/
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (Timer > 0)
+            /*if (Timer > 0)
             {
                 Main.spriteBatch.ResetToDefault();
-            }
+            }*/
         }
     }
 }

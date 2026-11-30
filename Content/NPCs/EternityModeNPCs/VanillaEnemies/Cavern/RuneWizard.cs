@@ -1,8 +1,11 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -10,12 +13,13 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
-    public class RuneWizard : Teleporters
+    public class RuneWizard : ArmedFighter
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.RuneWizard);
 
         public int Attack = 0;
         public int AttackTimer;
+        
 
         public override void SetDefaults(NPC npc)
         {
@@ -24,8 +28,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             npc.lavaImmune = true;
             npc.lifeMax *= 4;
             npc.damage /= 2;
-        }
 
+            armTexture = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.RuneWizard_Arm.KEY;
+            swordTexture = FargoTexture.Content.Items.Weapons.Misc.RuneWizardStaff.KEY;
+            
+            //sword
+        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (Attack == 1)
+            {
+                Asset<Texture2D> t = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.RuneWizard_Armless.Asset;
+                spriteBatch.Draw(t.Value, npc.Bottom - Main.screenPosition, new Rectangle(0, 0, t.Width(), t.Height() / 3), drawColor, 0, new Vector2(t.Width()/2,t.Height()/3-4), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                ShoulderOffset = new Microsoft.Xna.Framework.Vector2(9, 1);
+                DrawArm(npc, spriteBatch, drawColor);
+                return false;
+            }
+            //DrawArm(npc, spriteBatch, drawColor);
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+        }
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
@@ -46,7 +67,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 npc.velocity.X = 0f;
             }
 
-            npc.TargetClosest();
+            npc.TargetClosest(Attack == 0);
 
             if (!npc.HasPlayerTarget)
                 return false;

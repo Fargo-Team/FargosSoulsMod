@@ -836,6 +836,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.velocity *= 0.93f;
             NPC.Opacity = 1;
 
+            if (Timer < 5)
             NPC.direction = (NPC.Center.X <= player.Center.X ? 1 : -1);
             NPC.rotation = NPC.direction == -1 ? MathHelper.Pi : 0; //(float)Utils.Lerp(NPC.rotation, 0 + NPC.direction == -1 ? 0 : 0, Timer / AnimTime);
 

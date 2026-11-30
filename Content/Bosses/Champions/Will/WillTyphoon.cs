@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Projectile.hostile = true;
             Projectile.timeLeft = 600;
             Projectile.ignoreWater = true;
+            Projectile.tileCollide = false;
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
@@ -42,13 +43,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
             Projectile.velocity = originalSpeed * Vector2.Normalize(Projectile.velocity).RotatedBy(Projectile.ai[1] / (2 * Math.PI * Projectile.ai[0] * ++Projectile.localAI[0]));
 
-            //vanilla typhoon dust (ech)
-            Vector2 vector2_2 = (Main.rand.NextFloat() * (float)Math.PI - (float)Math.PI / 2f).ToRotationVector2();
-            vector2_2 *= Main.rand.Next(3, 8);
-            int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1f);
-            Main.dust[index2].noGravity = true;
-            Main.dust[index2].velocity /= 4f;
-            Main.dust[index2].velocity -= Projectile.velocity;
+            Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(40, 40), DustID.GoldFlame, Scale: 2f);
+            d.noGravity = true;
+            d.velocity = -Projectile.velocity;
 
             Projectile.rotation -= MathHelper.ToRadians(1.5f);
             if (++Projectile.frameCounter > 2)
@@ -61,15 +58,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void OnKill(int timeLeft)
         {
-            int num1 = 36;
-            for (int index1 = 0; index1 < num1; ++index1)
-            {
-                Vector2 vector2_1 = (Vector2.Normalize(Projectile.velocity) * new Vector2(Projectile.width / 2f, Projectile.height) * 0.75f).RotatedBy((index1 - (num1 / 2 - 1)) * 6.28318548202515 / num1, new Vector2()) + Projectile.Center;
-                Vector2 vector2_2 = vector2_1 - Projectile.Center;
-                int index2 = Dust.NewDust(vector2_1 + vector2_2, 0, 0, DustID.GemTopaz, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity = vector2_2;
-            }
+
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

@@ -1147,7 +1147,8 @@ VerdantDoomsayerMask: {
 		«Всегда наблюдает»
 		'''
 	RuminateTooltip:
-		'''ъ
+		'''
+		ъ
 		Даёт иммунитет к [i:FargowiltasSouls/MagicalBulb] «Кислотному яду», «Яду плюща», [i:FargowiltasSouls/LihzahrdTreasureBox] «Заре», «Фитилю» и [i:FargowiltasSouls/CelestialRune] «Метке смерти»
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Эффекты резонанса теперь действуют на все классы
 		[i:FargowiltasSouls/MagicalBulb] Увеличивает регенерацию здоровья в зависимости от окружающего света

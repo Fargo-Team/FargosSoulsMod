@@ -1,10 +1,9 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -53,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             }
             if (Projectile.localAI[0] == 0f)
             {
-                SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserSoundSlow with { Pitch = 0.7f}, Projectile.Center);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;
@@ -77,12 +76,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
-            float num806 = Projectile.width;
-            Vector2 samplingPoint = Projectile.Center;
-            if (vector78.HasValue)
-            {
-                samplingPoint = vector78.Value;
-            }
             float[] array3 = new float[(int)num805];
             //Collision.LaserScan(samplingPoint, Projectile.velocity, num806 * Projectile.scale, 3000f, array3);
             for (int i = 0; i < array3.Length; i++)

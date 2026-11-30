@@ -1,10 +1,11 @@
+using System;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -22,49 +23,61 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void SetDefaults()
         {
-            Projectile.width = 10;
-            Projectile.height = 60;
+            Projectile.width = 15;
+            Projectile.height = 15;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.timeLeft = 360;
-
+            Projectile.scale = 0f;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-
-            Projectile.scale = 1.5f;
             CooldownSlot = ImmunityCooldownID.Bosses;
-        }
-
-        public override bool? CanDamage()
-        {
-            return Projectile.localAI[0] > 180;
         }
 
         public override void AI()
         {
-            if (Projectile.localAI[1] == 0)
+            if (Projectile.localAI[0] == 0)
             {
-                Projectile.localAI[1] = Projectile.Center.Y > Projectile.ai[1] ? 1f : -1f;
+                Projectile.localAI[0] = Main.rand.NextBool() ? 1 : -1;
+                Projectile.rotation = Projectile.ai[1] + (float)Math.PI / 2;
+                Projectile.hide = false;
             }
 
-            if (++Projectile.localAI[0] < 180)
-            {
-                Vector2 target = new(Projectile.ai[0], Projectile.ai[1]);
-                Vector2 distance = target - Projectile.Center;
-                distance /= 8f;
-                Projectile.velocity = (Projectile.velocity * 23f + distance) / 24f;
-            }
-            else if (Projectile.localAI[0] == 180)
-            {
-                SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
+            int telegraphTime = 51;
+            Projectile.ai[2]++;
 
+            if (Projectile.ai[2] < telegraphTime)
+            {
+                Projectile.rotation += (float)Math.PI * 5 / 51 * Projectile.localAI[0];
+
+                if (Projectile.scale < 1f)
+                {
+                    Projectile.scale += 0.05f;
+                    Projectile.Resize((int)(15 * Projectile.scale), (int)(15 * Projectile.scale));
+                }
+
+                if (Projectile.ai[0] != 0) // maso evil spin
+                {
+                    // find center
+                    int radius = 450; // from will champ ai
+                    Vector2 dirToCenter = Vector2.UnitX.RotatedBy(Projectile.ai[1]);
+                    Vector2 center = Projectile.Center + dirToCenter * radius;
+                    // update position to center -> this position, rotated by ai0
+                    Vector2 newPos = center - dirToCenter.RotatedBy(Projectile.ai[0]) * radius;
+                    Projectile.Center = newPos;
+                    Projectile.ai[1] = newPos.DirectionTo(center).ToRotation();
+                }
+            }
+            else if (Projectile.ai[2] == telegraphTime)
+            {
+                SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.MeleeLight.Asset with { MaxInstances = 1, Variants = [1, 2, 3] }, Projectile.Center);
+                Projectile.velocity = Vector2.UnitX.RotatedBy(Projectile.ai[1]) * 30f;
                 Projectile.netUpdate = true;
-                Projectile.velocity.X = 0;
-                Projectile.velocity.Y = 40f * Projectile.localAI[1];
             }
-
-            if (Projectile.localAI[1] == 1)
-                Projectile.rotation = (float)Math.PI;
+            else
+            {
+                Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
+            }
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -79,24 +92,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
+            Texture2D t = Projectile.localAI[0] == 1 ? TextureAssets.Projectile[ProjectileID.DD2BallistraProj].Value : TextureAssets.Projectile[Type].Value;
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
                 Color color27 = Color.White * Projectile.Opacity * 0.75f * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(t, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, color27, num165, t.Size() / 2, Projectile.scale, effects, 0);
             }
 
             Main.spriteBatch.UseBlendState(BlendState.Additive);
@@ -105,11 +110,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
                 Color glowColor = Color.Goldenrod;
 
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, glowColor, Projectile.rotation, origin2, Projectile.scale, effects);
+                Main.EntitySpriteDraw(t, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, glowColor, Projectile.rotation, t.Size() / 2, Projectile.scale, effects);
             }
             Main.spriteBatch.ResetToDefault();
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(t, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2, Projectile.scale, effects, 0);
             return false;
         }
     }

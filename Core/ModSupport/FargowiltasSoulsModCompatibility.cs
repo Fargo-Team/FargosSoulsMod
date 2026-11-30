@@ -405,6 +405,7 @@ namespace FargowiltasSouls
                     [
                         ModContent.ItemType<FreezingLungs>(),
                         ModContent.ItemType<OmmatophoreStaff>(),
+                        ModContent.ItemType<OrganPile>(),
                     ],
                     [ModContent.ItemType<WeatherBalloon>()],
                     true

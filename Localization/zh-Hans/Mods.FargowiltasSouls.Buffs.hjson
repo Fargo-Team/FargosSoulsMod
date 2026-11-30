@@ -812,6 +812,16 @@ ApprenticeWillBuff: {
 	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
 }
 
+OrganPileBuff: {
+	// DisplayName: Organ Pile
+	// Description: The ethereal organs will fight for you
+}
+
+OrganBileBuff: {
+	// DisplayName: Corrosion
+	// Description: Reduced defense
+}
+
 NebulaResonance: {
 	// DisplayName: Nebula Resonance
 	// Description: 1.3x magic damage

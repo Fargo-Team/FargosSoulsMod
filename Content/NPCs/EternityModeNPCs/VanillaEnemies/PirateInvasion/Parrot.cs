@@ -77,13 +77,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                     npc.netUpdate = true;
                 }
             }
-            if (!(captain.Attack == PirateCaptain.Attacks.WaitingForParrot || captain.Attack == PirateCaptain.Attacks.LaunchForParrot))
+            if (!(captain.Attack == PirateCaptain.Attacks.WaitingForParrot || captain.Attack == PirateCaptain.Attacks.LaunchForParrot || captain.Attack == PirateCaptain.Attacks.Reposition))
             {
                 npc.ai[2] = 0;
                 npc.ai[3] = 0;
             }
-            if (captain.Attack == PirateCaptain.Attacks.WaitingForParrot || captain.Attack == PirateCaptain.Attacks.LaunchForParrot)
+            if (captain.Attack == PirateCaptain.Attacks.WaitingForParrot || captain.Attack == PirateCaptain.Attacks.LaunchForParrot || (captain.Attack == PirateCaptain.Attacks.Reposition && captain.Value != 1))
             {
+                //Main.NewText(npc.ai[2]);
                 if (npc.ai[2] == 0)
                 {
                     npc.ai[1] = 0;
@@ -107,6 +108,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         {
                             captain.ParrotMode = true;
                             captain.Attack = PirateCaptain.Attacks.ParrotFiring;
+                            captain.AttackTimer = 0;
+                            npc.ai[2] = 0;
+                            npc.ai[3] = 0;
+                            npc.netUpdate = true;
+                        }
+                        if (captain.Attack == PirateCaptain.Attacks.Reposition)
+                        {
+                            captain.ParrotMode = true;
                             captain.AttackTimer = 0;
                             npc.ai[2] = 0;
                             npc.ai[3] = 0;

@@ -48,13 +48,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             if (npc.IsABestiaryIconDummy) return true;
             if (npc.velocity.Length() <= 0.1f) npc.frame.Y = 120;
-            if (!HasArrows && npc.velocity.Y == 0) npc.frame.Y = 660;
+            if (!HasArrows && npc.velocity.Y == 0 && npc.HasValidTarget) npc.frame.Y = 660;
             Asset<Texture2D> armless = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Pirates.Crossbower_Armless.Asset;
             int frameNumber = npc.frame.Y / 60;
             Rectangle frame = new(0, armless.Height() / Main.npcFrameCount[npc.type] * frameNumber, armless.Width(), armless.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             spriteBatch.Draw(armless.Value, npc.Bottom - Main.screenPosition - new Vector2(0, 60 * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             int[] upframes = [3, 4, 5, 10, 11, 12];
+            //swordOrigin = new Vector2(30, 12);
             DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), 0, upShoulder: upframes.Contains(frameNumber));
             
             
@@ -102,13 +103,40 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
 
         public override bool SafePreAI(NPC npc)
         {
-
+            if (Parachuting)
+            {
+                npc.GravityMultiplier *= 0.3f;
+                npc.velocity.Y *= 0.97f;
+            }
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest();
+                armRotation = 0;
                 FargoSoulsUtil.FighterAI(npc, 5, 8, 0.1f, new Rectangle((int)npc.position.X + npc.spriteDirection * 10, (int)npc.position.Y, npc.width, npc.height));
                 if (!npc.HasValidTarget)
                     npc.EncourageDespawn(40);
+                if (Parachuting)
+                {
+                    bool nearGround = false;
+                    for (int i = 0; i < 10; i++)
+                    {
+                        if (WorldGen.SolidTile2(Main.tile[npc.Bottom.ToTileCoordinates() + new Point(0, i)])) nearGround = true;
+                    }
+                    if (nearGround)
+                    {
+                        npc.netUpdate = true;
+                        Parachuting = false;
+                        foreach (Projectile proj in Main.ActiveProjectiles)
+                        {
+                            if (proj.type == ModContent.ProjectileType<Parachute>() && proj.ai[0] == npc.whoAmI)
+                            {
+                                proj.timeLeft = 60;
+                                proj.ai[1] = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
                 return false;
             }
             Player target = Main.player[npc.target];
@@ -122,11 +150,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 npc.velocity.X *= 0.9f;
             }
 
-            if (Parachuting)
-            {
-                npc.GravityMultiplier *= 0.3f;
-                npc.velocity.Y *= 0.97f;
-            }
+            
 
             float targetAim = npc.AngleTo(target.Center);
             if (!HasArrows && npc.velocity.Y == 0)

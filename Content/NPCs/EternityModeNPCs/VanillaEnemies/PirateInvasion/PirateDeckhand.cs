@@ -107,20 +107,44 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
 
         public override bool SafePreAI(NPC npc)
         {
-
+            if (Parachuting)
+            {
+                npc.GravityMultiplier *= 0.3f;
+                npc.velocity.Y *= 0.97f;
+            }
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest();
                 FargoSoulsUtil.FighterAI(npc, 5, 8, 0.1f, new Rectangle((int)npc.position.X + npc.spriteDirection * 10, (int)npc.position.Y, npc.width, npc.height));
                 if (!npc.HasValidTarget)
                     npc.EncourageDespawn(40);
+                if (Parachuting)
+                {
+                    bool nearGround = false;
+                    for (int i = 0; i < 10; i++)
+                    {
+                        if (WorldGen.SolidTile2(Main.tile[npc.Bottom.ToTileCoordinates() + new Point(0, i)])) nearGround = true;
+                    }
+                    if (nearGround)
+                    {
+                        npc.netUpdate = true;
+                        Parachuting = false;
+                        foreach (Projectile proj in Main.ActiveProjectiles)
+                        {
+                            if (proj.type == ModContent.ProjectileType<Parachute>() && proj.ai[0] == npc.whoAmI)
+                            {
+                                proj.timeLeft = 60;
+                                proj.ai[1] = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
                 return false;
             }
             Player target = Main.player[npc.target];
             if (Parachuting)
             {
-                npc.GravityMultiplier *= 0.3f;
-                npc.velocity.Y *= 0.97f;
                 npc.spriteDirection = npc.Center.X > target.Center.X ? -1 : 1;
                 npc.direction = npc.spriteDirection;
             }

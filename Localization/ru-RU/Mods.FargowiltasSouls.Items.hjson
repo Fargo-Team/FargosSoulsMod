@@ -4674,7 +4674,12 @@ DragonSnatcherRelic: {
 
 DragonSeed: {
 	DisplayName: Драконье семечко
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Summons Dragon Snatcher
+		Drops rarely from any enemy in the jungle
+		Can only be used in the underground jungle
+		''' */
 }
 
 SquirrelWorkshopPin: {

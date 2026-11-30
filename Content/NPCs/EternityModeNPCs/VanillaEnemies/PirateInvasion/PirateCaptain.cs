@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using JetBrains.Annotations;
@@ -62,6 +63,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 modifiers.FinalDamage *= 0.8f;
             }
             base.SafeModifyHitByProjectile(npc, projectile, ref modifiers);
+        }
+        public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
+        {
+            //let them do a bit of damage if theyve already kill pirates before
+            if (Attack == Attacks.Intro)
+            {
+                modifiers.FinalDamage *= (NPC.downedPirates ? 0.5f : 0.1f);
+            }
         }
         public override void OnKill(NPC npc)
         {
@@ -125,6 +134,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             binaryWriter.Write(ParrotMode);
             binaryWriter.Write(ParrotDoingDynamite);
             binaryWriter.Write(Value);
+            binaryWriter.Write7BitEncodedInt(StuckTimer);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
@@ -135,8 +145,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             ParrotMode = binaryReader.ReadBoolean();
             ParrotDoingDynamite = binaryReader.ReadBoolean();
             Value = binaryReader.ReadSingle();
+            StuckTimer = binaryReader.Read7BitEncodedInt();
         }
         public int AttackTimer = 0;
+        public int StuckTimer = 0;
         public bool SwordMode = true;
         public bool ParrotMode = true;
         public float Value;
@@ -154,6 +166,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             SwapWeapon,
             BasicFiring,
             ParrotFiring,
+            Reposition
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -168,7 +181,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             }
             else
             {
-                FargoSoulsUtil.FighterAI(npc, 3, 1, 0.1f, new Rectangle(Main.spawnTileX * 16, Main.spawnTileY * 16, 1, 1));
+                FargoSoulsUtil.FighterAI(npc, 3, 2, 0.1f, new Rectangle(Main.spawnTileX * 16, Main.spawnTileY * 16, 1, 1));
                 armRotation = MathHelper.ToRadians(45);
                 swordRotation = MathHelper.ToRadians(SwordMode ? -45 : 0);
                 Attack = Attacks.Walking;
@@ -177,48 +190,76 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 {
                     npc.netUpdate = true;
                 }
+                ParrotMode = false;
+                npc.noGravity = false;
+                npc.noTileCollide = false;
                 AttackTimer = 0;
                 return false;
             }
             ;
             Attacks[] gunAttacks = [Attacks.BasicFiring, Attacks.ParrotFiring, Attacks.LaunchForParrot];
             Attacks[] swordAttacks = [Attacks.SwordDash, Attacks.SwordSlam];
-            Attacks[] ParrotAttacks = [Attacks.Intro, Attacks.ParrotFiring];
-
+            Attacks[] ParrotAttacks = [Attacks.Intro, Attacks.ParrotFiring, Attacks.Reposition];
+            if (!Collision.CanHitLine(npc.Center,1, 1, target.Center, 1, 1))
+            {
+                StuckTimer++;
+            }
+            else
+            {
+                StuckTimer = 0;
+            }
             void ChooseNewAttack()
             {
                 AttackTimer = 0;
                 if (FargoSoulsUtil.HostCheck)
                 {
+                    bool slammedOut = false;
                     if (ParrotMode)
                     {
                         ParrotMode = false;
-                        IntendedNext = Attacks.SwordSlam;
+                        bool nearGround = false;
+                        for (int i = 0; i < 10; i++)
+                        {
+                            if (WorldGen.SolidTile2(Main.tile[npc.Bottom.ToTileCoordinates() + new Point(0, i)])) nearGround = true;
+                        }
+                        if (!nearGround)
+                        {
+                            IntendedNext = Attacks.SwordSlam;
+                            slammedOut = true;
+                        }
                     }
-                    else if (MathF.Abs(target.Center.X - npc.Center.X) > 500 && Attack != Attacks.SwordDash)
+                    if (!slammedOut)
                     {
-                        IntendedNext = Attacks.SwordDash;
-                    }
-                    else if (Attack == Attacks.SwordSlam)
-                    {
-                        IntendedNext = Main.rand.NextBool() ? Attacks.WaitingForParrot : Attacks.BasicFiring;
-                    }
-                    else if (Attack == Attacks.BasicFiring)
-                    {
-                        IntendedNext = Attacks.LaunchForParrot;
-                        //Main.NewText(IntendedNext);
-                    }
-                    else if (Attack == Attacks.WaitingForParrot)
-                    {
-                        IntendedNext = Attacks.BasicFiring;
-                    }
-                    else
-                    {
-                        IntendedNext = Attacks.LaunchForParrot;
+                        if (MathF.Abs(target.Center.X - npc.Center.X) > 500 && Attack != Attacks.SwordDash)
+                        {
+                            IntendedNext = Attacks.SwordDash;
+                        }
+                        else if (Attack == Attacks.SwordSlam)
+                        {
+                            IntendedNext = Main.rand.NextBool() ? Attacks.WaitingForParrot : Attacks.BasicFiring;
+                        }
+                        else if (Attack == Attacks.BasicFiring)
+                        {
+                            IntendedNext = Attacks.LaunchForParrot;
+                            //Main.NewText(IntendedNext);
+                        }
+                        else if (Attack == Attacks.WaitingForParrot || Attack == Attacks.ParrotFiring)
+                        {
+                            IntendedNext = Attacks.BasicFiring;
+                        }
+                        else
+                        {
+                            IntendedNext = Attacks.LaunchForParrot;
+                        }
                     }
                     if (IntendedNext == Attacks.LaunchForParrot && ParrotDoingDynamite)
                     {
                         IntendedNext = Attacks.BasicFiring;
+                    }
+                    if (StuckTimer > 600)
+                    {
+                        Value = 0;
+                        IntendedNext = Attacks.Reposition;
                     }
                     if (gunAttacks.Contains(IntendedNext) && SwordMode)
                     {
@@ -314,7 +355,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         npc.velocity.X = MathHelper.Lerp(npc.velocity.X, npc.DirectionTo(target.Center).X * 5, 0.01f);
                         if (npc.velocity.Y < 5)
                         npc.velocity.Y += 0.02f;
-                        if (Collision.SolidCollision(npc.BottomLeft, npc.width, 20) || AttackTimer >= 300)
+                        if (Collision.SolidCollision(npc.BottomLeft, npc.width, 100) || AttackTimer >= 180)
                         {
                             AttackTimer = 0;
                             npc.noGravity = false;
@@ -323,6 +364,39 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                             armRotation = MathHelper.ToRadians(45);
                             swordRotation = MathHelper.ToRadians(-50);
                         }
+                    }
+                    break;
+                case Attacks.Reposition:
+                    npc.velocity.X *= 0.9f;
+                    float x3 = MathHelper.Clamp(AttackTimer / 30f, 0, 1);
+                    armRotation = Utils.AngleLerp(MathHelper.ToRadians(45), MathHelper.ToRadians(80), 1 - MathF.Pow(1 - x3, 3));
+                    if (ParrotMode)
+                    {
+                        if (Value == 0)
+                        {
+                            Value = 1;
+                            AttackTimer = 0;
+                            npc.noGravity = true;
+                            npc.noTileCollide = true;
+                            npc.netUpdate = true;
+                        }
+                        Vector2 targetPos = target.Center;
+                        int attempts = 20;
+                        while (!WorldGen.SolidTile(targetPos.ToTileCoordinates()) && attempts > 0)
+                        {
+                            attempts--;
+                            targetPos.Y -= 16;
+                        }
+                        targetPos.Y += 32;
+                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, targetPos, npc.velocity, 0.2f, 0.2f);
+                        if (npc.Distance(targetPos) < 100 || AttackTimer > 500)
+                        {
+                            ChooseNewAttack();
+                            npc.noGravity = false;
+                            npc.noTileCollide = false;
+                            StuckTimer = 0;
+                        }
+                        
                     }
                     break;
                 case Attacks.SwapWeapon:
@@ -409,7 +483,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         armRotation = MathHelper.ToRadians(0);
                         swordRotation = MathHelper.ToRadians(0);
                     }
-                    FargoSoulsUtil.FighterAI(npc, 1, 0, 0.1f);
+                    FargoSoulsUtil.FighterAI(npc, 1, 2, 0.07f);
                     break;
                 case Attacks.Walking:
                     //Main.NewText(IntendedNext);
@@ -496,7 +570,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         npc.spriteDirection = npc.direction = -1;
                         if (npc.Center.X < target.Center.X) npc.spriteDirection = npc.direction = 1;
                     }
-                    else if (AttackTimer < 80)
+                    else if (AttackTimer < 180)
                     {
                         npc.noGravity = true;
                         if (AttackTimer == 30)
@@ -519,16 +593,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         
                         if (npc.collideY)
                         {
-                            AttackTimer = 80;
+                            AttackTimer = 180;
                         }
 
                     }
-                    else if (AttackTimer < 110)
+                    else if (AttackTimer < 210)
                     {
                         npc.noGravity = false;
                         npc.rotation = 0;
                         flipSword = true;
-                        if (npc.collideY && AttackTimer == 81)
+                        if (npc.collideY && AttackTimer == 181)
                         {
                             if (Main.netMode != NetmodeID.Server)
                             {
@@ -547,7 +621,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                         {
                             npc.position.Y -= 8;
                         }
-                        float x = (AttackTimer - 80) / 30f;
+                        float x = (AttackTimer - 180) / 30f;
                         armRotation = Utils.AngleLerp(MathHelper.ToRadians(60), MathHelper.ToRadians(45), 1 - MathF.Pow(1 - x, 3));
                         swordRotation = Utils.AngleLerp(MathHelper.ToRadians(-170), MathHelper.ToRadians(-45), 1 - MathF.Pow(1 - x, 3));
                     }

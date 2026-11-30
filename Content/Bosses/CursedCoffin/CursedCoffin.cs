@@ -246,14 +246,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
-                for (int i = 0; i < 100; i++)
+                for (int i = 0; i < 20; i++)
                 {
                     Vector2 inVel = Main.rand.NextVector2Circular(0.65f, 1f);
                     int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + inVel * 40, inVel * 10f, ModContent.ProjectileType<CoffinDarkSouls>(), 0, 0, Main.myPlayer, NPC.whoAmI, -0.135f);
-                    if (p.IsWithinBounds(Main.maxProjectiles))
-                    {
-                        Main.projectile[p].Opacity = 0.4f;
-                    }
                 }
             }
             return base.SpecialOnKill();

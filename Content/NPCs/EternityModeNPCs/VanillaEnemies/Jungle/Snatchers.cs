@@ -329,9 +329,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             if (AttackTimer > 70)
             {
                 JawOpenness = MathHelper.Lerp(0.8f, 0.9f, MathF.Sin(AttackTimer / 5f));
+                if (AttackTimer % 12 == 0 && AttackTimer < 120)
                 SoundEngine.PlaySound(SoundID.Item34 with { SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, npc.Center);
-                if (AttackTimer % 5 == 0 && FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + npc.rotation.ToRotationVector2() * 70, npc.rotation.ToRotationVector2() * 3, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
+                if (AttackTimer % 20 == 0 && FargoSoulsUtil.HostCheck && AttackTimer < 120)
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + npc.rotation.ToRotationVector2() * 70, npc.rotation.ToRotationVector2() * 3, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, ai2:npc.whoAmI);
             }
             if (AttackTimer >= 140 || !npc.HasValidTarget)
             {
@@ -348,10 +349,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 npc.rotation = Utils.AngleLerp(npc.rotation, npc.AngleTo(target.Center), AttackTimer > 70 ? 0.02f : 0.08f);
 
                 Vector2 newtargetpos = target.Center + target.DirectionTo(targetpos) * 200;
-                //if (newtargetpos.Distance(OriginPoint) > 20 * sizeFactor)
-                //{
-                //    newtargetpos = targetpos + targetpos.DirectionTo(newtargetpos) * 20 * sizeFactor;
-                //}
+                if (newtargetpos.Distance(OriginPoint) > 20 * sizeFactor)
+                {
+                    newtargetpos = targetpos + targetpos.DirectionTo(newtargetpos) * 20 * sizeFactor;
+                }
                 targetpos = newtargetpos;
             }
             npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetpos) * npc.Distance(targetpos) / 20, 0.01f);
@@ -778,12 +779,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 {
                     VerletSegment segment = VerletChain[i];
 
-
-                    if (npc.type == NPCID.Clinger && (i % 2) == 0)
+                    if (npc.type == NPCID.Clinger)
                     {
-                        vine = TextureAssets.Chain11;
+                        if ((i % 2) == 0)
+                        {
+                            vine = TextureAssets.Chain11;
+                        }
+                        else vine = TextureAssets.Chain10;
                     }
-                    else if (npc.type == NPCID.Clinger) vine = TextureAssets.Chain10;
                     Color segmentColor = Lighting.GetColor(segment.Position.ToTileCoordinates());
                     float rotation;
                     float sizeFactor;
@@ -801,7 +804,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                     Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, null, npc.GetNPCColorTintedByBuffs(segmentColor), rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(npc.scale, sizeFactor), SpriteEffects.None);
                 }
 
-
+            float mouthScale = 1;
+            if (npc.type == NPCID.Clinger) mouthScale = 1.1f;
             Color bushLight = Lighting.GetColor(OriginPoint.ToTileCoordinates());
             spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, npc.GetNPCColorTintedByBuffs(bushLight), 0, bush.Size() / 2, 1, Side == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 1);
             if (EatingState != EatingStates.None)
@@ -813,14 +817,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 npc.rotation += MathHelper.PiOver2;
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             }
+            
             if (npc.type != NPCID.AngryTrapper)
             {
-                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(-8, 0).RotatedBy(npc.rotation + Math.PI), Eye, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation + MathHelper.Pi, OriginEye, 1, SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(-8, 0).RotatedBy(npc.rotation + Math.PI), Eye, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation + MathHelper.Pi, OriginEye, mouthScale, SpriteEffects.None, 1);
             }
             Vector2 jawOffset = Vector2.Zero;
             if (npc.type == NPCID.Clinger) jawOffset = new Vector2(-10, 10);
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawLeft, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation - MathHelper.Lerp(0, MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginLeft, 1, SpriteEffects.None, 1);
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, -jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawRight, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation - MathHelper.Lerp(0, -MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginRight, 1, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawLeft, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation - MathHelper.Lerp(0, MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginLeft, mouthScale, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, -jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawRight, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation - MathHelper.Lerp(0, -MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginRight, mouthScale, SpriteEffects.None, 1);
 
             return false;
 

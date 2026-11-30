@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             NPC.value = Item.buyPrice(gold: 3);
             NPC.rarity = 2;
             NPC.npcSlots = 3;
-            
+            NPC.chaseable = false;
             base.SetDefaults();
         }
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -280,7 +280,10 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                 
                 Value = 15;
             }
-
+            if (!NPC.chaseable && Attack != AttackState.Hiding)
+            {
+                NPC.chaseable = true;
+            }
             switch (Attack)
             {
                 case AttackState.Hiding:

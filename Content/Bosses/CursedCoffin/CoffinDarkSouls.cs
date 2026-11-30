@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.timeLeft = 60 * 6;
+            Projectile.timeLeft = 60 * 3;
         }
 
         public override void AI()

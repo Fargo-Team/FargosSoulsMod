@@ -454,7 +454,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (FargoSoulsUtil.HostCheck && AttackModeTimer > P2_ATTACK_SPACING - 120 && AttackModeTimer < P2_ATTACK_SPACING * 2 - 60)
             {
-                int interval = ModeHandler.MasochistMode ? 40 : 120;
+                int interval = ModeHandler.MasochistMode ? 60 : 120;
                 if (AttackModeTimer % interval == 12) //make a probe shoot
                 {
                     ProbeLasers(2);
@@ -1188,14 +1188,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer);
         }
 
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-
-            if (Main.rand.NextBool(4) && !FargoUtils.AnyBossAlive() && npc.FargoSouls().CanHordeSplit)
-                EModeGlobalNPC.Horde(npc, 8);
-        }
-
         public override bool SafePreAI(NPC npc)
         {
             bool result = base.SafePreAI(npc);
@@ -1237,7 +1229,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             //bool isCoiling = Main.npc[EModeGlobalNPC.destroyBoss].GetGlobalNPC<Destroyer>().IsCoiling;
 
-            if (npc.localAI[0] > 30) //disable vanilla lasers unless maso ftw
+            if (npc.localAI[0] > 30) //disable vanilla lasers
                 npc.localAI[0] = -30;
 
             if (!ShootLaser)

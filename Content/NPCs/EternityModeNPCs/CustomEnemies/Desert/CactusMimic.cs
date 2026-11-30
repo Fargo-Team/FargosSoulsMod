@@ -30,12 +30,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             NPC.height = 64;
             NPC.value = 50;
             NPC.aiStyle = -1;
-            NPC.hide = true;
+            //NPC.hide = true;
             NPC.knockBackResist = 0.6f;
-            NPC.lifeMax = 80;
+            NPC.lifeMax = 35;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
-
+            NPC.behindTiles = true;
             NPC.ShowNameOnHover = false;
 
             Banner = Type;
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         }
         public override void DrawBehind(int index)
         {
-            Main.instance.DrawCacheNPCsMoonMoon.Add(index);
+            //Main.instance.DrawCacheNPCsMoonMoon.Add(index);
         }
 
         public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)

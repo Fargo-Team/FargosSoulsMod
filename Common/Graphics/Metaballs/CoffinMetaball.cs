@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             foreach (var p in CoffinMetaballParticle.CoffinMetaball)
                 p.Update();
 
-            CoffinMetaballParticle.CoffinMetaball.RemoveAll(p => p.Size <= 0);
+            CoffinMetaballParticle.CoffinMetaball.RemoveAll(p => p.Size <= 0.01f);
         }
 
         internal override void PreDrawCallContent()

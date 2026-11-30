@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             CreateRecipe()
 
-            .AddIngredient<TopHatSquirrelCaught>(10)
+            .AddIngredient(ItemID.SquirrelGold)
             .AddIngredient(ItemID.ChlorophyteBar, 5)
             .AddIngredient(ItemID.SoulofFright, 3)
             .AddIngredient(ItemID.SoulofSight, 3)

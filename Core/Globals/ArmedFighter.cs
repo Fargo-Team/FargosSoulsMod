@@ -68,11 +68,14 @@ namespace FargowiltasSouls.Core.Globals
         /// </summary>
         /// <param name="npc"></param>
         /// <param name="position"></param>
-        public void AimAt(NPC npc,Vector2 position)
+        public void AimAt(NPC npc,Vector2 position, bool turnAround = true)
         {
             armRotation = npc.Center.AngleTo(position);
-            if (position.X > npc.Center.X) npc.direction = npc.spriteDirection = 1;
-            else npc.direction = npc.spriteDirection = -1;
+            if (turnAround)
+            {
+                if (position.X > npc.Center.X) npc.direction = npc.spriteDirection = 1;
+                else npc.direction = npc.spriteDirection = -1;
+            }
             if (npc.spriteDirection == -1)
             {
                 armRotation = -npc.Center.AngleTo(position) + MathHelper.ToRadians(180);

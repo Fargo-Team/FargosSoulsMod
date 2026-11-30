@@ -7,6 +7,7 @@ using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -257,15 +258,31 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float velocityAngle = Projectile.velocity.ToRotation();
             Projectile.rotation = velocityAngle; // + (Projectile.direction == -1).ToInt() * MathHelper.Pi;
             Projectile.rotation += SwingRotation * Projectile.direction;
-
+            
             Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
 
             float offset = 32f * Projectile.scale;
             Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
             if (shake)
                 Projectile.Center += Main.rand.NextVector2Circular(2f, 2f);
-
             npc.direction = Projectile.direction;
+            
+            if (npc != null && npc.active && npc.type == NPCID.RuneWizard)
+            {
+                //npc.spriteDirection = npc.direction;
+                RuneWizard wizard = npc.GetGlobalNPC<RuneWizard>();
+                //wizard.armRotation = Projectile.rotation;
+                wizard.AimAt(npc, npc.Center + Projectile.rotation.ToRotationVector2() * 20, false);
+                Vector2 armrotvec = wizard.armRotation.ToRotationVector2();
+                armrotvec.Y *= npc.spriteDirection;
+                float armrot = armrotvec.ToRotation();
+                Vector2 armPos = npc.Center - new Vector2(wizard.ShoulderOffset.X * npc.scale * npc.spriteDirection, wizard.ShoulderOffset.Y * npc.scale).RotatedBy(npc.rotation);
+                Vector2 handPos = armPos + (armrot + npc.rotation + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * 40 * npc.scale;
+                if (npc.spriteDirection == npc.direction)
+                Projectile.Center = handPos;
+            }
+
+            
 
             if (flip)
                 Projectile.spriteDirection *= -1;

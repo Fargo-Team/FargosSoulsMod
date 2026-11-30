@@ -1,4 +1,6 @@
-﻿ 
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
@@ -8,10 +10,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -78,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             NPC.damage = 125;
             NPC.defense = 40;
             NPC.lifeMax = 300000;
-            NPC.HitSound = SoundID.NPCHit54;
+            NPC.HitSound = CursedCoffin.CursedCoffin.CoffinHitSound with { Volume = 0.15f};
             NPC.DeathSound = SoundID.NPCDeath52;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
@@ -126,128 +125,66 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             {
                 NPC.TargetClosest(false);
 
-                if (NPC.ai[2] == 1)
+                NPC.velocity = Vector2.Zero;
+                NPC.noTileCollide = true;
+                NPC.noGravity = true;
+                NPC.alpha = 0;
+
+                if (NPC.ai[1] < 120)
+                    NPC.ai[1] = 120;
+
+                if (FargoSoulsUtil.HostCheck)
                 {
-                    NPC.velocity = Vector2.Zero;
-                    NPC.noTileCollide = true;
-                    NPC.noGravity = true;
-                    NPC.alpha = 0;
-
-                    if (NPC.ai[1] < 120)
-                        NPC.ai[1] = 120;
-
-                    if (NPC.ai[1] == 180)
+                    int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, -1f, NPC.target);
+                    if (n != Main.maxNPCs)
                     {
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, -1f, NPC.target);
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                            }
-                            n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, 1f, NPC.target);
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                            }
-                            n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, -1f, NPC.target);
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                            }
-                            n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, 1f, NPC.target);
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                            }
-                        }
+                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                        if (Main.netMode == NetmodeID.Server)
+                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
                     }
-
-                    if (++NPC.ai[1] > 300)
+                    n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, 1f, NPC.target);
+                    if (n != Main.maxNPCs)
                     {
-                        if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode) // extra hand that always grabs you
-                        {
-
-                            int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
-                            if (n2 != Main.maxNPCs)
-                            {
-                                Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
-                            }
-                        }
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.localAI[3] = 1;
-                        NPC.netUpdate = true;
+                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                        if (Main.netMode == NetmodeID.Server)
+                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
                     }
-                    return;
-                }
-
-                if (NPC.ai[3] == 0 && NPC.HasValidTarget)
-                {
-                    NPC.ai[3] = 1;
-                    NPC.Center = Main.player[NPC.target].Center - Vector2.UnitY * 500;
-                    NPC.ai[2] = Main.player[NPC.target].Center.Y - NPC.height / 2; //fall this distance, accounting for my height
-                    NPC.netUpdate = true;
-                }
-
-                NPC.alpha -= 10;
-                if (NPC.alpha < 0)
-                {
-                    NPC.alpha = 0;
-                    NPC.noGravity = false;
-                }
-
-                if (NPC.Center.Y > NPC.ai[2])
-                {
-                    NPC.noTileCollide = false;
-                }
-
-                if (++NPC.ai[1] > 300 || NPC.velocity.Y == 0 && NPC.ai[1] > 30)
-                {
-                    NPC.ai[1] = 0;
-                    NPC.ai[2] = 1;
-
-                    SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-
-                    for (int k = -2; k <= 2; k++) //explosions
+                    n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, -1f, NPC.target);
+                    if (n != Main.maxNPCs)
                     {
-                        Vector2 dustPos = NPC.Center;
-                        int width = NPC.width / 5;
-                        dustPos.X += width * k;
-                        dustPos.Y += NPC.height / 2;
-
-                        for (int i = 0; i < 20; i++)
-                        {
-                            int dust = Dust.NewDust(dustPos - new Vector2(16, 16), 32, 32, DustID.Smoke, 0f, 0f, 100, default, 2f);
-                        }
-
-                        float scaleFactor9 = 0.5f;
-                        for (int j = 0; j < 4; j++)
-                        {
-                            int gore = Gore.NewGore(NPC.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                            Main.gore[gore].velocity *= scaleFactor9;
-                        }
+                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                        if (Main.netMode == NetmodeID.Server)
+                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                    }
+                    n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, 1f, NPC.target);
+                    if (n != Main.maxNPCs)
+                    {
+                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                        if (Main.netMode == NetmodeID.Server)
+                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
                     }
                 }
 
+                if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode) // extra hand that always grabs you
+                {
+                    int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
+                    if (n2 != Main.maxNPCs)
+                    {
+                        Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                        Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                        if (Main.netMode == NetmodeID.Server)
+                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
+                    }
+                }
+                NPC.ai[1] = 0;
+                NPC.ai[2] = 0;
+                NPC.ai[3] = 0;
+                NPC.localAI[3] = 1;
+                NPC.netUpdate = true;
                 return;
             }
 
@@ -372,7 +309,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     }
                     else if (NPC.ai[1] == 120)
                     {
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
 
                         for (int i = 0; i < Main.maxNPCs; i++) //update ai
                         {
@@ -403,7 +339,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            SoundEngine.PlaySound(SoundID.Item2, NPC.Center);
                             int crosses = ModeHandler.MasochistMode ? 12 : 3;
                             for (int i = 0; i < crosses; i++)
                             {
@@ -463,7 +398,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         {
                             player.velocity.X = player.Center.X < NPC.Center.X ? -15f : 15f;
                             player.velocity.Y = -10f;
-                            SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                         }
                     }
                     break;
@@ -541,6 +475,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     if (++NPC.ai[3] > 55) //homing spectre bolts
                     {
                         NPC.ai[3] = 0;
+                        SoundEngine.PlaySound(SoundID.Item43, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
                             const int max = 5;
@@ -577,7 +512,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     {
                         NPC.ai[2] = 0;
 
-                        SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinBigShot with {Pitch = -0.2f, PitchVariance = 0.2f, Volume = 0.6f}, NPC.Center);
 
                         if (FargoSoulsUtil.HostCheck)
                         {
@@ -625,7 +560,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
                         if (NPC.ai[1] == 0)
                         {
-                            SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.CoffinSoulShot with { Volume = 0.6f}, NPC.Center);
+                            SoundEngine.PlaySound(SoundID.Zombie80, NPC.Center);
                         }
 
                         if (++NPC.ai[3] > 10) //spirits
@@ -688,7 +624,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
                         if (NPC.ai[1] % 30 == 0 && FargoSoulsUtil.HostCheck)
                         {
-                            SoundEngine.PlaySound(SoundID.Item2, NPC.Center);
                             int crossbones = ModeHandler.MasochistMode ? 3 : 2;
                             for (int i = 0; i < crossbones; i++)
                             {
@@ -730,8 +665,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         NPC.localAI[2] = 1;
                         NPC.netUpdate = true;
 
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-
                         if (FargoSoulsUtil.HostCheck) //spawn super hand
                         {
 
@@ -747,29 +680,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     }
                 }
             }
-        }
-
-        public override bool CheckDead()
-        {
-           /* if (NPC.localAI[3] != 2f && ModeHandler.EternityMode)
-            {
-                NPC.active = true;
-                NPC.life = 1;
-
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    NPC.TargetClosest(false);
-                    NPC.ai[0] = -4f;
-                    NPC.ai[1] = 0;
-                    NPC.ai[2] = 0;
-                    NPC.ai[3] = 0;
-                    NPC.dontTakeDamage = true;
-                    NPC.netUpdate = true;
-                }
-
-                return false;
-            } */
-            return true;
         }
 
         private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f)
@@ -837,7 +747,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void HitEffect(NPC.HitInfo hit)
         {
-            if (NPC.life <= 0) //&& NPC.localAI[3] == 2)
+            if (NPC.life <= 0)
             {
                 for (int i = 1; i <= 5; i++)
                 {

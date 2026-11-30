@@ -873,7 +873,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<FreezingLungs>()));
-            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<OmmatophoreStaff>()));
+            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<OmmatophoreStaff>(), ModContent.ItemType<OrganPile>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<EscarghostRelic>()));
 

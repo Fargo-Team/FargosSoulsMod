@@ -1070,6 +1070,12 @@ ApprenticeExplosion.DisplayName: Взрыв ученика
 // DeviAxeDash.DisplayName: Devi Axe Dash
 // DeviAxeSlam.DisplayName: Devi Axe Slam
 // SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+OrganPileBrain.DisplayName: Призрачный мозг
+OrganPileHeart.DisplayName: Призрачное сердце
+OrganPileStomach.DisplayName: Призрачный желудок
+OrganHeartShockwave.DisplayName: Призрачный стук сердца
+OrganBrainBolt.DisplayName: Призрачный выстрел мозга
+OrganStomachBile.DisplayName: Желудочная кислота
 PoisonCloud.DisplayName: Ядовитое облако
 PoisonFireball.DisplayName: Ядовитый огненный шар
 PoisonFlamethrower.DisplayName: Ядовитое пламя

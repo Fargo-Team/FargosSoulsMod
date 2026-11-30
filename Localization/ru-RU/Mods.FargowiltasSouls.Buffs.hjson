@@ -816,6 +816,16 @@ ApprenticeWillBuff: {
 	Description: Ваша броня ослабела
 }
 
+OrganPileBuff: {
+	DisplayName: Куча органов
+	Description: Призрачные органы сражаются за вас
+}
+
+OrganBileBuff: {
+	DisplayName: Разъедание
+	Description: Защита уменьшена
+}
+
 NebulaResonance: {
 	DisplayName: Резонанс туманности
 	Description: Магический урон увеличен в 1,3 раза

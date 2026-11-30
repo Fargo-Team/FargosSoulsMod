@@ -4606,6 +4606,15 @@ AcornSign: {
 	Tooltip: ""
 }
 
+OrganPile: {
+	DisplayName: Organ Pile
+	Tooltip:
+		'''
+		Summons various ghastly organs to fight for you
+		'Working together to keep you alive'
+		'''
+}
+
 BurstingBulb: {
 	DisplayName: Bursting Bulb
 	Tooltip:

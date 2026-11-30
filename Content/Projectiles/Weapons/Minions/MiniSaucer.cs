@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public static class AttackCooldown
         {
             public static int Bullets => 12;
-            public static int Arrows => 40;
+            public static int Arrows => 60;
             public static int Rockets => 120;
         }
 

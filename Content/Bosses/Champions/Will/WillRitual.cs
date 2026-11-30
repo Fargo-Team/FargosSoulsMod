@@ -1,5 +1,4 @@
-﻿ 
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -16,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Will/WillTyphoon";
 
-        public WillRitual() : base(MathHelper.Pi / 140f, 1200f, ModContent.NPCType<WillChampion>(), 87, 5) { }
+        public WillRitual() : base(MathHelper.Pi / 140f, 1200f, ModContent.NPCType<WillChampion>(), DustID.GoldFlame, 5) { }
 
         public override void SetStaticDefaults()
         {
@@ -58,7 +57,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             }
         }
 
-        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Auras.GenericOuterAura.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
 
@@ -78,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 return false;
             var maxOpacity = 1f;
 
-            Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
+            Shader ??= ShaderEffect.Auras.GenericOuterAura.CreateAutoloadPass();
             Shader.Parameters.colorMult = 7.35f;
             Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
             Shader.Parameters.radius = radius * Projectile.scale / 2f;

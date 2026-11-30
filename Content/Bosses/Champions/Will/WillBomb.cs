@@ -1,13 +1,12 @@
+using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -62,12 +61,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 vel = vel.RotatedBy(rotation);
                 Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel, type, damage, 0f, Main.myPlayer, rotationModifier, speed);
             }
-            SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronShine") with { Variants = [1, 2, 3], Pitch = -1f }, Projectile.Center);
         }
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.NukeFishronExplosion, Projectile.Center);
 
             if (Main.LocalPlayer.active)
                 CameraSystem.StartScreenshake(Projectile.Center, 10, 3);

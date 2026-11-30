@@ -1,10 +1,9 @@
-﻿
-
- 
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -75,23 +74,27 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
             Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            for (int num809 = 0; num809 < 2; num809 = num3 + 1)
+            if (Projectile.localAI[0] < maxTime / 2)
             {
-                float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-                float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-                Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(vector79, 0, 0, DustID.CopperCoin, vector80.X, vector80.Y, 0, default, 1f);
-                Main.dust[num812].noGravity = true;
-                Main.dust[num812].scale = 1.7f;
-                num3 = num809;
-            }
-            if (Main.rand.NextBool(5))
-            {
-                Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.CopperCoin, 0f, 0f, 100, default, 1.5f);
-                Dust dust = Main.dust[num813];
-                dust.velocity *= 0.5f;
-                Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
+                const int increment = 100;
+                for (int i = 0; i < array3[0]; i += increment)
+                {
+                    if (Main.rand.NextBool(3))
+                    {
+                        float offset = i + Main.rand.NextFloat(-increment, increment);
+                        Vector2 spawnPos = Projectile.position + Projectile.velocity * offset;
+                        if (Math.Abs(spawnPos.Y - Main.LocalPlayer.Center.Y) > Main.screenHeight * 0.75f)
+                            continue;
+                        float spawnRange = Projectile.scale * 1f;
+                        Vector2 pos = Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange);
+                        ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = new(Main.rand.NextFloat(-1f, 1f), 5f), Scale = new(0.5f, 0.8f), Lifetime = Main.rand.Next(20, 41), AdjustToLightColor = false, DrawColor = Color.Lerp(Color.White, Color.Goldenrod, Main.rand.NextFloat(0.5f, 1f)) * 0.5f };
+                        SparkParticleEmitter.SpawnSpark(p, easingFunction: Easing.InOutSine);
+                    }
+                    /*int d = Dust.NewDust(Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange),
+                        Projectile.width, Projectile.height, DustID.Firework_Yellow, Scale: 0.6f);
+                    Main.dust[d].velocity.X += (Main.dust[d].position.X - Projectile.Center.X) * 0.05f;
+                    Main.dust[d].velocity.Y -= 5f;*/
+                }
             }
 
             Projectile.position.X = Projectile.ai[0];
@@ -116,5 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 }, Projectile.Center + Vector2.UnitY * 2000);
             }
         }
+
+        public override bool PreDraw(ref Color lightColor) => false;
     }
 }

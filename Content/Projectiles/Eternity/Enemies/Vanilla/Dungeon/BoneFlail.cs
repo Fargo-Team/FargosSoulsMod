@@ -159,10 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     proj.timeLeft = 30;
                     NetMessage.SendData(MessageID.SyncProjectile, number: proj.whoAmI);
                 }
-                if (AngryBones.RustBone.Contains((int)TypeCache))
-                {
-                    Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BloodDroplet>(), Projectile.damage, 10);
-                }
+                
             }
         }
 

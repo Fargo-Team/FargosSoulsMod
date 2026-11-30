@@ -106,20 +106,6 @@ namespace FargowiltasSouls.Content.Items.Placables
                 }
             }
         }
-        public override void RandomUpdate(int i, int j, int type)
-        {
-            if (!ModeHandler.EternityMode)
-                return;
-            if (type == TileID.Trees && WorldGen.IsTileALeafyTreeTop(i, j))
-            {
-                WorldGen.GetTreeBottom(i, j, out int x, out int y);
-                TreeTypes tree = WorldGen.GetTreeType(Main.tile[x, y].TileType);
-                if (tree == TreeTypes.Crimson || tree == TreeTypes.PalmCrimson)
-                {
-                    Projectile.NewProjectileDirect(new EntitySource_TileUpdate(i, j), new Vector2(i, j).ToWorldCoordinates() + new Vector2(Main.rand.NextFloat(0, 20), 0).RotatedByRandom(MathHelper.TwoPi), Vector2.Zero, ModContent.ProjectileType<BloodDroplet>(), 0, 0);
-                }
-            }
-            base.RandomUpdate(i, j, type);
-        }
+        
     }
 }

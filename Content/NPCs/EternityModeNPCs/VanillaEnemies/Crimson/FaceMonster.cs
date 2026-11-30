@@ -25,26 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
         }
         public override bool SafePreAI(NPC npc)
         {
-            if (BloodTimer == 0)
-            {
-                BloodTimer = Main.rand.Next(180);
-                npc.netUpdate = true;
-            }
-            bool lineOfSight = npc.HasPlayerTarget && Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0);
-            if (lineOfSight)
-                BloodTimer++;
-            if (BloodTimer > 60 * 7 && lineOfSight)
-            {
-                BloodTimer = 0;
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    for (int i = 0; i < Main.rand.Next(1, 4); i++)
-                    {
-                        Projectile.NewProjectileDirect(npc.GetSource_Death(), npc.Center, new Vector2(0, Main.rand.NextFloat(-14, -4)).RotatedByRandom(MathHelper.ToRadians(35)), ModContent.ProjectileType<BloodDroplet>(), 0, 0);
-                    }
-                }
-
-            }
+            
             return base.SafePreAI(npc);
         }
     }

@@ -1,9 +1,11 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -91,6 +93,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                 if (++NPC.localAI[1] > 10) //heal 6 times per second
                 {
                     NPC.localAI[1] = 0;
+                    SoundEngine.PlaySound(SoundID.DD2_DarkMageCastHeal with { Pitch = 0.66f, Volume = 0.66f}, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.Item43 with { Volume = 0.5f, Pitch = 0.5f}, NPC.Center);
+
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
@@ -154,7 +159,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         if (NPC.Hitbox.Intersects(player.Hitbox) && !player.HasBuff(ModContent.BuffType<Buffs.Boss.GrabbedBuff>())
                             && player.FargoSouls().MashCounter <= 0) //GOTCHA
                         {
-                            SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Pitch = 0.4f, Volume = 0.55f }, NPC.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.CoffinPhaseTransition with { Pitch = 0.6f, Volume = 0.6f }, head.Center);
 
                             NPC.ai[0] = 2;
                             NPC.netUpdate = true;
@@ -177,7 +183,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                             player.FargoSouls().MashCounter += 30;
                             player.velocity.X = player.Center.X < head.Center.X ? -15f : 15f;
                             player.velocity.Y = -10f;
-                            SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                         }
 
                         NPC.ai[0] = head.ai[0] == -3 ? 1 : 0;
@@ -237,7 +242,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         {
                             player.velocity.X = player.Center.X < head.Center.X ? -15f : 15f;
                             player.velocity.Y = -10f;
-                            SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
                         }
 
                         NPC.life = 0;
@@ -256,20 +260,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             if (NPC.spriteDirection < 0)
                 NPC.rotation += (float)Math.PI;
 
-            //dust tendrils connecting hands to base
+            //metaballa tendrils connecting hands to base
             Vector2 dustHead = head.Center + head.SafeDirectionTo(NPC.Center) * 50;
             Vector2 headOffset = NPC.Center - dustHead;
             for (int i = 0; i < headOffset.Length(); i += 16)
             {
-                if (Main.rand.NextBool())
-                    continue;
-
-                int d = Dust.NewDust(dustHead + Vector2.Normalize(headOffset) * i, 0, 0, DustID.Wraith,
-                    head.velocity.X * 0.4f, head.velocity.Y * 0.4f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
+                Vector2 vel = Main.rand.NextVector2Circular(1.4f, 1.4f) + NPC.velocity * 0.4f;
+                if (Main.rand.NextBool(5))
+                    vel = Main.rand.NextVector2Circular(3f, 3f) + NPC.velocity * 0.4f;
+                if (Main.rand.NextBool(2))
+                    SpiritMetaballParticle.SpawnParticle(dustHead + Vector2.Normalize(headOffset) * i + Main.rand.NextVector2Circular(4, 4f), vel, 0.3f);
             }
-            Main.dust[Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Wraith, 0f, 0f, 0, default, 2f)].noGravity = true;
+            SpiritMetaballParticle.SpawnParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(0.8f, 0.8f), 0.3f);
 
             NPC.dontTakeDamage = head.ai[0] < 0;
 

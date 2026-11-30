@@ -1396,7 +1396,7 @@ namespace FargowiltasSouls.Core.Globals
             }
 
             if (Corroding)
-                modifiers.Defense.Flat -= 5;
+                modifiers.ArmorPenetration += 5;
 
             if (DeathMarked)
                 modifiers.FinalDamage *= 1.15f;

@@ -58,6 +58,7 @@ namespace FargowiltasSouls.Content.Patreon
         public bool Asmodeus;
         public bool Swagatha;
         public bool Miyabi;
+        public bool Toad;
 
 
         public int LuminaPotionStacks;
@@ -140,6 +141,7 @@ namespace FargowiltasSouls.Content.Patreon
             Asmodeus = false;
             Swagatha = false;
             Miyabi = false;
+            Toad = false;
 
             lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
@@ -384,6 +386,9 @@ namespace FargowiltasSouls.Content.Patreon
                         Player.GetAttackSpeed(DamageClass.Melee) += 0.1f;
                     }
                     break;
+                case "Toad":
+                    Toad = true;
+                    break;
                 default:
                     nameFound = false;
                     break;
@@ -586,6 +591,12 @@ namespace FargowiltasSouls.Content.Patreon
                 {
                     yield return new Item(ItemID.Katana);
                     yield return new Item(ItemID.WispinaBottle);
+                }
+                if (Player.name.Equals("Toad", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return new Item(ItemID.MushroomHat);
+                    yield return new Item(ItemID.MushroomVest);
+                    yield return new Item(ItemID.MushroomPants);
                 }
             }
         }

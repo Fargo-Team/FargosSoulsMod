@@ -817,13 +817,13 @@ ApprenticeWillBuff: {
 }
 
 OrganPileBuff: {
-	// DisplayName: Organ Pile
-	// Description: The ethereal organs will fight for you
+	DisplayName: Куча органов
+	Description: Призрачные органы сражаются за вас
 }
 
 OrganBileBuff: {
-	// DisplayName: Corrosion
-	// Description: Reduced defense
+	DisplayName: Разъедание
+	Description: Защита уменьшена
 }
 
 NebulaResonance: {

@@ -4643,12 +4643,12 @@ AcornSign: {
 }
 
 OrganPile: {
-	// DisplayName: Organ Pile
-	/* Tooltip:
+	DisplayName: Куча органов
+	Tooltip:
 		'''
-		Summons various ghastly organs to fight for you
-		'Working together to keep you alive'
-		''' */
+		Призывает различные призрачные органы сражаться за вас
+		«Работают вместе, чтобы поддерживать вашу жизнедеятельность»
+		'''
 }
 
 BurstingBulb: {

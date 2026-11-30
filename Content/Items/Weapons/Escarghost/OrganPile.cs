@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             int organType = GetNextOrganType(player);
             if (organType != -1)
             {
-                 player.SpawnMinionOnCursor(source, player.whoAmI, organType, Item.damage, 0f, default, -3 * Vector2.UnitY);
+                player.SpawnMinionOnCursor(source, player.whoAmI, organType, Item.damage, 0f, default, -3 * Vector2.UnitY);
             }
 
             return false;

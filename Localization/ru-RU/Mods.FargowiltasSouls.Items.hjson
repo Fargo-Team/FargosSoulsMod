@@ -1148,7 +1148,6 @@ VerdantDoomsayerMask: {
 		'''
 	RuminateTooltip:
 		'''
-		ъ
 		Даёт иммунитет к [i:FargowiltasSouls/MagicalBulb] «Кислотному яду», «Яду плюща», [i:FargowiltasSouls/LihzahrdTreasureBox] «Заре», «Фитилю» и [i:FargowiltasSouls/CelestialRune] «Метке смерти»
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Эффекты резонанса теперь действуют на все классы
 		[i:FargowiltasSouls/MagicalBulb] Увеличивает регенерацию здоровья в зависимости от окружающего света
@@ -1569,11 +1568,11 @@ SaucerControlConsole: {
 		Даёт иммунитет к «Искажению» и «Нестабильности»
 		Призывает дружественную маленькую летающую тарелку, которая атакует в сторону вашего курсора
 		Тарелка стреляет лазерами и ракетами или лучом смерти, в зависимости от кнопки мыши
-		Наносит меньше урона, если Голем ещё не был побеждён
+		Снаряды игнорируют 33% защиты врагов
 		«Просто оставьте её в режиме полёта»
 		'''
 	VanityTooltip: Нажмите клавишу смены боеприпасов, чтобы переключить используемые боеприпасы
-	// NerfTooltip: Reduced damage before Golem is defeated
+	NerfTooltip: Наносит меньше урона, если Голем ещё не был побеждён
 }
 
 SecurityWallet: {
@@ -4674,7 +4673,12 @@ DragonSnatcherRelic: {
 
 DragonSeed: {
 	DisplayName: Драконье семечко
-	// Tooltip: ""
+	Tooltip:
+		'''
+		Призывает Драконьего хватателя
+		Изредка выпадает из врагов в джунглях
+		Можно использовать только в подземных джунглях
+		'''
 }
 
 SquirrelWorkshopPin: {

@@ -802,8 +802,7 @@ namespace FargowiltasSouls.Content.Items
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {
                 //no tooltip if its a vanilla/fargos whip without tag damage, assume other mod whips have tag since theres no way to know if they dont
-                if (((item.ModItem != null) || (item.type != ItemID.FireWhip && item.type != ItemID.ScytheWhip)) 
-                    && item.type != ModContent.ItemType<EgyptianFlail>() && item.type != ModContent.ItemType<ElectricWhip>())
+                if (((item.ModItem != null) || item.type != ItemID.FireWhip) && item.type != ModContent.ItemType<EgyptianFlail>() && item.type != ModContent.ItemType<ElectricWhip>())
                 {
                     ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
                 }

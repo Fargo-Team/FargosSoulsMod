@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using System;
@@ -799,7 +801,12 @@ namespace FargowiltasSouls.Content.Items
             }
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {
-                ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
+                //no tooltip if its a vanilla/fargos whip without tag damage, assume other mod whips have tag since theres no way to know if they dont
+                if (((item.ModItem != null) || (item.type != ItemID.FireWhip && item.type != ItemID.ScytheWhip)) 
+                    && item.type != ModContent.ItemType<EgyptianFlail>() && item.type != ModContent.ItemType<ElectricWhip>())
+                {
+                    ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
+                }
             }
             if (item.prefix is PrefixID.Warding or PrefixID.Guarding && !Main.hardMode)
             {

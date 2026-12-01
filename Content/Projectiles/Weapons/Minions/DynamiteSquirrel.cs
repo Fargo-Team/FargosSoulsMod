@@ -193,6 +193,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     d.velocity *= 0.2f;
                     d.velocity.Y -= 0.2f;
                     d.noGravity = true;
+                    d.noLight = true;
                     Projectile.rotation = Projectile.velocity.ToRotation() + (-Projectile.direction > 0 ? -MathHelper.Pi : MathHelper.TwoPi);
                 }
                 else Projectile.rotation = 0;
@@ -266,6 +267,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (realFrame < 5 || realFrame >= Main.projFrames[Type])
                     realFrame = 5;
+            }
+
+            if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            {
+                if (Projectile.localAI[2]++ >= 10)
+                {
+                    Projectile.ai[0] = 1; //tell it to begin flying bc its stuck in tiles
+                    Projectile.localAI[2] = 0;
+                }
             }
 
             Projectile.frame = realFrame;

@@ -55,23 +55,31 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 float progress = Timer / spawnTime;
                 Projectile.scale = progress;
+                int h = Projectile.height;
                 if (Direction < 0)
-                    Projectile.position = Projectile.Right;
+                    Projectile.position = Projectile.Right + Vector2.UnitY * Projectile.height / 2;
                 else
-                    Projectile.position = Projectile.Left;
+                    Projectile.position = Projectile.Left + Vector2.UnitY * Projectile.height / 2;
                 Projectile.width = (int)(BaseWidth * Projectile.scale);
                 Projectile.height = (int)(BaseHeight * Projectile.scale);
                 if (Direction < 0)
-                    Projectile.Right = Projectile.position;
+                    Projectile.Right = Projectile.position - Vector2.UnitY * Projectile.height / 2;
                 else
-                    Projectile.Left = Projectile.position;
+                    Projectile.Left = Projectile.position - Vector2.UnitY * Projectile.height / 2;
 
-                Vector2 pos = Tyrantlion.FindGround(Projectile.Bottom);
-                for (int i = -BaseWidth / 2; i <= BaseWidth / 2 + 15; i += 16)
+                
+                if (Timer == 0)
                 {
-                    pos.Y = Math.Max(pos.Y, Tyrantlion.FindGround(Projectile.Top + Vector2.UnitX * i).Y);
+                    Vector2 pos = new(Projectile.Center.X, Tyrantlion.FindGround(Projectile.Bottom + Direction * Vector2.UnitX * BaseWidth / 2).Y);
+                    float yBase = pos.Y;
+                    for (int i = 0; i <= BaseWidth / 2 + 15; i += 16)
+                    {
+                        float y = Tyrantlion.FindGround(Projectile.Top + Direction * Vector2.UnitX * i).Y;
+                        if (y < yBase + 16 * 2)
+                            pos.Y = Math.Max(pos.Y, y);
+                    }
+                    Projectile.Bottom = pos;
                 }
-                Projectile.Bottom = pos;
 
                 for (int j = 0; j < 2; j++)
                 {

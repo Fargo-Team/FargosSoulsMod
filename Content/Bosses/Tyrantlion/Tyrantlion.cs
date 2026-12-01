@@ -328,6 +328,16 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 HitPlayer = false;
                 NPC.Bottom = player.Bottom;
                 NPC.Bottom = FindGround(NPC.Bottom);
+                for (int i = 0; i < 100; i++)
+                {
+                    if (Math.Abs(NPC.Bottom.Y - player.Bottom.Y) > 300)
+                    {
+                        NPC.Bottom = player.Bottom + Vector2.UnitX * Main.rand.NextFloat(-300f, 300f);
+                        NPC.Bottom = FindGround(NPC.Bottom);
+                    }
+                    else
+                        break;
+                }
                 NPC.position.Y += NPC.height * 1.2f;
                 Ground = false;
                 NPC.netUpdate = true;
@@ -359,7 +369,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         for (int i = -1; i <= 1; i += 2)
                         {
                             Vector2 pos = NPC.Center + Vector2.UnitX * i * PillarDistance;
-                            pos = FindGround(pos);
+                            pos = FindGround(pos - Vector2.UnitY * 600);
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<TyrantlionSpike>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 1), 1f, Main.myPlayer, ai1: i, ai2: NPC.whoAmI);
                         }
                     }
@@ -371,7 +381,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     TelegraphDust(1, NPC.Bottom, BaseWidth);
 
                     for (int i = -1; i <= 1; i += 2)
-                        TelegraphDust(1, NPC.Bottom + i * Vector2.UnitX * PillarDistance, 80);
+                        TelegraphDust(1, NPC.Bottom + i * Vector2.UnitX * PillarDistance - Vector2.UnitY * 600, 80);
                 }
                 else
                 {

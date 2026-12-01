@@ -35,6 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
 
             NPC.AddDebuffImmunities(
             [
@@ -85,6 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
             NPC.dontTakeDamage = true;
             NPC.alpha = 255;
+            NPC.npcSlots = 6;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

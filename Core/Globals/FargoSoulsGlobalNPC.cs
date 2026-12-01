@@ -25,6 +25,7 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
+using FargowiltasSouls.Content.NPCs.Critters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.SquirrelWorkshop;
@@ -1029,6 +1030,13 @@ namespace FargowiltasSouls.Core.Globals
                     pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
             }
 
+            int y = spawnInfo.SpawnTileY;
+            bool day = Main.dayTime;
+            bool surface = y < Main.worldSurface && !spawnInfo.Sky;
+            if (day && surface && spawnInfo.PlayerInTown && FargowiltasSouls.NoBiome(spawnInfo) && FargowiltasSouls.NoZone(spawnInfo))
+            {
+                pool[ModContent.NPCType<TophatSquirrelCritter>()] = 0.03f;
+            }
         }
 
         private bool lootMultiplierCheck;

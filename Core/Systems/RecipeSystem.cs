@@ -158,7 +158,8 @@ namespace FargowiltasSouls.Core.Systems
             //vanilla squirrels
             group = new RecipeGroup(() => AnyItem(ItemID.Squirrel),
                 ItemID.Squirrel,
-                ItemID.SquirrelRed
+                ItemID.SquirrelRed,
+                ModContent.ItemType<TopHatSquirrelCaught>()
             );
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnySquirrel", group);
 

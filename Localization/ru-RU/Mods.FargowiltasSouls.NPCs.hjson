@@ -449,6 +449,17 @@ Bungus.DisplayName: Прыгрибок
 SquirrelMage.DisplayName: Белка-маг
 Beehive.DisplayName: Улей
 SquirrelBrute.DisplayName: Белка-вышибала
-DragonSnatcher.DisplayName: Драконий хвататель
+
+DragonSnatcher: {
+	DisplayName: Драконий хвататель
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
+		// SpawnInfo: Found in dens in the Underground Jungle, or can be spawned using [i:FargowiltasSouls/DragonSeed].
+		// DespawnMessage: Dragon Snatcher returns to its den...
+		// KilledAllMessage: Dragon Snatcher has devoured every player.
+	}
+}
+
 BabySnatcher.DisplayName: Малыш-хвататель
 // FaceMonsterHead.DisplayName: Face Monster Head

@@ -13,6 +13,8 @@ using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.DragonSnatcher;
+using FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -74,6 +76,7 @@ namespace FargowiltasSouls
             {"Escarghost", 2.09f },
             {"Tyrantlion", 2.1f },
             {"CursedCoffin", 2.7f},
+            {"DragonSnatcher", 3.1f},
             {"DeviBoss", 7f - 1e-4f},
             // hm
             {"BanishedBaron", 8.7f},
@@ -422,6 +425,19 @@ namespace FargowiltasSouls
                         ModContent.ItemType<DesertEagle>(),
                     ],
                     [ModContent.ItemType<ForbiddenScarab>()],
+                    true
+                );
+
+                Add("MiniBoss",
+                    "DragonSnatcher",
+                    [ModContent.NPCType<DragonSnatcher>()],
+                    () => WorldSavingSystem.downedDragonSnatcher,
+                    () => true,
+                    [
+                        ModContent.ItemType<BurstingBulb>(),
+                        ModContent.ItemType<JadeDragon>()
+                    ],
+                    [ModContent.ItemType<DragonSeed>()],
                     true
                 );
                 #endregion

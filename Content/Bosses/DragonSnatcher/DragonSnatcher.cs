@@ -181,6 +181,8 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             {
                 NetMessage.SendData(MessageID.WorldData);
             }
+            NPC.SetEventFlagCleared(ref WorldSavingSystem.downedDragonSnatcher, -1);
+        
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
@@ -253,6 +255,11 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             {
                 AttackTimer = 0;
                 Attack = AttackState.Burrow;
+            }
+
+            if (target == null)
+            {
+                VerletChain = VerletSegment.VerletSimulation(VerletChain, (int)NPC.ai[3], 1, grav);
             }
 
             if (DespawnTimer > 0 && Attack != AttackState.Idle && Attack != AttackState.Burrow && Attack != AttackState.UnBurrow) DespawnTimer--;
@@ -386,10 +393,11 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 
             }
 
-            
+
             if (targetLength < 2) targetLength = 2;
             if (ChainLength < targetLength) ChainLength++;
             if (ChainLength > targetLength) ChainLength--;
+            
             MouthOpenness = MathHelper.Lerp(MouthOpenness, targetMouthOpenness, 0.05f);
             
             void lookAtPlayer(float maxDegreesChange = 5)

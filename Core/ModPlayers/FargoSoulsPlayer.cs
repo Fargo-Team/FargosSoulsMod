@@ -1480,7 +1480,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
-                    if (layer.FullName != "FargowiltasSouls/BandagedPlayerLayer")
+                    if (layer.FullName != "FargowiltasSouls/BandagedPlayerLayer" && layer.FullName != "FargowiltasSouls/MashDrawLayer")
                         layer.Hide();
                 }
             }

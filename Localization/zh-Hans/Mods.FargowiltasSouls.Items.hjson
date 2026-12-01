@@ -4807,3 +4807,8 @@ BeaconofLight: {
 	// DisplayName: Beacon of Light
 	// Tooltip: "'Harness a glimpse of the Hallow's power'"
 }
+
+WorkshopForge: {
+	// DisplayName: Workshop Forge
+	// Tooltip: ""
+}

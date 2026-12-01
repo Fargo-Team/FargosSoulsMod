@@ -4663,3 +4663,8 @@ BeaconofLight: {
 	DisplayName: Beacon of Light
 	Tooltip: "'Harness a glimpse of the Hallow's power'"
 }
+
+WorkshopForge: {
+	DisplayName: Workshop Forge
+	Tooltip: "Used for smelting ore and crafting items from metal bars"
+}

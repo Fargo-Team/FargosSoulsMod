@@ -455,11 +455,11 @@ DragonSnatcher: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
-		// SpawnInfo: Found in dens in the Underground Jungle, or can be spawned using [i:FargowiltasSouls/DragonSeed].
-		// DespawnMessage: Dragon Snatcher returns to its den...
-		// KilledAllMessage: Dragon Snatcher has devoured every player.
+		SpawnInfo: Можно найти в берлогах в подземных джунглях или призвать с помощью [i:FargowiltasSouls/DragonSeed].
+		DespawnMessage: Драконий хвататель возвращается в свою берлогу...
+		KilledAllMessage: Драконий хвататель поглотил всех игроков.
 	}
 }
 
 BabySnatcher.DisplayName: Малыш-хвататель
-// FaceMonsterHead.DisplayName: Face Monster Head
+FaceMonsterHead.DisplayName: Лицевой монстр

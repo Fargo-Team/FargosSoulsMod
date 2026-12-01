@@ -26,5 +26,5 @@ BoxLanternTileThree.MapEntry: Подвесной фонарь
 BoxLanternTileTwo.MapEntry: Подвесной фонарь
 BaronMonolithTile.MapEntry: Погодный радар
 AcornSignTile.MapEntry: Вывеска-жёлудь
-// BeaconofLightTile.MapEntry: Beacon of Light
-// WorkshopForgeTile.MapEntry: Workshop Forge
+BeaconofLightTile.MapEntry: Маяк Света
+WorkshopForgeTile.MapEntry: Мастерская печь

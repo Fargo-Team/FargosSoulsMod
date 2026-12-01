@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Summons.Abom;
+﻿using Daybreak.Common.Rendering;
+using Fargowiltas.Content.Items.Summons.Abom;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
@@ -33,14 +34,21 @@ using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using SpiritReforged.Content.Underground.Tiles;
+using SteelSeries.GameSense.DeviceZone;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.ConstrainedExecution;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Bosses.Tyrantlion.Tyrantlion;
+using static FargowiltasSouls.Core.AssetReferences.Assets.Textures.Content.Bosses.Tyrantlion;
 
 namespace FargowiltasSouls
 {
@@ -153,7 +161,7 @@ namespace FargowiltasSouls
 
                 static bool AllPlayersAreDead() => Main.player.All(plr => !plr.active || plr.dead);
 
-                void Add(string type, string bossName, List<int> npcIDs, Func<bool> downed, Func<bool> available, List<int> collectibles, List<int> spawnItems, bool hasKilledAllMessage, string portrait = null)
+                void Add(string type, string bossName, List<int> npcIDs, Func<bool> downed, Func<bool> available, List<int> collectibles, List<int> spawnItems, bool hasKilledAllMessage, string portrait = null, Action<SpriteBatch, Rectangle, Color> portraitCustom = null)
                 {
                     bossChecklist.Call(
                         $"Log{type}",
@@ -172,7 +180,7 @@ namespace FargowiltasSouls
                                     Language.GetText($"Mods.{Name}.NPCs.{bossName}.BossChecklistIntegration.DespawnMessage") },
                             {
                                 "customPortrait",
-                                portrait == null ? null : new Action<SpriteBatch, Rectangle, Color>((spriteBatch, rect, color) =>
+                                portrait == null ? (portraitCustom == null ? null : portraitCustom) : new Action<SpriteBatch, Rectangle, Color>((spriteBatch, rect, color) =>
                                 {
                                     Texture2D tex = Assets.Request<Texture2D>(portrait, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
                                     Rectangle sourceRect = tex.Bounds;
@@ -411,7 +419,26 @@ namespace FargowiltasSouls
                         ModContent.ItemType<OrganPile>(),
                     ],
                     [ModContent.ItemType<WeatherBalloon>()],
-                    true
+                    true,
+                    null,
+                    new Action<SpriteBatch, Microsoft.Xna.Framework.Rectangle, Microsoft.Xna.Framework.Color>((spriteBatch, rect, color) =>
+                    {
+                        Asset<Texture2D> Organs1 = FargoTexture.Content.Bosses.Escarghost.EscarghostOrgans1.Asset;
+                        Asset<Texture2D> Organs2 = FargoTexture.Content.Bosses.Escarghost.EscarghostOrgans2.Asset;
+                        Asset<Texture2D> Shell = FargoTexture.Content.Bosses.Escarghost.EscarghostShell.Asset;
+                        Asset<Texture2D> bodyTexture = FargoTexture.Content.Bosses.Escarghost.Escarghost_Bosses.Asset;
+                        Rectangle frame = new Rectangle(0, 0, 172, 108);
+                        Vector2 drawPos = rect.Center.ToVector2();
+                        Vector2 origin = frame.Size() / 2;
+
+                        spriteBatch.Draw(bodyTexture.Value, drawPos, frame, color * 1f, 0, origin, 1, SpriteEffects.FlipHorizontally, 0f);
+
+                        spriteBatch.Draw(Organs1.Value, drawPos, frame, color * 0.4f, 0, origin, 1, SpriteEffects.FlipHorizontally, 0f);
+
+                        spriteBatch.Draw(Organs2.Value, drawPos, frame, color * 0.9f, 0, origin, 1, SpriteEffects.FlipHorizontally, 0f);
+
+                        spriteBatch.Draw(Shell.Value, drawPos,  frame, color * 0.6f, 0, origin, 1, SpriteEffects.FlipHorizontally, 0f);
+                    })
                 );
 
                 Add("MiniBoss",
@@ -425,9 +452,45 @@ namespace FargowiltasSouls
                         ModContent.ItemType<DesertEagle>(),
                     ],
                     [ModContent.ItemType<ForbiddenScarab>()],
-                    true
+                    true,
+                    null,
+                    new Action<SpriteBatch, Rectangle, Color>((spriteBatch, rect, color) => {
+                        DrawTyrantlion(spriteBatch, rect, color);
+                    })
                 );
+                void DrawTyrantlion(SpriteBatch spriteBatch, Rectangle rect, Color color)
+                {
+                    //magic numbers go (i cannot be assed to make the drawcode work without a npc instance)
+                    //didnt do a stitched together potrait because the parts are rotated weird and that gets weird
+                    Asset<Texture2D> bodytexture = FargoTexture.Content.Bosses.Tyrantlion.Tyrantlion_Bosses.Asset;
+                    Vector2 drawPos = rect.Center.ToVector2();
+                    Rectangle frame = new Rectangle(0, 0, 90, 160);
+                    spriteBatch.Draw(bodytexture.Value, drawPos, frame, color, 0, new Vector2(bodytexture.Width() / 2, bodytexture.Height() / 2 / 9), 1, SpriteEffects.None, 0f);
 
+                    Rectangle HeadRect = new Rectangle(0, 160 * 1, 88, 160);
+                    spriteBatch.Draw(Tyrantlion.TyrantlionHead.Value, drawPos + new Vector2(1, 0), HeadRect, color, 0, HeadRect.Size() / 2f, 1, SpriteEffects.None, default);
+
+                    Asset<Texture2D> upperarm0 = Tyrantlion.TyrantlionUpperArm[0];
+                    Asset<Texture2D> upperarm1 = Tyrantlion.TyrantlionUpperArm[1];
+                    spriteBatch.Draw(upperarm0.Value, drawPos + new Vector2(-30,0), null, color, MathHelper.ToRadians(100), upperarm0.Size() / 2, 1, SpriteEffects.FlipHorizontally, 0);
+                    spriteBatch.Draw(upperarm0.Value, drawPos + new Vector2(32, 0), null, color, MathHelper.ToRadians(-100), upperarm0.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    spriteBatch.Draw(upperarm1.Value, drawPos + new Vector2(-44, -12), null, color, MathHelper.ToRadians(140), upperarm1.Size() / 2, 1, SpriteEffects.FlipHorizontally, 0);
+                    spriteBatch.Draw(upperarm1.Value, drawPos + new Vector2(46, -12), null, color, MathHelper.ToRadians(-140), upperarm1.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    Asset<Texture2D> lowerarm0 = Tyrantlion.TyrantlionLowerArm[0];
+                    Asset<Texture2D> lowerarm1 = Tyrantlion.TyrantlionLowerArm[1];
+                    Asset<Texture2D> lowerarm2 = Tyrantlion.TyrantlionLowerArm[2];
+
+                    spriteBatch.Draw(lowerarm0.Value, drawPos + new Vector2(-42, 28), null, color, MathHelper.ToRadians(95), lowerarm0.Size() / 2, 1, SpriteEffects.FlipHorizontally, 0);
+                    spriteBatch.Draw(lowerarm0.Value, drawPos + new Vector2(44, 28), null, color, MathHelper.ToRadians(-95), lowerarm0.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    spriteBatch.Draw(lowerarm1.Value, drawPos + new Vector2(-62, 14), null, color, MathHelper.ToRadians(145), lowerarm1.Size() / 2, 1, SpriteEffects.FlipHorizontally, 0);
+                    spriteBatch.Draw(lowerarm1.Value, drawPos + new Vector2(64, 14), null, color, MathHelper.ToRadians(-145), lowerarm1.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    spriteBatch.Draw(lowerarm2.Value, drawPos + new Vector2(-78, 20), null, color, MathHelper.ToRadians(25), lowerarm2.Size() / 2, 1, SpriteEffects.FlipHorizontally, 0);
+                    spriteBatch.Draw(lowerarm2.Value, drawPos + new Vector2(80, 20), null, color, MathHelper.ToRadians(-25), lowerarm2.Size() / 2, 1, SpriteEffects.None, 0);
+                }
                 Add("MiniBoss",
                     "DragonSnatcher",
                     [ModContent.NPCType<DragonSnatcher>()],
@@ -438,8 +501,38 @@ namespace FargowiltasSouls
                         ModContent.ItemType<JadeDragon>()
                     ],
                     [ModContent.ItemType<DragonSeed>()],
-                    true
+                    true,
+                    null,
+                    new Action<SpriteBatch, Rectangle, Color>((spriteBatch, rect, color) => {
+                        DrawDragonSnatcher(spriteBatch, rect, color);
+                    })
                 );
+                void DrawDragonSnatcher(SpriteBatch spriteBatch, Rectangle rect, Color color)
+                {
+                    //same bullshit as tyrantlion
+                    Asset<Texture2D> snatcher = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_Bosses.Asset;
+                    Asset<Texture2D> vine = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_Vine.Asset;
+                    Asset<Texture2D> leafFront = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_LeafFront.Asset;
+                    Asset<Texture2D> leafBack = FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_LeafBack.Asset;
+
+                    Rectangle jaw0 = new(0, 0, 66, 28);
+                    Rectangle jaw1 = new(0, 30, 66, 28);
+                    Rectangle eye = new(68, 20, 34, 18);
+                    Vector2 drawPos = rect.Center.ToVector2();
+
+                    Rectangle leafSource = new(0, 0, leafBack.Width(), leafBack.Height() / 5);
+                    Rectangle leafSource2 = new(0, 0, leafFront.Width(), leafFront.Height() / 5);
+                    spriteBatch.Draw(leafBack.Value, drawPos + new Vector2(0, 80), leafSource, color, 0, leafSource.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    spriteBatch.Draw(vine.Value, drawPos + new Vector2(0, 76), null, color, 0, vine.Size() / 2, 1, SpriteEffects.None, 0);
+                    spriteBatch.Draw(vine.Value, drawPos + new Vector2(0, 34), null, color, 0, vine.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    spriteBatch.Draw(snatcher.Value, drawPos + new Vector2(14, -12), jaw0, color, MathHelper.ToRadians(95), jaw0.Size() / 2, 1, SpriteEffects.None, 0);
+                    spriteBatch.Draw(snatcher.Value, drawPos + new Vector2(-14, -12), jaw1, color, MathHelper.ToRadians(85), jaw1.Size() / 2, 1, SpriteEffects.None, 0);
+                    spriteBatch.Draw(snatcher.Value, drawPos + new Vector2(0, 4), eye, color, MathHelper.ToRadians(90), eye.Size() / 2, 1, SpriteEffects.None, 0);
+
+                    spriteBatch.Draw(leafFront.Value, drawPos + new Vector2(0, 82), leafSource2, color, 0, leafSource2.Size() / 2, 1, SpriteEffects.None, 0);
+                }
                 #endregion
             }
         }

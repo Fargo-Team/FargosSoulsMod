@@ -105,7 +105,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange([
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Blizzard,
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Snow,
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Rain,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
 
@@ -798,6 +799,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         {
             Texture2D bodyTexture = TextureAssets.Npc[Type].Value;
             Vector2 drawPos = NPC.Center - screenPos + Vector2.UnitY * NPC.gfxOffY;
+            if (NPC.IsABestiaryIconDummy) drawPos.X += 35;
             Vector2 origin = NPC.frame.Size() / 2;
             origin.X -= NPC.direction * 28;
             SpriteEffects flip = NPC.direction != -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

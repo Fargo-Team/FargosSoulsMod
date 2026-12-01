@@ -6,6 +6,7 @@ using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -29,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public static int positionTime => 20;
         public static int startTime => 10;
-        public static int windbackTime => ModeHandler.MasochistMode ? 40 : 60;
+        public static int windbackTime => ModeHandler.MasochistMode ? 40 : 75;
         public static int slashTimeMaso => 70;
         public static int slashTimeEmode => 70;
         public static int slashTime => ModeHandler.MasochistMode ? slashTimeMaso : slashTimeEmode;
@@ -133,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 {
                     float progress = (timer - windbackStart) / (slashStart - windbackStart);
                     float originalAngle = -Vector2.UnitY.ToRotation();
-                    rotation = originalAngle.AngleTowards(slashStartDir.ToRotation(), MathHelper.SmoothStep(0, 1, progress)) * -Vector2.UnitY.Length();
+                    rotation = originalAngle.AngleTowards(slashStartDir.ToRotation(), MathHelper.SmoothStep(0, 1, progress));
                     swordLerp = progress;
                 }
                 else if (timer < slashEnd)
@@ -353,7 +354,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public static readonly Color midColor = FromDecimal(0.96, 0.60, 0.09, 1);
         public static readonly Color lightColor = FromDecimal(0.98, 0.95, 0.79, 1);
 
-        public static Color ColorFunction(float _) => darkColor;
+        public static Color ColorFunction(float x) => darkColor * LumUtils.InverseLerp(1.1f, 0.8f, x);
 
         public override bool PreDraw(ref Color lightColor)
         {
@@ -399,19 +400,19 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             float BloomWidthFunction(float completionRatio)
             {
-                float widthFactor = MathHelper.SmoothStep(0f, 1f, LumUtils.InverseLerp(0.012f, 0.115f, completionRatio)) * 1.4f;
-                return widthFunction(completionRatio) * widthFactor * 2f;
+                float widthFactor = MathHelper.SmoothStep(0.75f, 1f, LumUtils.InverseLerp(0.012f, 0.115f, completionRatio)) * 1.4f;
+                return widthFunction(1f) * widthFactor * 1.75f;
             }
 
             Color BloomColorFunction(float completionRatio)
             {
-                float opacity = projectile.Opacity * LumUtils.InverseLerp(0.94f, 0.8f, completionRatio);
+                float opacity = projectile.Opacity * LumUtils.InverseLerp(1.1f, 0.8f, completionRatio);
                 return darkColor * opacity * 0.4f;
             }
 
             BloomShader.Apply();
 
-            FargoSoulsUtil.RenderTrail(baseDrawPoints, BloomWidthFunction, BloomColorFunction, Vector2.Zero, BloomShader.Shader, 42, BlendState.Additive);
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, BloomWidthFunction, BloomColorFunction, Vector2.Zero, BloomShader.Shader, 40, BlendState.Additive);
 
             FlameShader ??= ShaderEffect.Trails.FlameSwordShader.CreateAutoloadPass();
             FlameShader.Parameters.localTime = Main.GlobalTimeWrappedHourly;
@@ -424,7 +425,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             FlameShader.Apply();
 
-            FargoSoulsUtil.RenderTrail(baseDrawPoints, widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Vector2.Zero, FlameShader.Shader, 35, BlendState.Additive);
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Vector2.Zero, FlameShader.Shader, 40, BlendState.Additive);
 
             /*
             // Set shader parameters. This one takes a fademap and a color.

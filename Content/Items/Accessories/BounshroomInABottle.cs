@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
                 offsetY = 0;
             playSound = false;
 
-            SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, player.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom with { MaxInstances = 2}, player.Center);
 
             offsetY -= 8;
             for (int i = -1; i <= 1; i++)

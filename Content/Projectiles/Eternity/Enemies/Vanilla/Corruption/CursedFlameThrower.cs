@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
                 if (!(npc == null || !npc.active || npc.type != NPCID.Spazmatism))
                 {
                     // if deathray attack end early and don't deal damage
-                    if (npc.ai[0] > 4f && npc.ai[1] == 0)
+                    if (npc.ai[0] >= 4f && npc.ai[1] == 0)
                         Projectile.ai[1] = 1;
 
                     if (npc.ai[2] > 50)

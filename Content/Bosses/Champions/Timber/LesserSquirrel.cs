@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class LesserSquirrel : ModNPC
     {
-        public override string Texture => "FargowiltasSouls/Content/NPCs/Critters/TophatSquirrelCritter";
+        public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Squirrel);
 
         public int counter;
 

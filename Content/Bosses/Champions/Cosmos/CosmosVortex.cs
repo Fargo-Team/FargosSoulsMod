@@ -302,6 +302,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Shader.Parameters.mults = new Vector2(0.125f, 14);
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+            Main.spriteBatch.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);

@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             NPC segment = FargoSoulsUtil.NPCExists(NPC.ai[1], ModContent.NPCType<TerraChampion>(), ModContent.NPCType<TerraChampionBody>());
             NPC head = FargoSoulsUtil.NPCExists(NPC.ai[3], ModContent.NPCType<TerraChampion>());
-            if (segment == null || head == null || ModeHandler.EternityMode && segment.life < segment.lifeMax / 10)
+            if (segment == null || head == null)
             {
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
 
@@ -89,8 +89,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                         Main.gore[gore].velocity.X += 1f;
                         Main.gore[gore].velocity.Y += 1f;
                     }
-
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<TerraLightningOrb>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.ai[3]);
 
                     NPC.active = false;
                     if (Main.netMode == NetmodeID.Server)
@@ -124,13 +122,20 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             return false;
         }
-
-        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
+        public static int GlobalHitCD = 0;
+        public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
         {
-            modifiers.SetMaxDamage(1);
-            modifiers.DisableCrit();
+            if (projectile.numHits > 0 || GlobalHitCD > 0)
+            {
+                modifiers.SetMaxDamage(1);
+                modifiers.DisableCrit();
+            }
+            else
+            {
+                modifiers.FinalDamage *= 0.5f;
+                GlobalHitCD = 10;
+            }
         }
-
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
         {
             return false;

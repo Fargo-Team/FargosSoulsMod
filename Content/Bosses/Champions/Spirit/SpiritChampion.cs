@@ -33,6 +33,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
             NPCID.Sets.MustAlwaysDraw[Type] = true;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
 
             NPC.AddDebuffImmunities(
             [
@@ -85,6 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(6, 50);
+            NPC.npcSlots = 6;
 
             NPC.dontTakeDamage = true;
             NPC.alpha = 255;

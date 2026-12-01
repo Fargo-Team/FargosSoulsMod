@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (!HasEffectEnchant(player))
                 return;
-            if (projectile != null && projectile.FargoSouls().TungstenAffected)
+            if (projectile != null && (projectile.FargoSouls().TungstenAffected || ProjectileID.Sets.IsAWhip[projectile.type]))
                 return;
             if (item != null && FargoGlobalItem.TungstenCondition(item) && player.HasEffect<TungstenEffect>())
                 return;
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override void PostUpdateMiscEffects(Player player)
         {
-            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.3f : 0.2f;
+            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.3f : 0.25f;
         }
         public static float SizeMult(FargoSoulsPlayer player) => player.ForceEffect<TungstenEnchant>() ? 1.7f : 1.5f;
         public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer) // modplayer variable used for dlc

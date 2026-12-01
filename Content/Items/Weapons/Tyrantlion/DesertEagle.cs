@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Item.knockBack = 4;
 
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
 
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;

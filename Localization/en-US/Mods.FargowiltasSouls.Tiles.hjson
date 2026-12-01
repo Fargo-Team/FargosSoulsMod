@@ -26,4 +26,5 @@ BoxLanternTileThree.MapEntry: Box Lantern
 BoxLanternTileTwo.MapEntry: Box Lantern
 BaronMonolithTile.MapEntry: Weather Radar
 AcornSignTile.MapEntry: Acorn Sign
-BeaconofLightTile.MapEntry: Beaconof Light Tile
+BeaconofLightTile.MapEntry: Beacon of Light
+WorkshopForgeTile.MapEntry: Workshop Forge

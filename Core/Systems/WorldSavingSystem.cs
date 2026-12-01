@@ -55,6 +55,7 @@ namespace FargowiltasSouls.Core.Systems
         private static int vagrantSoulCount;
         internal static bool downedTyrantlion;
         internal static bool downedEscarghost;
+        internal static bool downedDragonSnatcher;
         private static bool tavernkeepPortalEvent;
         internal static bool deviUnconscious;
 
@@ -101,6 +102,8 @@ namespace FargowiltasSouls.Core.Systems
         public static bool DownedTyrantlion { get => downedTyrantlion; set => downedTyrantlion = value; }
 
         public static bool DownedEscarghost { get => downedEscarghost; set => downedEscarghost = value; }
+
+        public static bool DownedDragonSnatcher { get => downedDragonSnatcher; set => downedDragonSnatcher = value; }
 
         public static string DungeonBrickType = "B";
 

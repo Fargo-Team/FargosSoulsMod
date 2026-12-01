@@ -449,6 +449,17 @@ Bungus.DisplayName: Bungus
 SquirrelMage.DisplayName: Squirrel Mage
 Beehive.DisplayName: Beehive
 SquirrelBrute.DisplayName: Squirrel Brute
-DragonSnatcher.DisplayName: Dragon Snatcher
+
+DragonSnatcher: {
+	DisplayName: Dragon Snatcher
+
+	BossChecklistIntegration: {
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
+		SpawnInfo: Found in dens in the Underground Jungle, or can be spawned using [i:FargowiltasSouls/DragonSeed].
+		DespawnMessage: Dragon Snatcher returns to its den...
+		KilledAllMessage: Dragon Snatcher has devoured every player.
+	}
+}
+
 BabySnatcher.DisplayName: Baby Snatcher
 FaceMonsterHead.DisplayName: Face Monster Head

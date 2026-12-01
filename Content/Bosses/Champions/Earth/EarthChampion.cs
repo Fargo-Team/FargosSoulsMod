@@ -30,6 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
 
             NPC.AddDebuffImmunities(
             [
@@ -82,6 +83,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(1);
 
+            NPC.npcSlots = 6;
             NPC.trapImmune = true;
 
 

@@ -1131,7 +1131,8 @@ namespace FargowiltasSouls.Core.Globals
         {
             static IItemDropRule BossDrop(int item, bool guaranteeInEmode = false)
             {
-                return new DropBasedOnEMode(ItemDropRule.Common(item, guaranteeInEmode ? 1 : 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
+                if (guaranteeInEmode) return new DropBasedOnEModeSameSwarm(ItemDropRule.Common(item, 1), ItemDropRule.Common(item, 2));
+                return new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
             }
 
             switch (npc.type)

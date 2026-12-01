@@ -4771,5 +4771,5 @@ BeaconofLight: {
 
 WorkshopForge: {
 	// DisplayName: Workshop Forge
-	// Tooltip: ""
+	// Tooltip: Used for smelting ore and crafting items from metal bars
 }

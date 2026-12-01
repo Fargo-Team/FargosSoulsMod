@@ -37,11 +37,14 @@ namespace FargowiltasSouls.Core.ItemDropRules
             ratesInfo2.AddCondition(new NotEModeDropCondition());
             RuleForDefault.ReportDroprates(drops, ratesInfo2);
 
-            DropRateInfoChainFeed ratesInfo3 = ratesInfo.With(1f);
-            ratesInfo3.AddCondition(new SwarmDropCondition());
-            RuleForDefault.ReportDroprates(drops, ratesInfo3);
-
+            if (RuleForSwarm != null)
+            {
+                DropRateInfoChainFeed ratesInfo3 = ratesInfo.With(1f);
+                ratesInfo3.AddCondition(new SwarmDropCondition());
+                RuleForSwarm.ReportDroprates(drops, ratesInfo3);
+            }
             Chains.ReportDroprates(ChainedRules, 1f, drops, ratesInfo);
+
         }
 
         public ItemDropAttemptResult TryDroppingItem(DropAttemptInfo info) => new()

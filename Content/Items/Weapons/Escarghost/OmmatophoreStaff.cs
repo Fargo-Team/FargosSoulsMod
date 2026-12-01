@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 6;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
             Item.autoReuse = true;
             Item.noMelee = true;
             Item.noUseGraphic = true;

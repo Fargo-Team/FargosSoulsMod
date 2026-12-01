@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             Item.useStyle = ItemUseStyleID.Swing;
 
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
 
             Item.shoot = ModContent.ProjectileType<OrganPileHeart>();
             Item.buffType = ModContent.BuffType<OrganPileBuff>();

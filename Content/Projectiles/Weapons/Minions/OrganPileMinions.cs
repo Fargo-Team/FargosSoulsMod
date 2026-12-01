@@ -1,4 +1,10 @@
-﻿using Daybreak.Common.Mathematics;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
+using Daybreak.Common.Mathematics;
 using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs;
@@ -6,11 +12,6 @@ using FargowiltasSouls.Content.Buffs.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -84,11 +85,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     {
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.OrganPileHeart.KEY;
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-        }
-
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
@@ -102,11 +98,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity = Vector2.Zero;
                 return;
             }
-            else if (distToOwner >= 1000 || (Projectile.Center.Y - 50 > targetPos.Y && owner.velocity.Y == 0))
+            else if (Projectile.Distance(owner.Center) >= 1000)
             {
                 Projectile.ai[1] = 0;
                 Projectile.ai[0] = 1;
             }
+            else if (targetIndex != -1 && Projectile.Center.Y - 50 > targetPos.Y && Projectile.ai[2] == 1) //ai2 means it just jumped
+            {
+                float dist = (targetPos.Y - Projectile.Center.Y) * -1;
+                Projectile.velocity.Y = Math.Max(dist * -0.04f, -14);
+            }
+            Projectile.ai[2] = 0;
 
             if (Projectile.ai[0] == 1)
             {
@@ -177,6 +179,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             if (Projectile.velocity.Y == 0 && Projectile.ai[0] == 0)
             {
+                Projectile.ai[2] = 1;
                 Projectile.velocity.Y -= MathF.Max(MathF.Abs(Projectile.velocity.X) * 0.85f, 3f);
 
                 for (int i = 0; i < 5; i++)
@@ -205,16 +208,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.tileCollide = false;
         }
 
-        float hoverDistance => 300;
-        float chargeDelay => 90f;
-        float timeToCharge => 60f;
-        float distanceBuffer => 150f;
+        public static float HoverDistance => 300;
+        public static float ChargeDelay => 90f;
+        public static float TimeToCharge => 60f;
+        public static float DistanceBuffer => 150f;
 
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
             NPC target = targetIndex == -1 ? null : Main.npc[targetIndex];
-            Vector2 idlePos = target != null ? target.Center + hoverDistance * target.AngleTo(Projectile.Center).ToRotationVector2() 
+            Vector2 idlePos = target != null ? target.Center + HoverDistance * target.AngleTo(Projectile.Center).ToRotationVector2() 
                 : owner.Center - owner.direction * 40 * (Projectile.minionPos + 1) * Vector2.UnitX - 40 * Vector2.UnitY;
             Vector2 targetDir = target != null ? target.Center : owner.Center;
 
@@ -240,15 +243,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (target != null)
             {
                 float dist = Projectile.Distance(target.Center);
-                if (dist <= hoverDistance + distanceBuffer)
+                if (dist <= HoverDistance + DistanceBuffer)
                 {
-                    if (Projectile.ai[1]++ >= chargeDelay + timeToCharge)
+                    if (Projectile.ai[1]++ >= ChargeDelay + TimeToCharge)
                     {
                         Vector2 rotVector = Projectile.Center.AngleTo(target.Center).ToRotationVector2();
                         SoundEngine.PlaySound(SoundID.Item91, Projectile.Center);
                         if (Main.myPlayer == Projectile.owner)
                         {
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 15f * rotVector, ModContent.ProjectileType<OrganBrainBolt>(), (int)(1.5f * Projectile.originalDamage), 1f, Projectile.owner);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 15f * rotVector, ModContent.ProjectileType<OrganBrainBolt>(), (int)(2f * Projectile.damage), 1f, Projectile.owner);
                         }
 
                         for (int i = 0; i < 20; i++)
@@ -260,7 +263,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Projectile.velocity = -7f * rotVector;
                         Projectile.ai[1] = 0;
                     }
-                    else if (Projectile.ai[1] >= chargeDelay)
+                    else if (Projectile.ai[1] >= ChargeDelay)
                     {
                         for (int i = 0; i < 2; i++)
                         {
@@ -268,7 +271,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                                 Color.Cyan, Main.rand.NextFloat(0.2f, 0.5f), Main.rand.Next(60, 90), true, Color.Cyan).Spawn();
                         }
 
-                        if (Projectile.ai[1] == chargeDelay)
+                        if (Projectile.ai[1] == ChargeDelay)
                             SoundEngine.PlaySound(SoundID.Item132, Projectile.Center);
                     }
                 }
@@ -286,7 +289,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override bool PreDraw(ref Color lightColor)
         {
             Asset<Texture2D> tex2D = TextureAssets.Projectile[Type];
-            bool charging = Projectile.ai[1] > chargeDelay;
+            bool charging = Projectile.ai[1] > ChargeDelay;
             int frameX = charging ? 1 : 0;
             Rectangle frame = tex2D.Frame(2, Main.projFrames[Type], frameX, Projectile.frame);
             if (frameX == 1)
@@ -316,8 +319,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.DamageType = DamageClass.Summon;
         }
 
-        float chargeDelay => 150f;
-        float timeToCharge => 20f;
+        public static float ChargeDelay => 150f;
+        public static float TimeToCharge => 20f;
 
         Vector2 scale = Vector2.One;
         public override void AI()
@@ -371,7 +374,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (target != null)
             {
-                if (Projectile.ai[1]++ >= chargeDelay + timeToCharge)
+                if (Projectile.ai[1]++ >= ChargeDelay + TimeToCharge)
                 {
                     if (Main.myPlayer == Projectile.owner)
                     {
@@ -401,7 +404,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                             float randX = (factor * (Main.rand.Next(rand * 2 + 1) - rand));
                             float randY = (factor * (Main.rand.Next(rand * 2 + 1) - rand));
                             Vector2 velocity = new(-x + randX, yVelocity + randY);
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPos, velocity, ModContent.ProjectileType<OrganStomachBile>(), Projectile.originalDamage, 0f, Projectile.owner, Projectile.Center.Y);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPos, velocity, ModContent.ProjectileType<OrganStomachBile>(), Projectile.damage, 0f, Projectile.owner, Projectile.Center.Y);
                         }
                     }
 
@@ -413,9 +416,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     scale = Vector2.One;
                     Projectile.ai[1] = 0;
                 }
-                else if (Projectile.ai[1] >= chargeDelay)
+                else if (Projectile.ai[1] >= ChargeDelay)
                 {
-                    float scalar = 0.3f * ((Projectile.ai[1] - chargeDelay) / timeToCharge);
+                    float scalar = 0.3f * ((Projectile.ai[1] - ChargeDelay) / TimeToCharge);
                     scale = new Vector2(1f + scalar, 1f - scalar);
                 }
             }
@@ -429,7 +432,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override bool PreDraw(ref Color lightColor)
         {
             Asset<Texture2D> tex2D = TextureAssets.Projectile[Type];
-            int frameX = Projectile.ai[1] >= 0.75f * chargeDelay ? 1 : 0;
+            int frameX = Projectile.ai[1] >= 0.75f * ChargeDelay ? 1 : 0;
             Rectangle frame = tex2D.Frame(2, Main.projFrames[Type], frameX, Projectile.frame);
 
 
@@ -464,9 +467,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     public class OrganHeartShockwave : ModProjectile
     {
         public override string Texture => FargoTexture.Content.Projectiles.GlowRingHollow.KEY;
-
-        public int Duration => 20;
-        public int BaseRadius => 32;
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.MinionShot[Type] = true;
+        }
+        public static int Duration => 20;
+        public static int BaseRadius => 32;
         public override void SetDefaults()
         {
             Projectile.width = BaseRadius;
@@ -569,11 +575,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.MinionShot[Type] = true;
             Main.projFrames[Type] = Main.projFrames[ProjectileID.ThunderSpearShot];
         }
 
         public int spawnedDamage;
-
         public override void SetDefaults()
         {
             Projectile.width = 20;
@@ -656,6 +662,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.MinionShot[Type] = true;
         }
 
         public override void SetDefaults()
@@ -667,7 +674,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.tileCollide = false;
 
             Projectile.extraUpdates = 1;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = 1;
             Projectile.ignoreWater = true;
         }
 
@@ -723,7 +730,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             SoundEngine.PlaySound(SoundID.NPCDeath9, Projectile.Center);
 
-            target.AddBuff(ModContent.BuffType<OrganBileBuff>(), 180);
+            target.AddBuff(BuffID.Poisoned, 180);
             base.OnHitNPC(target, hit, damageDone);
         }
 

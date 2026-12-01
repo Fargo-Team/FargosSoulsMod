@@ -718,11 +718,11 @@ TungstenEnchant: {
 	// DisplayName: Tungsten Enchantment
 	/* Tooltip:
 		'''
-		Increases melee weapon size by 50% and whip range by 20%
+		Increases melee weapon size by 50% and whip range by 25%
 		Other weapons cause a shockwave that deals 75% of the hit's damage, on a 2.5 second cooldown
 		'Become fully accustomed to the intensity of its density'
 		''' */
-	// WizardEffect: Size bonus increased to 70%, whip range to 30%, and shockwaves are 3x as large and frequent
+	// WizardEffect: Size bonus increased to 70%, whip range to 33%, and shockwaves are 3x as large and frequent
 }
 
 TurtleEnchant: {

@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override bool CanUseItem(Player player)
         {
-            if (!player.ZoneJungle || player.ZoneOverworldHeight || NPC.FindFirstNPC(ModContent.NPCType<DragonSnatcher>()) is int d && d >= 0)
+            if (NPC.AnyNPCs(ModContent.NPCType<DragonSnatcher>()))
                 return false;
 
             return true;

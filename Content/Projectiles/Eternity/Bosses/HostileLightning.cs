@@ -1,9 +1,9 @@
+using System;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -45,7 +45,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
         public override void OnSpawn(IEntitySource source)
         {
             if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC && sourceNPC.type == ModContent.NPCType<TerraChampion>())
+            {
                 terrachamp = true;
+                Projectile.scale *= 1.3f;
+                Projectile.Resize(26, 26);
+            }
         }
 
         public override void AI()
@@ -54,7 +58,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
                 DrawColor = new Color(231, 174, 254);
 
             int shadertype = (int)Projectile.localAI[1];
-            Lighting.AddLight(Projectile.Center, DrawColor.A / 255, DrawColor.G / 255, DrawColor.G / 255);
+            if (Projectile.velocity != Vector2.Zero)
+                Lighting.AddLight(Projectile.Center, DrawColor.A / 255, DrawColor.G / 255, DrawColor.G / 255);
             colorlerp += 0.15f;
             Projectile.localAI[0]++;
 
@@ -65,35 +70,31 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
                 playedsound = true;
             }
 
-            if (Main.rand.NextBool(6))
-            {
-                if (Projectile.extraUpdates >= 1)
-                    if (!Main.rand.NextBool(Projectile.extraUpdates))
-                        return;
-                for (int index1 = 0; index1 < 2; ++index1)
-                {
-                    float num1 = Projectile.rotation + (float)((Main.rand.NextBool(2) ? -1.0 : 1.0) * (float)Math.PI / 2);
-                    float num2 = (float)(Main.rand.NextDouble() * 0.800000011920929 + 1.0);
-                    Vector2 vector2 = new((float)Math.Cos((double)num1) * num2, (float)Math.Sin((double)num1) * num2);
-                    int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.Electric, vector2.X, vector2.Y, 0, DrawColor, 1f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].scale = 1.2f;
-                    Main.dust[index2].shader = GameShaders.Armor.GetSecondaryShader(shadertype, Main.LocalPlayer);
-                }
-                if (!Main.rand.NextBool(5))
-                    return;
-                int index3 = Dust.NewDust(Projectile.Center + Projectile.velocity.RotatedBy((float)Math.PI / 2, new Vector2()) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width - Vector2.One * 4f, 8, 8, DustID.Smoke, 0.0f, 0.0f, 100, DrawColor, 1.5f);
-                Dust dust = Main.dust[index3];
-                dust.shader = GameShaders.Armor.GetSecondaryShader(shadertype, Main.LocalPlayer);
-                dust.velocity *= 0.5f;
-                Main.dust[index3].velocity.Y = -Math.Abs(Main.dust[index3].velocity.Y);
-            }
+            if (terrachamp)
+                Projectile.velocity *= ModeHandler.MasochistMode ? 1.075f : 1.05f;
 
             float num3 = Projectile.velocity.Length(); //take length of initial velocity
             Vector2 spinningpoint = Vector2.UnitX.RotatedBy(Projectile.ai[0]) * num3; //create a base velocity to modify for actual velocity of projectile
             Vector2 rotationVector2 = spinningpoint.RotatedBy(Projectile.ai[1] * (Math.Floor(Math.Sin((Projectile.localAI[0] - MathHelper.Pi / 4) * 2)) + 0.5f) * MathHelper.Pi / 4); //math thing for zigzag pattern
             Projectile.velocity = rotationVector2;
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
+
+            if (Projectile.velocity != Vector2.Zero && Main.rand.NextBool(6))
+            {
+                if (Main.rand.NextBool(Projectile.MaxUpdates))
+                {
+                    for (int index1 = 0; index1 < 2; ++index1)
+                    {
+                        float num1 = Projectile.rotation + (float)((Main.rand.NextBool(2) ? -1.0 : 1.0) * (float)Math.PI / 2);
+                        float num2 = (float)(Main.rand.NextDouble() * 0.800000011920929 + 1.0);
+                        Vector2 vector2 = new((float)Math.Cos((double)num1) * num2, (float)Math.Sin((double)num1) * num2);
+                        int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.Electric, vector2.X, vector2.Y, 0, DrawColor, 1f);
+                        Main.dust[index2].noGravity = true;
+                        Main.dust[index2].scale = 1.2f;
+                        Main.dust[index2].shader = GameShaders.Armor.GetSecondaryShader(shadertype, Main.LocalPlayer);
+                    }
+                }
+            }
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -111,17 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
 
         public override void OnKill(int timeLeft)
         {
-            int shadertype = DrawColor == new Color(231, 174, 254) ? 100 : 0;
-            float num2 = (float)(Projectile.rotation + (float)Math.PI / 2 + (Main.rand.NextBool(2) ? -1.0 : 1.0) * (float)Math.PI / 2);
-            float num3 = (float)(Main.rand.NextDouble() * 2.0 + 2.0);
-            Vector2 vector2 = new((float)Math.Cos(num2) * num3, (float)Math.Sin(num2) * num3);
-            for (int i = 0; i < Projectile.oldPos.Length; i++)
-            {
-                int index = Dust.NewDust(Projectile.oldPos[i], 0, 0, DustID.Vortex, vector2.X, vector2.Y, 0, DrawColor, 1f);
-                Main.dust[index].noGravity = true;
-                Main.dust[index].scale = 1.7f;
-                Main.dust[index].shader = GameShaders.Armor.GetSecondaryShader(shadertype, Main.LocalPlayer);
-            }
+
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

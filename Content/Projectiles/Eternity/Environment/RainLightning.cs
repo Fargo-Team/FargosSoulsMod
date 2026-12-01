@@ -54,10 +54,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             {
                 telegraphTimer = -1000;
                 Projectile.velocity = -Vector2.UnitY * 14;
-                Projectile.tileCollide = true;
                 return false;
             }
 
+            int p = Player.FindClosest(Projectile.position, Projectile.width, Projectile.height);
+            if (p != -1 && (Projectile.Center.Y - Main.player[p].Center.Y > -100) && !Projectile.tileCollide && Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+                Projectile.tileCollide = true;
 
             return base.PreAI();
         }

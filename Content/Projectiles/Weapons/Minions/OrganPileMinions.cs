@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.Kill();
             }
             Projectile.timeLeft++;
-            targetIndex = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1500);
+            targetIndex = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1500, true, center: Main.player[Projectile.owner].Center);
 
             return base.PreAI();
         }
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity = Vector2.Zero;
                 return;
             }
-            else if (Projectile.Distance(owner.Center) >= 1000)
+            else if (Projectile.Distance(owner.Center) >= 1000 || (targetIndex == -1 && Projectile.Distance(owner.Center) >= 360))
             {
                 Projectile.ai[1] = 0;
                 Projectile.ai[0] = 1;
@@ -112,26 +112,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (Projectile.ai[0] == 1)
             {
-                Projectile.velocity = 15f * Projectile.SafeDirectionTo(owner.Center);
+                Projectile.velocity = 12f * Projectile.SafeDirectionTo(owner.Center);
                 Projectile.velocity.RotatedBy(Projectile.Center.AngleTo(owner.Center));
                 Projectile.rotation += Projectile.velocity.X * 0.05f;
+                Projectile.tileCollide = false;
+                Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.PinkSlime, Alpha: 120, Scale: 1f).noGravity = true;
 
                 if (Projectile.Distance(owner.Center) <= 150 || Projectile.ai[1] > 0)
                 {
                     if (Projectile.ai[1] > 3)
                         Projectile.velocity *= 0.5f;
                     if (Projectile.ai[1]++ >= 10)
-                    {
                         Projectile.ai[0] = 0;
-                    }
                 }
-                else
-                {
-                    Projectile.ai[1] = 0;
-                }
+                else Projectile.ai[1] = 0;
 
                 return;
             }
+            else Projectile.tileCollide = true;
 
             Projectile.velocity.X = 0.03f * (targetPos.X - Projectile.Center.X);
             float speedCap = 5f;
@@ -141,7 +139,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             int chargeTime = 60;
             int attackDelay = 12;
-            if (Projectile.ai[1]++ >= chargeTime)
+            if (targetIndex != -1)
+                Projectile.ai[1]++;
+            if (Projectile.ai[1] >= chargeTime)
             {
                 if (Projectile.ai[1] % attackDelay == 0)
                 {
@@ -160,7 +160,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             else if (targetIndex == -1 || Projectile.Distance(targetPos) >= 150)
             {
-                Projectile.ai[1] = 0;
+                if (Projectile.ai[1] > chargeTime)
+                    Projectile.ai[1] = 0;
             }
         }
 
@@ -245,45 +246,40 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 float dist = Projectile.Distance(target.Center);
                 if (dist <= HoverDistance + DistanceBuffer)
                 {
-                    if (Projectile.ai[1]++ >= ChargeDelay + TimeToCharge)
-                    {
-                        Vector2 rotVector = Projectile.Center.AngleTo(target.Center).ToRotationVector2();
-                        SoundEngine.PlaySound(SoundID.Item91, Projectile.Center);
-                        if (Main.myPlayer == Projectile.owner)
-                        {
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 15f * rotVector, ModContent.ProjectileType<OrganBrainBolt>(), (int)(2f * Projectile.damage), 1f, Projectile.owner);
-                        }
-
-                        for (int i = 0; i < 20; i++)
-                        {
-                            new ElectricSpark(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(3, 7), 
-                                Color.Cyan, Main.rand.NextFloat(0.7f, 1f), Main.rand.Next(90, 120), true, Color.Cyan).Spawn();
-                        }
-
-                        Projectile.velocity = -7f * rotVector;
-                        Projectile.ai[1] = 0;
-                    }
-                    else if (Projectile.ai[1] >= ChargeDelay)
-                    {
-                        for (int i = 0; i < 2; i++)
-                        {
-                            new ElectricSpark(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(1, 2.5f),
-                                Color.Cyan, Main.rand.NextFloat(0.2f, 0.5f), Main.rand.Next(60, 90), true, Color.Cyan).Spawn();
-                        }
-
-                        if (Projectile.ai[1] == ChargeDelay)
-                            SoundEngine.PlaySound(SoundID.Item132, Projectile.Center);
-                    }
+                    Projectile.ai[1]++;
                 }
-                else
+                if (Projectile.ai[1] >= ChargeDelay + TimeToCharge)
                 {
+                    Vector2 rotVector = Projectile.Center.AngleTo(target.Center).ToRotationVector2();
+                    SoundEngine.PlaySound(SoundID.Item91, Projectile.Center);
+                    if (Main.myPlayer == Projectile.owner)
+                    {
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 15f * rotVector, ModContent.ProjectileType<OrganBrainBolt>(), (int)(2f * Projectile.damage), 1f, Projectile.owner);
+                    }
+
+                    for (int i = 0; i < 20; i++)
+                    {
+                        new ElectricSpark(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(3, 7),
+                            Color.Cyan, Main.rand.NextFloat(0.7f, 1f), Main.rand.Next(90, 120), true, Color.Cyan).Spawn();
+                    }
+
+                    Projectile.velocity = -7f * rotVector;
                     Projectile.ai[1] = 0;
                 }
+                else if (Projectile.ai[1] >= ChargeDelay)
+                {
+                    for (int i = 0; i < 2; i++)
+                    {
+                        new ElectricSpark(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(1, 2.5f),
+                            Color.Cyan, Main.rand.NextFloat(0.2f, 0.5f), Main.rand.Next(60, 90), true, Color.Cyan).Spawn();
+                    }
+
+                    if (Projectile.ai[1] == ChargeDelay)
+                        SoundEngine.PlaySound(SoundID.Item132, Projectile.Center);
+                }
             }
-            else
-            {
-                Projectile.ai[1] = 0;
-            }
+            else if (Projectile.ai[1] >= ChargeDelay)
+                Projectile.ai[1] = ChargeDelay - 1;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -332,14 +328,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             // teleport if too far away
             if (Projectile.Distance(owner.Center) >= 2400)
             {
-                Projectile.ai[1] = 0;
+                Projectile.ai[2] = 0;
                 Projectile.Center = owner.Center;
                 Projectile.velocity = Vector2.Zero;
                 return;
             }
             else if (Projectile.Distance(owner.Center) >= 1000 || (Projectile.Center.Y - 160 > targetPos.Y))
             {
-                Projectile.ai[1] = 0;
+                Projectile.ai[2] = 0;
                 Projectile.ai[0] = 1;
             }
 
@@ -348,23 +344,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity = 15f * Projectile.SafeDirectionTo(owner.Center);
                 Projectile.velocity.RotatedBy(Projectile.Center.AngleTo(owner.Center));
                 Projectile.rotation += Projectile.velocity.X * 0.05f;
+                Projectile.tileCollide = false;
+                Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Alpha: 120, Scale: 1.3f).noGravity = true;
 
-                if (Projectile.Distance(owner.Center) <= 150 || Projectile.ai[1] > 0)
+                if (Projectile.Distance(owner.Center) <= 150 || Projectile.ai[2] > 0)
                 {
-                    if (Projectile.ai[1] > 3)
+                    if (Projectile.ai[2] > 3)
                         Projectile.velocity *= 0.5f;
-                    if (Projectile.ai[1]++ >= 10)
-                    {
+                    if (Projectile.ai[2]++ >= 10)
                         Projectile.ai[0] = 0;
-                    }
                 }
-                else
-                {
-                    Projectile.ai[1] = 0;
-                }
+                else Projectile.ai[2] = 0;
 
                 return;
             }
+            else Projectile.tileCollide = true;
 
             Projectile.velocity.Y += 0.3f;
             float speedCap = 0.02f * MathF.Abs(targetPos.X - Projectile.Center.X);
@@ -378,13 +372,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     if (Main.myPlayer == Projectile.owner)
                     {
-                        Vector2 shootPos = target.Center;
+                        Vector2 shootPos = target.Center + target.velocity;
                         Vector2 startPos = Projectile.Center;
                         float terminalVelocity = 7f;
                         float yVelocity = -terminalVelocity;
                         if (shootPos.Y < startPos.Y)
                         {
-                            yVelocity += (target.Center.Y - startPos.Y) / 48f;
+                            yVelocity += (shootPos.Y - startPos.Y) / 48f;
                         }
 
                         float gravity = 0.3f;
@@ -425,7 +419,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             else
             {
                 scale = Vector2.One;
-                Projectile.ai[1] = 0;
+                if (Projectile.ai[1] >= ChargeDelay)
+                    Projectile.ai[1] = ChargeDelay - 1;
             }
         }
 
@@ -525,7 +520,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.Opacity = 0.4f + (float)Projectile.timeLeft / (float)Duration;
         }
         public override bool ShouldUpdatePosition() => false;
-
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (Projectile.numHits + 1 > 0)
+                modifiers.FinalDamage *= 1f / (Projectile.numHits + 1f);
+        }
         private static Core.WrapperShaderData<ShaderEffect.Projectiles.TungstenShockwaveShader.Parameters> TungstenShockwaveShader;
         public override bool PreDraw(ref Color lightColor)
         {
@@ -590,11 +589,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.tileCollide = false;
             Projectile.extraUpdates = 2;
             Projectile.timeLeft = 120 * Projectile.MaxUpdates;
-            Projectile.penetrate = -1;
-            Projectile.light = 0.25f;
+            Projectile.penetrate = 6;
 
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 60;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
         }
         public override void AI()
         {
@@ -606,6 +604,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
                 }
             }
+
+            if (!Projectile.tileCollide && !Collision.SolidTiles(Projectile.position, Projectile.width, Projectile.height))
+                Projectile.tileCollide = true;
 
             Projectile.rotation = Projectile.velocity.ToRotation();
 

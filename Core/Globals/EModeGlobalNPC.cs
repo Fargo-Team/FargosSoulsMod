@@ -509,13 +509,6 @@ namespace FargowiltasSouls.Core.Globals
             }
         }
 
-        public static List<int> CrimsonEnemies =
-        [
-            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.Crimslime, NPCID.BigCrimslime,
-            NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.FloatyGross
-        ];
-
-
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
@@ -530,14 +523,7 @@ namespace FargowiltasSouls.Core.Globals
                 Projectile.NewProjectile(npc.GetSource_Death(), npc.Center, Vector2.Zero, ModContent.ProjectileType<LacBeetleCloud>(), dmg, 0);
             }
 
-            int closestP = Player.FindClosest(npc.Center, 1, 1);
-            if (CrimsonEnemies.Contains(npc.type) && !FargoUtils.AnyBossAlive() && closestP >= 0)
-            {
-                for (int i = 0; i < Main.rand.Next(2, 5); i++)
-                {
-                    Projectile.NewProjectileDirect(npc.GetSource_Death(), npc.Center, new Vector2(0, Main.rand.NextFloat(-14, -4)).RotatedByRandom(MathHelper.ToRadians(35)), ModContent.ProjectileType<BloodDroplet>(), 0, 0);
-                }
-            }
+            
         }
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {

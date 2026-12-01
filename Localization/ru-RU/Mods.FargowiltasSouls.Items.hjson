@@ -4699,3 +4699,8 @@ BeaconofLight: {
 	DisplayName: Маяк Света
 	Tooltip: «Содержит небольшое количество силы освящения»
 }
+
+WorkshopForge: {
+	// DisplayName: Workshop Forge
+	// Tooltip: ""
+}

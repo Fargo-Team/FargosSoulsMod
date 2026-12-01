@@ -218,11 +218,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         #region AI
         public override void AI()
         {
-            if (!NPC.target.IsWithinBounds(Main.maxPlayers) || Main.player[NPC.target] is not Player p1 || !p1.active || p1.dead || Vector2.Distance(NPC.Center, p1.Center) > 2500f)
+            if (!NPC.target.IsWithinBounds(Main.maxPlayers) || Main.player[NPC.target] is not Player p1 || !p1.active || p1.dead || Vector2.Distance(NPC.Center, p1.Center) > 3500f)
             {
                 NPC.TargetClosest();
                 Player p = Main.player[NPC.target];
-                if (!p.active || p.dead || Vector2.Distance(NPC.Center, p.Center) > 2500f)
+                if (!p.active || p.dead || Vector2.Distance(NPC.Center, p.Center) > 3500f)
                 {
                     if (State != (int)States.Despawn)
                     {

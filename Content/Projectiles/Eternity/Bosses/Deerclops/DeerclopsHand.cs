@@ -65,7 +65,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
                                 SoundEngine.PlaySound(SoundID.Item27, player.Center);
                                 for (int i = 0; i < 10; i++)
                                 {
-                                    Dust.NewDust(player.position, player.width, player.height, DustID.IceRod);
+                                    Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.SnowflakeIce, Scale: 1.6f);
+                                    d.noLightEmittence = true;
+                                    d.velocity *= 4;
+                                    if (!Main.rand.NextBool(3))
+                                        d.noGravity = true;
+                                    else
+                                    {
+                                        d.scale *= 0.66f;
+                                        d.velocity /= 2;
+                                    }
                                 }
                             }
                         }

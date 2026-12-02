@@ -1,12 +1,12 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -34,14 +34,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.sentry = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = Projectile.SentryLifeTime;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 30;
             Projectile.DamageType = DamageClass.Summon;
         }
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
-            Vector2 offset = new Vector2(-4, 0);
-            Vector2 offset2 = new Vector2(0, 10);
-            Vector2 gravityacc = new Vector2(0, 0.2f);
+            Vector2 gravityacc = new Vector2(0, 0.25f);
 
             Projectile hornet = Main.projectile[(int)FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, HornetLocation, ModContent.ProjectileType<HiveHornet>())];
 
@@ -56,32 +56,32 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
 
             VerletChain[0].oldPosition = VerletChain[0].Position;
-            VerletChain[0].Position = hornet.Bottom + offset;
+            VerletChain[0].Position = hornet.Bottom;
 
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
-            VerletChain[VerletChain.Count - 1].Position = Projectile.Top + offset2;
+            VerletChain[VerletChain.Count - 1].Position = Projectile.Center;
 
             VerletChain = VerletSegment.VerletSimulation(VerletChain, 6, 2);
 
-            Vector2 towardshornet = Projectile.DirectionTo(hornet.Bottom + offset).SafeNormalize(Vector2.Zero);
+            Vector2 towardshornet = Projectile.DirectionTo(hornet.Bottom).SafeNormalize(Vector2.Zero);
 
-            Tension = (Projectile.Distance(hornet.Bottom + offset) * 0.004f);
+            Tension = (Projectile.Distance(hornet.Bottom) * 0.004f);
 
             Projectile.velocity = (Projectile.velocity + gravityacc).RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
             Projectile.rotation = Projectile.position.AngleTo(hornet.position) + MathHelper.PiOver2;
             
             // wind
             Tile tile = Framing.GetTileSafely(Projectile.position.ToPoint());
-            if (Math.Abs(Main.windSpeedCurrent) > 0 && Projectile.position.Y > Main.worldSurface && !(tile != null && tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType]))
+            if (Math.Abs(Main.windSpeedCurrent) > 0 && Projectile.Center.Y / 16 < Main.worldSurface && !(tile != null && tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType]))
                 Projectile.velocity.X += Main.windSpeedCurrent * 0.2f;
 
-            if (Projectile.Distance(hornet.Bottom + offset) > 45)
+            if (Projectile.Distance(hornet.Bottom) > 45)
             {
                 Projectile.velocity = Projectile.velocity.MoveTowards(towardshornet * 16, (float)Math.Round(Tension, 3));
                 Projectile.velocity = Projectile.velocity.RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
 
             }
-            if (Projectile.Distance(hornet.Bottom + offset) > 100)
+            if (Projectile.Distance(hornet.Bottom) > 100)
             {
                 Projectile.velocity = Projectile.velocity.MoveTowards(towardshornet * 16, (float)Math.Round(Tension, 3)) * 0.95f;
                 Projectile.velocity = Projectile.velocity.RotateTowards(VerletChain[3].Position.AngleTo(VerletChain[4].Position), MathHelper.ToRadians(0.1f));
@@ -100,71 +100,52 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 BeeTimer -= 1;
 
             // collision checks
-            bool speed = Math.Abs(Projectile.velocity.Y) > 10f || Math.Abs(Projectile.velocity.X) > 10f;
+            bool tooFast = Math.Abs(Projectile.velocity.Y) > 10f || Math.Abs(Projectile.velocity.X) > 10f;
             foreach (var p in Main.ActiveProjectiles) // other projectiles
             {
-                bool collide = p.Colliding(p.Hitbox, Projectile.Hitbox);
-                bool exclude = p.type != Projectile.type
-                    && p.type != ModContent.ProjectileType<BeeVisual>()
-                    && p.type != ModContent.ProjectileType<HiveHornet>()
-                    && p.type != ModContent.ProjectileType<HiveField>()
-                    && !(Main.projPet[p.type] && p.minion != true);
-                if (collide && exclude)
+                bool exclude = p.type != Projectile.type && p.friendly && p.damage > 0 && ProjectileLoader.CanDamage(p) != false
+                    && p.type != ModContent.ProjectileType<BeeVisual>() && p.type != ModContent.ProjectileType<HiveHornet>() && p.type != ModContent.ProjectileType<HiveField>()
+                    && !Main.projPet[p.type] && !p.minion;
+                if (p.Colliding(p.Hitbox, Projectile.Hitbox) && exclude)
                 {
                     if (BeeTimer == 0)
                     {
                         BeeTimer = 20;
-                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile), Projectile);
+                        BeeZone(Projectile.Center, 200, 3, Projectile.InheritSource(Projectile), Projectile);
                     }
-                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && p.velocity != Vector2.Zero && !speed)
+                    if (!(Projectile.Distance(hornet.Bottom) > 100) && p.velocity != Vector2.Zero)
                     {
-
-                        Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitY);
-                        Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitX);
+                        if (p.velocity != Vector2.Zero)
+                        {
+                            Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitY) * 2;
+                            Projectile.velocity += p.velocity.SafeNormalize(Vector2.UnitX) * 2;
+                        }
+                        else Projectile.velocity -= Projectile.DirectionTo(p.Center) * 10;
+                        if (tooFast)
+                            Projectile.velocity *= 0.6f;
                     }
                 }
             }
 
             foreach (var npc in Main.ActiveNPCs) // npcs
             {
-                bool collide = Projectile.Colliding(Projectile.Hitbox, npc.Hitbox);
-                bool exclude = npc.friendly != true;
-                if (collide && exclude)
+                if (Projectile.Colliding(Projectile.Hitbox, npc.Hitbox) && npc.CanBeChasedBy())
                 {
                     if (BeeTimer == 0)
                     {
                         BeeTimer = 20;
-                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile), Projectile);
-                    }
-                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && npc.velocity != Vector2.Zero && !speed)
-                    {
-                        Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitY);
-                        Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitX);
-                    }
-                }
-            }
+                        BeeZone(Projectile.Center, 200, 3, Projectile.InheritSource(Projectile), Projectile);
 
-            foreach (var player in Main.ActivePlayers) // players
-            {
-                bool collide = Projectile.Colliding(Projectile.Hitbox, player.Hitbox);
-
-                if (collide)
-                {
-                    if (BeeTimer == 0)
-                    {
-                        BeeTimer = 40;
-                        BeeZone(Projectile.Center, 200, 1, Projectile.InheritSource(Projectile), Projectile);
-                    }
-                    if (!(Projectile.Distance(hornet.Bottom + offset) > 100) && player.velocity != Vector2.Zero && !speed)
-                    {
-                        if (player.controlDown && player.controlJump)
+                        if (!(Projectile.Distance(hornet.Bottom) > 100))
                         {
-                            Projectile.velocity.X += player.velocity.X * 0.3f;
-                        }
-                        else
-                        {
-                            Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitY);
-                            Projectile.velocity += player.velocity.SafeNormalize(Vector2.UnitX);
+                            if (npc.velocity != Vector2.Zero)
+                            {
+                                Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitY) * 2;
+                                Projectile.velocity += npc.velocity.SafeNormalize(Vector2.UnitX) * 2;
+                            }
+                            else Projectile.velocity -= Projectile.DirectionTo(npc.Center) * 10;
+                            if (tooFast)
+                                Projectile.velocity *= 0.6f;
                         }
                     }
                 }
@@ -268,10 +249,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Vector2 center = Projectile.Center;
             Projectile hornet = Main.projectile[(int)FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, HornetLocation, ModContent.ProjectileType<HiveHornet>())];
-            Vector2 offset2 = new Vector2(-4, 0);
-            Vector2 offset3 = new Vector2(0, 10);
+            Vector2 offset2 = new(-4, 0);
+            Vector2 offset3 = new(0, 10);
             if (VerletChain != null)
             {
                 Texture2D chain = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/BossWeapons/HiveChain", AssetRequestMode.ImmediateLoad).Value;
@@ -305,7 +285,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         }
                         if (i == 4)
                         {
-                            emptyspace = VerletChain[4].Position.Distance(Projectile.Top + offset3) - height;
+                            emptyspace = VerletChain[4].Position.Distance(Projectile.Center + offset3) - height;
                         }
                         scale.Y *= ((emptyspace + height) / height) + .01f;
                     }
@@ -328,7 +308,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                 }
             }
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: center);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, effects: SpriteEffects.FlipVertically);
             return false;
         }
     }

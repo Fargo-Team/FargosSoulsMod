@@ -53,13 +53,22 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
         ];
 
         // Find next organ to spawn
-        private int GetNextOrganType(Player player)
+        private static int GetNextOrganType(Player player)
         {
-            foreach (int organType in OrganTypes)
+            if (player.slotsMinions < player.maxMinions)
             {
-                if (player.ownedProjectileCounts[organType] == 0)
+                int count = 0;
+                for (int i = 0; i < 30; i++) //practical limit of 90 that nobody will reach
                 {
-                    return organType;
+                    foreach (int organType in OrganTypes)
+                    {
+                        if (player.ownedProjectileCounts[organType] == count)
+                        {
+                            return organType;
+                        }
+                        else if (organType == ModContent.ProjectileType<OrganPileStomach>())
+                            count++;
+                    }
                 }
             }
             return -1;

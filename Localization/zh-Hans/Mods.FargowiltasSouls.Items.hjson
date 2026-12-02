@@ -4811,3 +4811,13 @@ WorkshopForge: {
 	// DisplayName: Workshop Forge
 	// Tooltip: Used for smelting ore and crafting items from metal bars
 }
+
+CoatOfArmsHolder: {
+	// DisplayName: Squirrel Pedastal
+	// Tooltip: ""
+}
+
+CoatOfArmsHolderEmpty: {
+	// DisplayName: Squirrel Pedastal (Empty)
+	// Tooltip: ""
+}

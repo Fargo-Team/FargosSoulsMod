@@ -39,6 +39,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => AnyItem("BonesBanner"), ItemID.AngryBonesBanner, ItemID.BlueArmoredBonesBanner, ItemID.HellArmoredBonesBanner, ItemID.RustyArmoredBonesBanner);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyBonesBanner", group);
 
+            //silver
+            group = new RecipeGroup(() => ItemXOrY(ItemID.SilverBar, ItemID.TungstenBar), ItemID.SilverBar, ItemID.TungstenBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnySilverBar", group);
+
             //cobalt
             group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltBar, ItemID.PalladiumBar), ItemID.CobaltBar, ItemID.PalladiumBar);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltBar", group);

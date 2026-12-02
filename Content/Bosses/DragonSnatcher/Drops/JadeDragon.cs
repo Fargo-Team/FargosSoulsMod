@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
             Item.shootSpeed = 8.5f;
             Item.knockBack = 0.3f;
             Item.value = Item.sellPrice(silver: 50);
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Orange;
             Item.shoot = ModContent.ProjectileType<VenomousFlames>();
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            position += velocity.SafeNormalize(Vector2.Zero)*40;
+            position += velocity.SafeNormalize(Vector2.Zero) * 40;
             base.ModifyShootStats(player, ref position, ref velocity, ref type, ref damage, ref knockback);
         }
     }
@@ -184,23 +184,23 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
             if (Projectile.timeLeft > 40 && Projectile.timeLeft < 50)
             {
                 int dize = 40;
-                Dust d = Dust.NewDustDirect(Projectile.Center - new Vector2(dize / 2, dize / 2), dize, dize, DustID.Torch);
-                d.velocity = Projectile.velocity * 0.8f;
-            }
-            if (Projectile.timeLeft > 50 && Main.rand.NextBool(5))
-            {
-                int dize = 50;
                 Dust d = Dust.NewDustDirect(Projectile.Center - new Vector2(dize / 2, dize / 2), dize, dize, DustID.Torch, Scale: 2);
-                d.velocity = Projectile.velocity * 1f;
-                d.noGravity = true;
+                d.velocity = Projectile.velocity * 2f;
+                d.customData = 1;
+                if (!Main.rand.NextBool(4))
+                    d.noGravity = true;
+                else
+                {
+                    d.scale /= 2f;
+                    d.velocity *= 0.3f;
+                }
             }
-            if (Projectile.timeLeft > 40 && Main.rand.NextBool(12))
+            if (Projectile.timeLeft > 40 && Main.rand.NextBool(4))
             {
                 int dize = 30;
                 Dust d = Dust.NewDustDirect(Projectile.Center - new Vector2(dize / 2, dize / 2), dize, dize, DustID.Venom, Scale: 2, Alpha: 100);
                 d.velocity = Projectile.velocity * 0.8f;
                 d.noGravity = true;
-
             }
 
             if (Projectile.timeLeft < 10 && Projectile.TryGetOwner(out Player owner))
@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
                 d.noGravity = true;
                 d.velocity = vel;
                 d.scale = Main.rand.NextFloat(1.1f, 1.3f);
-                d.customData = -0.3f - 0.15f * Main.rand.NextFloat(); //no idea what this does
+                d.customData = -0.3f - 0.15f * Main.rand.NextFloat(); //this causes smoke to rise upwards during its lifetime! thank you for listening :)
             }
             base.AI();
         }

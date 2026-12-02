@@ -2712,6 +2712,7 @@ KamikazeSquirrelStaff: {
 	Tooltip:
 		'''
 		Summons an improvised squirrel to fight for you
+		Hits quickly at the expense of 25% tag damage
 		'Don't leave them unattended...'
 		'''
 }
@@ -2740,8 +2741,8 @@ TheLightningRod: {
 	DisplayName: Lightning Glaive
 	Tooltip:
 		'''
-		Throw a spinning glaive that eviscerates an area
-		The glaive zaps the closest enemy with electricity while spinning
+		Throws a spinning glaive that eviscerates an area
+		Zaps nearby enemies with electricity
 		'''
 }
 
@@ -4666,4 +4667,14 @@ BeaconofLight: {
 WorkshopForge: {
 	DisplayName: Workshop Forge
 	Tooltip: Used for smelting ore and crafting items from metal bars
+}
+
+CoatOfArmsHolder: {
+	DisplayName: Squirrel Pedastal
+	Tooltip: ""
+}
+
+CoatOfArmsHolderEmpty: {
+	DisplayName: Squirrel Pedastal (Empty)
+	Tooltip: ""
 }

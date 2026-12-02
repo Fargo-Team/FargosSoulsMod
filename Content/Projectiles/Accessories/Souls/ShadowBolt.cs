@@ -75,9 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void OnKill(int timeleft)
         {
-            Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = 120;
-            Projectile.Center = Projectile.position;
+            Projectile.Resize(200, 200);
 
             if (Projectile.owner == Main.myPlayer)
                 Projectile.Damage();

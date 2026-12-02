@@ -941,7 +941,7 @@ TerraForce: {
 		[i:FargowiltasSouls/CopperEnchant] [i:FargowiltasSouls/ObsidianEnchant] [i:FargowiltasSouls/LeadEnchant] Критические удары иногда бьют врагов взрывной молнией, которая накладывает усиленное «Свинцовое отравление»
 		[i:FargowiltasSouls/TinEnchant] Успешные парирования мгновенно увеличивают шанс крит. удара 25%, сбрасывается при получении урона
 		[i:FargowiltasSouls/LeadEnchant] Вы получаете на 60% меньше постепенного урона от ослаблений
-		[i:FargowiltasSouls/TungstenEnchant] Увеличивает размер ближних оружий на 50% и дальность атаки хлыстов на 20%
+		[i:FargowiltasSouls/TungstenEnchant] Увеличивает размер ближних оружий на 50% и дальность атаки хлыстов на 25%
 		[i:FargowiltasSouls/IronEnchant] Перековки всегда дают наилучший префикс, но стоят на 50% дороже, увеличивает дальность подбора предметов (работает в инвентаре и слотах для украшений)
 		«Земля делится своей силой»
 		'''
@@ -2775,7 +2775,7 @@ TheLightningRod: {
 	Tooltip:
 		'''
 		Бросает крутящуюся глефу, бьющую по площади
-		Глефа пускает молнии в ближайшего врага
+		Пускает молнии в ближайшего врага
 		'''
 }
 
@@ -4354,7 +4354,7 @@ WendidogBanner: {
 
 WendidogSkull: {
 	DisplayName: Череп вендипса
-	Tooltip: Увеличивает частоту появления врагов в два раза
+	Tooltip: Увеличивает скорость появления врагов в два раза
 }
 
 MantisBlade: {
@@ -4686,7 +4686,6 @@ DragonSeed: {
 		'''
 		Призывает Драконьего хватателя
 		Изредка выпадает из врагов в джунглях
-		Можно использовать только в подземных джунглях
 		'''
 }
 
@@ -4703,4 +4702,14 @@ BeaconofLight: {
 WorkshopForge: {
 	DisplayName: Мастерская печь
 	Tooltip: Используется для переплавки руд и создания предметов из слитков
+}
+
+CoatOfArmsHolder: {
+	// DisplayName: Squirrel Pedastal
+	// Tooltip: ""
+}
+
+CoatOfArmsHolderEmpty: {
+	// DisplayName: Squirrel Pedastal (Empty)
+	// Tooltip: ""
 }

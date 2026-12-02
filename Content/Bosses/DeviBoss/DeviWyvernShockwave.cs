@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -91,9 +92,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             return false;
         }
-        public override bool? CanDamage()
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            return base.CanDamage();
+            target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 180);
         }
         private static Core.WrapperShaderData<ShaderEffect.BaronShockwave.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)

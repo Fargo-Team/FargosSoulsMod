@@ -165,6 +165,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             Player player = Main.player[NPC.target];
             if (NPC.HasValidTarget && player.Center.Y >= Main.worldSurface * 16 && !player.ZoneUnderworldHeight)
                 NPC.timeLeft = 600;
+            else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)
+            {
+                NPC.active = false;
+                return;
+            }
 
             switch ((int)State)
             {
@@ -338,7 +343,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                             }
                             else
                             {
-                                //State++;
+                                State++;
                                 Counter = 0;
                                 Timer = -30;
                                 LightningDraw = 0;

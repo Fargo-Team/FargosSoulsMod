@@ -2764,7 +2764,7 @@ TheLightningRod: {
 	// DisplayName: Lightning Glaive
 	/* Tooltip:
 		'''
-		Throws a spinning glaive that eviscerates an area 
+		Throws a spinning glaive that eviscerates an area
 		Zaps nearby enemies with electricity
 		''' */
 }

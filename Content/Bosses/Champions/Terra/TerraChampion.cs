@@ -338,7 +338,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                             }
                             else
                             {
-                                //State++;
+                                State++;
                                 Counter = 0;
                                 Timer = -30;
                                 LightningDraw = 0;

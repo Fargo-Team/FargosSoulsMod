@@ -109,7 +109,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             Player player = Main.player[NPC.target];
             NPC.direction = NPC.spriteDirection = NPC.position.X < player.position.X ? 1 : -1;
-
+            if (NPC.Distance(player.Center) > 6000 && NPC.timeLeft <= 30)
+            {
+                NPC.active = false;
+                return;
+            }
             switch ((int)NPC.ai[0])
             {
                 case -2: //collision

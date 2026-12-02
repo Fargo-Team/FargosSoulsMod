@@ -1,8 +1,7 @@
-﻿using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -127,7 +126,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             if (projectile.numHits > 0 || GlobalHitCD > 0)
             {
-                modifiers.SetMaxDamage(1);
+                modifiers.Null();
+                modifiers.HideCombatText();
                 modifiers.DisableCrit();
             }
             else
@@ -136,10 +136,23 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                 GlobalHitCD = 10;
             }
         }
-        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
+
+        public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers)
         {
-            return false;
+            if (GlobalHitCD > 0)
+            {
+                modifiers.Null();
+                modifiers.HideCombatText();
+                modifiers.DisableCrit();
+            }
+            else
+            {
+                modifiers.FinalDamage *= 0.5f;
+                GlobalHitCD = 10;
+            }
         }
+
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) => false;
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
@@ -150,6 +163,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
             Texture2D glowmask = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/Champions/Terra/{Name}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Main.EntitySpriteDraw(glowmask, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
+
+            //lightning dash
+            NPC head = FargoSoulsUtil.NPCExists(NPC.ai[3], ModContent.NPCType<TerraChampion>());
+            if (head != null && head.localAI[1] > 0)
+            {
+                Main.spriteBatch.PrepareForShaders();
+                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.CyanDye);
+                shader.Apply(NPC, new Terraria.DataStructures.DrawData?());
+                Main.spriteBatch.Draw(glowmask, NPC.GetDrawPosition(), rectangle, Color.White * head.localAI[1], NPC.rotation, origin2, NPC.scale, effects, 0);
+                Main.spriteBatch.ResetToDefault();
+            }
             return false;
         }
     }

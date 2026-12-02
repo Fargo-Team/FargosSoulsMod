@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     {
         public override Header ToggleHeader => null;
         //public override int ToggleItemType => ModContent.ItemType<NatureForce>();
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 110);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 146);
         public static int DamageFormula(Player player)
         {
             int damage = BaseDamage(player);

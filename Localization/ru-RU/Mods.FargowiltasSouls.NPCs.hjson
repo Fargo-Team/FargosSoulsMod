@@ -432,7 +432,7 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		SpawnInfo: Подождите какое-то время в [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]метели или используйте [i:FargowiltasSouls/SlimyBranch].
+		SpawnInfo: Подождите какое-то время в [i:Fargowiltas/WeatherBalloon]метели или используйте [i:FargowiltasSouls/SlimyBranch].
 		DespawnMessage: Эскардух пропадает в тумане...
 		KilledAllMessage: Эскардух увёл всех в непроглядный туман.
 	}

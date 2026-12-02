@@ -2106,14 +2106,6 @@ namespace FargowiltasSouls.Content.Projectiles
                             if (Framing.GetTileSafely(sourceNPC.Center).WallType != WallID.LihzahrdBrickUnsafe)
                                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                         }
-
-                        if (sourceNPC.type == ModContent.NPCType<EarthChampion>())
-                            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-
-                        if (sourceNPC.type == ModContent.NPCType<TerraChampion>())
-                        {
-                            target.AddBuff(BuffID.OnFire, 600);
-                        }
                     }
                     break;
 

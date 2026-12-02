@@ -1,15 +1,10 @@
-
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -51,29 +46,25 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup(RecipeGroupID.IronBar, 10)
-            .AddIngredient(ItemID.Diamond)
-            .AddIngredient(ItemID.Topaz, 2)
-            .AddIngredient(ItemID.DemoniteBar, 7)
-            .AddIngredient(ItemID.ShadowScale, 7)
+            .AddRecipeGroup("FargowiltasSouls:AnySilverBar", 10)
+            .AddIngredient(ItemID.Diamond, 8)
+            .AddIngredient(ItemID.Feather, 2)
+            .AddIngredient(ItemID.ShadowScale, 10)
             .AddTile(TileID.Anvils)
             .Register();
 
             CreateRecipe()
-            .AddRecipeGroup(RecipeGroupID.IronBar, 10)
-            .AddIngredient(ItemID.Diamond)
-            .AddIngredient(ItemID.Topaz, 2)
-            .AddIngredient(ItemID.CrimtaneBar, 7)
-            .AddIngredient(ItemID.TissueSample, 7)
+            .AddRecipeGroup("FargowiltasSouls:AnySilverBar", 10)
+            .AddIngredient(ItemID.Diamond, 8)
+            .AddIngredient(ItemID.Feather, 2)
+            .AddIngredient(ItemID.TissueSample, 10)
             .AddTile(TileID.Anvils)
             .Register();
         }
     }
     public class TheLightningRodProj : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TheLightningRodProj.KEY;
-        public int damage;
-
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TheLightningRod.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
@@ -83,8 +74,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 
         public override void SetDefaults()
         {
-            Projectile.width = 142;
-            Projectile.height = 146;
+            Projectile.width = 44;
+            Projectile.height = 44;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
@@ -93,9 +84,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Projectile.hide = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.alpha = 0;
-            Projectile.FargoSouls().CanSplit = false;
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 10;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 10;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
 
@@ -126,26 +116,26 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             {
                 if (Main.myPlayer == Projectile.owner)
                 {
-                    var n = Projectile.FindTargetWithinRange(250, true);
-                    if (n != null)
+                    float maxRange = 250;
+                    float minRange = 0;
+                    NPC? furthestNPCinRange = null;
+                    foreach (NPC n in Main.ActiveNPCs)
+                    {
+                        if (!n.CanBeChasedBy())
+                            continue;
+                        var dis = n.Distance(Projectile.Center);
+                        if (dis > minRange && dis < maxRange && (Collision.CanHitLine(Projectile.Center, 0, 0, n.Center, 0, 0) || (n.noTileCollide)))
+                        {
+                            minRange = dis;
+                            furthestNPCinRange = n;
+                        }
+                    }
+                    if (furthestNPCinRange != null)
                     {
                         Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
-                        Vector2 target = n.Hitbox.ClosestPointInRect(pos);
-                        Vector2 dif = target - pos;
-
-
-                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, dif.SafeNormalize(Vector2.Zero), ModContent.ProjectileType<GlaiveLightning>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0, 0, dif.Length() + 30);
+                        Vector2 dif = (Vector2.Lerp(furthestNPCinRange.Hitbox.ClosestPointInRect(pos), furthestNPCinRange.Center, 0.5f) + furthestNPCinRange.velocity) - pos;
+                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, dif.SafeNormalize(Vector2.Zero), ModContent.ProjectileType<GlaiveLightning>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0, furthestNPCinRange.whoAmI, dif.Length() + 30);
                     }
-                }
-            }
-
-            if (Main.rand.NextBool(8) && VisualScale >= 1f)
-            {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.UnusedBrown, Scale: 0.7f);
-                if (!Main.rand.NextBool(3))
-                {
-                    d.noGravity = true;
-                    d.scale *= 1.7f;
                 }
             }
 
@@ -154,13 +144,18 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             {
                 for (int i = 0; i < 2; i++)
                 {
-                    Vector2 doff = new Vector2(Projectile.width / 2, 0).RotatedBy(Projectile.rotation + (i == 1 ? MathHelper.Pi / 1.7f : -MathHelper.Pi / 2.5f));
-                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.PortalBoltTrail, Scale: 0.9f);
+                    Vector2 doff = new Vector2(Projectile.width / 1.5f, 0).RotatedBy((Projectile.rotation + (i == 1 ? MathHelper.Pi / 1.4f : -MathHelper.Pi / 3.33f) * Projectile.spriteDirection));
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.PortalBoltTrail, newColor: Color.DarkCyan, Scale: 0.9f);
                     d.position += doff;
-                    d.color = Color.LightBlue;
                     d.velocity *= 0.1f;
-                    d.velocity += new Vector2(2).RotatedBy(doff.ToRotation());
-                    d.noGravity = true;
+                    d.velocity += new Vector2(1.5f).RotatedBy(doff.ToRotation());
+                    if (!Main.rand.NextBool(6))
+                        d.noGravity = true;
+                    else
+                    {
+                        d.velocity.Y -= 1;
+                        d.scale *= 0.66f;
+                    }
                 }
             }
 
@@ -301,6 +296,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            //this should inflict zapped in 1.4.5
             if (thrown && !hasHit)
             {
                 hasHit = true;
@@ -333,32 +329,17 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
 
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Texture2D glow = FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TheLightningRodProj_glow.Asset.Value;
-            Texture2D outline = FargoTexture.Content.Projectiles.Weapons.ChallengerItems.TheLightningRodProj_outline.Asset.Value;
+            Texture2D glow = FargoTexture.Content.Items.Weapons.Challengers.TheLightningRod_glow.Asset.Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects dir = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            if (thrown)
-            {
-                Color color26 = Color.SkyBlue;//lightColor;
-                                              //color26 = Projectile.GetAlpha(color26);
-                for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-                {
-                    Color color27 = Projectile.GetAlpha(color26) * 0.3f;
-                    color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                    Vector2 value4 = Projectile.oldPos[i];
-                    float num165 = Projectile.oldRot[i];
-                    Main.EntitySpriteDraw(outline, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, dir, 0);
-                }
-            }
-
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
-                Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, dir, 0);
+                Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, VisualScale * Projectile.scale, dir, 0);
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
-                Color.White, Projectile.rotation, origin2, Projectile.scale, dir, 0);
+                Color.White * Projectile.Opacity, Projectile.rotation, origin2, VisualScale * Projectile.scale, dir, 0);
 
             return false;
         }

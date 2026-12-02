@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
         public override int ToggleItemType => ModContent.ItemType<SnowEnchant>();
-        public static int BaseDamage(Player player, bool readingFromFrost = false) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<FrostEffect>() ? 50 : (player.HasEffect<FrostEffect>() || player.ForceEffect<SnowEffect>() || readingFromFrost) ? 30 : 8);
+        public static int BaseDamage(Player player, bool readingFromFrost = false) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<FrostEffect>() ? 66 : (player.HasEffect<FrostEffect>() || player.ForceEffect<SnowEffect>() || readingFromFrost) ? 40 : 10);
         public static int DamageFormula(Player player)
         {
             int damage = BaseDamage(player);
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             return damage;
         }
         public const int SNOW_DELAY = 60;
-        public static int MULT_CAP(Player player) => player.HasEffect<NatureEffect>() ? 16 : 8;
+        public static int MULT_CAP(Player player) => player.HasEffect<NatureEffect>() ? 12 : 6;
         public static int SNOW_CAP(Player player) => SNOW_DELAY * MULT_CAP(player);
         public override void PostUpdateEquips(Player player)
         {

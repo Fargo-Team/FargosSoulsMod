@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
             Item.shootSpeed = 8;
             Item.knockBack = 1f;
             Item.value = Item.sellPrice(silver: 50);
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Orange;
             Item.shoot = ModContent.ProjectileType<BurstingBulbProjectile>();
             Item.useStyle = ItemUseStyleID.Swing;
             Item.DamageType = DamageClass.Magic;
@@ -159,7 +159,11 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
                 {
                     Projectile.ResetLocalNPCHitImmunity();
                     Projectile.Resize(200, 200);
-                    SoundEngine.PlaySound(SoundID.Item14);
+
+                    SoundEngine.PlaySound(SoundID.Item14 with { Pitch = 0.5f, Volume = 0.66f }, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item74 with { Pitch = 0.25f}, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Grass with { Pitch = -0.5f}, Projectile.Center);
+
                     for (int j = 0; j < 2; j++)
                     {
                         float rot = Main.rand.NextFloat(0, 3.14f);

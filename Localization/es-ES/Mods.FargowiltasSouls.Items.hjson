@@ -933,7 +933,7 @@ TerraForce: {
 		[i:FargowiltasSouls/CopperEnchant][i:FargowiltasSouls/ObsidianEnchant][i:FargowiltasSouls/LeadEnchant] Critical strikes sometimes shock enemies with explosive chain lightning that inflicts a stronger Lead Poisoning
 		[i:FargowiltasSouls/TinEnchant] Successful parries instantly increase critical strike chance by 25%, resetting when you take damage
 		[i:FargowiltasSouls/LeadEnchant] You take 60% less damage over time from debuffs
-		[i:FargowiltasSouls/TungstenEnchant] Increases melee weapon size by 50% and whip range by 20%
+		[i:FargowiltasSouls/TungstenEnchant] Increases melee weapon size by 50% and whip range by 25%
 		[i:FargowiltasSouls/IronEnchant] Your reforges always grant a great prefix for +50% cost, increases item grab range (works in inventory and vanity)
 		'The land lends its strength'
 		''' */
@@ -2764,8 +2764,8 @@ TheLightningRod: {
 	// DisplayName: Lightning Glaive
 	/* Tooltip:
 		'''
-		Throw a spinning glaive that eviscerates an area
-		The glaive zaps the closest enemy with electricity while spinning
+		Throws a spinning glaive that eviscerates an area
+		Zaps nearby enemies with electricity
 		''' */
 }
 

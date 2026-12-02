@@ -1,9 +1,8 @@
 ﻿using System;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -65,7 +64,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 180);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
 

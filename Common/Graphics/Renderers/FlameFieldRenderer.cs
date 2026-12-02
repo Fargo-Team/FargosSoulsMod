@@ -81,13 +81,13 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             graphicDevice.SetRenderTarget(RenderTarget);
             graphicDevice.Clear(Color.Transparent);
 
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.EffectMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.EffectMatrix);
             foreach (var projectile in projectiles)
             {
                 List<Vector2> laserPositions = projectile.GetLaserControlPoints(12, 6000);
 
                 var deathRay = projectile.As<AbomDeathray>();
-                FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), deathRay.WidthFunction, AbomDeathray.ColorFunction, projectile.Size / 2, GenericDeathray.Shader, 60, BlendState.AlphaBlend);
+                FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), deathRay.WidthFunction, AbomDeathray.ColorFunction, projectile.Size / 2, GenericDeathray.Shader, 20, BlendState.Additive);
             }
             spriteBatch.End();
         }
@@ -110,7 +110,9 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             var noise = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/MutantFlame");
 
             Main.graphics.GraphicsDevice.Textures[0] = RenderTarget;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.LinearClamp;
             Main.graphics.GraphicsDevice.Textures[1] = noise.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
             FlameField.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             FlameField.Parameters.mainColor = color.ToVector4();
@@ -123,13 +125,13 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
         private void PrepareGenericDeathray(Core.WrapperShaderData<ShaderEffect.Projectiles.GenericDeathray.Parameters> shader)
         {
-            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedThinGlowStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.MutantStreak.Asset.Value;
 
             shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             shader.Parameters.mainColor = new Color(240, 220, 240, 0).ToVector3();
             shader.Parameters.stretchAmount = 4;
             shader.Parameters.scrollSpeed = 1f;
-            shader.Parameters.uColorFadeScaler = 1f;
+            shader.Parameters.uColorFadeScaler = 1;
             shader.Parameters.useFadeIn = false;
 
             shader.Apply();

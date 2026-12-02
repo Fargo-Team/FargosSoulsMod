@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -10,7 +11,7 @@ using Terraria.GameContent.Animations;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Deathrays
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class GlaiveLightning : BaseDeathray
     {
@@ -30,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.friendly = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
+            Projectile.ArmorPenetration = 8;
             Projectile.DamageType = DamageClass.Melee;
         }
         bool CanHit = true;
@@ -43,8 +45,9 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            CanHit = false;
-
+            //this should inflict zapped in 1.4.5
+            if (target == Main.npc[(int)Projectile.ai[1]])
+                CanHit = false;
         }
         public ref float Length => ref Projectile.ai[2];
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

@@ -195,6 +195,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
             if (NPC.HasValidTarget && NPC.Distance(player.Center) < 2500 && (Framing.GetTileSafely(player.Center).WallType != WallID.None || player.ZoneUndergroundDesert))
                 NPC.timeLeft = 600;
+            else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)
+            {
+                NPC.active = false;
+                return;
+            }
 
             NPC.dontTakeDamage = false;
 

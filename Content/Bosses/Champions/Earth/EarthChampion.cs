@@ -152,6 +152,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
             if (NPC.HasValidTarget && NPC.Distance(player.Center) < 2500 && player.ZoneUnderworldHeight)
                 NPC.timeLeft = 600;
+            else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)
+            {
+                NPC.active = false;
+                return;
+            }
 
             NPC.dontTakeDamage = false;
             NPC.alpha = 0;

@@ -172,6 +172,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
             if (NPC.HasValidTarget && NPC.Distance(player.Center) < 2500)
                 NPC.timeLeft = 600;
+            else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)
+            {
+                NPC.active = false;
+                return;
+            }
 
             switch ((int)NPC.ai[0])
             {

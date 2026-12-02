@@ -46,20 +46,18 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup(RecipeGroupID.IronBar, 10)
-            .AddIngredient(ItemID.Diamond)
-            .AddIngredient(ItemID.Topaz, 2)
-            .AddIngredient(ItemID.DemoniteBar, 7)
-            .AddIngredient(ItemID.ShadowScale, 7)
+            .AddRecipeGroup("FargowiltasSouls:AnySilverBar", 10)
+            .AddIngredient(ItemID.Diamond, 8)
+            .AddIngredient(ItemID.Feather, 2)
+            .AddIngredient(ItemID.ShadowScale, 10)
             .AddTile(TileID.Anvils)
             .Register();
 
             CreateRecipe()
-            .AddRecipeGroup(RecipeGroupID.IronBar, 10)
-            .AddIngredient(ItemID.Diamond)
-            .AddIngredient(ItemID.Topaz, 2)
-            .AddIngredient(ItemID.CrimtaneBar, 7)
-            .AddIngredient(ItemID.TissueSample, 7)
+            .AddRecipeGroup("FargowiltasSouls:AnySilverBar", 10)
+            .AddIngredient(ItemID.Diamond, 8)
+            .AddIngredient(ItemID.Feather, 2)
+            .AddIngredient(ItemID.TissueSample, 10)
             .AddTile(TileID.Anvils)
             .Register();
         }

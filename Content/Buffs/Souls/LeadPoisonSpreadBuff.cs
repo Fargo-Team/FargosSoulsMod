@@ -1,5 +1,6 @@
 ﻿ 
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
@@ -11,6 +12,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         {
             Main.buffNoSave[Type] = true;
             Main.debuff[Type] = true;
+            BuffID.Sets.GrantImmunityWith[Type] = [ModContent.BuffType<LeadPoisonBuff>()];
         }
         public override void Update(NPC npc, ref int buffIndex)
         {

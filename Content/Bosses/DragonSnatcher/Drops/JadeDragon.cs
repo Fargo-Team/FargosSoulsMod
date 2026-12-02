@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
             Item.shootSpeed = 8.5f;
             Item.knockBack = 0.3f;
             Item.value = Item.sellPrice(silver: 50);
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Orange;
             Item.shoot = ModContent.ProjectileType<VenomousFlames>();
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;

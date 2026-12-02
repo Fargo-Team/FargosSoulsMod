@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
             Item.shootSpeed = 8;
             Item.knockBack = 1f;
             Item.value = Item.sellPrice(silver: 50);
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Orange;
             Item.shoot = ModContent.ProjectileType<BurstingBulbProjectile>();
             Item.useStyle = ItemUseStyleID.Swing;
             Item.DamageType = DamageClass.Magic;

@@ -1497,7 +1497,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public static void DrawNPCDirect_Detour(On_Main.orig_DrawNPCDirect orig, Main self, SpriteBatch mySpriteBatch, NPC rCurrentNPC, bool behindTiles, Vector2 screenPos)
         {
-            bool shouldGhost = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors && rCurrentNPC.type == NPCID.SkeletronHand && rCurrentNPC.TryGetGlobalNPC<SkeletronHand>(out var hand) && hand != null && rCurrentNPC.dontTakeDamage;
+            bool shouldGhost = ModeHandler.EternityMode && rCurrentNPC.type == NPCID.SkeletronHand && rCurrentNPC.TryGetGlobalNPC<SkeletronHand>(out var hand) && hand != null && rCurrentNPC.dontTakeDamage;
             bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
             bool chippyMode = false;
             NPC npc = rCurrentNPC;
@@ -1510,16 +1510,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (shouldGhost)
             {
-
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                var color = resprite ? Color.Red : Color.LightBlue;
+                var color = resprite ? Color.DarkRed : Color.LightBlue;
                 GameShaders.Misc["QueenSlime"].UseColor(color);
                 GameShaders.Misc["QueenSlime"].UseSecondaryColor(color);
                 GameShaders.Misc["QueenSlime"].Apply();
             }
 
-            Vector2 vector5 = new Vector2(rCurrentNPC.position.X + (float)rCurrentNPC.width * 0.5f - 5f * rCurrentNPC.ai[0], rCurrentNPC.position.Y + 20f);
+            Vector2 vector5 = new(rCurrentNPC.position.X + (float)rCurrentNPC.width * 0.5f - 5f * rCurrentNPC.ai[0], rCurrentNPC.position.Y + 20f);
             for (int j = 0; j < 2; j++)
             {
                 float num14 = Main.npc[(int)rCurrentNPC.ai[1]].position.X + (float)(Main.npc[(int)rCurrentNPC.ai[1]].width / 2) - vector5.X;

@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
 
-        public DeviBigDeathray() : base(180) { }
+        public DeviBigDeathray() : base(180, hitboxModifier:0.8f) { }
 
         public override void SetStaticDefaults()
         {
@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             base.SetDefaults();
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             CooldownSlot = ImmunityCooldownID.Bosses;
+            
         }
 
         float offsetFromDevi => 25;

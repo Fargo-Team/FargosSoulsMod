@@ -1006,6 +1006,15 @@ namespace FargowiltasSouls.Core.Globals
                 spawnRate /= 2;
                 maxSpawns *= 2;
             }
+            if (ModeHandler.EternityMode && Main.invasionType == InvasionID.PirateInvasion) // reduce spawn rates during emode pirates (spawning of pirate mobs is unrelated to spawn rate, just reduces unwanted mobs)
+            {
+                int ship = NPC.FindFirstNPC(NPCID.PirateShip);
+                int captain = NPC.FindFirstNPC(NPCID.PirateCaptain);
+                if ((ship >= 0 && Main.npc[ship].Distance(player.Center) < 2000) || (captain >= 0 && Main.npc[captain].Distance(player.Center) < 2000))
+                {
+                    spawnRate = (int)(spawnRate * 2.5f);
+                }
+            }
         }
 
         public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)

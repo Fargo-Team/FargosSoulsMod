@@ -77,11 +77,27 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
                 //Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 float widthX = (Projectile.ai[1]-20) / 100f;
                 widthX = -(MathF.Cos(MathF.PI * widthX) - 1) / 2;
+
+                float l = (Main.time > 50600 || Main.time < 1000) ? 1 : 0;
+                if (!Main.dayTime)
+                {
+                    l = 1;
+                }
+                else
+                {
+                    if (Main.time > 50000 && Main.time < 50600) l = ((float)Main.time - 50000) / 600f;
+                    if (Main.time > 1000 && Main.time < 1600) l = ((float)Main.time- 1000) / 600f;
+                }
+                Color shadowcolor = Color.Lerp(new Color(20, 20, 20), new Color(40, 40, 40), l);
+
                 for (int i = 0; i < 20; i++)
                 {
                     float widthX2 = i / 20f;
-                    widthX2 = 1 - MathF.Pow(1 - widthX2, 3);
-                    Main.EntitySpriteDraw(shadow.Value, shadowPos - Main.screenPosition, source, new Color(20, 20, 20) * 0.1f * (Projectile.ai[1] / 100f), -MathF.PI / 2, new Vector2(2, source.Height / 2), new Vector2(0.4f + 0.5f * (1-widthX2), 70 * widthX * widthX2), SpriteEffects.None, 0f);
+                    //widthX2 = 1 - MathF.Pow(1 - widthX2, 3);
+                    widthX2 = widthX2 == 0 ? 0 : MathF.Pow(2, 10 * widthX2 - 10);
+                    Main.EntitySpriteDraw(shadow.Value, shadowPos - Main.screenPosition + new Vector2(i*5 , 0), source, shadowcolor * (1-widthX2)*0.8f * (Projectile.ai[1] / 100f), -MathF.PI / 2, new Vector2(2, source.Height / 2), new Vector2(0.5f*(1-widthX2) * widthX, 5 ), SpriteEffects.None, 0f);
+                    if (i != 0)
+                    Main.EntitySpriteDraw(shadow.Value, shadowPos - Main.screenPosition + new Vector2(i * -5, 0), source, shadowcolor * (1 - widthX2) * 0.8f * (Projectile.ai[1] / 100f), -MathF.PI / 2, new Vector2(2, source.Height / 2), new Vector2(0.5f * (1 - widthX2)*widthX, 5), SpriteEffects.None, 0f);
                 }
             }
             
@@ -123,7 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
                 for (int i = (int)(pos.X) /16-5; i < (int)(pos.X) / 16+5; i++)
                 {
 
-                    if (!WorldGen.SolidTile2(Main.tile[i, (int)pos.Y / 16]))
+                    if (i > 0 && (int)pos.Y / 16 > 0 && !WorldGen.SolidTile2(Main.tile[i, (int)pos.Y / 16]))
                     {
                         noTile = true;
                         break;

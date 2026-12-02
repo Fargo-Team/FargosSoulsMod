@@ -1,5 +1,6 @@
 ﻿using Fargowiltas;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -19,6 +20,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         public static int maxInvasionProgress = 120;
         public override void PreUpdateInvasions()
         {
+            if (!ModeHandler.EternityMode)
+            {
+                return;
+            }
             if (Main.invasionType == InvasionID.PirateInvasion)
             {
                 //Main.invasionSize = 120;

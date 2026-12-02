@@ -28,3 +28,5 @@ BaronMonolithTile.MapEntry: Погодный радар
 AcornSignTile.MapEntry: Вывеска-жёлудь
 BeaconofLightTile.MapEntry: Маяк Света
 WorkshopForgeTile.MapEntry: Мастерская печь
+// CoatOfArmsHolderEmptyTile.MapEntry: Coat Of Arms Holder Empty Tile
+// CoatOfArmsHolderTile.MapEntry: Coat Of Arms Holder Tile

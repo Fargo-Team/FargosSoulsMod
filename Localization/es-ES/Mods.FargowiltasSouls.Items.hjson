@@ -4674,7 +4674,6 @@ DragonSeed: {
 		'''
 		Summons Dragon Snatcher
 		Drops rarely from any enemy in the jungle
-		Can only be used in the underground jungle
 		''' */
 }
 
@@ -4691,4 +4690,14 @@ BeaconofLight: {
 WorkshopForge: {
 	// DisplayName: Workshop Forge
 	// Tooltip: Used for smelting ore and crafting items from metal bars
+}
+
+CoatOfArmsHolder: {
+	// DisplayName: Squirrel Pedastal
+	// Tooltip: ""
+}
+
+CoatOfArmsHolderEmpty: {
+	// DisplayName: Squirrel Pedastal (Empty)
+	// Tooltip: ""
 }

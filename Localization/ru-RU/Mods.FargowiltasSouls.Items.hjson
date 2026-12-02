@@ -4704,3 +4704,13 @@ WorkshopForge: {
 	DisplayName: Мастерская печь
 	Tooltip: Используется для переплавки руд и создания предметов из слитков
 }
+
+CoatOfArmsHolder: {
+	// DisplayName: Squirrel Pedastal
+	// Tooltip: ""
+}
+
+CoatOfArmsHolderEmpty: {
+	// DisplayName: Squirrel Pedastal (Empty)
+	// Tooltip: ""
+}

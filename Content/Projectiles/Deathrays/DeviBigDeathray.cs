@@ -30,14 +30,14 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
-        float offsetFromDevi => 25;
+        public static float OffsetFromDevi => 25;
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
             //the laser is offset really far out in front of devi
             //add another thinner hitbox to fix that
             float num6 = 0f;
-            Vector2 startPoint = Projectile.Center - Projectile.velocity * offsetFromDevi;
+            Vector2 startPoint = Projectile.Center - Projectile.velocity * OffsetFromDevi;
             float closeRangeHitboxWidthModifier = 0.5f;
             if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), startPoint, startPoint + Projectile.velocity * Projectile.localAI[1], closeRangeHitboxWidthModifier * 22f * Projectile.scale * hitboxModifier, ref num6))
             {
@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<DeviBoss>());
             if (npc != null)
             {
-                Projectile.Center = npc.Center + Projectile.velocity * offsetFromDevi + Main.rand.NextVector2Circular(20, 20);
+                Projectile.Center = npc.Center + Projectile.velocity * OffsetFromDevi + Main.rand.NextVector2Circular(20, 20);
             }
             else
             {
@@ -110,20 +110,13 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             num807 /= num805;
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
-            Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Ichor, 2); //lots of defense down stack to make damage calc consistent
-            target.AddBuff(BuffID.WitheredArmor, 2);
-            target.AddBuff(BuffID.BrokenArmor, 2);
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 10);
-
-            target.velocity.X = 0;
-            target.velocity.Y = -0.4f;
         }
 
         public float WidthFunction(float p)

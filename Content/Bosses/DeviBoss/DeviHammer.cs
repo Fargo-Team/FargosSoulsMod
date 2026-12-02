@@ -1,4 +1,5 @@
 ﻿using System;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -42,6 +43,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.velocity = Vector2.Normalize(Projectile.velocity) * Projectile.localAI[1] + acceleration;
 
             Projectile.rotation += 1f * Math.Sign(Projectile.ai[0]);
+        }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 240);
         }
 
         private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;

@@ -174,6 +174,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                         NPC.velocity *= 0.98f;
                     }else if (NPC.ai[1] >= 18)
                     {
+                        NPC.noTileCollide = true;
                         NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.DirectionTo(owner.Center)*10, 0.08f);
                         if (NPC.Distance(owner.Center) < 20)
                         {
@@ -185,7 +186,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                 }
                 else
                 {
-                    NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, owner.Center, NPC.velocity, 0.1f, 0.1f);
+                    NPC.noTileCollide = true;
+                    NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.DirectionTo(owner.Center) * 10, 0.08f);
                     if (NPC.Distance(owner.Center) < 20)
                     {
                         NPC.active = false;

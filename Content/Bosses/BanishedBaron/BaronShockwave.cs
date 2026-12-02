@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -122,6 +123,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (target.Distance(basePos) < Radius - 20 && target.Distance(basePos) > Radius * 0.75f)
                 return base.CanHitPlayer(target);
             return false;
+        }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            int npcid = (int)whoAmI;
+            if (!npcid.IsWithinBounds(Main.maxNPCs) && Main.npc[npcid].type == NPCID.WyvernHead)
+            {
+                target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 180);
+            }
         }
         public override bool? CanDamage()
         {

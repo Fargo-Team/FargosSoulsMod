@@ -67,6 +67,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.frame = 0;
                 }
             }
+
+            foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == Type && p.whoAmI != Projectile.whoAmI && p.owner == Projectile.owner))
+            {
+                if (p.Center.Distance(Projectile.Center) < Projectile.width)
+                {
+                    if (Projectile.position.X < p.position.X)
+                        Projectile.velocity.X -= 0.3f;
+                    else Projectile.velocity.X += 0.3f;
+                }
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -139,9 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             int chargeTime = 60;
             int attackDelay = 12;
-            if (targetIndex != -1)
-                Projectile.ai[1]++;
-            if (Projectile.ai[1] >= chargeTime)
+            if (targetIndex != -1 && Projectile.ai[1]++ >= chargeTime)
             {
                 if (Projectile.ai[1] % attackDelay == 0)
                 {
@@ -157,8 +165,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (Projectile.ai[1] >= chargeTime + (3 * attackDelay))
                     Projectile.ai[1] = 0;
+
+
             }
-            else if (targetIndex == -1 || Projectile.Distance(targetPos) >= 150)
+            if (targetIndex == -1 || Projectile.Distance(targetPos) >= 150)
             {
                 if (Projectile.ai[1] > chargeTime)
                     Projectile.ai[1] = 0;

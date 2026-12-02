@@ -394,6 +394,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             ProjectileID.Sets.MinionShot[Type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.SummonTagDamageMultiplier[Type] = 0.75f;
         }
 
         public override void SetDefaults()

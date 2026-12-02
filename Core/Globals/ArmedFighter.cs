@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Core.Globals
         /// <param name="upShoulder"></param> whether this enemy is currently on a frame where it's arms are displaced 2 pixels higher
         /// <param name="swordColor"></param>
         /// <param name="telegraphColor"></param>
-        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null, Rectangle? swordRect = null)
+        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null, Rectangle? swordRect = null, bool armBehind = false)
         {
             swordColor ??= drawColor;
             telegraphColor ??= Color.White;
@@ -163,17 +163,25 @@ namespace FargowiltasSouls.Core.Globals
             else if (flipSword) swordEffects = SpriteEffects.None;
             //if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
 
-            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, swordColor.Value, npc.rotation + armrot + swordRot , sworigin, npc.scale, swordEffects, 1);
-            if (whiteTelegraph > 0)
-            {
-                spriteBatch.PrepareForShaders();
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
-                shader.Apply();
-                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
-                spriteBatch.ResetToDefault();
-            }
 
+
+            if (!armBehind)
+                drawSword();
             DrawArm(npc, spriteBatch, drawColor, upShoulder);
+            if (armBehind)
+                drawSword();
+            void drawSword()
+            {
+                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, swordColor.Value, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
+                if (whiteTelegraph > 0)
+                {
+                    spriteBatch.PrepareForShaders();
+                    ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
+                    shader.Apply();
+                    spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
+                    spriteBatch.ResetToDefault();
+                }
+            }
 
         }
         //public void DrawSword(NPC npc, SpriteBatch spriteBatch, Color drawColor, bool upShoulder = false)

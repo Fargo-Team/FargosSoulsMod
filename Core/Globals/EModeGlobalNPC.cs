@@ -617,7 +617,7 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.Hellbat:
                 case NPCID.Lavabat:
                 case NPCID.LavaSlime:
-                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 4));
+                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 4, chanceNumerator: 3));
                     break;
 
                 case NPCID.SnowFlinx:

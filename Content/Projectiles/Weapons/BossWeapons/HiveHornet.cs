@@ -1,11 +1,9 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System.Collections.Generic;
+﻿using System;
 using System.IO;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
@@ -59,6 +57,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 hive.Kill();
                 Projectile.Kill();
             }
+
+            Projectile.spriteDirection = Projectile.direction = -Projectile.HorizontalDirectionTo(hive.Center).NonZeroSign();
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -74,9 +74,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             WeightedRandom<int> wr = new(Main.rand.Next());
 
-            wr.Add(0, 22);
-            wr.Add(1, 7);
-            wr.Add(2, 1);
+            wr.Add(0, 12);
+            wr.Add(1, 1);
+            wr.Add(2, 7);
 
             Variant = wr.Get();
         }

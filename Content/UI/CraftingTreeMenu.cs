@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.UI
 
         public static int ItemType = ModContent.ItemType<TerrariaSoul>();
 
-        public UIPanel BackPanel;
+        public UIDragablePanel BackPanel;
         public UIPanel TopPanel;
         public UIActiveSkillMenuDrag DragPanel;
         public CraftingTreePanel CraftingTreePanel;
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.UI
 
             Vector2 offset = baseOffset;
 
-            BackPanel = new UIPanel();
+            BackPanel = new UIDragablePanel();
             BackPanel.Left.Set(offset.X, 0f);
             BackPanel.Top.Set(offset.Y, 0);
             BackPanel.Width.Set(BackWidth, 0);
@@ -280,6 +280,10 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void Update(GameTime gameTime)
         {
+            if (CraftingTreePanel.ContainsPoint(Main.MouseScreen))
+            {
+                BackPanel.dragging = false;
+            }
             base.Update(gameTime);
         }
         protected override void DrawChildren(SpriteBatch spriteBatch)

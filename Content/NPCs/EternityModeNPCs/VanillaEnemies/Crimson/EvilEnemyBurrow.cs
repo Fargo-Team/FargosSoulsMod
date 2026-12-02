@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                     npc.noTileCollide = false;
                     if (npc.HasPlayerTarget)
                     {
-                        npc.Bottom = FargoSoulsUtil.FindGround(Main.player[npc.target].Center + new Vector2(Main.rand.NextFloat(200,300) * (Main.rand.NextBool() ? 1 : -1),0), true) - Vector2.UnitY * 8;
+                        npc.Bottom = FargoSoulsUtil.FindGround(Main.player[npc.target].Center + new Vector2(Main.rand.NextFloat(200, 300) * (Main.rand.NextBool() ? 1 : -1), 0), true) - Vector2.UnitY * 8;
                     }
                 }
                 else if (Timer < burrowTime + unburrowTime)
@@ -153,6 +153,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                 }
                 else
                 {
+                    int[] fliers = [NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.EaterofSouls, NPCID.LittleEater, NPCID.BigEater, NPCID.Corruptor, NPCID.FloatyGross, NPCID.Slimer, NPCID.IchorSticker];
                     if (Timer == burrowTime + unburrowTime)
                     {
                         SoundEngine.PlaySound(FargosSoundRegistry.TyrantUnburrow with { Pitch = 0.2f, Volume = 0.3f }, npc.Center);
@@ -163,18 +164,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                         npc.velocity = -Vector2.UnitY * 8;
                         if (npc.HasPlayerTarget)
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(Main.player[npc.target].Center).NonZeroSign();
-                        int[] fliers = [NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.EaterofSouls, NPCID.LittleEater, NPCID.BigEater, NPCID.Corruptor, NPCID.FloatyGross, NPCID.Slimer, NPCID.IchorSticker];
-                        if (fliers.Contains(npc.type))
-                        {
-                            npc.noGravity = true;
-                        }
                     }
-                    if (npc.velocity.Y > 0 && npc.type != NPCID.FloatyGross)
-                        npc.noTileCollide = false;
+                    if (npc.velocity.Y > 0)
+                    {
+                        if (npc.type != NPCID.FloatyGross)
+                            npc.noTileCollide = false;
+                        if (fliers.Contains(npc.type)) npc.noGravity = true;
+                    }
                     npc.Opacity += 0.1f;
                     if (npc.Opacity >= 1 && (npc.velocity.Y > 0 || npc.noGravity))
                     {
-                        
+                        if (npc.type != NPCID.FloatyGross)
+                            npc.noTileCollide = false;
                         npc.damage = npc.defDamage;
                         npc.Opacity = 1;
                         Timer = 0;

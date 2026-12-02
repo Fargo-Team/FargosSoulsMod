@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
         public UICloseButton CloseButton;
 
         public UIElement DragArea;
-        UIPanel BackPanel;
+        UIDragablePanel BackPanel;
 
         UIPanel BindPanel;
         UIFargoPanel SkillBackPanel;
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
             DragArea.Height.Set(BackHeight + (2 * DragBuffer), 0);
             DragArea.SetPadding(0f);
 
-            BackPanel = new UIPanel();
+            BackPanel = new UIDragablePanel();
             BackPanel.Width.Set(BackWidth, 0);
             BackPanel.Height.Set(BackHeight, 0);
             BackPanel.HAlign = BackPanel.VAlign = 0.5f;
@@ -281,9 +281,10 @@ namespace FargowiltasSouls.Content.UI.ActiveSkills
             // Let dragged skill immediately claim the hover
             if (DraggedSkill != null)
             {
+                
                 ClaimHover(DraggedSkill.GetEffect());
             }
-
+            
             base.Update(gameTime);
             UpdateWidth();
         }

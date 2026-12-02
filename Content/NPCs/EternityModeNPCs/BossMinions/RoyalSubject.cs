@@ -41,7 +41,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.noGravity = true;
             NPC.noTileCollide = true;
             NPC.timeLeft = NPC.activeTime * 30;
-            NPC.npcSlots = 7f;
+            NPC.npcSlots = 1f;
+            NPC.chaseable = false;
             NPC.scale = 1;
         }
 

@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.SquirrelWorkshop.Items;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using Microsoft.CodeAnalysis;
+using SpiritReforged.Common.Visuals;
 using StructureHelper.API;
 using System;
 using System.Collections.Generic;
@@ -27,6 +28,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             AllowedTiles = (bool[])TileID.Sets.GeneralPlacementTiles.Clone();
             AllowedTiles[TileID.Sandstone] = false;
             AllowedTiles[TileID.HardenedSand] = false;
+            AllowedTiles[TileID.MushroomGrass] = true;
+            AllowedTiles[TileID.Mud] = true;
+            AllowedTiles[TileID.SandstoneBrick] = true;
         }
 
         public static bool ShouldGenerate = true;
@@ -53,6 +57,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         {
             GeneratedWorkshop = false;
         }
+
         public override void PostUpdateEverything()
         {
             base.PostUpdateEverything();
@@ -72,7 +77,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         }
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
         {
-            tasks.Insert(getStepIndex(tasks, "Sunflowers") + 1, new PassLegacy("SquirrelWorkshop", SquirrelWorkshop));
+            tasks.Insert(getStepIndex(tasks, "Micro Biomes") + 1, new PassLegacy("Squirrel Workshop", SquirrelWorkshop));
         }
         public static void SquirrelWorkshop(GenerationProgress progress, GameConfiguration configuration)
         {

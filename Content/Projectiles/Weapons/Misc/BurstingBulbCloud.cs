@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             foreach (NPC n in Main.ActiveNPCs)
             {
-                if (n.Distance(Projectile.Center) < size)
+                if (n.Hostile() && n.Distance(Projectile.Center) < size)
                 {
                     n.AddBuff(BuffID.Venom, 30);
                 }

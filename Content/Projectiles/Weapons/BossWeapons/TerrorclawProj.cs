@@ -14,6 +14,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
     public class TerrorclawProj : ModProjectile
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
+
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;

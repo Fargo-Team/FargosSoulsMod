@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         UIElement InnerSettingsPanel;
 
         UIPanel PresetPanel;
+        
         public FargoUIPresetButton OffButton;
         public FargoUIPresetButton OnButton;
         public FargoUIPresetButton MinimalButton;
@@ -228,6 +229,10 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                 BuildCooldown--;
 
             InnerPanel.BackgroundColor = Color.Lerp(Color.Purple, Color.Black, 0.5f + 0.2f * MathF.Sin(Main.GlobalTimeWrappedHourly / 3f));
+            if (Scrollbar._isDragging)
+            {
+                BackPanel.dragging = false;
+            }
         }
 
         public override void OnClose()

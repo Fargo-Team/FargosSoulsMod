@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         spearDamage = ((20f * softcapMult) + spearDamage) / 3f; // refer to Boreal Wood Enchantment for new softcap
 
                     Item effectItem = EffectItem(player);
-                    for (int i = 0; i < 3; i++)
+                    for (int i = 0; i < 2; i++)
                     {
                         const int arrivalTime = 15;
                         Vector2 spawn = new(target.Center.X + Main.rand.NextFloat(-300, 300), target.Center.Y - Main.rand.Next(600, 801));

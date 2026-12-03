@@ -289,7 +289,7 @@ namespace FargowiltasSouls.Content.Items
             if (PyramidGenSystem.ArenaItemPrevention(item, player))
                 return false;
 
-            if (modPlayer.BuilderMode && (item.createTile != -1 || item.createWall != -1) && item.type != ItemID.PlatinumCoin && item.type != ItemID.GoldCoin)
+            if (modPlayer.BuilderMode && item.damage == 0 && (item.createTile != -1 || item.createWall != -1) && item.type != ItemID.PlatinumCoin && item.type != ItemID.GoldCoin)
             {
                 item.useTime = 1;
                 item.useAnimation = 1;

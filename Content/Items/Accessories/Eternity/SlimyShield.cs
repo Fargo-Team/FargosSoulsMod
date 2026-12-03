@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.buffImmune[BuffID.Slimed] = true;
-
+            player.extraFall += 10;
             player.AddEffect<SlimeFallEffect>(Item);
             player.AddEffect<PlatformFallthroughEffect>(Item);
 

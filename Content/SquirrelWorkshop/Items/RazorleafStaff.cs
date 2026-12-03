@@ -1,8 +1,9 @@
-﻿using FargowiltasSouls.Common.Utilities;
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -45,8 +46,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             position = Main.MouseWorld;
             if (Math.Abs(player.Center.X - position.X) > 70f)
                 position.X = player.Center.X + 70f * dir;
-            if (Math.Abs(player.Center.X - position.X) < 24f)
-                position.X = player.Center.X + 24f * dir;
+            if (Math.Abs(player.Center.X - position.X) < 4f)
+                position.X = player.Center.X + 4f * dir;
             if (Math.Abs(player.Center.Y - position.Y) > 400f)
                 position.Y = player.Center.Y + 400f * velocity.Y.NonZeroSign();
 
@@ -65,7 +66,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                     {
                         SoundEngine.PlaySound(SoundID.Item39 with { PitchVariance = 0.5f, MaxInstances = 5 }, position);
                         SoundEngine.PlaySound(SoundID.Grass with { Pitch = 0.5f, PitchVariance = 0.5f, MaxInstances = 5, Volume = 0.8f }, position);
-                        Projectile.NewProjectile(source, position + velocity * 4f, velocity.RotatedBy(0.4f * i) / 4f, type, damage, knockback, ai0: 5, ai1: -1, ai2: i == 0 ? 1f : 0.8f);
+                        Projectile.NewProjectile(source, position + velocity * 1f, velocity.RotatedBy(0.4f * i) / 4f, type, damage, knockback, ai0: 5, ai1: -1, ai2: i == 0 ? 1.2f : 1f);
                     }
                     return false;
                 }
@@ -75,7 +76,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             float slopeOffset = t.IsHalfBlock || t.TopSlope ? -8f : t.BottomSlope ? -16f : 0;
             position.Y -= 12 + slopeOffset;
             velocity = -Vector2.UnitY + Vector2.UnitX * dir * 0.1f;
-            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, ai1: -1, ai2: 1f);
+            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, ai1: -1, ai2: 1.2f);
 
             return false;
         }
@@ -152,11 +153,17 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             {
                 for (int i = 0; i < 10; i++)
                 {
-                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 6) * Projectile.ai[2];
-                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.JunglePlants, Scale: 1.1f * Projectile.ai[2]);
+                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(0, 6) * Projectile.ai[2] * 1.5f;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.JunglePlants, Scale: 1.4f * Projectile.ai[2]);
                     d.velocity = d.velocity * 0.3f + vel;
                     d.position -= vel * 4;
-                    d.noGravity = true;
+                    if (!Main.rand.NextBool(3))
+                        d.noGravity = true;
+                    else
+                    {
+                        d.velocity *= 0.66f;
+                        d.scale *= 0.66f;
+                    }
                 }
             }
         }

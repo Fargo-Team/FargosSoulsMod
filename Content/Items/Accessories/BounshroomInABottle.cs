@@ -38,7 +38,13 @@ namespace FargowiltasSouls.Content.Items.Accessories
                 .AddIngredient<Bounshroom>(25)
                 .Register();
         }
+        public override bool ReforgePrice(ref int reforgePrice, ref bool canApplyDiscount)
+        {
+            reforgePrice = Item.sellPrice(0, 1, 0);
+            return base.ReforgePrice(ref reforgePrice, ref canApplyDiscount);
+        }
     }
+    
     public class BounShroomInABottleJump : ExtraJump
     {
         public override Position GetDefaultPosition() => new After(SandstormInABottle);

@@ -28,5 +28,5 @@ BaronMonolithTile.MapEntry: Погодный радар
 AcornSignTile.MapEntry: Вывеска-жёлудь
 BeaconofLightTile.MapEntry: Маяк Света
 WorkshopForgeTile.MapEntry: Мастерская печь
-// CoatOfArmsHolderEmptyTile.MapEntry: Squirrel Pedastal (Empty)
-// CoatOfArmsHolderTile.MapEntry: Squirrel Pedastal
+CoatOfArmsHolderEmptyTile.MapEntry: Беличий пьедестал (Пустой)
+CoatOfArmsHolderTile.MapEntry: Беличий пьедестал

@@ -5,10 +5,12 @@ using FargowiltasSouls.Content.Items.BossBags;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
@@ -20,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
+            
             FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
 
@@ -29,8 +31,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Item.damage = 70;
             Item.width = 20;
             Item.height = 20;
-            Item.useTime = 85;
-            Item.useAnimation = 85;
+            Item.useTime = 15;
+            Item.useAnimation = 15;
+            Item.reuseDelay = 0;
             Item.channel = true;
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.HiddenAnimation;
@@ -42,7 +45,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Item.knockBack = 10f;
             Item.value = Item.sellPrice(0, 2);
         }
-
         public override bool CanUseItem(Player player)
         {
             // Stupid grounded checks
@@ -50,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0 && notWaterWalking;
             bool notPlatforms = !TileID.Sets.Platforms[Framing.GetTileSafely(player.Bottom).TileType] && !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomLeft).TileType] && !TileID.Sets.Platforms[Framing.GetTileSafely(player.BottomRight).TileType];
 
-            return grounded && notPlatforms && base.CanUseItem(player);
+            return grounded && notPlatforms && base.CanUseItem(player) && player.FargoSouls().SisypheanFistCooldown <= 0;
         }
 
         public override void AddRecipes()
@@ -92,6 +94,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                     if (Projectile.owner == Main.myPlayer)
                     {
                         FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
+                        float speedmod = player.GetTotalAttackSpeed(DamageClass.Melee);
+                        player.FargoSouls().SisypheanFistCooldown = (int)(speedmod*70);
                     }
                     float angle = Projectile.Center.AngleTo(player.FargoSouls().LocalMousePosition);
                     Projectile.velocity = new Vector2(22f, 0f).RotatedBy(angle);

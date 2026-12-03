@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 if (Projectile.Hitbox.Intersects(npc.Hitbox) && Projectile.velocity.Y! >= 0 && !hasBounced)
                 {
                     SoundEngine.PlaySound(SoundID.Item70, Projectile.Center);
-                    npc.SimpleStrikeNPC(8, 0, false, 0, null, true, 0, true);
+                    //npc.SimpleStrikeNPC(8, 0, false, 0, null, true, 0, true);
                     Projectile.Kill();
                 }
             }

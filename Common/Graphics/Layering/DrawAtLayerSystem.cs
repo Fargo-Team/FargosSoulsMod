@@ -87,6 +87,11 @@ public class DrawAtLayerSystem : ModSystem
 
     private static void GeneralDrawLayer_DrawToLayer_BeforeAllTiles(On_Main.orig_DrawBackgroundBlackFill orig, Main self)
     {
+        if (Main.gameMenu)
+        {
+            orig(self);
+            return;
+        }
         Main.spriteBatch.End(out var ss);
         GeneralDrawLayer_DrawForLayer(DrawLayer.BeforeTiles);
         Main.spriteBatch.Begin(ss);

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
             Item.width = 28;
             Item.accessory = true;
             Item.rare = ItemRarityID.LightRed;
-            Item.value = Item.sellPrice(0, 0, 1);
+            Item.value = Item.sellPrice(0, 1, 0);
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -33,6 +33,11 @@ namespace FargowiltasSouls.Content.Items.Accessories
                 .AddIngredient(ItemID.LuckyHorseshoe)
                 .AddTile(TileID.TinkerersWorkbench)
                 .Register();
+        }
+        public override bool ReforgePrice(ref int reforgePrice, ref bool canApplyDiscount)
+        {
+            reforgePrice = Item.sellPrice(0,3,0);
+            return base.ReforgePrice(ref reforgePrice, ref canApplyDiscount);
         }
     }
 }

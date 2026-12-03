@@ -22,9 +22,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
         private void DrawTrojanSquirrel(On_Main.orig_DoDraw_WallsAndBlacks orig, Main self)
         {
-            Asset<Texture2D> trojanSquirrel = FargoTexture.Content.SquirrelWorkshop.TrojanSquirrelBGAsset.Asset;
-            Asset<Texture2D> mainRope = FargoTexture.Content.SquirrelWorkshop.TrojanSquirrelBGAssetMainRope.Asset;
+            Asset<Texture2D> trojanSquirrel = FargoTexture.Content.SquirrelWorkshop.PreDefeatBG.Asset;
 
+            orig(self);
             if (!SquirrelWorkshopGenSystem.FinalRoomRectangle.IsEmpty)
             {
                 Rectangle roomBounds = SquirrelWorkshopGenSystem.FinalRoomRectangle;
@@ -32,21 +32,19 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
                 Vector2 middleRoom = new(rect.X + (rect.Width * 0.5f), rect.Y + (rect.Height * 0.5f));
 
-                Vector2 drawPosition = new Vector2(middleRoom.X - 96, middleRoom.Y + 8);
-                Color color = Lighting.GetColor((int)drawPosition.X / 16, (int)drawPosition.Y / 16);
+                Vector2 drawPosition = new(middleRoom.X - 96, middleRoom.Y + 8);
+                
+                //until we can have lighting buffer access to pass lighting through this is just going to have to cut it :/
+                Color color = new(188, 171, 114, 255);
                 Rectangle frame = trojanSquirrel.Frame();
 
-                DrawData trojanAsset = new DrawData(trojanSquirrel.Value, drawPosition - Main.screenPosition, frame, color, 0, frame.Size() / 2f, 1, 0, 0);
+                DrawData trojanAsset = new(trojanSquirrel.Value, drawPosition - Main.screenPosition, frame, color, 0, frame.Size() / 2f, 1, 0, 0);
 
-                Main.EntitySpriteDraw(trojanAsset with { texture = mainRope.Value });
                 if (!NPC.AnyNPCs(ModContent.NPCType<TrojanSquirrel>()) && !WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel])
                 {
                     Main.EntitySpriteDraw(trojanAsset);
                 }
             }
-
-            orig(self);
-            //throw new NotImplementedException();
         }
     }
 }

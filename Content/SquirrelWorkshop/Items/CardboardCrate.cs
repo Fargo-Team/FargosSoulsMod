@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items;
 
 public class CardboardCrate : SoulsItem
 {
+    public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
     public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.CardboardCrate.KEY;
     public override void SetStaticDefaults()
     {
@@ -64,6 +65,7 @@ public class CardboardCrateTile : ModTile
 
 public class HeavyDutyCardboardCrate : SoulsItem
 {
+    public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
     public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.HeavyDutyCardboardCrate.KEY;
     public override void SetStaticDefaults()
     {

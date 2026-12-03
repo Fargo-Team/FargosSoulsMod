@@ -755,6 +755,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
+            if (SisypheanFistCooldown > 0 && Player.HeldItem.type == ModContent.ItemType<SisypheanFist>())
+            {
+                SisypheanFistCooldown--;
+            }
             if (SKSCancelTimer > 0)
                 SKSCancelTimer--;
 

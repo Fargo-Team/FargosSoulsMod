@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Reflection;
 using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -75,6 +76,7 @@ namespace FargowiltasSouls
             On_Main.DrawMenu += DrawMenu;
             On_Main.DrawWalls += DrawWithWalls;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
+            On_Main.DrawPendingMouseText += SpoofTooltipUseTime;
 
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
@@ -129,6 +131,20 @@ namespace FargowiltasSouls
             Hook PickPowerCheckHook = new(On_TileLoader_PickPowerCheck_Method, MakeCommonTilesEasierToBreak);
             PickPowerCheckHook.Apply();
         }
+
+        private void SpoofTooltipUseTime(On_Main.orig_DrawPendingMouseText orig)
+        {
+            if (Main.HoverItem.type == ModContent.ItemType<SisypheanFist>())
+            {
+                Main.HoverItem.useAnimation = 85;
+            }
+            orig();
+            if (Main.HoverItem.type == ModContent.ItemType<SisypheanFist>())
+            {
+                Main.HoverItem.useAnimation = ContentSamples.ItemsByType[ModContent.ItemType<SisypheanFist>()].useAnimation;
+            }
+        }
+
         private static void ItemColorChanger(On_CommonCode.orig_ModifyItemDropFromNPC orig, NPC npc, int itemIndex)
         {
             orig(npc, itemIndex);

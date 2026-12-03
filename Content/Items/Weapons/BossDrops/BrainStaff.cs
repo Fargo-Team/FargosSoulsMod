@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
         public override void SetDefaults()
         {
-            Item.damage = 12;
+            Item.damage = 14;
             Item.DamageType = DamageClass.Summon;
             Item.mana = 10;
             Item.width = 26;

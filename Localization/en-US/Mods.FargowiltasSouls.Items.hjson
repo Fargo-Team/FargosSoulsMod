@@ -1599,7 +1599,7 @@ SlimyShield: {
 	Tooltip:
 		'''
 		Grants immunity to Slimed
-		Increases fall speed
+		Increases fall speed and fall resistance
 		Hold down to fall through platforms without stopping
 		Falling onto the ground causes heavy knockback and damage to nearby enemies, inflicting Slimed
 		Slimed increases fire debuff damage by 10 per second

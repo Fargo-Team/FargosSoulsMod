@@ -43,16 +43,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             Tile tile = Framing.GetTileSafely(Main.MouseWorld.ToTileCoordinates());
-            if (tile.HasTile && !tile.IsActuated)
+            if (!tile.HasTile || tile.IsActuated)
             {
-                return false;
-            }
-            else
-            {
-                if (Main.myPlayer == player.whoAmI)
-                {
-                    Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<HiveHornet>(), 0, knockback, player.whoAmI);
-                }
+                Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<HiveHornet>(), damage, knockback, player.whoAmI);
                 player.UpdateMaxTurrets();
             }
 

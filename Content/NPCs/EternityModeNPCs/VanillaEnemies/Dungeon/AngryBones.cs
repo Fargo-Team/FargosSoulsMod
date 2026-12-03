@@ -255,6 +255,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     Gore.NewGore(npc.GetSource_FromThis(), npc.Top, npc.velocity, ModContent.Find<ModGore>(Mod.Name, $"ShieldGore{variant + 1}_A").Type, npc.scale);
                     Gore.NewGore(npc.GetSource_FromThis(), npc.Bottom, npc.velocity, ModContent.Find<ModGore>(Mod.Name, $"ShieldGore{variant + 1}_B").Type, npc.scale);
                 }
+
+                return base.PreAI(npc);
             }
             if (weaponType == ModContent.ProjectileType<BoneFlail>())
             {

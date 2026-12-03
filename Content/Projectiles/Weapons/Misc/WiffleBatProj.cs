@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
     public class WiffleBatProj : ModProjectile
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;
@@ -52,12 +53,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 return false;
             return base.CanHitNPC(target);
         }
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            modifiers.DisableKnockback();
+        }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             HitsLeft--;
             FreezeTime = 4;
 
-            if (target.knockBackResist <= 0f || hit.Knockback == 0)
+            if (target.knockBackResist <= 0f)
                 return;
             Player player = Main.player[Projectile.owner];
             Vector2 velocity = player.DirectionTo(Main.MouseWorld) * 30f * target.knockBackResist;
@@ -226,7 +231,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, p.whoAmI);
 
                         FreezeTime = 4;
-                        CameraSystem.StartScreenshake(Projectile.Center, 1, 111);
                     }
                 }
             }

@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
@@ -62,15 +63,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void OnSpawn(IEntitySource source)
         {
-            Vector2 offset = new Vector2(-4, 55);
-
+            Vector2 offset = new(-4, 55);
+            if (!Collision.CanHit(Projectile.Center, 0, 0, Projectile.Center + offset + Vector2.UnitY * ContentSamples.ProjectilesByType[ModContent.ProjectileType<HiveSentry>()].height, 0, 0))
+                offset = Vector2.Zero;
             if (Main.myPlayer == Projectile.owner)
-            {
-                HiveLocation = Projectile.NewProjectile(source, Main.MouseWorld + offset, Vector2.Zero, ModContent.ProjectileType<HiveSentry>(), 10, 0.25f, Projectile.owner, ai2: Projectile.identity);
-            }
-
-            if (HiveLocation.IsWithinBounds(Main.maxProjectiles))
-                Main.projectile[HiveLocation].originalDamage = 10;
+                HiveLocation = Projectile.NewProjectile(source, Projectile.Center + offset, Vector2.Zero, ModContent.ProjectileType<HiveSentry>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: Projectile.identity);
 
             WeightedRandom<int> wr = new(Main.rand.Next());
 
@@ -80,6 +77,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             Variant = wr.Get();
         }
+
+        public override bool? CanDamage() => false;
+
         public override bool PreDraw(ref Color lightColor)
         {
             SpriteEffects spriteEffects = SpriteEffects.None;
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             int startY = frameHeight * Projectile.frame;
             int startX = frameWidth * Variant;
 
-            Rectangle sourceRectangle = new Rectangle(startX, startY, frameWidth, frameHeight);
+            Rectangle sourceRectangle = new(startX, startY, frameWidth, frameHeight);
             Vector2 origin = sourceRectangle.Size() / 2f;
 
             Main.EntitySpriteDraw(

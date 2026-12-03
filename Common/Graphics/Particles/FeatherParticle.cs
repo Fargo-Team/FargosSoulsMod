@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             if (Time > Lifetime - StartShrinkTime)
             {
                 Scale *= 0.96f;
-                DrawColor *= 0.9f;
+                //DrawColor *= 0.9f;
                 BloomColor *= 0.96f;
             }
             Rotation += MathHelper.ToRadians(Velocity.Length() / 3);
@@ -47,9 +47,9 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override void Draw(SpriteBatch spriteBatch)
         {
             //Vector2 scale = new Vector2(0.5f, 1.6f) * Scale;
-            Color color = Lighting.GetColor(Position.ToTileCoordinates(), DrawColor * Opacity);
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, color, Rotation, null, Scale, 0);
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, color, Rotation, null, Scale * new Vector2(0.45f, 1f), 0);
+            Color color = Lighting.GetColor(Position.ToTileCoordinates(), DrawColor);
+            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, color * Opacity, Rotation, null, Scale, 0);
+            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, color * Opacity, Rotation, null, Scale * new Vector2(0.45f, 1f), 0);
 
             if (UseBloom)
                 spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.5f * Opacity, Rotation, null, Scale, 0);

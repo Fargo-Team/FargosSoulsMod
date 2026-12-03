@@ -139,8 +139,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         public override void LeftClick(UIMouseEvent evt)
         {
-            if (waitTime > 0)
-                return;
+            
 
             ChangePage.Invoke(index, next);
             base.LeftClick(evt);

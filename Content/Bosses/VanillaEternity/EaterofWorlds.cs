@@ -355,7 +355,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
 
-            EModeUtils.DropSummon(npc, ItemID.WormFood, NPC.downedBoss2, ref DroppedSummon);
+            EModeUtils.DropSummon(npc, ItemID.WormFood, WorldSavingSystem.DownedEater, ref DroppedSummon);
 
             if (!ret) // default stuff that has to happen anyway
             {

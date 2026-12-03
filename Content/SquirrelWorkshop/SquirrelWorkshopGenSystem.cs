@@ -840,7 +840,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     }
                     else // walls
                     {
-                        WorldGen.PlaceTile(pos.X, pos.Y, TileID.LivingWood, true);
+                        WorldGen.PlaceTile(pos.X, pos.Y, ModContent.TileType<TermiteWood>(), true);
                         WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
                     }
 

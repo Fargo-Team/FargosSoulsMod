@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.friendly = true;
             Projectile.tileCollide = true;
             Projectile.ignoreWater = true;
+            Projectile.minion = true;
             Projectile.sentry = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = Projectile.SentryLifeTime;

@@ -587,7 +587,7 @@ namespace FargowiltasSouls
             SyncCursedSpiritRelease,
             SyncAntlionGrab,
             SyncTuskRip,
-            DropMutantGift,
+            SyncMultiTileTransform,
             ToggleEternityMode,
             WakeUpDeviantt,
             WakeUpMutant,
@@ -800,7 +800,7 @@ namespace FargowiltasSouls
                             }
                         }
                         break;
-                    case PacketID.DropMutantGift:
+                    case PacketID.SyncMultiTileTransform:
                         {
                             int i = reader.ReadInt32();
                             int j = reader.ReadInt32();

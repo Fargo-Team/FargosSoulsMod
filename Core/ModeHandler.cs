@@ -129,10 +129,13 @@ namespace FargowiltasSouls.Core
                         return;
                     }
 
-                    // Swap for masochist mode assets if needed.
                     var eternityBg = FargoTexture.UI.DifficultyModes.DifficultyPreview1Eternity.Asset.Value;
+                    var masochistBG = FargoTexture.UI.DifficultyModes.DifficultyPreview1Masochist.Asset.Value;
 
-                    sb.Draw(eternityBg, position, Color.White);
+                    if (EternityMode && !MasochistMode)
+                        sb.Draw(eternityBg, position, Color.White);
+                    else if (EternityMode && MasochistMode)
+                        sb.Draw(masochistBG, position, Color.White);
                     color = Color.DarkGray;
                 }
             );
@@ -159,9 +162,13 @@ namespace FargowiltasSouls.Core
                         return;
                     }
 
-                    var eternityFg = FargoTexture.UI.DifficultyModes.DifficultyPreview2Eternity.Asset.Value;
+                    var eternityFG = FargoTexture.UI.DifficultyModes.DifficultyPreview2Eternity.Asset.Value;
+                    var masochistFG = FargoTexture.UI.DifficultyModes.DifficultyPreview2Masochist.Asset.Value;
 
-                    sb.Draw(eternityFg, position, color);
+                    if (EternityMode && !MasochistMode)
+                        sb.Draw(eternityFG, position, Color.White);
+                    else if (EternityMode && MasochistMode)
+                        sb.Draw(masochistFG, position, Color.White);
                 }
             );
         }
@@ -295,7 +302,7 @@ namespace FargowiltasSouls.Core
                     creationUi?._optionDifficulty = WorldDifficultyId.Master;
 
                     // Have Eternity Mode should still show as enabled (set to ModeType.None if you dislike this.)
-                    eternityButton?.SetCurrentOption(ModeType.None);
+                    eternityButton?.SetCurrentOption(ModeType.Eternity);
                     masochistButton?.SetCurrentOption(ModeType.Masochist);
 
                     EternityMode = true;

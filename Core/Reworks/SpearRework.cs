@@ -283,26 +283,38 @@ namespace FargowiltasSouls.Core.Reworks
             return result;
         }
 
-        public override void ModifyDamageHitbox(Projectile projectile, ref Rectangle hitbox)
+        //public override void ModifyDamageHitbox(Projectile projectile, ref Rectangle hitbox)
+        //{
+        //    if (!Reworked(projectile.type))
+        //        return;
+
+        //    Vector2 cen = projectile.Center;
+
+        //    Player Player = Main.player[projectile.owner];
+
+        //    if (StabGlow)
+        //        cen += new Vector2(50, 0).RotatedBy(projectile.velocity.ToRotation());
+
+        //    Vector2 pLocation = Player.Center;
+        //    pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
+        //    Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
+        //    Rectangle r2 = new Rectangle((int)cen.X - 20, (int)cen.Y - 20, 40, 40);
+
+        //    hitbox = Rectangle.Union(r1, r2);
+        //}
+        public override bool? Colliding(Projectile projectile, Rectangle projHitbox, Rectangle targetHitbox)
         {
             if (!Reworked(projectile.type))
-                return;
+                return base.Colliding(projectile, projHitbox, targetHitbox);
 
-            Vector2 cen = projectile.Center;
-
+            float bleh = 0;
             Player Player = Main.player[projectile.owner];
-
+            Vector2 cen = projectile.Center;
             if (StabGlow)
                 cen += new Vector2(50, 0).RotatedBy(projectile.velocity.ToRotation());
 
-            Vector2 pLocation = Player.Center;
-            pLocation = Vector2.Lerp(pLocation, projectile.Center, 0.5f);
-            Rectangle r1 = new Rectangle((int)pLocation.X - 20, (int)pLocation.Y - 20, 40, 40);
-            Rectangle r2 = new Rectangle((int)cen.X - 20, (int)cen.Y - 20, 40, 40);
-
-            hitbox = Rectangle.Union(r1, r2);
+            return Collision.CheckAABBvLineCollision(targetHitbox.Location.ToVector2(), targetHitbox.Size(), Player.Center, cen, 15, ref bleh) && Collision.CanHitLine(cen, 1, 1, Player.Center, 1, 1);
         }
-
         float GlowIntensity = 0f;
 
         public override bool PreDraw(Projectile projectile, ref Color lightColor)

@@ -75,6 +75,15 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
             j += 1;
 
             WorldGen.KillTile(i, j, noItem: true);
+            if (Main.netMode != NetmodeID.SinglePlayer)
+            {
+                ModPacket packet = Mod.GetPacket();
+
+                packet.Write((byte)FargowiltasSouls.PacketID.SyncMultiTileTransform);
+                packet.Write(i);
+                packet.Write(j);
+                packet.Send();
+            }
             return true;
         }
         public override IEnumerable<Item> GetItemDrops(int i, int j)
@@ -164,7 +173,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 
                 if (Main.netMode != NetmodeID.SinglePlayer)
                 {
-                    NetMessage.SendTileSquare(-1, topX + 3, topY + 1, 4, TileChangeType.None);
+                    NetMessage.SendTileSquare(-1, topX + 1, topY + 1, 4, TileChangeType.None);
                 }
                 Main.LocalPlayer.HeldItem.TurnToAir();
             }

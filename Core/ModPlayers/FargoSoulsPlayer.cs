@@ -103,6 +103,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SKSCancelTimer;
         public int CaptainCannonballCounter;
         public float CanonAnimationTimer;
+        public int SisypheanFistCooldown = 0;
 
         public int The22Incident;
         public bool DevianttIntroduction = false;

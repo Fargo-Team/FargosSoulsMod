@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class WiffleBall : ModProjectile
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.WiffleBall.KEY;
         public override void SetDefaults()
         {

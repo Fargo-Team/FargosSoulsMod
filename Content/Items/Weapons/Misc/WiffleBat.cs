@@ -13,19 +13,19 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class WiffleBat : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.Items.Weapons.Misc.WiffleBat.KEY;
 
         public override void SetDefaults()
         {
-            Item.damage = 45;
+            Item.damage = 25;
             Item.DamageType = DamageClass.Melee;
             Item.width = 40;
             Item.height = 44;
             Item.useTime = 30;
             Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.knockBack = 0;
+            Item.knockBack = 20;
             Item.value = 10000;
             Item.rare = ItemRarityID.Green;
             //Item.UseSound = SoundID.Item1;
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 SoundEngine.PlaySound(SoundID.Item1, player.Center);
                 Vector2 vel = -Vector2.UnitY * 10;
                 int t = ModContent.ProjectileType<WiffleBall>();
-                Projectile.NewProjectile(source, position, vel, t, (int)(damage * 2.5f), knockback, player.whoAmI);
+                Projectile.NewProjectile(source, position, vel, t, (int)(damage * 2f), knockback, player.whoAmI);
                 return false;
             }
 

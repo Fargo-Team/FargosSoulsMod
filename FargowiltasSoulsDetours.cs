@@ -16,6 +16,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Patreon;
+using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.MainMenus;
@@ -115,6 +116,7 @@ namespace FargowiltasSouls
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
             On_Projectile.StatusPlayer += StatusPlayer;
+            On_Projectile.BombsHurtPlayers += BombsDontHurtPlayers;
 
             On_ShimmerTransforms.IsItemTransformLocked += IsItemTransformLocked;
 
@@ -130,6 +132,15 @@ namespace FargowiltasSouls
 
             Hook PickPowerCheckHook = new(On_TileLoader_PickPowerCheck_Method, MakeCommonTilesEasierToBreak);
             PickPowerCheckHook.Apply();
+        }
+
+        private void BombsDontHurtPlayers(On_Projectile.orig_BombsHurtPlayers orig, Projectile self, Rectangle projRectangle, int j)
+        {
+            if (j == self.owner && FargoSoulsGlobalProjectile.MiningExplosives.Contains(self.type) && self.TryGetOwner(out Player player) && player.FargoSouls().MiningImmunity)
+            {
+                return;
+            }
+            orig(self, projRectangle, j);
         }
 
         private void SpoofTooltipUseTime(On_Main.orig_DrawPendingMouseText orig)

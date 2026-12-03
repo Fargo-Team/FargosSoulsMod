@@ -1522,7 +1522,7 @@ namespace FargowiltasSouls.Content.Projectiles
             return base.CanDamage(projectile);
         }
 
-        private static List<int> MiningExplosives =
+        public static List<int> MiningExplosives =
         [
             ProjectileID.Bomb,
             ProjectileID.BombFish,
@@ -1546,6 +1546,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             if (projectile.friendly && target.FargoSouls().MiningImmunity && MiningExplosives.Contains(projectile.type))
             {
+                
                 return false;
             }
             return base.CanHitPlayer(projectile, target);

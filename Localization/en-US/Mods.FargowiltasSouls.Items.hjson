@@ -4670,11 +4670,11 @@ WorkshopForge: {
 }
 
 CoatOfArmsHolder: {
-	DisplayName: Squirrel Pedastal
+	DisplayName: Squirrel Pedestal
 	Tooltip: ""
 }
 
 CoatOfArmsHolderEmpty: {
-	DisplayName: Squirrel Pedastal (Empty)
+	DisplayName: Squirrel Pedestal (Empty)
 	Tooltip: ""
 }

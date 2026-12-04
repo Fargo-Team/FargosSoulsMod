@@ -1,3 +1,6 @@
+using Fargowiltas;
+using Fargowiltas.Common.Systems;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -559,6 +562,11 @@ namespace FargowiltasSouls.Content.Items
                 allowed.Add(PrefixID.Armored); // reworked into DR
             if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
                 allowed.Add(PrefixID.Light);
+
+            if (ModContent.GetInstance<Fargowiltas.Common.Configs.FargoClientConfig>().AutoReforge)
+            {
+                allowed = [.. allowed, .. FargoUIManager.Get<AutoReforgeUI>().reservedPrefixs];
+            }
             return allowed;
         }
         public override bool AllowPrefix(Item item, int pre)

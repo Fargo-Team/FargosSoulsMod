@@ -32,6 +32,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 60 * 600;
             Projectile.hide = true;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
         }
         ref float hits => ref Projectile.ai[2];
         public override bool? CanDamage()
@@ -97,16 +99,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
-            {
-                Projectile.Kill();
-                return true;
-            }
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: Projectile.Center - new Vector2(TextureAssets.Projectile[Type].Value.Width / 2.9f, 0));
+            return false;
+        }
+
+        public override void PostDraw(Color lightColor)
+        {
             Player player = Main.player[Projectile.owner];
             if (!player.Alive())
             {
                 Projectile.Kill();
-                return true;
+                return;
             }
             Color darkColor = Color.DarkGoldenrod;
             Color mediumColor = Color.Goldenrod;
@@ -117,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                return false;
+                return;
             var maxOpacity = ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
             Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
@@ -142,11 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: Projectile.Center - new Vector2(TextureAssets.Projectile[Type].Value.Width / 2.9f, 0));
-            return false;
+            Main.spriteBatch.ResetToDefault();
         }
     }
 }

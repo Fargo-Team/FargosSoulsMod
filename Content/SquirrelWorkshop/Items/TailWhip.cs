@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class TailWhip : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.TailWhip.KEY;
         public override void SetDefaults()
         {

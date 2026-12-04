@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.ModCompatability
     [ExtendsFromMod(CrossMod.SpiritReforged.Name)]
     public class SquirrelWorkshopPin : PinItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.ModCompatability.SquirrelWorkshopPin.KEY;
         public override string MapTexture => FargoTexture.Content.SquirrelWorkshop.ModCompatability.SquirrelWorkshopPinMap.KEY;
     }
@@ -27,6 +28,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.ModCompatability
     [ExtendsFromMod(CrossMod.SpiritReforged.Name)]
     public class SquirrelWorkshopInterest : InterestDefinition
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override void SetStaticDefaults()
         {
             string key = LocalizationReferences.Mods.FargowiltasSouls.CrossMod.SpiritReforged.Cartographer.KEY + ".SquirrelWorkshop";

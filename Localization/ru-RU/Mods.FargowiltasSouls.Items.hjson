@@ -2746,6 +2746,7 @@ KamikazeSquirrelStaff: {
 	Tooltip:
 		'''
 		Призывает импровизирующую белку, сражающуюся за вас
+		Наносит быстрые удары, но получает 25% бонусного урона от меток
 		«Не оставляйте их без присмотра...»
 		'''
 }
@@ -4705,11 +4706,11 @@ WorkshopForge: {
 }
 
 CoatOfArmsHolder: {
-	// DisplayName: Squirrel Pedastal
+	DisplayName: Беличий пьедестал
 	// Tooltip: ""
 }
 
 CoatOfArmsHolderEmpty: {
-	// DisplayName: Squirrel Pedastal (Empty)
+	DisplayName: Беличий пьедестал (Пустой)
 	// Tooltip: ""
 }

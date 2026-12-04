@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 case 0:
                     if (player.statLifeMax2 < 400)
                     {
-                        int increase = Math.Min(40, 400 - player.statLifeMax2);
+                        int increase = Math.Min(60, 400 - player.statLifeMax2);
                         player.statLifeMax2 += increase;
                     }
                     break;
@@ -88,11 +88,21 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                     break;
                 case 2:
                     player.moveSpeed += 0.25f;
+                    if (player.velocity.Y == 0) //jump height reduction in 
+                    {
+                        player.runAcceleration *= 2f;
+                        player.runSlowdown *= 2f;
+                    }
+                    else
+                    {
+                        player.runAcceleration *= 1.3f;
+                        player.runSlowdown *= 1.3f;
+                    }
                     break;
             }
-            
         }
     }
+
     public class SquirrelCharmDrawAnimation : DrawAnimation
     {
         public override void Update()

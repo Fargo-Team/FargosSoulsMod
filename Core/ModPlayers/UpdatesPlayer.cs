@@ -1,9 +1,8 @@
-﻿using Fargowiltas;
-using Fargowiltas.Content.Items.Explosives;
-using Fargowiltas.Content.NPCs;
+﻿using System;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
@@ -15,7 +14,6 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
@@ -24,12 +22,8 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Drawing;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -244,33 +238,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                     BeetleHitCD = 0;
                 }
             }
-            else
-                BossAliveLastFrame = false;
+            else BossAliveLastFrame = false;
 
             if (Player.GetCooldown<SpectreEffect>() > 0)
                 SpectreEffect.GhostUpdate(Player);
 
-            if (!Player.HasEffect<FossilEffect>())
-            {
-                FossilQuickswap = false;
-            }
-            if (!Player.HasEffect<SpectreEffect>())
-            {
-                SpectreQuickswap = false;
-            }
-            if (!Player.HasEffect<GoldEffect>())
-            {
-                GoldQuickswap = false;
-            }
-            if (!Player.HasEffect<StardustEffect>())
-            {
-                StardustQuickswap = false;
-            }
-            if (!Player.HasEffect<GuttedHeartEffect>())
-            {
-                GuttedQuickswap = false;
-            }
-
+            if (!Player.HasEffect<FossilEffect>()) FossilQuickswap = false;
+            if (!Player.HasEffect<SpectreEffect>()) SpectreQuickswap = false;
+            if (!Player.HasEffect<StardustEffect>()) StardustQuickswap = false;
+            if (!Player.HasEffect<GuttedHeartEffect>()) GuttedQuickswap = false;
 
             if (DeerSinew)
             {
@@ -419,7 +395,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.dashType = 0;
                 Player.ConsumeAllExtraJumps();
-                JungleJumping = false;
                 DashCD = 2;
                 IsDashingTimer = 0;
                 FargoDash = DashManager.DashType.None;
@@ -476,8 +451,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.fullRotation = 0f;
                 DashSpinRotation = 0f;
             }
-            if (Player.FargoSouls().Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
+            if (Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();
+
+            if (WoodlandCharmMode == 2)
+                Player.jump = (int)Math.Round(Player.jump * 0.85f);
         }
         public override void UpdateLifeRegen()
         {

@@ -411,7 +411,7 @@ NinjaEnchant: {
 	Tooltip:
 		'''
 		Generate up to 3 shurikens over time, moving slowly increases generation speed
-		Attacking throws all shurikens
+		Attacking throws all shurikens at high speed
 		'Wait for when the moment is right'
 		'''
 	WizardEffect: Shuriken damage, velocity, and generation increased
@@ -793,9 +793,9 @@ WoodlandCharm: {
 		Grants an effect based off the current carving
 		<right> in inventory to cycle carving
 		'''
-	Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 40, but not to more than 400"
+	Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 60, but not to more than 400"
 	Owl: "[c/cdb997:Owl Carving:] Exposes nearby treasure and increases night vision"
-	Bunny: "[c/cdb997:Bunny Carving:] 25% increased movement speed"
+	Bunny: "[c/cdb997:Bunny Carving:] Increases run acceleration greatly, but reduces jump height"
 }
 
 BoxofGizmos: {
@@ -1599,7 +1599,7 @@ SlimyShield: {
 	Tooltip:
 		'''
 		Grants immunity to Slimed
-		Increases fall speed
+		Increases fall speed and fall resistance
 		Hold down to fall through platforms without stopping
 		Falling onto the ground causes heavy knockback and damage to nearby enemies, inflicting Slimed
 		Slimed increases fire debuff damage by 10 per second
@@ -4670,11 +4670,11 @@ WorkshopForge: {
 }
 
 CoatOfArmsHolder: {
-	DisplayName: Squirrel Pedastal
+	DisplayName: Squirrel Pedestal
 	Tooltip: ""
 }
 
 CoatOfArmsHolderEmpty: {
-	DisplayName: Squirrel Pedastal (Empty)
+	DisplayName: Squirrel Pedestal (Empty)
 	Tooltip: ""
 }

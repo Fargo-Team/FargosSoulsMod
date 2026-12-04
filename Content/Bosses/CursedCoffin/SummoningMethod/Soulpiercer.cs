@@ -1,12 +1,11 @@
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
+using FargowiltasSouls.Content.Items;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -166,7 +165,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                     ThrowState = 1;
                     Projectile.tileCollide = true;
                     Projectile.aiStyle = -1;
-                    player.heldProj = 0;
+                    player.heldProj = -1;
                     Projectile.ignoreWater = false;
                     Projectile.FargoSouls().DeletionImmuneRank = 0;
                     Projectile.hide = false;
@@ -193,21 +192,15 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                 }
                 else if (ThrowState == ExplosionDelay)
                 {
-                    int radius = 180;
                     Projectile.Opacity = 0;
-                    Projectile.Resize(160, 160);
+                    Projectile.Resize(200, 200);
                     Projectile.penetrate = -1;
-                    Projectile.Damage();
                     SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.4f }, Projectile.Center);
 
-                    for (int i = 0; i < 30; i++)
-                    {
-                        Vector2 pos = Projectile.Center;
-                        pos += Main.rand.NextVector2Circular(radius / 5, radius / 5);
-                        CoffinMetaballParticle.SpawnParticle(pos, (pos - Projectile.Center) * 0.18f, 0.3f);
-                    }
+                    if (Main.myPlayer == Projectile.owner) //visual only
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<NekhakhaExplosion>(),0, 0, Projectile.owner);
                 }
-                else if (ThrowState > ExplosionDelay + 2)
+                else if (ThrowState > ExplosionDelay + 8)
                 {
                     Projectile.Kill();
                     return false;

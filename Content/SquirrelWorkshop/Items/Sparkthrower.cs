@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class Sparkthrower : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.Sparkthrower.KEY;
         public override void SetDefaults()
         {
@@ -22,7 +23,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Item.rare = ItemRarityID.Blue;
             Item.damage = 12;
             Item.knockBack = 2;
-            Item.useTime = Item.useAnimation = 8;
+            Item.useTime = Item.useAnimation = 12;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
             Item.channel = true;
@@ -110,6 +111,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 if (Projectile.ai[1] == 35)
                 {
                     SoundEngine.PlaySound(SoundID.Tink, Projectile.Center);
+                    Projectile.localAI[2] = (Projectile.ai[2] + 1) % player.itemAnimationMax; //sync up fire rate to always start when this windup ends
                 }
                 if (++Projectile.frameCounter >= 3)
                 {
@@ -117,7 +119,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                     if (++Projectile.frame >= Main.projFrames[Type])
                         Projectile.frame = 1;
                 }
-                if (++Projectile.ai[2] % 8 == 2)
+                if (++Projectile.ai[2] % player.itemAnimationMax == Projectile.localAI[2])
                 {
                     //consume a gel every 6 embers fired because otherwise it would burn through gel reserves super quickly
                     if (++Projectile.ai[0] >= 6)
@@ -144,6 +146,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                             Projectile.damage, 
                             Projectile.knockBack, 
                             Main.myPlayer);
+
+                        //reset itemanimaitionmax to help account for dynamic changes in attack speed
+                        player.ApplyItemAnimation(player.HeldItem);
 
                         Projectile.netUpdate = true;
                     }
@@ -243,7 +248,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
         {
             for (int i = 0; i < (Projectile.wet ? 1 : 3); i++)
             {
-                Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1f * Projectile.scale);
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Torch, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(0, 2)), 0, Scale: 1.4f * Projectile.scale);
+                d.customData = 0; //torch dust tile collision
             }
         }
     }

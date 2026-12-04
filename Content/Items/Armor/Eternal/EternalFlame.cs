@@ -35,11 +35,13 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         {
             Player player = drawInfo.drawPlayer;
 
+            int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
+
             Texture2D texture = TextureAssets.Item[Type].Value;
 
             Vector2 Position = drawData.position
-                + new Vector2(-1 * player.direction, player.gravDir == 1 ? -6 : 17)
-                + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * player.gravDir;
+                + new Vector2(-1 * player.direction, flip == 1 ? -6 : 17)
+                + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * flip;
 
             Rectangle frame = Main.itemAnimations[Type].GetFrame(texture);
 

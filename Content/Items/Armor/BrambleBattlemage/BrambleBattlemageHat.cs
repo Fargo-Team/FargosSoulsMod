@@ -1,13 +1,16 @@
 ﻿
+using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -18,6 +21,17 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
     public class BrambleBattlemageHat : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Armor.BrambleBattlemage.BrambleBattlemageHat.KEY;
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Player player = drawInfo.drawPlayer;
+            Rectangle rect = new(0, player.headFrame.Y, 40, 60);
+
+            int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
+            float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * flip;
+            drawInfo.DrawDataCache.Add(drawData with { position = drawData.position + new Vector2(0, yOffset), sourceRect = rect, origin = rect.Size() / 2f });
+            return false;
+        }
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;

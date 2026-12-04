@@ -18,10 +18,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     public class NekomiHood : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.KEY;
-        public override void SetStaticDefaults()
-        {
-            ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
-        }
 
         public override void SetDefaults()
         {

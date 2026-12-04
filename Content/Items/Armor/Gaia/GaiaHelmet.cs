@@ -51,11 +51,12 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                 }
             }
 
+            int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
             Rectangle hatRect = new(50 * gp.GaiaFrameX, 36 * gp.GaiaFrameY, 50, 36);
             Vector2 origin = hatRect.Size() / 2f;
 
-            float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * player.gravDir;
-            Vector2 offset = new Vector2(1 * -player.direction, (player.gravDir == -1 ? 21.5f : -10.5f) + (int)yOffset);
+            float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * flip;
+            Vector2 offset = new Vector2(1 * -player.direction, (flip == -1 ? 21.5f : -10.5f) + (int)yOffset);
             drawInfo.DrawDataCache.Add(drawData with { position = drawData.position + offset, sourceRect = hatRect, origin = origin });
 
             Texture2D glow = FargoTexture.Content.Items.Armor.Gaia.GaiaHelmet_Head_Glow.Asset.Value;

@@ -89,9 +89,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool RustRifleReloading = false;
         public float RustRifleReloadZonePos;
         public float RustRifleTimer;
-
-        public int ArmorTailFrameCounter;
-        public int ArmorTailFrame;
         public bool BrambleArmor;
         public int BrambleCooldown;
 
@@ -1377,12 +1374,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
                 Player.headPosition += new Vector2(0, -2) * Player.gravDir;
-            }
-
-            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "VagrantCurse", EquipType.Legs) && !drawInfo.headOnlyRender)
-            {
-                drawInfo.bodyVect += new Vector2(0, 4) * Player.gravDir;
-                Player.headPosition += new Vector2(0, -4) * Player.gravDir;
             }
         }
 

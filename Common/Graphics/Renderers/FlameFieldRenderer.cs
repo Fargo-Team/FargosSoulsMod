@@ -31,6 +31,18 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             On_Main.DrawProjectiles += DrawProjectiles;
         }
 
+        public override void Unload()
+        {
+            if (!Main.dedServ)
+            {
+                Main.QueueMainThreadAction(() =>
+                {
+                    RenderTarget.Dispose();
+                    Main.OnPreDraw -= PrepareTarget;
+                });
+            }
+        }
+
         public override void OnWorldUnload() => LastAbomDirection = -1;
 
         public override void PostUpdateNPCs()

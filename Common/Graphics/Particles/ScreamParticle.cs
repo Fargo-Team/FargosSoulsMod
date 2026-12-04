@@ -62,6 +62,18 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             }
         }
 
+        public override void Unload()
+        {   
+            if (!Main.dedServ)
+            {
+                Main.QueueMainThreadAction(() =>
+                {
+                    RenderTarget.Dispose();
+                    Main.OnPreDraw -= PrepareRenderTarget;
+                });
+            }
+        }
+
         public override void RenderParticles()
         {
             var spriteBatch = Main.spriteBatch;

@@ -7,6 +7,7 @@ using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
+using static Terraria.GameContent.TextureAssets;
 
 namespace FargowiltasSouls.Common.Graphics.Renderers
 {
@@ -61,6 +62,18 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                 {
                     DarknessTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
                     Main.OnPreDraw += PrepareRenderTarget;
+                });
+            }
+        }
+
+        public override void Unload()
+        {   
+            if (!Main.dedServ)
+            {
+                Main.QueueMainThreadAction(() =>
+                {
+                    DarknessTarget.Dispose();
+                    Main.OnPreDraw -= PrepareRenderTarget;
                 });
             }
         }

@@ -30,7 +30,10 @@ public class MetaballSystem : ModSystem
     private void PrepareMetaballs(On_Main.orig_CheckMonoliths orig)
     {
         orig();
-
+        if (Main.gameMenu)
+        {
+            return;
+        }
         foreach (var metaball in metaballs)
             metaball.PreDrawCallContent();
     }

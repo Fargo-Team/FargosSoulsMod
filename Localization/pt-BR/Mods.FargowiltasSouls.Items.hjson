@@ -421,7 +421,7 @@ NinjaEnchant: {
 	/* Tooltip:
 		'''
 		Generate up to 3 shurikens over time, moving slowly increases generation speed
-		Attacking throws all shurikens
+		Attacking throws all shurikens at high speed
 		'Wait for when the moment is right'
 		''' */
 	// WizardEffect: Shuriken damage, velocity, and generation increased
@@ -803,9 +803,9 @@ WoodlandCharm: {
 		Grants an effect based off the current carving
 		<right> in inventory to cycle carving
 		''' */
-	// Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 40, but not to more than 400"
+	// Squirrel: "[c/cdb997:Squirrel Carving:] Increases max life by 60, but not to more than 400"
 	// Owl: "[c/cdb997:Owl Carving:] Exposes nearby treasure and increases night vision"
-	// Bunny: "[c/cdb997:Bunny Carving:] 25% increased movement speed"
+	// Bunny: "[c/cdb997:Bunny Carving:] Increases run acceleration greatly, but reduces jump height"
 }
 
 BoxofGizmos: {

@@ -45,6 +45,21 @@ namespace FargowiltasSouls.Content.Items
             }
             base.SetDefaults(item);
         }
+        public override void UpdateInventory(Item item, Player player)
+        {
+            if (item.type == ItemID.Cutlass)
+            {
+                if (!ModeHandler.EternityMode)
+                {
+                    item.shoot = 0;
+                }
+                else
+                {
+                    item.shoot = ModContent.ProjectileType<GhostCutlass>();
+                    item.shootSpeed = 10;
+                }
+            }
+        }
         public override void OnSpawn(Item item, IEntitySource source)
         {
             if (!ModeHandler.EternityMode)

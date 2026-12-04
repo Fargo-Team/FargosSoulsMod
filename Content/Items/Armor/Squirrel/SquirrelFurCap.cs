@@ -37,14 +37,5 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         {
             player.whipRangeMultiplier += 0.1f;
         }
-
-        public override void AddRecipes()
-        {
-            //TEMPORARY!!! remove when added to workshop
-            CreateRecipe()
-            .AddRecipeGroup("FargowiltasSouls:AnySquirrel", 5)
-            .AddTile(TileID.Loom)
-            .Register();
-        }
     }
 }

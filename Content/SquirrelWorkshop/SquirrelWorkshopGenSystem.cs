@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+﻿using FargowiltasSouls.Content.Items.Armor.Squirrel;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.SquirrelWorkshop.Items;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using Microsoft.CodeAnalysis;
@@ -322,6 +323,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         public static int[] SecondaryLoot =>
         [
             ModContent.ItemType<SquirrelPawcart>(),
+            ModContent.ItemType<SquirrelFurCap>(),
             ItemID.Aglet,
             ItemID.Radar,
         ];

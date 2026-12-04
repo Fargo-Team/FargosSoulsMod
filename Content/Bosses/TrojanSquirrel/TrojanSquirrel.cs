@@ -223,7 +223,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 PortraitPositionXOverride = 16 * 1.5f,
                 PortraitPositionYOverride = 16 * 3
             });
-
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -353,15 +352,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 if (Jumping) //landing effects
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
-                    for (int i = 0; i < 16; i++)
+                    if (Main.netMode != NetmodeID.Server)
                     {
-                        int side = i % 2 == 0 ? 1 : -1;
-                        float speed = Main.rand.NextFloat(4, 24);
-                        Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
-                        Vector2 pos = NPC.Bottom - Vector2.UnitY * 10;
-                        Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 90, 0.75f, 0.98f);
-                        p.Spawn();
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
+                        for (int i = 0; i < 16; i++)
+                        {
+                            int side = i % 2 == 0 ? 1 : -1;
+                            float speed = Main.rand.NextFloat(4, 24);
+                            Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
+                            Vector2 pos = NPC.Bottom - Vector2.UnitY * 10;
+                            Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 90, 0.75f, 0.98f);
+                            p.Spawn();
+                        }
                     }
                     Jumping = false;
                 }
@@ -472,14 +474,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 NPC.ai[3] = 1f;
 
                 LegFrameType = (int)LegAnimationType.Preparing;
-
-                for (int i = 0; i < 60; i++)
+                if (Main.netMode != NetmodeID.Server)
                 {
-                    Rectangle area = NPC.Hitbox;
-                    area.Inflate(30, 30);
-                    Vector2 pos = Main.rand.NextVector2FromRectangle(area);
-                    Particle p = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
-                    p.Spawn();
+                    for (int i = 0; i < 60; i++)
+                    {
+                        Rectangle area = NPC.Hitbox;
+                        area.Inflate(30, 30);
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(area);
+                        Particle p = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
+                        p.Spawn();
+                    }
                 }
             }
 
@@ -623,7 +627,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             });
                         }
                         
-                        if (NPC.localAI[0] % 2 == 0 && !stopTreading)
+                        if (NPC.localAI[0] % 2 == 0 && !stopTreading && Main.netMode != NetmodeID.Server)
                         {
                             Vector2 vel = (-NPC.velocity).RotatedByRandom(MathHelper.Pi / 11f);
                             vel /= 2;
@@ -807,27 +811,27 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             NPC.velocity = distance;
 
                             NPC.netUpdate = true;
+                            if (Main.netMode != NetmodeID.Server) {
+                                if (arms != null)
+                                {
+                                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
+                                }
+                                else
+                                {
+                                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJumpExplosive") with { Variants = [1, 2] }, NPC.Bottom);
+                                }
 
-                            if (arms != null)
-                            {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
+
+                                for (int i = 0; i < 12; i++)
+                                {
+                                    int side = i % 2 == 0 ? 1 : -1;
+                                    float speed = Main.rand.NextFloat(1, 2);
+                                    Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
+                                    Vector2 pos = NPC.Bottom - Vector2.UnitY * 10 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * NPC.width * 0.7f;
+                                    Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 160, 0.65f, 0.98f);
+                                    p.Spawn();
+                                }
                             }
-                            else
-                            {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJumpExplosive") with { Variants = [1, 2] }, NPC.Bottom);
-                            }
-
-
-                            for (int i = 0; i < 12; i++)
-                            {
-                                int side = i % 2 == 0 ? 1 : -1;
-                                float speed = Main.rand.NextFloat(1, 2);
-                                Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
-                                Vector2 pos = NPC.Bottom - Vector2.UnitY * 10 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * NPC.width * 0.7f;
-                                Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 160, 0.65f, 0.98f);
-                                p.Spawn();
-                            }
-
                             Jumping = true;
                         }
                         else
@@ -876,21 +880,23 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 pos.X -= width / 2f;
                 pos.Y -= height / 2f;
-
-                if (Main.rand.NextBool(2))
+                if (Main.netMode != NetmodeID.Server)
                 {
-                    int d = Dust.NewDust(pos, width, height, DustID.Torch, NPC.velocity.X * 0.9f, NPC.velocity.Y * 0.9f, 100, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= Main.rand.NextFloat(3f, 8f);
-                    Main.dust[d].velocity *= 1.5f;
-                }
+                    if (Main.rand.NextBool(2))
+                    {
+                        int d = Dust.NewDust(pos, width, height, DustID.Torch, NPC.velocity.X * 0.9f, NPC.velocity.Y * 0.9f, 100, default, 2f);
+                        Main.dust[d].noGravity = true;
+                        Main.dust[d].velocity.Y -= Main.rand.NextFloat(3f, 8f);
+                        Main.dust[d].velocity *= 1.5f;
+                    }
 
-                if (Main.rand.NextBool(6))
-                {
-                    Vector2 smokepos = Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height));
-                    Lighting l;
-                    Particle p = new SmokeCloudParticle(smokepos, NPC.velocity * 0.9f - Vector2.UnitY * 6, Lighting.GetColor(smokepos.ToTileCoordinates(), Color.Gray), 50, 0.3f, 1f);
-                    p.Spawn();
+                    if (Main.rand.NextBool(6))
+                    {
+                        Vector2 smokepos = Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height));
+                        Lighting l;
+                        Particle p = new SmokeCloudParticle(smokepos, NPC.velocity * 0.9f - Vector2.UnitY * 6, Lighting.GetColor(smokepos.ToTileCoordinates(), Color.Gray), 50, 0.3f, 1f);
+                        p.Spawn();
+                    }
                 }
             }
             else
@@ -922,7 +928,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 bool wasImmune = NPC.dontTakeDamage;
                 NPC.dontTakeDamage = NPC.life < NPC.lifeMax / 2 && (head != null || arms != null);
 
-                if (wasImmune != NPC.dontTakeDamage)
+                if (wasImmune != NPC.dontTakeDamage && Main.netMode != NetmodeID.Server)
                 {
                     for (int i = 0; i < 20; i++)
                     {
@@ -982,21 +988,23 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             {
                 smokeAmount = 1;
             }
-
-            if (Main.rand.NextBool(smokeAmount) && head == null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Gray), 50, 0.5f, 1f);
-                p.Spawn();
-                ParticleSpawnSettings s = new() { SpawnPosition = headsmokepos, Velocity = new(0, Main.rand.Next(-10, -5)), DrawColor = Color.Black, Lifetime = 50, Scale = new(1.6f) };
-                SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
-            }
+                if (Main.rand.NextBool(smokeAmount) && head == null)
+                {
+                    Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Gray), 50, 0.5f, 1f);
+                    p.Spawn();
+                    ParticleSpawnSettings s = new() { SpawnPosition = headsmokepos, Velocity = new(0, Main.rand.Next(-10, -5)), DrawColor = Color.Black, Lifetime = 50, Scale = new(1.6f) };
+                    SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
+                }
 
-            if (Main.rand.NextBool(3) && arms == null && head != null)
-            {
-                Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Gray * 3f), 50, 0.25f, 1f);
-                p.Spawn();
-                ParticleSpawnSettings s = new() { SpawnPosition = armsmokepos, Velocity = new(0, Main.rand.Next(-3, 0)), DrawColor = Color.Black, Lifetime = 25, Scale = new(1.6f) };
-                SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
+                if (Main.rand.NextBool(3) && arms == null && head != null)
+                {
+                    Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Gray * 3f), 50, 0.25f, 1f);
+                    p.Spawn();
+                    ParticleSpawnSettings s = new() { SpawnPosition = armsmokepos, Velocity = new(0, Main.rand.Next(-3, 0)), DrawColor = Color.Black, Lifetime = 25, Scale = new(1.6f) };
+                    SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
+                }
             }
         }
 

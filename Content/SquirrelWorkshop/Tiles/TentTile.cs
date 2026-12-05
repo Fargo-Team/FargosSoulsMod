@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 
             DustType = DustID.WoodFurniture;
             LocalizedText name = CreateMapEntryName();
-            AddMapEntry(Color.White, name);
+            AddMapEntry(new(248, 240, 184), name);
 
         }
         #region drawing

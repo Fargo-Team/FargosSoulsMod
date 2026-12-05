@@ -1,10 +1,13 @@
-﻿using FargowiltasSouls.Content.Items.Placables;
+﻿using Fargowiltas;
+using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
 using Terraria.Localization;
@@ -289,6 +292,53 @@ namespace FargowiltasSouls.Core.Systems
                     CoffinArena.Generate(PyramidLocation);
                 }
             }));
+
+            int potsIndex = tasks.FindIndex(x => x.Name == "Pots");
+            tasks.Insert(potsIndex + 1, new PassLegacy("CursedCoffinArenaCleanup", (progress, config) =>
+            {
+                if (WorldSavingSystem.CoffinArenaCenter != Point.Zero)
+                {
+                    int[] allowedTiles = [TileID.SandStoneSlab, TileID.SmoothSandstone, TileID.SandstoneBrick, TileID.GoldBrick, TileID.SandstoneColumn, TileID.Banners, ModContent.TileType<CoffinPaintingTile>(), TileID.LargePiles, TileID.LargePiles2, TileID.SmallPiles, TileID.Pots];
+
+                    // doesnt quite include where the intended platforms of the structure are
+                    //because desert houses use the same platforms would be annoying to determine which should stay and which should clear
+                    Point topLeft = WorldSavingSystem.CoffinArenaCenter - new Point(29, 7);
+                    Point bottomRight = WorldSavingSystem.CoffinArenaCenter + new Point(30, 17);
+                    for (int i = topLeft.X; i <= bottomRight.X; i++)
+                    {
+                        for (int j = topLeft.Y; j <= bottomRight.Y; j++)
+                        {
+                            Tile tile = Main.tile[i, j];
+                            if (!allowedTiles.Contains(tile.type))//clear any bullshit in the way
+                            {
+                                WorldGen.KillTile(i, j, noItem: true);
+                            }
+                            
+                            if (j == bottomRight.Y)//ensure no holes in floor
+                            {
+                                WorldGen.PlaceTile(i, j, TileID.SandStoneSlab);
+                            }
+                        }
+                    }
+                    //bigger search area for pot conversion because they can spawn in the hallway leading up and on platforms in the ceiling
+                    for (int i = topLeft.X - 14; i <= bottomRight.X+14; i++)
+                    {
+                        for (int j = topLeft.Y-10; j <= bottomRight.Y-1; j++)
+                        {
+                            Tile tile = Main.tile[i, j];
+                            if (tile.type == TileID.Pots && tile.TileFrameY < 898)//start of desert pots
+                            {
+                                // convert to desert pot
+                                Point16 t = FargoUtils.GetTopLeftTileInMultitile(i, j) + new Point16(0,1);
+                                WorldGen.KillTile(t.X, t.Y, noItem:true); WorldGen.KillTile(t.X+1, t.Y, noItem: true); WorldGen.KillTile(t.X, t.Y-1, noItem: true); WorldGen.KillTile(t.X+1, t.Y-1, noItem: true);
+                                WorldGen.PlacePot(t.X, t.Y, 28, Main.rand.Next(25, 28));
+                            }
+                        }
+                    }
+
+                }
+            }));
+
         }
     }
 }

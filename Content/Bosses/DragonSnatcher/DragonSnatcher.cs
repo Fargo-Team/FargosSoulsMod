@@ -3,6 +3,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Common.Easings;
 using Microsoft.Xna.Framework;

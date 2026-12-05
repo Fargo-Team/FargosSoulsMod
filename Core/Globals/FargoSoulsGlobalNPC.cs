@@ -1038,9 +1038,8 @@ namespace FargowiltasSouls.Core.Globals
 
             if (FargowiltasSouls.LoadWIP)
             {
-                var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
                 Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
-                if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
+                if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
                     pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
             }
 

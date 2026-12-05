@@ -49,6 +49,8 @@ public class SquirrelWorkshopBiome : ModBiome
         return false;
     }
 
+    public static bool InBiome(Player player) => player.InModBiome<SquirrelWorkshopBiome>();
+
     public static bool NPCInBiome(Vector2 spawnPosition)
     {
         var walls = SquirrelWorkshopUnsafeWalls.Types;

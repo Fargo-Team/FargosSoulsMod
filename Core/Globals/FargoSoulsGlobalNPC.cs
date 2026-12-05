@@ -982,6 +982,12 @@ namespace FargowiltasSouls.Core.Globals
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
+            if (SquirrelWorkshopBiome.InBiome(player))
+            {
+                spawnRate = (int)(spawnRate * 1.6f);
+                maxSpawns *= (int)(maxSpawns * 0.4f);
+            }
+
             if (modPlayer.Bloodthirsty)
             {
                 //3x spawn rate

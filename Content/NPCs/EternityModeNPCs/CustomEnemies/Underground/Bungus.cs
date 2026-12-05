@@ -1,6 +1,7 @@
 ﻿ 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using Luminance.Core.Graphics;
@@ -59,7 +60,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
         }
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (spawnInfo.PlayerInTown)
+            int[] acceptableTiles = [TileID.MushroomGrass, TileID.MushroomBlock, ModContent.TileType<BounshroomTile>()];
+            if (spawnInfo.PlayerInTown || !acceptableTiles.Contains(spawnInfo.SpawnTileType))
                 return 0;
             float rate = 0;
             if ((spawnInfo.Player.ZoneDirtLayerHeight || spawnInfo.Player.ZoneRockLayerHeight) && spawnInfo.Player.ZoneGlowshroom)

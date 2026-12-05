@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas.Content.UI;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -175,7 +177,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
             int activeSkills = ActiveSkillTooltips.Count;
-
+            
             if (activeSkills > 0 && IsNotRuminating(Item))
             {
                 int firstTooltip = tooltips.FindIndex(line => line.Name == "Tooltip0");
@@ -199,6 +201,7 @@ namespace FargowiltasSouls.Content.Items
                     string nameText = Language.GetTextValue($"Mods.FargowiltasSouls.ActiveSkills.{nameLoc}");
                     string key = $"[{Language.GetTextValue("Mods.FargowiltasSouls.ActiveSkills.Unbound")}]";
                     var keys = FargowiltasSouls.ActiveSkillMenuKey.GetAssignedKeys();
+                    
                     if (keys.Count > 0)
                         key = keys[0];
                     string keybindMenuText = Language.GetTextValue("Mods.FargowiltasSouls.ActiveSkills.KeybindMenu", key);
@@ -209,8 +212,10 @@ namespace FargowiltasSouls.Content.Items
                         var boundSkills = Main.LocalPlayer.FargoSouls().ActiveSkills;
                         for (int i = 0; i < boundSkills.Length; i++)
                         {
-                            if (boundSkills[i] == ActiveSkillTooltips[0])
+
+                            if (boundSkills[i] == ActiveSkillTooltips[0] || (boundSkills[i] is ParryEffect && (ActiveSkillTooltips[0] is DreadShellEffect || ActiveSkillTooltips[0] is PumpkingsCapeEffect)))
                             {
+                                
                                 var skillKeys = FargowiltasSouls.ActiveSkillKeys[i].GetAssignedKeys();
                                 if (skillKeys.Count > 0)
                                     boundText = Language.GetTextValue("Mods.FargowiltasSouls.ActiveSkills.BoundTo", skillKeys[0]) + " ";

@@ -179,7 +179,11 @@ namespace FargowiltasSouls.Core.Reworks
             if (projectileType != -1)
             {
                 if (projectile.type != ProjectileID.MushroomSpear)
+                {
+                    if (!Collision.CanHitLine(pos, 1, 1, player.Center, 1, 1) && ContentSamples.ProjectilesByType[projectileType].tileCollide)
+                        pos = player.Center;
                     Projectile.NewProjectile(new EntitySource_ItemUse(player, player.HeldItem), pos, rotVel, projectileType, projectile.damage, projectile.knockBack, projectile.owner);
+                }
                 else
                 {
                     for (int i = 0; i < 360; i += 45)
@@ -313,7 +317,7 @@ namespace FargowiltasSouls.Core.Reworks
             if (StabGlow)
                 cen += new Vector2(50, 0).RotatedBy(projectile.velocity.ToRotation());
 
-            return Collision.CheckAABBvLineCollision(targetHitbox.Location.ToVector2(), targetHitbox.Size(), Player.Center, cen, 15, ref bleh) && Collision.CanHitLine(cen, 1, 1, Player.Center, 1, 1);
+            return Collision.CheckAABBvLineCollision(targetHitbox.Location.ToVector2(), targetHitbox.Size(), Player.Center, cen, 15, ref bleh);
         }
         float GlowIntensity = 0f;
 

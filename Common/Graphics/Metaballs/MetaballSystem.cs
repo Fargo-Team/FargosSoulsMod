@@ -30,6 +30,7 @@ public class MetaballSystem : ModSystem
     private void PrepareMetaballs(On_Main.orig_CheckMonoliths orig)
     {
         orig();
+       
         if (Main.gameMenu)
         {
             return;
@@ -119,17 +120,17 @@ public class MetaballSystem : ModSystem
             return;
 
         Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, Main.Rasterizer, null, Main.Transform);
-
+        
         foreach (var metaball in metaballs)
         {
             if (!metaball.ShouldRender)
                 continue;
-
+           
             for (int i = 0; i < metaball.DrawLayers.Length; i++)
             {
                 if (metaball.DrawLayers[i] != targetLayer) 
                     continue;
-
+                
                 //Construct Mask
                 using (metaball.metaballDrawLayerLeases[i].Scope(clearColor: Color.Black))
                 {
@@ -147,8 +148,10 @@ public class MetaballSystem : ModSystem
 
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.Default, Main.Rasterizer, maskingShader.Shader, Main.Transform);
-
+                
                 Main.instance.GraphicsDevice.Textures[1] = metaball.metaballDrawLayerLeases[i].Target;
+
+                SamplerState oldSamplerState = Main.instance.GraphicsDevice.SamplerStates[1];
                 Main.instance.GraphicsDevice.SamplerStates[1] = SamplerState.PointClamp;
 
                 //draw texture layers
@@ -184,6 +187,8 @@ public class MetaballSystem : ModSystem
                 metaball.FillDrawCalls[i].Clear();
                 metaball.EdgeDrawCalls[i].Clear();
                 metaball.PostDrawCallContent(Main.spriteBatch, i);
+
+                Main.instance.GraphicsDevice.SamplerStates[1] = oldSamplerState;
             }
         }
 

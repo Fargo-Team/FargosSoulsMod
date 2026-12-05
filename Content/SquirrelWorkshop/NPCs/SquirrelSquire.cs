@@ -295,9 +295,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             NPC.velocity.X *= 0.9f;
                             if (Timer % 4 == 0 && NPC.velocity.Y == 0)
                             {
-                                SoundEngine.PlaySound(SoundID.Item55, NPC.Center);
+                                SoundEngine.PlaySound(SoundID.Item55 with { Volume = 0.75f, Pitch = 0.2f }, NPC.Center);
                                 new CloudParticle(NPC.Bottom - Vector2.UnitX * NPC.direction * 10, -Vector2.UnitY * Main.rand.NextFloat(0.6f, 1f) - Vector2.UnitX * NPC.direction * Main.rand.NextFloat(0.6f, 1f), Color.WhiteSmoke * 1f, 30, Vector2.One * 0.25f, 0.25f).Spawn();
-
                             }
                             if (Timer > telegraphTime + chargeTime + breakTime)
                             {

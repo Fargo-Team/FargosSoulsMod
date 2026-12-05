@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
             Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
             if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
-                rate = 0.07f;
+                rate = 0.04f;
 
             return rate;
         }
@@ -244,7 +244,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                     return false;
                 case 2:// burrow reposition
                     {
-                        
                         NPC.dontTakeDamage = true;
                         float burrowTime = 60;
                         float unburrowTime = 90;

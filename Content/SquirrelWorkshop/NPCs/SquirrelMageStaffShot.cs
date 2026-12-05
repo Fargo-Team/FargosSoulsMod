@@ -53,13 +53,24 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
         public int timer;
         public override void AI()
         {
-            Lighting.AddLight(Projectile.Center, TorchType);
+            if (!Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+                Lighting.AddLight(Projectile.Center, TorchType);
 
             for (int i = 0; i < 3; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustType, Projectile.velocity.X, Projectile.velocity.Y);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity = Projectile.velocity / 3;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustType, Projectile.velocity.X, Projectile.velocity.Y);
+                d.noGravity = true;
+                d.velocity = Projectile.velocity / 3;
+                d.noLightEmittence = true;
+
+                if (d.type == DustID.GemAmber) // narcissist dipshit who thinks he doesnt have to abide by noLightEmittence fuc kyou
+                {
+                    d.type = DustID.GemAmethyst;
+                    int desiredVanillaDustTexture = DustID.AmberBolt;
+                    int frameX = desiredVanillaDustTexture * 10 % 1000;
+                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                    d.frame = new Rectangle(frameX, frameY, 8, 8);
+                }
             }
 
             Projectile.rotation += Projectile.localAI[0] * MathF.Tau / 70f;
@@ -92,9 +103,19 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
 
             for (int i = 0; i < 60; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustType);
-                Main.dust[d].velocity = (Main.dust[d].position - Projectile.Center) / 16;
-                Main.dust[d].noGravity = true;
+                Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustType);
+                d.velocity = (d.position - Projectile.Center) / 16;
+                d.noGravity = true;
+                d.noLightEmittence = true;
+
+                if (d.type == DustID.GemAmber) // narcissist dipshit who thinks he doesnt have to abide by noLightEmittence fuc kyou
+                {
+                    d.type = DustID.GemAmethyst;
+                    int desiredVanillaDustTexture = DustID.GemAmber;
+                    int frameX = desiredVanillaDustTexture * 10 % 1000;
+                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+                    d.frame = new Rectangle(frameX, frameY, 8, 8);
+                }
             }
 
         }

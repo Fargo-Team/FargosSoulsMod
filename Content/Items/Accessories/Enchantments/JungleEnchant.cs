@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool force = player.ForceEffect<JungleDashEffect>();
-            float dashSpeed = 9f;
+            float dashSpeed;
             if (!modPlayer.ChlorophyteEnchantActive)
                 dashSpeed = force ? 15f : 9f;
             else dashSpeed = force ? 20f : 12f;
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.JungleSpore, Alpha: 100, Scale: 1.5f);
                     d.noLight = true;
                     d.noGravity = true;
-                    d.velocity -= player.velocity ;
+                    d.velocity -= player.velocity;
                 }
             }
 

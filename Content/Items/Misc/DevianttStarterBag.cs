@@ -1,7 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.Items.Tiles;
- 
-using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
@@ -65,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             player.QuickSpawnItem(null, ItemID.BugNet);
             player.QuickSpawnItem(null, ItemID.Squirrel);
 
-            if (Main.zenithWorld || Main.remixWorld)
+            if (Main.remixWorld)
             {
                 player.QuickSpawnItem(null, ItemID.ObsidianSkinPotion, 5);
             }

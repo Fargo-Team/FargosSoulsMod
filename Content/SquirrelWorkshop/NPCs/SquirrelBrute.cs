@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
             
-            NPC.npcSlots = 3f;
+            NPC.npcSlots = 5f;
             NPC.hide = true;
 
             Banner = Type;
@@ -226,7 +226,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 NPC.velocity.X = NPC.direction * 10;
 
                                 if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + Vector2.UnitX * NPC.direction * NPC.width * 0.7f, Vector2.UnitX * NPC.direction * 16, ModContent.ProjectileType<SquirrelBruteShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1, Main.myPlayer, ai2: NPC.whoAmI);
+                                    Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + Vector2.UnitX * NPC.direction * NPC.width * 0.7f, Vector2.UnitX * NPC.direction * 13, ModContent.ProjectileType<SquirrelBruteShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1, Main.myPlayer, ai2: NPC.whoAmI);
                             }
                             NPC.velocity.X *= 0.9f;
                             Timer--;
@@ -462,7 +462,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                 for (int i = 1; i < 4; i++)
                 {
                     int type = ModContent.Find<ModGore>(Mod.Name, "SquirrelBruteGore" + i).Type;
-                    Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, NPC.velocity, type, NPC.scale);
+                    Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity, type, NPC.scale);
                 }
             }
         }

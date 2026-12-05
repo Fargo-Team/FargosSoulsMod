@@ -52,6 +52,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
+            player.FargoSouls().WoodlandCharmEquipped = true;
             switch (player.FargoSouls().WoodlandCharmMode)
             {
                 case 0:

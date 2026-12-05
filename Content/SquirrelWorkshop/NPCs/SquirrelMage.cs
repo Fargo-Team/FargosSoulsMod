@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                 case 0: // stay still and shoot mage blast
                     {
                         NPC.knockBackResist = 0.2f;
-                        int startTime = 40;
+                        int startTime = 90;
                         int teleTime = 90;
                         int endTime = 90;
                         if (Timer == startTime)

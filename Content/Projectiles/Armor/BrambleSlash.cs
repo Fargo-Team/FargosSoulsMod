@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
                 l.velocity += Projectile.velocity * 0.5f;
             }
         }
+        public override bool? CanCutTiles() => Projectile.damage == 0 ? false : null;
         public override bool PreDraw(ref Color lightColor)
         {
             FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, lightColor, additiveTrail: true, alsoAdditiveMainSprite: false);

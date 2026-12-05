@@ -3287,7 +3287,7 @@ HiveStaff: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.Sentry}
-		Summons a hanging hive to swarm your enemies
+		Summons a hanging hive that swarms your enemies when attacked
 		'If ya can't beat 'em, bee 'em!'
 		'''
 }

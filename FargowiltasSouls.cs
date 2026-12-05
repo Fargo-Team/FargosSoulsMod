@@ -846,17 +846,17 @@ namespace FargowiltasSouls
                                 }
 
                                 if (diff == 0)
-                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.None);
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.None, true, player.Center);
 
                                 if (diff != 0)
                                 {
                                     //WorldSavingSystem.SpawnedDevi = true;
-                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity);
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity, true, player.Center);
                                 }
                                 if (diff == 2)
                                 {
                                     //WorldSavingSystem.SpawnedDevi = true;
-                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist);
+                                    ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist, true, player.Center);
                                 }
 
                                 NetMessage.SendData(MessageID.WorldData); //sync world

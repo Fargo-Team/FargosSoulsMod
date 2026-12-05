@@ -984,8 +984,8 @@ namespace FargowiltasSouls.Core.Globals
 
             if (SquirrelWorkshopBiome.InBiome(player))
             {
-                spawnRate = (int)(spawnRate * 1.6f);
-                maxSpawns *= (int)(maxSpawns * 0.4f);
+                spawnRate = (int)(spawnRate * 2f);
+                maxSpawns *= (int)(maxSpawns * 0.3f);
             }
 
             if (modPlayer.Bloodthirsty)

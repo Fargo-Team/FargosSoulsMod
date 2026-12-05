@@ -136,7 +136,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 npc.netUpdate = true;
                 return false;
             }
-
+            if (State == 0)
+            {
+                npc.dontTakeDamage = false;
+                npc.rotation = 0;
+            }
             return base.SafePreAI(npc);
         }
 

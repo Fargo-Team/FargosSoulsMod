@@ -19,12 +19,16 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 using static Terraria.GameContent.UI.States.UIWorldCreation;
-using Terraria.Chat;
 
 namespace FargowiltasSouls.Core
 {
     public class ModeHandler : ModSystem
     {
+        public static readonly SoundStyle DifficultyDeactivation = AssetReferences.Assets.Sounds.DifficultyDeactivate.Asset;
+        public static readonly SoundStyle EternityActivation = AssetReferences.Assets.Sounds.DifficultyEmode.Asset;
+
+        public static readonly SoundStyle MasochistActivation = AssetReferences.Assets.Sounds.DifficultyMaso.Asset;
+
         public static readonly Color EternityColor = new(0, 255, 255);
 
         public static readonly Color MasochistColor = new(51, 255, 190);
@@ -460,7 +464,7 @@ namespace FargowiltasSouls.Core
         }
         
         public static void HandleModeUpdates()
-        {
+        {   
             // Pause mode updates while a boss is alive.
             if (FargoUtils.AnyBossAlive())
                 return;
@@ -468,7 +472,7 @@ namespace FargowiltasSouls.Core
             // Disable all modes if world is not Expert or higher.
             if (!FargoSoulsUtil.WorldIsExpertOrHarder() && (EternityMode || MasochistMode))
             {
-                HandleModeToggling(ModeType.None);
+                HandleModeToggling(ModeType.None, true);
                 FargoSoulsUtil.PrintLocalization($"Mods.{FargowiltasSouls.Instance.Name}.Message.WorldUpdatingSystem.EternityWrongDifficulty", new Color(175, 75, 255));
                 return;
             }
@@ -476,7 +480,7 @@ namespace FargowiltasSouls.Core
             // Downgrade to Eternity if the world is Expert or lower and Masochist was enabled prior.
             if (!FargoSoulsUtil.WorldIsMaster() && MasochistMode)
             {
-                HandleModeToggling(ModeType.Eternity);
+                HandleModeToggling(ModeType.Eternity, true);
                 return;
             }
 
@@ -512,7 +516,7 @@ namespace FargowiltasSouls.Core
                 NetMessage.SendData(MessageID.WorldData);
         }
 
-        public static void HandleModeToggling(ModeType type)
+        public static void HandleModeToggling(ModeType type, bool playSound = false, Vector2? soundPosition = null)
         {   
             switch (type)
             {
@@ -523,6 +527,9 @@ namespace FargowiltasSouls.Core
 
                         if (MasochistMode)
                             MasochistMode = false;
+
+                        if (!Main.dedServ && playSound)
+                            SoundEngine.PlaySound(DifficultyDeactivation with { Volume = 0.5f }, soundPosition);
                     } 
                     break;
 
@@ -539,6 +546,9 @@ namespace FargowiltasSouls.Core
                             HandleEternityIntro();
 
                         FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.EternityOn", new Color(175, 75, 255));
+
+                        if (!Main.dedServ && playSound)
+                            SoundEngine.PlaySound(EternityActivation with { Volume = 0.25f }, soundPosition);
                     }
                     break;
 
@@ -557,6 +567,9 @@ namespace FargowiltasSouls.Core
 
                         if (Main.getGoodWorld)
                             FargoSoulsUtil.PrintLocalization($"Mods.FargowiltasSouls.Message.WorldUpdatingSystem.MasochistFTWWarning", new Color(51, 255, 191, 0));
+
+                        if (!Main.dedServ && playSound)
+                            SoundEngine.PlaySound(MasochistActivation with { Volume = 0.25f }, soundPosition);
                     }
                     break;
             }

@@ -813,7 +813,7 @@ namespace FargowiltasSouls.Content.Items
             }
             if (item.prefix is PrefixID.Hard or PrefixID.Armored)
             {
-                ItemBalance(tooltips, EModeChange.Nerf, "ArmoredPrefix");
+                ItemBalance(tooltips, EModeChange.Neutral, "ArmoredPrefix");
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {

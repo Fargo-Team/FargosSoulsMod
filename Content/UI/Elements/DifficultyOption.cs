@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 return;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                ModeHandler.HandleModeToggling(ModeHandler.ModeType.None);
+                ModeHandler.HandleModeToggling(ModeHandler.ModeType.None, true);
             }
             else
             {
@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 if (changed)
                     FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Expert", new Color(175, 75, 255));
 
-                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity);
+                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity, true);
             }
             else
             {
@@ -189,7 +189,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 if (changed)
                     FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Master", new Color(175, 75, 255));
 
-                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist);
+                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist, true);
             }
             else
             {

@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Armor.Squirrel;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.SquirrelWorkshop.Items;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
@@ -325,7 +326,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             ModContent.ItemType<SquirrelPawcart>(),
             ModContent.ItemType<SquirrelFurCap>(),
             ItemID.Aglet,
-            ItemID.Radar,
+            //ItemID.Radar,
         ];
         public static List<(int, int)> GetChestLoot(int primaryItemIndex, int secondaryItemIndex, bool worldGen = true)
         {
@@ -347,40 +348,45 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             
             int pulls = 3;
             var indices = worldGen ? 
-                Enumerable.Range(0, 7).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList() :
-                Enumerable.Range(0, 7).OrderBy(_ => Main.rand.Next()).Take(pulls).ToList();
+                Enumerable.Range(0, 6).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList() :
+                Enumerable.Range(0, 6).OrderBy(_ => Main.rand.Next()).Take(pulls).ToList();
             
             for (int j = 0; j < indices.Count; j++)
             {
                 switch (indices[j])
                 {
-                    case 0: // random herb
-                        int herb = Main.rand.NextFromCollection([ItemID.HerbBag, ItemID.CanOfWorms]);
-                        itemsToAdd.Add((herb, Main.rand.Next(1, 4)));
+                    case 0: // random fruit
+                        int fruit = Main.rand.NextFromCollection([ItemID.Apple, ItemID.Apricot, ItemID.Grapefruit, ItemID.Lemon, ItemID.Peach]);
+                        itemsToAdd.Add((fruit, Main.rand.Next(1, 3)));
                         break;
                     case 1: // random potion
                         int pot = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.ShinePotion, ItemID.NightOwlPotion, ItemID.MiningPotion, ItemID.BuilderPotion]);
                         itemsToAdd.Add((pot, Main.rand.Next(1, 3)));
                         break;
-                    case 2: // consumables
-                        int con1 = Main.rand.NextFromCollection([ItemID.Glowstick, ItemID.ThrowingKnife, ItemID.Shuriken, ItemID.WoodenArrow]);
-                        int con2 = Main.rand.NextFromCollection([ItemID.Bomb, ItemID.Grenade, ItemID.RecallPotion]);
-                        itemsToAdd.Add((con1, Main.rand.Next(20, 61)));
-                        itemsToAdd.Add((con2, Main.rand.Next(3, 6)));
+                    case 2: // random material. 50/50 planks or acorn
+                        int planks = ModContent.ItemType<Planks>();
+                        int acorns = Main.rand.NextFromCollection(
+                        [
+                        ItemID.Acorn,
+                        ItemID.GemTreeAmberSeed,
+                        ItemID.GemTreeAmethystSeed,
+                        ItemID.GemTreeDiamondSeed,
+                        ItemID.GemTreeEmeraldSeed,
+                        ItemID.GemTreeRubySeed,
+                        ItemID.GemTreeSapphireSeed,
+                        ItemID.GemTreeTopazSeed
+                        ]);
+                        itemsToAdd.Add(Main.rand.NextBool() ? (planks, Main.rand.Next(8, 12)) : (acorns, Main.rand.Next(3, 6)));
                         break;
                     case 3: // healing pot
                         itemsToAdd.Add((ItemID.LesserHealingPotion, Main.rand.Next(3, 6)));
                         break;
                     case 4: // misc
-                        int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle, ItemID.Acorn]);
+                        int misc1 = Main.rand.NextFromCollection([ItemID.Rope, ItemID.Torch, ItemID.Bottle]);
                         itemsToAdd.Add((misc1, Main.rand.Next(10, 31)));
                         break;
                     case 5: // money
                         itemsToAdd.Add((ItemID.SilverCoin, Main.rand.Next(5, 21)));
-                        break;
-                    case 6: // bars
-                        int bar = Main.rand.NextFromCollection([ItemID.CopperBar, ItemID.TinBar]);
-                        itemsToAdd.Add((bar, Main.rand.Next(3, 11)));
                         break;
                 }
             }

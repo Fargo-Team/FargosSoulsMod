@@ -13,6 +13,7 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.GameContent.ItemDropRules;
 using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Items.Materials;
 
 namespace FargowiltasSouls.Content.SquirrelWorkshop.Items;
 
@@ -39,7 +40,37 @@ public class CardboardCrate : SoulsItem
         int[] primaryLoot = [..SquirrelWorkshopGenSystem.PrimaryLoot, ..SquirrelWorkshopGenSystem.SecondaryLoot];
         itemLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, primaryLoot));
 
+        int fruitDropRate = 5;
+        IItemDropRule[] fruits =
+        [
+            ItemDropRule.Common(ItemID.Apple, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Apricot, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Grapefruit, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Lemon, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Peach, 5, 1, 2)
+        ];
+        itemLoot.Add(new OneFromRulesRule(fruitDropRate, fruits));
+
+        IItemDropRule planks = ItemDropRule.Common(ModContent.ItemType<Planks>(), 5, 8, 11);
+
+        IItemDropRule[] acorns =
+        [
+            ItemDropRule.Common(ItemID.Acorn, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeAmberSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeAmethystSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeDiamondSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeEmeraldSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeRubySeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeSapphireSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeTopazSeed, 5, 3, 5)
+        ];
+        OneFromRulesRule acornRule = new(5, acorns);
+
+        itemLoot.Add(ItemDropRule.SequentialRulesNotScalingWithLuck(1, planks, acornRule));
+
         itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 4, 5, 13));
+
+        CrateHelper.AddDefaultCrateLoot(itemLoot);
     }
 }
 
@@ -85,10 +116,41 @@ public class HeavyDutyCardboardCrate : SoulsItem
 
     public override void ModifyItemLoot(ItemLoot itemLoot)
     {
-        int[] primaryLoot = [..SquirrelWorkshopGenSystem.PrimaryLoot, ..SquirrelWorkshopGenSystem.SecondaryLoot];
+        int[] primaryLoot = [.. SquirrelWorkshopGenSystem.PrimaryLoot, .. SquirrelWorkshopGenSystem.SecondaryLoot];
         itemLoot.Add(ItemDropRule.OneFromOptionsNotScalingWithLuck(1, primaryLoot));
 
+        int fruitDropRate = 5;
+        IItemDropRule[] fruits =
+        [
+            ItemDropRule.Common(ItemID.Apple, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Apricot, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Grapefruit, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Lemon, 5, 1, 2),
+            ItemDropRule.Common(ItemID.Peach, 5, 1, 2)
+        ];
+        itemLoot.Add(new OneFromRulesRule(fruitDropRate, fruits));
+
+        IItemDropRule planks = ItemDropRule.Common(ModContent.ItemType<Planks>(), 5, 8, 11);
+
+        IItemDropRule[] acorns =
+        [
+            ItemDropRule.Common(ItemID.Acorn, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeAmberSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeAmethystSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeDiamondSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeEmeraldSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeRubySeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeSapphireSeed, 5, 3, 5),
+            ItemDropRule.Common(ItemID.GemTreeTopazSeed, 5, 3, 5)
+        ];
+        OneFromRulesRule acornRule = new(5, acorns);
+
+        itemLoot.Add(ItemDropRule.SequentialRulesNotScalingWithLuck(1, planks, acornRule));
+
         itemLoot.Add(ItemDropRule.Common(ItemID.GoldCoin, 4, 5, 13));
+
+        CrateHelper.AddDefaultCrateLoot(itemLoot, true);
+        CrateHelper.AddHardmodeCrateLoot(itemLoot);
     }
 }
 

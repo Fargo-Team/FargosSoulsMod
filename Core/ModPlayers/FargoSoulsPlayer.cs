@@ -483,6 +483,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             GelicWingsItem = null;
 
             //other
+            WoodlandCharmEquipped = false;
             LivingWoodLure = false;
             LivingWoodBobber = false;
 

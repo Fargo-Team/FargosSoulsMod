@@ -454,7 +454,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();
 
-            if (WoodlandCharmMode == 2)
+            if (WoodlandCharmEquipped && WoodlandCharmMode == 2)
                 Player.jump = (int)Math.Round(Player.jump * 0.85f);
         }
         public override void UpdateLifeRegen()

@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
             Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
             if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
-                rate = 0.04f;
+                rate = 0.03f;
 
             return rate;
         }

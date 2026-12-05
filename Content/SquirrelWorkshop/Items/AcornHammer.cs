@@ -152,6 +152,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 
             if (thrown)
             {
+                if (Projectile.timeLeft < 118)
+                    Projectile.tileCollide = true;
+
                 if (Projectile.timeLeft < 115)
                 {
                     if (Projectile.velocity.Y < 30)
@@ -244,7 +247,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                     Projectile.velocity = Projectile.Center.DirectionTo(Main.MouseWorld) * player.HeldItem.shootSpeed;
                 thrown = true;
                 Projectile.timeLeft = 120;
-                Projectile.tileCollide = true;
                 Projectile.ownerHitCheck = false;
                 Projectile.netUpdate = true;
 

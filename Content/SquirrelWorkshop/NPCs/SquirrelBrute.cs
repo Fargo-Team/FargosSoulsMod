@@ -302,7 +302,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             NPC.noTileCollide = false;
                             if (NPC.HasPlayerTarget)
                             {
-                                NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(100, 350) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
+                                NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(50, 100) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime)

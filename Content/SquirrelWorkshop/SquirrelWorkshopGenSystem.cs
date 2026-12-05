@@ -40,7 +40,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         public static List<Rectangle> SquirrelWorkshopRooms = [];
 
         public static Rectangle FinalRoomRectangle;
-
+        public override void ClearWorld()
+        {
+            SquirrelWorkshopRooms = [];
+            FinalRoomRectangle = Rectangle.Empty;
+        }
         public override void SaveWorldData(TagCompound tag)
         {
             tag["SquirrelWorkshopRooms"] = SquirrelWorkshopRooms;
@@ -48,8 +52,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         }
         public override void LoadWorldData(TagCompound tag)
         {
+            SquirrelWorkshopRooms = [];
             if (tag.TryGet("SquirrelWorkshopRooms", out List<Rectangle> list))
-                SquirrelWorkshopRooms = list;       
+                SquirrelWorkshopRooms = list;
+
+            FinalRoomRectangle = Rectangle.Empty;
             if (tag.TryGet("SquirrelWorkshopFinalRoom", out Rectangle rect))
                 FinalRoomRectangle = rect;
         }

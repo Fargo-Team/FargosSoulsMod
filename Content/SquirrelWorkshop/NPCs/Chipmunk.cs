@@ -222,7 +222,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     targetPos.X += Main.rand.NextFloat(-variance, variance);
                                     #region Mortar Tech
                                     Vector2 startPos = new(NPC.Center.X + 4f * NPC.direction, NPC.Center.Y + -4f + NPC.gfxOffY);
-                                    float terminalVelocity = 5f;
+                                    float terminalVelocity = 6f;
                                     float yVelocity = -terminalVelocity;
                                     if (targetPos.Y < startPos.Y)
                                     {
@@ -245,10 +245,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     float randY = (factor * (Main.rand.Next(rand * 2 + 1) - rand));
                                     Vector2 velocity = new(-x + randX, yVelocity + randY);
                                     #endregion Mortar Tech
-                                    int type = ModContent.ProjectileType<ChipmunkAcorn>();
-                                    int damage = FargoSoulsUtil.ScaledProjectileDamage(NPC.damage);
-                                    int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
-
+                                    FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromAI(), startPos, ModContent.NPCType<ChipmunkAcorn>(), velocity: velocity);
                                 }
                             }
                         }

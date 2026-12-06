@@ -35,12 +35,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.value = 5000000;
             Item.rare = ModContent.RarityType<AbominableRarity>();
 
-            Item.useStyle = ItemUseStyleID.HoldUp;
-            Item.UseSound = SoundID.Item6;
-            Item.useTime = Item.useAnimation = 90;
+            //Item.useStyle = ItemUseStyleID.HoldUp;
+            //Item.UseSound = SoundID.Item6;
+            //Item.useTime = Item.useAnimation = 90;
         }
 
-        public override bool? UseItem(Player player) => true;
+        //public override bool? UseItem(Player player) => true;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

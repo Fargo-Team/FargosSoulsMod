@@ -26,6 +26,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override string Texture => FargowiltasSouls.LoadWIP? FargoTexture.Content.Items.Accessories.Souls.EternitySoulNew.KEY : FargoTexture.Content.Items.Accessories.Souls.EternitySoul.KEY;
         public override bool Eternity => true;
 
+        public override float DrawScaleMultiplier => 3f;
+
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

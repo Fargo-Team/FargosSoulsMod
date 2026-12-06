@@ -220,7 +220,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
             if (NPC.HasValidTarget && NPC.Distance(player.Center) < 2500 || NPC.localAI[3] == 0)
                 NPC.timeLeft = 600;
+            else
+            {
+                NPC.TargetClosest(false);
+                if (NPC.timeLeft > 30)
+                    NPC.timeLeft = 30;
 
+                NPC.velocity.Y -= 1f;
+                return;
+            }
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
 
             if (NPC.localAI[2] == 0 && Animation != -1 && NPC.life < NPC.lifeMax * (ModeHandler.EternityMode ? .8 : 5))

@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Content.Projectiles.Enemies
             NPC.noGravity = true;
             NPC.noTileCollide = true;
             NPC.ShowNameOnHover = false;
+            NPC.npcSlots = 0;
             NPC.DeathSound = SoundID.Dig;
         }
         public static float Gravity => 0.2f;
@@ -54,6 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Enemies
             for (int i = 0; i < 4; i++)
             {
                 Dust d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.WoodFurniture, Alpha: 50, Scale: Main.rand.NextFloat(0.75f, 1.25f));
+                d.velocity *= 1.5f;
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
                 else d.scale *= 0.7f;

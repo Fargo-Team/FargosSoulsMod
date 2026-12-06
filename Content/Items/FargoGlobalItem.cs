@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
@@ -40,7 +41,7 @@ namespace FargowiltasSouls.Content.Items
         public override void SetDefaults(Item item)
         {
             //detoured to not drop into ammo slots by default 
-            if (item.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed)
+            if (item.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed || item.type == ModContent.ItemType<AcornPile>())
                 item.ammo = ItemID.Acorn;
 
             if (item.type == ItemID.Bone)

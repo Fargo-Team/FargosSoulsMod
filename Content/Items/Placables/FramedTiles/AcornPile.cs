@@ -30,6 +30,10 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             CreateRecipe()
                 .AddIngredient(ItemID.Acorn, 3)
                 .Register();
+
+            Recipe.Create(ItemID.Acorn, 3)
+                .AddIngredient(ModContent.ItemType<AcornPile>())
+                .Register();
         }
     }
 

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
         public ref float TelegraphTime => ref Projectile.ai[2];
         public ref float ProjectileCheck => ref Projectile.localAI[0];
         public override bool? CanDamage() => false;
-        public int DustType => ((int)Variant) switch { 0 => DustID.GemAmethyst, 1 => DustID.GemTopaz, 2 => DustID.GemSapphire, 3 => DustID.GemEmerald, 4 => DustID.GemRuby, 5 => DustID.GemAmber, _ => DustID.GemDiamond };
+        public int DustType => ((int)Variant) switch { 0 => DustID.GemAmethyst, 1 => DustID.GemTopaz, 2 => DustID.GemSapphire, 3 => DustID.GemEmerald, 4 => DustID.GemRuby, 5 => DustID.AmberBolt, _ => DustID.GemDiamond };
         public override bool CanHitPlayer(Player target) => false;
         public override void OnSpawn(IEntitySource source)
         {

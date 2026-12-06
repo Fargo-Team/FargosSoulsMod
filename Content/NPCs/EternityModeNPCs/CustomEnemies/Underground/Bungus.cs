@@ -39,8 +39,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
             NPC.aiStyle = NPCAIStyleID.Fighter;
 
             NPC.knockBackResist = 1f;
-            NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.HitSound = SoundID.Item150 with { Pitch = 1f};
+            NPC.DeathSound = SoundID.NPCHit51 with { Pitch = -0.33f}; //the return of sunskater
 
             NPC.npcSlots = 1;
 
@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
         public static int StuckTime => 20;
         public override bool PreAI()
         {
-            Lighting.AddLight(NPC.Center, TorchID.Mushroom);
+            Lighting.AddLight(NPC.Center, TorchID.Purple);
             switch (State)
             {
                 case 0: // basic walk
@@ -122,9 +122,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                                     NPC.frameCounter = 0;
                                     NPC.netUpdate = true;
                                     NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
-                                    
                                 }
-  
                             }
                         }
 
@@ -153,7 +151,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
                         if (StuckTimer <= 0)
                         {
-                            Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(2, 2) - NPC.velocity, Color.Blue, 50, 0.185f, 1f);
+                            Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(2, 2) - NPC.velocity, Color.Lerp(Color.Blue, Color.Violet, 0.4f), 50, 0.185f, 1f);
                             p.Spawn();
                         }
 
@@ -176,7 +174,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                         {
                             Animation = 2;
 
-                            SoundEngine.PlaySound(SoundID.Item56, NPC.position);
+                            SoundEngine.PlaySound(SoundID.GlommerBounce, NPC.position);
                             if (NPC.HasPlayerTarget && Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Main.player[NPC.target].Center, 1, 1))
                                 NPC.velocity = NPC.DirectionTo(Main.player[NPC.target].Center) * speed;
                             else
@@ -256,7 +254,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                                 NPC.rotation = dir.ToRotation();
                                 if (StuckTimer == 0)
                                 {
-                                    SoundEngine.PlaySound(SoundID.Item56, NPC.position);
+                                    SoundEngine.PlaySound(SoundID.GlommerBounce, NPC.position);
                                     NPC.velocity = dir;
                                     
                                     NPC.velocity += Main.rand.NextVector2Circular(2, 2);

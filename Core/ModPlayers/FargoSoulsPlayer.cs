@@ -128,6 +128,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool StardustQuickswap;
         public bool GuttedQuickswap;
 
+        public bool IsActuallyMining;
+
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 

@@ -106,6 +106,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPCID.Sets.TrailCacheLength[Type] = 8;
             NPCID.Sets.TrailingMode[Type] = 3;
 
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+
             NPC.AddDebuffImmunities(
             [
                 BuffID.Poisoned, BuffID.OnFire, BuffID.Bleeding, BuffID.Confused, BuffID.CursedInferno, BuffID.Frostburn, BuffID.Ichor, BuffID.Venom, BuffID.Midas,
@@ -4013,6 +4015,23 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.life = 0;
                 NPC.dontTakeDamage = false;
                 NPC.checkDead();
+
+
+                Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.Defeat;
+                if (ModeHandler.EternityMode)
+                {
+                    Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.Eternity;
+                    if (!playerInvulTriggered)
+                        Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.EternityNohit;
+                }
+
+                if (ModeHandler.MasochistMode)
+                {
+                    Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.MasochistDefeat;
+                    if (!playerInvulTriggered)
+                        Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.MasochistNohit;
+                }
+
                 if (FargoSoulsUtil.HostCheck && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()))
                 {
                     int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Mutant>());

@@ -1046,37 +1046,29 @@ LithosphericLantern: {
 	// DisplayName: Lithospheric Lantern
 	/* Tooltip:
 		'''
-		Grants immunity to various stunning and life-sapping debuffs (hold [c/FF3399:{0}] to view all)
-		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
-		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
-		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
-		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
+		Grants immunity to knockback and various stunning and life-sapping debuffs (hold [c/FF3399:{0}] to view all)
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
+		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
-		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
-		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
 		''' */
 	/* VanityTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
-		[i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
+		Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		[i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		[i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
+		'It pulses with vitality'
 		''' */
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/WyvernFeather] Clipped Wings, [i:FargowiltasSouls/CrystalSkull] Dazed, Webbed, [i:FargowiltasSouls/DreadShell] knockback, Anticoagulation, and [i:FargowiltasSouls/WretchedPouch] Shadowflame
-		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
-		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
-		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
-		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
+		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
-		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
-		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
@@ -1087,15 +1079,11 @@ LithosphericLanternInactive: {
 	// DisplayName: Lithospheric Lantern (Inactive)
 	/* Tooltip:
 		'''
-		Grants immunity to various stunning and life-sapping debuffs (hold [c/FF3399:{0}] to view all)
-		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
-		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
-		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
-		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
+		Grants immunity to knockback and various stunning and life-sapping debuffs (hold [c/FF3399:{0}] to view all)
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
+		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
-		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
-		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
@@ -1103,14 +1091,10 @@ LithosphericLanternInactive: {
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/WyvernFeather] Clipped Wings, [i:FargowiltasSouls/CrystalSkull] Dazed, Webbed, [i:FargowiltasSouls/DreadShell] knockback, Anticoagulation, and [i:FargowiltasSouls/WretchedPouch] Shadowflame
-		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
-		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
-		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
-		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
+		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
-		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
-		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'

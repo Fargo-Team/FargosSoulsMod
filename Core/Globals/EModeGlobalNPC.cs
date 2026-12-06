@@ -500,7 +500,7 @@ namespace FargowiltasSouls.Core.Globals
                     }
                 }
                 // irrespective of hardmode
-                if (snow && normalSpawn && (underground || day))
+                if (snow && !dungeon && normalSpawn && (underground || day))
                 {
                     pool[NPCID.SnowFlinx] = .05f;
                 }

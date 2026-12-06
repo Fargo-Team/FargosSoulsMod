@@ -30,13 +30,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.useAmmo = AmmoID.Gel;
-            Item.shoot = ModContent.ProjectileType<SparkthrowerHoldout>();
+            Item.shoot = ModContent.ProjectileType<SparkthrowerEmber>();
             Item.autoReuse = true;
             Item.shootSpeed = 15;
         }
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => true;
-
+        public override bool CanConsumeAmmo(Item ammo, Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<SparkthrowerHoldout>()] != 0;
         public override bool CanUseItem(Player player)
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<SparkthrowerHoldout>()] >= 1)
@@ -47,9 +46,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             int held = ModContent.ProjectileType<SparkthrowerHoldout>();
-            velocity = Vector2.Zero;
             Projectile.NewProjectile(source, position, Vector2.Zero, held, damage, knockback, player.whoAmI, ai2: type);
-
             return false;
         }
     }
@@ -121,11 +118,15 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 }
                 if (++Projectile.ai[2] % player.itemAnimationMax == Projectile.localAI[2])
                 {
-                    //consume a gel every 6 embers fired because otherwise it would burn through gel reserves super quickly
-                    if (++Projectile.ai[0] >= 6)
+                    //consume a gel every 12 embers fired because otherwise it would burn through gel reserves super quickly
+                    if (++Projectile.ai[0] >= 0)
                     {
-                        Projectile.ai[0] = 0;
-                        player.PickAmmo(player.inventory[player.selectedItem], out int _, out float _, out int _, out float _, out int _);
+                        Projectile.ai[0] = -12;
+                        if (!player.PickAmmo(player.inventory[player.selectedItem], out int _, out float _, out int _, out float _, out int _))
+                        {
+                            Projectile.Kill();
+                            return;
+                        }
                     }
                     
                     if (Projectile.owner == Main.myPlayer)

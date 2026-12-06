@@ -11,6 +11,7 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
@@ -471,7 +472,7 @@ namespace FargowiltasSouls
         public bool SpecialAmmosDontDropIntoAmmoSlot(On_Item.orig_CanFillEmptyAmmoSlot orig, Item self)
         {
             if (self.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed
-                or ItemID.RottenChunk or ItemID.Bone)
+                or ItemID.RottenChunk or ItemID.Bone || self.type == ModContent.ItemType<AcornPile>())
                 return false;
 
             return orig(self);
@@ -941,6 +942,10 @@ namespace FargowiltasSouls
         }
         public void MinerEnchBuffMoreToolSpeed(On_Player.orig_ApplyItemTime orig, Player self, Item sItem, float multiplier, bool? callUseItem)
         {
+            if (AchievementsHelper.CurrentlyMining)
+                self.FargoSouls().IsActuallyMining = true;
+            else self.FargoSouls().IsActuallyMining = false;
+
             if (AchievementsHelper.CurrentlyMining && self.FargoSouls().MiningImmunity && EModeGlobalTile.CaptureTileTypeBeingMined != null)
             {
                 int tile = (int)EModeGlobalTile.CaptureTileTypeBeingMined;

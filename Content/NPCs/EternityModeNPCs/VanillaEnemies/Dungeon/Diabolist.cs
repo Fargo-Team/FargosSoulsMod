@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                         SoundEngine.PlaySound(SoundID.Item14 with { MaxInstances = 10, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest, PitchVariance = 1f }, pos);
                     }
                     if (!Collision.SolidCollision(pos, 1, 1))
-                        Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, Vector2.Zero, ModContent.ProjectileType<DiabolistExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(75), 1);
+                        Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, Vector2.Zero, ModContent.ProjectileType<DiabolistExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(230), 1);
                 }
                 AttackTimer++;
                 if (AttackTimer <= maxtime * 0.8f)

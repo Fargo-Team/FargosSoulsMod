@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon
         {
             NPC.HideStrikeDamage = true;
             NPC.immortal = true;
-            NPC.damage = 70;
+            NPC.damage = 100;
             NPC.lifeMax = 1000;
             NPC.width = NPC.height = 40;
             NPC.noTileCollide = true;

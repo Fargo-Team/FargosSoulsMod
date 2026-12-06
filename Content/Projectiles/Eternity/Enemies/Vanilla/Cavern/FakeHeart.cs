@@ -23,7 +23,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.aiStyle = -1;
             CooldownSlot = ImmunityCooldownID.TileContactDamage;
         }
-
+        public override void SetStaticDefaults()
+        {
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
+        }
         public override void AI()
         {
             if (Projectile.timeLeft >= 60 * 6 - 1)
@@ -89,6 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                     if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
                     {
                         target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
+                        if (Projectile.GetSourceNPC() != null)
                         target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
                     }
                 }

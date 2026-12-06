@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
 
         public override void SetDefaults()
@@ -116,7 +117,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
-            target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+            if (Projectile.GetSourceNPC() != null)
+                target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 10);
         }
 

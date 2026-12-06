@@ -1705,6 +1705,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
+            
+            //Main.NewText(NPC.GetAlpha(drawColor));
             Main.EntitySpriteDraw(texture, position, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, SpriteEffects.None, 0);
             if (!NPC.IsABestiaryIconDummy)
                 DrawLightBeam(spriteBatch, position);

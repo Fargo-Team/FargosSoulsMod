@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,6 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -52,6 +54,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            if (Projectile.GetSourceNPC() != null)
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 

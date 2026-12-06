@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -15,6 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             ProjectileID.Sets.TrailingMode[Type] = 1;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
 
         public override void SetDefaults()
@@ -28,7 +30,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
-            target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+            if (Projectile.GetSourceNPC() != null)
+                target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 
         public override Color? GetAlpha(Color lightColor)

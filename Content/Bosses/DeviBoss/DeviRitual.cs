@@ -17,6 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
 
         public override void SetDefaults()
@@ -35,6 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             base.OnHitPlayer(target, info);
 
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            if (Projectile.GetSourceNPC() != null)
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 

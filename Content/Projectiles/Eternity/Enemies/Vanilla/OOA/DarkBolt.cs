@@ -16,6 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 12;
             ProjectileID.Sets.TrailingMode[Type] = 3;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
 
         public ref float target => ref Projectile.ai[0];
@@ -64,6 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             base.OnHitPlayer(target, info);
 
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 60);
+            if (Projectile.GetSourceNPC() != null)
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 

@@ -15,7 +15,6 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs
 {
-    //[AutoloadHead]
     public class ReleasedMutant : ModNPC
     {
         public override string Texture => FargoTexture.Content.NPCs.ReleasedMutant.KEY;
@@ -28,10 +27,10 @@ namespace FargowiltasSouls.Content.NPCs
 
         public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
         {
-            position.Y += 4;
+            //position.Y += 4;
 
-            position.X += NPC.direction == -1 ? 28 : 78;
-            spriteEffects = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            //position.X += NPC.direction == -1 ? 28 : 78;
+            //spriteEffects = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         }
 
         public override void SetDefaults()
@@ -41,8 +40,8 @@ namespace FargowiltasSouls.Content.NPCs
             NPC.lifeMax = 250;
             NPC.dontTakeDamageFromHostiles = true;
             NPC.noTileCollide = false;
-            NPC.width = 90;
-            NPC.height = 50;
+            NPC.width = 36;
+            NPC.height = 40;
         }
 
         public override bool CanChat() => true;
@@ -163,13 +162,12 @@ namespace FargowiltasSouls.Content.NPCs
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture = TextureAssets.Npc[Type].Value;
-            Vector2 position = NPC.Center - screenPos + new Vector2(0, NPC.gfxOffY);
-            Rectangle rect = NPC.frame;
-            Vector2 origin = rect.Size() / 2f;
+            Rectangle rectangle = NPC.frame;
+            Vector2 origin = rectangle.Size() / 2f;
+            SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            SpriteEffects sprite = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-            spriteBatch.Draw(texture, position, rect, drawColor, NPC.rotation, origin, NPC.scale, sprite, 0);
+            Vector2 position = NPC.Center - screenPos + new Vector2(5 * NPC.direction, NPC.gfxOffY - 5);
+            spriteBatch.Draw(texture, position, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin, NPC.scale, effects, 0);
             return false;
         }
     }

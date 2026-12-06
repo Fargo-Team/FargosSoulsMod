@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             target = Main.player[npc.target];
             if (!target.active || target.dead) return false;
 
-            if ((Collision.CanHitLine(npc.position, 1, 1, target.position, 1, 1) && npc.velocity.Y == 0) || Counter > 0)
+            if ((Collision.CanHitLine(npc.Center, 1, 1, target.Center, 1, 1) && npc.velocity.Y == 0) || Counter > 0)
             {
                 npc.velocity.X = 0;
                 if (target.Center.X < npc.Center.X)
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 if (Counter == 80)
                 {
                     SoundEngine.PlaySound(SoundID.Item1, npc.Center);
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.AngleTo(target.Center).ToRotationVector2() * 20, ModContent.ProjectileType<PaladinHammer>(), FargoSoulsUtil.ScaledProjectileDamage(100), 1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.AngleTo(target.Center).ToRotationVector2() * 20, ModContent.ProjectileType<PaladinHammer>(), FargoSoulsUtil.ScaledProjectileDamage(230), 1);
                 }
                 if (Counter > 100)
                 {

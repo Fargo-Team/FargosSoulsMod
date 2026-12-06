@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                         pos = pos - new Vector2(0, 8);
                     }
                 }
-                Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), pos, Vector2.Zero, ModContent.ProjectileType<DungeonDebris>(), Projectile.damage, 1);
+                Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), pos, Vector2.Zero, ModContent.ProjectileType<DungeonDebris>(), (int)(Projectile.damage*0.6f), 1);
             }
         }
         public override bool OnTileCollide(Vector2 oldVelocity)

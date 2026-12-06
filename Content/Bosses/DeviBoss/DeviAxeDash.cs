@@ -120,6 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 npc.velocity.Y = -Main.rand.NextFloat(20f, 30f);
                             if (npc.Center.Y < p.Center.Y - 200)
                                 npc.velocity.Y = Main.rand.NextFloat(20f, 30f);
+                            npc.netUpdate = true;
                         }
                         if (dashTimer < windupTime)
                         {
@@ -163,6 +164,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             {
                                 npc.velocity *= 0.95f;
                             }
+                            npc.netUpdate = true;
                                 
                         }
                         int swingTimer = dashTimer + 12;

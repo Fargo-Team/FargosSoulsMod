@@ -127,6 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     float rand = MathHelper.PiOver2 * (0.22f + Main.rand.NextFloat(0.13f)) * Math.Sign(Projectile.Center.Y - p.Center.Y) * p.HorizontalDirectionTo(npc.Center);
                     LockAngle = baseAngle.ToRotation() + rand;
                     Projectile.netUpdate = true;
+                    npc.netUpdate = true;
                 }
                 else if (cycleTimer < telegraphTime)
                 {

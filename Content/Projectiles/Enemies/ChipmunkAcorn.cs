@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Content.Projectiles.Enemies
             NPC.noGravity = true;
             NPC.noTileCollide = true;
             NPC.ShowNameOnHover = false;
+            NPC.npcSlots = 0;
             NPC.DeathSound = SoundID.Dig;
         }
         public static float Gravity => 0.2f;

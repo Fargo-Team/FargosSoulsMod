@@ -941,6 +941,10 @@ namespace FargowiltasSouls
         }
         public void MinerEnchBuffMoreToolSpeed(On_Player.orig_ApplyItemTime orig, Player self, Item sItem, float multiplier, bool? callUseItem)
         {
+            if (AchievementsHelper.CurrentlyMining)
+                self.FargoSouls().IsActuallyMining = true;
+            else self.FargoSouls().IsActuallyMining = false;
+
             if (AchievementsHelper.CurrentlyMining && self.FargoSouls().MiningImmunity && EModeGlobalTile.CaptureTileTypeBeingMined != null)
             {
                 int tile = (int)EModeGlobalTile.CaptureTileTypeBeingMined;

@@ -1,7 +1,6 @@
- 
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -65,21 +64,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, dir, MathHelper.Lerp(0.05f, 1f, MathHelper.Clamp(StuckTimer / 45f, 0, 1)));
 
                     StuckTimer++;
-
+                    Projectile.Animate(4);
                     Projectile.timeLeft = 60;
+
                     if (player.whoAmI == Main.myPlayer && StuckTimer >= 45 && (!player.channel || player.WillSwapItemNextUse()))
                     {
                         Projectile.Kill();
                         return false;
                     }
 
-                    if (StuckTimer % 20 == 1)
+                    if (StuckTimer % 2 == 0)
                     {
-                        SoundEngine.PlaySound(SoundID.Item23, player.Center);
+                        Dust d = Dust.NewDustPerfect(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * (Projectile.width * Main.rand.NextFloat(-0.3f, 0.5f)), DustID.WoodFurniture, Alpha: 50, Scale: 1.25f);
+                        d.velocity += Projectile.velocity * 6;
+                        if (!Main.rand.NextBool(3))
+                            d.noGravity = true;
+                        else d.scale *= 0.66f;
                     }
                 }
                 else
                 {
+                    SoundEngine.PlaySound(SoundID.Item108 with { Pitch = 1f, Volume = 0.8f }, Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2);
                     Projectile.Kill();
                     return false;
                 }
@@ -121,8 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
                 if (Timer == duration / 2)
                 {
-                    float pitch = -0.5f;
-                    SoundEngine.PlaySound(SoundID.Item1 with { Pitch = pitch }, player.Center);
+                    SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.5f }, player.Center);
                 }
             }
 
@@ -130,40 +134,30 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Timer++;
             Projectile.velocity = Vector2.Normalize(Projectile.velocity); //store direction
             Projectile.Center = player.MountedCenter + Vector2.SmoothStep(Projectile.velocity * HoldoutRangeMin, Projectile.velocity * HoldoutRangeMax, Extension);
-            //}
 
             Projectile.rotation = Projectile.velocity.ToRotation();
             Projectile.spriteDirection = Projectile.direction;
             player.ChangeDir(Projectile.direction);
             player.itemRotation = (Projectile.velocity * Projectile.direction).ToRotation();
-            player.itemTime = 2;
-            player.itemAnimation = 2;
-            if (Projectile.spriteDirection == -1)
-            {
-                Projectile.rotation += MathHelper.ToRadians(0f) + (float)Math.PI;
-            }
-            else
-            {
-                Projectile.rotation += MathHelper.ToRadians(0f);
-            }
+            player.SetDummyItemTime(2);
+            Projectile.rotation += Projectile.spriteDirection == -1 ? (float)Math.PI : 0;
 
-            if (++Projectile.frameCounter > 4)
+            if (player.FargoSouls().IsActuallyMining && player.channel)
             {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-                Projectile.frameCounter = 0;
+                if (player.miscCounter % 15 == 0)
+                    SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.75f, MaxInstances = 3 }, player.Center);
             }
+            Projectile.Animate(4);
 
             return false;
         }
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-
-        }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.75f, MaxInstances = 3 }, target.Center);
+
             if (StuckNPC == -1)
             {
+                SoundEngine.PlaySound(SoundID.Item108 with { Pitch = 0.75f }, target.Center);
                 StuckNPC = target.whoAmI;
                 Projectile.netUpdate = true;
             }
@@ -172,7 +166,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             {
                 for (int i = 0; i < 3; i++)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2, Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.PiOver4) * 16,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2, Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.PiOver4) * Main.rand.NextFloat(12f, 16f),
                         ModContent.ProjectileType<TreeChainsawSplinter>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
                 }
             }

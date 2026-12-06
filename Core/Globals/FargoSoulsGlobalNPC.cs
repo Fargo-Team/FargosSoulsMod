@@ -1079,11 +1079,11 @@ namespace FargowiltasSouls.Core.Globals
                 NecroEffect.NecroSpawnGraveEnemy(npc, player);
             }
 
-            if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>() && Main.myPlayer == chainsaw.owner)
+            if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>() && !NPCID.Sets.ProjectileNPC[npc.type] && Main.myPlayer == chainsaw.owner)
             {
                 for (int i = 0; i < 14; i++)
                 {
-                    Projectile.NewProjectile(chainsaw.GetSource_FromThis(), chainsaw.Center + chainsaw.velocity.SafeNormalize(Vector2.Zero) * chainsaw.width / 2, chainsaw.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.TwoPi) * 16,
+                    Projectile.NewProjectile(chainsaw.GetSource_FromThis(), chainsaw.Center + chainsaw.velocity.SafeNormalize(Vector2.Zero) * chainsaw.width / 2, chainsaw.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(8, 12),
                         ModContent.ProjectileType<TreeChainsawSplinter>(), chainsaw.damage, chainsaw.knockBack, chainsaw.owner);
                 }
             }

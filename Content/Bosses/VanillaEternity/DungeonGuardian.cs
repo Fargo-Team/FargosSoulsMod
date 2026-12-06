@@ -86,6 +86,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Main.LocalPlayer.hurtCooldowns[1] = 0;
             }
 
+            if (npc.GetLifePercent() > 0.95f) //dont do anything at first so it doesnt do some bullshit when you accidentally spawn it and arent tryna fight it
+            {
+                return;
+            }
+
             if (npc.HasValidTarget && npc.ai[1] == 2f) //while actually attacking
             {
                 npc.position -= npc.velocity; //offset regular velocity

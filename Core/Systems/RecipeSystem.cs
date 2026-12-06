@@ -271,13 +271,6 @@ namespace FargowiltasSouls.Core.Systems
             RecipeGroup.RegisterGroup("FargowiltasSouls:FartOrBounshroomBalloonHorseshoe", group);
         }
 
-        public override void AddRecipes()
-        {
-            Recipe recipe = Recipe.Create(ItemID.Acorn, 3);
-            recipe.AddIngredient(ModContent.ItemType<AcornPile>());
-            recipe.Register();
-
-        }
         public override void PostAddRecipes()
         {
             foreach (Recipe recipe in Main.recipe.Where(r => r.createItem != null))

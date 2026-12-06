@@ -1,8 +1,7 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-
 using FargowiltasSouls.Content.Items.BossBags;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -77,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                     ItemID.GemTreeRubySeed => 75,
                     ItemID.GemTreeAmberSeed => 85,
                     ItemID.GemTreeDiamondSeed => 95,
-                    _ => 25 //normal acorn
+                    _ => ammo.type == ModContent.ItemType<AcornPile>() ? 75 : 25 //normal acorn
                 };
 
                 Charge += amount;

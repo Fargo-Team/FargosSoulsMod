@@ -22,6 +22,11 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
         public DeviDeathray() : base(60, drawDistance: 3500) { }
 
+        public override void SetStaticDefaults()
+        {
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
+            base.SetStaticDefaults();
+        }
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -117,7 +122,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
-            target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+            if (Projectile.GetSourceNPC() != null)
+                target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 
         public float WidthFunction(float p)

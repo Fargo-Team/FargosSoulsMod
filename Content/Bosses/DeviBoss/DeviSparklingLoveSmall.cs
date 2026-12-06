@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -20,6 +21,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
 
         const int maxTime = 60;
@@ -96,6 +98,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            if (Projectile.GetSourceNPC() != null)
             target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
             target.AddBuff(ModContent.BuffType<RottingBuff>(), 240);
         }

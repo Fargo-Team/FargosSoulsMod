@@ -236,7 +236,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
-            if (!Devi && npc.GetGlobalNPC<RuneWizard>().Attack == 1)
+            if (!Devi && npc.type == NPCID.RuneWizard && npc.GetGlobalNPC<RuneWizard>().Attack == 1)
                 manualStop = false;
             if (manualStop)
             {

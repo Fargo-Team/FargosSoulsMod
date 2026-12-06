@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             base.SetStaticDefaults();
             ProjectileID.Sets.TrailCacheLength[Type] = 7;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
         public override void SetDefaults()
         {

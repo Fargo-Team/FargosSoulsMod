@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     Projectile sourceProj = parent.Entity as Projectile;
                     projectile.SetSourceNPC(sourceProj.GetSourceNPC());
                 }
+                projectile.netUpdate = true;
             }
         }
 

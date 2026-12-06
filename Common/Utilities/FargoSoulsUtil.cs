@@ -1103,7 +1103,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 }
                 else
                 {
-                    while (!solid(new(result.X, result.Y)) && result.Y < Main.maxTilesX - 2)
+                    while (!solid(new(result.X, result.Y)) && result.X < Main.maxTilesX - 2)
                     {
                         result.X += dir;
                     }

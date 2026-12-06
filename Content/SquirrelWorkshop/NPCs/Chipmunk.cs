@@ -72,9 +72,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                 return 0;
             float rate = 0;
 
-            var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
             Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
-            if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
+            if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
                 rate = 0.34f;
 
             return rate;
@@ -172,7 +171,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 }
                             }
 
-                            if (SpawnBurrow || Timer < 0)
+                            if ((SquirrelWorkshopBiome.NotTooManyNearbySquirrels(target)) && (SpawnBurrow || Timer < 0))
                             {
                                 CannotReachTimer++;
                                 if ((SpawnBurrow || CannotReachTimer > 60 * 5 && Main.rand.NextBool(60)) && Collision.SolidCollision(NPC.Bottom, 1, 8))
@@ -222,7 +221,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     targetPos.X += Main.rand.NextFloat(-variance, variance);
                                     #region Mortar Tech
                                     Vector2 startPos = new(NPC.Center.X + 4f * NPC.direction, NPC.Center.Y + -4f + NPC.gfxOffY);
-                                    float terminalVelocity = 5f;
+                                    float terminalVelocity = 6f;
                                     float yVelocity = -terminalVelocity;
                                     if (targetPos.Y < startPos.Y)
                                     {
@@ -245,10 +244,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     float randY = (factor * (Main.rand.Next(rand * 2 + 1) - rand));
                                     Vector2 velocity = new(-x + randX, yVelocity + randY);
                                     #endregion Mortar Tech
-                                    int type = ModContent.ProjectileType<ChipmunkAcorn>();
-                                    int damage = FargoSoulsUtil.ScaledProjectileDamage(NPC.damage);
-                                    int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
-
+                                    FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromAI(), startPos, ModContent.NPCType<ChipmunkAcorn>(), velocity: velocity);
                                 }
                             }
                         }

@@ -1,3 +1,4 @@
+using FargowiltasSouls.Content.SquirrelWorkshop.NPCs;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using System;
 using System.Collections.Generic;
@@ -34,6 +35,13 @@ public class SquirrelWorkshopBiome : ModBiome
 
     public override SceneEffectPriority Priority => SceneEffectPriority.BiomeHigh;
 
+
+    public static List<int> WorkshopEnemies = [ModContent.NPCType<SquirrelSquire>(),
+            ModContent.NPCType<SquirrelMage>(),
+            ModContent.NPCType<Chipmunk>(),
+            ModContent.NPCType<SquirrelBrute>()
+        ];
+
     public override bool IsBiomeActive(Player player)
     {
         // check each room rectangle for player hitbox
@@ -50,6 +58,19 @@ public class SquirrelWorkshopBiome : ModBiome
     }
 
     public static bool InBiome(Player player) => player.InModBiome<SquirrelWorkshopBiome>();
+
+    public static bool NotTooManyNearbySquirrels(Player player)
+    {
+        int count = 0;
+        foreach (NPC n in Main.ActiveNPCs)
+        {
+            if (WorkshopEnemies.Contains(n.type) && n.Distance(player.Center) < 16*15)
+                count++;
+            if (count >= 3)
+                return false;
+        }
+        return true;
+    }
 
     public static bool NPCInBiome(Vector2 spawnPosition)
     {

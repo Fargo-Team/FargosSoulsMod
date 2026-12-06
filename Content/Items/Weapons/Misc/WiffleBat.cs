@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             CreateRecipe()
                 .AddIngredient(ItemID.FallenStar, 5)
                 .AddRecipeGroup(RecipeGroups.AnyEvilBar, 15)
-                .AddIngredient(ModContent.ItemType<Planks>(), 20)
+                .AddIngredient(ModContent.ItemType<Planks>(), 40)
                 .AddTile(TileID.DemonAltar)
                 .Register();
         }

@@ -101,9 +101,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                 return 0;
             float rate = 0;
 
-            var instance = ModContent.GetInstance<SquirrelWorkshopBiome>();
             Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
-            if (instance.IsBiomeActive(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
+            if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
                 rate = 0.03f;
 
             return rate;
@@ -169,7 +168,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 }
                             }
 
-                            if (SpawnBurrow || Timer < 0)
+                            if ((SquirrelWorkshopBiome.NotTooManyNearbySquirrels(target)) && (SpawnBurrow || Timer < 0))
                             {
                                 CannotReachTimer++;
                                 if ((SpawnBurrow || CannotReachTimer > 60 * 3))
@@ -303,7 +302,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             NPC.noTileCollide = false;
                             if (NPC.HasPlayerTarget)
                             {
-                                NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center, true) - Vector2.UnitY * 8;
+                                NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(50, 100) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime)

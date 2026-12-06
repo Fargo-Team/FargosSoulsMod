@@ -4,11 +4,9 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Content.SquirrelWorkshop.Items;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using Microsoft.CodeAnalysis;
-using SpiritReforged.Common.Visuals;
 using StructureHelper.API;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -42,7 +40,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         public static List<Rectangle> SquirrelWorkshopRooms = [];
 
         public static Rectangle FinalRoomRectangle;
-
+        public override void ClearWorld()
+        {
+            SquirrelWorkshopRooms = [];
+            FinalRoomRectangle = Rectangle.Empty;
+        }
         public override void SaveWorldData(TagCompound tag)
         {
             tag["SquirrelWorkshopRooms"] = SquirrelWorkshopRooms;
@@ -50,8 +52,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         }
         public override void LoadWorldData(TagCompound tag)
         {
+            SquirrelWorkshopRooms = [];
             if (tag.TryGet("SquirrelWorkshopRooms", out List<Rectangle> list))
-                SquirrelWorkshopRooms = list;       
+                SquirrelWorkshopRooms = list;
+
+            FinalRoomRectangle = Rectangle.Empty;
             if (tag.TryGet("SquirrelWorkshopFinalRoom", out Rectangle rect))
                 FinalRoomRectangle = rect;
         }
@@ -63,14 +68,14 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         public override void PostUpdateEverything()
         {
             base.PostUpdateEverything();
-            
+
             if (Main.mouseLeft && Main.mouseLeftRelease)
             {
                 //Main.NewText(count);
                 //GenerateWorkshop(Main.MouseWorld.ToTileCoordinates().X, Main.MouseWorld.ToTileCoordinates().Y);
                 //Main.NewText(count);
             }
-            
+
         }
         public static bool[] AllowedTiles = [];
         private int getStepIndex(List<GenPass> tasks, string name) // lazily copied from bobw
@@ -216,7 +221,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 stepPos = FargoSoulsUtil.FindGround(stepPos);
                 y = MathF.Min(left.Y, stepPos.Y);
             }
-            
+
 
             Point16 pos = new(i, (int)y);
 
@@ -228,13 +233,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             int extendY = lenient ? 20 : 60;
             Rectangle rectExtended = new(entrancePos.X - extendX, entrancePos.Y, size.X + extendX * 2, size.Y + extendY);
             // other basic checks
-            if (GenVars.structures != null && !GenVars.structures.CanPlace(rectExtended, AllowedTiles, 2))
+            if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(rectExtended, AllowedTiles, 2))
                 return false;
 
             GenerateRoom(pathEntrance, entrancePos, rect);
 
             int chasm = WorldGen.genRand.Next(60, 80);
-           
+
             int minChasm = (int)(GenVars.worldSurfaceHigh + 25);
             if (entrancePos.Y + size.Y + chasm < minChasm)
                 chasm = minChasm - size.Y - entrancePos.Y;
@@ -345,12 +350,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             itemsToAdd.Add((primaryItem, 1));
             if (worldGen ? WorldGen.genRand.NextBool(3) : Main.rand.NextBool(3))
                 itemsToAdd.Add((secondaryItem, 1));
-            
+
             int pulls = 3;
-            var indices = worldGen ? 
+            var indices = worldGen ?
                 Enumerable.Range(0, 6).OrderBy(_ => WorldGen.genRand.Next()).Take(pulls).ToList() :
                 Enumerable.Range(0, 6).OrderBy(_ => Main.rand.Next()).Take(pulls).ToList();
-            
+
             for (int j = 0; j < indices.Count; j++)
             {
                 switch (indices[j])
@@ -594,7 +599,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             }
 
             List<string> candidates = roomPaths.Where(path => path != previousRoom && path != finalRoom && roomEntrances.TryGetValue(path, out var entrances) && entrances[opposite].Count > 0 && CountEntrances(entrances) > 1).OrderBy(path => CountEntrances(roomEntrances[path]) < 3).ThenBy(_ => WorldGen.genRand.Next()).ToList();
-            
+
             foreach (string roomPath in candidates)
             {
                 foreach (Entrance roomEntrance in roomEntrances[roomPath][opposite].OrderBy(_ => WorldGen.genRand.Next()))
@@ -633,7 +638,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     }
 
                     var pathExit = PickPathExit(worldExits, sideways);
-                    
+
 
                     if (GeneratePathToFinalRoom(pathExit.Position, pathExit.Direction, maxRooms - 1, sideways, roomPath, leftoverExits, deadEndExits))
                     {
@@ -642,7 +647,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     }
                     else
                     {
-                        foreach (var worldExit  in worldExits.Where(p => p.Position != pathExit.Position))
+                        foreach (var worldExit in worldExits.Where(p => p.Position != pathExit.Position))
                         {
                             if (GeneratePathToFinalRoom(worldExit.Position, worldExit.Direction, maxRooms - 1, sideways, roomPath, leftoverExits, deadEndExits))
                             {
@@ -720,7 +725,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                                     }
                                 }
                             }
-                            
+
                         }
                         return true;
                     }
@@ -789,7 +794,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 return false;
 
 
-            if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect, AllowedTiles))
+            if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(roomRect, AllowedTiles))
             {
                 return false;
             }
@@ -904,7 +909,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                         continue;
 
 
-                    if (GenVars.structures != null && !GenVars.structures.CanPlace(roomRect, AllowedTiles))
+                    if (GenVars.structures != null && !GenVars.structures.CanPlaceFixed(roomRect, AllowedTiles))
                     {
                         continue;
                     }

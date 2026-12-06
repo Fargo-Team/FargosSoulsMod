@@ -1,10 +1,7 @@
-﻿using FargowiltasSouls.Core.Systems;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -209,7 +206,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                 bool canGen = true;
                 bool inJungle = false;
                 int[] disallowedTiles = [TileID.Mudstone, TileID.RichMahogany, TileID.GoldBrick, TileID.IridescentBrick, TileID.TinBrick, TileID.LihzahrdBrick, TileID.Hive];
-                if ((Main.tile[x, y].TileType != TileID.Mud && Main.tile[x, y].TileType != TileID.JungleGrass) || !GenVars.structures.CanPlace(new Rectangle(x - 20, y - 20, 40, 40)))
+                if ((Main.tile[x, y].TileType != TileID.Mud && Main.tile[x, y].TileType != TileID.JungleGrass) || !GenVars.structures.CanPlaceFixed(new Rectangle(x - 20, y - 20, 40, 40)))
                 {
                     canGen = false;
                 }

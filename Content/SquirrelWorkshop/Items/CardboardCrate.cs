@@ -178,13 +178,10 @@ public class WorkshopCratePlayer : ModPlayer
 {
     public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
     {
-        if (attempt.crate)
+        if (attempt.crate && attempt.rare)
         {
-            if (attempt.rare)
-            {
-                if (ModContent.GetInstance<SquirrelWorkshopBiome>().IsBiomeActive(Main.LocalPlayer))
-                    itemDrop = Main.hardMode ? ModContent.ItemType<HeavyDutyCardboardCrate>() : ModContent.ItemType<CardboardCrate>();  
-            }
+            if (SquirrelWorkshopBiome.InBiome(Main.LocalPlayer))
+                itemDrop = Main.hardMode ? ModContent.ItemType<HeavyDutyCardboardCrate>() : ModContent.ItemType<CardboardCrate>();
         }
     }
 }

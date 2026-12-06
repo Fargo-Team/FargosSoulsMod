@@ -8,6 +8,7 @@ using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using Terraria;
@@ -16,6 +17,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls //lets everything access it without using
 {
@@ -496,5 +498,42 @@ namespace FargowiltasSouls //lets everything access it without using
         }
 
         public static bool WillSwapItemNextUse(this Player player) => player.selectItemOnNextUse && player.nonTorch != player.selectedItem;
+        public static readonly FieldInfo? _protectedStructures_Info = typeof(StructureMap).GetField("_protectedStructures", FargoSoulsUtil.UniversalBindingFlags);
+        public static readonly FieldInfo? _lock_Info = typeof(StructureMap).GetField("_lock", FargoSoulsUtil.UniversalBindingFlags);
+        public static bool CanPlaceFixed(this StructureMap map, Rectangle area, int padding = 0) => map.CanPlaceFixed(area, TileID.Sets.GeneralPlacementTiles, padding);
+        public static bool CanPlaceFixed(this StructureMap map, Rectangle area, bool[] validTiles, int padding = 0)
+        {
+            Debug.Assert(_lock_Info != null, _lock_Info.Name + " FieldInfo needs to be updated");
+            lock (_lock_Info.GetValue(map)!)
+            {
+                if (area.X - (padding * 2) < 0 || area.Y - (padding * 2) < 0 || area.X + area.Width + (padding * 2) > Main.maxTilesX - 1 || area.Y + area.Height + (padding * 2) > Main.maxTilesY - 1)
+                    return false;
+
+                Rectangle rectangle = new(area.X - padding, area.Y - padding, area.Width + padding * 2, area.Height + padding * 2);
+                if (_protectedStructures_Info?.GetValue(map) is List<Rectangle> protectedStructures)
+                {
+                    for (int i = 0; i < protectedStructures.Count; i++)
+                    {
+                        if (rectangle.Intersects(protectedStructures[i]))
+                            return false;
+                    }
+                }
+
+                for (int j = rectangle.X; j < rectangle.X + rectangle.Width; j++)
+                {
+                    for (int k = rectangle.Y; k < rectangle.Y + rectangle.Height; k++)
+                    {
+                        if (Main.tile[j, k].HasTile)
+                        {
+                            ushort type = Main.tile[j, k].TileType;
+                            if (!validTiles[type])
+                                return false;
+                        }
+                    }
+                }
+
+                return true;
+            }
+        }
     }
 }

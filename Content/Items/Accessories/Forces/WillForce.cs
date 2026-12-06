@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class WillForce : BaseForce
     {
+        public override float DrawScaleMultiplier => 1.2f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -64,12 +65,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 recipe.AddIngredient(ench);
             recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
-        }
-
-        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-        {
-            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.15f, SpriteEffects.None, 0);
-            return false;
         }
     }
     public class WillEffect : AccessoryEffect

@@ -1,16 +1,19 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class NatureForce : BaseForce
     {
+        public override float DrawScaleMultiplier => 1.4f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -25,6 +28,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             ];
 
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 11, 7, 74));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)

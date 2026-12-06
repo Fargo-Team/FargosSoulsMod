@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class TimberForce : BaseForce
     {
-
+        public override float DrawScaleMultiplier => 1.1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -85,12 +85,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         {
             public override Header ToggleHeader => null;
             //public override int ToggleItemType => ModContent.ItemType<TimberForce>();
-        }
-
-        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-        {
-            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
-            return false;
         }
         public class LeafStormEffect : AccessoryEffect
         {

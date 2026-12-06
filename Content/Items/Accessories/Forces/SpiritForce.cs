@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class SpiritForce : BaseForce
     {
+        public override float DrawScaleMultiplier => 1.1f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
         public override void SetStaticDefaults()
@@ -69,12 +70,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             tooltipColor = Color.Lerp(Color.Lerp(new(204, 45, 239), new(0, 80, 224), 0.5f), Color.LightGray, 0.3f);
             scaling = null;
             return SpiritTornadoEffect.BaseDamage(Main.LocalPlayer) * 2; //returns empowered storm damage
-        }
-
-        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-        {
-            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
-            return false;
         }
     }
     public class SpiritTornadoEffect : AccessoryEffect

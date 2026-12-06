@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class CosmoForce : BaseForce
     {
+        public override float DrawScaleMultiplier => 1.1f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<CosmosMoonEffect>()]; //doing it like this solely so the tooltip displays the decreased cooldown
 
@@ -69,12 +70,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             tooltipColor = null;
             scaling = null;
             return CosmosMoonEffect.BaseDamage(Main.LocalPlayer);
-        }
-
-        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-        {
-            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
-            return false;
         }
     }
     public class CosmosMoonEffect : AccessoryEffect

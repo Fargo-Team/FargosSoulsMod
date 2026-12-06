@@ -17,6 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     [AutoloadEquip(EquipType.Shield)]
     public class TerraForce : BaseForce
     {
+        public override float DrawScaleMultiplier => 1.1f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
     [AccessoryEffectLoader.GetEffect<ParryEffect>()];
         public override void SetStaticDefaults()
@@ -83,12 +84,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             tooltipColor = null;
             scaling = null;
             return TerraLightningEffect.BaseDamage(Main.LocalPlayer);
-        }
-
-        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-        {
-            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
-            return false;
         }
     }
     public class TerraEffect : AccessoryEffect

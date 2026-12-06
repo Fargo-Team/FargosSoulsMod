@@ -65,7 +65,7 @@ RainInnerTubeEffect: 雨云 游泳圈效果
 RainFeatherfallEffect: 雨云 雨伞羽落效果
 SnowEffect: 冰雪 雪球
 // JungleDashEffect: Jungle Dash
-// JungleSporesEffect: Projectiles When Dashing
+// JungleSporesEffect: Jungle Poisoning
 MoltenEffect: 熔岩 狱火增益
 ShroomiteHealEffect: 蘑菇 蘑菇消耗增益
 ShroomiteMushroomPriority: 蘑菇 使用药水优先级

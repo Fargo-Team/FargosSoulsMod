@@ -171,7 +171,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FargoSoulsUtil.HostCheck)
                         NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)num389, NPCID.TheHungry, npc.whoAmI, (float)Main.rand.Next(11) * 0.1f - 0.05f);
                 }
-                else
+                else if (FargoSoulsUtil.HostCheck)
                 {
                     // find oldest and kill it
                     var hungry = hungries.OrderByDescending(n => (n.TryGetGlobalNPC(out Hungry h) ? h.timer : 0)).First();
@@ -880,13 +880,41 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
+            npc.noGravity = true;
             npc.buffImmune[BuffID.OnFire] = true;
+            if (npc.type == NPCID.TheHungryII)
+            {
+                npc.TargetClosest(false);
+                if (npc.HasValidTarget)
+                {
+                    npc.velocity = npc.DirectionTo(Main.player[npc.target].Center) * 0.6f;
+                    
+                }
+            }
+            npc.netUpdate = true;
         }
         public int timer = 0;
         public int attachEye = -1;
         public bool directed = false;
         public int dirTimer = 0;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write7BitEncodedInt(dirTimer);
+            binaryWriter.Write(directed);
+            binaryWriter.Write(npc.dontTakeDamage);
+            binaryWriter.Write7BitEncodedInt(timer);
+            binaryWriter.Write7BitEncodedInt(attachEye);
+            base.SendExtraAI(npc, bitWriter, binaryWriter);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            dirTimer = binaryReader.Read7BitEncodedInt();
+            directed = binaryReader.ReadBoolean();
+            npc.dontTakeDamage = binaryReader.ReadBoolean();
+            timer = binaryReader.Read7BitEncodedInt();
+            attachEye = binaryReader.Read7BitEncodedInt();
+            base.ReceiveExtraAI(npc, bitReader, binaryReader);
+        }
         public override bool SafePreAI(NPC npc)
         {
             if (npc.type == NPCID.TheHungryII) // detatched
@@ -894,11 +922,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.dontTakeDamage = true;
                 npc.knockBackResist = 0f;
                 npc.noTileCollide = true;
-
-                if (!directed && npc.HasPlayerTarget)
+                if (!directed && npc.HasPlayerTarget && FargoSoulsUtil.HostCheck)
                 {
                     npc.velocity = npc.DirectionTo(Main.player[npc.target].Center) * 0.6f;
                     directed = true;
+                    npc.netUpdate = true;
                 }
                 if (directed)
                 {
@@ -906,7 +934,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (dirTimer < 80)
                     {
-                        npc.velocity = npc.velocity.RotateTowards(npc.DirectionTo(Main.player[npc.target].Center).ToRotation(), 0.01f);
+                        npc.velocity = npc.velocity.RotateTowards(npc.AngleTo(Main.player[npc.target].Center), 0.01f);
                     }
                     if (dirTimer > 40)
                     {
@@ -925,7 +953,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.velocity = npc.velocity.ClampLength(0, maxSpd);
                     return false;
                 }
-                
             }
             else // attached
             {
@@ -939,6 +966,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 if (eye != null)
                 {
+                    if (eye.whoAmI != attachEye)
+                    {
+                        npc.netUpdate = true;
+                    }
                     attachEye = eye.whoAmI;
                     Vector2 dir = Vector2.UnitX.RotatedBy(eye.rotation);
                     if (eye.direction == 1)
@@ -967,7 +998,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void AI(NPC npc)
         {
             base.AI(npc);
-
             NPC wall = FargoSoulsUtil.NPCExists(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh);
             if (npc.HasValidTarget && npc.Distance(Main.player[npc.target].Center) < 200 && wall != null
                 && wall.GetGlobalNPC<WallofFlesh>().UseCorruptAttack && wall.GetGlobalNPC<WallofFlesh>().WorldEvilAttackCycleTimer < 240

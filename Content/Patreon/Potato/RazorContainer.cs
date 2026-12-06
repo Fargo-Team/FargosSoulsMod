@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -47,7 +48,7 @@ namespace FargowiltasSouls.Content.Patreon.Potato
             if (SoulConfig.Instance.PatreonRazor)
             {
                 CreateRecipe()
-                    .AddRecipeGroup(RecipeGroupID.Wood, 10)
+                    .AddIngredient<Planks>(10)
                     .AddRecipeGroup(RecipeGroupID.IronBar, 15)
                     .AddIngredient(ItemID.Chain, 6)
                     .AddTile(TileID.Anvils)

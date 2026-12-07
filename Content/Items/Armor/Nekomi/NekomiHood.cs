@@ -80,8 +80,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                         baseDamage /= 2;
                     FargoSoulsUtil.NewSummonProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), baseDamage, 16f, player.whoAmI);
                     SoundEngine.PlaySound(SoundID.Item43, player.Center);
-                    np.NekomiMeter = 0;
-                    np.NekomiAttackReadyTimer = 0;
+                    //np.NekomiMeter = 0;
+                    //np.NekomiAttackReadyTimer = 0;
 
                     for (int i = 0; i < Main.maxProjectiles; i++)
                     {

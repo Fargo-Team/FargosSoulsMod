@@ -87,16 +87,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     break;
 
                 case (int)StateEnum.Acorns: //acorn spray
-                    if (NPC.ai[1] == 0 && !ModeHandler.MasochistMode)
+                    if (NPC.ai[1] == 0)
                     {
                         //telegraph
                         SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
                         HeadAnimationType = 2;
-
-
-                        Vector2 pos = NPC.Center;
-                        pos.X += 22 * NPC.direction; //FUCKING LAUGH
-                        pos.Y += 22;
                     }
                     int atkFreq = body.dontTakeDamage || ModeHandler.MasochistMode ? 45 : 45;
                     if (++NPC.ai[1] % atkFreq == 0)

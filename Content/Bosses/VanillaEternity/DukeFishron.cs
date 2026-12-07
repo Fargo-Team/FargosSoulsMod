@@ -73,6 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (EModeGlobalNPC.spawnFishronEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
+            npc.lifeMax += 50000;
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
@@ -406,6 +407,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.dontTakeDamage = false;
                         if (!Main.player[npc.target].ZoneBeach)
                             npc.ai[2]++;
+                        if (npc.GetLifePercent() <= 0.7f)
+                            {
+                                npc.ai[0] = 4;
+                            }
                         break;
 
                     case 1: //p1 dash
@@ -441,9 +446,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         RemovedInvincibility = false;
                         if (npc.ai[2] == 120)
                         {
-                            int heal = npc.lifeMax - npc.life;
-                            npc.life = npc.lifeMax;
-                            CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
+                            //int heal = npc.lifeMax - npc.life;
+                            //npc.life = npc.lifeMax;
+                            //CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
                         }
                         break;
 
@@ -452,6 +457,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.dontTakeDamage = false;
                         if (!Main.player[npc.target].ZoneBeach)
                             npc.ai[2]++;
+                        if (npc.GetLifePercent() <= 0.2f || (ModeHandler.MasochistMode && npc.GetLifePercent() < 0.27f))
+                        {
+                            npc.ai[0] = 9;
+                        }
                         break;
 
                     case 6: //p2 dash
@@ -549,10 +558,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         if (npc.ai[2] == 120)
                         {
-                            int max = ModeHandler.MasochistMode ? npc.lifeMax / 2 : npc.lifeMax / 3;
-                            int heal = max - npc.life;
-                            npc.life = max;
-                            CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
+                            //int max = ModeHandler.MasochistMode ? npc.lifeMax / 2 : npc.lifeMax / 3;
+                            //int heal = max - npc.life;
+                            //npc.life = max;
+                            //CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
 
                             if (FargoSoulsUtil.HostCheck) //purge nados
                             {

@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 
         public override void SetDefaults()
         {
-            Item.damage = 20;
+            Item.damage = 17;
             Item.DamageType = DamageClass.Melee;
             Item.width = 38;
             Item.height = 38;
@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Item.noUseGraphic = true;
             Item.channel = true;
             Item.shoot = ModContent.ProjectileType<AcornHammerProj>();
-            Item.shootSpeed = 12f;
+            Item.shootSpeed = 10f;
         }
     }
 

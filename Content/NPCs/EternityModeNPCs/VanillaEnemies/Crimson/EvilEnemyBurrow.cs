@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                 npc.TargetClosest();
                 if (npc.HasPlayerTarget && Main.player[npc.target] is Terraria.Player target && target.afkCounter < NPC.AFKTimeNeededForNoWorms && target.townNPCs < 2f && !Main.wallHouse[Main.tile[target.Center.ToTileCoordinates()].WallType])
                 {
-                    Burrow = Main.rand.NextBool(10);
+                    Burrow = Main.rand.NextBool(3, 10);
                 }
                 npc.netUpdate = true;
             }

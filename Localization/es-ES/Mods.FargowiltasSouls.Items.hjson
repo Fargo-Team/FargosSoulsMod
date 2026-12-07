@@ -4543,12 +4543,12 @@ ExplorerHat: {
 
 ExplorerBoots: {
 	// DisplayName: Explorer Boots
-	// Tooltip: Increases knockback by 20%
+	// Tooltip: Increases knockback by 12%
 }
 
 ExplorerVest: {
 	// DisplayName: Explorer Vest
-	// Tooltip: Increases knockback by 20%
+	// Tooltip: Increases knockback by 12%
 }
 
 Beel: {

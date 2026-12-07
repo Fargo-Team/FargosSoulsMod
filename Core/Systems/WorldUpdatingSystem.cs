@@ -162,6 +162,11 @@ namespace FargowiltasSouls.Core.Systems
                 EModeGlobalNPC.guardBoss = -1;
             }
             #endregion Hardmode
+
+            if (FargoSoulsGlobalNPC.WorkshopSpawnDecrease > 0)
+            {
+                FargoSoulsGlobalNPC.WorkshopSpawnDecrease -= 1f / (60 * 6f);
+            }
         }
 
         public override void PostUpdateWorld()

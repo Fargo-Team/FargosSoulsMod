@@ -44,11 +44,11 @@ namespace FargowiltasSouls.Content.Items.Materials
                 .Register();
 
             var r = CreateRecipe()
-                .AddRecipeGroup(RecipeGroupID.Wood, 5)
+                .AddRecipeGroup(RecipeGroupID.Wood, 3)
                 .AddRecipeGroup(RecipeGroupID.IronBar)
                 .AddTile(TileID.LivingLoom)
                 .DisableDecraft();
-            r.ReplaceResult(Type, 5);
+            r.ReplaceResult(Type, 3);
             r.Register();
         }
     }

@@ -1,8 +1,9 @@
-﻿ 
-using FargowiltasSouls.Content.Projectiles.Deathrays;
-using Microsoft.Xna.Framework;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 
@@ -10,6 +11,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class SparklingLoveDeathray2 : BaseDeathray
     {
+        const int MaxLength = 3000;
+        int Length = 10;
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.DeviDeathray.KEY;
         public SparklingLoveDeathray2() : base(60) { }
 
@@ -28,7 +31,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.friendly = true;
             Projectile.DamageType = Terraria.ModLoader.DamageClass.Summon;
             Projectile.FargoSouls().CanSplit = false;
-
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = 1;
             Projectile.hide = true;
         }
 
@@ -48,6 +52,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
+            }
+            if (Length < MaxLength)
+            {
+                Length += 50;
             }
             float num801 = 0.5f;
             Projectile.localAI[0] += 1f;
@@ -113,7 +121,40 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.Lovestruck, 300);
-            target.immune[Projectile.owner] = 1;
+        }
+
+        public float WidthFunction(float p)
+        {
+            var width = Projectile.width * Projectile.scale;
+            float i = 0.05f;
+            if (p < i)
+                width *= MathF.Pow(p / i, 0.25f);
+            return width;
+        }
+
+        public Color ColorFunction(float _) => Color.Lerp(Color.LightPink, Color.Red, 0.8f) * 2f;
+
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.GenericDeathray.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Shader ??= ShaderEffect.Projectiles.GenericDeathray.CreateAutoloadPass();
+
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedThinGlowStreak.Asset.Value;
+            float spd = 1f - Length / MaxLength;
+            Shader.Parameters.mainColor = new Color(240, 220, 240, 0).ToVector3();
+            Shader.Parameters.stretchAmount = 4;
+            Shader.Parameters.scrollSpeed = 1f + spd;
+            Shader.Parameters.uColorFadeScaler = 1f;
+            Shader.Parameters.useFadeIn = false;
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(6, Length);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 0, BlendState.AlphaBlend);
+
+            return false;
         }
     }
 }

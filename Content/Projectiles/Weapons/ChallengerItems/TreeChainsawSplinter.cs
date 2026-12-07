@@ -21,12 +21,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Melee;
-            Projectile.penetrate = 5;
+            Projectile.penetrate = 3;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 15;
             Projectile.ignoreWater = false;
             Projectile.tileCollide = true;
-
+            Projectile.ArmorPenetration = 10;
             //Projectile.scale = 1.5f;
         }
         public override void AI()

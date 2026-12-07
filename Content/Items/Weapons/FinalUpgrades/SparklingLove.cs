@@ -1,7 +1,7 @@
 ﻿using Daybreak.Common.Features.Rarities;
 using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -34,28 +34,24 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.knockBack = 14f;
             Item.width = 122;
             Item.height = 118;
-            Item.scale = 2f;
             Item.rare = ModContent.RarityType<SparklingLoveRarity>();
-            Item.UseSound = FargosSoundRegistry.DeviSwing;
+            Item.UseSound = FargosSoundRegistry.ThrowShort with { MaxInstances = -1, Pitch = 0.5f, Volume = 0.7f };
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.SparklingLove>();
             Item.value = Item.sellPrice(1);
             Item.noMelee = true; //no melee hitbox
             Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;
             Item.autoReuse = true;
-
         }
 
-        public override bool AltFunctionUse(Player player)
-        {
-            return true;
-        }
+        public override bool AltFunctionUse(Player player) => true;
 
         public override bool CanUseItem(Player player)
         {
             if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 Item.shoot = ModContent.ProjectileType<SparklingDevi>();
+                Item.UseSound = FargosSoundRegistry.DeviWyvernOrb with { MaxInstances = -1, Pitch = 0.5f, Volume = 0.7f };
                 Item.useStyle = ItemUseStyleID.Swing;
                 Item.DamageType = DamageClass.Summon;
                 Item.noUseGraphic = false;
@@ -67,6 +63,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             else
             {
                 Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.SparklingLove>();
+                Item.UseSound = FargosSoundRegistry.ThrowShort with { MaxInstances = -1, Pitch = 0.5f, Volume = 0.7f };
                 Item.useStyle = ItemUseStyleID.Swing;
                 Item.DamageType = DamageClass.Melee;
                 Item.noUseGraphic = true;
@@ -74,6 +71,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 Item.useAnimation = 27;
                 Item.useTime = 27;
                 Item.mana = 0;
+
+                if (player.ownedProjectileCounts[Item.shoot] > 0)
+                    return false;
             }
             return true;
         }
@@ -89,6 +89,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }
 
+        //fuckass sprite is too wide for swing usestyle
+        public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
+        {
+            Player player = drawInfo.drawPlayer;
+            int dir = ((float)player.itemAnimation / (float)player.itemAnimationMax < 2 / 3f ? 1 : -1) * player.direction;
+            drawData.position -= new Vector2(drawData.texture.Width / 4 * dir, 0);
+            return base.ModifyItemDraw(ref drawInfo, ref drawData, ref coloredDrawData, ref glowMaskDrawData);
+        }
+
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -97,7 +106,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             .AddIngredient<EternalEnergy>(30)
             .AddIngredient<AbomEnergy>(30)
             .AddIngredient<DeviatingEnergy>(30)
-            .AddIngredient<BrokenBlade>()
+            .AddIngredient<MatthewVanity>()
             .AddIngredient<BurningDesire>()
 
             .AddTile<CrucibleCosmosSheet>()

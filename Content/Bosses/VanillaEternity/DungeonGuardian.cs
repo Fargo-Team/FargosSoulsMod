@@ -57,7 +57,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
-            npc.boss = true;
             return base.SafePreAI(npc);
         }
 

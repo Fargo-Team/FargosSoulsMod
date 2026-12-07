@@ -20,6 +20,7 @@ public static class SparkleParticleEmitter
         particle.SetBasicInfo(BigSparkleTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedFadeInTime = 0.02f;
         particle.NormalizedFadeOutTime = 0.86f;
@@ -38,6 +39,7 @@ public static class SparkleParticleEmitter
         particle.SetBasicInfo(BigSparkleTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedFadeInTime = 0.02f;
         particle.NormalizedFadeOutTime = 0.86f;
@@ -59,6 +61,7 @@ public static class SparkleParticleEmitter
         particle.SetBasicInfo(SmallSparkleTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedFadeInTime = 0.02f;
         particle.NormalizedFadeOutTime = 0.86f;
@@ -77,6 +80,7 @@ public static class SparkleParticleEmitter
         particle.SetBasicInfo(SmallSparkleTexture);
         particle.MapSpawnSettings(settings);
         particle.ShouldDrawAdditively = settings.DrawAdditively ?? true;
+        particle.ShouldAdjustToLightingColor = settings.AdjustToLightColor ?? false;
 
         particle.NormalizedFadeInTime = 0.02f;
         particle.NormalizedFadeOutTime = 0.86f;

@@ -640,7 +640,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 dustPos.Y *= -1;
                 dustPos = dustPos.RotatedBy(rotationOffset - MathHelper.PiOver2);
 
-                int d = Dust.NewDust(position, 0, 0, DustID.GemAmethyst, 0);
+                int d = Dust.NewDust(position, 0, 0, DustID.CrystalSerpent_Pink, 0);
                 Main.dust[d].velocity = dustPos * 0.25f * spreadModifier + addedVel;
                 Main.dust[d].scale = 2f * scaleModifier;
                 Main.dust[d].noGravity = true;

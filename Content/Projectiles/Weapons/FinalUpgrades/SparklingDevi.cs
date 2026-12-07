@@ -1,8 +1,9 @@
-﻿ 
-using Microsoft.Xna.Framework;
+﻿using System;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.GameContent;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,11 +11,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class SparklingDevi : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DevianttSoul.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviBoss_Bosses.KEY;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
+            Main.projFrames[Projectile.type] = 12;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -96,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
                     Projectile.direction = Projectile.spriteDirection = Projectile.Center.X > targetPos.X ? 1 : -1;
 
-                    targetPos.X += 360 * Projectile.direction;
+                    targetPos.X += 180 * Projectile.direction;
 
                     if (Projectile.ai[0] == 100)
                     {
@@ -113,10 +114,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 if (++Projectile.frame >= 4)
                     Projectile.frame = 0;
             }
-
-            int num812 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height,
-                DustID.GemAmethyst, Projectile.velocity.X / 2, Projectile.velocity.Y / 2, 0, default, 1.5f);
-            Main.dust[num812].noGravity = true;
         }
 
         private void Movement(Vector2 targetPos, float speedModifier)
@@ -159,27 +156,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            Vector2 position = Projectile.GetDrawPosition();
+            Rectangle rectangle = new(80 * (Projectile.spriteDirection == -1 ? 3 : 2), 64 * Projectile.frame, 80, 64);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
+            Main.spriteBatch.PrepareForShaders();
+            ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.PinkDye);
+            shader.Apply(Projectile, new Terraria.DataStructures.DrawData?());
 
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                Color color27 = color26 * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                Color color27 = new(255, 255, 255, 75);
+                color27 = Projectile.GetAlpha(color27);
+                color27 *= 0.75f;
+                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.spriteBatch.ResetToDefault();
+
+            Main.EntitySpriteDraw(texture, position, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
 

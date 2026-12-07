@@ -41,13 +41,11 @@ namespace FargowiltasSouls.Content.Items.Misc
                 player.QuickSpawnItem(null, ItemID.TungstenHammer);
             }
 
-            player.QuickSpawnItem(null, ItemID.WaterCandle);
-
-            player.QuickSpawnItem(null, ItemID.Torch, 200);
-            player.QuickSpawnItem(null, ItemID.LesserHealingPotion, 15);
-            player.QuickSpawnItem(null, ItemID.RecallPotion, 15);
+            player.QuickSpawnItem(null, ItemID.Torch, 50);
+            player.QuickSpawnItem(null, ItemID.LesserHealingPotion, 5);
+            player.QuickSpawnItem(null, ItemID.RecallPotion, 5);
             if (Main.netMode != NetmodeID.SinglePlayer)
-                player.QuickSpawnItem(null, ItemID.WormholePotion, 15);
+                player.QuickSpawnItem(null, ItemID.WormholePotion, 5);
 
             player.QuickSpawnItem(null, ModContent.ItemType<EternityAdvisor>());
             player.QuickSpawnItem(null, ModContent.ItemType<EnchantedTree>());

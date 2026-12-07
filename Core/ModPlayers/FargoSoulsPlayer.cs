@@ -374,6 +374,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalEnchantActive = false;
             ChlorophyteEnchantActive = false;
 
+            ChlorophyteJoe[0] = ChlorophyteJoe[1] = ChlorophyteJoe[2] = false;
 
             VerdantMask = false;
             ApprenticeForceList = new List<int>();

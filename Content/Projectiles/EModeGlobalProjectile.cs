@@ -249,6 +249,10 @@ namespace FargowiltasSouls.Content.Projectiles
             binaryWriter.Write(Jammed);
             binaryWriter.Write(projectile.decidesManualFallThrough);
             binaryWriter.Write(projectile.shouldFallThrough);
+            if (projectile.type == ProjectileID.CursedFlameHostile)
+            {
+                binaryWriter.Write(projectile.tileCollide);
+            }
         }
 
         public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
@@ -257,6 +261,10 @@ namespace FargowiltasSouls.Content.Projectiles
             Jammed = binaryReader.ReadBoolean();
             projectile.decidesManualFallThrough = binaryReader.ReadBoolean();
             projectile.shouldFallThrough = binaryReader.ReadBoolean();
+            if (projectile.type == ProjectileID.CursedFlameHostile)
+            {
+                projectile.tileCollide = binaryReader.ReadBoolean();
+            }
         }
 
 
@@ -879,7 +887,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.netUpdate = true;
                     }
                     break;
-
+                case ProjectileID.CursedFlameHostile:
+                    if (NPC.AnyNPCs(NPCID.EaterofWorldsHead))
+                    {
+                        projectile.tileCollide = false;
+                    }
+                    break;
                 default:
                     break;
 
@@ -1683,7 +1696,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
                     break;
-
                 default:
                     break;
             }

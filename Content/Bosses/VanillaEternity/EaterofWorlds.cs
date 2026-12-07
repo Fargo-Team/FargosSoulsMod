@@ -187,11 +187,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
             int firstEater = NPC.FindFirstNPC(npc.type);
-            if (npc.whoAmI == firstEater)
-            {
-                binaryWriter.Write(Attack);
-                binaryWriter.Write(OldAttack);
-            }
+            binaryWriter.Write(Attack);
+            binaryWriter.Write(OldAttack);
             binaryWriter.Write(SpawnTimer);
             binaryWriter.Write(AttackTimer);
         }
@@ -201,10 +198,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
             int firstEater = NPC.FindFirstNPC(npc.type);
+            int attack = binaryReader.ReadInt32(); //always write and read these to prevent underflow
+            int oldattack = binaryReader.ReadInt32();
             if (npc.whoAmI == firstEater)
             {
-                Attack = binaryReader.ReadInt32();
-                OldAttack = binaryReader.ReadInt32();
+                Attack = attack;
+                OldAttack = oldattack;
             }
             SpawnTimer = binaryReader.ReadInt32();
             AttackTimer = binaryReader.ReadInt32();
@@ -547,7 +546,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, angle * Main.rand.NextFloat(10f, 14f),
                                 ProjectileID.CursedFlameHostile, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                         if (p.IsWithinBounds(Main.maxProjectiles))
+                        {
                             Main.projectile[p].tileCollide = false;
+                            Main.projectile[p].netUpdate = true;
+                        }
+                        
                     }
 
                 }

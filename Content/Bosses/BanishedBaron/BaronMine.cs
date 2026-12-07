@@ -67,10 +67,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.WriteVector2(Origin);
+            writer.Write(Projectile.rotation);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Origin = reader.ReadVector2();
+            Projectile.rotation = reader.ReadSingle();
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -86,9 +88,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void AI()
         {
             bool light = Underwater;
-            if (Projectile.localAI[0] == 0)
+            if (Projectile.localAI[0] == 0 && FargoSoulsUtil.HostCheck)
             {
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                Projectile.netUpdate = true;
             }
             float modifier = Floating ? 0.4f : 1f;
             Projectile.rotation += modifier * MathHelper.ToRadians(Projectile.velocity.Length());

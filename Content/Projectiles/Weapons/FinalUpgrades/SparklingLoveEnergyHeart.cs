@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
             Projectile.timeLeft = 90;
             Projectile.extraUpdates = 1;
-
+            Projectile.scale = 1.5f;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
@@ -43,7 +43,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             {
                 Projectile.localAI[0] = Projectile.Center.X;
                 Projectile.localAI[1] = Projectile.Center.Y;
-                SoundEngine.PlaySound(SoundID.Item44, Projectile.Center);
             }
 
             Projectile.rotation = Projectile.ai[0];

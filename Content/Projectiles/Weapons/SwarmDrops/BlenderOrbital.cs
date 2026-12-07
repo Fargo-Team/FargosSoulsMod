@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 float distNum = proj.As<BlenderYoyoProj>().secondaryYoyo ? 40 : 75;
 
                 //rotation mumbo jumbo
-                float distanceFromPlayer = distNum + distNum * (1 - (float)Math.Cos(Projectile.localAI[1])); // + Projectile.ai[0] * 32;
+                float distanceFromPlayer = distNum + (distNum * (1 - (float)Math.Cos(Projectile.localAI[1])) / 2); // + Projectile.ai[0] * 32;
 
                 Vector2 offset = new Vector2(distanceFromPlayer, 0f).RotatedBy(Projectile.ai[1]);
                 Vector2 oldCenter = Projectile.Center - offset;
@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Projectile.IsFinalExtraUpdate())
             {
-                if (Main.rand.NextBool(5))
+                if (Main.rand.NextBool(12))
                 {
                     Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.JungleSpore, Alpha: 100, Scale: 0.7f * Projectile.scale);
                     d.noGravity = true;

@@ -317,7 +317,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 d.position.Y += 4f;
             }
 
-            if (player.HasEffectEnchant<LeadEffect>() && Main.rand.NextBool(8))
+            if (player.HasEffectEnchant<LeadPoisonEffect>() && Main.rand.NextBool(8))
             {
                 Dust d = Dust.NewDustDirect(position, width, height, DustID.Lead, Alpha: 150);
                 d.noGravity = true;
@@ -1301,7 +1301,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
                 && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default && !projectile.minion && !projectile.sentry
-                && ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.MinionContactDamage(projectile) != false)
+                && ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.MinionContactDamage(projectile) != false && ItemSource)
             {
                 FlaskLikeVisuals(player, projectile.position, projectile.width, projectile.height, projectile.velocity);
             }
@@ -1365,7 +1365,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
         {
             if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
-                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default && ItemSource)
             {
                 FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight, projectile.velocity);
             }

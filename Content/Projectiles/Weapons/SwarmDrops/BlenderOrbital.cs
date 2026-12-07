@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
-            ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.TrailingMode[Type] = 3;
         }
 
         public override void SetDefaults()
@@ -61,14 +61,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             else
             {
                 Projectile proj = Main.projectile[byIdentity];
+                float distNum = proj.As<BlenderYoyoProj>().secondaryYoyo ? 40 : 75;
 
                 //rotation mumbo jumbo
-                float distanceFromPlayer = 75 + 75 * (1 - (float)Math.Cos(Projectile.localAI[1])); // + Projectile.ai[0] * 32;
+                float distanceFromPlayer = distNum + distNum * (1 - (float)Math.Cos(Projectile.localAI[1])); // + Projectile.ai[0] * 32;
 
                 Vector2 offset = new Vector2(distanceFromPlayer, 0f).RotatedBy(Projectile.ai[1]);
                 Vector2 oldCenter = Projectile.Center - offset;
                 Vector2 desiredPos = proj.Center + offset;
-                Projectile.position += Vector2.Lerp(oldCenter, proj.Center, 0.05f) - oldCenter;
+                Projectile.position += Vector2.Lerp(oldCenter, proj.Center, proj.As<BlenderYoyoProj>().secondaryYoyo ? 0.2f : 0.05f) - oldCenter;
                 Projectile.position += (Main.player[Projectile.owner].position - Main.player[Projectile.owner].oldPosition) / 2;
                 Projectile.Center = Vector2.Lerp(Projectile.Center, desiredPos, 0.1f);
                 float rotation = MathHelper.Pi / 20 / Projectile.MaxUpdates * 0.75f;
@@ -102,7 +103,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(SoundID.Item22 with { Volume = 1.5f, Pitch = 1f, MaxInstances = 2 }, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item22 with { Pitch = 1f, MaxInstances = 2 }, Projectile.Center);
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -120,7 +121,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i += 0.5f)
+            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
                 Color color27 = Color.LightGreen * Projectile.Opacity * 0.5f;
                 color27.A = 100;
@@ -128,11 +129,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
                 if (max0 < 0)
                     continue;
-                float num165 = Projectile.oldRot[max0];
                 Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
                 center += Projectile.Size / 2;
                 float scale = Projectile.scale - (0.05f * (i - 1));
-                Main.EntitySpriteDraw(texture2D13, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, Projectile.rotation, origin2, scale, effects, 0);
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);

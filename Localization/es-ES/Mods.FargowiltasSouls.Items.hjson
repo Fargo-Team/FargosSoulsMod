@@ -3377,6 +3377,7 @@ Extra: {
 	// MeleeSummonHybrid: melee and summon damage
 	// SpaceBreathImmunity: Grants immunity to suffocation in space on Eternity Mode
 	// ConsumeBossSummon: Non-consumable until boss is defeated
+	// ChlorophyteJoe: "[c/32CD32:Chlorophyte Joe]"
 }
 
 GravityTestItem: {
@@ -4543,12 +4544,12 @@ ExplorerHat: {
 
 ExplorerBoots: {
 	// DisplayName: Explorer Boots
-	// Tooltip: Increases knockback by 20%
+	// Tooltip: Increases knockback by 12%
 }
 
 ExplorerVest: {
 	// DisplayName: Explorer Vest
-	// Tooltip: Increases knockback by 20%
+	// Tooltip: Increases knockback by 12%
 }
 
 Beel: {

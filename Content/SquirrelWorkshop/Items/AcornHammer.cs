@@ -244,7 +244,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             {
                 Projectile.Center = Vector2.Lerp(Projectile.Center, player.Center, 0.5f); //to make it aim more accurately to the mouse
                 if (Main.myPlayer == Projectile.owner)
-                    Projectile.velocity = Projectile.Center.DirectionTo(Main.MouseWorld) * player.HeldItem.shootSpeed;
+                    Projectile.velocity = Projectile.Center.DirectionTo(Main.MouseWorld) * player.HeldItem.shootSpeed * player.GetAttackSpeed(DamageClass.Melee);
                 thrown = true;
                 Projectile.timeLeft = 120;
                 Projectile.ownerHitCheck = false;

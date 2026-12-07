@@ -977,14 +977,14 @@ namespace FargowiltasSouls.Core.Globals
 
             return multiplier;
         }
-
+        public static float WorkshopSpawnDecrease;
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             if (SquirrelWorkshopBiome.InBiome(player))
             {
-                spawnRate = (int)(spawnRate * 2f);
+                spawnRate = (int)(spawnRate * (2f + WorkshopSpawnDecrease));
                 maxSpawns *= (int)(maxSpawns * 0.3f);
             }
 

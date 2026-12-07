@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
             Main.tileBlockLight[Type] = true;
             DustType = DustID.t_LivingWood;
 
-            MineResist = 0.2f;
+            MineResist = 0.5f;
             AddMapEntry(new(151, 107, 75));
         }
     }

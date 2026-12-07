@@ -28,26 +28,11 @@ namespace FargowiltasSouls.Content.Items.Misc
         // todo: move to ModifyItemLoot? seems like a better solution here
         public override void RightClick(Player player)
         {
-            if (WorldGen.SavedOreTiers.Silver == TileID.Silver)
-            {
-                player.QuickSpawnItem(null, ItemID.SilverPickaxe);
-                player.QuickSpawnItem(null, ItemID.SilverAxe);
-                player.QuickSpawnItem(null, ItemID.SilverHammer);
-            }
-            else
-            {
-                player.QuickSpawnItem(null, ItemID.TungstenPickaxe);
-                player.QuickSpawnItem(null, ItemID.TungstenAxe);
-                player.QuickSpawnItem(null, ItemID.TungstenHammer);
-            }
-
-            player.QuickSpawnItem(null, ItemID.WaterCandle);
-
-            player.QuickSpawnItem(null, ItemID.Torch, 200);
-            player.QuickSpawnItem(null, ItemID.LesserHealingPotion, 15);
-            player.QuickSpawnItem(null, ItemID.RecallPotion, 15);
+            player.QuickSpawnItem(null, ItemID.Torch, 50);
+            player.QuickSpawnItem(null, ItemID.LesserHealingPotion, 5);
+            player.QuickSpawnItem(null, ItemID.RecallPotion, 5);
             if (Main.netMode != NetmodeID.SinglePlayer)
-                player.QuickSpawnItem(null, ItemID.WormholePotion, 15);
+                player.QuickSpawnItem(null, ItemID.WormholePotion, 5);
 
             player.QuickSpawnItem(null, ModContent.ItemType<EternityAdvisor>());
             player.QuickSpawnItem(null, ModContent.ItemType<EnchantedTree>());

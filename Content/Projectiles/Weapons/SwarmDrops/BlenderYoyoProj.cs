@@ -69,6 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
             }
 
+
             return base.PreAI();
         }
         public override void AI()
@@ -169,7 +170,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 180);
-            SoundEngine.PlaySound(SoundID.Item22 with { Volume = 1.5f, Pitch = 1f, MaxInstances = 2 }, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item22 with { Pitch = 1f, MaxInstances = 2 }, Projectile.Center);
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -243,7 +244,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i += 0.5f)
+            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
                 Color color27 = Color.LightGreen * Projectile.Opacity * 0.5f;
                 color27.A = 100;

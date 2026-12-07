@@ -16,6 +16,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool EridanusSet;
         public bool EridanusEmpower;
         public int EridanusTimer;
+
+        public bool[] ChlorophyteJoe = new bool[3];
         #endregion
 
         #region minions

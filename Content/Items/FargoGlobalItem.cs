@@ -26,6 +26,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Drawing;
 using System.Linq;
 using Terraria;
@@ -52,6 +53,15 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
+            var modPlayer = player.FargoSouls();
+
+            if (item.type == ModContent.ItemType<ChlorophyteEnchant>())
+                modPlayer.ChlorophyteJoe[0] = true;
+            if (item.type == ModContent.ItemType<PureHeart>())
+                modPlayer.ChlorophyteJoe[1] = true;
+            if (item.type == ModContent.ItemType<DubiousCircuitry>())
+                modPlayer.ChlorophyteJoe[2] = true;
+
             if (player.manaCost <= 0f) player.manaCost = 0f;
 
             if (item.ModItem is BaseEnchant)
@@ -448,6 +458,13 @@ namespace FargowiltasSouls.Content.Items
             Player player = Main.LocalPlayer;
             if (item.type == ItemID.PiercingStarlight)
                 tooltips.Add(new TooltipLine(Mod, "StarlightTungsten", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.StarlightTungsten")));
+
+            if (item.type is ItemID.ChlorophyteHeadgear or ItemID.ChlorophyteHelmet or ItemID.ChlorophyteMask && player.armor[1]?.type == ItemID.ChlorophytePlateMail && player.armor[2]?.type == ItemID.ChlorophyteGreaves)
+            {
+                var modPlayer = player.FargoSouls();
+                if (modPlayer.ChlorophyteJoe[0] && modPlayer.ChlorophyteJoe[1] && modPlayer.ChlorophyteJoe[2])
+                    tooltips.Add(new TooltipLine(Mod, "ChlorophyteJoe", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ChlorophyteJoe")));
+            }
 
             if (item.potion || item.healLife > 0)
             {

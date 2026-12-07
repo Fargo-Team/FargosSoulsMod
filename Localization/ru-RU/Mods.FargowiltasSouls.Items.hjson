@@ -3405,6 +3405,7 @@ Extra: {
 	MeleeSummonHybrid: ед. ближнего и призывательного урона
 	SpaceBreathImmunity: Даёт иммунитет к удушью в космосе в режиме Вечность
 	ConsumeBossSummon: Не расходуется до победы над боссом
+	// ChlorophyteJoe: "[c/32CD32:Chlorophyte Joe]"
 }
 
 GravityTestItem: {

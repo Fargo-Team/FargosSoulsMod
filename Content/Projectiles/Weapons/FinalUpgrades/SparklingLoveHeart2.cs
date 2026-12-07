@@ -24,8 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Lovestruck, 300);
-            target.immune[Projectile.owner] = 1;
+            base.OnHitNPC(target, hit, damageDone);
         }
     }
 }

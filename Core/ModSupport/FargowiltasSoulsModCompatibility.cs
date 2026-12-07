@@ -202,7 +202,6 @@ namespace FargowiltasSouls
                         ModContent.ItemType<DeviatingEnergy>(),
                         ModContent.ItemType<DeviTrophy>(),
                         ModContent.ItemType<ChibiHat>(),
-                        ModContent.ItemType<BrokenBlade>()
                     ],
                     [ModContent.ItemType<DevisCurse>()],
                     true

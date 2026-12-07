@@ -249,6 +249,10 @@ namespace FargowiltasSouls.Content.Projectiles
             binaryWriter.Write(Jammed);
             binaryWriter.Write(projectile.decidesManualFallThrough);
             binaryWriter.Write(projectile.shouldFallThrough);
+            if (projectile.type == ProjectileID.CursedFlameHostile)
+            {
+                binaryWriter.Write(projectile.tileCollide);
+            }
         }
 
         public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
@@ -257,6 +261,10 @@ namespace FargowiltasSouls.Content.Projectiles
             Jammed = binaryReader.ReadBoolean();
             projectile.decidesManualFallThrough = binaryReader.ReadBoolean();
             projectile.shouldFallThrough = binaryReader.ReadBoolean();
+            if (projectile.type == ProjectileID.CursedFlameHostile)
+            {
+                projectile.tileCollide = binaryReader.ReadBoolean();
+            }
         }
 
 
@@ -274,7 +282,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Projectile? sourceProj = null;
 
-            if (projectile.owner.IsWithinBounds(Main.maxPlayers) && (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere || projectile.aiStyle == ProjAIStyleID.SmallProximityExplosion))
+            if (projectile.owner.IsWithinBounds(Main.maxPlayers) && (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere || projectile.aiStyle == ProjAIStyleID.SmallProximityExplosion || projectile.aiStyle == ProjAIStyleID.MedusaRay))
             {
                 if (source is not null)
                 {
@@ -285,7 +293,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     FargoSoulsUtil.GetOrigin(projectile, source, out sourceProj);
                     SourceItemType = projectile.FargoSouls().SourceItemType;
 
-                    if (sourceProj is not null && sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || FargoSoulsGlobalProjectile.DoesNotAffectHuntressType.Contains(sourceProj.type) || sourceProj.aiStyle == ProjAIStyleID.MagnetSphere))
+                    if (sourceProj is not null && sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || FargoSoulsGlobalProjectile.DoesNotAffectHuntressType.Contains(sourceProj.type) || sourceProj.aiStyle == ProjAIStyleID.MagnetSphere || projectile.aiStyle == ProjAIStyleID.SmallProximityExplosion || projectile.aiStyle == ProjAIStyleID.MedusaRay))
                     {// reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
                         projectile.FargoSouls().ItemSource = true;
                     }
@@ -879,7 +887,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.netUpdate = true;
                     }
                     break;
-
+                case ProjectileID.CursedFlameHostile:
+                    if (NPC.AnyNPCs(NPCID.EaterofWorldsHead))
+                    {
+                        projectile.tileCollide = false;
+                    }
+                    break;
                 default:
                     break;
 
@@ -1683,7 +1696,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
                     break;
-
                 default:
                     break;
             }

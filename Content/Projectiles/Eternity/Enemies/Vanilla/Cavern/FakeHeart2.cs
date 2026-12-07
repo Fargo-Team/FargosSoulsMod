@@ -54,13 +54,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.Opacity = 0.75f;
             Projectile.rotation = Projectile.velocity.X / 30f;
 
-            if (Projectile.timeLeft % 1 == 0)
-            {
-                Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)) * Projectile.Opacity, Color.Transparent, 0.25f);
-                Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f * 0.5f, 1f, 20, false);
-                p.Rotation = Projectile.rotation;
-                p.Spawn();
-            }
+            Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)) * Projectile.Opacity, Color.Transparent, 0.25f);
+            Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f * 0.5f, 1f, 20, false);
+            p.Rotation = Projectile.rotation;
+            p.Spawn();
 
             Player target = FargoSoulsUtil.PlayerExists(TargetID);
             if (target != null)

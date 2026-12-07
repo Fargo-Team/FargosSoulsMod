@@ -1,6 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
  
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -46,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddRecipeGroup("Wood", 20)
+                .AddIngredient<Planks>(20)
                 .AddRecipeGroup("FargowiltasSouls:AnySquirrel")
                 .AddTile(TileID.WorkBenches)
                 .DisableDecraft()

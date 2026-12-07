@@ -407,7 +407,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         NPC.knockBackResist = 0f;
                         NPC.dontTakeDamage = true;
                         float burrowTime = 4 * 12;
-                        float unburrowTime = 90;
+                        float unburrowTime = 140;
 
                         Timer++;
 

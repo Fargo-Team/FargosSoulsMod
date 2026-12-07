@@ -85,23 +85,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     }
                     return false;
                 }
-                float jTimer = Math.Min(Main.projectile[Javelin].ai[1], 120);
-
-                npc.velocity.X = npc.direction * MathHelper.Lerp(0, 3f, jTimer / 120);
-
-
-                if (jTimer >= 100)
+                if (Javelin != -1)
                 {
-                    SparkParticleEmitter.SpawnSpark(new()
-                    {
-                        SpawnPosition = npc.Top - npc.spriteDirection * npc.width * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY,
-                        Velocity = -npc.velocity * 0.5f,
-                        DrawColor = Color.Green,
-                        Scale = new(0.3f),
-                        Lifetime = 8
-                    });
-                }
+                    float jTimer = Math.Min(Main.projectile[Javelin].ai[1], 120);
 
+                    npc.velocity.X = npc.direction * MathHelper.Lerp(0, 3f, jTimer / 120);
+
+
+                    if (jTimer >= 100)
+                    {
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = npc.Top - npc.spriteDirection * npc.width * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY,
+                            Velocity = -npc.velocity * 0.5f,
+                            DrawColor = Color.Green,
+                            Scale = new(0.3f),
+                            Lifetime = 8
+                        });
+                    }
+                }
                 return false;
             }
 

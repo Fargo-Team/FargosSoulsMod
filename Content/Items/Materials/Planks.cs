@@ -42,6 +42,14 @@ namespace FargowiltasSouls.Content.Items.Materials
             CreateRecipe()
                 .AddIngredient<PlanksFence>(4)
                 .Register();
+
+            var r = CreateRecipe()
+                .AddRecipeGroup(RecipeGroupID.Wood, 3)
+                .AddRecipeGroup(RecipeGroupID.IronBar)
+                .AddTile(TileID.LivingLoom)
+                .DisableDecraft();
+            r.ReplaceResult(Type, 3);
+            r.Register();
         }
     }
 }

@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static int BaseDamage(Player player)
         {
-            return (int)player.GetTotalDamage(player.FargoSouls().StrongestClass).ApplyTo(player.ForceEffect<NinjaEffect>() ? 38 : 10);
+            return (int)player.GetTotalDamage(player.FargoSouls().StrongestClass).ApplyTo(player.ForceEffect<NinjaEffect>() ? 38 : 13);
         }
         public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
         {

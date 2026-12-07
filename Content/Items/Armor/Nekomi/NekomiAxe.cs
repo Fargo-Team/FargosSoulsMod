@@ -1,11 +1,14 @@
 ﻿
+using System;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -37,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             Projectile.tileCollide = false;
             Projectile.timeLeft = 65;
             Projectile.aiStyle = -1;
-            Projectile.scale = 4f;
+            Projectile.scale = 0f;
             Projectile.penetrate = -1;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
@@ -58,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 Projectile devi = Main.projectile[byIdentity];
                 if (Projectile.timeLeft > 15)
                 {
-                    Vector2 offset = new Vector2(0, -360).RotatedBy(Math.PI / 4 * devi.spriteDirection);
+                    Vector2 offset = new Vector2(0, -90 * Projectile.scale).RotatedBy(Math.PI / 4 * devi.spriteDirection);
                     Projectile.Center = devi.Center + offset;
                     Projectile.rotation = (float)Math.PI / 4 * devi.spriteDirection - (float)Math.PI / 4;
                 }
@@ -68,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                         Projectile.rotation = (float)Math.PI / 4 * devi.spriteDirection - (float)Math.PI / 4;
 
                     Projectile.rotation -= (float)Math.PI / 15 * devi.spriteDirection * 0.75f;
-                    Vector2 offset = new Vector2(0, -360).RotatedBy(Projectile.rotation + (float)Math.PI / 4);
+                    Vector2 offset = new Vector2(0, -90 * Projectile.scale).RotatedBy(Projectile.rotation + (float)Math.PI / 4);
                     Projectile.Center = devi.Center + offset;
                 }
 
@@ -76,15 +79,12 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
                 Projectile.localAI[1] = devi.velocity.ToRotation();
 
-                if (Projectile.localAI[0] == 0)
-                {
-                    Projectile.localAI[0] = 1;
-                    if (Projectile.owner == Main.myPlayer)
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -14);
-                    SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
+                if (Projectile.timeLeft == 18)
+                    SoundEngine.PlaySound(FargosSoundRegistry.DeviAxeImpact, Projectile.Center);
 
-                    MakeDust();
-                }
+                if (Projectile.scale < 2f)
+                    Projectile.scale += 0.1f;
+                Projectile.Resize((int)(110 * Projectile.scale), (int)(110 * Projectile.scale));
             }
             else if (Projectile.owner == Main.myPlayer && Projectile.timeLeft < 60)
             {
@@ -93,41 +93,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             }
         }
 
-        private void MakeDust()
-        {
-            const int scaleCounter = 3;
-
-            Vector2 start = Projectile.width * Vector2.UnitX.RotatedBy(Projectile.rotation - (float)Math.PI / 4);
-            if (Math.Abs(start.X) > Projectile.width / 2) //bound it so its always inside Projectile's hitbox
-                start.X = Projectile.width / 2 * Math.Sign(start.X);
-            if (Math.Abs(start.Y) > Projectile.height / 2)
-                start.Y = Projectile.height / 2 * Math.Sign(start.Y);
-            int length = (int)start.Length();
-            start = Vector2.Normalize(start);
-            float scaleModifier = scaleCounter / 3f + 0.5f;
-            for (int j = -length; j <= length; j += 80)
-            {
-                Vector2 dustPoint = Projectile.Center + start * j;
-                dustPoint.X -= 23;
-                dustPoint.Y -= 23;
-
-                for (int index1 = 0; index1 < 15; ++index1)
-                {
-                    int index2 = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), scaleModifier * 2.5f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].velocity *= 16f * scaleModifier;
-                    int index3 = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), scaleModifier);
-                    Main.dust[index3].velocity *= 8f * scaleModifier;
-                    Main.dust[index3].noGravity = true;
-                }
-
-                for (int i = 0; i < 5; i++)
-                {
-                    int d = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), Main.rand.NextFloat(1f, 2f) * scaleModifier);
-                    Main.dust[d].velocity *= Main.rand.NextFloat(1f, 4f) * scaleModifier;
-                }
-            }
-        }
         int bossCap = 0;
         public override bool? CanHitNPC(NPC target)
         {
@@ -161,41 +126,49 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             if (Main.LocalPlayer.active)
                 CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
-            MakeDust();
+            Projectile.Resize(800, 800);
+            for (int i = 0; i < 3; i++)
+                Projectile.Damage();
 
-            for (int i = -1; i <= 1; i += 2)
+            int sparkDuration = 40;
+            float radius = 400f;
+            float sparkVel = radius / sparkDuration;
+            int sparkAmt = (int)(100f);
+            for (int i = 0; i < sparkAmt; i++)
             {
-                for (int j = 0; j < 50; j++)
-                {
-                    int d = Dust.NewDust(Projectile.Center, 0, 0, DustID.Smoke, i * 3f, 0f, 50, default, 3f);
-                    Main.dust[d].noGravity = Main.rand.NextBool();
-                    Main.dust[d].velocity *= Main.rand.NextFloat(3f);
-                }
+                Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                vel *= 24f;
+                vel = vel * 0.6f + 0.4f * sparkVel * vel.SafeNormalize(Vector2.UnitX);
+                Vector2 sparkoff = Main.rand.NextVector2Circular(radius, radius);
+                sparkoff /= 30;
 
-                for (int j = 0; j < 15; j++)
+                SparkParticleEmitter.SpawnSparkWithBloom(new()
                 {
-                    int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                    Main.gore[gore].velocity.X += j / 3f * i;
-                    Main.gore[gore].velocity.Y += Main.rand.NextFloat(2f);
-                }
+                    SpawnPosition = Projectile.Center + sparkoff,
+                    Velocity = vel,
+                    DrawColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat()),
+                    Scale = new(1f),
+                    Lifetime = sparkDuration
+                }, Color.White);
             }
 
-            for (int j = 0; j < 15; j++)
+            for (int i = 0; i < 60f; i++)
             {
-                for (int i = 0; i < 2; i++)
+                Vector2 pos;
+                Color fireColor;
+                for (int j = 0; j < 12; j++)
                 {
-                    int d = Dust.NewDust(Projectile.Center, 0, 0, DustID.Smoke, 0, 0f, 50, default, 4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 3f;
-                    Main.dust[d].velocity *= Main.rand.NextFloat(3f);
+                    pos = Projectile.Center + Main.rand.NextVector2Circular(4, 4);
+                    fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
+                    FireParticle fire = new(pos, 40f * (pos - Projectile.Center).SafeNormalize(Vector2.One) * (2 + 0.5f * (pos - Projectile.Center).Length()) * Main.rand.NextFloat(0.2f, 0.5f), fireColor, 4 * (int)(Main.rand.Next(25, 40)), 0.5f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: true);
+                    fire.Spawn();
                 }
 
-                if (Main.rand.NextBool(3))
-                {
-                    int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64), 0.5f);
-                    Main.gore[gore].velocity.Y -= 3f;
-                    Main.gore[gore].velocity *= Main.rand.NextFloat(2f);
-                }
+
+                pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+                fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
+                var part = new SmokeCloudParticle(pos, 0.2f * (pos - Projectile.Center) * Main.rand.NextFloat(0.2f, 0.5f), fireColor, 60, 0.5f * Projectile.scale, 1f);
+                part.Spawn();
             }
 
             SoundEngine.PlaySound(SoundID.NPCDeath6 with { Volume = 1.5f }, Projectile.Center);
@@ -203,7 +176,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -14);
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.DD2OgreSmash, 0, 0f, Main.myPlayer);
             }
         }
@@ -237,15 +209,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i] + rotationOffset;
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            Main.spriteBatch.ResetToDefault();
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation + rotationOffset, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(new Color(255, 255, 255, 150) * Projectile.Opacity * 0.75f), Projectile.rotation + rotationOffset, origin2, Projectile.scale, effects, 0);
             Texture2D texture2D14 = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove_glow.Asset.Value;
-            Main.EntitySpriteDraw(texture2D14, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White * Projectile.Opacity, Projectile.rotation + rotationOffset, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D14, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Color.White * Projectile.Opacity, Projectile.rotation + rotationOffset, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

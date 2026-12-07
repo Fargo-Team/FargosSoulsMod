@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
+using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -452,6 +453,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
         public override void HitEffect(NPC.HitInfo hit)
         {
+            if (NPC.life <= 0)
+                FargoSoulsGlobalNPC.WorkshopSpawnDecrease += 3f;
+
             if (Main.dedServ)
                 return;
 

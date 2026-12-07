@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Explorer
 
         public override void UpdateEquip(Player player)
         {
-            player.GetKnockback(DamageClass.Generic) += 0.2f;
+            player.GetKnockback(DamageClass.Generic) += 0.12f;
         }
 
         public override void AddRecipes()

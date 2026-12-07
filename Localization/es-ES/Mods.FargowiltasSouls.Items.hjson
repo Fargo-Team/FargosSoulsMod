@@ -2720,7 +2720,7 @@ KamikazeSquirrelStaff: {
 	/* Tooltip:
 		'''
 		Summons an improvised squirrel to fight for you
-		Hits quickly but with 25% tag damage
+		Hits quickly at the expense of 25% tag damage
 		'Don't leave them unattended...'
 		''' */
 }

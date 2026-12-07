@@ -68,8 +68,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile.velocity = Vector2.Zero;
                 }
             }
-            if (hitTimer > 10)
-                Projectile.aiStyle = -1;
 
             return base.PreAI();
         }

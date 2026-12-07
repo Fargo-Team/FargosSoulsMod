@@ -33,6 +33,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.idStaticNPCHitCooldown = 15;
             Projectile.hide = true;
             Projectile.noEnchantmentVisuals = true;
+
+            Projectile.Opacity = 0.25f;
         }
 
         public override void SendExtraAI(BinaryWriter writer)

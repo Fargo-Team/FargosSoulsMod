@@ -1606,7 +1606,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             if (!playerInvulTriggered && ModeHandler.EternityMode)
             {
-                Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, ModContent.ItemType<BrokenBlade>());
                 if (Main.bloodMoon && SoulConfig.Instance.PatreonTopHat)
                     Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, ModContent.ItemType<VermillionTopHat>());
             }

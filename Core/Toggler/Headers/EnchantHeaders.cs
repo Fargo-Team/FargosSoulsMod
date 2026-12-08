@@ -9,12 +9,6 @@ namespace FargowiltasSouls.Core.Toggler.Content
         public override float Priority => 0;
         public override string SortCategory => "Enchantments";
     }
-    public class DefaultHeader : Header
-    {
-        public override int Item => ModContent.ItemType<TogglerIconItem>();
-        public override float Priority => -1e10f;
-        public override string SortCategory => "Enchantments";
-    }
     public class TimberHeader : EnchantHeader
     {
         public override int Item => ModContent.ItemType<TimberForce>();

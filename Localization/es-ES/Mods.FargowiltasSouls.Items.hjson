@@ -3403,12 +3403,6 @@ InstaCoffinChamber: {
 		''' */
 }
 
-// Dummy Item
-TogglerIconItem: {
-	// DisplayName: Toggler Icon Item
-	// Tooltip: ""
-}
-
 RazorContainer: {
 	// DisplayName: Razor Container
 	/* Tooltip:

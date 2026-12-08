@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items
                 tooltips.Add(new TooltipLine(Mod, $"{Mod.Name}:Eternity", Language.GetTextValue($"Mods.FargowiltasSouls.Items.Extra.EternityItem")));
             if (HasDisabledEffects)
             {
-                string text = $"[i:{ModContent.ItemType<TogglerIconItem>()}] [c/BC5252:{Language.GetTextValue($"Mods.FargowiltasSouls.Items.Extra.DisabledEffects")}]";
+                string text = $"[s:Fargowiltas/SoulToggler] [c/BC5252:{Language.GetTextValue($"Mods.FargowiltasSouls.Items.Extra.DisabledEffects")}]";
                 tooltips.Add(new TooltipLine(Mod, $"{Mod.Name}:DisabledEffects", text));
             }
             int damage = DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling);

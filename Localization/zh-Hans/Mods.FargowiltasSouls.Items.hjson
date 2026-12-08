@@ -3518,12 +3518,6 @@ InstaCoffinChamber: {
 		''' */
 }
 
-// Dummy Item
-TogglerIconItem: {
-	DisplayName: 饰品效果切换图标
-	Tooltip: ""
-}
-
 RazorContainer: {
 	DisplayName: 利刃收纳盒
 	Tooltip:

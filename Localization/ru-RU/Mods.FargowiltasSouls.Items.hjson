@@ -1056,11 +1056,8 @@ LithosphericLantern: {
 	Tooltip:
 		'''
 		Даёт иммунитет к ослаблениям, затрудняющим передвижение или портящим здоровье (удерживайте [c/FF3399:{0}] для полного списка)
-		[i:FargowiltasSouls/CrystalSkull] Враги с меньшей вероятностью атакуют вас
-		[i:FargowiltasSouls/CrystalSkull] Даёт мрачный фонарь, который заряжает теневую энергию, пока вы атакуете; прекратите атаковать, чтобы выпустить энергию в виде духов
-		[i:FargowiltasSouls/WretchedPouch] При полном заряде выпускает концентрированный луч теневого пламени
-		[i:FargowiltasSouls/DreadShell] Контратака аннулирует урон и накладывает на врагов проклятие
-		[i:FargowiltasSouls/WyvernFeather] С проклятых врагов при получении урона падают перья, пополняющие теневую энергию и время полёта
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Призывает мрачный фонарь, который заряжает энергию, пока вы атакуете; при полном заряде выпускает луч теневого пламени
+		[i:FargowiltasSouls/DreadShell][i:FargowiltasSouls/WyvernFeather] Контратакуйте врагов, чтобы выбивать из них перья, пополняющие теневую энергию и время полёта
 		[c/00FFFF:Следующие эффекты пассивно действуют в инвентаре или слотах для украшений (ПКМ, чтобы выключить):]
 		    Даёт иммунитет к [i:FargowiltasSouls/RunicCandle] «Удушью» и [i:FargowiltasSouls/SecurityWallet] «Проклятию Мидаса»
 		    [i:FargowiltasSouls/WyvernFeather] Стабилизирует гравитацию в космосе и жидкостях
@@ -1074,15 +1071,13 @@ LithosphericLantern: {
 		[i:FargowiltasSouls/WyvernFeather] Стабилизирует гравитацию в космосе и жидкостях
 		[i:FargowiltasSouls/SecurityWallet] Автоматически складывает деньги в свинью-копилку и уменьшает стоимость перековок на 50%
 		[i:FargowiltasSouls/RunicCandle] При необходимости автоматически использует зелья маны
+		«Он пульсирует жизненной энергией»
 		'''
 	RuminateTooltip:
 		'''
 		Даёт [i:FargowiltasSouls/DreadShell] невосприимчивость к отбрасыванию, иммунитет к «Несвёртываемости», [i:FargowiltasSouls/WyvernFeather] «Оборванным крыльям», [i:FargowiltasSouls/CrystalSkull] «Ошеломлению», «Паутине» и [i:FargowiltasSouls/WretchedPouch] «Теневому пламени»
-		[i:FargowiltasSouls/CrystalSkull] Враги с меньшей вероятностью атакуют вас
-		[i:FargowiltasSouls/CrystalSkull] Даёт мрачный фонарь, который заряжает теневую энергию, пока вы атакуете; прекратите атаковать, чтобы выпустить энергию в виде духов
-		[i:FargowiltasSouls/WretchedPouch] При полном заряде выпускает концентрированный луч теневого пламени
-		[i:FargowiltasSouls/DreadShell] Контратака аннулирует урон и накладывает на врагов проклятие
-		[i:FargowiltasSouls/WyvernFeather] С проклятых врагов при получении урона падают перья, пополняющие теневую энергию и время полёта
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Призывает мрачный фонарь, который заряжает энергию, пока вы атакуете; при полном заряде выпускает луч теневого пламени
+		[i:FargowiltasSouls/DreadShell][i:FargowiltasSouls/WyvernFeather] Контратакуйте врагов, чтобы выбивать из них перья, пополняющие теневую энергию и время полёта
 		[c/00FFFF:Следующие эффекты пассивно действуют в инвентаре или слотах для украшений (ПКМ, чтобы выключить):]
 			Даёт иммунитет к [i:FargowiltasSouls/RunicCandle] «Удушью» и [i:FargowiltasSouls/SecurityWallet] «Проклятию Мидаса»
 		    [i:FargowiltasSouls/WyvernFeather] Стабилизирует гравитацию в космосе и жидкостях
@@ -1097,11 +1092,8 @@ LithosphericLanternInactive: {
 	Tooltip:
 		'''
 		Даёт иммунитет к ослаблениям, затрудняющим передвижение или портящим здоровье (удерживайте [c/FF3399:{0}] для полного списка)
-		[i:FargowiltasSouls/CrystalSkull] Враги с меньшей вероятностью атакуют вас
-		[i:FargowiltasSouls/CrystalSkull] Даёт мрачный фонарь, который заряжает теневую энергию, пока вы атакуете; прекратите атаковать, чтобы выпустить энергию в виде духов
-		[i:FargowiltasSouls/WretchedPouch] При полном заряде выпускает концентрированный луч теневого пламени
-		[i:FargowiltasSouls/DreadShell] Контратака аннулирует урон и накладывает на врагов проклятие
-		[i:FargowiltasSouls/WyvernFeather] С проклятых врагов при получении урона падают перья, пополняющие теневую энергию и время полёта
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Призывает мрачный фонарь, который заряжает энергию, пока вы атакуете; при полном заряде выпускает луч теневого пламени
+		[i:FargowiltasSouls/DreadShell][i:FargowiltasSouls/WyvernFeather] Контратакуйте врагов, чтобы выбивать из них перья, пополняющие теневую энергию и время полёта
 		[c/00FFFF:Следующие эффекты сейчас выключены в инвентаре или слотах для украшений (ПКМ, чтобы включить):]
 			Даёт иммунитет к [i:FargowiltasSouls/RunicCandle] «Удушью» и [i:FargowiltasSouls/SecurityWallet] «Проклятию Мидаса»
 		    [i:FargowiltasSouls/WyvernFeather] Стабилизирует гравитацию в космосе и жидкостях
@@ -1112,11 +1104,8 @@ LithosphericLanternInactive: {
 	RuminateTooltip:
 		'''
 		Даёт [i:FargowiltasSouls/DreadShell] невосприимчивость к отбрасыванию, иммунитет к «Несвёртываемости», [i:FargowiltasSouls/WyvernFeather] «Оборванным крыльям», [i:FargowiltasSouls/CrystalSkull] «Ошеломлению», «Паутине» и [i:FargowiltasSouls/WretchedPouch] «Теневому пламени»
-		[i:FargowiltasSouls/CrystalSkull] Враги с меньшей вероятностью атакуют вас
-		[i:FargowiltasSouls/CrystalSkull] Даёт мрачный фонарь, который заряжает теневую энергию, пока вы атакуете; прекратите атаковать, чтобы выпустить энергию в виде духов
-		[i:FargowiltasSouls/WretchedPouch] При полном заряде выпускает концентрированный луч теневого пламени
-		[i:FargowiltasSouls/DreadShell] Контратака аннулирует урон и накладывает на врагов проклятие
-		[i:FargowiltasSouls/WyvernFeather] С проклятых врагов при получении урона падают перья, пополняющие теневую энергию и время полёта
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Призывает мрачный фонарь, который заряжает энергию, пока вы атакуете; при полном заряде выпускает луч теневого пламени
+		[i:FargowiltasSouls/DreadShell][i:FargowiltasSouls/WyvernFeather] Контратакуйте врагов, чтобы выбивать из них перья, пополняющие теневую энергию и время полёта
 		[c/00FFFF:Следующие эффекты сейчас выключены в инвентаре или слотах для украшений (ПКМ, чтобы включить):]
 		    Даёт иммунитет к [i:FargowiltasSouls/RunicCandle] «Удушью» и [i:FargowiltasSouls/SecurityWallet] «Проклятию Мидаса»
 		    [i:FargowiltasSouls/WyvernFeather] Стабилизирует гравитацию в космосе и жидкостях
@@ -2746,7 +2735,7 @@ KamikazeSquirrelStaff: {
 	Tooltip:
 		'''
 		Призывает импровизирующую белку, сражающуюся за вас
-		Наносит быстрые удары, но получает 25% бонусного урона от меток
+		Наносит быстрые удары, но получает на 25% меньше бонусного урона от меток
 		«Не оставляйте их без присмотра...»
 		'''
 }
@@ -3405,7 +3394,7 @@ Extra: {
 	MeleeSummonHybrid: ед. ближнего и призывательного урона
 	SpaceBreathImmunity: Даёт иммунитет к удушью в космосе в режиме Вечность
 	ConsumeBossSummon: Не расходуется до победы над боссом
-	// ChlorophyteJoe: "[c/32CD32:Chlorophyte Joe]"
+	ChlorophyteJoe: "[c/32CD32:Хлоро-фит]"
 }
 
 GravityTestItem: {
@@ -4566,12 +4555,12 @@ ExplorerHat: {
 
 ExplorerBoots: {
 	DisplayName: Ботинки исследователя
-	Tooltip: Увеличивают отбрасывание ваших атак 20%
+	Tooltip: Увеличивают отбрасывание ваших атак 12%
 }
 
 ExplorerVest: {
 	DisplayName: Жилет исследователя
-	Tooltip: Увеличивает отбрасывание ваших атак 20%
+	Tooltip: Увеличивает отбрасывание ваших атак 12%
 }
 
 Beel: {

@@ -1253,7 +1253,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (timer > telegraphTime + attackTime + telegraphTime2 + attackTime)
                         {
                             NPC.netUpdate = true;
-                            //NPC.ai[0] = NPC.dontTakeDamage ? -4 : 0;
+                            NPC.ai[0] = NPC.dontTakeDamage ? -4 : 0;
                             
                             NPC.ai[1] = 0;
                             NPC.ai[2] = 0;

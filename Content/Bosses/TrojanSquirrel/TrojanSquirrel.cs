@@ -517,13 +517,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 State = (int)StateEnum.TelegraphAttack;
                                 NPC.ai[3] = 1f;
                             }
-
-                            if (ModeHandler.MasochistMode)
-                            {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
-
-                                ExplodeAttack();
-                            }
                         }
 
                         bool goFast = despawn;

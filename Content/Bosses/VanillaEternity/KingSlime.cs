@@ -88,8 +88,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             // base damage is 40
-            if (npc.damage < 35)
+            if (!Fargowiltas.Fargowiltas.SwarmActive)
                 npc.damage = 35;
+            else npc.damage = (int)MathF.Round(npc.damage * 0.875f);
         }
         public override bool SafePreAI(NPC npc)
         {

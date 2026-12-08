@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -12,15 +17,12 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using static SpiritReforged.Content.SaltFlats.Tiles.SaltDebris;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -1222,8 +1224,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool CheckDead(NPC npc)
         {
+            bool swarm = npc.TryGetGlobalNPC<EnergizedGlobalNPC>(out var energizedNPC);
             //no loot unless every other segment is dead (doesn't apply during swarms - if swarm, die and drop loot normally)
-            if (!WorldSavingSystem.SwarmActive && Main.npc.Any(n => n.active && n.whoAmI != npc.whoAmI && (n.type == NPCID.EaterofWorldsBody || n.type == NPCID.EaterofWorldsHead || n.type == NPCID.EaterofWorldsTail)))
+            if (!WorldSavingSystem.SwarmActive && !Fargowiltas.Fargowiltas.SwarmActive && !Fargowiltas.Fargowiltas.SwarmActive && energizedNPC.SwarmActive(npc)
+                && Main.npc.Any(n => n.active && n.whoAmI != npc.whoAmI && (n.type == NPCID.EaterofWorldsBody || n.type == NPCID.EaterofWorldsHead || n.type == NPCID.EaterofWorldsTail)))
             {
                 npc.active = false;
                 if (npc.DeathSound != null)

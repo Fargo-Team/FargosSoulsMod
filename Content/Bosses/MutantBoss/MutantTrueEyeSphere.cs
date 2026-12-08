@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -12,15 +13,18 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantTrueEyeSphere : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantTrueEyeSphere_April" :
-            "Terraria/Images/Projectile_454";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.PhantasmalEye);
+        private static Asset<Texture2D> MutantSphere_Glow;
 
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 2;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSphere_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantSphereGlow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -93,12 +97,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphereGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glow = MutantSphere_Glow.Value;
             int rect1 = glow.Height;
             int rect2 = 0;
             Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);
             Vector2 gloworigin2 = glowrectangle.Size() / 2f;
-            Color glowcolor = Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Red : new Color(196, 247, 255, 0), Color.Transparent, 0.85f);
+            Color glowcolor = Color.Lerp(new Color(196, 247, 255, 0), Color.Transparent, 0.85f);
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++) //reused betsy fireball scaling trail thing
             {

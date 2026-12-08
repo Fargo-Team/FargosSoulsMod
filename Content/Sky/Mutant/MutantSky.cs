@@ -1,8 +1,5 @@
- 
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -268,7 +265,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             #region Methods
             void DrawGradient()
             {
-                spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}").Value, fullScreen, color * opacity * 1.2f);
+                spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky").Value, fullScreen, color * opacity * 1.2f);
             }
 
             void DrawSky()
@@ -357,7 +354,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
 
             void DrawVignette()
             {
-                spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantVignette").Value, fullScreen, (FargoSoulsUtil.AprilFools ? Color.Red : Color.Blue) * 1 * 0.15f * opacity);
+                spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantVignette").Value, fullScreen, (Color.Blue) * 1 * 0.15f * opacity);
             }
 
             void DrawTvBands()

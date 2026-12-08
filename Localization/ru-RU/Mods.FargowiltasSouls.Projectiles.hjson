@@ -453,7 +453,6 @@ MutantMark1.DisplayName: Призрачная сфера
 MutantMark2.DisplayName: Кристальный лист
 MutantNuke.DisplayName: Ядерыбная ракета
 MutantPillar.DisplayName: Небесная башня
-MutantQueenGel.DisplayName: Королевский гель
 MutantQueenSlime.DisplayName: Королева слизней
 MutantReticle.DisplayName: Прицел Мутанта
 MutantReticle2.DisplayName: Прицел Мутанта
@@ -462,9 +461,8 @@ MutantRitual.DisplayName: Печать Мутанта
 MutantRitual2.DisplayName: Печать Мутанта
 MutantRitual3.DisplayName: Печать Мутанта
 MutantRitual4.DisplayName: Печать Мутанта
-MutantRitual5.DisplayName: Печать Мутанта
+// MutantRitualRing.DisplayName: Eternal Seal
 MutantScythe1.DisplayName: Серп Мутанта
-MutantScythe2.DisplayName: Серп Мутанта
 MutantSlimeBall.DisplayName: Дождь слизней
 MutantSlimeBall2.DisplayName: Дождь слизней
 MutantSlimeRain.DisplayName: Дождь слизней
@@ -1035,6 +1033,8 @@ CorpseFlower.DisplayName: Завянувший цветок
 PollenProjectile.DisplayName: Облако пыльцы
 SpazmatismFlameThrower.DisplayName: Проклятый огнемёт
 AcornHammerProj.DisplayName: Желудёвый молот
+// MutantQueenExplosion.DisplayName: Mutant Queen Explosion
+// QueenSlimesplosion.DisplayName: Queen Slimesplosion
 Razorleaf.DisplayName: Острый лист
 GuyThatKillsIceBlocks.DisplayName: Парень что убивает ледяные блоки
 BeelProjectile.DisplayName: Медовый угорь
@@ -1087,6 +1087,8 @@ BurstingBulbCloud.DisplayName: Ядовитое облако
 BurstingBulbShockwave.DisplayName: Ударная волна
 // ShadowNinjaStar.DisplayName: Shadow Ninja Star
 // ShadowSpinScythe.DisplayName: Shadow Spin Scythe
+// MutantEyeServant.DisplayName: Mutant Eye Servant
+// MutantMark3.DisplayName: Eternal Vortex
 // StargazerLaser.DisplayName: Stargazer Laser
 // WillArrow.DisplayName: Will Arrow
 // TerraInferno.DisplayName: Terra Inferno

@@ -12,10 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSphereHelix : MutantSphereRing
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere_April" :
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
-
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantSphere.KEY;
         protected override float GlowLerpToClear => 0.9f;
 
         public override void SetStaticDefaults()

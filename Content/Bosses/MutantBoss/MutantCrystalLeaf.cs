@@ -12,9 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantCrystalLeaf : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantCrystalLeaf_April"
-            : "FargowiltasSouls/Content/NPCs/EternityModeNPCs/BossMinions/CrystalLeaf";
+        public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeaf.KEY;
 
         public override void SetStaticDefaults()
         {

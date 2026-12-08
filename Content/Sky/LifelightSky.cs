@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Sky
     public class LifelightSkySystem : ModSystem
     {
         public const string SkyName = "FargowiltasSouls:LifelightSky";
-        public static bool IsActive => SkyManager.Instance[SkyName].IsActive();
+        public static bool IsActive => SkyManager.Instance[SkyName] != null && SkyManager.Instance[SkyName].IsActive();
         public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
         {
             if (Main.gameMenu)

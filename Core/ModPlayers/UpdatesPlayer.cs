@@ -177,7 +177,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             ConcentratedRainbowMatterTryAutoHeal();
 
             //vanilla slanted eyes visual when under a debuff, theres a better way to do this but this works
-            if (Rotting || IvyVenom || Smite || GodEater)
+            if (Rotting || IvyVenom || Smite)
             {
                 if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
                     Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
@@ -493,12 +493,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Daybroken)
                 DamageOverTime(30, fireDebuff: true);
 
-            if (GodEater)
-            {
-                DamageOverTime(170, true);
-
-                Player.lifeRegenCount -= 70;
-            }
 
             if (Rotting)
                 DamageOverTime(2);
@@ -792,12 +786,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //slowed effect
                 Player.moveSpeed *= .75f;
                 Player.jump = (int)Math.Round(Player.jump * 0.75);
-            }
-
-            if (GodEater)
-            {
-                Player.statDefense *= 0;
-                Player.endurance = 0;
             }
 
             if (DefenselessLostDefense > 0)

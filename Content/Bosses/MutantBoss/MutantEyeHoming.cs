@@ -10,7 +10,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantEyeHoming : MutantEye
     {
-
         public override void SetDefaults()
         {
             base.SetDefaults();

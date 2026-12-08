@@ -212,11 +212,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 BrambleBattlemageHat.BrambleOnHit(Player, item, projectile, damageClass);
             }
 
-            if (GodEaterImbue)
-            {
-                target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
-            }
-
             if (FusedLensCursed)
                 target.AddBuff(BuffID.CursedInferno, 120);
             if (FusedLensIchor)

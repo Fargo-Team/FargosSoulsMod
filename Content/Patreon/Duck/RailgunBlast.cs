@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Duck
 {
-    public class RailgunBlast : MutantSpecialDeathray
+    public class RailgunBlast : CyanDeathray
     {
         public RailgunBlast() : base(20, 1.25f) { }
         public override void SetDefaults()

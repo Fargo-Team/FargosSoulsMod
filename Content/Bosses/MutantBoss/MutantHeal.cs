@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantHeal : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantHeal.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 20;
@@ -193,7 +194,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             // Draw the base sprite.
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, FargoSoulsUtil.AprilFools ? Color.Orange : Color.Cyan, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Color.Cyan, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
 
@@ -205,7 +206,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Orange : Color.Cyan, Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(Color.Cyan, Color.Transparent, completionRatio) * 0.7f;
         }
     }
 }

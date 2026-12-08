@@ -10,7 +10,7 @@ using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
-    internal class DD2CrystalDeathray : MutantSpecialDeathray
+    internal class DD2CrystalDeathray : CyanDeathray
     {
         public DD2CrystalDeathray() : base(20, 1.25f) { }
         public override void SetDefaults()

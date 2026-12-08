@@ -14,9 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantDestroyerTail : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantDestroyerTail_April" :
-            "FargowiltasSouls/Assets/Textures/EModeResprites/NPC_136";
+        public override string Texture => FargoTexture.EModeResprites.NPC_136.KEY;
 
         public override void SetDefaults()
         {
@@ -57,9 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Projectile.ai[2] == 0
-                ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value
-                : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/NPC_15", AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num214 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type];
             int y6 = num214 * Projectile.frame;
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle(0, y6, texture2D13.Width, num214),

@@ -101,7 +101,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
             player.AddEffect<MasoRing>(item);
 
             player.FargoSouls().MutantSetBonusItem = item;
-            player.FargoSouls().GodEaterImbue = true;
             player.FargoSouls().AttackSpeed += .2f;
         }
 

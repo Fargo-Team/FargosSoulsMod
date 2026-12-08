@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PhantasmalEyeBoundary : PhantasmalEyeHoming
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
 
         public override void SetDefaults()
         {

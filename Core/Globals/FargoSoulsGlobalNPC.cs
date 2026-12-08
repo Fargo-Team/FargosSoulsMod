@@ -90,7 +90,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool Sadism;
         public bool OceanicMaul;
         public int LifePrevious = -1;
-        public bool GodEater;
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
@@ -174,7 +173,6 @@ namespace FargowiltasSouls.Core.Globals
             CurseoftheMoon = false;
             Sadism = false;
             OceanicMaul = false;
-            GodEater = false;
             Sublimation = false;
             DeathMarked = false;
             Fused = false;
@@ -569,20 +567,6 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.Center, TorchID.UltraBright);
             }
 
-            if (GodEater)
-            {
-                //this is eternal armor themed instead of normal god eater visuals
-                if (Main.rand.NextBool(3) && !Main.gamePaused)
-                {
-                    Color c = Color.Lerp(Color.HotPink, new(51, 255, 191), Main.rand.NextFloat());
-                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Vector2.Zero, c, Main.rand.NextFloat(0.5f, 0.9f), Main.rand.Next(30, 50), true, c);
-                    p.Rotation = Main.rand.NextBool() ? MathHelper.PiOver2 : 0;
-                    p.Velocity.Y -= Main.rand.NextFloat(1, 3);
-                    p.Spawn();
-                }
-                Lighting.AddLight(npc.Center, TorchID.Rainbow);
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (!Main.gamePaused)
@@ -894,17 +878,6 @@ namespace FargowiltasSouls.Core.Globals
 
                 if (damage < 70)
                     damage = 70;
-            }
-
-            if (GodEater)
-            {
-                if (npc.lifeRegen > 0)
-                    npc.lifeRegen = 0;
-
-                npc.lifeRegen -= 4200;
-
-                if (damage < 777)
-                    damage = 777;
             }
 
             if (FlamesoftheCosmos)

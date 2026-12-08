@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -11,12 +12,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
     public class PhantasmalEyeLeashProj : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_452";
-
+        private static Asset<Texture2D> MutantEye_Glow;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            if (!Main.dedServ)
+            {
+                MutantEye_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantEye_Glow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -74,7 +79,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glow = MutantEye_Glow.Value;
             int rect1 = glow.Height / Main.projFrames[Projectile.type];
             int rect2 = rect1 * Projectile.frame;
             Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);

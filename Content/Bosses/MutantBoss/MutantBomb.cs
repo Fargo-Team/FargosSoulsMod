@@ -13,11 +13,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantBomb : ModProjectile
     {
-        public override string Texture => $"Terraria/Images/Projectile_{(FargoSoulsUtil.AprilFools ? "687" : "645")}";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantBombSmall.KEY;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.LunarFlare];
+            Main.projFrames[Projectile.type] = Main.projFrames[7];
         }
 
         public override void SetDefaults()
@@ -71,7 +71,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (++Projectile.frameCounter >= 3)
             {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Projectile.type])
+                Projectile.frame++;
+                if (Projectile.frame > 7)
                 {
                     Projectile.frame--;
                     Projectile.Kill();
@@ -94,15 +95,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            int y3 = 250 * Projectile.frame; //ypos of upper left corner of sprite to draw
+            Rectangle rectangle = new(0, y3, texture2D13.Width, 250);
             Vector2 origin2 = rectangle.Size() / 2f;
             Color color = Projectile.GetAlpha(lightColor);
-            color.A = 210;
+            color.A = 255;
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY),
                 new Rectangle?(rectangle), color, Projectile.rotation, origin2,
-                Projectile.scale * 4, SpriteEffects.None, 0);
+                Projectile.scale * 2, SpriteEffects.None, 0);
             return false;
         }
     }

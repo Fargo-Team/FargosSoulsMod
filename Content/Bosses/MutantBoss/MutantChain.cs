@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantChain : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Assets/Textures/EModeResprites/NPC_" + NPCID.TheHungry;
+        public override string Texture => FargoTexture.EModeResprites.NPC_115.KEY;
 
         public override void SetStaticDefaults()
         {

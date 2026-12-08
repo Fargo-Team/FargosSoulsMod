@@ -426,15 +426,15 @@
 // TrueEyeL.DisplayName: True Eye of Cthulhu
 // TrueEyeR.DisplayName: True Eye of Cthulhu
 // TrueEyeS.DisplayName: True Eye of Cthulhu
-// BossRush.DisplayName: Mutant Seal
-// MutantBomb.DisplayName: Phantasmal Blast
-// MutantBombSmall.DisplayName: Phantasmal Blast
+// BossRush.DisplayName: Eternal Seal
+// MutantBomb.DisplayName: Eternal Blast
+// MutantBombSmall.DisplayName: Eternal Blast
 // MutantCrystalLeaf.DisplayName: Plantera Spore
-// MutantDeathray1.DisplayName: Phantasmal Deathray
-// MutantDeathray2.DisplayName: Phantasmal Deathray
+// MutantDeathray1.DisplayName: Eternal Deathray
+// MutantDeathray2.DisplayName: Eternal Deathray
 // MutantDeathray3.DisplayName: Blazing Deathray
 // MutantDeathrayAim.DisplayName: Phantasmal Deathray
-// MutantDeathraySmall.DisplayName: Phantasmal Deathray
+// MutantDeathraySmall.DisplayName: Eternal Deathray Telegraph
 // MutantDestroyerBody.DisplayName: The Destroyer
 // MutantDestroyerHead.DisplayName: The Destroyer
 // MutantDestroyerTail.DisplayName: The Destroyer
@@ -449,22 +449,20 @@
 // MutantGlowything.DisplayName: Retiray telegraph
 // MutantGuardian.DisplayName: Skeletron Prime
 // MutantHeal.DisplayName: Mutant Heal
-// MutantMark1.DisplayName: Phantasmal Sphere
+// MutantMark1.DisplayName: Star Mark
 // MutantMark2.DisplayName: Crystal Leaf
 // MutantNuke.DisplayName: Fish Nuke
 // MutantPillar.DisplayName: Celestial Pillar
-// MutantQueenGel.DisplayName: Gel Projectile
 // MutantQueenSlime.DisplayName: Queen Slime
 // MutantReticle.DisplayName: Mutant Reticle
 // MutantReticle2.DisplayName: Mutant Reticle
 // MutantRetirang.DisplayName: Retirang
-// MutantRitual.DisplayName: Mutant Seal
-// MutantRitual2.DisplayName: Mutant Seal
-// MutantRitual3.DisplayName: Mutant Seal
-// MutantRitual4.DisplayName: Mutant Seal
-// MutantRitual5.DisplayName: Mutant Seal
-// MutantScythe1.DisplayName: Mutant Sickle
-// MutantScythe2.DisplayName: Mutant Sickle
+// MutantRitual.DisplayName: Eternal Seal
+// MutantRitual2.DisplayName: Eternal Seal
+// MutantRitual3.DisplayName: Eternal Seal
+// MutantRitual4.DisplayName: Eternal Seal
+// MutantRitualRing.DisplayName: Eternal Seal
+// MutantScythe1.DisplayName: Eternal Sickle
 // MutantSlimeBall.DisplayName: Slime Rain
 // MutantSlimeBall2.DisplayName: Slime Rain
 // MutantSlimeRain.DisplayName: Slime Rain
@@ -1035,6 +1033,8 @@
 // PollenProjectile.DisplayName: Pollen Cloud
 // SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
 // AcornHammerProj.DisplayName: Acorn Hammer
+// MutantQueenExplosion.DisplayName: Mutant Queen Explosion
+// QueenSlimesplosion.DisplayName: Queen Slimesplosion
 // Razorleaf.DisplayName: Razorleaf
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 // BeelProjectile.DisplayName: Beel
@@ -1087,6 +1087,8 @@
 // BurstingBulbShockwave.DisplayName: Shockwave
 // ShadowNinjaStar.DisplayName: Shadow Ninja Star
 // ShadowSpinScythe.DisplayName: Shadow Spin Scythe
+// MutantEyeServant.DisplayName: Mutant Eye Servant
+// MutantMark3.DisplayName: Eternal Vortex
 // StargazerLaser.DisplayName: Stargazer Laser
 // WillArrow.DisplayName: Will Arrow
 // TerraInferno.DisplayName: Terra Inferno

@@ -398,7 +398,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 420);
         }
 

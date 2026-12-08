@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 10));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 11));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
 

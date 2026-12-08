@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PhantasmalEyeHoming : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
 
         public override void SetStaticDefaults()
         {

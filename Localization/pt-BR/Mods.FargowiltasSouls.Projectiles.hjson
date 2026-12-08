@@ -453,7 +453,6 @@ MutantMark1.DisplayName: Esfera Fantasmagórica
 MutantMark2.DisplayName: Esfera Fantasmagórica
 MutantNuke.DisplayName: Peixe Nuclear
 MutantPillar.DisplayName: Coluna Celestial
-// MutantQueenGel.DisplayName: Gel Projectile
 // MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Retículo do Mutant
 MutantReticle2.DisplayName: Retículo do Mutant
@@ -462,9 +461,8 @@ MutantRitual.DisplayName: Selo do Mutant
 MutantRitual2.DisplayName: Selo do Mutant
 MutantRitual3.DisplayName: Selo do Mutant
 MutantRitual4.DisplayName: Selo do Mutant
-MutantRitual5.DisplayName: Selo do Mutant
+// MutantRitualRing.DisplayName: Eternal Seal
 MutantScythe1.DisplayName: Foice do Mutant
-MutantScythe2.DisplayName: Foice do Mutant
 MutantSlimeBall.DisplayName: Chuva de Geleias
 MutantSlimeBall2.DisplayName: Chuva de Geleias
 MutantSlimeRain.DisplayName: Chuva de Geleias
@@ -1035,6 +1033,8 @@ PlasmaProj.DisplayName: Raio de Plasma
 // PollenProjectile.DisplayName: Pollen Cloud
 // SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
 // AcornHammerProj.DisplayName: Acorn Hammer
+// MutantQueenExplosion.DisplayName: Mutant Queen Explosion
+// QueenSlimesplosion.DisplayName: Queen Slimesplosion
 // Razorleaf.DisplayName: Razorleaf
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 // BeelProjectile.DisplayName: Beel
@@ -1087,6 +1087,8 @@ PlasmaProj.DisplayName: Raio de Plasma
 // BurstingBulbShockwave.DisplayName: Shockwave
 // ShadowNinjaStar.DisplayName: Shadow Ninja Star
 // ShadowSpinScythe.DisplayName: Shadow Spin Scythe
+// MutantEyeServant.DisplayName: Mutant Eye Servant
+// MutantMark3.DisplayName: Eternal Vortex
 // StargazerLaser.DisplayName: Stargazer Laser
 // WillArrow.DisplayName: Will Arrow
 // TerraInferno.DisplayName: Terra Inferno

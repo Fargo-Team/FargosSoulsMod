@@ -13,9 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSlimeRain : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSlimeRain_April" :
-            FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
 
         public override void SetStaticDefaults()
         {

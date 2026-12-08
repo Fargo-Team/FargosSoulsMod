@@ -5,6 +5,7 @@ using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Linq;
 using Terraria;
@@ -16,14 +17,17 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSpearSpin : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpear_April" :
-            FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
+        private static Asset<Texture2D> MutantSpearAim_Glow;
 
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSpearAim_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantSpearAimGlow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -63,6 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 float[] allowedStates = {
                     4,
+                    12,
                     13,
                     21,
                     32,
@@ -137,16 +142,47 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
+            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.1f)
+            {
+                Player player = Main.player[Projectile.owner];
+                Texture2D glow = FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.PenetratorSpinGlow.Asset.Value;
+                Color color27 = Color.Lerp(new Color(51, 255, 191, 210), Color.Transparent, (float)Math.Cos(Projectile.ai[0]) / 3 + 0.3f);
+                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                float scale = Projectile.scale - (float)Math.Cos(Projectile.ai[0]) / 5;
+                scale *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                int max0 = Math.Max((int)i - 1, 0);
+                Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
+                float smoothtrail = i % 1 * (float)Math.PI / 6.85f;
+                bool withinangle = Projectile.rotation > -Math.PI / 2 && Projectile.rotation < Math.PI / 2;
+                if (withinangle && player.direction == 1)
+                    smoothtrail *= -1;
+                else if (!withinangle && player.direction == -1)
+                    smoothtrail *= -1;
 
+                center += Projectile.Size / 2;
+
+                Vector2 offset = (Projectile.Size / 4).RotatedBy(Projectile.oldRot[(int)i] - smoothtrail * -Projectile.direction);
+
+                Main.EntitySpriteDraw(
+                    glow,
+                    center - offset - Main.screenPosition + new Vector2(0, Projectile.gfxOffY),
+                    null,
+                    color27,
+                    Projectile.rotation,
+                    glow.Size() / 2,
+                    scale * 0.4f,
+                    SpriteEffects.None,
+                    0);
+            }
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
 
             if (Variant < 2 && Projectile.ai[1] > 0)
             {
-                Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpearAimGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Texture2D glow = MutantSpearAim_Glow.Value;
                 float modifier = Projectile.timeLeft / Projectile.ai[1];
-                Color glowColor = FargoSoulsUtil.AprilFools ? new Color(255, 191, 51, 210) : new(51, 255, 191, 210);
+                Color glowColor = new(51, 255, 191, 210);
                 if (predictive)
-                    glowColor = FargoSoulsUtil.AprilFools ? new Color(255, 0, 0, 210) : new Color(0, 0, 255, 210);
+                    glowColor = new Color(0, 0, 255, 210);
 
                 const int fireballAnimTime = 30;
                 float repeats = (float)(Projectile.localAI[2] * Math.Min(1f, Projectile.localAI[2] / 90f) % fireballAnimTime) / fireballAnimTime;

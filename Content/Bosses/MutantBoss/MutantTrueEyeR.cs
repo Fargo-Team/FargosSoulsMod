@@ -15,9 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantTrueEyeR : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantTrueEye_April" :
-            "Terraria/Images/Projectile_650";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.SuspiciousTentacle);
 
         private float localAI0;
         private float localAI1;

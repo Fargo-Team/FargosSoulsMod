@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Projectile.IsFinalExtraUpdate())
             {
-                if (Main.rand.NextBool(3))
+                if (Main.rand.NextBool(6))
                 {
                     Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.JungleSpore, Alpha: 100, Scale: .014f * Projectile.width);
                     d.noGravity = true;

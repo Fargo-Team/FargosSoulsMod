@@ -91,7 +91,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (IsEX)
             {
-                npc.buffImmune[ModContent.BuffType<GodEaterBuff>()] = true;
                 npc.buffImmune[ModContent.BuffType<SadismBuff>()] = true;
                 npc.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
                 npc.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;

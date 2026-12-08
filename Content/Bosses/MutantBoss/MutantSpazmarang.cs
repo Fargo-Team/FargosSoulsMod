@@ -9,9 +9,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSpazmarang : MutantRetirang
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpazmarang_April" :
-            "FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/BossWeapons/Spazmarang";
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.Spazmarang.KEY;
 
         public override void SetStaticDefaults()
         {

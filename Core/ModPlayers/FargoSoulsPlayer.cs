@@ -465,7 +465,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             MiniSaucer = false;
             TrueEye = false;
             SupremeDeathbringerFairy = false;
-            GodEaterImbue = false;
             MutantSetBonusItem = null;
             AbomMinion = false;
             PhantasmalRing = false;
@@ -512,7 +511,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             Smite = false;
             Anticoagulation = false;
             BloodDrinker = false;
-            GodEater = false;
             FlamesoftheCosmos = false;
             IvyVenom = false;
             Neurotoxin = false;
@@ -1031,30 +1029,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (GodEater)
-            {
-                if (Player.miscCounter % 2 == 0 && drawInfo.shadow == 0f && !Main.gamePaused)
-                {
-                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + (Player.position - Player.oldPosition);
-                    Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
-                    new ElectricSpark(pos, -pos.DirectionTo(Player.Center) * Main.rand.NextFloat(5, 10) + (Player.position - Player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
-
-                    SparkParticleEmitter.SpawnSparkWithBloom(new()
-                    {
-                        SpawnPosition = pos,
-                        Velocity = Vector2.UnitY * Main.rand.NextFloat(-2, 2),
-                        DrawColor = c,
-                        Scale = new Vector2(1f),
-                        Lifetime = 30,
-                    }, c);
-                }
-                r *= 0.15f;
-                g *= 0.03f;
-                b *= 0.09f;
-                fullBright = true;
-                Lighting.AddLight(Player.Center, TorchID.Purple);
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (!Main.gamePaused && drawInfo.shadow == 0)
@@ -1282,7 +1256,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Daybroken)
                     damageSource = PlayerDeathReason.ByOther(8);
 
-                if (GodEater || FlamesoftheCosmos || CurseoftheMoon || MutantFang)
+                if (FlamesoftheCosmos || CurseoftheMoon || MutantFang)
                     damageSource = DeathByLocalization("DivineWrath");
             }
 

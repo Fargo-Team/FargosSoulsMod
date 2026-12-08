@@ -204,15 +204,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 2; i++)
+            /*for (int i = 0; i < 2; i++)
             {
-                if (!Main.dedServ)
+                if (!Main.dedServ && Main.rand.NextBool(3))
                     Gore.NewGoreDirect(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X + Main.rand.Next(Projectile.width),
                     Projectile.position.Y + Main.rand.Next(Projectile.height)),
                     Projectile.velocity / 2,
                     ModContent.Find<ModGore>(Mod.Name, $"Tentacle{i}").Type,
                     Projectile.scale).timeLeft = 0;
-            }
+            }*/
 
             Vector2 velocity = Vector2.UnitY;
             velocity = velocity.RotatedByRandom(Math.PI / 4);
@@ -221,7 +221,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             for (int i = 0; i < max; i++)
             {
                 Vector2 newvel = velocity.RotatedBy(i * MathHelper.TwoPi / max);
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, newvel * 4, ModContent.ProjectileType<BlenderPetal>(), Projectile.damage, Projectile.knockBack, Projectile.owner, dir);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, newvel * 2, ModContent.ProjectileType<BlenderPetal>(), Projectile.damage, Projectile.knockBack, Projectile.owner, dir);
             }
         }
 

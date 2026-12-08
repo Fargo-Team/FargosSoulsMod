@@ -2,6 +2,7 @@ using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -13,12 +14,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
     public class CosmosInvader : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_539";
+        private static Asset<Texture2D> MutantEye_Glow;
 
         protected bool spawned;
 
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;
+            if (!Main.dedServ)
+            {
+                MutantEye_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantEye_Glow.Asset;
+            }
         }
 
         public override void SetDefaults()

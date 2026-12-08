@@ -16,9 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantEye : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_April" :
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
 
         public virtual int TrailAdditive => 0;
 
@@ -96,12 +94,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
-
-            Vector2 pos = Projectile.Center;
-            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            MutantEyeMetaballParticle.SpawnParticle(pos, Projectile.velocity, 0.03125f, 0.1875f);
+            MetaballVisuals();
         }
 
+        public virtual void MetaballVisuals()
+        {
+            Vector2 pos = Projectile.Center;
+            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f;
+            MutantEyeMetaballParticle.SpawnParticle(pos, Projectile.velocity, 0.08125f, 0.2675f);
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
@@ -113,7 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnKill(int timeleft)
         {
             SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
-            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5);
+            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5, blue: true);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 144;
             Projectile.position.X -= Projectile.width / 2;
@@ -124,18 +125,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             return Color.White * Projectile.Opacity;
         }
-
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.scale * Projectile.width * 1.7f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public static Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Yellow : Color.Cyan, Color.Transparent, completionRatio) * 0.7f;
-        }
-
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Projectile.GetTexture();

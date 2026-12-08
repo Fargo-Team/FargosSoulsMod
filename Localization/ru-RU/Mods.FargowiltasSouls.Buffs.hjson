@@ -30,7 +30,7 @@ ChibiDeviBuff: {
 
 MutantSpawnBuff: {
 	DisplayName: Отпрыск Мутанта
-	Description: Отпрыск Мутанта
+	// Description: Yes, you still need to pay child support
 }
 
 SeekerOfTreasuresBuff: {
@@ -225,11 +225,6 @@ FusedBuff: {
 		Сейчас вылетит бомба!
 		Коснитесь врага, чтобы передать ему бомбу!
 		'''
-}
-
-GodEaterBuff: {
-	DisplayName: Пожиратель богов
-	Description: Ваша душа проклята божественным гневом
 }
 
 HexedBuff: {

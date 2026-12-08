@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantWallOfFlesh : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Assets/Textures/EModeResprites/WallOfFlesh";
+        public override string Texture => FargoTexture.EModeResprites.WallOfFlesh.KEY;
 
         public override void SetStaticDefaults()
         {

@@ -10,9 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSlimeSpike : MutantSlimeBall
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSlimeSpike_April" :
-            "Terraria/Images/Projectile_920";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.QueenSlimeMinionBlueSpike);
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 3;
@@ -39,8 +37,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.frame = (int)MathHelper.Clamp(Projectile.frame, 0, 2);
 
             Projectile.velocity.Y += Projectile.velocity.Y < 0f ? 0.625f : 0.365f;
-            if (Projectile.velocity.Y > 16f)
-                Projectile.velocity.Y = 16f;
+            if (Projectile.velocity.Y > 30f)
+                Projectile.velocity.Y = 30f;
         }
         public override bool? CanDamage() => Projectile.velocity.Y < 0f ? false : null;
 

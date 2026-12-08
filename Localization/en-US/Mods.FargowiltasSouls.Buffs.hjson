@@ -30,7 +30,7 @@ ChibiDeviBuff: {
 
 MutantSpawnBuff: {
 	DisplayName: Mutant Spawn
-	Description: Mutant Spawn
+	Description: Yes, you still need to pay child support
 }
 
 SeekerOfTreasuresBuff: {
@@ -225,11 +225,6 @@ FusedBuff: {
 		You're going out with a bang
 		Run into an enemy to pass it on!
 		'''
-}
-
-GodEaterBuff: {
-	DisplayName: God Eater
-	Description: Your soul is cursed by divine wrath
 }
 
 HexedBuff: {

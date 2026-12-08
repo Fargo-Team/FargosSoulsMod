@@ -195,7 +195,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             }
             else if (NPC.localAI[3] == 1)
             {
-                EModeGlobalNPC.Aura(NPC, 2000f, true, -1, default, ModContent.BuffType<GodEaterBuff>());
+                EModeGlobalNPC.Aura(NPC, 2000f, true, -1, default, ModContent.BuffType<AbomFangBuff>());
 
                 if (!SkyManager.Instance["FargowiltasSouls:AbomBoss1"].IsActive())
                     SkyManager.Instance.Activate("FargowiltasSouls:AbomBoss1");
@@ -1253,7 +1253,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         if (timer > telegraphTime + attackTime + telegraphTime2 + attackTime)
                         {
                             NPC.netUpdate = true;
-                            //NPC.ai[0] = NPC.dontTakeDamage ? -4 : 0;
+                            NPC.ai[0] = NPC.dontTakeDamage ? -4 : 0;
                             
                             NPC.ai[1] = 0;
                             NPC.ai[2] = 0;

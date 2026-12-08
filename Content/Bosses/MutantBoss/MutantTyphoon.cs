@@ -12,9 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantTyphoon : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantTyphoon_April" :
-            "Terraria/Images/Projectile_409";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.Typhoon);
 
         public override void SetStaticDefaults()
         {
@@ -118,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return FargoSoulsUtil.AprilFools ? new Color(250, 100, 100, 200) : new Color(100, 100, 250, 200);
+            return new Color(100, 100, 250, 200);
         }
     }
 }

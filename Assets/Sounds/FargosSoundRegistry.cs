@@ -137,6 +137,9 @@ namespace FargowiltasSouls.Assets.Sounds
 
         public static readonly SoundStyle MutantLand = new(SoundsPath + "Siblings/Mutant/MutantLand");
         public static readonly SoundStyle MutantKSKill = new(SoundsPath + "Siblings/Mutant/MutantKSKill");
+        public static readonly SoundStyle MutantVortexKill = new(SoundsPath + "Siblings/Mutant/MutantMark3");
+        public static readonly SoundStyle MutantVoidRayCharge = new SoundStyle(SoundsPath + "Siblings/Mutant/MutantVoidRayCharge") with { MaxInstances = 25, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew };
+        public static readonly SoundStyle MutantVoidRayShoot = new SoundStyle(SoundsPath + "Siblings/Mutant/MutantVoidRayShoot") with { MaxInstances = 25, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew};
 
         // Abominationn
         public static readonly SoundStyle StyxGazer = new(SoundsPath + "Siblings/Abominationn/StyxGazer");

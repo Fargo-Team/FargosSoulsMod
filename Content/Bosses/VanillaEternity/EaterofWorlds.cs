@@ -214,8 +214,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-
-            npc.damage = (int)(npc.damage * 4.0 / 3.0);
+            //base damage is 22
+            if (npc.damage < 29)
+            npc.damage = 29;
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)

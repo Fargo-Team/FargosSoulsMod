@@ -88,7 +88,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             // base damage is 40
-            npc.damage = 35;
+            if (npc.damage < 35)
+                npc.damage = 35;
         }
         public override bool SafePreAI(NPC npc)
         {

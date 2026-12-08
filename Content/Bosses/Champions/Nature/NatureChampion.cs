@@ -204,7 +204,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
             Player player = Main.player[NPC.target];
             Vector2 targetPos;
-            Main.NewText(NPC.Distance(player.Center));
             if (NPC.HasValidTarget && NPC.Distance(player.Center) < 3000 && player.Center.Y >= Main.worldSurface * 16 && !player.ZoneUnderworldHeight)
                 NPC.timeLeft = 600;
             else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)

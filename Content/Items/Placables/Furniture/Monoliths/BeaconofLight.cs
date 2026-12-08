@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 
             LocalizedText name = CreateMapEntryName();
             AddMapEntry(new Microsoft.Xna.Framework.Color(101, 1299, 158), name);
-            RegisterItemDrop(ModContent.ItemType<BaronMonolith>());
+            RegisterItemDrop(ModContent.ItemType<BeaconofLight>());
 
             DustType = DustID.HallowedWeapons;
             AnimationFrameHeight = 54;

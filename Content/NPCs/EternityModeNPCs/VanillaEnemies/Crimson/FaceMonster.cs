@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
             }
             if (!npc.HasValidTarget)
             {
-                return base.PreAI(npc);
+                return true;
             }
             Player target = Main.player[npc.target];
             if (HeadTimer < 200) HeadTimer++;
@@ -178,6 +178,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                         NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.DirectionTo(owner.Center)*10, 0.08f);
                         if (NPC.Distance(owner.Center) < 20)
                         {
+                            NPC.realLife = -1;
                             NPC.active = false;
                             owner.GetGlobalNPC<FaceMonster>().HeadTimer = 0;
                         }
@@ -190,6 +191,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                     NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.DirectionTo(owner.Center) * 10, 0.08f);
                     if (NPC.Distance(owner.Center) < 20)
                     {
+                        NPC.realLife = -1;
                         NPC.active = false;
                         NPC.netUpdate = true;
                         owner.GetGlobalNPC<FaceMonster>().HeadTimer = 0;

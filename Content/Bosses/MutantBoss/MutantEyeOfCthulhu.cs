@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.velocity = desiredPos - Projectile.Center;
                 Projectile.rotation = Utils.DirectionTo(mutant.Center, Projectile.Center).ToRotation() - MathHelper.PiOver2;
 
-                int freq = ModeHandler.MasochistMode ? 3 : 4;
+                int freq = ModeHandler.MasochistMode ? 4 : 5;
                 if (FargoSoulsUtil.HostCheck && Projectile.ai[1] % freq  == 0)
                 {
                     //SpawnProjectile(Projectile.Center, Vector2.Zero);

@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             else
             {
                 CooldownBarManager.Activate("NatureSporeCharge", FargoTexture.Content.Items.Accessories.Forces.NatureForce.Asset.Value, Color.LimeGreen,
-                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), default, true, 60 * 10, activeFunction: () => Main.LocalPlayer.HasEffect<NatureEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), new Vector2(0,-5), true, 60 * 10, activeFunction: () => Main.LocalPlayer.HasEffect<NatureEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul, itemType: ModContent.ItemType<NatureForce>());
             }
 
             player.IncrementCooldown<SnowEffect>(1);

@@ -5,6 +5,7 @@ using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
+using Terraria.ID;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
@@ -19,6 +20,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         public Texture2D FillTexture;
         public Texture2D TicksTexture;
         public Texture2D ItemTexture;
+        public int ItemType = -1;
         public Color FillColor;
         public Func<float> FillRatio;
         public Vector2 ItemOffset;
@@ -39,6 +41,26 @@ namespace FargowiltasSouls.Content.UI.Elements
             FillTexture = fillTexture;
             TicksTexture = ticksTexture;
             ItemTexture = itemTexture;
+            FillColor = fillColor;
+            FillRatio = fillRatio;
+            ItemOffset = itemOffset;
+            DisplayAtFull = displayAtFull;
+            FadeDelay = fadeDelay;
+            ActiveFunction = activeFunction;
+            AnimationFrames = animationFrames;
+
+            Width.Set(CooldownBarManager.BarWidth, 0);
+            Height.Set(CooldownBarManager.BarHeight, 0);
+        }
+        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D ticksTexture, int itemType, Color fillColor, Func<float> fillRatio, Vector2 itemOffset, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
+        {
+            Active = true;
+            NameKey = nameKey;
+            BarTexture = barTexture;
+            FillTexture = fillTexture;
+            TicksTexture = ticksTexture;
+            ItemTexture = TextureAssets.Item[itemType].Value;
+            ItemType = itemType;
             FillColor = fillColor;
             FillRatio = fillRatio;
             ItemOffset = itemOffset;
@@ -123,7 +145,14 @@ namespace FargowiltasSouls.Content.UI.Elements
                 int frameHeight = (ItemTexture.Height / AnimationFrames);
                 itemFrame = new(0, frame * frameHeight, ItemTexture.Width, frameHeight);
             }
-            spriteBatch.Draw(ItemTexture, position + new Vector2(-24.5f, -6) + ItemOffset, itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
+            if (ItemType > -1)
+            {
+                Main.GetItemDrawFrame(ItemType, out Texture2D texture, out Rectangle frame);
+                spriteBatch.Draw(texture, position + new Vector2(-7f,13) + ItemOffset, frame, Color.White * opacity, 0f, frame.Size()/2, MathHelper.Lerp(1f, 34f / frame.Width, 0.75f), SpriteEffects.None, 0);
+                //Main.DrawItemIcon(spriteBatch, ContentSamples.ItemsByType[ItemType],  - Main.screenPosition, frame, Color.White * opacity, 0f, Vector2.Zero, itemScale);
+            }
+            else
+                spriteBatch.Draw(ItemTexture, position + new Vector2(-24.5f, -6) + ItemOffset, itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
         }
     }
 }

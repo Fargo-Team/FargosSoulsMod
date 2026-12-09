@@ -8,12 +8,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
     {
         public override string Texture => "Terraria/Images/Projectile_101";
 
+        
+
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.EyeFire); //has 4 updates per tick
             AIType = ProjectileID.EyeFire;
             Projectile.DamageType = DamageClass.Generic;
             Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
             Projectile.width = 20;
             Projectile.height = 400;
         }

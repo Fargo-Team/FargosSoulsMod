@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Projectile.scale = maxScale;
             }
 
-            Projectile.velocity = (npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi)).ToRotationVector2();
+            Projectile.velocity = (Projectile.velocity.ToRotation() + (npc.direction > 0 ? 0 : MathHelper.Pi)).ToRotationVector2();
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
 
             float num805 = 3f;

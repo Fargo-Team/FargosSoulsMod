@@ -1,10 +1,9 @@
+using System;
 using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -23,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetDefaults()
         {
-            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
+            Projectile.aiStyle = ProjAIStyleID.Spear;
             Projectile.width = 244;
             Projectile.height = 244;
             Projectile.penetrate = -1;
@@ -44,10 +43,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.EmitEnchantmentVisualsAt(HitboxCenter - (HitboxSize / 2f), hitbox.Width, hitbox.Height);
         }
         public float maxCharge = 60 * 2.5f;
-        public int SwingDirection = 1;
-        public float Extension = 0;
-        int OrigAnimMax = 30;
-        bool Charged;
         public override bool PreAI()
         {
             ref float chargable = ref Projectile.ai[0];
@@ -56,15 +51,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             Player player = Main.player[Projectile.owner];
             player.heldProj = Projectile.whoAmI;
-            if (Projectile.localAI[0] == 0)
-            {
-                OrigAnimMax = player.itemAnimationMax;
-                Projectile.localAI[0] = 1;
-            }
             float HoldoutRangeMax = (float)Projectile.Size.Length() / 2; //since sprite is diagonal
             float HoldoutRangeMin = (float)-Projectile.Size.Length() / 6;
 
-            if (chargable == 1 && Main.mouseLeft && chargeLevel >= 0)
+            if (chargable == 1 && player.channel && chargeLevel >= 0)
             {
                 Projectile.velocity = player.SafeDirectionTo(Main.MouseWorld);
                 Projectile.Center = player.MountedCenter + Projectile.velocity * HoldoutRangeMin;
@@ -91,51 +81,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (chargeLevel > -1) //check once
                 {
                     Projectile.damage = (int)(Projectile.damage * (1.15f + chargeLevel / 60f)); //modify this to change damage charge
-                    Charged = chargeLevel == maxCharge;
+                    Projectile.Resize((int)(40 * Projectile.scale), (int)(40 * Projectile.scale));
                     chargeLevel = -1;
-
-                }
-                int duration = (int)(OrigAnimMax / 1.5f);
-                int WaitTime = OrigAnimMax / 5;
-
-
-                if (timer == 0)
-                    SwingDirection = Main.rand.NextBool(2) ? 1 : -1;
-                float Swing = 13; //higher value = less swing
-                Projectile.localNPCHitCooldown = OrigAnimMax;   //only hit once per swing
-                                                                //projectile.ai[1] is time from spawn
-                                                                //Extension is between 0 and 1
-                if (Projectile.timeLeft > OrigAnimMax)
-                {
-                    Projectile.timeLeft = OrigAnimMax;
-                }
-                if (timer <= duration / 2)
-                {
-                    Extension = timer / (duration / 2);
-                    Projectile.velocity = Projectile.velocity.RotatedBy(SwingDirection * Projectile.spriteDirection * -Math.PI / (Swing * OrigAnimMax));
-                }
-                else if (timer <= duration / 2 + WaitTime)
-                {
-                    Extension = 1;
-                    Projectile.velocity = Projectile.velocity.RotatedBy(SwingDirection * Projectile.spriteDirection * (1.5 * duration / WaitTime) * Math.PI / (Swing * OrigAnimMax)); //i know how wacky this looks
-                }
-                else
-                {
-                    Projectile.friendly = false; //no hit on backswing
-                    Extension = (duration + WaitTime - timer) / (duration / 2);
-                    Projectile.velocity = Projectile.velocity.RotatedBy(SwingDirection * Projectile.spriteDirection * -Math.PI / (Swing * OrigAnimMax));
                 }
 
-                if (timer == duration / 2)
-                {
-                    float pitch = Charged ? -1 : 0;
-                    SoundEngine.PlaySound(SoundID.Item1 with { Pitch = pitch }, player.Center);
-                }
-
-                timer++;
-                Projectile.velocity = Vector2.Normalize(Projectile.velocity); //store direction
-                Projectile.Center = player.MountedCenter + Vector2.SmoothStep(Projectile.velocity * HoldoutRangeMin, Projectile.velocity * HoldoutRangeMax, Extension);
-                //}
+                return base.PreAI();
             }
             Projectile.rotation = Projectile.velocity.ToRotation();
             Projectile.spriteDirection = Projectile.direction;
@@ -145,21 +95,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             player.itemAnimation = 2;
             if (Projectile.spriteDirection == -1)
             {
-                Projectile.rotation += MathHelper.ToRadians(-45f) + (float)Math.PI;
+                Projectile.rotation += MathHelper.ToRadians(45f);
             }
             else
             {
-                Projectile.rotation += MathHelper.ToRadians(-135f) + (float)Math.PI;
+                Projectile.rotation += MathHelper.ToRadians(135f);
             }
             return false;
         }
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            modifiers.SourceDamage *= MathHelper.Lerp(1f, 1.5f, Extension);
-        }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Vector2 pos = Projectile.Center + Projectile.velocity * (Projectile.Size.Length() / 2f);
             int count = (int)Math.Round(MathHelper.Lerp(1, 7, Projectile.localAI[1] / 150f));
 
             if (Projectile.numHits > 1)
@@ -167,8 +112,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             for (int i = 0; i < count; i++)
             {
-                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Main.rand.NextFloat(MathHelper.TwoPi).ToRotationVector2() * 10,
-                    ProjectileID.FairyQueenMagicItemShot, Projectile.damage / 6, Projectile.knockBack, Projectile.owner, -1, Main.rand.NextFloat(1)); //random ai1 decides color completely randomly
+                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Main.rand.NextFloat(MathHelper.TwoPi).ToRotationVector2() * 10,
+                    ProjectileID.FairyQueenMagicItemShot, Projectile.damage / 9, Projectile.knockBack, Projectile.owner, -1, Main.rand.NextFloat(1)); //random ai1 decides color completely randomly
                 if (Main.projectile[p] != null && p != Main.maxProjectiles)
                 {
                     Main.projectile[p].DamageType = DamageClass.MeleeNoSpeed;

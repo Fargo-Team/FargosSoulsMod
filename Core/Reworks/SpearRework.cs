@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Steamworks;
@@ -26,6 +28,7 @@ namespace FargowiltasSouls.Core.Reworks
         public float SwingDirection = 0f;
         public float Rotation = 0f;
         public Vector2 Velocity = Vector2.Zero;
+        public bool HasRanSpearAI;
 
         public static List<int> ReworkedSpears =
         [
@@ -45,7 +48,9 @@ namespace FargowiltasSouls.Core.Reworks
                 ProjectileID.ThunderSpear,
                 ProjectileID.Gungnir,
                 ProjectileID.DarkLance,
-                ProjectileID.NorthPoleWeapon
+                ProjectileID.NorthPoleWeapon,
+                ModContent.ProjectileType<PrismaRegaliaProj>(),
+                ModContent.ProjectileType<UmbraRegaliaProj>()
             ];
 
         public override void Load()
@@ -112,7 +117,11 @@ namespace FargowiltasSouls.Core.Reworks
         }
         public static bool Reworked(int spearType) => spearType > 0 && SpearReworksEnabled && ReworkedSpears.Contains(spearType);
         public static bool SpearReworksEnabled => ModeHandler.EternityMode && SoulConfig.Instance.WeaponReworks;
-
+        public override bool PreAI(Projectile projectile)
+        {
+            HasRanSpearAI = false;
+            return base.PreAI(projectile);
+        }
         public override void AI(Projectile projectile)
         {
             if (!Reworked(projectile.type))
@@ -121,7 +130,7 @@ namespace FargowiltasSouls.Core.Reworks
             Player Player = Main.player[projectile.owner];
 
             int itemType = Main.player[projectile.owner].HeldItem.type;
-            if (ItemColor_Defaults.AllColors[itemType].Color != null)
+            if (ItemColor_Defaults.AllColors[itemType].Color != null && StabColor == Color.White)
                 StabColor = ItemColor_Defaults.AllColors[itemType].Color.Value;
             StabGlow = ItemColor_Defaults.AllColors[itemType].Glow;
 
@@ -155,7 +164,8 @@ namespace FargowiltasSouls.Core.Reworks
 
                 SoundEngine.PlaySound(AssetReferences.Assets.Sounds.Weapons.MeleeLight.Asset.WithPitchVariance(0.2f) with { MaxInstances = 5 }, projectile.Center);
             }
-            base.AI(projectile);
+
+            HasRanSpearAI = true;
         }
         public static void ShootStuffPerSpear(Projectile projectile)
         {
@@ -203,7 +213,6 @@ namespace FargowiltasSouls.Core.Reworks
         {
             Texture2D tex = (Texture2D)TextureAssets.Projectile[projectile.type];
             float HoldoutRangeMax = (float)tex.Size().Length() * projectile.scale; //since sprite is diagonal
-            float HoldoutRangeMin = (float)projectile.Size.Length(); //(float)-tex.Size().Length() / 4 * projectile.scale; 
             Player player = Main.player[projectile.owner];
 
             float duration = (float)player.itemAnimationMax;
@@ -323,7 +332,7 @@ namespace FargowiltasSouls.Core.Reworks
 
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
-            if (!Reworked(projectile.type))
+            if (!Reworked(projectile.type) || !HasRanSpearAI)
                 return base.PreDraw(projectile, ref lightColor);
 
             Player Player = Main.player[projectile.owner];
@@ -340,7 +349,7 @@ namespace FargowiltasSouls.Core.Reworks
 
             Color c = StabColor.MultiplyRGBA(new(1f, 1f, 1f, 0f)).MultiplyRGBA(StabGlow ? Color.White : lightColor).MultiplyRGBA(new Color(to010, to010, to010, to010));
 
-            Vector2 sc = new Vector2(1f, 2.5f);
+            Vector2 sc = new(1f, 2.5f);
 
             float scaleUp = Timer * 0.005f;
 
@@ -359,7 +368,7 @@ namespace FargowiltasSouls.Core.Reworks
             Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.spriteDirection < 0 ? tex.Width() : 0, 0), projectile.scale, projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             return false;
         }
-        float To010(float input)
+        public static float To010(float input)
         {
             float x = Easing.KeyFloat(input, 0f, 0.5f, 0f, 1f, Easing.InSine);
             x = Easing.KeyFloat(input, 0.5f, 1f, 1f, 0f, Easing.InSine, x);

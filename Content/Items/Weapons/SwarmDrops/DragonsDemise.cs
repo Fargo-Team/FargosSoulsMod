@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.height = 62;
             Item.shoot = ModContent.ProjectileType<HellFlame>();
             Item.useAmmo = AmmoID.Gel;
-            Item.UseSound = SoundID.DD2_BetsyFlameBreath;
+            Item.UseSound = SoundID.DD2_BetsyFlameBreath with { Volume = 0.66f};
 
             Item.noMelee = true;
             Item.value = Item.sellPrice(0, 50);
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             if (--skullTimer < 0)
             {
                 skullTimer = 5;
-                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot);
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Volume = 0.66f}, player.Center);
                 Projectile.NewProjectile(source, position, 2f * velocity,//.RotatedByRandom(MathHelper.Pi / 18),
                     ModContent.ProjectileType<DragonFireball>(), damage, knockback * 6f, player.whoAmI);
             }

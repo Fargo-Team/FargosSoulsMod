@@ -1,6 +1,11 @@
-﻿using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
+﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
+using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -100,6 +105,9 @@ public class ItemColor_Defaults : ModSystem
         RegisterItemColor(Color.OrangeRed, [ItemID.ObsidianSwordfish], true);
 
         RegisterItemColor(new(80, 140, 255), [ItemID.NorthPole], true);
+
+        RegisterItemColor(Color.HotPink, [ModContent.ItemType<PrismaRegalia>()], true);
+        RegisterItemColor(Color.Lerp(Color.HotPink, Color.Maroon, 0.8f), [ModContent.ItemType<UmbraRegalia>()], true);
 
         #endregion
     }

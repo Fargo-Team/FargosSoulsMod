@@ -305,7 +305,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 case 26: PrepareMechRayFan(); break;
                 case 27: MechRayFan(); break;
 
-                case 28: RoomOfFlesh(); break;
+                case 28: AttackChoice++; break;//RoomOfFlesh(); break;
 
                 case 29: PrepareFishron1(); break;
                 case 30: SpawnFishrons(); break;
@@ -522,11 +522,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             var atks = args.ToList();
 
             atks.Remove(11); // qs
+            atks.Remove(28); // wof
 
-            if (!FargowiltasSouls.LoadWIP)
-            {
-                atks.Remove(28); // wof
-            }
             float buffer = AttackChoice + 1;
             AttackChoice = 52;
             NPC.ai[1] = 0;

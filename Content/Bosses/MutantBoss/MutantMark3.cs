@@ -139,6 +139,19 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public void DrawFunc(Projectile projectile)
         {
+            // draw penetrator
+            var penetrator = FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.Asset.Value;
+            Vector2 origin2 = penetrator.Size() / 2f;
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<MutantBoss>());
+            if (npc != null)
+            {
+                var dir = Vector2.UnitX.RotatedBy(npc.ai[3]);
+                var rot = dir.ToRotation();
+                var spef = SpriteEffects.None;
+                rot += MathHelper.PiOver2 * 1.5f;
+                Main.spriteBatch.Draw(penetrator, projectile.Center - Main.screenPosition + new Vector2(0f, projectile.gfxOffY) - dir * 90, null, Color.White, rot, origin2, 1f, spef, 0);
+            }
+
             Main.spriteBatch.End(out var sb);
 
             Shader ??= ShaderEffect.Projectiles.FinalSparkOrbVortexShader.CreateAutoloadPass();

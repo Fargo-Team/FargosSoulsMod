@@ -158,7 +158,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.OnFire, 180, false);
+            target.AddBuff(BuffID.OnFire3, 180, false);
             target.AddBuff(BuffID.Oiled, 180, false);
             target.AddBuff(BuffID.BetsysCurse, 180, false);
         }

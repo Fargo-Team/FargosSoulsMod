@@ -85,12 +85,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.Kill();
                 return false;
             }
-            Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasEffect<MoltenEffect>() || !player.HasEffectEnchant<MoltenEffect>())
-            {
-                Projectile.Kill();
-                return false;
-            }
 
             Vector2 auraPos = Projectile.Center;
             float radius = Projectile.ai[0] / 4;
@@ -110,7 +104,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Shader.Parameters.anchorPoint = auraPos;
             Shader.Parameters.screenPosition = Main.screenPosition;
             Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.playerPosition = target.Center;
             Shader.Parameters.maxOpacity = maxOpacity;
 
             Shader.Apply();

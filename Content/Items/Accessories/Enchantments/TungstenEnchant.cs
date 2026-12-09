@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             ProjectileID.HallowJoustingLance,
             ProjectileID.ShadowJoustingLance,
             ModContent.ProjectileType<PrismaRegaliaProj>(),
-            ModContent.ProjectileType<UmbraRegaliaProj>(),
+            //ModContent.ProjectileType<UmbraRegaliaProj>(),
             ModContent.ProjectileType<SlimeKingSlasherProj>(),
             ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
             ProjectileID.TerraBlade2,

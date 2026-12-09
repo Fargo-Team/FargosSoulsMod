@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.aiStyle = -1;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 600;
+            Projectile.localNPCHitCooldown = -1;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
 

@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
             Vector2 pos = Projectile.Center;
             pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            MutantEyeMetaballParticle.SpawnParticle(pos, Projectile.velocity / 2, 0.03125f, 0.1875f);
+            MutantEyeMetaballParticle.SpawnParticle(pos, Vector2.Zero, 0.08125f * 0.5f, 0.2675f * 0.3f);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

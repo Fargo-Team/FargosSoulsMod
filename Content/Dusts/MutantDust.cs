@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Dusts
             }
         }
 
-        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with { A = 255};
+        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with { A = 200};
 
         public override bool PreDraw(Dust dust)
         {
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Dusts
             for (int i = 0; i < trailLength; i++)
             {
                 Vector2 trailPosition = dust.position - dust.velocity * i;
-                drawColor.A = (byte)(200 * (1 - i / 6));
+                drawColor.A = (byte)(drawColor.A * (1 - i / 6));
                 float trailScale = dust.scale * (1f - i / 8f);
                 Main.spriteBatch.Draw(Texture2D.Value, trailPosition - Main.screenPosition, dust.frame, drawColor, dust.rotation, new Vector2(4f, 4f), trailScale, 0, 0f);
             }
@@ -75,6 +75,8 @@ namespace FargowiltasSouls.Content.Dusts
             dust.frame.Y = Main.rand.Next(3) * 10;
             dust.frame = new Rectangle(dust.frame.X, dust.frame.Y, 10, 10);
         }
+
+        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.White with { A = 150 };
     }
     //exclusively used during desp
     public class MutantSpecialDust : ModDust

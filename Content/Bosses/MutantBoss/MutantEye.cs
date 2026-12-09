@@ -99,9 +99,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public virtual void MetaballVisuals()
         {
-            Vector2 pos = Projectile.Center;
-            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f;
-            MutantEyeMetaballParticle.SpawnParticle(pos, Projectile.velocity, 0.08125f, 0.2675f);
+            bool homing = Projectile.velocity.ToRotation() != Projectile.oldVelocity.ToRotation();
+            MutantEyeMetaballParticle.SpawnParticle(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
@@ -128,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Projectile.GetTexture();
-            Vector2 drawPos = Projectile.GetDrawPosition();
+            Vector2 drawPos = Projectile.GetDrawPosition() - (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * (texture.Width / 2);
             Rectangle frame = Projectile.GetDefaultFrame();
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
@@ -150,12 +149,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void PostDraw(Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+
         }
     }
 }

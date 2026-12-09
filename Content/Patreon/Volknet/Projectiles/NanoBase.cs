@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                         {
                             if (owner.ownedProjectileCounts[ModContent.ProjectileType<NanoBlade>()] == 0)
                             {
-                                const float damageMultiplier = 1.5f;
+                                const float damageMultiplier = 1.3f;
                                 Projectile.NewProjectile(owner.GetSource_ItemUse(owner.HeldItem), owner.Center, Vector2.Zero, ModContent.ProjectileType<NanoBlade>(), 0, Projectile.knockBack, owner.whoAmI, 0f, damageMultiplier);
                             }
                         }

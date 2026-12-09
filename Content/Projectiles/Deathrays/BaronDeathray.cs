@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
             List<Vector2> laserPositions = p.GetLaserControlPoints(12, drawDistance);
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 10, BlendState.AlphaBlend);
         }
 
         public override void Load()

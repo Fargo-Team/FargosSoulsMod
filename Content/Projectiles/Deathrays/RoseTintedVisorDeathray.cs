@@ -1,7 +1,10 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -52,6 +55,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player owner)
                 modifiers.CritDamage += 2 * (owner.ActualClassCrit(DamageClass.Magic) + Projectile.OriginalCritChance) / 100;
         }
+        private float startOpacity = 1;
+        private float endOpacity = -10;
         public override void AI()
         {
             Vector2? vector78 = null;
@@ -140,6 +145,47 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Main.dust[num812].scale = 1f;
                 num3 = num809;
             }
+
+            if (endOpacity < 0)
+            {
+                endOpacity ++;
+            }
+            if (Projectile.localAI[0] >= 15)
+            {
+                endOpacity = 1;
+                startOpacity--;
+            }
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BaronDeathray.Parameters>? Deathray;
+        public float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale;
+            return width;
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = new Color(221, 105, 216, 255);
+            return col;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.Trails.BaronDeathray.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Deathray.Parameters.mainColor = new Vector4(1, 0.655f, 0.82f, 1);
+            Deathray.Parameters.opacity1 = startOpacity;
+            Deathray.Parameters.opacity2 = endOpacity;
+
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 10, BlendState.AlphaBlend);
+            return false;
         }
     }
 }

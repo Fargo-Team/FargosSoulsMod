@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public virtual void MetaballVisuals()
         {
-            bool homing = Projectile.velocity.ToRotation() != Projectile.oldVelocity.ToRotation();
+            bool homing = Projectile.velocity.SafeNormalize(Vector2.Zero) != Projectile.oldVelocity.SafeNormalize(Vector2.Zero);
             MutantEyeMetaballParticle.SpawnParticle(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

@@ -52,6 +52,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             Main.tileMerge[Type][TileID.LivingWood] = true;
             Main.tileMerge[TileID.LeafBlock][Type] = true;
             Main.tileMerge[Type][TileID.LeafBlock] = true;
+            Main.tileMerge[TileID.GrayBrick][Type] = true;
+            Main.tileMerge[Type][TileID.GrayBrick] = true;
             Main.tileMerge[ModContent.TileType<PlanksTile>()][Type] = true;
             Main.tileBlockLight[Type] = true;
 

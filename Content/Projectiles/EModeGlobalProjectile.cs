@@ -1060,6 +1060,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.FairyQueenLance:
                     EModeCanHurt = projectile.localAI[0] > 60;
+                    if (projectile.GetSourceNPC() is NPC swordNPC && swordNPC.type == ModContent.NPCType<MutantBoss>())
+                    {
+                        if (projectile.localAI[0] == 60)
+                            projectile.extraUpdates += 1;
+                    }
                     if (altBehaviour)
                     {
                         const float slowdown = 0.33f;

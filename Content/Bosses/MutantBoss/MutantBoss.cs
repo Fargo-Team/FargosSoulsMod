@@ -600,7 +600,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     attackHistory.Dequeue();
             }
 
-            //NPC.ai[2] = 20; // debug. set this to force an attack to repeat.
+            NPC.ai[2] = 44; // debug. set this to force an attack to repeat.
             endTimeVariance = ModeHandler.MasochistMode ? Main.rand.NextFloat(-0.5f, 1f) : 0;
         }
 

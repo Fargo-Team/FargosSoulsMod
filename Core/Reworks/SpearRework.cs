@@ -144,11 +144,11 @@ namespace FargowiltasSouls.Core.Reworks
                 GlowIntensity = MathHelper.Lerp(GlowIntensity, 1f, 0.1f);
             }
 
-            if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f))
+            if (StabGlow && Timer > 5 && (projectile.velocity.Length() > 40) && Timer <= (int)(Main.player[projectile.owner].itemAnimationMax / 1.5f) && Timer % 2 == 0)
             {
-                Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(1f));
+                Vector2 p = Vector2.Lerp(Player.Center, projectile.Center, Main.rand.NextFloat(0.5f, 1f));
                 Dust d = Dust.NewDustDirect(p - new Vector2(10, 10), 20, 20, ModContent.DustType<GlowDust>());
-                d.velocity = Velocity * 0.05f;
+                d.velocity = Velocity.SafeNormalize(Vector2.Zero) * 5f;
                 d.scale = 1.5f;
                 d.color = StabColor;
                 d.noGravity = true;
@@ -360,18 +360,18 @@ namespace FargowiltasSouls.Core.Reworks
             for (int i = 0; i < 3; i++)
             {
                 Main.EntitySpriteDraw(Extra98.Value, Player.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, len * (0.25f + (0.25f * i)), len, Easing.Linear)), Extra98.Frame(), c,
-                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.5f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None);
+                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.1f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None);
 
                 Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
-                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
+                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.5f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
             }
             Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.spriteDirection < 0 ? tex.Width() : 0, 0), projectile.scale, projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             return false;
         }
         public static float To010(float input)
         {
-            float x = Easing.KeyFloat(input, 0f, 0.5f, 0f, 1f, Easing.InSine);
-            x = Easing.KeyFloat(input, 0.5f, 1f, 1f, 0f, Easing.InSine, x);
+            float x = Easing.KeyFloat(input, 0f, 0.5f, 0f, 1f, Easing.InOutSine);
+            x = Easing.KeyFloat(input, 0.5f, 1f, 1f, 0f, Easing.InOutSine, x);
 
             return x;
         }

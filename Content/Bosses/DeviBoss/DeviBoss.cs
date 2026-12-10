@@ -394,11 +394,20 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 hatless = false;
                 NPC.velocity *= 0.9f;
                 NPC.dontTakeDamage = true;
-                for (int i = 0; i < 5; i++)
+                if (Timer % 6 == 0)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemAmethyst, 0f, 0f, 0, default, 2.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 12f;
+                    for (int i = 0; i < 120f; i++)
+                    {
+                        float t = MathHelper.TwoPi * i / 120f;
+                        float x = 16f * (float)Math.Pow(Math.Sin(t), 3);
+                        float y = -(13f * (float)Math.Cos(t) - 5f * (float)Math.Cos(2f * t) - 2f * (float)Math.Cos(3f * t) - (float)Math.Cos(4f * t));
+
+                        Vector2 position = NPC.Center + new Vector2(x, y);
+
+                        int d = Dust.NewDust(position - Vector2.UnitY * 10, 0, 0, DustID.GemAmethyst, 0f, 0f, 0, default, 1f);
+                        Main.dust[d].noGravity = true;
+                        Main.dust[d].velocity = new Vector2(x, y);
+                    }
                 }
                 if (++Timer > 180)
                 {
@@ -427,12 +436,22 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     NPC.DelBuff(0);
                 if (++Timer > 120)
                 {
-                    for (int i = 0; i < 5; i++)
+                    if (Timer % 10 == 0)
                     {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemAmethyst, 0f, 0f, 0, default, 2f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 8f;
+                        for (int i = 0; i < 120f; i++)
+                        {
+                            float t = MathHelper.TwoPi * i / 120f;
+                            float x = 16f * (float)Math.Pow(Math.Sin(t), 3);
+                            float y = -(13f * (float)Math.Cos(t) - 5f * (float)Math.Cos(2f * t) - 2f * (float)Math.Cos(3f * t) - (float)Math.Cos(4f * t));
+
+                            Vector2 position = NPC.Center + new Vector2(x, y);
+
+                            int d = Dust.NewDust(position - Vector2.UnitY * 10, 0, 0, DustID.GemAmethyst, 0f, 0f, 0, default, 1f);
+                            Main.dust[d].noGravity = true;
+                            Main.dust[d].velocity = new Vector2(x, y);
+                        }
                     }
+                    
                     Phase = 2; //npc marks p2
                     if (ModeHandler.MasochistMode)
                     {

@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public class PhantasmalDeathrayWOF : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
-        public PhantasmalDeathrayWOF() : base(90) { }
+        public PhantasmalDeathrayWOF() : base(Fargowiltas.Fargowiltas.SwarmActive ? 45 : 90) { }
 
         public override void SetStaticDefaults()
         {
@@ -29,7 +29,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.hide = false;
             base.SetDefaults();
         }
-
         public override void AI()
         {
             Vector2? vector78 = null;
@@ -79,7 +78,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Projectile.scale = maxScale;
             }
 
-            Projectile.velocity = (Projectile.velocity.ToRotation() + (npc.direction > 0 ? 0 : MathHelper.Pi)).ToRotationVector2();
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
 
             float num805 = 3f;

@@ -1834,7 +1834,7 @@ DimensionSoul: {
 		[i:FargowiltasSouls/HallowedPendant] Increases length of invincibility after taking damage, [i:BrainOfConfusion] you have a chance to dodge attacks and [i:FargowiltasSouls/HallowedPendant] retaliate
 		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining ability and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 6 extra lures
 		[i:RoyalGel] Slimes become friendly, [i:FargowiltasSouls/AeolusBoots] flowers grow on the grass you walk on, and [i:VolatileGelatin][i:SporeSac][i:BoneHelm] you release damaging fog at nearby enemies
-		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects
+		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects, and [i:2768] can summon an improved drill mount
 		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] emit light and expose nearby treasure
 		'The dimensions of Terraria at your fingertips'
 		''' */

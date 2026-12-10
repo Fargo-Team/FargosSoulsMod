@@ -10,6 +10,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
 {
     public class MutantStatueGift : MutantStatue
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Statues.MutantStatueGift.KEY;
 
         public override void SetDefaults()
@@ -36,6 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
     [LegacyName("MutantStatueGift")]
     public class MutantStatueGiftTile : ModTile
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Statues.MutantStatueGiftTile.KEY;
         public override void SetStaticDefaults()
         {

@@ -1,8 +1,6 @@
-using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -113,7 +111,8 @@ namespace FargowiltasSouls.Content.Sky
 
         public override Color OnTileColor(Color inColor)
         {
-            return new Color(Vector4.Lerp(new Vector4(1f, 0.9f, 0.6f, 1f), inColor.ToVector4(), 1f - intensity));
+            return inColor;
+            //return new Color(Vector4.Lerp(new Vector4(1f, 0.9f, 0.6f, 1f), inColor.ToVector4(), 1f - intensity));
         }
     }
 }

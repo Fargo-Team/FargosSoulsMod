@@ -26,7 +26,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using ReLogic.Utilities;
 using System;
 using System.Collections.Generic;
@@ -35,7 +34,6 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Effects;
@@ -224,7 +222,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void AI()
         {
             EModeGlobalNPC.mutantBoss = NPC.whoAmI;
-            Lighting.AddLight(NPC.Center, 1,1,1);
+            Lighting.AddLight(NPC.Center, 1, 1, 1);
 
             NPC.dontTakeDamage = AttackChoice < 0; //invul in p3
 
@@ -378,9 +376,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             //in emode p2
             if (ModeHandler.EternityMode && (AttackChoice < 0 || AttackChoice > 10 || AttackChoice == 10 && NPC.ai[1] > 150))
             {
-                Main.dayTime = false;
-                Main.time = 16200; //midnight, for empress visuals
-
                 Main.raining = false; //disable rain
                 Main.rainTime = 0;
                 Main.maxRaining = 0;
@@ -444,9 +439,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (ModeHandler.MasochistMode && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<MutantPresenceBuff>(), 2);
-
-            Main.dayTime = false;
-            Main.time = 16200; //midnight
 
             if (PhaseState == 0)
             {
@@ -600,7 +592,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     attackHistory.Dequeue();
             }
 
-            //NPC.ai[2] = 44; // debug. set this to force an attack to repeat.
+            //NPC.ai[2] = 43; // debug. set this to force an attack to repeat.
             endTimeVariance = ModeHandler.MasochistMode ? Main.rand.NextFloat(-0.5f, 1f) : 0;
         }
 
@@ -2128,7 +2120,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 NPC.ai[1] = 20;
                 NPC.netUpdate = true;
-                
+
                 int cap = 2;
                 if (ModeHandler.EternityMode)
                 {
@@ -3876,7 +3868,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (NPC.ai[1] % 3 == 0 && FargoSoulsUtil.HostCheck)
                 {
                     //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + new Vector2(Main.rand.Next(350, 400), Main.rand.Next(-230, -200)).RotatedBy(NPC.ai[3]), 24f * Vector2.UnitX.RotatedBy(NPC.ai[3]), ModContent.ProjectileType<MutantEyeWavy>(), 0, 0f, Main.myPlayer,
-                      // Main.rand.NextFloat(MathHelper.PiOver2, MathHelper.PiOver2 * 1.05f), Main.rand.Next(48, 53));
+                    // Main.rand.NextFloat(MathHelper.PiOver2, MathHelper.PiOver2 * 1.05f), Main.rand.Next(48, 53));
                 }
             }
 
@@ -4003,8 +3995,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             if (++NPC.ai[1] % 3 == 0 && FargoSoulsUtil.HostCheck)
             {
-               // Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + new Vector2(Main.rand.Next(350, 400), Main.rand.Next(-230, -200)).RotatedBy(NPC.ai[3]), 24f * Vector2.UnitX.RotatedBy(NPC.ai[3]), ModContent.ProjectileType<MutantEyeWavy>(), 0, 0f, Main.myPlayer,
-                 //      Main.rand.NextFloat(MathHelper.PiOver2, MathHelper.PiOver2 * 1.05f), Main.rand.Next(48, 53));
+                // Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + new Vector2(Main.rand.Next(350, 400), Main.rand.Next(-230, -200)).RotatedBy(NPC.ai[3]), 24f * Vector2.UnitX.RotatedBy(NPC.ai[3]), ModContent.ProjectileType<MutantEyeWavy>(), 0, 0f, Main.myPlayer,
+                //      Main.rand.NextFloat(MathHelper.PiOver2, MathHelper.PiOver2 * 1.05f), Main.rand.Next(48, 53));
             }
             if (++NPC.alpha > 255)
             {
@@ -4171,6 +4163,17 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     FargoSoulsUtil.AddDebuffFixedDuration(p, buff, 2);
                 }
+            }
+        }
+    }
+    public class MutantLightingSystem : ModSystem
+    {
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (EModeGlobalNPC.mutantBoss != -1)
+            {
+                tileColor = Color.White;
+                backgroundColor = Color.Black;
             }
         }
     }

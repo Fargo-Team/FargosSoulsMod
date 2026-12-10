@@ -1,4 +1,5 @@
 
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -20,6 +21,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         public override void SetStaticDefaults()
         {
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+
+            FargoNPCSets.SwarmHealth[Type] = 2000;
         }
 
         public override void SetDefaults()

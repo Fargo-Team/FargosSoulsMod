@@ -11,10 +11,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomRocket : ModProjectile
     {
-
+        public override string Texture => base.Texture + "Big";
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 3;
+            Main.projFrames[Type] = 5;
         }
 
         public override void SetDefaults()
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (++Projectile.frameCounter >= 3)
             {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= 3)
+                if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
 
@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale * 0.7f, SpriteEffects.None, 0);
             return false;
         }
     }

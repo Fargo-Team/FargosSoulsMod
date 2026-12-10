@@ -680,7 +680,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     NPC.ai[0] += ++NPC.localAI[0];
 
                     if (NPC.ai[0] == 5) // remove ship attack
-                        NPC.ai[0] = 6;
+                        NPC.ai[0] = 7;
+
+                    if (NPC.ai[0] == 6) // remove ice queen attack
+                        NPC.ai[0] = 7;
 
                     if (NPC.localAI[0] >= 3) //reset p1 hard option counter
                         NPC.localAI[0] = 0;

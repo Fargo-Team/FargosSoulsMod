@@ -194,6 +194,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 HitsLeft = 4;
 
             float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
+            float delay = 32f;
 
             if (progress < prepEnd)
                 increment *= 2;
@@ -202,7 +203,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 
             float maxAngle = MathHelper.PiOver2 * 2f;
 
-            SlashOpacity = 0;
+            SlashOpacity = 0; 
 
             if (progress < firstSwingEnd)
             {
@@ -223,7 +224,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                     {
                         new SmokeCloudParticle(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 25, 0.25f, 0.98f).Spawn();
                     }
-                    
+
                 }
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
 
@@ -239,6 +240,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 Projectile.ResetLocalNPCHitImmunity();
                 Projectile.damage = player.GetWeaponDamage(player.HeldItem);
                 Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
+
+                if (!player.channel || player.WillSwapItemNextUse())
+                {
+                    player.SetDummyItemTime((int)(delay / increment / 2)); //can afford to be nicer here
+                    Projectile.Kill();
+                    return false;
+                }
             }
             else
             {
@@ -251,9 +259,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 Projectile.netUpdate = true;
 
                 SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                float delay = 32f;
-                player.itemTime = (int)(delay / increment);
-                player.itemAnimation = (int)(delay / increment);
+                player.SetDummyItemTime((int)(delay / increment));
+
                 return false;
             }
 

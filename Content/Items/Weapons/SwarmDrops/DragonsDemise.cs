@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            Projectile.NewProjectile(source, position + Vector2.Normalize(velocity) * 60f, velocity.RotatedByRandom(MathHelper.ToRadians(5)), type, damage, knockback, player.whoAmI, Main.rand.Next(3));
+            Projectile.NewProjectile(source, position + Vector2.Normalize(velocity) * 20f, velocity.RotatedByRandom(MathHelper.ToRadians(5)), type, damage, knockback, player.whoAmI, Main.rand.NextBool(3) ? 1 : 0);
 
             if (--skullTimer < 0)
             {
@@ -61,10 +61,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return Main.rand.NextBool(3);
         }
 
-        //make them hold it different
         public override Vector2? HoldoutOffset()
         {
-            return new Vector2(-30, 0);
+            return new Vector2(-30, -8);
         }
 
         public override void AddRecipes()

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Fargowiltas;
 using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
@@ -11,20 +10,15 @@ using FargowiltasSouls.Content.Patreon.Potato;
 using FargowiltasSouls.Content.Patreon.Tiger;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Graphics;
-using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Content.Patreon
 {
@@ -398,7 +392,6 @@ namespace FargowiltasSouls.Content.Patreon
                     break;
                     
             }
-            Toad = true;
 
             if (nameMessage)
             {

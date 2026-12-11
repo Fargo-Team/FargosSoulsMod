@@ -21,31 +21,34 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             Player player = drawInfo.drawPlayer;
             player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
 
-            if (gp.GaiaOffense)
+            if (drawInfo.shadow == 0f) // only do animation logic on the normal player
             {
-                if (gp.GaiaFrameX != 1 && ++gp.GaiaFrameCounter >= 7)
+                if (gp.GaiaOffense)
                 {
-                    gp.GaiaFrameCounter = 0;
-                    if (++gp.GaiaFrameY > 10)
-                    {
-                        gp.GaiaFrameY = 0;
-                        gp.GaiaFrameX = 1;
-                        gp.GaiaFrameCounter = 0;
-                    }
-                }
-            }
-            else
-            {
-                if (gp.GaiaFrameX == 1)
-                {
-                    if (++gp.GaiaFrameCounter >= 7)
+                    if (gp.GaiaFrameX != 1 && ++gp.GaiaFrameCounter >= 7)
                     {
                         gp.GaiaFrameCounter = 0;
                         if (++gp.GaiaFrameY > 10)
                         {
                             gp.GaiaFrameY = 0;
-                            gp.GaiaFrameX = 0;
+                            gp.GaiaFrameX = 1;
                             gp.GaiaFrameCounter = 0;
+                        }
+                    }
+                }
+                else
+                {
+                    if (gp.GaiaFrameX == 1)
+                    {
+                        if (++gp.GaiaFrameCounter >= 7)
+                        {
+                            gp.GaiaFrameCounter = 0;
+                            if (++gp.GaiaFrameY > 10)
+                            {
+                                gp.GaiaFrameY = 0;
+                                gp.GaiaFrameX = 0;
+                                gp.GaiaFrameCounter = 0;
+                            }
                         }
                     }
                 }

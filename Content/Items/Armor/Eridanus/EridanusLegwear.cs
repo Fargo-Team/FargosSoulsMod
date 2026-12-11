@@ -13,6 +13,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
     {
         public override string Texture => FargoTexture.Content.Items.Armor.Eridanus.EridanusLegwear.KEY;
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Legs.Sets.OverridesLegs[Item.legSlot] = true;
+        }
 
         public override void SetDefaults()
         {

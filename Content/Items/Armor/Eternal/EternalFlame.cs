@@ -26,26 +26,34 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override string Texture => FargoTexture.Content.Items.Armor.Eternal.EternalFlame.KEY;
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ArmorIDs.Head.Sets.DrawHead[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head)] = false;
         }
 
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             Player player = drawInfo.drawPlayer;
-
+            player.TryGetModPlayer<EternalFlamePlayer>(out EternalFlamePlayer p);
             int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
-
-            Texture2D texture = TextureAssets.Item[Type].Value;
 
             Vector2 Position = drawData.position
                 + new Vector2(-1 * player.direction, flip == 1 ? -6 : 17)
                 + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * flip;
 
-            Rectangle frame = Main.itemAnimations[Type].GetFrame(texture);
+            if (drawInfo.shadow == 0f)
+            {
+                if (!Main.gamePaused)
+                    p.framecounter++;
+                if (p.framecounter >= 6)
+                {
+                    p.framecounter = 0;
+                    if (p.frame++ >= 3)
+                        p.frame = 0;
+                }
+            }
 
-            drawData = new(texture, Position, frame, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.headRotation, frame.Size() / 2f, 1, drawInfo.playerEffect)
+            Rectangle frame = new(0, 24 * p.frame, 34, 24);
+
+            drawData = new(drawData.texture, Position, frame, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.headRotation, frame.Size() / 2f, 1, drawInfo.playerEffect)
             { shader = player.cHead };
             drawInfo.DrawDataCache.Add(drawData);
             return false;
@@ -104,6 +112,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
             player.FargoSouls().AttackSpeed += .2f;
         }
 
+        public override Color? GetAlpha(Color lightColor) => Color.White;
+
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -113,6 +123,17 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
             .AddIngredient<EternalEnergy>(8)
             .AddTile<CrucibleCosmosSheet>()
             .Register();
+        }
+    }
+
+    public class EternalFlamePlayer : ModPlayer
+    {
+        public int frame, framecounter;
+
+        public override void UpdateDead()
+        {
+            frame = 0;
+            framecounter = 0;
         }
     }
     public class MasoAbom : AccessoryEffect

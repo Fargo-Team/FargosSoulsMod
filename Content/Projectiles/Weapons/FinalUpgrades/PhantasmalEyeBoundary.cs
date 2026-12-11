@@ -31,7 +31,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             else
                 Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Projectile.type];
 
-            Projectile.localAI[1] += 0.25f;
+            Projectile.alpha -= 50;
+            if (Projectile.alpha < 0)
+                Projectile.alpha = 0;
 
             if (++Projectile.frameCounter >= 6)
             {

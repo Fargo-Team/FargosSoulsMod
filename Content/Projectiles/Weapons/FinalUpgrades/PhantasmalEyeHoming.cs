@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.timeLeft = 300;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.alpha = 0;
+            Projectile.alpha = 255;
         }
 
         public override void AI()
@@ -82,25 +82,30 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             else
                 Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Type];
 
-            Projectile.localAI[1] += 0.25f;
+            Projectile.alpha -= 10;
+            if (Projectile.alpha < 0)
+                Projectile.alpha = 0;
 
             Projectile.Animate(6);
 
-            Vector2 pos = Projectile.Center;
-            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            bool homing = Projectile.velocity.ToRotation() != Projectile.oldVelocity.ToRotation();
-            MutantEyeMetaballParticle.SpawnParticle(pos, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
+            if (Projectile.alpha < 200)
+            {
+                Vector2 pos = Projectile.Center;
+                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
+                bool homing = Projectile.velocity.ToRotation() != Projectile.oldVelocity.ToRotation();
+                MutantEyeMetaballParticle.SpawnParticle(pos, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
+            }
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            SoundEngine.PlaySound(SoundID.Zombie103 with { MaxInstances = 3, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest, Pitch = 0.6f, Volume = 0.3f }, Projectile.Center);
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
             Projectile.timeLeft = 0;
         }
 
         public override void OnKill(int timeleft)
         {
-            SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
             MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5);
 
             Projectile.position = Projectile.Center;
@@ -133,12 +138,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 6f * Projectile.scale;
                 Color glowColor = Color.LightSkyBlue;
 
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor)* Projectile.Opacity, Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
 
             }
 
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White) * Projectile.Opacity, Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
 

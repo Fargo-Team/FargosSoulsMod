@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder") { Volume = 0.8f, Pitch = 0.5f }, Projectile.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder") { Volume = 0.5f, Pitch = 1f }, Projectile.Center);
 
                 MutantDust.ExplosionDust(100, Projectile.position, Projectile.width, Projectile.height, 3f, 20f);
             }

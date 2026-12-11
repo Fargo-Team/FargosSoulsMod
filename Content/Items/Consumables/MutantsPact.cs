@@ -1,5 +1,7 @@
- 
+
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -44,9 +46,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
             {
                 player.FargoSouls().MutantsPactSlot = true;
 
-                SoundEngine.PlaySound(SoundID.Roar, player.Center);
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder"), player.Center);
+                SoundEngine.PlaySound(ModeHandler.EternityActivation with { Volume = 0.25f, Pitch = 0.2f}, player.Center);
             }
             return true;
         }

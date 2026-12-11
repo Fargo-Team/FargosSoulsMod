@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Camera;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Luminance.Core.Graphics;
@@ -181,7 +182,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                         CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder"), spawnPos);
+                        SoundEngine.PlaySound(FargosSoundRegistry.MutantSword, spawnPos);
 
                     Vector2 baseDirection = Main.rand.NextVector2Unit();
                     const int max = 8; //spread

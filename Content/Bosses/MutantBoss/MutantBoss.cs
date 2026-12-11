@@ -664,7 +664,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Vector2 vel = speed * Vector2.UnitY.RotatedBy(rotation * i + offset);
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, type, damage, 0f, Main.myPlayer, rotationModifier * NPC.spriteDirection, speed, ai2: alt);
             }
-            SoundEngine.PlaySound(SoundID.Item84, NPC.Center);
+            SoundEngine.PlaySound(SoundID.Item84 with { Pitch = 0.3f }, NPC.Center);
         }
 
         bool AliveCheck(Player p, bool forceDespawn = false)

@@ -1,10 +1,13 @@
-﻿ 
+﻿
+using System;
+using System.IO;
+using Daybreak.Common.Rendering;
+using FargowiltasSouls.Common.Graphics.Layering;
+using FargowiltasSouls.Common.Graphics.Primitives;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -157,16 +160,68 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             return Color.White * Projectile.Opacity;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.FinalSparkOrbVortexShader.Parameters>? Shader;
+        public static Color ColorFunction(Vector3 x)
+        {
+            var col = new Color(0, 0, 0, 255);
+            return col;
+        }
+        public override void Load()
+        {
+            DrawAtLayerSystem.OnAfterProjectiles += StartSpriteBatchDrawFunc;
+        }
+
+        private static void StartSpriteBatchDrawFunc()
+        {
+            foreach (var p in Main.ActiveProjectiles)
+            {
+                if (p.ModProjectile is PenetratorWand mproj)
+                {
+                    Main.spriteBatch.Begin();
+                    mproj.DrawFunc(p);
+                    Main.spriteBatch.End();
+                }
+            }
+        }
+
+        public void DrawFunc(Projectile projectile)
+        {
+            Main.spriteBatch.End(out var sb);
+
+            Shader ??= ShaderEffect.Projectiles.FinalSparkOrbVortexShader.CreateAutoloadPass();
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.color = FargoTexture.Noise.TurbulentNoise.Asset.Value;
+
+            Shader.Apply();
+
+            using var lease = RenderTargetPool.Shared.Rent(Main.graphics.GraphicsDevice, Main.graphics.GraphicsDevice.PresentationParameters.BackBufferWidth / 2, Main.graphics.GraphicsDevice.PresentationParameters.BackBufferHeight / 2);
+
+            using (lease.Scope(clearColor: Color.Transparent))
+            {
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.ZoomMatrix);
+                Matrix world = Matrix.Identity;
+                Matrix view = Matrix.Identity;
+                Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -500f, 500f);
+
+                Vector3 circle = new Vector3((Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * 164 * Projectile.scale * 0.8f) - Main.screenPosition, 0);
+                var strip = PrimitiveShapeBuilder.BuildSphere(circle, 50 * projectile.scale, 20, 20, ColorFunction, textured: true);
+
+                SanePrimitiveRenderer.DrawMesh(
+                    world, view, projection,
+                    strip,
+                    blendState: BlendState.AlphaBlend, effect: Shader.Shader);
+
+                Main.spriteBatch.End();
+            }
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, null, null, Main.Transform);
+            Main.spriteBatch.Draw(lease.Target, Vector2.Zero, null, Color.White, 0, Vector2.Zero, 2, 0, 0);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(sb);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle),
-                Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
     }

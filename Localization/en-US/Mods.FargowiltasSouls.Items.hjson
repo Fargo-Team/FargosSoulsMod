@@ -3675,18 +3675,18 @@ DraconicCrystal: {
 }
 
 SoulGuyBody: {
-	DisplayName: T Shirt
-	Tooltip: "[i:FargowiltasSouls/Masochist]"
+	DisplayName: Soul Body
+	Tooltip: ""
 }
 
 SoulGuyHead: {
-	DisplayName: W Mask
-	Tooltip: "[i:FargowiltasSouls/Masochist]"
+	DisplayName: Soul Mask
+	Tooltip: ""
 }
 
 SoulGuyLegs: {
-	DisplayName: F Legs
-	Tooltip: "[i:FargowiltasSouls/Masochist]"
+	DisplayName: Soul Legs
+	Tooltip: ""
 }
 
 TerrysChocolateOrange: {

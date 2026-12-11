@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
             Player player = drawInfo.drawPlayer;
-            Rectangle rect = new(0, player.headFrame.Y, 40, 60);
+            Rectangle rect = new(0, 0, 40, 60);
 
             int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
             float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * flip;

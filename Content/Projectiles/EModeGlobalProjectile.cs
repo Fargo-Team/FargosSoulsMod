@@ -1432,11 +1432,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.damage = 40;
                     break;
 
-                case ProjectileID.UnholyTridentHostile:
-                    if (sourceNPC is NPC && sourceNPC.type == NPCID.RedDevil && !Main.hardMode)
-                        projectile.damage = 26;
-                    break;
-
                 case ProjectileID.QueenSlimeGelAttack:
                     projectile.velocity.Y += 0.12f;
                     break;

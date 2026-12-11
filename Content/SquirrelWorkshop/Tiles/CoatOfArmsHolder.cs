@@ -179,7 +179,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
                 {
                     NetMessage.SendTileSquare(-1, topX + 1, topY + 1, 4, TileChangeType.None);
                 }
-                Main.LocalPlayer.HeldItem.TurnToAir();
+                Main.LocalPlayer.HeldItem.stack--;
+                if (Main.mouseItem != null && !Main.mouseItem.IsAir && Main.mouseItem.type == ModContent.ItemType<SquirrelCoatofArms>())
+                    Main.mouseItem.stack--;
             }
             return true;
         }

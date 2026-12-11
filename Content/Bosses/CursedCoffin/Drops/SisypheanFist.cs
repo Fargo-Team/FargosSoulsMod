@@ -31,8 +31,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             Item.damage = 70;
             Item.width = 20;
             Item.height = 20;
-            Item.useTime = 15;
-            Item.useAnimation = 15;
+            Item.useTime = 70;
+            Item.useAnimation = 70;
             Item.reuseDelay = 0;
             Item.channel = true;
             Item.noMelee = true;
@@ -105,7 +105,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                     Projectile.tileCollide = true;
                     Projectile.friendly = true;
                     Timer = 0;
-                    player.SetDummyItemTime(player.itemAnimationMax);
                     SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.8f }, Projectile.Center);
                     return;
                 }
@@ -143,7 +142,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
                 }
                 Projectile.velocity.Y += 0.75f;
                 Projectile.rotation += 0.2f;
-
             }
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

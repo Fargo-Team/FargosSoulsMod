@@ -1522,7 +1522,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
                 else
                 {
-                    ChooseNextAttack(13, 21, 24, 28, 29, 31, 33, 37, 41, 42, 44, 11, 16);
+                    ChooseNextAttack(13, 21, 24, 28, 29, 31, 33, 37, 41, 42, 44, 16);
                 }
             }
         }
@@ -1613,7 +1613,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (ModeHandler.EternityMode)
                 {
                     NPC.life = NPC.lifeMax;
-                    AttackChoice = Main.rand.Next(new int[] { 11, 13, 16, 19, 20, 21, 24, 26, 29, 31, 35, 37, 39, 42 }); //force a random choice
+                    AttackChoice = Main.rand.Next(new int[] { 13, 16, 19, 20, 21, 24, 26, 29, 31, 35, 37, 39, 42 }); //force a random choice
                 }
                 else
                 {
@@ -1978,7 +1978,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > 450)
             {
-                ChooseNextAttack(11, 13, 16, 21, 26, 28, 29, 33, 35, 37, 41, 44, 45);
+                ChooseNextAttack(13, 16, 21, 26, 28, 29, 33, 35, 37, 41, 44, 45);
             }
         }
 
@@ -2057,9 +2057,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++NPC.ai[2] > NPC.localAI[1])
                 {
                     if (ModeHandler.MasochistMode)
-                        ChooseNextAttack(11, 13, 19, 20, 28, 31, 33, 35, 39, 42, 44);
+                        ChooseNextAttack(13, 19, 20, 28, 31, 33, 35, 39, 42, 44);
                     else
-                        ChooseNextAttack(11, 26, 28, 29, 31, 35, 37, 39, 42, 44);
+                        ChooseNextAttack(26, 28, 29, 31, 35, 37, 39, 42, 44);
                 }
                 else
                 {
@@ -2185,9 +2185,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     shouldAttack = false;
                     if (ModeHandler.MasochistMode)
-                        ChooseNextAttack(11, 19, 20, 28, 29, 31, 33, 35, 37, 39, 42, 44, 45);
+                        ChooseNextAttack(19, 20, 28, 29, 31, 33, 35, 37, 39, 42, 44, 45);
                     else
-                        ChooseNextAttack(11, 19, 20, 26, 26, 26, 28, 29, 31, 33, 35, 37, 39, 42, 44);
+                        ChooseNextAttack(19, 20, 26, 26, 26, 28, 29, 31, 33, 35, 37, 39, 42, 44);
                 }
 
                 if ((shouldAttack || ModeHandler.MasochistMode) && FargoSoulsUtil.HostCheck)
@@ -2341,7 +2341,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 if (ModeHandler.EternityMode) //use full moveset
                 {
-                    ChooseNextAttack(11, 13, 16, 19, 21, 24, 28, 29, 33, 35, 37, 39, 41, 42, 45);
+                    ChooseNextAttack(13, 16, 19, 21, 24, 28, 29, 33, 35, 37, 39, 41, 42, 45);
                 }
                 else
                 {
@@ -2453,7 +2453,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     CameraSystem.StartScreenshake(NPC.Center, 10, 3);
                 }
 
-                ChooseNextAttack(11, 13, 19, 21, 24, 33, 41, 42, 44, 45);
+                ChooseNextAttack(13, 19, 21, 24, 33, 41, 42, 44, 45);
             }
         }
 
@@ -2542,7 +2542,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > (ModeHandler.MasochistMode ? 60 : 120))
             {
-                ChooseNextAttack(13, 19, 20, 21, ModeHandler.MasochistMode ? 44 : 26, 28, 33, 35, 39, 41, 42, 44, 11, 16);
+                ChooseNextAttack(13, 19, 20, 21, ModeHandler.MasochistMode ? 44 : 26, 28, 33, 35, 39, 41, 42, 44, 16);
             }
         }
 
@@ -2633,7 +2633,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > 360 + 210 * endTimeVariance)
             {
-                ChooseNextAttack(11, 13, 16, 19, 24, ModeHandler.MasochistMode ? 26 : 29, 28, 35, 37, 39, 41, 42);
+                ChooseNextAttack(13, 16, 19, 24, ModeHandler.MasochistMode ? 26 : 29, 28, 35, 37, 39, 41, 42);
             }
         }
 
@@ -3115,9 +3115,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++NPC.ai[2] > NPC.localAI[1])
                 {
                     if (Main.getGoodWorld) // Can't combo into slime rain in ftw
-                        ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 44 : 26, 28, 31, 33, 42, 44, 45, 11);
+                        ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 44 : 26, 28, 31, 33, 42, 44, 45);
                     else
-                        ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 44 : 26, 28, 31, 33, 35, 42, 44, 45, 11);
+                        ChooseNextAttack(19, 20, ModeHandler.MasochistMode ? 44 : 26, 28, 31, 33, 35, 42, 44, 45);
                     shouldAttack = false;
                 }
 
@@ -3213,7 +3213,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++timer > 450)
             {
-                ChooseNextAttack(13, 16, 21, 24, 26, 28, 29, 33, 35, 39, 41, 44, 45, 11);
+                ChooseNextAttack(13, 16, 21, 24, 26, 28, 29, 33, 35, 39, 41, 44, 45);
             }
         }
 
@@ -3361,7 +3361,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > swordSwarmTime + (ModeHandler.MasochistMode ? 60 : 30))
             {
-                ChooseNextAttack(11, 13, 16, 21, ModeHandler.MasochistMode ? 26 : 24, 28, 29, 35, 37, 39, 41, 45);
+                ChooseNextAttack(13, 16, 21, ModeHandler.MasochistMode ? 26 : 24, 28, 29, 35, 37, 39, 41, 45);
             }
         }
 

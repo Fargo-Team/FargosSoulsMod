@@ -224,6 +224,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             EModeGlobalNPC.mutantBoss = NPC.whoAmI;
             Lighting.AddLight(NPC.Center, 1, 1, 1);
 
+            Main.dayTime = false;
+            Main.time = 16200; //midnight, for empress visuals
+
+            Main.raining = false; //disable rain
+            Main.rainTime = 0;
+            Main.maxRaining = 0;
+
+            Main.bloodMoon = false; //disable blood moon
+
             NPC.dontTakeDamage = AttackChoice < 0; //invul in p3
 
             if (AttackChoice != -5)

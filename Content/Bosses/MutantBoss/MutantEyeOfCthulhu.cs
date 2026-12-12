@@ -23,7 +23,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         // For flail spin, used to keep track of rotation. For charges, used to set the angle of the charge.
         private ref float SpinAmt => ref Projectile.ai[0];
-        private NPC mutant => Main.npc[(int)Projectile.ai[2]];
+
+        private ref float MutantIndex => ref Projectile.ai[2];
 
         public override void SetStaticDefaults()
         {
@@ -83,16 +84,27 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            if (!mutant.active)
+            int npcIndex = (int)MutantIndex;
+            if (!npcIndex.IsWithinBounds(Main.maxNPCs))
             {
                 Projectile.Kill();
                 return;
             }
-            Player player = FargoSoulsUtil.PlayerExists(mutant.target);
-            if (player == null)
+            NPC mutant = Main.npc[npcIndex];
+            if (!mutant.TypeAlive([ModContent.NPCType<MutantBoss>()]) || !mutant.HasPlayerTarget)
             {
                 Projectile.Kill();
                 return;
+            }
+            if (!(mutant.HasPlayerTarget && Main.player[mutant.target] is Player player && player.Alive()))
+            {
+                Projectile.Kill();
+                return;
+            }
+
+            if (mutant.ai[1] < 190)
+            {
+                mutant.direction = mutant.spriteDirection = (Projectile.Center.X > mutant.Center.X).ToDirectionInt();
             }
 
             void SpawnProjectile(Vector2 position, Vector2 initialVel)
@@ -218,6 +230,17 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
+            int npcIndex = (int)MutantIndex;
+            if (!npcIndex.IsWithinBounds(Main.maxNPCs))
+            {
+                return false;
+            }
+            NPC mutant = Main.npc[npcIndex];
+            if (!mutant.TypeAlive([ModContent.NPCType<MutantBoss>()]))
+            {
+                return false;
+            }
+
             Texture2D eye = TextureAssets.Projectile[Type].Value;
             int texHeight = eye.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = texHeight * Projectile.frame; //ypos of upper left corner of sprite to draw

@@ -1958,15 +1958,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            int eyeIndex = -1;
-            foreach (Projectile p in Main.ActiveProjectiles)
-            {
-                if (p.type == ModContent.ProjectileType<MutantEyeOfCthulhu>())
-                {
-                    eyeIndex = p.whoAmI;
-                    break;
-                }
-            }
 
             if (NPC.ai[1] < 190)
             {
@@ -1975,7 +1966,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 else
                     NPC.velocity *= 0.925f;
 
-                NPC.direction = NPC.spriteDirection = (Main.projectile[eyeIndex].Center.X > NPC.Center.X).ToDirectionInt();
+                
             }
             else
             {

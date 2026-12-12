@@ -50,7 +50,13 @@ namespace FargowiltasSouls.Core.Reworks
                 ProjectileID.NorthPoleWeapon,
                 ModContent.ProjectileType<PrismaRegaliaProj>(),
                 ModContent.ProjectileType<UmbraRegaliaProj>()
-            ];
+        ];
+
+        public static List<int> WorksOutsideEmode =
+        [
+            ModContent.ProjectileType<PrismaRegaliaProj>(),
+            ModContent.ProjectileType<UmbraRegaliaProj>()
+        ];
 
         public override void Load()
         {
@@ -114,8 +120,7 @@ namespace FargowiltasSouls.Core.Reworks
             }
             #endregion
         }
-        public static bool Reworked(int spearType) => spearType > 0 && SpearReworksEnabled && ReworkedSpears.Contains(spearType);
-        public static bool SpearReworksEnabled => ModeHandler.EternityMode && SoulConfig.Instance.WeaponReworks;
+        public static bool Reworked(int spearType) => spearType > 0 && (ModeHandler.EternityMode || WorksOutsideEmode.Contains(spearType)) && SoulConfig.Instance.WeaponReworks && ReworkedSpears.Contains(spearType);
         public override bool PreAI(Projectile projectile)
         {
             HasRanSpearAI = false;

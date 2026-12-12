@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     if (UniverseCore && !damageClass.CountsAsClass(DamageClass.Summon)) // cosmic core
                     {
-                        float crit = Player.ActualClassCrit(damageClass) / 2;
+                        float crit = Player.GetTotalCritChance(damageClass) / 2;
                         if (Main.rand.NextFloat(100) < crit) //supercrit
                         {
                             DoSupercrit(ref hitInfo);

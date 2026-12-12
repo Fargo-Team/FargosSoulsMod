@@ -4,7 +4,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -18,6 +21,53 @@ using static FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries.AdvisorCate
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
+
+    [CollectionBuilder(typeof(AccessoryEntryBuilder), nameof(AccessoryEntryBuilder.Create))]
+    public struct AccessoryEntry : IEnumerable<int>
+    {
+        public AccessoryEntry(int acc)
+        {
+            Accessories = [acc];
+        }
+
+        public AccessoryEntry(List<int> accs)
+        {
+            Accessories = accs;
+        }
+
+        public AccessoryEntry(params int[] args)
+        {
+            Accessories = [.. args];
+        }
+
+        public List<int> Accessories;
+
+        public readonly int Current
+        {
+            get
+            {
+                int timer = (int)Main.GlobalTimeWrappedHourly;
+                return Accessories[timer % Accessories.Count];
+            }
+        }
+
+        public static implicit operator AccessoryEntry(int acc)
+        {
+            return new AccessoryEntry(acc);
+        }
+
+        public IEnumerator<int> GetEnumerator() => Accessories.GetEnumerator();
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+    }
+
+    public static class AccessoryEntryBuilder
+    {
+        public static AccessoryEntry Create(ReadOnlySpan<int> values)
+        {
+            return new AccessoryEntry(values.ToArray());
+        }
+    }
     public class AdvisorAccessoryPanel : UIFargoPanel
     {
         public AdvisorEntry entry;
@@ -75,7 +125,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
                 if (TryGetCategory(cat.Key, out var c))
                 {
-                    List<int> accs = [.. cat.Value];
+                    List<AccessoryEntry> accs = [.. cat.Value];
                     entry.ModifyAccessoryList(cat.Key, accs);
                     if (c.damageClass != null)
                     {
@@ -132,13 +182,13 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
     internal class AdvisorCategoryPanel : UIPanel
     {
         AdvisorCategory category;
-        List<int> accessories;
+        List<AccessoryEntry> accessories;
         Asset<Texture2D>? icon;
         int hoverTime;
         public Action<DamageClass> Swap;
 
         Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-        internal AdvisorCategoryPanel(AdvisorCategory category, List<int> accessories, Action<DamageClass> swap)
+        internal AdvisorCategoryPanel(AdvisorCategory category, List<AccessoryEntry> accessories, Action<DamageClass> swap)
         {
             this.category = category;
             this.accessories = accessories;
@@ -287,13 +337,13 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         private class AccessoryList : UIPanel
         {
-            List<int> accs;
+            List<AccessoryEntry> accs;
             int index;
             int moveProgress;
             int hoverTimer;
             static Asset<Texture2D> arrowTexture = ModContent.Request<Texture2D>("Terraria/Images/UI/TexturePackButtons");
 
-            internal AccessoryList(List<int> accs)
+            internal AccessoryList(List<AccessoryEntry> accs)
             {
                 this.accs = accs;
                 index = 0;
@@ -338,7 +388,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     if (drawIndex < 0 || drawIndex > accs.Count - 1)
                         continue;
 
-                    Item item = new Item(accs[drawIndex]);
+                    Item item = new(accs[drawIndex].Current);
                     float iLerp = MathHelper.Lerp(i, i + 1, moveProgress / 15f);
                     float itemDist = GetOuterDimensions().Width * 0.2f * MathF.Sqrt((6.5f - (iLerp * iLerp)) / 5);
                     Vector2 pos = GetOuterDimensions().Center() + new Vector2(itemDist * i, 0f) + new Vector2(MathHelper.Lerp(0, itemDist, moveProgress / 15f), 0);
@@ -356,7 +406,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
                 if (hover == HoverSide.Center && moveProgress == 0)
                 {
-                    Item item = new(accs[index]);
+                    Item item = new(accs[index].Current);
                     Main.HoverItem = item.Clone();
                     Main.hoverItemName = item.Name;
                     Main.instance.MouseTextHackZoom(string.Empty);

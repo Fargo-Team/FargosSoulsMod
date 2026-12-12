@@ -130,8 +130,8 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
             _init = true;
         }
 
-        private Dictionary<string, List<int>> _categoryAccs = new();
-        public IReadOnlyDictionary<string, List<int>> AccessoryCategories => _categoryAccs;
+        private Dictionary<string, List<AccessoryEntry>> _categoryAccs = new();
+        public IReadOnlyDictionary<string, List<AccessoryEntry>> AccessoryCategories => _categoryAccs;
 
         /// <summary>
         /// Adds the list of accessory types to the given accessory category. <para/>
@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         /// </summary>
         /// <param name="categoryId"></param>
         /// <param name="accessories"></param>
-        internal void AddAccessoriesToCategory(string categoryId, List<int> accessories)
+        internal void AddAccessoriesToCategory(string categoryId, List<AccessoryEntry> accessories)
         {
             if (!_init) return;
             if (_categoryAccs.TryGetValue(categoryId, out var accs))
@@ -163,12 +163,16 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
             if (!_init) return false;
             if (_categoryAccs.TryGetValue(categoryId, out var accs))
             {
-                int i = accs.IndexOf(accessory);
-                if (i != -1)
+                foreach (var accessoryEntry in accs)
                 {
-                    accs.RemoveAt(i);
-                    return true;
+                    int i = accessoryEntry.Accessories.IndexOf(accessory);
+                    if (i != -1)
+                    {
+                        accessoryEntry.Accessories.RemoveAt(i);
+                        return true;
+                    }
                 }
+                
             }
             return false;
         }
@@ -177,7 +181,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         /// <summary>
         /// Allows you to modify this entry's accessory categories. <para/>
-        /// Use <see cref="AddAccessoriesToCategory(string, List{int})"/> to add accessories.<para/>
+        /// Use <see cref="AddAccessoriesToCategory(string, List{AccessoryEntry})"/> to add accessories.<para/>
         /// </summary>
         public virtual void SetupCategories() { }
 
@@ -185,7 +189,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         /// Allows modifying accessory recommendations before advisor UI opens.
         /// </summary>
         /// <param name="accessories"> The dictionary that will be displayed on advisor entries.<br/>Any changes are disposed on reopening advisor and then are reapplied as this is a copy of the original.</param>
-        public virtual void ModifyAccessoryList(string category, List<int> accessories) { }
+        public virtual void ModifyAccessoryList(string category, List<AccessoryEntry> accessories) { }
         #endregion
     }
 

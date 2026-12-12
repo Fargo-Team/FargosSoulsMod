@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         {
 
            AddAccessoriesToCategory("Movement", [ItemID.HermesBoots, ItemID.CloudinaBottle]);
-            AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<CactusEnchant>(), ItemID.BandofRegeneration]);
+            AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<CactusEnchant>(), ModContent.ItemType<PumpkinEnchant>(), [ModContent.ItemType<EbonwoodEnchant>(), ModContent.ItemType<ShadewoodEnchant>()], ItemID.BandofRegeneration]);
             AddAccessoriesToCategory("Melee", [ModContent.ItemType<TungstenEnchant>()]);
             if (SoulConfig.Instance.PatreonRazor)
                 AddAccessoriesToCategory("Melee", [ModContent.ItemType<RazorContainer>()]);

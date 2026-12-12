@@ -4176,29 +4176,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 tileColor = Color.White;
                 // I hate this stupid system
                 //backgroundColor = Color.Black;
-                double num = Main.time;
-                float num2 = 0f;
+                double num = Main.nightLength / 2;
                 Color moonColor = Color.White;
-                if (num < 16200.0)
-                {
-                    num2 = (float)(1.0 - num / 16200.0);
-                    moonColor.R = (byte)(num2 * 10f + 205f);
-                    moonColor.G = (byte)(num2 * 70f + 155f);
-                    moonColor.B = (byte)(num2 * 100f + 155f);
-                    backgroundColor.R = (byte)(num2 * 30f + 5f);
-                    backgroundColor.G = (byte)(num2 * 30f + 5f);
-                    backgroundColor.B = (byte)(num2 * 30f + 5f);
-                }
-                else if (num >= 16200.0)
-                {
-                    num2 = (float)((num / 32400.0 - 0.5) * 2.0);
-                    moonColor.R = (byte)(num2 * 50f + 205f);
-                    moonColor.G = (byte)(num2 * 100f + 155f);
-                    moonColor.B = (byte)(num2 * 100f + 155f);
-                    backgroundColor.R = (byte)(num2 * 20f + 5f);
-                    backgroundColor.G = (byte)(num2 * 30f + 5f);
-                    backgroundColor.B = (byte)(num2 * 30f + 5f);
-                }
+                float num2 = (float)((num / Main.nightLength - 0.5) * 2.0);
+                moonColor.R = (byte)(num2 * 50f + 205f);
+                moonColor.G = (byte)(num2 * 100f + 155f);
+                moonColor.B = (byte)(num2 * 100f + 155f);
+                backgroundColor.R = (byte)(num2 * 20f + 5f);
+                backgroundColor.G = (byte)(num2 * 30f + 5f);
+                backgroundColor.B = (byte)(num2 * 30f + 5f);
                 if (Main.dontStarveWorld)
                 {
                     DontStarveSeed.ModifyNightColor(ref backgroundColor, ref moonColor);

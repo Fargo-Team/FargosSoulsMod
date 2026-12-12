@@ -67,8 +67,6 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static float AngleBetween(this Vector2 v1, Vector2 v2) => (float)Math.Acos(Vector2.Dot(v1.SafeNormalize(Vector2.Zero), v2.SafeNormalize(Vector2.Zero)));
 
-        public static bool NextBool(this UnifiedRandom rng, float probability) => rng.NextFloat() < probability;
-
         public static float Convert01To010(float x) => (float)Math.Sin(Math.PI * MathHelper.Clamp(x, 0, 1));
 
         public static bool CircularHitboxCollision(Vector2 centerCheckPosition, float radius, Rectangle targetHitbox)

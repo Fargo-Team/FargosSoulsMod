@@ -268,6 +268,24 @@ namespace FargowiltasSouls //lets everything access it without using
             }
             return -1;
         }
+        /// <summary>
+        ///     Generates an arbitrary quantity of evenly spaced laser point positions for a projectile. Commonly used when calculating points for primitive-based laser beams.
+        /// </summary>
+        /// <param name="projectile">The projectile to calculate positions from.</param>
+        /// <param name="samplesCount">The amount of subdivisions that should be performed. Larger values are more precise, but also more computationally expensive to use.</param>
+        /// <param name="laserLength">The length of the laser. Used for determining the end point of the laser.</param>
+        /// <param name="laserDirection">The direction of the laser. By default uses the unit direction of the projectile's velocity.</param>
+        public static List<Vector2> GetLaserControlPoints(this Projectile projectile, int samplesCount, float laserLength, Vector2? laserDirection = null)
+        {
+            Vector2 laserStart = projectile.Center;
+            Vector2 laserEnd = laserStart + (laserDirection ?? projectile.velocity.SafeNormalize(Vector2.Zero)) * laserLength;
+
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < samplesCount; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(samplesCount - 1f)));
+
+            return controlPoints;
+        }
         public static Item FindAmmo(this Player player, List<int> ammoID)
         {
             Item ammo = new();

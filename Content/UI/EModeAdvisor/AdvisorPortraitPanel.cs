@@ -98,7 +98,8 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             BestiaryEntry bestiaryEntry = new BestiaryEntry();
             Asset<Texture2D> portraitBackgroundAsset = null;
             Color portraitColor = Color.White;
-            bestiaryEntry.Icon = info.OwnerEntry.Icon.CreateClone();
+            if (info.OwnerEntry.Icon != null)
+                bestiaryEntry.Icon = info.OwnerEntry.Icon.CreateClone();
             bestiaryEntry.UIInfoProvider = info.OwnerEntry.UIInfoProvider;
             List<IBestiaryBackgroundOverlayAndColorProvider> list = new List<IBestiaryBackgroundOverlayAndColorProvider>();
             bool flag = info.UnlockState > BestiaryEntryUnlockState.NotKnownAtAll_0;
@@ -440,7 +441,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             this._collectionInfo = this._entry.UIInfoProvider.GetEntryUICollectionInfo();
             _collectionInfo.UnlockState = unlocked ? BestiaryEntryUnlockState.CanShowPortraitOnly_1 : BestiaryEntryUnlockState.NotKnownAtAll_0;
             CalculatedStyle dimensions = base.GetDimensions();
-            this._entry.Icon.Update(this._collectionInfo, dimensions.ToRectangle(), new EntryIconDrawSettings
+            _entry.Icon?.Update(this._collectionInfo, dimensions.ToRectangle(), new EntryIconDrawSettings
             {
                 iconbox = dimensions.ToRectangle(),
                 IsPortrait = true,
@@ -457,7 +458,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             CalculatedStyle dimensions = base.GetDimensions();
             if (unlocked)
             {
-                _entry.Icon.Draw(this._collectionInfo, spriteBatch, new EntryIconDrawSettings
+                _entry.Icon?.Draw(this._collectionInfo, spriteBatch, new EntryIconDrawSettings
                 {
                     iconbox = dimensions.ToRectangle(),
                     IsPortrait = true,

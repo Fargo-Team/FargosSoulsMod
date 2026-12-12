@@ -132,6 +132,7 @@ EModeAdvisor: {
 	DeviPoke_1: Хватит!
 	DeviPoke_2: Прекрати!
 	DeviPoke_3: Перестань!
+	// AbomPoke: ...
 	EqualEntry: Босс находится на одном уровне с:
 	Defeated: Вы уже одолели этого босса!
 }

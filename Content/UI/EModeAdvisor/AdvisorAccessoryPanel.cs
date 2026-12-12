@@ -122,7 +122,8 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             DamageClass maxClass = classChoice == null ? Main.LocalPlayer.FargoSouls().StrongestClass : classChoice;
             foreach (var cat in entry.AccessoryCategories)
             {
-
+                if (entry.CombatOnly && cat.Key != "Combat")
+                    continue;
                 if (TryGetCategory(cat.Key, out var c))
                 {
                     List<AccessoryEntry> accs = [.. cat.Value];

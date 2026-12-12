@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         public override bool IsDowned() => WorldSavingSystem.DownedBetsy;
         public override bool UnlockCondition() => NPC.downedGolemBoss;
+        public override int HeadVariant => 1;
         public override void SetupCategories()
         {
 

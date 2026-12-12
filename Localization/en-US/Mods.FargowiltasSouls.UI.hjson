@@ -131,8 +131,9 @@ EModeAdvisor: {
 	DeviPoke_1: Quit it!
 	DeviPoke_2: Stop!
 	DeviPoke_3: Knock it off!
+	AbomPoke: ...
 	EqualEntry: Can be fought interchangeably with:
-	Defeated: You have defeated this entry!
+	Defeated: You have defeated this foe!
 }
 
 Categories: {

@@ -17,7 +17,8 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         public override float Priority => PriorityID("Mutant");
         public override int NPCType => ModContent.NPCType<MutantBoss>();
-
+        public override int HeadVariant => 2;
+        public override bool CombatOnly => true;
         public override bool IsDowned() => WorldSavingSystem.DownedMutant;
         public override bool UnlockCondition() => WorldSavingSystem.DownedAbom;
         public override void SetupCategories()

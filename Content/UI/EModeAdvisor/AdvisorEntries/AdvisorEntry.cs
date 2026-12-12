@@ -11,6 +11,8 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         public virtual LocalizedText EntryName => this.GetLocalization(nameof(EntryName), PrettyPrintName);
         public virtual LocalizedText DeviTip => this.GetLocalization(nameof(DeviTip), () => "");
         public virtual LocalizedText SummonMethod => this.GetLocalization(nameof(SummonMethod), () => "");
+        public virtual int HeadVariant => 0;
+        public virtual bool CombatOnly => false;
 
         protected sealed override void Register()
         {

@@ -238,7 +238,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-            Texture2D glow = FargoTexture.AdditiveTextures.Bloom.Asset.Value; //ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_Glow").Value;
+            Texture2D glow = Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.Bloom.Asset.Value;
             int rect1 = glow.Height;
             int rect2 = rect1 * Projectile.frame;
             Rectangle? glowrectangle = new(0, rect2, glow.Width, rect1);

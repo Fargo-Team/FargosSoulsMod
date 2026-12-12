@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void FancyFireballs(float repeats, Color glowColor)
         {
-            Texture2D glow = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
+            Texture2D glow = Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.Bloom.Asset.Value;
             int rect1 = glow.Height;
             int rect2 = rect1 * Projectile.frame;
             Rectangle? glowrectangle = new(0, rect2, glow.Width, rect1);

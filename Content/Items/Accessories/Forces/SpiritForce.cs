@@ -7,10 +7,8 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -126,7 +124,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 Projectile projectile = Main.projectile[i];
                 if (projectile.active && projectile.type == ModContent.ProjectileType<SpiritTornado>() && projectile.owner == Player.whoAmI)
                 {
-                    projectile.As<SpiritTornado>().Unleash();
+                    (projectile.ModProjectile as SpiritTornado)?.Unleash();
                     return;
                 }
             }

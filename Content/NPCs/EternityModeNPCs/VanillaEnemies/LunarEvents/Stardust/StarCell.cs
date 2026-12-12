@@ -1,22 +1,13 @@
 using Daybreak.Common.Mathematics;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Stardust
 {
@@ -94,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                             {
                                 if (player.Hitbox.ClosestPointInRect(npc.Center).DistanceSQ(npc.Center) < ExplosionRadius * ExplosionRadius)
                                 {
-                                    player.Hurt(PlayerDeathReason.ByNPC(npc.whoAmI), npc.defDamage, npc.HorizontalDirectionTo(player.Center).NonZeroSign(), false, false, false, -1, npc.IsDamageDodgeable());
+                                    player.Hurt(PlayerDeathReason.ByNPC(npc.whoAmI), npc.defDamage, npc.DirectionTo(player.Center).X.NonZeroSign(), false, false, false, -1, npc.IsDamageDodgeable());
                                 }
 
                             }
@@ -131,7 +122,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             float drawScale = npc.scale;
             drawScale *= (1f + 0.05f * MathF.Sin(MathHelper.Pi * Main.GlobalTimeWrappedHourly / 0.09f));
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Lerp(Color.Brown, Color.LightCyan, 0.5f) * 0.6f * npc.Opacity, npc.rotation, bloomTexture.Size() / 2, drawScale, SpriteEffects.None, 0);
 
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.White * 0.6f * npc.Opacity, npc.rotation, bloomTexture.Size() / 2, drawScale * 0.66f, SpriteEffects.None, 0f);

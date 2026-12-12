@@ -1,20 +1,12 @@
-using Daybreak.Common.Mathematics;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -169,8 +161,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                                 Vector2 vel = Timer < windup ? -npc.direction * Vector2.UnitX * 2 : -npc.velocity.RotateRandom(MathHelper.PiOver2 * 0.12f) * 0.1f;
                                 vel *= Main.rand.NextFloat(6, 12f);
 
-                                FireParticle fire = new(spawnPos, vel, fireColor * (Timer < windup ? 0.6f : 1f), (int)(Main.rand.Next(20, 42) * 4f), fireScale, invertOpacity: true);
-                                fire.Spawn();
+                                FireParticle.Spawn(spawnPos, vel, fireColor * (Timer < windup ? 0.6f : 1f), (int)(Main.rand.Next(20, 42) * 4f), fireScale, invertOpacity: true);                            
                             }
                         }
                     }
@@ -268,8 +259,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                                 Vector2 vel = Timer < windup ? -npc.direction * Vector2.UnitX * 2 : -npc.velocity.RotateRandom(MathHelper.PiOver2 * 0.12f) * 0.1f;
                                 vel *= Main.rand.NextFloat(6, 12f);
 
-                                FireParticle fire = new(spawnPos, vel, fireColor * (Timer < windup ? 0.6f : 1f), (int)(Main.rand.Next(20, 42) * 4f), fireScale, invertOpacity: true);
-                                fire.Spawn();
+                                FireParticle.Spawn(spawnPos, vel, fireColor * (Timer < windup ? 0.6f : 1f), (int)(Main.rand.Next(20, 42) * 4f), fireScale, invertOpacity: true);
                             }
                         }
                     }

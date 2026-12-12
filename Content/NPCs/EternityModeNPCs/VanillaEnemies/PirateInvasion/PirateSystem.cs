@@ -1,9 +1,5 @@
 ﻿using Fargowiltas;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System;
 using System.Reflection;
 using Terraria;

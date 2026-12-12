@@ -5,8 +5,6 @@ using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -99,8 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
             {
                 Vector2 dir = Vector2.Normalize(-Projectile.velocity.RotatedByRandom(MathF.PI * 0.2f));
                 float spd = Math.Max(4, Projectile.velocity.Length() / 2);
-                Particle p = new ElectricSpark(Projectile.Center, dir * spd, color * 0.7f, Main.rand.NextFloat(0.7f, 1f), 20);
-                p.Spawn();
+                ElectricSpark.Spawn(Projectile.Center, dir * spd, color * 0.7f, Main.rand.NextFloat(0.7f, 1f), 20);
             }
 
             float r = color.R / 255f;
@@ -152,8 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
             {
                 Vector2 dir = Vector2.Normalize(-Projectile.velocity.RotatedByRandom(MathF.PI)) * Main.rand.NextFloat();
                 float spd = Math.Max(2, Projectile.velocity.Length() / 4);
-                Particle p = new ElectricSpark(Projectile.Center, dir * spd, color * 0.7f, Main.rand.NextFloat(0.7f, 1f), 20);
-                p.Spawn();
+                ElectricSpark.Spawn(Projectile.Center, dir * spd, color * 0.7f, Main.rand.NextFloat(0.7f, 1f), 20);
             }
 
             if (!Main.dedServ)

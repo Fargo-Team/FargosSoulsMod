@@ -1,4 +1,4 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu;
@@ -342,8 +342,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         else if (Timer < confusionTime)
                         {
                             Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
-                            var p = new SmokeCloudParticle(NPC.Center - Vector2.UnitY * 35 + vel * 30, vel * 8, Color.Magenta, 20, 0.5f, 1f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(NPC.Center - Vector2.UnitY * 35 + vel * 30, vel * 8, Color.Magenta, 20, 0.5f, 1f);
 
                             SoundEngine.PlaySound(SoundID.Item15 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, Main.LocalPlayer.Center);
 
@@ -351,8 +350,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 vel = Main.rand.NextVector2CircularEdge(1, 1);
 
-                                p = new SmokeCloudParticle(player.Center - vel * 80, vel * 10, Color.Magenta, 20, 0.5f, 1f);
-                                p.Spawn();
+                                SmokeCloudParticle.EasySpawn(player.Center - vel * 80, vel * 10, Color.Magenta, 20, 0.5f, 1f);
                             }
 
                         }
@@ -370,8 +368,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 for (int i = 0; i < 24; i++)
                                 {
                                     Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
-                                    var p = new SmokeCloudParticle(player.Center, vel * Main.rand.NextFloat(6, 10f), Color.Magenta, 40, 0.5f, 1f);
-                                    p.Spawn();
+                                    SmokeCloudParticle.EasySpawn(player.Center, vel * Main.rand.NextFloat(6, 10f), Color.Magenta, 40, 0.5f, 1f);
                                 }
 
                             }

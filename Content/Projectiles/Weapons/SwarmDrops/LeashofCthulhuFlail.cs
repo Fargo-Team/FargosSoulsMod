@@ -1,8 +1,5 @@
 ﻿using System;
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;

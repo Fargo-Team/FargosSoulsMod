@@ -1,25 +1,17 @@
-﻿using Fargowiltas.Content.NPCs;
-using Fargowiltas.Content.NPCs.DevianttNPC;
+﻿using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core.Systems;
-using JetBrains.Annotations;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs
 {

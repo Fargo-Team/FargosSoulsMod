@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -171,7 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity *= 0.98f;
             }
 
-            Projectile.spriteDirection = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+            Projectile.spriteDirection = (int)Projectile.DirectionTo(Projectile.Center - Projectile.velocity).X.NonZeroSign();
 
             if (Timer++ >= 20 && State == (int)States.Dashing)
             {
@@ -210,7 +211,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.frame = 3;
                     wingY = 6;
                     Projectile.rotation = Projectile.velocity.ToRotation();
-                    Projectile.spriteDirection = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                    Projectile.spriteDirection = (int)Projectile.DirectionTo(Projectile.Center - Projectile.velocity).X.NonZeroSign();
                     if (Projectile.spriteDirection > 0)
                         Projectile.rotation += MathHelper.Pi;
                     Timer = 0;

@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -59,9 +58,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             if (npc.HasValidTarget && Timer <= 180)
             {
                 if (npc.HasPlayerTarget)
-                    npc.direction = (int)npc.HorizontalDirectionTo(Main.player[npc.target].Center);
+                    npc.direction = (int)npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                 else
-                    npc.direction = (int)npc.HorizontalDirectionTo(Main.npc[npc.target].Center);
+                    npc.direction = (int)npc.DirectionTo(Main.npc[npc.target].Center).X.NonZeroSign();
                 npc.spriteDirection = npc.direction;
             }
 

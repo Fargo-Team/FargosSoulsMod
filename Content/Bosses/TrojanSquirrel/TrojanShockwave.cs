@@ -1,9 +1,9 @@
-using System;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             for (int i = 0; i < 45; i++)
             {
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(area), vel, Main.rand.NextBool(3) ? Color.PaleGoldenrod : Color.OrangeRed, 60, 0.3f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(area), vel, Main.rand.NextBool(3) ? Color.PaleGoldenrod : Color.OrangeRed, 60, 0.3f, 1f);
             }
             for (int i = 0; i < 22; i++)
             {

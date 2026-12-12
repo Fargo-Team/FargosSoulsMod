@@ -1,12 +1,11 @@
-﻿using System;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -84,8 +83,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             }
             for (int j = 0; j < 5; j++)
             {
-                SmokeCloudParticle p = new(position, velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1) + player.velocity, type == ModContent.ProjectileType<SilverCannonball>() ? Color.Silver : Color.Gold, 30, 0.1f, 1f);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(position, velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1) + player.velocity, type == ModContent.ProjectileType<SilverCannonball>() ? Color.Silver : Color.Gold, 30, 0.1f, 1f);
             }
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }

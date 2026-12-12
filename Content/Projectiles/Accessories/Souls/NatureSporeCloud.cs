@@ -1,14 +1,12 @@
 ﻿using Fargowiltas.Common.Configs;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Text;
 using System;
 using System.IO;
 using Terraria;
@@ -83,11 +81,33 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 Color color = Main.rand.NextFromList(Color.OrangeRed, Color.LightBlue, Color.DarkBlue, Color.Crimson);
                 if (Main.rand.NextBool()) color = Color.DarkOliveGreen;
-                Particle bigspark = new BigSparkle(Projectile.Center, Main.rand.NextVector2Circular(4, 4) * (mult), color, Main.rand.NextFloat(0.6f, 1f), Main.rand.Next(40, 80));
-                Particle smallspark = new SmallSparkle(Projectile.Center, Main.rand.NextVector2Circular(2, 2) * (mult), color, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(40, 80), MathHelper.PiOver4);
+
                 if (i % 2 == 0)
-                    bigspark.Spawn();
-                else smallspark.Spawn();
+                {
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = Main.rand.NextVector2Circular(4, 4) * (mult),
+                        DrawColor = color,
+                        Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1f),
+                        Lifetime = Main.rand.Next(40, 80),
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                }
+                else
+                {
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = Main.rand.NextVector2Circular(2, 2) * (mult),
+                        DrawColor = color,
+                        Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.4f)*1.5f,
+                        Lifetime = Main.rand.Next(40, 80),
+                        Rotation = MathHelper.PiOver4
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                }
             }
 
             if (!Main.dedServ)
@@ -147,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
+            return FargoSoulsUtil.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
         }
 
         private static WrapperShaderData<ShaderEffect.Projectiles.SporeCloudShader.Parameters> SporeCloudShader;

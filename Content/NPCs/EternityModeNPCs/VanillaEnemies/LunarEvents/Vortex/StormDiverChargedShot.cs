@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -61,8 +59,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                     vel *= 2.5f;
 
                     var spawnPos = Projectile.Center - direction * 30;
-                    var p = new ScorchParticle(spawnPos + vel * 7, vel, GlowColor, 30, 0.5f, false);
-                    p.Spawn();
+                    ScorchParticle.Spawn(spawnPos + vel * 7, vel, GlowColor, 30, 0.5f, false);
                 }
                 
             }

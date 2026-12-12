@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
                 Vector2 target = Main.player[p].Center;
                 if (Direction == 0)
-                    Direction = Projectile.HorizontalDirectionTo(target);
+                    Direction = Projectile.DirectionTo(target).X.NonZeroSign();
 
                 target.Y -= 400;
                 target.X += Direction * (Projectile.ai[0] - 110) * 7f;

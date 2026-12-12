@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             if (Main.player[Projectile.owner] != null)
             {
-                IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == Main.player[Projectile.owner].whoAmI && p.As<BaronTuskShrapnel>().EmbeddedNPC == target);
+                IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == Main.player[Projectile.owner].whoAmI && (p.ModProjectile as BaronTuskShrapnel)?.EmbeddedNPC == target);
                 int shrapnel = embeddedShrapnel.Count();
                 if (shrapnel >= 15 && hit.Damage > 2)
                 {

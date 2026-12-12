@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.SquirrelWorkshop.Items

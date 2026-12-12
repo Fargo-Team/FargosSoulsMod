@@ -1,14 +1,13 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Buffers.Text;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -160,7 +159,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                                 if (Math.Abs(NPC.Center.X - target.Center.X) < 200 && Math.Abs(NPC.Center.Y - target.Center.Y) < 16 * 5)
@@ -184,7 +183,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                             }
@@ -310,10 +309,10 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                                 void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
                                 {
-                                    new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+                                    SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate);
 
                                     if (Main.rand.NextBool(4))
-                                        new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                                        CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
                                 }
 
                                 SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.4f, 0.25f);

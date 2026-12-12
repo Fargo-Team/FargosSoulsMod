@@ -1,8 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Dusts;
+﻿using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

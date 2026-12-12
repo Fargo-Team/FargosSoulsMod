@@ -1,4 +1,4 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                             {
                                 Vector2 pos = target.Center + new Vector2(120 * j * -Math.Sign(Main.windSpeedCurrent), -500);
                                 pos.Y -= i * 30;
-                                new SmokeCloudParticle(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 12), Color.SandyBrown, Main.rand.Next(50, 70), 1f, 1f).Spawn();
+                                SmokeCloudParticle.EasySpawn(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 12), Color.SandyBrown, Main.rand.Next(50, 70), 1f, 1f);
                             }
                         }
 

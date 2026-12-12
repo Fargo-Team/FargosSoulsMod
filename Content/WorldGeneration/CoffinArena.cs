@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;

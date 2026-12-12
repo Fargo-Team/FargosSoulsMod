@@ -1,6 +1,6 @@
 
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
                 NPC.noTileCollide = --NPC.ai[0] >= 0;
 
-                new SmokeCloudParticle(NPC.Center, -NPC.velocity / 3, Color.Goldenrod, 20, 0.5f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(NPC.Center, -NPC.velocity / 3, Color.Goldenrod, 20, 0.5f, 1f);
             }
             else // stationary
             {

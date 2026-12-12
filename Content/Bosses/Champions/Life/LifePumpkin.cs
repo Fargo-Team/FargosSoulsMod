@@ -1,10 +1,8 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -70,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 {
                     Vector2 look = p.Center;
                     Projectile.rotation = Projectile.AngleTo(look);
-                    Projectile.spriteDirection = Projectile.direction = Projectile.HorizontalDirectionTo(look).NonZeroSign();
+                    Projectile.spriteDirection = Projectile.direction = Projectile.DirectionTo(look).X.NonZeroSign();
                 }
             }
             else if (Projectile.ai[0] == 0)
@@ -105,7 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 }
 
                 Projectile.rotation = Projectile.velocity.ToRotation();
-                Projectile.spriteDirection = Projectile.direction = Projectile.HorizontalDirectionTo(Projectile.Center + Projectile.velocity).NonZeroSign();
+                Projectile.spriteDirection = Projectile.direction = Projectile.DirectionTo(Projectile.Center + Projectile.velocity).X.NonZeroSign();
             }
         }
 

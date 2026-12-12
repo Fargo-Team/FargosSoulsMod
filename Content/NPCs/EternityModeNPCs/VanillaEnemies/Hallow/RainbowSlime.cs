@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                     npc.ai[0] = -100;
                     if (Counter == 0)
                     {
-                        new ExpandingBloomParticle(npc.Center, Vector2.Zero, Main.DiscoColor, Vector2.One, Vector2.One * 30, 60, true, Color.Transparent).Spawn();
+                        ExpandingBloomParticle.Spawn(npc.Center, Vector2.Zero, Main.DiscoColor, Vector2.One, Vector2.One * 30, 60, true, Color.Transparent);
                         if (!Main.dedServ)
                             SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/KingSlime/KSCharge"), npc.Center);
                     }

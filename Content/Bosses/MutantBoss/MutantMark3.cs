@@ -2,7 +2,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Primitives;
-using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;

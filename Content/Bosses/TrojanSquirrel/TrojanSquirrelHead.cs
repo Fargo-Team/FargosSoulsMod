@@ -1,6 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -69,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         int stallPoint = threshold - 30;
                         if (NPC.ai[1] > stallPoint)
                         {
-                            TrojanSquirrel squirrel = body.As<TrojanSquirrel>();
+                            TrojanSquirrel? squirrel = body.ModNPC as TrojanSquirrel;
                             if (squirrel.arms != null && squirrel.arms.ai[0] != 0f) //wait if other part is attacking
                                 NPC.ai[1] = stallPoint;
                         }
@@ -409,7 +408,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (body != null)
             {
-                var trojan = body.As<TrojanSquirrel>();
+                var trojan = body.ModNPC as TrojanSquirrel;
                 Main.EntitySpriteDraw(texture2D13, body.Top - screenPos + new Vector2(10f, NPC.gfxOffY - 30 * NPC.scale) + trojan.bodyOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
             }
 

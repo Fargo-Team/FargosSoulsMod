@@ -1,23 +1,13 @@
-using Daybreak.Common.Mathematics;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -45,10 +35,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         // fixing stupid fucking vanilla bug
                         if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                         {
-                            npc.spriteDirection = -npc.HorizontalDirectionTo(p.Center).NonZeroSign();
+                            npc.spriteDirection = -npc.DirectionTo(p.Center).X.NonZeroSign();
                             npc.rotation = npc.velocity.X * 0.05f;
 
-                            var desiredPos = p.Center + Vector2.UnitX * p.HorizontalDirectionTo(npc.Center) * 250;
+                            var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 250;
                             desiredPos += Vector2.UnitY * MathF.Sin(Timer * MathF.Tau * 0.0027f) * 220f;
                             npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.22f, 0.22f);
                             Timer++;
@@ -92,7 +82,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
             if (projectile.ai[0] > 120)
             {
-                opacity = LumUtils.InverseLerp(120, 180, projectile.ai[0]);
+                opacity = Utils.GetLerpValue(120, 180, projectile.ai[0], true);
             }
             Main.EntitySpriteDraw(line.Value, projectile.Center - Main.screenPosition + new Vector2(0, projectile.gfxOffY), null, Color.LightPink * opacity * 1f, vec.ToRotation(), new Vector2(0, line.Height() * 0.5f),
                 new Vector2(0.2f * opacity, projectile.scale * 2 * opacity), SpriteEffects.None);

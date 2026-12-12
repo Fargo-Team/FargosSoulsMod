@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -197,7 +196,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void FancyFireballs(float repeats, Color glowColor)
         {
-            AtlasTexture glow = AtlasManager.GetTexture("FargowiltasSouls.Bloom");
+            Texture2D glow = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
             int rect1 = glow.Height;
             int rect2 = rect1 * Projectile.frame;
             Rectangle? glowrectangle = new(0, rect2, glow.Width, rect1);
@@ -226,7 +225,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     float endRotation = drawRotation + MathHelper.PiOver2;
                     drawRotation = MathHelper.Lerp(drawRotation, endRotation, modifier);
 
-                    Utilities.Draw(Main.spriteBatch, glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor with { A = 0 }, drawRotation, null, Vector2.One * scale, SpriteEffects.None);
+                    Main.EntitySpriteDraw(glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor with { A = 0 }, drawRotation, Vector2.Zero, scale, SpriteEffects.None);
                 }
             }
         }

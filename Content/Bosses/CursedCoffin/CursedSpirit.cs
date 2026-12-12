@@ -1,5 +1,6 @@
 ﻿
 using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core;
@@ -140,7 +141,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 if (owner.TypeAlive<CursedCoffin>())
                 {
                     // Forces Coffin to enter grab punish state
-                    owner.As<CursedCoffin>().ForceGrabPunish = 1;
+                    (owner.ModNPC as CursedCoffin)?.ForceGrabPunish = 1;
                     owner.netUpdate = true;
                 }
 
@@ -248,7 +249,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             if (!(owner.target.IsWithinBounds(Main.maxPlayers) && Main.player[owner.target] is Player player && player.Alive()))
                 return;
-            CursedCoffin coffin = owner.As<CursedCoffin>();
+            CursedCoffin? coffin = owner.ModNPC as CursedCoffin;
 
             if (BittenPlayer != -1)
             {
@@ -374,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         void SlamSupport(NPC owner)
         {
-            CursedCoffin coffin = owner.As<CursedCoffin>();
+            CursedCoffin? coffin = owner.ModNPC as CursedCoffin;
             Player player = Main.player[owner.target];
 
             if (AI3 == 0) //falling
@@ -456,14 +457,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 {
                     corners = CoffinArena.TopArenaCorners(NPC);
                 }
-                CursedCoffin coffin = owner.As<CursedCoffin>();
+                CursedCoffin? coffin = owner.ModNPC as CursedCoffin;
                 if (SwitchSide)
                 {
                     LockVector1 = corners.OrderBy(x => x.DistanceSQ(NPC.Center)).First();
                 }
                 else
                 {
-                    if (coffin.StateMachine.StateStack.Any() && coffin.StateMachine.CurrentState.Identifier == CursedCoffin.BehaviorStates.WavyShotSlam)
+                    if (coffin.StateMachine.StateStack.Count != 0 && coffin.StateMachine.CurrentState.Identifier == CursedCoffin.BehaviorStates.WavyShotSlam)
                         LockVector1 = corners.OrderByDescending(x => x.DistanceSQ(player.Center)).First();
                     else
                         LockVector1 = corners.OrderByDescending(x => Math.Abs(CrossProduct(NPC.DirectionTo(x), NPC.DirectionTo(player.Center)))).First();
@@ -483,7 +484,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             else if (Timer < 60)
             {
                 if (state != CursedCoffin.BehaviorStates.RandomStuff)
-                    NPC.velocity = Vector2.Lerp(Vector2.Zero, Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center) * 3, 0.2f);
+                    NPC.velocity = Vector2.Lerp(Vector2.Zero, Vector2.UnitX * NPC.DirectionTo(player.Center).X * 3, 0.2f);
                 else
                     NPC.velocity = Vector2.Lerp(Vector2.Zero, NPC.DirectionTo(player.Center) * 3, 0.2f);
             }
@@ -552,7 +553,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         void GrabbyHands(NPC owner)
         {
-            CursedCoffin coffin = owner.As<CursedCoffin>();
+            CursedCoffin? coffin = owner.ModNPC as CursedCoffin;
             Player player = Main.player[owner.target];
 
             if (coffin.Timer < 40)

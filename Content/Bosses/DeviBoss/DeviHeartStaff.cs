@@ -1,8 +1,8 @@
 ﻿
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 Projectile.velocity = playerRotatedPoint.DirectionTo(p.Center);
                 Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
-                bool p2 = npc.As<DeviBoss>().Phase > 1;
+                bool p2 = (npc.ModNPC as DeviBoss)?.Phase > 1;
                 int casts = p2 ? 4 : 3;
                 void HeartCast(int side)
                 {
@@ -108,7 +108,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (SubTimer < casts)
                         {
                             for (int i = 0; i < 3; i++)
-                                new SmallSparkle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(4, 4) + npc.velocity, Color.Red, 0.5f, 15, 0, 0, true, Color.White).Spawn();
+                            {
+                                ParticleSpawnSettings settings = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Main.rand.NextVector2Circular(4, 4) + npc.velocity, DrawColor = Color.Red, Scale = Vector2.One / 2, Lifetime = 15, Rotation = 0 };
+                                SparkleParticleEmitter.SpawnSmallSparkleWithBloom(settings, rotationSpeed: 0, bloomColor: Color.White);
+                            }
                         }
                         else
                         {

@@ -3,7 +3,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -63,9 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Vector2 direction = Projectile.rotation.ToRotationVector2().RotatedByRandom(MathHelper.Pi / 10);
             Vector2 vel = speed * direction * Main.rand.NextFloat(0.4f, 0.8f);
 
-            Particle p = new ExpandingBloomParticle(Projectile.Center + 32f * direction + vel * 50, -vel / 2, color, startScale: Vector2.Zero, endScale: Vector2.One * scale, lifetime: 25);
-            p.Velocity *= 2f;
-            p.Spawn();
+            ExpandingBloomParticle.Spawn(Projectile.Center + 32f * direction + vel * 50, -vel, color, startScale: Vector2.Zero, endScale: Vector2.One * scale, lifetime: 25);
         }
 
         public override void AI()

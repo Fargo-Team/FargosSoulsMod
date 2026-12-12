@@ -5,16 +5,12 @@ using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Common.Easings;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -23,7 +19,6 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities.Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
@@ -347,7 +342,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                         if (AttackTimer == 35 && !Main.dedServ)
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.DragonSnatcherScream with { Pitch = -0.2f}, NPC.Center);
-                            new ScreamParticle(NPC.Center, 30, 1, new ScreamParticle.BurstSettings(0.1f, 1, 0.3f)).Spawn();
+                            ScreamParticle.EasySpawn(NPC.Center, 30, 1, new ScreamParticle.BurstSettings(0.1f, 1, 0.3f));
                         }
                         NPC.velocity *= 0.95f;
                     }
@@ -475,7 +470,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                     if (AttackTimer == 30 && !Main.dedServ)
                     {
                         SoundEngine.PlaySound(FargosSoundRegistry.DragonSnatcherScream, NPC.Center);
-                        new ScreamParticle(NPC.Center, 30, 1, new ScreamParticle.BurstSettings(0.1f, 1, 0.3f)).Spawn();
+                        ScreamParticle.EasySpawn(NPC.Center, 30, 1, new ScreamParticle.BurstSettings(0.1f, 1, 0.3f));
                     }
                     if (AttackTimer < 35)
                     {
@@ -828,7 +823,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                             return;
                         }
                         HideMouth = true;
-                        OriginPoint = LumUtils.FindGroundVertical(target.Center.ToTileCoordinates()).ToWorldCoordinates() + new Vector2(0, 8);
+                        OriginPoint = FargoSoulsUtil.FindGround(target.Center.ToTileCoordinates()).ToWorldCoordinates() + new Vector2(0, 8);
                         NPC.dontTakeDamage = true;
                         NPC.damage = 0;
                         NPC.Center = OriginPoint - new Vector2(0,48);

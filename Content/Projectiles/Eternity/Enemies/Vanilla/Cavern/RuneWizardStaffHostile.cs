@@ -1,4 +1,5 @@
 ﻿
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
@@ -7,7 +8,6 @@ using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (Devi && !Activate)
                 {
                     ItemTime = 0;
-                    Projectile.velocity = -Vector2.UnitY + Vector2.UnitX * npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.001f;
+                    Projectile.velocity = -Vector2.UnitY + Vector2.UnitX * npc.DirectionTo(Main.player[npc.target].Center).X * 0.001f;
                     shake = true;
                     Projectile? proj = null;
                     foreach (var p in Main.ActiveProjectiles)
@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         }
 
                     }
-                    bool p2 = npc.As<DeviBoss>().Phase > 1;
+                    bool p2 = (npc.ModNPC as DeviBoss)?.Phase > 1;
                     if (proj == null || p2 && proj.timeLeft == 30)
                     {
                         if (!p2)

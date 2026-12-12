@@ -2,11 +2,9 @@
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Drawing;
 using Terraria;
 using Terraria.ModLoader;
 

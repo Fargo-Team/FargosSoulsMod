@@ -1,7 +1,5 @@
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ModLoader;
@@ -31,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 4);
                 bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
                 Color c = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed;
-                new SmokeCloudParticle(pos, vel, Main.rand.NextBool(5) ? c : Color.WhiteSmoke, 80, 0.3f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(pos, vel, Main.rand.NextBool(5) ? c : Color.WhiteSmoke, 80, 0.3f, 1f);
             }
 
             if (Projectile.ai[0] == 0)

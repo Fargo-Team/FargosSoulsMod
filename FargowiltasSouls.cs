@@ -1,10 +1,7 @@
 ﻿global using FargowiltasSouls.Core.ModPlayers;
 global using FargowiltasSouls.Core.Toggler;
-global using Luminance.Common.Utilities;
-global using static FargowiltasSouls.Core.AssetReferences;
 global using Color = Microsoft.Xna.Framework.Color;
 global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
-global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
@@ -12,9 +9,7 @@ global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using Player = Terraria.Player;
 using Fargowiltas.Common.Systems.Collections;
-using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.MutantNPC;
-using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -57,7 +52,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Terraria;
-using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -753,7 +747,7 @@ namespace FargowiltasSouls
                                 if (owner.TypeAlive<CursedCoffin>())
                                 {
                                     // Forces Coffin to enter grab punish state
-                                    owner.As<CursedCoffin>().ForceGrabPunish = 1;
+                                    (owner.ModNPC as CursedCoffin)?.ForceGrabPunish = 1;
                                     owner.netUpdate = true;
                                 }
                             }
@@ -792,7 +786,7 @@ namespace FargowiltasSouls
                         {
                             NPC target = FargoSoulsUtil.NPCExists(reader.ReadByte());
                             Player player = FargoSoulsUtil.PlayerExists(reader.ReadByte());
-                            IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == player.whoAmI && p.As<BaronTuskShrapnel>().EmbeddedNPC == target);
+                            IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == player.whoAmI && (p.ModProjectile as BaronTuskShrapnel)?.EmbeddedNPC == target);
                             foreach (Projectile proj in embeddedShrapnel)
                             {
                                 proj.ai[1] = 2;

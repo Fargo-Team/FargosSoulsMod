@@ -2,13 +2,11 @@
 
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -176,7 +174,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                                 if (Math.Abs(NPC.Center.X - target.Center.X) < 200)
@@ -200,7 +198,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                             }
@@ -233,7 +231,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                             if (NPC.HasPlayerTarget)
                             {
-                                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign();
+                                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign();
                             }
                         }
                         else if (Timer < telegraphTime + chargeTime)
@@ -296,7 +294,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             if (Timer % 4 == 0 && NPC.velocity.Y == 0)
                             {
                                 SoundEngine.PlaySound(SoundID.Item55 with { Volume = 0.75f, Pitch = 0.2f }, NPC.Center);
-                                new CloudParticle(NPC.Bottom - Vector2.UnitX * NPC.direction * 10, -Vector2.UnitY * Main.rand.NextFloat(0.6f, 1f) - Vector2.UnitX * NPC.direction * Main.rand.NextFloat(0.6f, 1f), Color.WhiteSmoke * 1f, 30, Vector2.One * 0.25f, 0.25f).Spawn();
+                                CloudParticle.Spawn(NPC.Bottom - Vector2.UnitX * NPC.direction * 10, -Vector2.UnitY * Main.rand.NextFloat(0.6f, 1f) - Vector2.UnitX * NPC.direction * Main.rand.NextFloat(0.6f, 1f), Color.WhiteSmoke * 1f, 30, Vector2.One * 0.25f, 0.25f);
                             }
                             if (Timer > telegraphTime + chargeTime + breakTime)
                             {
@@ -341,10 +339,10 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                                 void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
                                 {
-                                    new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+                                    SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate);
 
                                     if (Main.rand.NextBool(4))
-                                        new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                                        CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
                                 }
 
                                 SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.4f, 0.25f);
@@ -371,7 +369,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && Chipmunk.CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }
-                                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign();
+                                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign();
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime * 0.7f)
@@ -381,7 +379,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             {
                                 SoundEngine.PlaySound(SoundID.Dig with { Pitch = 0.5f, Volume = 0.4f }, NPC.Center);
                             }
-                            NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign();
+                            NPC.direction = NPC.spriteDirection = NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign();
                         }
                         else
                         {
@@ -428,10 +426,10 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                                 void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
                                 {
-                                    new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+                                    SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate);
 
                                     if (Main.rand.NextBool(4))
-                                        new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                                        CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
                                 }
 
                                 SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.4f, 0.25f);
@@ -464,7 +462,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.position.X -= dir * 10;
                                     NPC.position.Y += 8;
 
-                                    if (dir == NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign())
+                                    if (dir == NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign())
                                         continue;
                                         
                                     if (!Collision.SolidCollision(new(NPC.Top.X, NPC.Top.Y + 8), 0, NPC.height - 8) && Math.Abs(NPC.Center.X - Main.player[NPC.target].Center.X) < 16 * 20)

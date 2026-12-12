@@ -1,8 +1,8 @@
 using Fargowiltas.Content.Items.Misc;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -11,11 +11,9 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -24,8 +22,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
-using static Terraria.GameContent.Animations.Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -238,9 +234,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         Vector2 direction = npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedByRandom(MathHelper.Pi / 10);
                         Vector2 vel = speed * direction * Main.rand.NextFloat(0.4f, 0.8f);
-                        Particle p = new SmokeCloudParticle(npc.Center + 32f * direction + vel * 50, -vel, color, 25, 0.1f, 1.105f);
-                        p.Velocity *= 2f;
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(npc.Center + 32f * direction + vel * 50, -vel*2, color, 25, 0.1f, 1.105f);
                     }
                 }
                 else if (WorldEvilAttackCycleTimer < 240) //special attacks
@@ -1029,7 +1023,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (npc.type == NPCID.TheHungryII)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 var tex = TextureAssets.Npc[npc.type].Value;
                 for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
                 {

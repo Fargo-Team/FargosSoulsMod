@@ -1,6 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Weapons;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Vanity.Masks;

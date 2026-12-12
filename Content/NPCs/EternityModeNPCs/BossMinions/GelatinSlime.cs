@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;

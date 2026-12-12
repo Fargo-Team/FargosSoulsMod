@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -235,9 +234,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void FancyFireballs(float repeats, Color glowColor)
         {
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
 
-            AtlasTexture glow = AtlasManager.GetTexture("FargowiltasSouls.Bloom"); //ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_Glow").Value;
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+
+            Texture2D glow = FargoTexture.AdditiveTextures.Bloom.Asset.Value; //ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_Glow").Value;
             int rect1 = glow.Height;
             int rect2 = rect1 * Projectile.frame;
             Rectangle? glowrectangle = new(0, rect2, glow.Width, rect1);
@@ -270,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     float endRotation = drawRotation + MathHelper.PiOver2 * spinFlip;
                     drawRotation = MathHelper.Lerp(drawRotation, endRotation, modifier);
 
-                    Utilities.Draw(Main.spriteBatch, glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor with { A = 255 }, drawRotation, null, Vector2.One * scale, SpriteEffects.None);
+                    Main.EntitySpriteDraw(glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor with { A = 255 }, drawRotation, Vector2.Zero, scale, SpriteEffects.None);
                 }
             }
 

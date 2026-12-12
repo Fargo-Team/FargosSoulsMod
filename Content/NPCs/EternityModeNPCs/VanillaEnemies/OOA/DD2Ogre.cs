@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
@@ -211,7 +210,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 BeginAnimation(npc, (int)AnimationStates.Swing);
             }
             else if (Timer % delay == 56)
-                npc.direction = (int)npc.HorizontalDirectionTo(Main.player[npc.target].Center);
+                npc.direction = (int)npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
 
             if (Timer >= ((shotCount * delay) + 78))
                 ResetToIdle(npc);
@@ -229,7 +228,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             if (Timer == 1)
             {
                 npc.velocity *= 0;
-                npc.direction = (int)npc.HorizontalDirectionTo(crystal.Center);
+                npc.direction = (int)npc.DirectionTo(crystal.Center).X.NonZeroSign();
                 BeginAnimation(npc, (int)AnimationStates.Spit);
                 SoundEngine.PlaySound(SoundID.DD2_OgreSpit, npc.Center);
             }
@@ -263,7 +262,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     BeginAnimation(npc, (int)AnimationStates.Charge);
                 if (Timer < timeToCharge) // charging
                 {
-                    npc.direction = (int)npc.HorizontalDirectionTo(Main.player[npc.target].Center);
+                    npc.direction = (int)npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                     npc.velocity *= 0;
                     if (Timer % (timeToCharge / 3) == 0)
                     {
@@ -364,7 +363,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             if (State == (int)AttackStates.JumpSlash)
             {
 
-                npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
+                npc.direction = (int)npc.DirectionTo(p.Center).X.NonZeroSign();
                 if (Timer < 10)
                     npc.velocity *= 0.8f;
                 if (Timer == 10)
@@ -434,7 +433,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 }
                 if (Timer == 1)
                 {
-                    npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
+                    npc.direction = (int)npc.DirectionTo(p.Center).X.NonZeroSign();
                     SoundEngine.PlaySound(SoundID.Item69, npc.Center);
                 }
                 if (Timer >= 0 && Timer < 15)

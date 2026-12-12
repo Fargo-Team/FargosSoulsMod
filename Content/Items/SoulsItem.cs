@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;

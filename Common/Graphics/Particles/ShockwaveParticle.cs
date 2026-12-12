@@ -1,107 +1,120 @@
-﻿ 
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Common.Graphics.Layering;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class ShockwaveParticle : Particle
+    public class ShockwaveParticle : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.ShockwaveParticle";
-
-        public float MaxSize;
-
-        public ShockwaveParticle(Vector2 position, int lifeTime, float maxSize)
+        public override void FetchFromPool()
         {
-            Position = position;
-            Lifetime = lifeTime;
-            MaxSize = maxSize;
+            base.FetchFromPool();
         }
 
-        public override void Update()
+        public float MaxScale;
+        public void SetTypeInfo(Vector2 position, int lifetime, float maxScale)
         {
-            Scale = Vector2.Lerp(Vector2.Zero, Vector2.One * MaxSize, LifetimeRatio);
-            Opacity = MathF.Sin(Time * MathHelper.Pi / Lifetime) * 0.6f;
+            Opacity = 1;
+            Position = position;
+            Lifetime = lifetime;
+            MaxScale = maxScale;
+            ShouldDrawAdditively = false;
+        }
 
-            if (Scale.X >= MaxSize)
-            {
-                Scale.X = MaxSize;
-                Scale.Y = MaxSize;
-            }
+        public static void EasySpawn(Vector2 position, int lifetime, float maxScale)
+        {
+            ShockwaveParticle p = GlobalParticlePools.ShockwaveParticlePool.RequestParticle();
+            p.SetTypeInfo(position, lifetime, maxScale);
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterPlayers);
+        }
+
+        public override void Update(ref ParticleRendererSettings settings)
+        {
+            Scale = Vector2.One * MaxScale * Time / (float)Lifetime;
+            //ShockwaveRenderer.IsActive = true;
+            base.Update(ref settings);
+        }
+
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
+        {
+            
         }
     }
 
-    public class ShockwaveRenderer : ManualParticleRenderer<ShockwaveParticle>
+    public class ShockwaveParticleRenderer : ManualParticleHandler<ShockwaveParticle>
     {
-        public override void RenderParticles() { }
+        //public static RenderTarget2D RenderTarget;
+        //public override void Load()
+        //{
+        //    if (!Main.dedServ)
+        //    {
+        //        var gd = Main.graphics.GraphicsDevice;
+        //        Main.QueueMainThreadAction(() =>
+        //        {
+        //            RenderTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
+        //            Main.OnPreDraw += PrepareRenderTarget;
+        //        });
+        //    }
+        //}
 
-        internal static ManagedRenderTarget RenderTarget;
+        //public override void Unload()
+        //{
+        //    if (!Main.dedServ)
+        //    {
+        //        Main.QueueMainThreadAction(() =>
+        //        {
+        //            RenderTarget.Dispose();
+        //            Main.OnPreDraw -= PrepareRenderTarget;
+        //        });
+        //    }
+        //}
 
-        public override void Load()
+        public override void DrawParticles(SpriteBatch spriteBatch, DrawLayer layer, ref ParticleRendererSettings settings)
         {
-            base.Load();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-            On_Main.DrawDust += DrawLayerWithTarget;
-
-            if (!Main.dedServ)
+            if (_particlesByDrawLayer.ContainsKey(layer))
             {
-                RenderTarget = new(true, ManagedRenderTarget.CreateScreenSizedTarget);
-                RenderTargetManager.RenderTargetUpdateLoopEvent += PrepareRenderTarget;
+                foreach (ShockwaveParticle particle in _particlesByDrawLayer[layer])
+                {
+                    DrawParticle(particle, spriteBatch);
+                }
             }
-        }
-
-        public override void Unload()
-        {
-            On_Main.DrawDust -= DrawLayerWithTarget;
-        }
-
-        private void PrepareRenderTarget()
-        {
-            var shockwaveInstance = ModContent.GetInstance<ShockwaveRenderer>();
-            if (shockwaveInstance == null || shockwaveInstance.Particles?.Count <= 0)
-                return;
-
-            var graphicDevice = Main.instance.GraphicsDevice;
-            var spriteBatch = Main.spriteBatch;
-
-            graphicDevice.SetRenderTarget(RenderTarget);
-            graphicDevice.Clear(Color.Transparent);
-
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.ZoomMatrix);
-
-            foreach (var particle in shockwaveInstance.Particles)
-            {
-                var texture = ModContent.Request<Texture2D>("FargowiltasSouls/Common/Graphics/Particles/ParticleTextures/ShockwaveParticle").Value; // actually store it somewhere?
-                spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White * particle.Opacity, 0, texture.Size() * 0.5f, particle.Scale, SpriteEffects.None, 0);
-            }
-
             spriteBatch.End();
         }
-
-        private static void DrawLayerWithTarget(On_Main.orig_DrawDust orig, Main self)
+        private void DrawParticle(ShockwaveParticle particle, SpriteBatch spriteBatch)
         {
-            orig(self);
-
-            var shockwaveInstance = ModContent.GetInstance<ShockwaveRenderer>();
-            if (shockwaveInstance.Particles?.Count <= 0 || ClientConfig.Instance.PhotosensitivityMode)
-                return;
-
-            ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.ShockwaveDistort");
-            filter.TrySetParameter("zoom", Main.GameViewMatrix.Zoom);
-            filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            filter.TrySetParameter("strength", 1);
-            filter.SetTexture(RenderTarget, 1);
-            filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 2);
-            filter.Activate();
-
-            //var spriteBatch = Main.spriteBatch;
-            //spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-            //spriteBatch.Draw(RenderTarget, new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), Color.White);
-            //spriteBatch.End();
+            var texture = Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.ShockwaveParticle.Asset.Value;
+            Vector2 origin = texture.Size() * 0.5f;
+            spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White * 10 * particle.Opacity, 0, origin, particle.Scale, SpriteEffects.None, 0);
         }
+
+        //private void PrepareRenderTarget(Microsoft.Xna.Framework.GameTime obj)
+        //{
+        //    if (!ShockwaveRenderer.IsActive)
+        //        return;
+
+        //    var spriteBatch = Main.spriteBatch;
+        //    var graphicDevice = Main.instance.GraphicsDevice;
+
+        //    graphicDevice.SetRenderTarget(RenderTarget);
+        //    graphicDevice.Clear(Color.Transparent);
+
+        //    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.ZoomMatrix);
+
+        //    foreach (List<IParticle> particleList in _particlesByDrawLayer.Values)
+        //    {
+        //        foreach (ShockwaveParticle particle in particleList)
+        //        {
+        //            Texture2D texture = Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.ShockwaveParticle.Asset.Value;
+        //            spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White, 0, texture.Size() * 0.5f, particle.Scale, SpriteEffects.None, 0);
+        //        }
+        //    }
+
+        //    spriteBatch.End();
+        //}
     }
 }

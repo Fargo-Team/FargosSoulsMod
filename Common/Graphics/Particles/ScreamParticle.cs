@@ -1,19 +1,20 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Graphics.Layering;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Renderers;
 using FargowiltasSouls.Core;
-using Luminance.Assets;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using MonoMod.Core.Platforms;
+using ReLogic.Content;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class ScreamParticle : Particle
+    public class ScreamParticle : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.ScorchParticle";
-
+        private static Asset<Texture2D> Texture => AssetReferences.Common.Graphics.Particles.ParticleTextures.ScorchParticle.Asset;
         public float ScaleModifier;
         public float BurstScale;
         public BurstSettings Settings;
@@ -24,31 +25,43 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             public float MaxScale = maxScale;
             public float Opacity = opacity;
         }
-
-        public ScreamParticle(Vector2 position, int lifetime, float scaleModifier, BurstSettings settings)
+        public override void FetchFromPool()
+        {
+            base.FetchFromPool();
+        }
+        public void SetTypeInfo(Vector2 position, int lifetime, float scaleModifier, BurstSettings settings)
         {
             Position = position;
             Lifetime = lifetime;
             ScaleModifier = scaleModifier;
             Settings = settings;
+            ShouldDrawAdditively = false;
+        }
+        public static void EasySpawn(Vector2 position, int lifetime, float scaleModifier, BurstSettings settings)
+        {
+            ScreamParticle p = GlobalParticlePools.ScreamParticlePool.RequestParticle();
+            p.SetTypeInfo(position, lifetime, scaleModifier, settings);
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterNPCs, false);
         }
 
-        public override void Update()
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
+        {
+        }
+        public override void Update(ref ParticleRendererSettings settings)
         {
             Opacity = Settings.Opacity;
             Scale = Vector2.One * ScaleModifier;
-
+            BossScreamRenderer.Active = true;
             BurstScale += Settings.Speed;
             if (BurstScale >= Settings.MaxScale)
                 BurstScale = 0;
+            base.Update(ref settings);
         }
     }
 
-    public class ScreamParticleRenderer : ManualParticleRenderer<ScreamParticle>
+    public class ScreamParticleRenderer : ManualParticleHandler<ScreamParticle>
     {
         public static RenderTarget2D RenderTarget;
-        public int Count => Particles.Count;
-
         public override void Load()
         {
             if (!Main.dedServ)
@@ -73,33 +86,33 @@ namespace FargowiltasSouls.Common.Graphics.Particles
                 });
             }
         }
-
-        public override void RenderParticles()
+        public override void DrawParticles(SpriteBatch spriteBatch, DrawLayer layer, ref ParticleRendererSettings settings)
         {
-            var spriteBatch = Main.spriteBatch;
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-            foreach (var particle in Particles)
-            {   
-                if (!ClientConfig.Instance.PhotosensitivityMode)
-                    DrawParticle(particle, spriteBatch);
+            if (_particlesByDrawLayer.ContainsKey(layer))
+            {
+                foreach (ScreamParticle particle in _particlesByDrawLayer[layer])
+                {
+                    if (!ClientConfig.Instance.PhotosensitivityMode)
+                        DrawParticle(particle, spriteBatch);
+                }
             }
-
             spriteBatch.End();
         }
 
         private void DrawParticle(ScreamParticle particle, SpriteBatch spriteBatch)
         {
-            var texture = MiscTexturesRegistry.ChromaticBurst.Value;
+            var texture = FargoTexture.AdditiveTextures.ChromaticBurst.Asset.Value;
             Vector2 origin = texture.Size() * 0.5f;
-
+            //Main.NewText(Main.time);
             spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White * particle.Settings.Opacity, 0, origin, particle.BurstScale, SpriteEffects.None, 0);
         }
 
         private void PrepareRenderTarget(GameTime gameTime)
         {
-            var instance = ModContent.GetInstance<ScreamParticleRenderer>();
-            if (instance?.Particles.Count == 0)
+            //var instance = ModContent.GetInstance<ScreamParticleRenderer>();
+            if (!BossScreamRenderer.Active)
                 return;
 
             var graphicDevice = Main.instance.GraphicsDevice;
@@ -110,10 +123,13 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.ZoomMatrix);
 
-            foreach (var particle in Particles)
+            foreach (List<IParticle> particleList in _particlesByDrawLayer.Values)
             {
-                Texture2D texture = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
-                spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White, 0, texture.Size() * 0.5f, particle.Scale, SpriteEffects.None, 0);
+                foreach (ScreamParticle particle in particleList)
+                {
+                    Texture2D texture = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
+                    spriteBatch.Draw(texture, particle.Position - Main.screenPosition, null, Color.White, 0, texture.Size() * 0.5f, particle.Scale, SpriteEffects.None, 0);
+                }
             }
 
             spriteBatch.End();

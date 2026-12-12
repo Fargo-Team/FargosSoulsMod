@@ -89,11 +89,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     {
                         if (target.realLife != -1 && Main.npc[target.realLife].CanBeChasedBy())
                         {
-                            Main.projectile[i].As<MiniSaucer>().HitTarget = target.realLife;
+                            (Main.projectile[i].ModProjectile as MiniSaucer)?.HitTarget = target.realLife;
                         }
                         else
                         {
-                            Main.projectile[i].As<MiniSaucer>().HitTarget = target.whoAmI;
+                            (Main.projectile[i].ModProjectile as MiniSaucer)?.HitTarget = target.whoAmI;
                         }
                         Main.projectile[i].ai[0] = 20;
                         if (Main.projectile[i].localAI[0] == 0 && !Main.dedServ)

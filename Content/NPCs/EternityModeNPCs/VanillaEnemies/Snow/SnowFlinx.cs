@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
             {
                 if (State == 0)
                 {
-                    npc.direction = (int)npc.HorizontalDirectionTo(Main.player[npc.target].Center);
+                    npc.direction = (int)npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                     AttackTimer = 240;
                 }
                 State = 1;

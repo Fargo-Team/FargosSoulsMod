@@ -1,7 +1,6 @@
 ﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -159,9 +158,14 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
             Shader.Apply();
 
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(6, Length);
+            Vector2 laserStart = Projectile.Center;
+            Vector2 laserEnd = laserStart + Projectile.velocity.SafeNormalize(Vector2.Zero) * Length;
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 0, BlendState.AlphaBlend);
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < 6; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(6 - 1f)));
+
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 0, BlendState.AlphaBlend);
 
             return false;
         }

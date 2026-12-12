@@ -1,24 +1,23 @@
-﻿using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class StormDiverBallParticle : Particle
+    public class StormDiverBallParticle : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.Bloom";
+        private static Asset<Texture2D> Texture => Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.Bloom.Asset;
 
-        public override BlendState BlendState => BlendState.Additive;
-
-        public readonly Vector2 BaseScale;
+        public Vector2 BaseScale;
         public float FlickerFactor;
         public float FlickerSpeed;
 
         public Color BloomColor;
-
-        public readonly bool UseBloom;
+        public bool UseBloom;
 
         public Entity AttachedEntity;
         public Vector2 Offset;
@@ -28,8 +27,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         /// The scale for a texture of size 100x100px.
         /// </summary>
         public virtual Vector2 DrawScale => Scale * 0.3f;
-
-        public StormDiverBallParticle(Vector2 position, Entity attachedEntity, Vector2 offset, Color drawColor, Vector2 startScale, float flickerFactor, float flickerSpeed, int lifetime, bool useExtraBloom = false, Color? extraBloomColor = null)
+        public void SetTypeInfo(Vector2 position, Entity attachedEntity, Vector2 offset, Color drawColor, Vector2 startScale, float flickerFactor, float flickerSpeed, int lifetime, bool useExtraBloom = false, Color? extraBloomColor = null)
         {
             Position = position;
             Velocity = Vector2.Zero;
@@ -46,12 +44,22 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             extraBloomColor ??= Color.White;
 
             BloomColor = extraBloomColor.Value;
-        }
 
-        public sealed override void Update()
+            ShouldDrawAdditively = true; // button that does nothing
+
+        }
+        public static void Spawn(Vector2 position, Entity attachedEntity, Vector2 offset, Color drawColor, Vector2 startScale, float flickerFactor, float flickerSpeed, int lifetime, bool useExtraBloom = false, Color? extraBloomColor = null)
         {
-            Opacity = MathHelper.Lerp(0f, 1f, FargoSoulsUtil.SineInOut(Math.Min(1, LifetimeRatio * 3)));
-            Scale = BaseScale * (1f + FlickerFactor * MathF.Sin(MathHelper.Pi * LifetimeRatio / FlickerSpeed));
+            StormDiverBallParticle p = GlobalParticlePools.StormDiverBallParticlePool.RequestParticle();
+            p.SetTypeInfo(position, attachedEntity, offset, drawColor, startScale, flickerFactor, flickerSpeed, lifetime, useExtraBloom, extraBloomColor);
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, true);
+        }
+        public override void Update(ref ParticleRendererSettings settings)
+        {
+            base.Update(ref settings);
+
+            Opacity = MathHelper.Lerp(0f, 1f, FargoSoulsUtil.SineInOut(Math.Min(1, LifetimeCompletionRatio * 3)));
+            Scale = BaseScale * (1f + FlickerFactor * MathF.Sin(MathHelper.Pi * LifetimeCompletionRatio / FlickerSpeed));
 
             if (AttachedEntity != null && AttachedEntity.active)
             {
@@ -65,13 +73,14 @@ namespace FargowiltasSouls.Common.Graphics.Particles
                 Kill();
             }
         }
-
-        public sealed override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, Frame, DrawColor * 2f * Opacity, Rotation, null, DrawScale, Direction.ToSpriteDirection());
+            SpriteEffects direction = Direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, AdjustColorToAlphaZero(DrawColor) * 2f * Opacity, Rotation, Texture.Value.Size() / 2, DrawScale, direction, 0f);
 
             if (UseBloom)
-                spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 2f * Opacity, Rotation, null, DrawScale * 0.66f, Direction.ToSpriteDirection());
+                spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, AdjustColorToAlphaZero(BloomColor) * 2f * Opacity, Rotation, Texture.Value.Size() / 2, DrawScale * 0.66f, direction, 0f);
+
         }
     }
 }

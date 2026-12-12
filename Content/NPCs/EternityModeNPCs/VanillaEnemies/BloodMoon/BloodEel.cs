@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     AttackTimer += npc.FargoSouls().BloodDrinker ? (int)1.5f : 1;
 
                     float randRot = Main.rand.NextFloat(MathHelper.Pi, MathHelper.TwoPi);
-                    new ExpandingBloomParticle(npc.Center + npc.velocity + 50 * Vector2.UnitX.RotatedBy(npc.rotation + randRot + MathHelper.TwoPi), -3 * Vector2.UnitX.RotatedBy(npc.rotation + randRot + MathHelper.TwoPi), Color.Red, Vector2.One, Vector2.One * 0.1f, 20).Spawn();
+                    ExpandingBloomParticle.Spawn(npc.Center + npc.velocity + 50 * Vector2.UnitX.RotatedBy(npc.rotation + randRot + MathHelper.TwoPi), -3 * Vector2.UnitX.RotatedBy(npc.rotation + randRot + MathHelper.TwoPi), Color.Red, Vector2.One, Vector2.One * 0.1f, 20);
                     Lighting.AddLight(npc.Center, TorchID.Red);
 
                     float rotgoal = npc.SafeDirectionTo(target.Center).ToRotation() + MathHelper.PiOver2;

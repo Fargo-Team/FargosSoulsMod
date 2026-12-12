@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;

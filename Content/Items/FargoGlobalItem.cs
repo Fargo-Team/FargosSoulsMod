@@ -1,7 +1,8 @@
 using Fargowiltas.Common.Systems;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -17,7 +18,6 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 //using FargowiltasSouls.Content.Buffs.Souls;
 //using FargowiltasSouls.Content.Projectiles.Critters;
 using Microsoft.Xna.Framework;
@@ -368,8 +368,8 @@ namespace FargowiltasSouls.Content.Items
                         {
                             Vector2 vel = Main.rand.NextFloat(4, 8) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
                             Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                            Particle p = new SmallSparkle(target.Center + vel * 2, vel, color, Main.rand.NextFloat(), Main.rand.Next(12, 20), Main.rand.NextFloat(MathHelper.TwoPi), 20);
-                            p.Spawn();
+                            ParticleSpawnSettings settings = new() { SpawnPosition = target.Center + vel * 2, Velocity = vel, DrawColor = color, Scale = Vector2.One * Main.rand.NextFloat(), Lifetime = Main.rand.Next(12, 20), Rotation = Main.rand.NextFloat(MathHelper.TwoPi) };
+                            SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 20);
                         }
                         break;
                     }

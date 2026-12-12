@@ -3,7 +3,6 @@ using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;

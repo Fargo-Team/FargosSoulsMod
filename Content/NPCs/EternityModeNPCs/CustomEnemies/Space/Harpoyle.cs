@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -182,7 +182,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
 
             if (TelegraphTimer > 0)
             {
-                spriteBatch.UseBlendState(BlendState.Additive);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 float opacity;
                 if (TelegraphTimer > 50)
                 {
@@ -362,8 +363,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 {
                     Color color = Main.rand.NextBool(4) ? Color.Red : Color.Green;
                     color = Color.Lerp(color, Color.White, 0.5f);
-                    Particle feather = new FeatherParticle(Main.rand.NextVector2FromRectangle(new((int)NPC.position.X, (int)NPC.position.Y, (int)NPC.width, (int)NPC.height)), NPC.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, color, 0.6f, 60);
-                    feather.Spawn();
+                    FeatherParticle.Spawn(Main.rand.NextVector2FromRectangle(new((int)NPC.position.X, (int)NPC.position.Y, (int)NPC.width, (int)NPC.height)), NPC.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, color, 0.6f, 60);
                 }
             }
             else if (NPC.localAI[0] > 0)

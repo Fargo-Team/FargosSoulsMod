@@ -2,7 +2,7 @@
 using Fargowiltas.Common.Systems;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.Buffs;
- 
+
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
@@ -11,11 +11,9 @@ using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -164,7 +162,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 {
                     if (Main.projectile[i].active && Main.projectile[i].ai[0] == 0 && Main.projectile[i].type == ModContent.ProjectileType<TrueEyeMinion>() && Main.projectile[i].owner == player.whoAmI)
                     {
-                        Main.projectile[i].As<TrueEyeMinion>().HitTarget = target.whoAmI;
+                        (Main.projectile[i].ModProjectile as TrueEyeMinion)?.HitTarget = target.whoAmI;
                         Main.projectile[i].ai[0] = 20;
                         if (Main.projectile[i].localAI[0] < 120)
                             Main.projectile[i].localAI[0] += 60;

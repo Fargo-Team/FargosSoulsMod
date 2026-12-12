@@ -1,47 +1,51 @@
-﻿using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class Bubble : Particle
+    public class Bubble : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.Bubble";
+        private static Asset<Texture2D> Texture => Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.Bubble.Asset;
+        public bool UseBloom;
 
-        public readonly bool UseBloom;
-
-        public readonly float BaseOpacity = 1;
-        public override int FrameCount => 2;
+        public float BaseOpacity = 1;
+        public static int FrameCount => 2;
         public int CurrentFrame = 0;
-        public override BlendState BlendState => BlendState.NonPremultiplied;
-        public Bubble(Vector2 worldPosition, Vector2 velocity, float scale, int lifetime, float baseOpacity = 1, float rotation = 0f, float rotationSpeed = 0f)
+        public float RotationSpeed;
+        public static void Spawn(Vector2 worldPosition, Vector2 velocity, float scale, int lifetime, float baseOpacity = 1, float rotation = 0f, float rotationSpeed = 0f)
         {
-            Position = worldPosition;
-            Velocity = velocity;
-            DrawColor = Color.White;
-            Scale = new(scale);
-            Lifetime = lifetime;
-            Rotation = rotation;
-            RotationSpeed = rotationSpeed;
-            UseBloom = false;
+            Bubble p = GlobalParticlePools.BubblePool.RequestParticle();
+            p.Position = worldPosition;
+            p.Velocity = velocity;
+            p.DrawColor = Color.White;
+            p.Scale = new(scale);
+            p.Lifetime = lifetime;
+            p.Rotation = rotation;
+            p.RotationSpeed = rotationSpeed;
+            p.UseBloom = false;
 
-            BaseOpacity = baseOpacity;
-            CurrentFrame = Main.rand.Next(FrameCount);
+            p.BaseOpacity = baseOpacity;
+            p.CurrentFrame = Main.rand.Next(FrameCount);
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, false);
         }
-        public override void Update()
+        public override void Update(ref ParticleRendererSettings settings)
         {
+            base.Update(ref settings);
+
             Opacity = Utils.GetLerpValue(Lifetime, Lifetime - 20, Time, true);
             Velocity *= 0.96f;
         }
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            int height = Texture.Frame.Height / FrameCount;
-            Frame = new(0, CurrentFrame * height, Texture.Frame.Width, height);
+            int height = Texture.Value.Height / FrameCount;
+            Rectangle Frame = new(0, CurrentFrame * height, Texture.Value.Width, height);
 
             Vector2 screenPos = Position - Main.screenPosition;
             Color color = Lighting.GetColor(Position.ToTileCoordinates(), DrawColor);
-            spriteBatch.Draw(Texture, screenPos, Frame, color * Opacity * BaseOpacity, Rotation, null, Scale, SpriteEffects.None);
+            spriteBatch.Draw(Texture.Value, screenPos, Frame, color * Opacity * BaseOpacity, Rotation, Frame.Size() / 2, Scale, SpriteEffects.None, 0f);
         }
     }
 }

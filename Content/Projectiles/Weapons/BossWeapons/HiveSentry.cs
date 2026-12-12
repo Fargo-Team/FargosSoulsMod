@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Verlet;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using Microsoft.Xna.Framework;

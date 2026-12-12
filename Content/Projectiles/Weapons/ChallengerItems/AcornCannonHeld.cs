@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (player.whoAmI == Main.myPlayer)
                 mousePos = Main.MouseWorld;
 
-            Projectile.direction = player.HorizontalDirectionTo(mousePos).NonZeroSign();
+            Projectile.direction = player.DirectionTo(mousePos).X.NonZeroSign();
             player.ChangeDir(Projectile.direction);
             Projectile.velocity = pcenter.DirectionTo(mousePos);
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;

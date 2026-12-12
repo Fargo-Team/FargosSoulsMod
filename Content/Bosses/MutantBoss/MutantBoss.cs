@@ -23,7 +23,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Utilities;
@@ -3385,7 +3384,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (NPC.ai[1] < attackDelay - 10)
             {
                 Vector2 targetPos = player.Center - Vector2.UnitY * 50;
-                targetPos.X += 300 * player.HorizontalDirectionTo(NPC.Center);
+                targetPos.X += 300 * player.DirectionTo(NPC.Center).X;
                 Movement(targetPos, 1f);
                 NPC.ai[1] -= 0.8f;
             }
@@ -3860,8 +3859,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 if (!Main.dedServ)
                 {
-                    ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.FinalSpark");
-                    filter.Activate();
+                    Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:FinalSpark"];
+                    filter.Activate(Vector2.Zero);
                     if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)
                         Main.WaveQuality = 1;
                 }

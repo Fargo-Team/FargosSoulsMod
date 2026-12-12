@@ -5,9 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -158,9 +156,14 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
             Deathray.Apply();
 
-            List<Vector2> laserPositions = p.GetLaserControlPoints(12, drawDistance);
+            Vector2 laserStart = Projectile.Center;
+            Vector2 laserEnd = laserStart + Projectile.velocity.SafeNormalize(Vector2.Zero) * Length;
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 10, BlendState.AlphaBlend);
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < 12; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
+
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 10, BlendState.AlphaBlend);
         }
 
         public override void Load()

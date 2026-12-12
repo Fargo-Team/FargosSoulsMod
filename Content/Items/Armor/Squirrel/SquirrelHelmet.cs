@@ -1,10 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.UI.Elements;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -76,8 +74,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                             float speed = Main.rand.NextFloat(4, 12);
                             Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                             Vector2 pos = player.Bottom;
-                            Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 90, 0.4f, 0.98f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 90, 0.4f, 0.98f);
                         }
                     }
                 }

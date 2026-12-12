@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Projectile child = Main.projectile[(int)ChildID];
                     if (child.TypeAlive(Type))
-                        child.As<BaronWhirlpool>().Fade = true;
+                        (child.ModProjectile as BaronWhirlpool)?.Fade = true;
 
                     Projectile.Kill();
                 }

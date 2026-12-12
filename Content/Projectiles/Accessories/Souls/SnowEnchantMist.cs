@@ -1,11 +1,10 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -65,11 +64,32 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             for (int i = 0; i < 2 * mult; i++)
             {
-                Particle bigspark = new BigSparkle(Projectile.Center, Main.rand.NextVector2Circular(2, 2) * (mult * 2), Color.LightSkyBlue, Main.rand.NextFloat(0.6f, 1f), Main.rand.Next(40, 80));
-                Particle smallspark = new SmallSparkle(Projectile.Center, Main.rand.NextVector2Circular(1, 1) * (mult * 2), Color.LightSkyBlue, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(40, 80), MathHelper.PiOver4);
                 if (i % 2 == 0)
-                    bigspark.Spawn();
-                else smallspark.Spawn();
+                {
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = Main.rand.NextVector2Circular(2, 2) * (mult*2),
+                        DrawColor = Color.LightSkyBlue,
+                        Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1f),
+                        Lifetime = Main.rand.Next(40, 80),
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                }
+                else
+                {
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = Main.rand.NextVector2Circular(1, 1) * (mult * 2),
+                        DrawColor = Color.LightSkyBlue,
+                        Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.4f)*1.5f,
+                        Lifetime = Main.rand.Next(40, 80),
+                        Rotation = MathHelper.PiOver4
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                }
             }
 
             if (!Main.dedServ)
@@ -109,7 +129,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
+            return FargoSoulsUtil.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
         }
 
         private static WrapperShaderData<ShaderEffect.Projectiles.SnowMistShader.Parameters> SnowMistShader;

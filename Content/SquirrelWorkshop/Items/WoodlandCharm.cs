@@ -1,9 +1,6 @@
-﻿using Fargowiltas.Common.Systems;
-using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Items;
+﻿using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;

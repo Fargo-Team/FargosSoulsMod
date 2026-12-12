@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 

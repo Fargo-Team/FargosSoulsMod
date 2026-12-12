@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<AbomFlamePillar>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0], Projectile.ai[1]);
                 if (p.IsWithinBounds(Main.maxProjectiles))
                 {
-                    Main.projectile[p].As<AbomFlamePillar>().fadeStart = true;
+                    (Main.projectile[p]?.ModProjectile as AbomFlamePillar).fadeStart = true;
                 }
             }
         }

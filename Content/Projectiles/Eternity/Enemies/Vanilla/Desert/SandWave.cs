@@ -1,8 +1,7 @@
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;
@@ -51,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
                     {
                         Color lightColor = Lighting.GetColor(n.Bottom.ToTileCoordinates());
                         float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                        new CloudParticle(n.Bottom, new(2 * Main.rand.NextFloat(), Main.rand.NextFloat(0, -3)), new Color(218f / 255, 206f / 255, 110f / 255) * lightLevel, 30, Vector2.One / 2, 1).Spawn();
+                        CloudParticle.Spawn(n.Bottom, new(2 * Main.rand.NextFloat(), Main.rand.NextFloat(0, -3)), new Color(218f / 255, 206f / 255, 110f / 255) * lightLevel, 30, Vector2.One / 2, 1);
                     }
                 }
             }

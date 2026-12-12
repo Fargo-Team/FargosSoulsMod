@@ -1,13 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -71,10 +68,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     return false;
                 }
                 Player player = Main.player[NPC.target];
-                var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * (380 + XOffset) + Vector2.UnitY * YOffset;
+                var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X * (380 + XOffset) + Vector2.UnitY * YOffset;
                 QueenBee.Movement(NPC, desiredPos, 1, 15);
 
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
 
                 if (NPC.Distance(desiredPos) < 30)
                 {

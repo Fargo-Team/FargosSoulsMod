@@ -1,19 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.GameContent.ItemDropRules;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -59,8 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             if (Projectile.ai[0] == 0 && !Main.dedServ) { 
                 for (int i = 0; i < 30; i++)
                 {
-                    Particle p2 = new SmokeCloudParticle(Projectile.Center, new Vector2(Main.rand.NextFloat(1,30),0).RotatedByRandom(MathHelper.TwoPi), new Color(152, 52, 235), 30, Main.rand.NextFloat(1f, 2f), 1);
-                    p2.Spawn();
+                    SmokeCloudParticle.EasySpawn(Projectile.Center, new Vector2(Main.rand.NextFloat(1,30),0).RotatedByRandom(MathHelper.TwoPi), new Color(152, 52, 235), 30, Main.rand.NextFloat(1f, 2f), 1);
                 }
             }
             Projectile.ai[0]++;
@@ -74,8 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 
             if (Projectile.timeLeft % 2 == 0 && !Main.dedServ)
             {
-                Particle p = new SmokeCloudParticle(Projectile.Center + new Vector2(Projectile.width / 2, 0).RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(0, 1), new Vector2(Main.rand.NextFloat(0, 2), 0).RotatedByRandom(MathHelper.Pi), new Color(152, 52, 235), 80, Main.rand.NextFloat(0.5f, 0.8f), 1);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(Projectile.Center + new Vector2(Projectile.width / 2, 0).RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(0, 1), new Vector2(Main.rand.NextFloat(0, 2), 0).RotatedByRandom(MathHelper.Pi), new Color(152, 52, 235), 80, Main.rand.NextFloat(0.5f, 0.8f), 1);
             }
             foreach (Player player in Main.ActivePlayers)
             {

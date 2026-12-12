@@ -1,10 +1,6 @@
-﻿
-using FargowiltasSouls.Content.Items.Armor.Gaia;
-using FargowiltasSouls.Content.Items.Materials;
+﻿using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Reworks;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

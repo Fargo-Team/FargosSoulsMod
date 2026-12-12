@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.Reworks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;

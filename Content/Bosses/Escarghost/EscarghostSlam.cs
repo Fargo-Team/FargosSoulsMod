@@ -1,5 +1,4 @@
-using FargowiltasSouls.Common.Graphics.Particles;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using System;
 using Terraria;
 using Terraria.ModLoader;
@@ -27,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                 Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
             }
 
             if (Projectile.ai[0] == 0)

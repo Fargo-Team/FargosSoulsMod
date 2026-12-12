@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Globals;
@@ -84,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     {
                         if (npc.HasPlayerTarget)
                         {
-                            npc.velocity.X = npc.HorizontalDirectionTo(player.Center) * Math.Abs(player.Center.X - npc.Center.X) * 0.01f;
+                            npc.velocity.X = npc.DirectionTo(player.Center).X * Math.Abs(player.Center.X - npc.Center.X) * 0.01f;
                             npc.velocity.Y = -10f;
                         }
                         TyrantlionTimer = 1;

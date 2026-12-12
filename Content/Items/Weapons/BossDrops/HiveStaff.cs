@@ -1,13 +1,8 @@
-﻿ 
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {

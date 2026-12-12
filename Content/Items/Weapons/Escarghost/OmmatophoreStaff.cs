@@ -1,6 +1,5 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -94,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             if (progress == 0)
             {
                 Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
-                Projectile.direction = Projectile.spriteDirection = Math.Sign(player.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition()));
+                Projectile.direction = Projectile.spriteDirection = Math.Sign(player.DirectionTo(player.FargoSouls().GetLocalMousePosition()).X);
                 player.ChangeDir(Projectile.direction);
                 if (!startCheck)
                 {
@@ -119,7 +118,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             if (++VisualsTimer % 5 == 0 && AttackCheck == 0)
             {
                 Vector2 dustVel = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.24f) * Main.rand.NextFloat(3f, 4f);
-                new SmokeCloudParticle(projPos, dustVel + player.velocity, Color.HotPink, 30, 0.2f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(projPos, dustVel + player.velocity, Color.HotPink, 30, 0.2f, 1f);
                 projPos.Y -= 8;
                 projPos.X += Main.rand.NextFloat(-7, 7);
                 SparkParticleEmitter.SpawnSparkWithBloom(new()

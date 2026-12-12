@@ -213,7 +213,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 const int dollBurningTime = 600;
 
                 if (npc.lavaWet && npc.HasValidTarget
-                    && (npc.Distance(Main.player[npc.target].Center) < 450 || Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0)))
+                    && (npc.DirectionTo(Main.player[npc.target].Center).X < 450 || Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0)))
                 {
                     npc.buffImmune[BuffID.OnFire] = false;
                     npc.buffImmune[BuffID.OnFire3] = false;

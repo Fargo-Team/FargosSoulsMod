@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -252,7 +253,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             // Afterimages
             if (Projectile.ai[1] >= 105)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
                 float scale = (Main.mouseTextColor / 200f - 0.35f) * 0.3f + 0.9f;
                 scale *= Projectile.scale;

@@ -1031,7 +1031,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (Main.rand.NextBool(5))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                        FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
                     }
 
                     if (Main.rand.NextBool(5))

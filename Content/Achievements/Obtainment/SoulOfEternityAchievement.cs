@@ -1,9 +1,4 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Souls;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;

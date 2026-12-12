@@ -1,12 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;

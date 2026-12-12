@@ -33,7 +33,6 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
-using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {

@@ -1,20 +1,17 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 {
@@ -176,7 +173,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             bool above = NPC.Center.Y - targetPos.Y > 60;
 
             if (NPC.velocity.Y == 0)
-                NPC.direction = (int)NPC.HorizontalDirectionTo(targetPos);
+                NPC.direction = (int)NPC.DirectionTo(targetPos).X.NonZeroSign();
 
             if (targetPos.X != NPC.Center.X)
                 NPC.velocity.X += 0.1f * NPC.direction;
@@ -261,7 +258,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             else if (Timer == delay)
             {
                 SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.5f }, NPC.Center);
-                NPC.direction = (int)NPC.HorizontalDirectionTo(target.Center);
+                NPC.direction = (int)NPC.DirectionTo(target.Center).X.NonZeroSign();
                 NPC.velocity = new Vector2(10 * NPC.direction, -7);
             }
             else if (Timer > delay)

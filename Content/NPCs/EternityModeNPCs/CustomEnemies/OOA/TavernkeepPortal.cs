@@ -1,20 +1,17 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Drawing;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
 {
@@ -144,7 +141,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                         Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Shadowflame, Scale: scale);
 
                         if (NPC.HasValidTarget)
-                            NPC.direction = (int)NPC.HorizontalDirectionTo(Main.player[NPC.target].Center);
+                            NPC.direction = (int)NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign();
 
                         if (timer > 60)
                         {

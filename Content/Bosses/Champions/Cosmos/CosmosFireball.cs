@@ -1,9 +1,6 @@
 ﻿using System;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
-using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;

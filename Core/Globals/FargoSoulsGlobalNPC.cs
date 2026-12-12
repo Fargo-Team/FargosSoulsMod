@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using Fargowiltas.Content.NPCs.MutantNPC;
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
@@ -28,13 +24,16 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.SquirrelWorkshop;
-using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.Emotes;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -44,7 +43,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using Fargowiltas.Content.NPCs;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -299,8 +297,8 @@ namespace FargowiltasSouls.Core.Globals
                         hitbox.Inflate(12, 12);
                         if (hitbox.Intersects(n.Hitbox))
                         {
-                            player.ApplyDamageToNPC(npc, HeavyKnockbackDamage, 12f, n.HorizontalDirectionTo(npc.Center).NonZeroSign(), true, DamageClass.Melee);
-                            player.ApplyDamageToNPC(n, HeavyKnockbackDamage, 12f, npc.HorizontalDirectionTo(n.Center).NonZeroSign(), true, DamageClass.Melee);
+                            player.ApplyDamageToNPC(npc, HeavyKnockbackDamage, 12f, n.DirectionTo(npc.Center).X.NonZeroSign(), true, DamageClass.Melee);
+                            player.ApplyDamageToNPC(n, HeavyKnockbackDamage, 12f, npc.DirectionTo(n.Center).X.NonZeroSign(), true, DamageClass.Melee);
                             HeavyKnockbackTimer = 0;
                             return;
                         }
@@ -445,9 +443,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     Color co = Main.rand.NextFromList(cobalt, mythril, adam, pallad, orichal, titanium);
                     co = Color.Lerp(Color.Black, co, 0.5f);
-                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), co, 0.6f, 40, true, co);
-                    p.Rotation = Main.rand.NextFloat(MathHelper.TwoPi);
-                    p.Spawn();
+                    HexagonParticle.Spawn(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), Main.rand.NextFloat(MathHelper.TwoPi), co, 0.6f, 40, true, co);
                 }
 
                 //color that lerps between enchantment colors idk
@@ -502,8 +498,16 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     float ratio = (float)PureGazeTime / PungentGazeBuff.MAX_TIME;
                     float sparkScale = MathHelper.Lerp(0.25f, 1.5f, ratio);
-                    Particle spark = new SmallSparkle(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), Vector2.Zero, Color.Lime, sparkScale, 15);
-                    spark.Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)),
+                        Velocity = Vector2.Zero,
+                        DrawColor = Color.Lime,
+                        Scale = Vector2.One * sparkScale,
+                        Lifetime = 15,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
             }
 
@@ -574,7 +578,7 @@ namespace FargowiltasSouls.Core.Globals
                     if (Main.rand.NextBool(8))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
-                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                        FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
                     }
 
                     if (Main.rand.NextBool(8))
@@ -621,7 +625,7 @@ namespace FargowiltasSouls.Core.Globals
                 vel.Y -= npc.height / 10;
                 Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
                 if (Main.rand.NextBool())
-                    new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                    ExpandingBloomParticle.Spawn(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30);
                 Lighting.AddLight(npc.position, TorchID.Crimson);
             }
 
@@ -648,8 +652,16 @@ namespace FargowiltasSouls.Core.Globals
                     float sparkTime = 15;
                     Vector2 sparkVel = (npc.Center - sparkCenter) / sparkTime;
                     float sparkScale = MathHelper.Lerp(0.25f, 1.5f, ratio);
-                    Particle spark = new SmallSparkle(npc.Center, sparkVel, Color.Red, sparkScale, (int)sparkTime);
-                    spark.Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = npc.Center,
+                        Velocity = sparkVel,
+                        DrawColor = Color.Red,
+                        Scale = Vector2.One * sparkScale,
+                        Lifetime = (int)sparkTime,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
             }
 
@@ -1094,9 +1106,16 @@ namespace FargowiltasSouls.Core.Globals
                                 Color lightColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
                                 float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
                                 Color c = Color.Lerp(Color.Silver, Color.White, 0.25f) * lightLevel;
-                                Particle spark = new SmallSparkle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2CircularEdge(2, 2), c, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(20, 30), MathHelper.PiOver4);
-                                spark.RotationSpeed = Main.rand.NextFloat(-0.05f, 0.05f);
-                                spark.Spawn();
+                                ParticleSpawnSettings settings = new()
+                                {
+                                    SpawnPosition = Main.rand.NextVector2FromRectangle(npc.Hitbox),
+                                    Velocity = Main.rand.NextVector2CircularEdge(2, 2),
+                                    DrawColor = c,
+                                    Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.4f) * 1.5f,
+                                    Lifetime = Main.rand.Next(20, 30),
+                                    Rotation = MathHelper.PiOver4
+                                };
+                                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-0.05f, 0.05f));
                             }
                         }
                     }

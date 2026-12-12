@@ -3,15 +3,11 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -19,7 +15,6 @@ using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
 {
@@ -39,6 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
         {
             if (FargoWorld.EternityMode)
             {
+                
                 npc.TargetClosest();
                 if (npc.HasPlayerTarget && Main.player[npc.target] is Terraria.Player target && target.afkCounter < NPC.AFKTimeNeededForNoWorms && target.townNPCs < 2f && !Main.wallHouse[Main.tile[target.Center.ToTileCoordinates()].WallType])
                 {
@@ -100,11 +96,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
 
                         void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
                         {
-                            new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+                            SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.325f * scale, 1f * growRate);
 
                             if (Main.rand.NextBool(15))
                             {
-                                new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                                CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
                                 
                             }
                             if (Main.rand.NextBool(20))
@@ -163,7 +159,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                         npc.position.Y += npc.height;
                         npc.velocity = -Vector2.UnitY * 8;
                         if (npc.HasPlayerTarget)
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(Main.player[npc.target].Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                     }
                     if (npc.velocity.Y > 0)
                     {

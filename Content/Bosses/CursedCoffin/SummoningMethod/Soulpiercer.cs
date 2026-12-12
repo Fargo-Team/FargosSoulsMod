@@ -257,7 +257,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
 
             if (ThrowState > 0)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 for (int i = 0; i < trailLength; i++)
                 {
                     Color oldColor = lightColor * 1f;

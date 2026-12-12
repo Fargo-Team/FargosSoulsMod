@@ -1,13 +1,13 @@
 ﻿
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         {
                             float rot = Projectile.AngleTo(betsy.Center) + (safeRot / 2) + Main.rand.NextFloat(0f, MathHelper.TwoPi - (safeRot));
                             float scale = Main._rand.NextFloat(0f, 3f);
-                            new ElectricSpark(Projectile.Center, scale * 25 * Vector2.UnitX.RotatedBy(rot), Color.RoyalBlue, scale, 90).Spawn();
+                            ElectricSpark.Spawn(Projectile.Center, scale * 25 * Vector2.UnitX.RotatedBy(rot), Color.RoyalBlue, scale, 90);
                         }
 
 
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         {
                             float rot = Projectile.AngleTo(betsy.Center) - (safeRot / 2) + Main.rand.NextFloat(0f, safeRot);
                             float scale = Main._rand.NextFloat(0f, 2f);
-                            new ElectricSpark(Projectile.Center, scale * 6 * Vector2.UnitX.RotatedBy(rot), Color.RoyalBlue, scale, 90).Spawn();
+                            ElectricSpark.Spawn(Projectile.Center, scale * 6 * Vector2.UnitX.RotatedBy(rot), Color.RoyalBlue, scale, 90);
                         }
                     }
 
@@ -214,18 +214,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             float progress = (timeSinceDet / 60f);
             if (timeSinceDet >= 0 && progress <= 1)
             {
-                ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Shockwave");
-                filter.SetFocusPosition(Projectile.Center);
-                filter.TrySetParameter("progress", progress);
-                filter.TrySetParameter("screenPosition", Main.screenPosition);
-                filter.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                filter.TrySetParameter("distortStrength", 200f);
-                filter.TrySetParameter("rippleCount", 10f);
-                filter.TrySetParameter("rippleSize", 10f);
-                filter.TrySetParameter("waveSpeed", 20f);
+                Filter filter = Filters.Scene["FargowiltasSouls:Shockwave"];
 
-                filter.Activate();
+                filter.GetShader().Shader.Parameters["progress"].SetValue(progress);
+                filter.GetShader().Shader.Parameters["screenPosition"].SetValue(Main.screenPosition);
+                filter.GetShader().Shader.Parameters["screenSize"].SetValue(Main.ScreenSize.ToVector2());
+                filter.GetShader().Shader.Parameters["distortStrength"].SetValue(200f);
+                filter.GetShader().Shader.Parameters["rippleCount"].SetValue(10f);
+                filter.GetShader().Shader.Parameters["rippleSize"].SetValue(10f);
+                filter.GetShader().Shader.Parameters["waveSpeed"].SetValue(20f);
 
+                filter.Activate(Projectile.Center);
             }
 
             return false;

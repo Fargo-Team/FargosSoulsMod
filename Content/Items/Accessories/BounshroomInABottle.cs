@@ -3,7 +3,6 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
-using Luminance.Core.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -77,10 +76,10 @@ namespace FargowiltasSouls.Content.Items.Accessories
             for (int i = -1; i <= 1; i++)
             {
                 Vector2 pos = player.Center + new Vector2(i * 24, offsetY);
-                Particle p = new CloudParticle(pos, Vector2.UnitY * 0.5f + Main.rand.NextVector2Circular(0.4f, 0.4f), Color.Lerp(Color.Blue, Color.Violet, 0.4f), 80, 1f * Vector2.One, 0.1f);
-                p.RotationSpeed = Main.rand.NextFloat(0.7f, 1.3f) * p.RotationSpeed / 10f;
-                p.Rotation = Main.rand.NextFloat(3.14f);
-                p.Spawn();
+                float speedMax = 0.25f;
+                int side = Main.rand.NextBool() ? 1 : -1;
+                var rotationSpeed = Main.rand.NextFloat(0.15f, speedMax) * side;
+                CloudParticle.Spawn(pos, Vector2.UnitY * 0.5f + Main.rand.NextVector2Circular(0.4f, 0.4f), Color.Lerp(Color.Blue, Color.Violet, 0.4f), 80, 1f * Vector2.One, 0.1f, Main.rand.NextFloat(3.1415926f), Main.rand.NextFloat(0.7f, 1.3f) * rotationSpeed / 10f);
             }
         }
 

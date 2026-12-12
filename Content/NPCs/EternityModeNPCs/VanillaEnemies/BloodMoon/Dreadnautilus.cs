@@ -359,7 +359,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             float randRot = Main.rand.NextFloat(-MathHelper.PiOver4, MathHelper.PiOver4);
             Color color = Color.Lerp(Color.GhostWhite, Color.DarkRed, Main.rand.NextFloat(0.2f, 1f));
             Vector2 rot = Vector2.UnitX.RotatedBy(mDir + randRot - MathHelper.TwoPi);
-            new ExpandingBloomParticle(mPos + npc.velocity + Main.rand.NextFloat(60, 100) * rot * intensity, -3 * rot * intensity, color, Vector2.One * intensity, Vector2.One * 0.1f * intensity, 30).Spawn();
+            ExpandingBloomParticle.Spawn(mPos + npc.velocity + Main.rand.NextFloat(60, 100) * rot * intensity, -3 * rot * intensity, color, Vector2.One * intensity, Vector2.One * 0.1f * intensity, 30);
         }
         public static void BloodNautilus_GetMouthPositionAndRotation(NPC npc, out Vector2 mouthPosition, out float mouthDirection)
         {
@@ -505,7 +505,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     {
                         float randRot = Main.rand.NextFloat(-MathHelper.TwoPi, MathHelper.TwoPi);
                         Vector2 rot = Vector2.UnitX.RotatedBy(randRot);
-                        new ExpandingBloomParticle(npc.Center + Main.rand.NextFloat(30, 50) * rot, -2 * rot + npc.velocity, Color.Crimson, Vector2.One, Vector2.One * 0.1f, 30).Spawn();
+                        ExpandingBloomParticle.Spawn(npc.Center + Main.rand.NextFloat(30, 50) * rot, -2 * rot + npc.velocity, Color.Crimson, Vector2.One, Vector2.One * 0.1f, 30);
                     }
                 }
                 else //blood shot horizontal sweep

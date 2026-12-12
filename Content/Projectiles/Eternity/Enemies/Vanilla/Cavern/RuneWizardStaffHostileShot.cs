@@ -1,5 +1,4 @@
 ﻿ 
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -62,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (Projectile.velocity.LengthSquared() < maxSpeed * maxSpeed)
                 Projectile.velocity *= 1.03f;
             else
-                Projectile.velocity = Projectile.velocity.ClampLength(0, maxSpeed);
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, maxSpeed);
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
@@ -126,7 +125,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             float rotation = Projectile.rotation;
 
             Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
@@ -155,9 +155,20 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public static readonly Color blackColor = new(23, 26, 76);
         public static readonly Color[] Colors = [Color.Yellow, Color.Red, Color.Orange];
+
+        static Color MulticolorLerp(float interpolant, params Color[] colors)
+        {
+            interpolant %= 0.999f;
+
+            int gradientStartingIndex = (int)(interpolant * colors.Length);
+            float currentColorInterpolant = interpolant * colors.Length % 1f;
+            Color gradientSubdivisionA = colors[gradientStartingIndex];
+            Color gradientSubdivisionB = colors[(gradientStartingIndex + 1) % colors.Length];
+            return Color.Lerp(gradientSubdivisionA, gradientSubdivisionB, currentColorInterpolant);
+        }
         public static Color ColorFunction(float completionRatio)
         {
-            Color color = LumUtils.MulticolorLerp(Math.Abs(completionRatio - 2f * Main.GlobalTimeWrappedHourly) % 1, Colors);
+            Color color = MulticolorLerp(Math.Abs(completionRatio - 2f * Main.GlobalTimeWrappedHourly) % 1, Colors);
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
     }

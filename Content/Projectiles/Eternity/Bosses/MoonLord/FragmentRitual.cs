@@ -113,7 +113,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                     mult = MathHelper.Lerp(0.15f, 1, dist / 1500f);
                 drawColor *= mult;
 
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 for (int j = 0; j < 12; j++)
                 {
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;

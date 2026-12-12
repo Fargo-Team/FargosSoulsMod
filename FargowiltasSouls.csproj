@@ -11,7 +11,6 @@
 
 	<ItemGroup>
 		<Reference Include="Daybreak" HintPath="lib\refs\Daybreak.dll" />
-		<Reference Include="Luminance" HintPath="Luminance.dll" />
 		<Reference Include="Fargowiltas" HintPath="Fargowiltas.dll" />
 		<Reference Include="StructureHelper" HintPath="StructureHelper.dll" />
 	</ItemGroup>

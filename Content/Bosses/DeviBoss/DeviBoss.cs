@@ -29,7 +29,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -1978,10 +1977,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             for (int index1 = 0; index1 < 25; ++index1)
             {
-                Particle p = new SmallSparkle(NPC.Center, Main.rand.NextVector2Circular(8, 8), Color.Pink, 1, 50, 0, 0, false);
-                Particle p2 = new HeartParticle(NPC.Center, Main.rand.NextVector2Circular(12, 12), Color.Red, 1.5f, 35, false);
-                p.Spawn();
-                p2.Spawn();
+                ParticleSpawnSettings settings = new() { SpawnPosition = NPC.Center, Velocity = Main.rand.NextVector2Circular(8, 8), DrawColor = Color.Pink, Scale = Vector2.One, Lifetime = 50, Rotation = 0 };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                HeartParticle.Spawn(NPC.Center, Main.rand.NextVector2Circular(12, 12), 0f, Color.Red, 1.5f, 35, false);
             }
         }
 

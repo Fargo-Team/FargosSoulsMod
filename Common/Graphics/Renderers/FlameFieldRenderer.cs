@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -96,10 +95,15 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.EffectMatrix);
             foreach (var projectile in projectiles)
             {
-                List<Vector2> laserPositions = projectile.GetLaserControlPoints(12, 6000);
+                Vector2 laserStart = projectile.Center;
+                Vector2 laserEnd = laserStart + projectile.velocity.SafeNormalize(Vector2.Zero) * 6000;
 
-                var deathRay = projectile.As<AbomDeathray>();
-                FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), deathRay.WidthFunction, AbomDeathray.ColorFunction, projectile.Size / 2, GenericDeathray.Shader, 20, BlendState.Additive);
+                List<Vector2> controlPoints = [];
+                for (int i = 0; i < 12; i++)
+                    controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
+
+                var deathRay = (projectile?.ModProjectile as AbomDeathray);
+                FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), deathRay.WidthFunction, AbomDeathray.ColorFunction, projectile.Size / 2, GenericDeathray.Shader, 20, BlendState.Additive);
             }
             spriteBatch.End();
         }

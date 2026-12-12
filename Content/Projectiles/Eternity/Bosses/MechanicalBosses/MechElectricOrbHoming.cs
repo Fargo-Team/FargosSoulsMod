@@ -1,5 +1,3 @@
- 
-using Microsoft.Xna.Framework;
 using Terraria;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses

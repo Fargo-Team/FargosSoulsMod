@@ -1,20 +1,9 @@
-﻿
-using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Drawing;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -91,7 +80,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
             {
                
-                bool p2 = npc.As<DeviBoss>().Phase > 1;
+                bool p2 = (npc.ModNPC as DeviBoss)?.Phase > 1;
 
                 int casts = ModeHandler.MasochistMode ? 9 : 7;
 
@@ -119,7 +108,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     float progress = swingTimer / swingTime;
 
                     float progressFrac = 0.65f;
-                    float lerper = LumUtils.InverseLerp(0.5f - progressFrac / 2, 0.5f + progressFrac / 2, progress, true);
+                    float lerper = Utils.GetLerpValue(0.5f - progressFrac / 2, 0.5f + progressFrac / 2, progress, true);
                     float oldRot = ExtraRotation;
                     ExtraRotation = SmootherStep(-Side * maxRot, Side * maxRot, lerper);
 
@@ -127,14 +116,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         Vector2 angularVelocity = ((Projectile.velocity.ToRotation() + ExtraRotation).ToRotationVector2() - (Projectile.velocity.ToRotation() + oldRot).ToRotationVector2()) * 7f;
                         angularVelocity += Projectile.velocity * 3f;
-                        FeatherParticle par = new(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1f, 1f) + angularVelocity, Color.White, 1, 44);
-                        par.Spawn();
+                        FeatherParticle.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1f, 1f) + angularVelocity, Color.White, 1, 44);
                     }
 
                     if (lerper < 0.6f)
                     {
-                        var part = new SmokeCloudParticle(Projectile.Center + Projectile.width * (Projectile.velocity.ToRotation() + ExtraRotation).ToRotationVector2() / 2.1f, npc.velocity + Main.rand.NextVector2Circular(2f, 2f), Color.WhiteSmoke, 25, 0.35f * Projectile.scale, 1f);
-                        part.Spawn();
+                        SmokeCloudParticle.EasySpawn(Projectile.Center + Projectile.width * (Projectile.velocity.ToRotation() + ExtraRotation).ToRotationVector2() / 2.1f, npc.velocity + Main.rand.NextVector2Circular(2f, 2f), Color.WhiteSmoke, 25, 0.35f * Projectile.scale, 1f);
                     }
 
                     if ((int)swingTimer == (int)(swingTime / 2)) // proj

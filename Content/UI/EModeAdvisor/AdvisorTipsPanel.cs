@@ -1,6 +1,4 @@
-﻿
-using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
-using FargowiltasSouls.Content.UI.Elements;
+﻿using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;

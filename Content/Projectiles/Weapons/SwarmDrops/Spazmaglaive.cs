@@ -1,7 +1,4 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
@@ -161,12 +158,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (n.Alive())
             {
                 float scale = Main.rand.NextFloat(0.25f, 0.35f);
-                Particle p1 = new RectangleParticle(n.Center, (n.Center - Projectile.Center) * 0.2f + Main.rand.NextVector2Circular(5, 15), Color.Green, scale, 25, true);
-                Particle p2 = new RectangleParticle(n.Center, (n.Center - Projectile.Center) * 0.2f + Main.rand.NextVector2Circular(5, 15), Color.Green, scale, 25, true);
-                Particle p3 = new RectangleParticle(n.Center, (n.Center - Projectile.Center) * 0.2f + Main.rand.NextVector2Circular(5, 15), Color.Green, scale, 25, true);
-                p1.Spawn();
-                p2.Spawn();
-                p3.Spawn();
             }
 
             SoundEngine.PlaySound(SoundID.Item22, Projectile.Center);

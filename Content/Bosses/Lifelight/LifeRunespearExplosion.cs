@@ -1,7 +1,7 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -48,8 +48,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             base.ReceiveExtraAI(reader);
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-        {
-            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 2, targetHitbox);
+        {   
+            return FargoSoulsUtil.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 2, targetHitbox);
         }
         public override void AI()
         {
@@ -87,16 +87,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 for (int j = 0; j < 32; j++)
                 {
                     Vector2 offset = Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
-                    Particle p = new SmallSparkle(
-                        worldPosition: Projectile.Center + offset,
-                        velocity: Vector2.Zero,
-                        drawColor: Color.Cyan,
-                        scale: 1f,
-                        lifetime: Main.rand.Next(20, 80),
-                        rotation: 0,
-                        rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8)
-                        );
-                    p.Spawn();
+                    ParticleSpawnSettings settings = new() { SpawnPosition = Projectile.Center + offset, Velocity = Vector2.Zero, DrawColor = Color.Cyan, Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
                 }
             }
 

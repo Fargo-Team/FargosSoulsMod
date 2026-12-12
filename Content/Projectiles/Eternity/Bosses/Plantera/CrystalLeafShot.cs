@@ -176,7 +176,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             float redirStrength = hasRedirect ? 1 : Projectile.ai[1] / 70f;
             if (Projectile.ai[1] > 0 || hasRedirect)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26 * redirStrength, rotation, origin2, scale, spriteEffects, 1);
                 Main.spriteBatch.ResetToDefault();
             }

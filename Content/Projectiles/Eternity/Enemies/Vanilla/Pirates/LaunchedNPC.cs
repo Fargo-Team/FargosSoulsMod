@@ -1,12 +1,6 @@
 ﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateInvasion;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
@@ -35,7 +29,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates
             Vector2 pos = Projectile.Center + FlyingDutchman.BGOffset(1, Projectile.Center);
             Main.EntitySpriteDraw(t.Value, pos - Main.screenPosition, source, lightColor, Projectile.rotation, source.Size() / 2, 1, SpriteEffects.None);
 
-            Main.spriteBatch.PrepareForShaders();
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
             shader.Apply();
             Main.EntitySpriteDraw(t.Value, pos - Main.screenPosition, source, Main.ColorOfTheSkies * 0.2f, Projectile.rotation, source.Size() / 2, 1, SpriteEffects.None);

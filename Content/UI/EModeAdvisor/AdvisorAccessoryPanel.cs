@@ -69,25 +69,27 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             AdvisorCategoryPanel damagePanel = null;
             List<AdvisorCategoryPanel> panels = [];
-            DamageClass maxClass = classChoice == null ? GetHighestDamageClass(AdvisorCategoryManager.DamageClasses) : classChoice;
+            DamageClass maxClass = classChoice == null ? Main.LocalPlayer.FargoSouls().StrongestClass : classChoice;
             foreach (var cat in entry.AccessoryCategories)
             {
 
                 if (TryGetCategory(cat.Key, out var c))
                 {
+                    List<int> accs = [.. cat.Value];
+                    entry.ModifyAccessoryList(cat.Key, accs);
                     if (c.damageClass != null)
                     {
-                        if (c.damageClass != maxClass)
+                        if (maxClass != DamageClass.Generic && !c.damageClass.CountsAsClass(maxClass))
                             continue;
 
-                        damagePanel = new AdvisorCategoryPanel(c, cat.Value, Swap);
+                        damagePanel = new AdvisorCategoryPanel(c, accs, Swap);
                         damagePanel.Height.Set(75f, 0f);
                         damagePanel.Width.Set(0f, 1f);
                         damagePanel.Left.Set(0, 0);
                         damagePanel.Top.Set(0, 0);
                     }
 
-                    var panel = new AdvisorCategoryPanel(c, cat.Value, Swap);
+                    var panel = new AdvisorCategoryPanel(c, accs, Swap);
                     panel.Height.Set(75f, 0f);
                     panel.Width.Set(0f, 1f);
                     panel.Left.Set(0, 0);

@@ -180,6 +180,12 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         /// Use <see cref="AddAccessoriesToCategory(string, List{int})"/> to add accessories.<para/>
         /// </summary>
         public virtual void SetupCategories() { }
+
+        /// <summary>
+        /// Allows modifying accessory recommendations before advisor UI opens.
+        /// </summary>
+        /// <param name="dictionary"> The dictionary that will be displayed on advisor entries.<br/>Any changes are disposed on reopening advisor and then are reapplied as this is a copy of the original.</param>
+        public virtual void ModifyAccessoryList(string category, List<int> accessories) { }
         #endregion
     }
 

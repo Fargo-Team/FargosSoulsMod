@@ -9,6 +9,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
     [AutoloadEquip(EquipType.Head)]
     public class AdeptGlasses : SoulsItem
     {
+        public static int CritBonus => 15;
+        public static int CritBonusAlly => 10;
+        public static int DefenseBonus => 5;
+        public static float DamageBonus => 0.10f;
         public override string Texture => FargoTexture.Content.Items.Armor.Adept.AdeptGlasses.KEY;
 
         public override void SetStaticDefaults()
@@ -37,8 +41,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Adept");
-            player.GetDamage(DamageClass.Summon) += 0.10f;
+            player.setBonus = Language.GetText($"Mods.FargowiltasSouls.SetBonus.Adept").Format(DamageBonus * 100, CritBonus, DefenseBonus, CritBonusAlly);
+            player.GetDamage(DamageClass.Summon) += DamageBonus;
             player.FargoSouls().AdeptArmor = true;
         }
     }

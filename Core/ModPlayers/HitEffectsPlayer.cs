@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
@@ -14,7 +13,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using System;
@@ -37,10 +35,14 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (proj.hostile)
                 return;
 
-            if (Player.CanSummonsCrit() && proj.DamageType.CountsAsClass(DamageClass.Summon))
+            if (FlatSummonCrit > 0 && proj.IsMinionOrSentryRelated)
             {
-                if (Main.rand.Next(100) < Player.ActualClassCrit(DamageClass.Summon))
+                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
+                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
+                if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
+                {
                     modifiers.SetCrit();
+                }
             }
 
             if (SqueakyToy)
@@ -104,6 +106,16 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) =>
             {
+                if (Hexed && HexedInflictor == target.whoAmI)
+                {
+                    Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
+                    float ai1 = 30 + Main.rand.Next(30);
+                    Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    hitInfo.HideCombatText = true;
+                    hitInfo.Null();
+                    return;
+                }
+
                 if (hitInfo.Crit)
                 {
                     if (UniverseCore && !damageClass.CountsAsClass(DamageClass.Summon)) // cosmic core
@@ -116,37 +128,25 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
+                if (critDisabled != false)
                 {
-                    float crit = Player.GetTotalCritChance(damageClass) / 2;
-                    if (Main.rand.NextFloat(100) < crit) // "supercrit"
+                    if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon))
                     {
-                        DoSupercrit(ref hitInfo);
-                        hitInfo.Crit = true; //unlike modifiers.setcrit, does not multiply damage but allows crit effects.
+                        float crit = Player.GetTotalCritChance(damageClass) / 2;
+                        if (Main.rand.NextFloat(100) < crit) // "supercrit"
+                        {
+                            DoSupercrit(ref hitInfo);
+                            hitInfo.Crit = true; //unlike modifiers.setcrit, does not multiply damage but allows crit effects.
+                        }
+                    }
+
+                    if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
+                    {
+                        if (Main.rand.Next(1, 101) <= Player.GetTotalCritChance(damageClass))
+                            hitInfo.Crit = true;
                     }
                 }
-
-                if (Hexed && HexedInflictor == target.whoAmI)
-                {
-                    Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
-                    float ai1 = 30 + Main.rand.Next(30);
-                    Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
-                    hitInfo.HideCombatText = true;
-                    hitInfo.Null();
-                    return;
-                }
             };
-
-            if (FlatSummonCrit > 0)
-            {
-                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
-                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
-                if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
-                {
-                    modifiers.SetCrit();
-                    modifiers.SetCritOverride(true);
-                }
-            }
 
             if (DeerSinewNerf)
             {

@@ -1,4 +1,3 @@
-using Fargowiltas;
 using Fargowiltas.Common.Systems;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Common.Collections;
@@ -11,7 +10,6 @@ using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Patreon.Eight3One;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
@@ -26,8 +24,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Drawing;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -80,13 +76,14 @@ namespace FargowiltasSouls.Content.Items
                 {
                     player.FargoSouls().ApprenticeForceList.Add(force);
                 }
-            } else if (item.ModItem is BaseForce)
+            }
+            else if (item.ModItem is BaseForce)
             {
                 if (!player.FargoSouls().ApprenticeForceList.Contains(item.ModItem.Type))
                 {
                     player.FargoSouls().ApprenticeForceList.Add(item.ModItem.Type);
                 }
-            } 
+            }
         }
 
         public override void GrabRange(Item item, Player player, ref int grabRange)

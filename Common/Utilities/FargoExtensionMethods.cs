@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Misc;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
@@ -359,7 +360,7 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="player"></param>
         /// <returns></returns>
         public static bool CanSummonsCrit(this Player player)
-            => player.FargoSouls().SummonCrits;
+            => player.FargoSouls().UniverseCore || player.HasEffectEnchant<SpiderEffect>();
 
         public static bool FeralGloveReuse(this Player player, Item item)
             => player.autoReuseGlove && (item.CountsAsClass(DamageClass.Melee) || item.CountsAsClass(DamageClass.SummonMeleeSpeed));

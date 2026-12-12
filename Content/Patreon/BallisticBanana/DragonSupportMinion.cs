@@ -312,7 +312,6 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             if (Main.rand.NextBool(5) && DragonBuffTime > 0)
             {
                 modifiers.SetCrit();
-                modifiers.SetCritOverride(true); //automatically ignores crit damage reduction of spider ench
             }
         }
     }

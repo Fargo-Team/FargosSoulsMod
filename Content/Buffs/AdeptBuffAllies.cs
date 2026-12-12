@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using FargowiltasSouls.Content.Items.Armor.Adept;
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs
@@ -15,8 +16,8 @@ namespace FargowiltasSouls.Content.Buffs
 
         public override void Update(Player player, ref int buffIndex)
         {
-            player.GetCritChance(DamageClass.Generic) += 10;
-            player.statDefense += 5;
+            player.GetCritChance(DamageClass.Generic) += AdeptGlasses.CritBonusAlly;
+            player.statDefense += AdeptGlasses.DefenseBonus;
         }
     }
 
@@ -32,7 +33,7 @@ namespace FargowiltasSouls.Content.Buffs
 
         public override void Update(Player player, ref int buffIndex)
         {
-            player.FargoSouls().FlatSummonCrit += 15;
+            player.FargoSouls().FlatSummonCrit += AdeptGlasses.CritBonus;
         }
     }
 }

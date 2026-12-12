@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
                                 0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
 
-                        Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
+                        Vector2 angle = Main.player[npc.target].DirectionTo(npc.Center).X.NonZeroSign() * Vector2.UnitX; //.RotatedBy(Angle);
                         npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
                         if (timer < windupTime - chargeTime)
                         {
@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                         else
                         {
-                            npc.velocity.X += npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.7f;
+                            npc.velocity.X += npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign() * 0.7f;
                             npc.velocity.Y += Math.Sign(Main.player[npc.target].Center.Y - npc.Center.Y) * 0.15f;
                             npc.noGravity = true;
                         }
@@ -168,9 +168,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 if (Counter > attackDelay && Counter < attackDelay + artilleryWindup)
                 {
                     npc.knockBackResist = 0f;
-                    Vector2 windupPos = Main.player[npc.target].Center + Vector2.UnitX * Main.player[npc.target].HorizontalDirectionTo(npc.Center) * 450;
+                    Vector2 windupPos = Main.player[npc.target].Center + Vector2.UnitX * Main.player[npc.target].DirectionTo(npc.Center).X.NonZeroSign() * 450;
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, 0.8f, 0.8f);
-                    npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(Main.player[npc.target].Center).NonZeroSign();
+                    npc.direction = npc.spriteDirection = npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                     if (Counter > attackDelay + artilleryWindup - artilleryTelegraph)
                     {
                         // dust

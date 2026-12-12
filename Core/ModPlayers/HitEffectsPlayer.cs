@@ -37,8 +37,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (FlatSummonCrit > 0 && proj.IsMinionOrSentryRelated)
             {
-                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
-                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
+                // Ideally all three of adept, spider and cosmic core would be doing
+                // Pearlwood rolls by using the same rand outputs but it's whatever for now
+                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(100) < FlatSummonCrit;
+                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(100) < FlatSummonCrit;
                 if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
                 {
                     modifiers.SetCrit();
@@ -140,9 +142,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                         }
                     }
 
-                    if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
+                    if (!hitInfo.Crit && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
                     {
-                        if (Main.rand.Next(1, 101) <= Player.GetTotalCritChance(damageClass))
+                        if (Main.rand.NextFloat(100) <= Player.GetTotalCritChance(damageClass))
                             hitInfo.Crit = true;
                     }
                 }

@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
         public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source)
         {
-            float freq = range / 180f;
+            int freq = range / 180;
             freq = Math.Min(freq, 1);
             if (Main.rand.NextBool(freq))
             {

@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            if (player == null || !player.Alive())
+            if (player == null || !player.Alive() || player?.HeldItem?.ModItem is not AcornCannon cannon)
             {
                 Projectile.Kill();
                 return;
@@ -90,9 +90,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     Timer++;
                     if (Timer >= player.itemAnimationMax)
                     {
-                        if (AcornCannon.Charge <= 0 && player.whoAmI == Main.myPlayer)
+                        if (cannon.Charge <= 0 && player.whoAmI == Main.myPlayer)
                         {
-                            AcornCannon.LoadChunk(player, Projectile);
+                            cannon.LoadChunk(player, Projectile);
                             if (CanShoot)
                                 Shoot(false, player);
                         }
@@ -119,9 +119,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         Released = true;
                         if (Count > 4 && !player.WillSwapItemNextUse())
                         {
-                            if (AcornCannon.Charge < 5 && player.whoAmI == Main.myPlayer)
+                            if (cannon.Charge < 5 && player.whoAmI == Main.myPlayer)
                             {
-                                AcornCannon.LoadChunk(player, Projectile);
+                                cannon.LoadChunk(player, Projectile);
                                 if (CanShoot)
                                     Shoot(true, player);
                             }
@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (log)
             {
                 if (player.whoAmI == Main.myPlayer)
-                    AcornCannon.Charge -= 5;
+                    ((AcornCannon)player.HeldItem.ModItem).Charge -= 5;
                 FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), position, velocity * 1.5f, ModContent.ProjectileType<AcornLog>(), Projectile.damage * 2, Projectile.knockBack * 3, Projectile.owner);
                 for (int i = 0; i < 10; i++)
                 {
@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             else
             {
                 if (player.whoAmI == Main.myPlayer)
-                    AcornCannon.Charge--;
+                    ((AcornCannon)player.HeldItem.ModItem).Charge--;
 
                 FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), position, velocity, ModContent.ProjectileType<MiniAcorn>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                 for (int i = 0; i < 3; i++)

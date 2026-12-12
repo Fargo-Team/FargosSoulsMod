@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
 
         public const int MaxCharge = 300;
-        public static int Charge = 100;
+        public int Charge = 100;
         public override void SaveData(TagCompound tag)
         {
             tag.Add("AcornCharge", Charge);
@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             return Main.LocalPlayer.FindAmmo([ItemID.Acorn]).type > ItemID.None && Charge < MaxCharge;
         }
         public override bool ConsumeItem(Player player) => false;
-        public static void LoadChunk(Player player, Projectile gun = null)
+        public void LoadChunk(Player player, Projectile gun = null)
         {
             Item ammo = Main.LocalPlayer.FindAmmo([ItemID.Acorn]);
             if (ammo.type > ItemID.None && player.ConsumeItem(ammo.type))
@@ -113,6 +113,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void AddRecipes()
         {
             CreateRecipe().AddIngredient<TrojanSquirrelBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
+        }
+        public static int SavedAmmo = -1;
+        public override void PreReforge()
+        {
+            SavedAmmo = Charge;
+        }
+        public override void PostReforge()
+        {
+            if (SavedAmmo != -1)
+                Charge = SavedAmmo;
         }
     }
 }

@@ -1,6 +1,10 @@
 ﻿using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core.Systems;
 using Terraria.ModLoader;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Accessories.Expert;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 {
@@ -16,5 +20,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         public override bool IsDowned() => WorldSavingSystem.DownedMutant;
         public override bool UnlockCondition() => WorldSavingSystem.DownedAbom;
+        public override void SetupCategories()
+        {
+            AddAccessoriesToCategory("Combat", [ModContent.ItemType<DimensionSoul>(), ModContent.ItemType<UniverseSoul>(), ModContent.ItemType<TerrariaSoul>(), ModContent.ItemType<MasochistSoul>(), ModContent.ItemType<UniverseCore>(), ModContent.ItemType<BurningDesire>(), ModContent.ItemType<AnabasisCell>()]);
+        }
     }
 }

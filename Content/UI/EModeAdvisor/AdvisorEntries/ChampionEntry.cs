@@ -9,6 +9,8 @@ using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
 using Terraria.ModLoader;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 {

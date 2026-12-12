@@ -1,5 +1,9 @@
-﻿using Terraria;
+﻿using FargowiltasSouls.Content.Items.Accessories;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 {
@@ -15,5 +19,15 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 
         public override bool IsDowned() => NPC.downedEmpressOfLight;
         public override bool UnlockCondition() => NPC.downedGolemBoss;
+        public override void SetupCategories()
+        {
+
+            AddAccessoriesToCategory("Movement", [[ItemID.GhostWings, ItemID.SpookyWings, ItemID.FestiveWings, ItemID.Hoverboard, ItemID.BeetleWings], [ModContent.ItemType<CrystalAssassinEnchant>(), ItemID.MasterNinjaGear], ModContent.ItemType<AeolusBoots>()]);
+            AddAccessoriesToCategory("Combat", [ModContent.ItemType<IceQueensTiara>(), ModContent.ItemType<SpectreEnchant>(), ItemID.CelestialShell, ModContent.ItemType<Devilshield>()]);
+            AddAccessoriesToCategory("Melee", [ModContent.ItemType<TungstenEnchant>(), ItemID.FireGauntlet]);
+            AddAccessoriesToCategory("Ranged", [ModContent.ItemType<AdamantiteEnchant>(), ItemID.ReconScope]);
+            AddAccessoriesToCategory("Magic", [ModContent.ItemType<MythrilEnchant>(), ModContent.ItemType<PearlwoodEnchant>()]);
+            AddAccessoriesToCategory("Summon", [ItemID.PapyrusScarab]);
+        }
     }
 }

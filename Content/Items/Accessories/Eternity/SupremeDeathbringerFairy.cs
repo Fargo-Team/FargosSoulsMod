@@ -1,11 +1,10 @@
-using System.Collections.Generic;
 using Fargowiltas.Common.Systems.Collections;
-
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -78,6 +77,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[BuffID.Frozen] = true;
             player.AddEffect<DeerclawpsDashDR>(Item);
             player.AddEffect<DeerclawpsEffect>(Item);
+            player.AddEffect<SpinDashVisual>(Item);
+        }
+
+        public override void UpdateVanity(Player player)
+        {
+            player.AddEffect<SpinDashVisual>(Item);
         }
 
         public override void AddRecipes()

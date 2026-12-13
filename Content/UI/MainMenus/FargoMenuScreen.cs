@@ -36,6 +36,7 @@ namespace FargowiltasSouls.Content.UI.MainMenus
             drawColor = Color.White;
             logoRotation = 0;
             logoScale = 1f;
+            logoDrawCenter.Y -= 14;
 
             var scale = new Vector2(1 + float.Sin(Main.GlobalTimeWrappedHourly * 0.5f) * 0.05f, 1) * logoScale;
             var texture = FargoTexture.UI.MenuLogo.Asset.Value;

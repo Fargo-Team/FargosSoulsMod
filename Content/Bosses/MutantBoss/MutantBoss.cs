@@ -180,6 +180,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             writer.Write(NPC.localAI[1]);
             writer.Write(NPC.localAI[2]);
             writer.Write(endTimeVariance);
+            if (FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) is Projectile p)
+            {
+                writer.Write((short)p.identity);
+            }
+            else
+            {
+                writer.Write((short)-1);
+            }
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -188,6 +196,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPC.localAI[1] = reader.ReadSingle();
             NPC.localAI[2] = reader.ReadSingle();
             endTimeVariance = reader.ReadSingle();
+            ritualProj = reader.ReadInt16();
+            if (ritualProj != -1)
+            {
+                ritualProj = FargoSoulsUtil.GetProjectileByIdentity(255, ritualProj, ModContent.ProjectileType<MutantRitual>());
+            }
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -513,7 +526,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (FargoSoulsUtil.HostCheck) //checks for needed projs
             {
                 if (ModeHandler.EternityMode && AttackChoice != -7 && (AttackChoice < 0 || AttackChoice > 10) && FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) == null)
+                {
                     ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
+                    NPC.netUpdate = true;
+                }
             }
         }
 
@@ -1574,7 +1590,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (FargoSoulsUtil.HostCheck)
                     {
                         ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
-
+                        NPC.netUpdate = true;
                         if (ModeHandler.MasochistMode)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual2>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);

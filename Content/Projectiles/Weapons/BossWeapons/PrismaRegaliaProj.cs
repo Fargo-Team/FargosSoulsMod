@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.AllowsContactDamageFromJellyfish[Type] = true;
         }
 
         public override void SetDefaults()
@@ -33,6 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.DamageType = DamageClass.Melee;
             Projectile.friendly = true;
             Projectile.noEnchantmentVisuals = true;
+            Projectile.ownerHitCheck = true;
             Projectile.ignoreWater = true;
         }
         public override void ModifyDamageHitbox(ref Rectangle hitbox)

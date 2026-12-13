@@ -361,13 +361,16 @@ namespace FargowiltasSouls.Core.Reworks
 
             float len = tex.Size().Length();
 
-            for (int i = 0; i < 3; i++)
+            if (Timer >= (int)(Player.itemAnimationMax / 4f) + 1 && Timer <= (int)(Player.itemAnimationMax * 3/4f) + 1)
             {
-                Main.EntitySpriteDraw(Extra98.Value, Player.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, len * (0.25f + (0.25f * i)), len, Easing.Linear)), Extra98.Frame(), c,
-                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.1f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None);
+                for (int i = 0; i < 3; i++)
+                {
+                    Main.EntitySpriteDraw(Extra98.Value, Player.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, len * (0.25f + (0.25f * i)), len, Easing.Linear)), Extra98.Frame(), c,
+                    rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.1f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None);
 
-                Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
-                rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.5f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
+                    Main.EntitySpriteDraw(Extra98.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY) + (outset * Easing.KeyFloat(Timer, 0, Player.itemAnimationMax, -40, 20, Easing.Linear)), Extra98.Frame(), c,
+                    rot + MathHelper.ToRadians(90f), new Vector2(Extra98.Width() / 2f, Extra98.Height() * 0.45f), sc * new Vector2(0.5f, 1f) * (TextureAssets.Item[Player.HeldItem.type].Value.Size().Length() * itemScale / 90f) * (1 + (scaleUp * i)) * to010, SpriteEffects.None);
+                }
             }
             Main.EntitySpriteDraw(tex.Value, projectile.Center - Main.screenPosition + new Vector2(0f, Player.gfxOffY), tex.Frame(), lightColor, projectile.rotation, new(projectile.spriteDirection < 0 ? tex.Width() : 0, 0), projectile.scale, projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             return false;

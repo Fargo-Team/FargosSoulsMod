@@ -334,6 +334,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         {
                             if (NPC.HasPlayerTarget)
                             {
+                                Vector2 oldPos = NPC.Center;
                                 for (int i = 0; i < 120; i++)
                                 {
                                     NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(100, 350) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
@@ -344,7 +345,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }
-
+                                Vector2 newPos = NPC.Center;
+                                if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
+                                {
+                                    NPC.active = false;
+                                    break;
+                                }
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime)

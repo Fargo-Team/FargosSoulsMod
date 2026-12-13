@@ -164,6 +164,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         {
                             NPC.TargetClosest();
 
+                            Vector2 oldPos = NPC.Center;
                             for (int i = 0; i < 100; i++)
                             {
                                 var pos = NPC.HasPlayerTarget ? Main.player[NPC.target].Center : NPC.Center;
@@ -189,6 +190,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 }
                                 if (done)
                                     break;
+                            }
+                            Vector2 newPos = NPC.Center;
+                            if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
+                            {
+                                NPC.active = false;
+                                break;
                             }
                             SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
                             NPC.netUpdate = true;

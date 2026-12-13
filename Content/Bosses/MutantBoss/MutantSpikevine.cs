@@ -54,7 +54,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Vector2 difference = Trail[index + 1] - Trail[index];
             float lengthLeft = difference.Length();
 
-            Texture2D spikeTexture = ModContent.Request<Texture2D>(Texture + "End").Value;
             if (targetHitbox.Intersects(projHitbox))
                 return true;
 

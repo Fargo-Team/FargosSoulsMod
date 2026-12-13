@@ -493,8 +493,8 @@ namespace FargowiltasSouls
         }
         public void BoBWCalls()
         {
-            string genToggle = "AddWorldGenToggle";
-            string newFeature = "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures";
+            string genToggle = "AddToggle";
+            string newFeature = "Mods.FargoSeeds.WorldGenMenu.Header.NewFeatures";
             string ui = "Mods.FargowiltasSouls.UI.";
 
             Action<bool> chestLootChanges = (value) =>
@@ -502,16 +502,16 @@ namespace FargowiltasSouls
                 WorldGenSystem.ToggleWaterChestBait = value;
                 // Add more here when necessary
             };
-            BOBW?.Call(genToggle, Name, newFeature, ui + "ChestLootChanges", ui + "TogglesChestLootChanges", Color.White, FargoSoulsUtil.VanillaTextureItem(ItemID.ApprenticeBait), true, chestLootChanges, true, 5f);
+            BOBW?.Call(genToggle, this, ui + "ChestLootChanges", ui + "TogglesChestLootChanges", newFeature, chestLootChanges, FargoSoulsUtil.VanillaTextureItem(ItemID.ApprenticeBait), 5f, true);
 
             if (LoadWIP)
             {
                 Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, true, setWorkshop, true, 10f);
+                BOBW?.Call(genToggle, this, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", newFeature, setWorkshop, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, 10f, true);
             }
 
             Action<bool> setSnatcher = (value) => SnatcherWorldGeneration.ShouldGenerate = value;
-            BOBW?.Call(genToggle, Name, newFeature, ui + "SnatcherDen", ui + "TogglesSnatcherDen", Color.White, "FargowiltasSouls/Assets/Textures/Content/Bosses/DragonSnatcher/Drops/DragonSnatcherMask", true, setSnatcher, true, 10f);
+            BOBW?.Call(genToggle, this, ui + "SnatcherDen", ui + "TogglesSnatcherDen", newFeature, setSnatcher, FargoTexture.Content.Bosses.DragonSnatcher.Drops.DragonSnatcherMask.KEY, 10f, true);
         }
 
         public static void ManageMusicTimestop(bool playMusicAgain)

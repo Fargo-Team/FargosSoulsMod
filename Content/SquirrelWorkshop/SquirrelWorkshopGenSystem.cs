@@ -619,7 +619,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             if (tryFinal && TryGenerateSpecificRoom(entrance, direction, finalRoom, previousRoom, out Point16 finalPos, out Entrance finalEntrance))
             {
                 count++;
-                Main.NewText(maxRooms + " " + count);
                 AddUnusedExits(deadEndExits, finalRoom, finalPos, opposite, finalEntrance, null);
                 return true;
             }

@@ -6,6 +6,7 @@ float2 screenPosition;
 float opacity1;
 float opacity2;
 float opacity3;
+float4 color2;
 matrix uTransformMatrix;
 
 struct VertexShaderInput
@@ -50,7 +51,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
     opacity *= opacity3;
     opacity *= 1 - smoothstep(0, 0.4, distanceFromCenter);
     float grad = lerp(0, 1, distanceFromCenter);
-    return lerp(float4(0.784, 0.98, 1, 1), color, grad) * opacity * 2;
+    return lerp(color2, color, grad) * opacity * 2;
 
 }
 

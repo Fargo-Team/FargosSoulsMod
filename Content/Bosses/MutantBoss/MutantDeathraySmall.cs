@@ -1,9 +1,5 @@
-﻿
-
-
-using FargowiltasSouls.Content.Projectiles.Deathrays;
+﻿using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -135,6 +131,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Deathray.Parameters.opacity1 = startOpacity;
             Deathray.Parameters.opacity2 = endOpacity;
             Deathray.Parameters.opacity3 = multOpacity;
+            Deathray.Parameters.color2 = new Vector4(0.784f, 0.98f, 1, 1);
             Deathray.Apply();
 
             List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);

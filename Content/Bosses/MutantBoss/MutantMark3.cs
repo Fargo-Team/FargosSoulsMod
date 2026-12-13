@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 if (p.ModProjectile is MutantMark3 mproj)
                 {
-                    Main.spriteBatch.Begin();
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, Main.Rasterizer, null, Main.GameViewMatrix.ZoomMatrix);
                     mproj.DrawFunc(p);
                     Main.spriteBatch.End();
                 }

@@ -2,14 +2,13 @@
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.hide = false;
             base.SetDefaults();
         }
-
+        public float widthJitter = 1f;
         public override void AI()
         {
             Vector2? vector78 = null;
@@ -45,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             else
             {
-                Projectile.Center = npc.Center + (npc.width - 36) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
+                Projectile.Center = npc.Center + (npc.width - 40) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
             }
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
@@ -109,7 +108,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
                 float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
                 Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(vector79, 0, 0, DustID.CopperCoin, vector80.X, vector80.Y, 0, default, 1f);
+                int num812 = Dust.NewDust(vector79, 0, 0, DustID.Blood, vector80.X, vector80.Y, 0, default, 1f);
                 Main.dust[num812].noGravity = true;
                 Main.dust[num812].scale = 1.7f;
                 num3 = num809;
@@ -117,7 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (Main.rand.NextBool(5))
             {
                 Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.CopperCoin, 0f, 0f, 100, default, 1.5f);
+                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.Blood, 0f, 0f, 100, default, 1.2f);
                 Dust dust = Main.dust[num813];
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
@@ -134,7 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 if (offset > array3[0])
                     offset = array3[0];
                 int d = Dust.NewDust(Projectile.position + Projectile.velocity * offset,
-                    Projectile.width, Projectile.height, DustID.Frost, 0f, 0f, 0, default, 1.5f);
+                    Projectile.width, Projectile.height, DustID.Water_BloodMoon, 0f, 0f, 0, default, 1.5f);
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity *= 3f;
             }
@@ -142,6 +141,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Main.LocalPlayer.velocity += Projectile.velocity.SafeNormalize(Vector2.Zero) * 1.2f;
             }
+
+            widthJitter += 1.5f;
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
@@ -154,12 +155,50 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (ModeHandler.MasochistMode && Main.zenithWorld)
                 target.AddBuff(ModContent.BuffType<UnstableBuff>(), 300);
         }
-
-
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)
                 behindNPCs.Add(index);
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.WOFDeathray.Parameters>? Deathray;
+        public virtual float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale;
+            float s = ModeHandler.MasochistMode ? 0.08f : 0.03f;
+            if (x < s)
+                return ModeHandler.MasochistMode
+                    ? MathHelper.SmoothStep(width * 0.1f, width, MathF.Sqrt(x) * 4) + (MathF.Sin(MathHelper.Lerp((width * 1.2f) + widthJitter, width, x)) * -10)
+                    : MathHelper.SmoothStep(width * 0.1f, width, MathF.Sqrt(x) * 9) + (MathF.Sin(MathHelper.Lerp((width * 2.5f) + widthJitter, width, x)) * -5);
+            return ModeHandler.MasochistMode
+                ? width + (MathF.Sin(MathHelper.Lerp((width * 1.2f) + widthJitter, width, x)) * -10)
+                : width + (MathF.Sin(MathHelper.Lerp((width * 2.5f) + widthJitter, width, x)) * -5);
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = Color.Red;
+            col.A = 255;
+            return col;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.HoneycombNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.Trails.WOFDeathray.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Deathray.Parameters.scalingTime = Projectile.localAI[0];
+            Deathray.Parameters.laserDirection = Projectile.velocity;
+            Deathray.Parameters.screenPosition = Main.screenPosition;
+            Deathray.Parameters.multiplier1 = ModeHandler.MasochistMode ? 1 : 0.3f;
+
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+            return false;
         }
     }
 }

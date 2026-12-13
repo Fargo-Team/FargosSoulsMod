@@ -162,7 +162,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                         d.velocity.Y = d.velocity.Y * 0.5f - Main.rand.NextFloat(2, 4);
                         d.velocity += player.velocity * 0.3f;
                         d.fadeIn = 1f;
-                        d.SetDustTexture(DustID.Adamantite);
+                        d.SetDustTexture(DustID.LifeCrystal);
                         drawInfo.DustCache.Add(d.dustIndex);
                     }
                 }

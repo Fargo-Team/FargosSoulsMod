@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         Player player => Main.player[NPC.target];
 
         public bool playerInvulTriggered;
-        public int ritualProj, spriteProj;
+        public int ritualProj = -1, spriteProj = -1;
         private bool droppedSummon = false;
 
         public List<P1Attacks> P1AvailableAttacks = [];

@@ -152,6 +152,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             {
                 case 0: // if in position, attack, otherwise burrow
                     {
+                        NPC.knockBackResist = 1f;
                         Timer--;
                         if (NPC.velocity.X == 0)
                             Animation = 0;
@@ -179,10 +180,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 }
                                 if (Math.Abs(NPC.Center.X - target.Center.X) < 200)
                                 {
-                                    Animation = 1;
-                                    NPC.velocity.X *= 0.8f;
-
-                                    return false;
+                                    NPC.velocity.X *= 0f;
+                                    jumpHeight = 0f;
                                 }
                             }
 
@@ -288,6 +287,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         }
                         else
                         {
+                            NPC.knockBackResist = 1f;
                             StuckTimer = 0;
                             Animation = 4;
                             NPC.velocity.X *= 0.9f;
@@ -298,7 +298,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             }
                             if (Timer > telegraphTime + chargeTime + breakTime)
                             {
-                                Timer = 40;
+                                Timer = 80;
                                 State = 0;
                                 NPC.netUpdate = true;
                                 Frame = 0;

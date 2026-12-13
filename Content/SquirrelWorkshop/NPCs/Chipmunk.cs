@@ -74,8 +74,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
             Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
             if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
-                rate = 0.34f;
+                return 0.34f;
 
+            List<int> walls = [WallID.LivingWoodUnsafe, WallID.LivingWood];
+            int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
+            int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
+            if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+                rate = 1f;
             return rate;
         }
         public override void DrawBehind(int index)

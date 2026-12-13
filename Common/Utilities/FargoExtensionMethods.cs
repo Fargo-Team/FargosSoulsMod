@@ -18,6 +18,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Utilities;
 using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls //lets everything access it without using
@@ -522,7 +523,7 @@ namespace FargowiltasSouls //lets everything access it without using
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, ui ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix);
         }
-
+        public static bool NextBoolLuminance(this UnifiedRandom rng, float probability) => rng.NextFloat() < probability;
         public static bool WillSwapItemNextUse(this Player player) => player.selectItemOnNextUse && player.nonTorch != player.selectedItem;
         public static readonly FieldInfo? _protectedStructures_Info = typeof(StructureMap).GetField("_protectedStructures", FargoSoulsUtil.UniversalBindingFlags);
         public static readonly FieldInfo? _lock_Info = typeof(StructureMap).GetField("_lock", FargoSoulsUtil.UniversalBindingFlags);

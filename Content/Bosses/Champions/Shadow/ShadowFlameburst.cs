@@ -38,10 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                     Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3, Projectile.height / 3), DustID.DungeonWater, Scale: 2f);
                     d.noGravity = true;
                     d.velocity = Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(0f, 10f);
-                    int desiredVanillaDustTexture = DustID.FungiHit;
-                    int frameX = desiredVanillaDustTexture * 10 % 1000;
-                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-                    d.frame = new Rectangle(frameX, frameY, 8, 8);
+                    d.SetDustTexture(DustID.FungiHit);
                 }
             }
             if (Projectile.Opacity < 1f)

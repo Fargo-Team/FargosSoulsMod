@@ -81,10 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 d.noGravity = true;
                 d.velocity *= -0.1f;
                 d.velocity -= Projectile.velocity / 3f;
-                int desiredVanillaDustTexture = DustID.FungiHit;
-                int frameX = desiredVanillaDustTexture * 10 % 1000;
-                int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-                d.frame = new Rectangle(frameX, frameY, 8, 8);
+                d.SetDustTexture(DustID.FungiHit);
 
                 if (Main.rand.NextBool(9))
                 {

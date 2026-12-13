@@ -11,10 +11,7 @@ namespace FargowiltasSouls.Content.Dusts
         public override void OnSpawn(Dust dust)
         {
             dust.noGravity = true;
-            int desiredVanillaDustTexture = DustID.PinkTorch;
-            int frameX = desiredVanillaDustTexture * 10 % 1000;
-            int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-            dust.frame = new Rectangle(frameX, frameY, 8, 8);
+            dust.SetDustTexture(DustID.PinkTorch);
         }
         public override bool Update(Dust dust)
         {

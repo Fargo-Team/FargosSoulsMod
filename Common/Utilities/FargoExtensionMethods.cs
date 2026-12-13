@@ -132,6 +132,13 @@ namespace FargowiltasSouls //lets everything access it without using
             }
         }
 
+        public static void SetDustTexture(this Dust dust, int newDustID)
+        {
+            int frameX = newDustID * 10 % 1000;
+            int frameY = newDustID * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+            dust.frame = new Rectangle(frameX, frameY, 8, 8);
+        }
+
         public static FargoSoulsGlobalNPC FargoSouls(this NPC npc)
             => npc.GetGlobalNPC<FargoSoulsGlobalNPC>();
         public static EModeGlobalNPC Eternity(this NPC npc)

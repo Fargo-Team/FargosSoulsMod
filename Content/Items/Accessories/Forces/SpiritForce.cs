@@ -90,11 +90,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                         Vector2 vel = new(Main.rand.NextFloat(4f, 8f) * Math.Sign(i), Main.rand.NextFloat(0, -6f));
                         Dust d = Dust.NewDustPerfect(player.Bottom + player.velocity + vel, DustID.Sandnado, vel, 100, Scale: 2.5f);
                         d.noGravity = true;
-
-                        int desiredVanillaDustTexture = DustID.FoodPiece;
-                        int frameX = desiredVanillaDustTexture * 10 % 1000;
-                        int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-                        d.frame = new Rectangle(frameX, frameY, 8, 8);
+                        d.SetDustTexture(DustID.FoodPiece);
                     }
                 }
 

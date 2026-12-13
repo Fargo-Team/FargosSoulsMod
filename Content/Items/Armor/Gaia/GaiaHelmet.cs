@@ -1,5 +1,4 @@
-﻿
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -7,6 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Content.Items.Armor.Gaia
 {
@@ -19,39 +19,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             Player player = drawInfo.drawPlayer;
             player.TryGetModPlayer<GaiaModPlayer>(out GaiaModPlayer gp);
-
-            if (drawInfo.shadow == 0f) // only do animation logic on the normal player
-            {
-                if (gp.GaiaOffense)
-                {
-                    if (gp.GaiaFrameX != 1 && ++gp.GaiaFrameCounter >= 7)
-                    {
-                        gp.GaiaFrameCounter = 0;
-                        if (++gp.GaiaFrameY > 10)
-                        {
-                            gp.GaiaFrameY = 0;
-                            gp.GaiaFrameX = 1;
-                            gp.GaiaFrameCounter = 0;
-                        }
-                    }
-                }
-                else
-                {
-                    if (gp.GaiaFrameX == 1)
-                    {
-                        if (++gp.GaiaFrameCounter >= 7)
-                        {
-                            gp.GaiaFrameCounter = 0;
-                            if (++gp.GaiaFrameY > 10)
-                            {
-                                gp.GaiaFrameY = 0;
-                                gp.GaiaFrameX = 0;
-                                gp.GaiaFrameCounter = 0;
-                            }
-                        }
-                    }
-                }
-            }
 
             int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
             Rectangle hatRect = new(50 * gp.GaiaFrameX, 36 * gp.GaiaFrameY, 50, 36);
@@ -115,21 +82,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
 
                 if (gp.GaiaOffense)
                     SoundEngine.PlaySound(SoundID.Item4, player.Center);
-
-                /*
-                Vector2 baseVel = Vector2.UnitX.RotatedByRandom(2 * Math.PI);
-                const int max = 36; //make some indicator dusts
-                for (int i = 0; i < max; i++)
-                {
-                    Vector2 vector6 = baseVel * 6f;
-                    vector6 = vector6.RotatedBy((i - (max / 2 - 1)) * 6.28318548f / max) + player.Center;
-                    Vector2 vector7 = vector6 - player.Center;
-                    int d = Dust.NewDust(vector6 + vector7, 0, 0, Main.rand.NextBool() ? 107 : 110, 0f, 0f, 0, default);
-                    Main.dust[d].scale = 2.5f;
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity = vector7;
-                }
-                */
             }
         }
         public static void GaiaSetBonus(Player player)
@@ -146,21 +98,9 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
                 player.statDefense -= 20;
                 player.statLifeMax2 -= player.statLifeMax / 10;
                 player.endurance -= 0.15f;
+
                 Lighting.AddLight(player.Center, new Vector3(1, 0, 0));
-                /*
-                if (Main.rand.NextBool(3)) //visual dust
-                {
-                    int type = Main.rand.NextBool() ? 107 : 110;
-                    int dust = Dust.NewDust(player.position, player.width, player.height, type, player.velocity.X * 0.4f, player.velocity.Y * 0.4f, 87, default, 1);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity.Y -= 1f;
-                    Main.dust[dust].velocity *= 1.8f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        Main.dust[dust].noGravity = false;
-                    }
-                }
-                */
+                player.DoBootsEffect(player.DoBootsEffect_PlaceFlamesOnTile);
             }
         }
 
@@ -194,6 +134,55 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             if (!GaiaSet)
                 GaiaOffense = false;
+        }
+
+        public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
+        {
+            Player player = drawInfo.drawPlayer;
+            if (drawInfo.shadow == 0f) // only do animation logic on the normal player
+            {
+                if (GaiaOffense)
+                {
+                    if (GaiaFrameX != 1 && ++GaiaFrameCounter >= 7)
+                    {
+                        GaiaFrameCounter = 0;
+                        if (++GaiaFrameY > 10)
+                        {
+                            GaiaFrameY = 0;
+                            GaiaFrameX = 1;
+                            GaiaFrameCounter = 0;
+                        }
+                    }
+
+                    if (Main.rand.NextBool(8))
+                    {
+                        Dust d = Dust.NewDustDirect(Player.position + Player.velocity - Vector2.UnitX * Player.width / 1.5f, (int)(Player.width * 2f), Player.height / 5, DustID.Torch, Alpha: 0, newColor: Color.Orange, Scale: Main.rand.NextFloat(0.2f, 0.6f));
+                        d.noGravity = true;
+                        d.velocity.X *= 2f;
+                        d.velocity.Y = d.velocity.Y * 0.5f - Main.rand.NextFloat(2, 4);
+                        d.velocity += player.velocity * 0.3f;
+                        d.fadeIn = 1f;
+                        d.SetDustTexture(DustID.Adamantite);
+                        drawInfo.DustCache.Add(d.dustIndex);
+                    }
+                }
+                else
+                {
+                    if (GaiaFrameX == 1)
+                    {
+                        if (++GaiaFrameCounter >= 7)
+                        {
+                            GaiaFrameCounter = 0;
+                            if (++GaiaFrameY > 10)
+                            {
+                                GaiaFrameY = 0;
+                                GaiaFrameX = 0;
+                                GaiaFrameCounter = 0;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

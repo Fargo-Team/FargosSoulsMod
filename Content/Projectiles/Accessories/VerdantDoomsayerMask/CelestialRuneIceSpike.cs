@@ -67,8 +67,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
+            if (Projectile.timeLeft > 30)
+                Projectile.timeLeft = 30;
+            Projectile.position += oldVelocity * 2;
             Projectile.velocity = Vector2.Zero;
-            Projectile.damage = 0;
             return false;
         }
 

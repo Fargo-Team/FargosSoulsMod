@@ -61,11 +61,13 @@ namespace FargowiltasSouls.Core.Reworks
         public override void Load()
         {
             On_Projectile.AI_019_Spears += SpearChanges;
+            On_Projectile.EmitEnchantmentVisualsAt += FlaskVisuals;
             On_Player.ItemCheck_StartActualUse += ItemCheck_StartActualUse;
         }
         public override void Unload()
         {
             On_Projectile.AI_019_Spears -= SpearChanges;
+            On_Projectile.EmitEnchantmentVisualsAt -= FlaskVisuals;
             On_Player.ItemCheck_StartActualUse -= ItemCheck_StartActualUse;
         }
         private static void ItemCheck_StartActualUse(On_Player.orig_ItemCheck_StartActualUse orig, Player self, Item sItem)
@@ -82,6 +84,23 @@ namespace FargowiltasSouls.Core.Reworks
             }
             orig(self, sItem);
         }
+        private void FlaskVisuals(On_Projectile.orig_EmitEnchantmentVisualsAt orig, Projectile self, Vector2 boxPosition, int boxWidth, int boxHeight)
+        {
+            if (Reworked(self.type))
+            {
+                int d = self.direction;
+                Vector2 v = self.velocity;
+
+                self.direction = 0;
+                self.velocity *= 0.4f;
+                orig(self, boxPosition, boxWidth, boxHeight);
+                self.direction = d;
+                self.velocity = v;
+            }
+
+            else orig(self, boxPosition, boxWidth, boxHeight);
+        }
+
         private void SpearChanges(On_Projectile.orig_AI_019_Spears orig, Projectile projectile)
         {
             if (!Reworked(projectile.type))

@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Graphics.Renderers;
+using Terraria.ID;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
@@ -35,7 +37,20 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         {
             base.Update(ref settings);
 
-            Opacity = Utils.GetLerpValue(Lifetime, Lifetime - 20, Time, true);
+            //Opacity = Utils.GetLerpValue(Lifetime, Lifetime - 20, Time, true);
+            if (Time == Lifetime || Collision.SolidCollision(Position, 1, 1))
+            {
+                Time = Lifetime + 1;
+                int max = (int)(Scale.X + Scale.Y);
+                for (int i = 0; i < max; i++)
+                {
+                    Vector2 pos = Position + Main.rand.NextVector2Circular(Scale.X * Texture.Value.Width, Scale.Y * Texture.Value.Width);
+                    Dust d = Dust.NewDustPerfect(pos, DustID.BubbleBurst_Blue, (pos - Position) * 0.1f + Velocity * 0.3f, Scale: 0.5f);
+                    d.velocity.Y -= 1;
+                }
+            }
+
+            Scale *= 0.99f;
             Velocity *= 0.96f;
         }
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)

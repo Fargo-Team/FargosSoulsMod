@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             Main.spriteBatch.ResetToDefault();
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             //idk why these arent working boohoo
             /*

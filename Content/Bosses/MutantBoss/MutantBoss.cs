@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         Player player => Main.player[NPC.target];
 
         public bool playerInvulTriggered;
-        public int ritualProj, spriteProj;
+        public int ritualProj = -1, spriteProj = -1;
         private bool droppedSummon = false;
 
         public List<P1Attacks> P1AvailableAttacks = [];
@@ -180,6 +180,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             writer.Write(NPC.localAI[1]);
             writer.Write(NPC.localAI[2]);
             writer.Write(endTimeVariance);
+            if (FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) is Projectile p)
+            {
+                writer.Write((short)p.identity);
+            }
+            else
+            {
+                writer.Write((short)-1);
+            }
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -188,6 +196,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPC.localAI[1] = reader.ReadSingle();
             NPC.localAI[2] = reader.ReadSingle();
             endTimeVariance = reader.ReadSingle();
+            ritualProj = reader.ReadInt16();
+            if (ritualProj != -1)
+            {
+                ritualProj = FargoSoulsUtil.GetProjectileByIdentity(255, ritualProj, ModContent.ProjectileType<MutantRitual>());
+            }
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -513,7 +526,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (FargoSoulsUtil.HostCheck) //checks for needed projs
             {
                 if (ModeHandler.EternityMode && AttackChoice != -7 && (AttackChoice < 0 || AttackChoice > 10) && FargoSoulsUtil.ProjectileExists(ritualProj, ModContent.ProjectileType<MutantRitual>()) == null)
+                {
                     ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
+                    NPC.netUpdate = true;
+                }
             }
         }
 
@@ -646,6 +662,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     var attacks = GetAttacks();
                     AttackChoice = (int)Main.rand.NextFromCollection(attacks);
                     P1AvailableAttacks.Remove((P1Attacks)AttackChoice);
+                    //AttackChoice = 9; //debug, forces an attack in p1
                     NPC.localAI[2] = 0f;
                 }
             }
@@ -664,6 +681,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         void SpawnSphereRing(int max, float speed, int damage, float rotationModifier, float offset = 0, float alt = 0)
         {
+            SoundEngine.PlaySound(SoundID.Item84 with { Pitch = 0.3f }, NPC.Center);
             if (Main.netMode == NetmodeID.MultiplayerClient) return;
             float rotation = 2f * (float)Math.PI / max;
             int type = ModContent.ProjectileType<MutantSphereRing>();
@@ -672,7 +690,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Vector2 vel = speed * Vector2.UnitY.RotatedBy(rotation * i + offset);
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, type, damage, 0f, Main.myPlayer, rotationModifier * NPC.spriteDirection, speed, ai2: alt);
             }
-            SoundEngine.PlaySound(SoundID.Item84 with { Pitch = 0.3f }, NPC.Center);
         }
 
         bool AliveCheck(Player p, bool forceDespawn = false)
@@ -1346,8 +1363,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         float angle = NPC.DirectionTo(player.Center).ToRotation() + i * increment;
                         Vector2 dir = angle.ToRotationVector2();
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 2, ModContent.ProjectileType<MutantMark1>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                        shouldSoundPlay += 1;
                     }
+                    shouldSoundPlay += 1;
                 }
             }
 
@@ -1402,8 +1419,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     NPC.velocity = Vector2.Zero;
                     NPC.netUpdate = true;
 
-                    SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-
                     NPC.localAI[1] = Math.Sign(player.Center.X - NPC.Center.X);
                     float startAngle = MathHelper.PiOver4 * -NPC.localAI[1];
                     NPC.ai[2] = startAngle * -4f / 20 * sign; //travel the full arc over number of ticks
@@ -1436,6 +1451,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             else
             {
+                if (NPC.ai[1] == 1)
+                    SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+
                 NPC.velocity = Vector2.Zero;
 
                 int endtime = 90;
@@ -1572,7 +1590,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (FargoSoulsUtil.HostCheck)
                     {
                         ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
-
+                        NPC.netUpdate = true;
                         if (ModeHandler.MasochistMode)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual2>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);

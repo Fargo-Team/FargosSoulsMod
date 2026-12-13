@@ -2,9 +2,7 @@ using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 
 using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

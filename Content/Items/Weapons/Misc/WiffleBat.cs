@@ -1,8 +1,7 @@
 ﻿using Fargowiltas.Common.Systems.Recipes;
- 
+
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

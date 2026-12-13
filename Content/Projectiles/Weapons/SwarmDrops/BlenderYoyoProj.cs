@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (hitTimer > 0)
                 hitTimer--;
 
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
             {
                 if (Main.rand.NextBool(6))
                 {
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     //Projectile.velocity *= 0;
                 }
             }
-            else if (Projectile.IsFinalExtraUpdate())
+            else if (Projectile.numUpdates == -1)
             {
                 secondaryRot += MathHelper.TwoPi / 10 / Projectile.MaxUpdates;
                 if (secondaryRot > MathHelper.Pi)

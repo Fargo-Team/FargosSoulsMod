@@ -9,16 +9,12 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
-using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -32,11 +28,9 @@ namespace FargowiltasSouls.Core.Systems
         public static int IceGolemTimer;
         public static int SandElementalTimer;
         public static int WyvernTimer;
-        public static int RedDevilTimer;
         public static bool SeenIceGolemMessage;
         public static bool SeenSandElementalMessage;
         public static bool SeenWyvernMessage;
-        public static bool SeenRedDevilMessage;
         public static int CorruptWaterTimer;
         public static int CrimsonWaterTimer;
         public static int TavernkeepPortalTimer;
@@ -247,9 +241,6 @@ namespace FargowiltasSouls.Core.Systems
                 int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
                 int postSpawnCooldown = FargoSoulsUtil.SecondsToFrames(60 * 5);
 
-                int hellBaseCooldown = NPC.downedBoss2 ? FargoSoulsUtil.SecondsToFrames(60 * 5) : FargoSoulsUtil.SecondsToFrames(60 * 2);
-                int hellPostSpawnCooldown = hellBaseCooldown * 2;
-
                 int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
                 int blizzardNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Escarghost>() : NPCID.IceGolem;
 
@@ -262,7 +253,6 @@ namespace FargowiltasSouls.Core.Systems
                 Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
                 Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
                 Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.townNPCs < 3 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
-                Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 
                 if (sandstorm && desertPlayer != null && !DownedTyrantlion)
                 {
@@ -371,42 +361,6 @@ namespace FargowiltasSouls.Core.Systems
                     if (WyvernTimer <= 0 && SeenWyvernMessage)
                     {
                         SeenWyvernMessage = false;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
-                }
-                if (hellPlayer != null)
-                {
-                    RedDevilTimer++;
-                    if (RedDevilTimer == hellBaseCooldown - messageDelay && !SeenRedDevilMessage)
-                    {
-                        if (!NPC.AnyNPCs(NPCID.RedDevil))
-                        {
-                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkRed);
-                            SeenRedDevilMessage = true;
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendData(MessageID.WorldData);
-                        }
-                        else
-                            SandElementalTimer = -hellPostSpawnCooldown;
-                    }
-                    if (RedDevilTimer >= hellBaseCooldown)
-                    {
-                        NPC.SpawnOnPlayer(hellPlayer.whoAmI, NPCID.RedDevil);
-                        RedDevilTimer = -hellPostSpawnCooldown;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
-                }
-                else
-                {
-                    if (RedDevilTimer > 0)
-                        RedDevilTimer--;
-                    if (RedDevilTimer < 0)
-                        RedDevilTimer++;
-                    if (RedDevilTimer <= 0 && SeenRedDevilMessage)
-                    {
-                        SeenRedDevilMessage = false;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);
                     }

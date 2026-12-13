@@ -1,11 +1,8 @@
-﻿
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;

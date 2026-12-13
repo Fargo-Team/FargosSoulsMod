@@ -1,5 +1,4 @@
-﻿using Terraria;
-using Terraria.GameContent.Events;
+﻿using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
 

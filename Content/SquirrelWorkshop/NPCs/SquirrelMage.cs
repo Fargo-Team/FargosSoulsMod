@@ -1,14 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.SquirrelWorkshop;
-using FargowiltasSouls.Content.SquirrelWorkshop.Enemies;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -154,7 +150,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         int teleportFrame = 6;
                         if (Frame >= teleportFrame - 2 && Frame <= teleportFrame + 1)
                         {
-                            new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitX.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.7f, 1f) * 4 * (Main.rand.NextBool() ? 1 : -1), Color.WhiteSmoke, 20, 0.2f, 1f).Spawn();
+                            SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitX.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.7f, 1f) * 4 * (Main.rand.NextBool() ? 1 : -1), Color.WhiteSmoke, 20, 0.2f, 1f);
                         }
                         if (Frame == teleportFrame - 1)
                         {
@@ -168,6 +164,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         {
                             NPC.TargetClosest();
 
+                            Vector2 oldPos = NPC.Center;
                             for (int i = 0; i < 100; i++)
                             {
                                 var pos = NPC.HasPlayerTarget ? Main.player[NPC.target].Center : NPC.Center;
@@ -184,7 +181,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     if (i < 50 && !SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[NPC.Top.ToTileCoordinates()].WallType))
                                         continue;
 
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(origin).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(origin).X.NonZeroSign();
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
                                     {
                                         done = true;
@@ -193,6 +190,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 }
                                 if (done)
                                     break;
+                            }
+                            Vector2 newPos = NPC.Center;
+                            if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
+                            {
+                                NPC.active = false;
+                                break;
                             }
                             SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
                             NPC.netUpdate = true;
@@ -290,7 +293,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                 for (int i = 0; i < 10; i++)
                 {
-                    new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitX.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.2f, 1f) * 4 * (Main.rand.NextBool() ? 1 : -1), Color.WhiteSmoke, 80, 0.2f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitX.RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(0.2f, 1f) * 4 * (Main.rand.NextBool() ? 1 : -1), Color.WhiteSmoke, 80, 0.2f, 1f);
                 }
             }
         }

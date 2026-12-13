@@ -5,7 +5,6 @@ using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using ReLogic.Utilities;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -71,9 +70,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathraySmall>(), Projectile.damage, 0f, Projectile.owner, ai2: Projectile.identity);
-                        if (MutantBoss.shouldSoundPlay % 3 == 0)
-                            SoundEngine.PlaySound(FargosSoundRegistry.MutantVoidRayCharge, Projectile.Center);
                     }
+                    if (MutantBoss.shouldSoundPlay % 3 == 0)
+                        SoundEngine.PlaySound(FargosSoundRegistry.MutantVoidRayCharge, Projectile.Center);
                 }
             }
             if (Projectile.timeLeft < 100 && Projectile.timeLeft > 80)
@@ -100,9 +99,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (FargoSoulsUtil.HostCheck && Projectile.timeLeft < 64 && Projectile.timeLeft >= 63)
                 {
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathray1>(), Projectile.damage, 0f, Projectile.owner);
-                    MutantBoss.shouldSoundPlay2 += 1;
                     Projectile.velocity = Projectile.velocity * 0.05f;
                 }
+                MutantBoss.shouldSoundPlay2 += 1;
                 if (Rotation >= 0)
                     Rotation -= 0.001f;
                 Projectile.rotation += MathHelper.Lerp(0, Rotation, Projectile.timeLeft * 0.05f);

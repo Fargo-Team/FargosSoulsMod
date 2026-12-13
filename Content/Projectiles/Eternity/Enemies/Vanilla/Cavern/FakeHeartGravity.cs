@@ -55,9 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.Opacity = Timer >= 15 ? Projectile.Opacity >= 1 ? 1 : Projectile.Opacity + 0.05f : 0.5f;
 
             Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)), Color.Transparent, 0.25f);
-            var p = new HeartParticle(Projectile.Center, Vector2.Zero, f, 0.5f, 15, false);
-            p.Rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
-            p.Spawn();
+            HeartParticle.Spawn(Projectile.Center, Vector2.Zero, Projectile.velocity.ToRotation() - MathHelper.PiOver2, f, 0.5f, 15, false);
         }
         public override bool CanHitPlayer(Player target)
         {

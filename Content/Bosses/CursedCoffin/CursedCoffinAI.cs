@@ -1,14 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.StateMachine;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Common.StateMachines;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -142,8 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                     for (int i = 0; i < 10; i++)
                     {
-                        var p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(localPlayer.Hitbox), (Vector2.UnitX * localPlayer.HorizontalDirectionTo(CoffinArena.FightCenter)).RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(5f), TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(localPlayer.Hitbox), (Vector2.UnitX * localPlayer.DirectionTo(CoffinArena.FightCenter).X.NonZeroSign()).RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(5f), TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
                     }
                 }
             }
@@ -158,8 +155,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     float posY = arenaCenter.Y + (CoffinArena.VectorHeight / 2f) - (8f * y);
                     if (Main.rand.NextBool(3) && !Main.tile[(int)posX / 16, (int)posY / 16].HasUnactuatedTile)
                     {
-                        var p = new SmokeCloudParticle(new Vector2(posX - 0f, posY - 8f) + Main.rand.NextVector2Square(8, 8), Vector2.UnitY, TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(new Vector2(posX - 0f, posY - 8f) + Main.rand.NextVector2Square(8, 8), Vector2.UnitY, TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
                     }
                 }
             }
@@ -180,8 +176,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 velDir = dir * spriteDir;
                     velDir = velDir.RotatedByRandom(MathHelper.PiOver2) * 0.4f;
                     velDir *= Main.rand.NextFloat(3f, 7f);
-                    var p = new SmokeCloudParticle(pos, velDir, Color.DarkMagenta, 60, 0.5f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, velDir, Color.DarkMagenta, 60, 0.5f, 1f);
                 }
 
             }
@@ -455,7 +450,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 }
             }
             if (Math.Abs(NPC.Center.X - CoffinArena.FightCenter.X) > (CoffinArena.Width * 8) - NPC.width / 2)
-                if (NPC.velocity.X.NonZeroSign() != NPC.HorizontalDirectionTo(CoffinArena.FightCenter))
+                if (NPC.velocity.X.NonZeroSign() != NPC.DirectionTo(CoffinArena.FightCenter).X.NonZeroSign())
                     NPC.velocity.X = 0;
         }
 
@@ -481,8 +476,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 sparkCenter = maskCenter + sparkDir * sparkDistance * 2;
                     float sparkTime = 15;
                     Vector2 sparkVel = (maskCenter - sparkCenter) / sparkTime;
-                    var p = new SmokeCloudParticle(sparkCenter, sparkVel, Color.DarkMagenta, 45, 0.5f, 0.99f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(sparkCenter, sparkVel, Color.DarkMagenta, 45, 0.5f, 0.99f);
                 }
                 
             }
@@ -508,8 +502,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 sparkCenter = maskCenter + sparkDir * sparkDistance * 2;
                     float sparkTime = 15;
                     Vector2 sparkVel = (maskCenter - sparkCenter) / sparkTime;
-                    var p = new SmokeCloudParticle(maskCenter, sparkVel, Color.DarkMagenta, 45, 0.5f, 0.99f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(maskCenter, sparkVel, Color.DarkMagenta, 45, 0.5f, 0.99f);
                 }
             }
             else if (Timer > TelegraphTime + 15) // + endlag

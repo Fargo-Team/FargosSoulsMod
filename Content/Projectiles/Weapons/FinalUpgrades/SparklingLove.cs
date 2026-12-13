@@ -3,7 +3,6 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -86,9 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             {
                 ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Main.rand.NextVector2Circular(2, 2), DrawColor = Color.Pink * 0.7f, Scale = new(Main.rand.NextFloat(0.3f, 0.7f)), Lifetime = Main.rand.Next(20, 41) };
                 SparkleParticleEmitter.SpawnSmallSparkle(p);
-                Particle p2 = new HeartParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(3, 3), Color.Red * 0.3f, 0.7f, 20, false).Spawn();
-                p2.Rotation = Main.rand.NextFloat(-0.2f, 0.2f);
-                p2.Spawn();
+                HeartParticle.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(3, 3), Main.rand.NextFloat(-0.2f, 0.2f), Color.Red * 0.3f, 0.7f, 20, false);
             }
         }
 

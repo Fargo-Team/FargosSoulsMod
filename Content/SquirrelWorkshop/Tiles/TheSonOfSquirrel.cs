@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Materials;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;

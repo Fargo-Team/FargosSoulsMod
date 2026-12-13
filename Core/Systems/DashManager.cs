@@ -65,10 +65,6 @@ namespace FargowiltasSouls.Core.Systems
             {
                 MonkDashEffect.AddDash(player);
             }
-            if (player.HasEffect<ValhallaDashEffect>())
-            {
-                ValhallaDashEffect.AddDash(player);
-            }
             if (player.HasEffect<SupersonicDashEffect>())
             {
                 SupersonicDashEffect.AddDash(player);
@@ -76,6 +72,10 @@ namespace FargowiltasSouls.Core.Systems
             if (player.HasEffect<ShadowForceDashEffect>())
             {
                 ShadowForceDashEffect.AddDash(player);
+            }
+            if (player.HasEffect<ValhallaDashEffect>())
+            {
+                ValhallaDashEffect.AddDash(player);
             }
             if (player.HasEffect<DeerSinewEffect>()) // Takes effect last, but doesn't do anything if you have another dash
             {

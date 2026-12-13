@@ -3,7 +3,6 @@ using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -17,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public class PhantasmalDeathrayWOF : BaseDeathray
     {
         public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
-        public PhantasmalDeathrayWOF() : base(90) { }
+        public PhantasmalDeathrayWOF() : base(Fargowiltas.Fargowiltas.SwarmActive ? 45 : 90) { }
 
         public override void SetStaticDefaults()
         {
@@ -78,7 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Projectile.scale = maxScale;
             }
 
-            Projectile.velocity = (Projectile.velocity.ToRotation() + (npc.direction > 0 ? 0 : MathHelper.Pi)).ToRotationVector2();
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
 
             float num805 = 3f;

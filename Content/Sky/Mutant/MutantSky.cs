@@ -27,8 +27,9 @@ namespace FargowiltasSouls.Content.Sky.Mutant
 
         public override Color OnTileColor(Color inColor)
         {
-            Color skyColor = Color.Lerp(Color.White, drawColor, 0.5f);
-            return Color.Lerp(skyColor, inColor, 1f - opacity);
+            return inColor;
+            //Color skyColor = Color.Lerp(Color.White, drawColor, 0.5f);
+            //return Color.Lerp(skyColor, inColor, 1f - opacity);
         }
 
         #region Update

@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -151,8 +150,17 @@ namespace FargowiltasSouls.Core.ModPlayers
             int airNeeded = 5;
             int icicleDamage = 12;
 
+            int projectileCount = 0;
+            foreach (var p in Main.ActiveProjectiles)
+            {
+                if (p.Alive() && p.type == ModContent.ProjectileType<FallingIcicle>())
+                {
+                    projectileCount++;
+                }
+            }
+
             //icicle spawning 
-            if (Main.rand.NextBool(30) && LumUtils.CountProjectiles([ModContent.ProjectileType<FallingIcicle>()]) < maxIcicles)
+            if (Main.rand.NextBool(30) && projectileCount < maxIcicles)
             {
 
                 Vector2 playerPos = Player.Center;

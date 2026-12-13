@@ -1,4 +1,3 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.PumpkinMoon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -6,9 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Drawing;
 using System.IO;
-using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -16,6 +13,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using static Fargowiltas.Assets.Textures.FargoMutantAssets;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -68,14 +66,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 float z = Math.Clamp((x - 30) / 30f, 0, 1);
                 if (z > 0)
                 {
-                    
-
-                    Main.spriteBatch.PrepareForShaders();
+                    Main.spriteBatch.End();
+                    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                     ArmorShaderData shader2 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                     shader2.Apply(npc, new Terraria.DataStructures.DrawData?());
                     spriteBatch.Draw(t.Value, drawPos, npc.frame, new Color(255, 255, 100) * z*0.1f, rot, npc.frame.Size() / 2, 1, SpriteEffects.None, 1);
                     Main.spriteBatch.ResetToDefault();
-                    Main.spriteBatch.UseBlendState(BlendState.Additive);
+                    Main.spriteBatch.End();
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                     for (int i =0; i < 2; i++)
                         spriteBatch.Draw(glowier.Value, drawPos + Main.rand.NextVector2Circular(4, 4) * z, npc.frame with { Width = glowier.Width() }, new Color(255, 255, 0) * z, npc.rotation, (npc.frame with { Width = glowier.Width() }).Size() / 2, 1f, SpriteEffects.None, 1);
                     Main.spriteBatch.ResetToDefault();

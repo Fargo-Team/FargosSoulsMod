@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
-using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 

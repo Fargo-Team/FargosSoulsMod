@@ -1,9 +1,6 @@
-﻿
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.ComponentModel;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -88,46 +85,9 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
             // Register map name and color
             // "MapObject.Relic" refers to the translation key for the vanilla "Relic" text
             AddMapEntry(new Color(233, 207, 94), Language.GetText("MapObject.Relic"));
+            RegisterItemDrop(ItemType);
         }
-        public override bool CanDrop(int i, int j)
-        {
-            return false;
-        }
-        public override void KillMultiTile(int i, int j, int frameX, int frameY)
-        {
-            // This code here infers the placeStyle the tile was placed with. Only required if you go the Item.placeStyle approach. You just need Item.NewItem otherwise
-            // The placeStyle calculated here corresponds to whatever placeStyle you specified on your items that place this tile (Either through Item.placeTile or Item.DefaultToPlacableTile)
-            int placeStyle = frameX / FrameWidth;
-
-            int itemType = 0;
-            switch (placeStyle)
-            {
-                case 0:
-                    itemType = ItemType;
-                    break;
-                    // Optional: Add more cases here
-            }
-
-            if (itemType > 0)
-            {
-                // Spawn the item
-                Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 32, 32, itemType);
-            }
-        }
-
-        public override bool CreateDust(int i, int j, ref int type)
-        {
-            return false;
-        }
-
-        public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
-        {
-            // Only required If you decide to make your tile utilize different styles through Item.placeStyle
-
-            // This preserves its original frameX/Y which is required for determining the correct texture floating on the pedestal, but makes it draw properly
-            tileFrameX %= FrameWidth; // Clamps the frameX
-            tileFrameY %= FrameHeight * 2; // Clamps the frameY (two horizontally aligned place styles, hence * 2)
-        }
+        public override bool CreateDust(int i, int j, ref int type) => false;
 
         public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
         {
@@ -184,9 +144,9 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
             Color effectColor = color;
             effectColor.A = 0;
             effectColor = effectColor * 0.1f * scale;
-            for (float num5 = 0f; num5 < 1f; num5 += 355f / (678f * (float)Math.PI))
+            for (float overlays = 0f; overlays < 1f; overlays += 1f / 6f)
             {
-                spriteBatch.Draw(texture, drawPos + (TwoPi * num5).ToRotationVector2() * (6f + offset * 2f), frame, effectColor, 0f, origin, 1f, effects, 0f);
+                spriteBatch.Draw(texture, drawPos + (TwoPi * overlays).ToRotationVector2() * (6f + offset * 2f), frame, effectColor, 0f, origin, 1f, effects, 0f);
             }
         }
     }

@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;

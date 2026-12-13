@@ -1,6 +1,6 @@
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -14,7 +14,6 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.Cil;
@@ -383,8 +382,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Vector2 pos = npc.Bottom + new Vector2(i * npc.width * 0.42f, -npc.height * 0.08f);
                             pos.X += Main.rand.NextFloat(-30, 30);
                             Vector2 velocity = Main.rand.NextVector2Circular(2, 1);
-                            var p = new SmokeCloudParticle(pos, velocity, Color.WhiteSmoke, 40, 0.25f, 1f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(pos, velocity, Color.WhiteSmoke, 40, 0.25f, 1f);
                         }
                     }
                 }

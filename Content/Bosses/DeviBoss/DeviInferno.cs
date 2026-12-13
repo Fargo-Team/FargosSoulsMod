@@ -72,8 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             for (int i = 0; i < amt; i++)
             {
                 Color fireColor = Color.Lerp(darkColor, midColor, Main.rand.NextFloat());
-                FireParticle fire = new(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 1.75f, Projectile.height / 1.75f), Main.rand.NextVector2Circular(4, 4) + Projectile.velocity, fireColor, (int)(Main.rand.Next(20, 42)), Main.rand.NextFloat(0.25f, 0.4f), invertOpacity: false);
-                fire.Spawn();
+                FireParticle.Spawn(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 1.75f, Projectile.height / 1.75f), Main.rand.NextVector2Circular(4, 4) + Projectile.velocity, fireColor, (int)(Main.rand.Next(20, 42)), Main.rand.NextFloat(0.25f, 0.4f), invertOpacity: false);
             }
         }
 

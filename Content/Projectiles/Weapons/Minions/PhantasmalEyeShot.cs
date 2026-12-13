@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public ref float Target => ref Projectile.ai[0];
         public override void AI()
         {
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
             {
                 if (Projectile.localAI[1] == 0)
                     SoundEngine.PlaySound(SoundID.Item125 with { Pitch = 0.8f, Volume = 0.1f, MaxInstances = 1}, Projectile.Center);

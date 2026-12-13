@@ -1,10 +1,5 @@
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -42,12 +37,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
         public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source)
         {
-            float freq = range / 180f;
+            int freq = range / 180;
             freq = Math.Min(freq, 1);
             if (Main.rand.NextBool(freq))
             {
                 for (int i = 0; i < 2; i++)
-                    new SmokeCloudParticle(pos + Main.rand.NextVector2Circular(range, range), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 60, 0.5f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(pos + Main.rand.NextVector2Circular(range, range), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 60, 0.5f, 1f);
 
                 if (timer % 1 == 0 && FargoSoulsUtil.HostCheck)
                 {

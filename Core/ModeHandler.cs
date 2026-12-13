@@ -1,6 +1,4 @@
 ﻿using Fargowiltas;
-using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Common;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core.Systems;
 using MonoMod.Cil;

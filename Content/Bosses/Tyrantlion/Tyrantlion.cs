@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -115,10 +115,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public static Color DustColor => new(218f / 255, 206f / 255, 110f / 255);
         public static void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
         {
-            new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+            SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate);
 
             if (Main.rand.NextBool(4))
-                new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
         }
         #endregion
         #region Standard
@@ -434,7 +434,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             int endlag = 80;
             if (Timer == 0)
             {
-                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
                 StartArmAnimation(ArmAnimationID.PointUp);
                 ArmAnimationTimeOverride = windup - 15;
                 ArmAnimationTimeOverride2 = windup + antlions * antlionDelay;
@@ -491,7 +491,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 StartArmAnimation(ArmAnimationID.PullUp);
                 ArmAnimationTimeOverride = telegraphTime - 5;
-                direction = NPC.HorizontalDirectionTo(player.Center);
+                direction = NPC.DirectionTo(player.Center).X.NonZeroSign();
                 NPC.direction = NPC.spriteDirection = (int)direction;
             }
             Vector2 startPos = NPC.Bottom + Vector2.UnitX * direction * NPC.width / 2;
@@ -507,8 +507,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Vector2 vel = -Vector2.UnitY + Vector2.UnitX * direction;
                     vel *= Main.rand.NextFloat(1f, 10);
                     vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Particle p = new SmokeCloudParticle(pos, vel, DustColor, 30, 0.7f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, vel, DustColor, 30, 0.7f, 1f);
                 }
 
             }
@@ -549,7 +548,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
                 //p.Spawn();
 
-                new ScreamParticle(NPC.Top, ArmAnimationTimeOverride, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                ScreamParticle.EasySpawn(NPC.Top, ArmAnimationTimeOverride, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                 SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoar, NPC.Bottom);
             }
@@ -593,7 +592,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
                 //p.Spawn();
 
-                new ScreamParticle(NPC.Top, ArmAnimationTimeOverride, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                ScreamParticle.EasySpawn(NPC.Top, ArmAnimationTimeOverride, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                 SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoar, NPC.Bottom);
 

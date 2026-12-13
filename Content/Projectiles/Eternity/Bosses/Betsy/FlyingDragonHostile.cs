@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.localAI[0]++;
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             Projectile.velocity *= 1.044f;
-            Projectile.direction = (int)Projectile.HorizontalDirectionTo(Projectile.Center + Projectile.velocity);
+            Projectile.direction = (int)Projectile.DirectionTo(Projectile.Center + Projectile.velocity).X.NonZeroSign();
 
             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.RedTorch, Scale: 2f);
 

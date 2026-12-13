@@ -1,14 +1,5 @@
-﻿
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -102,7 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
             {
-                Projectile.direction = Projectile.spriteDirection = Projectile.HorizontalDirectionTo(p.Center).NonZeroSign();
+                Projectile.direction = Projectile.spriteDirection = Projectile.DirectionTo(p.Center).X.NonZeroSign();
 
                 int windup = ModeHandler.MasochistMode ? 45 : 55;
                 int iceTime = 75;
@@ -112,7 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 int trackingTime = betweenTime + moveTime + iceTime / 2;
 
-                if (npc.As<DeviBoss>().Phase <= 1)
+                if ((npc.ModNPC as DeviBoss)?.Phase <= 1)
                 {
                     moveTime = 0;
                     betweenTime = 0;
@@ -202,8 +193,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     for (int i = -1; i <= 1; i += 2)
                     {
                         var dir = Projectile.velocity * i;
-                        var part = new SmokeCloudParticle(Projectile.Center + Projectile.width * dir / 2, npc.velocity + dir * 5, particleType == 2 ? new(218f / 255, 206f / 255, 110f / 255) : Color.Lerp(Color.Cyan, Color.LightCyan, 0.5f), 25, 0.55f * Projectile.scale, 1f);
-                        part.Spawn();
+                        SmokeCloudParticle.EasySpawn(Projectile.Center + Projectile.width * dir / 2, npc.velocity + dir * 5, particleType == 2 ? new(218f / 255, 206f / 255, 110f / 255) : Color.Lerp(Color.Cyan, Color.LightCyan, 0.5f), 25, 0.55f * Projectile.scale, 1f);
                     }
                 }
             }

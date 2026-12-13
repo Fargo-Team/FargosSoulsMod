@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;

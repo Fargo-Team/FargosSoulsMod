@@ -1,4 +1,6 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -38,7 +40,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
             if (IsFakeBat)
             {
                 Vector2 randpos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
-                new SmallSparkle(randpos, Main.rand.NextVector2Circular(3, 3), Color.HotPink, Main.rand.NextFloat(0.6f, 1.2f), 10).Spawn();
+                ParticleSpawnSettings settings = new()
+                {
+                    SpawnPosition = randpos,
+                    Velocity = Main.rand.NextVector2Circular(3, 3),
+                    DrawColor = Color.HotPink,
+                    Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.2f),
+                    Lifetime = 10,
+                    Rotation = 0
+                };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
             }
             if (State == 1)
             {
@@ -51,7 +62,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                     for (int i = 0; i < 12; i++)
                     {
                         Vector2 randpos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
-                        new SmallSparkle(randpos, Main.rand.NextVector2Circular(9, 9), Color.HotPink with { A = 0 }, Main.rand.NextFloat(0.6f, 1.2f), 30).Spawn();
+                        ParticleSpawnSettings settings = new()
+                        {
+                            SpawnPosition = randpos,
+                            Velocity = Main.rand.NextVector2Circular(9, 9),
+                            DrawColor = Color.HotPink with { A = 0 },
+                            Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.2f),
+                            Lifetime = 30,
+                            Rotation = 0
+                        };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                     }
                 }
                 npc.dontTakeDamage = true;
@@ -158,7 +178,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 for (int i = 0; i < 12; i++)
                 {
                     Vector2 randpos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
-                    new SmallSparkle(randpos, Main.rand.NextVector2Circular(9, 9), Color.HotPink with { A = 0 }, Main.rand.NextFloat(0.6f, 1.2f), 30).Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = randpos,
+                        Velocity = Main.rand.NextVector2Circular(9, 9),
+                        DrawColor = Color.HotPink with { A = 0 },
+                        Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.2f),
+                        Lifetime = 30,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
                 return false;
             }

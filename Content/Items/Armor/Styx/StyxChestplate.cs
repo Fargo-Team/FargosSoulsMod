@@ -14,6 +14,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
         public override string Texture => FargoTexture.Content.Items.Armor.Styx.StyxChestplate.KEY;
 
 
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Body.Sets.showsShouldersWhileJumping[Item.bodySlot] = true;
+        }
+
         public override void SetDefaults()
         {
             Item.width = 18;

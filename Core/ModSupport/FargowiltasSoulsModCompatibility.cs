@@ -1,16 +1,7 @@
-﻿using Daybreak.Common.Rendering;
-using Fargowiltas.Content.Items.Summons.Abom;
+﻿using Fargowiltas.Content.Items.Summons.Abom;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
-using FargowiltasSouls.Content.Bosses.Champions.Earth;
-using FargowiltasSouls.Content.Bosses.Champions.Life;
-using FargowiltasSouls.Content.Bosses.Champions.Nature;
-using FargowiltasSouls.Content.Bosses.Champions.Shadow;
-using FargowiltasSouls.Content.Bosses.Champions.Spirit;
-using FargowiltasSouls.Content.Bosses.Champions.Terra;
-using FargowiltasSouls.Content.Bosses.Champions.Timber;
-using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
@@ -35,20 +26,14 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using SpiritReforged.Content.Underground.Tiles;
-using SteelSeries.GameSense.DeviceZone;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.ConstrainedExecution;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Bosses.Tyrantlion.Tyrantlion;
-using static FargowiltasSouls.Core.AssetReferences.Assets.Textures.Content.Bosses.Tyrantlion;
 
 namespace FargowiltasSouls
 {

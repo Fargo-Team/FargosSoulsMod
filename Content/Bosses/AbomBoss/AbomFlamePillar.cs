@@ -3,7 +3,6 @@ using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -157,7 +156,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         private static Core.WrapperShaderData<ShaderEffect.Trails.FlamePillarShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+            Vector2 laserStart = Projectile.Center;
+            Vector2 laserEnd = laserStart + Projectile.velocity.SafeNormalize(Vector2.Zero) * drawDistance;
+
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < 12; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
 
             Shader ??= ShaderEffect.Trails.FlamePillarShader.CreateAutoloadPass();
             Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
@@ -171,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 60, blendState: BlendState.Additive);
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 60, blendState: BlendState.Additive);
 
             return false;
             //DrawFlamePillar(Projectile, drawDistance, WidthFunction, fadeStart);

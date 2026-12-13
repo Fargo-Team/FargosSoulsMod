@@ -1,12 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Nebula
 {

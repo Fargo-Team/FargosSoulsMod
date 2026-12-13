@@ -1,6 +1,5 @@
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

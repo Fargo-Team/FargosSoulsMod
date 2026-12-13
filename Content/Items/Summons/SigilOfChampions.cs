@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Life;

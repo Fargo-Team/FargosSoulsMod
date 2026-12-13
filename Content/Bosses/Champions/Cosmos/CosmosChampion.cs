@@ -20,7 +20,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -1339,8 +1338,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     {
                         if (Main.netMode != NetmodeID.Server)
                         {
-                            ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
-                            filter.SetFocusPosition(NPC.Center);
+                            Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
+                            filter.Activate(NPC.Center);
                         }
                     }
 

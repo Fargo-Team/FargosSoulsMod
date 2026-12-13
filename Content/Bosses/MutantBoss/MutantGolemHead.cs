@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -121,7 +120,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             SpriteEffects effects = SpriteEffects.None;
 
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color trailColor = Projectile.GetAlpha(Color.LightSkyBlue) * 1f;
@@ -132,7 +133,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             Main.spriteBatch.ResetToDefault();
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             //idk why these arent working boohoo
             /*

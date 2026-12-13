@@ -1,14 +1,13 @@
 ﻿
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Escarghost;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -23,7 +22,6 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Features.Hooks.GlobalEmoteBubbleHooks;
 
 namespace FargowiltasSouls.Content.Bosses.Escarghost
 {
@@ -249,7 +247,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(rect);
                     Vector2 vel = Main.rand.NextVector2Circular(14, 5);
-                    new SmokeCloudParticle(pos, vel, Color.LightSkyBlue, 60, lerp * 0.55f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, vel, Color.LightSkyBlue, 60, lerp * 0.55f, 1f);
                 }
 
                 if (Timer > startTime - 10)
@@ -332,7 +330,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 {
                     Vector2 dustVel = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.24f) * Main.rand.NextFloat(3f, 4f);
                     //Dust.NewDust(projPos + dustVel * Main.rand.NextFloat(0f, 3f), 0, 0, DustID.IceTorch, dustVel.X, dustVel.Y, Scale: 1f);
-                    new SmokeCloudParticle(projPos, dustVel, Color.HotPink, 30, 0.2f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(projPos, dustVel, Color.HotPink, 30, 0.2f, 1f);
                     projPos.Y -= 8;
                     projPos.X += Main.rand.NextFloat(-14, 14);
 
@@ -950,7 +948,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
                 Vector2 vel = Main.rand.NextVector2Circular(2, 2);
-                new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
             }
             
         }
@@ -960,7 +958,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
                 Vector2 vel = Main.rand.NextVector2Circular(10, 10);
-                new SmokeCloudParticle(pos, vel, Color.LightSkyBlue, 60, 0.3f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(pos, vel, Color.LightSkyBlue, 60, 0.3f, 1f);
             }
         }
         public void SlamHitbox()

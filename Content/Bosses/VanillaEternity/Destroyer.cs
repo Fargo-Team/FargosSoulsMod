@@ -1,7 +1,5 @@
-using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -1056,7 +1054,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 modifiers.FinalDamage *= 0.6f;
             }
 
-            if (SpawnImmuneTime < 60 * 10 && Main.npc.Count(n => n.active && n.type == npc.type && n.DistanceSQ(npc.Center) < (npc.width * 0.75f).Squared()) > 4)
+            if (SpawnImmuneTime < 60 * 10 && Main.npc.Count(n => n.active && n.type == npc.type && n.DistanceSQ(npc.Center) < (npc.width * 0.75f)) > 4)
             {
                 modifiers.Null();
             }
@@ -1215,7 +1213,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (closestSegment.Hitbox.Intersects(npc.Hitbox))
                     {
                         FallingState = 2;
-                        closestSegment.SimpleStrikeNPC(npc.lifeMax, (int)npc.HorizontalDirectionTo(closestSegment.Center));
+                        closestSegment.SimpleStrikeNPC(npc.lifeMax, (int)npc.DirectionTo(closestSegment.Center).X.NonZeroSign());
                         npc.life = 0;
                         npc.HitEffect();
                         npc.checkDead();

@@ -63,8 +63,8 @@
 	''' */
 /* Adept:
 	'''
-	10% increased summon damage
-	Being close to your sentries increases summon tag critical strike chance by 15%
-	Allies close to your sentries instead gain 5 defense and 10% critical strike chance
+	{0}% increased summon damage
+	Being close to your sentries increases summon tag critical strike chance by {1}%
+	Allies close to your sentries instead gain {2} defense and {3}% critical strike chance
 	''' */
 // Explorer: Increased movement speed, life regeneration and +20% mining speed after 5 seconds of not taking damage

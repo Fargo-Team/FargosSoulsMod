@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;

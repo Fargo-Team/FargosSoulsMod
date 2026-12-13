@@ -2,7 +2,6 @@
 using FargowiltasSouls.Common.Graphics.Layering;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Metaballs

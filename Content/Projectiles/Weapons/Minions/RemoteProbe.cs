@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             else Projectile.rotation = Projectile.AngleTo(new(Projectile.ai[1], Projectile.ai[2])) + MathHelper.Pi;
 
-            Projectile.spriteDirection = Projectile.direction = Projectile.HorizontalDirectionTo(Projectile.Center + Projectile.rotation.ToRotationVector2()).NonZeroSign();
+            Projectile.spriteDirection = Projectile.direction = Projectile.DirectionTo(Projectile.Center + Projectile.rotation.ToRotationVector2()).X.NonZeroSign();
         }
 
         public override bool? CanHitNPC(NPC target) => false;

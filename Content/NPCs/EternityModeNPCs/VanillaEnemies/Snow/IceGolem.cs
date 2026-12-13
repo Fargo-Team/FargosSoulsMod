@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;

@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (i >= 5)
                     lerpamount = 0.8f;
 
-                Color color27 = Color.Lerp(Color.Lerp(Color.DarkRed, Color.White, 0.6f), Color.Red, lerpamount) * 0.75f * 0.5f;
+                Color color27 = Color.Lerp(Color.Lerp(Color.DarkRed, Color.White, 0.6f), Color.Red, lerpamount) * 0.5f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];

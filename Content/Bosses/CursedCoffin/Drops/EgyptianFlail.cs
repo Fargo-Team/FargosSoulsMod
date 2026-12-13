@@ -2,7 +2,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;

@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -182,7 +183,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.Pi;
 
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
                 Projectile.Animate(6);
 
             const int homingDelay = 30;

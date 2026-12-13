@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
@@ -52,8 +53,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             }
             if (Projectile.localAI[0] == 0f)
             {
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Zombie_104") { Volume = 0.6f }, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.PenetratorThrow, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.Zombie104 with { Volume = 0.4f, Pitch = 0.5f}, Projectile.Center);
             }
             float num801 = .5f;
             Projectile.localAI[0] += 1f;

@@ -1,8 +1,6 @@
-using Fargowiltas;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System;
 using System.IO;
 using Terraria;

@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.UI;
- 
+
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,9 +14,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Terraria.ModLoader.UI;
 using Terraria.UI;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {

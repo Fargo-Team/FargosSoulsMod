@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.SetLifeMaxByMode(1000, 1000, 1000);
+            npc.lifeMax = 1000;
         }
 
         public override void LoadSprites(NPC npc, bool recolor)

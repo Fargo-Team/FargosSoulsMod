@@ -1,6 +1,7 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -72,7 +73,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         for (int i = 0; i < 20; i++)
                         {
-                            new SmallSparkle(Projectile.Center, Main.rand.NextFloat(2, 5) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), tColor, Main.rand.NextFloat(0.2f, 0.4f), 14).Spawn();
+                            ParticleSpawnSettings settings = new()
+                            {
+                                SpawnPosition = Projectile.Center,
+                                Velocity = Main.rand.NextFloat(2f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                                DrawColor = tColor,
+                                Scale = Vector2.One * Main.rand.NextFloat(0.2f, 0.4f),
+                                Lifetime = 14,
+                                Rotation = 0
+                            };
+                            SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                         }
                         SoundEngine.PlaySound(SoundID.NPCDeath7 with { Pitch = -0.7f }, Projectile.Center);
                         state = 1;
@@ -119,7 +129,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             float sparkRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
                             for (int i = 0; i < 20; i++)
                             {
-                                new SmallSparkle(Projectile.Center, Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), tColor, Main.rand.NextFloat(0.2f, 0.6f), 18).Spawn();
+                                ParticleSpawnSettings settings = new()
+                                {
+                                    SpawnPosition = Projectile.Center,
+                                    Velocity = Main.rand.NextFloat(1f, 2f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                                    DrawColor = tColor,
+                                    Scale = Vector2.One * Main.rand.NextFloat(0.2f, 0.6f),
+                                    Lifetime = 18,
+                                    Rotation = 0
+                                };
+                                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                             }
 
                             SoundEngine.PlaySound(SoundID.Item102 with { Pitch = -0.5f, Volume = 0.5f }, Projectile.Center);
@@ -176,12 +195,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             // visual fx
             if (Projectile.velocity.Length() > 1)
             {
-                new AlphaBloomParticle(Projectile.Center, Projectile.velocity * 0.5f, tColor, Vector2.Zero, 1.2f * Projectile.scale * (velLen) * Vector2.One, 25).Spawn();
+                AlphaBloomParticle.Spawn(Projectile.Center, Projectile.velocity * 0.5f, tColor, Vector2.Zero, 1.2f * Projectile.scale * (velLen) * Vector2.One, 25);
                 float spread = 0.5f;
                 if (timer % 10 == 0)
                 {
                     float randRot = Projectile.velocity.ToRotation() + Main.rand.NextFloat(-spread, spread);
-                    new SmallSparkle(Projectile.Center, (velLen / 5f) * Vector2.UnitX.RotatedBy(randRot), tColor, (velLen) * 0.35f, 24).Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = (velLen / 5f) * Vector2.UnitX.RotatedBy(randRot),
+                        DrawColor = tColor,
+                        Scale = Vector2.One * (velLen) * 0.35f,
+                        Lifetime = 24,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
             }
 
@@ -259,7 +287,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 SoundEngine.PlaySound(SoundID.NPCDeath7 with { Pitch = -0.2f }, Projectile.Center);
                 for (int i = 0; i < 20; i++)
                 {
-                    new SmallSparkle(Projectile.Center, Main.rand.NextFloat(2, 5) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), tColor, Main.rand.NextFloat(0.2f, 0.6f), 24).Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = Projectile.Center,
+                        Velocity = Main.rand.NextFloat(2, 5) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                        DrawColor = tColor,
+                        Scale = Vector2.One * Main.rand.NextFloat(0.2f, 0.6f),
+                        Lifetime = 24,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
             }
         }

@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -84,12 +85,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             {
                 Vector2 pos = Projectile.Center;
                 Color fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
-                FireParticle fire = new(pos, 1f * Main.rand.NextVector2Circular(4, 4), fireColor, 8 * (int)(Main.rand.Next(25, 40)), 0.5f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: true);
-                fire.Spawn();
+                FireParticle.Spawn(pos, 1f * Main.rand.NextVector2Circular(4, 4), fireColor, 8 * (int)(Main.rand.Next(25, 40)), 0.5f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: true);
 
                 fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
-                var part = new SmokeCloudParticle(pos,  0.1f * Main.rand.NextVector2Circular(2, 2), fireColor, 60, 0.25f * Projectile.scale, 1f);
-                part.Spawn();
+                SmokeCloudParticle.EasySpawn(pos,  0.1f * Main.rand.NextVector2Circular(2, 2), fireColor, 60, 0.25f * Projectile.scale, 1f);
             }
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
             {

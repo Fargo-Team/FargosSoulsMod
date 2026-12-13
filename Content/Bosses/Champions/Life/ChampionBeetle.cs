@@ -95,7 +95,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             }
 
             //outline
-            Main.spriteBatch.PrepareForShaders();
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
             shader.Apply(Projectile, new Terraria.DataStructures.DrawData?());
             for (int i = 0; i < 4; i++)

@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -61,8 +63,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            new SmallSparkle(target.Center, 2 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Lerp(Color.SkyBlue, Color.Blue, 0.6f), 1f, 14).Spawn();
-            new SmallSparkle(target.Center, 2 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Lerp(Color.SkyBlue, Color.Blue, 0.6f), 1f, 14).Spawn();
+            for (int i = 0; i < 2; i++)
+            {
+                ParticleSpawnSettings settings = new()
+                {
+                    SpawnPosition = target.Center,
+                    Velocity = 2 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                    DrawColor = Color.Lerp(Color.SkyBlue, Color.Blue, 0.6f),
+                    Scale = Vector2.One,
+                    Lifetime = 14,
+                    Rotation = 0
+                };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+            }
             base.OnHitNPC(target, hit, damageDone);
         }
 

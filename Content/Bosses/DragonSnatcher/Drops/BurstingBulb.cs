@@ -147,7 +147,11 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
         }
         public override void OnKill(int timeLeft)
         {
-            base.OnKill(timeLeft);
+            if (timeLeft > 9)
+            {
+                Projectile.timeLeft = 9;
+                AI();
+            }
         }
         public override void AI()
         {

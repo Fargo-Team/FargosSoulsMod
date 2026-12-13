@@ -1,7 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;

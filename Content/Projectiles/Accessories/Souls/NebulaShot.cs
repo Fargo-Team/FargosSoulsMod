@@ -1,6 +1,5 @@
 ﻿using System;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;

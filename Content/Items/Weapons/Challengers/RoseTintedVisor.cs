@@ -1,10 +1,9 @@
 using Fargowiltas.Common.Systems.Collections;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.UI.Elements;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -73,9 +72,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 
             if (Charges == 6)
             {
-                Particle p = new SmallSparkle(pos, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(2, 5), Color.DeepPink, 1f, 10,
-                    Main.rand.NextFloat(MathHelper.TwoPi), Main.rand.NextFloat(-MathHelper.Pi / 24, MathHelper.Pi / 24));
-                p.Spawn();
+                ParticleSpawnSettings settings = new() { SpawnPosition = pos, Velocity = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(2, 5), DrawColor = Color.DeepPink, Scale = Vector2.One, Lifetime = 10, Rotation = Main.rand.NextFloat(MathHelper.TwoPi) };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 24, MathHelper.Pi / 24));
             }
             if ((!player.channel || player.WillSwapItemNextUse() || !player.Alive()) && Charges > 0 && player.whoAmI == Main.myPlayer)
             {

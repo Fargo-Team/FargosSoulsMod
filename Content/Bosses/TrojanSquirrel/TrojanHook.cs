@@ -1,6 +1,5 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -118,19 +117,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 if (Main.rand.NextBool(6))
                 {
-                    Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1, 1), Color.WhiteSmoke, 50, 0.25f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1, 1), Color.WhiteSmoke, 50, 0.25f, 1f);
                 }
-                
+
 
                 if (npc.TypeAlive<TrojanSquirrelArms>())
                 {
                     var vel = npc.DirectionTo(Projectile.Center) * 0.1f / Projectile.MaxUpdates;
                     vel.Y *= 0.4f;
-                    if (ModeHandler.MasochistMode && !(npc.As<TrojanSquirrelArms>().body.HasPlayerTarget && Main.player[npc.As<TrojanSquirrelArms>().body.target].Bottom.Y < npc.Center.Y))
+                    if (ModeHandler.MasochistMode && !(npc?.ModNPC as TrojanSquirrelArms).body.HasPlayerTarget && Main.player[(npc?.ModNPC as TrojanSquirrelArms).body.target].Bottom.Y < npc.Center.Y)
                         vel.Y *= 0.72f;
                     vel.X *= 1.1f;
-                    npc.As<TrojanSquirrelArms>().body.velocity += vel;
+                    (npc?.ModNPC as TrojanSquirrelArms).body.velocity += vel;
                 }
                    
 
@@ -165,7 +163,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             return false;
         }
 
-        Vector2 ChainOrigin => npc == null || !npc.TypeAlive<TrojanSquirrelArms>() ? Projectile.Center : npc.As<TrojanSquirrelArms>().GetNextShootPos((int)Projectile.ai[2]);
+        Vector2 ChainOrigin => npc == null || !npc.TypeAlive<TrojanSquirrelArms>() ? Projectile.Center : (npc?.ModNPC as TrojanSquirrelArms).GetNextShootPos((int)Projectile.ai[2]);
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {

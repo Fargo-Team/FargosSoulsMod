@@ -1,4 +1,4 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -30,6 +30,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<DeerclawpsEffect>(Item);
             player.AddEffect<DeerclawpsDashDR>(Item);
             player.AddEffect<LensDashBoost>(Item);
+            player.AddEffect<SpinDashVisual>(Item);
+        }
+        public override void UpdateVanity(Player player)
+        {
+            player.AddEffect<SpinDashVisual>(Item);
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -51,7 +56,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 player.endurance += 0.2f;
                 player.noKnockback = true;
             }
-                
+
         }
     }
     public class LensDashBoost : AccessoryEffect
@@ -95,5 +100,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 }
             }
         }
+    }
+    public class SpinDashVisual : AccessoryEffect
+    {
+        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
+        public override int ToggleItemType => ModContent.ItemType<Deerclawps>();
     }
 }

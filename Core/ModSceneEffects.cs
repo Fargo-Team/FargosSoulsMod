@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.Magmaw;
 using System;
-using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using Terraria;

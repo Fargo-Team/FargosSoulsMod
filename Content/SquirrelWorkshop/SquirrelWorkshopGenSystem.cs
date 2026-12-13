@@ -486,7 +486,46 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 secondaryIndices[s] %= secondaryItems;
             }
 
-            for (int curChest = 0; curChest < chests; curChest++)
+            void PopulateChest(int chestIndex, Chest? chest)
+            {
+                var itemsToAdd = GetChestLoot(specialIndices[chestIndex], secondaryIndices[chestIndex]);
+
+                int chestItemIndex = 0;
+                foreach (var (type, stack) in itemsToAdd)
+                {
+                    Item item = new();
+                    item.SetDefaults(type);
+                    item.stack = stack;
+                    item.Prefix(-1);
+                    chest.item[chestItemIndex] = item;
+                    chestItemIndex++;
+                    if (chestItemIndex >= 40)
+                        break;
+                }
+            }
+
+            int curChest = 0;
+
+            // search for existing chests
+            for (int i = 0; i < Main.chest.Length; i++)
+            {
+                var chest = Main.chest[i];
+                if (chest != null && Main.tile[chest.x, chest.y].TileType == ModContent.TileType<PlanksChestTile>())
+                {
+                    foreach (var room in _rooms)
+                    {
+                        if (room.Contains(chest.x, chest.y))
+                        {
+                            PopulateChest(curChest, chest);
+                            curChest++;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // add new chests
+            while (curChest < chests)
             {
                 for (int i = 0; i < 10000; i++)
                 {
@@ -500,25 +539,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     if (c >= 0)
                     {
                         var chest = Main.chest[c];
-
-                        var itemsToAdd = GetChestLoot(specialIndices[curChest], secondaryIndices[curChest]);
-
-                        int chestItemIndex = 0;
-                        foreach (var (type, stack) in itemsToAdd)
-                        {
-                            Item item = new();
-                            item.SetDefaults(type);
-                            item.stack = stack;
-                            item.Prefix(-1);
-                            chest.item[chestItemIndex] = item;
-                            chestItemIndex++;
-                            if (chestItemIndex >= 40)
-                                break;
-                        }
+                        PopulateChest(curChest, chest);
                         break;
                     }
-
                 }
+                curChest++;
             }
         }
         private static int count;

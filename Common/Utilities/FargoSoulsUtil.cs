@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.ItemDropRules;
+﻿using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -21,6 +19,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
+using Terraria.Utilities;
 
 namespace FargowiltasSouls //lets everything access it without using
 {
@@ -46,6 +45,46 @@ namespace FargowiltasSouls //lets everything access it without using
         public static Vector2 SafeDirectionTo(this Entity entity, Vector2 destination)
         {
             return (destination - entity.Center).SafeNormalize(Vector2.Zero);
+        }
+
+        public static Vector2 ClampLength(this Vector2 v, float min, float max)
+        {
+            return v.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(v.Length(), min, max);
+        }
+
+        public static Vector2 SafeDirectionTo(this Vector2 position, Vector2 destination)
+        {
+            return (destination - position).SafeNormalize(Vector2.Zero);
+        }
+
+        public static Vector2 RotateTowards(this Vector2 originalVector, float idealAngle, float angleIncrement)
+        {
+            float initialAngle = originalVector.ToRotation();
+            float newAngle = initialAngle.AngleTowards(idealAngle, angleIncrement);
+            Vector2 newDirection = newAngle.ToRotationVector2();
+            return newDirection * originalVector.Length();
+        }
+
+        public static float AngleBetween(this Vector2 v1, Vector2 v2) => (float)Math.Acos(Vector2.Dot(v1.SafeNormalize(Vector2.Zero), v2.SafeNormalize(Vector2.Zero)));
+
+        public static float Convert01To010(float x) => (float)Math.Sin(Math.PI * MathHelper.Clamp(x, 0, 1));
+
+        public static bool CircularHitboxCollision(Vector2 centerCheckPosition, float radius, Rectangle targetHitbox)
+        {
+            float topLeftDistance = Vector2.Distance(centerCheckPosition, targetHitbox.TopLeft());
+            float topRightDistance = Vector2.Distance(centerCheckPosition, targetHitbox.TopRight());
+            float bottomLeftDistance = Vector2.Distance(centerCheckPosition, targetHitbox.BottomLeft());
+            float bottomRightDistance = Vector2.Distance(centerCheckPosition, targetHitbox.BottomRight());
+
+            float distanceToClosestPoint = topLeftDistance;
+            if (topRightDistance < distanceToClosestPoint)
+                distanceToClosestPoint = topRightDistance;
+            if (bottomLeftDistance < distanceToClosestPoint)
+                distanceToClosestPoint = bottomLeftDistance;
+            if (bottomRightDistance < distanceToClosestPoint)
+                distanceToClosestPoint = bottomRightDistance;
+
+            return distanceToClosestPoint <= radius;
         }
         //
 

@@ -1,11 +1,10 @@
-﻿using System;
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -172,8 +171,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                         vel *= Main.rand.NextFloat(2f, 4f);
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
 
-                        Particle p = new SmokeCloudParticle(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), Vector2.One / 2f, 1f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), 0.5f, 1f);
                     }
                 }
             }

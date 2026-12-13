@@ -1,30 +1,33 @@
-﻿using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class ScorchParticle : Particle
+    public class ScorchParticle : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.ScorchParticle";
-        public override BlendState BlendState => base.BlendState;
+        private static Asset<Texture2D> Texture => Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.ScorchParticle.Asset;
         public static int FadeTime => 15;
 
         public bool Ambient;
-
-        public ScorchParticle(Vector2 position, Vector2 velocity, Color color, int lifetime, float scale, bool ambient = true)
+        public static void Spawn(Vector2 position, Vector2 velocity, Color color, int lifetime, float scale, bool ambient = true)
         {
-            Position = position;
-            Velocity = velocity;
-            DrawColor = color;
-            Lifetime = lifetime;
-            Scale = Vector2.One * scale;
-            Ambient = ambient;
+            ScorchParticle p = GlobalParticlePools.ScorchParticlePool.RequestParticle();
+            p.Position = position;
+            p.Velocity = velocity;
+            p.DrawColor = color;
+            p.Lifetime = lifetime;
+            p.Scale = Vector2.One * scale;
+            p.Ambient = ambient;
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, true);
         }
-
-        public override void Update()
+        public override void Update(ref ParticleRendererSettings settings)
         {
+            base.Update(ref settings);
+
             Opacity = Utils.GetLerpValue(Lifetime, Lifetime - FadeTime, Time, true);
             Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
 
@@ -40,10 +43,9 @@ namespace FargowiltasSouls.Common.Graphics.Particles
                 //Velocity += Velocity * 0.05f;
             }
         }
-
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, null, Scale, SpriteEffects.None);
+            spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, Texture.Value.Size() / 2, Scale, SpriteEffects.None, 0f);
         }
     }
 }

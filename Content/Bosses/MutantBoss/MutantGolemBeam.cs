@@ -144,7 +144,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             SpriteEffects spriteEffects = SpriteEffects.None;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             Texture2D texture2D19 = ModContent.Request<Texture2D>(Texture, AssetRequestMode.ImmediateLoad).Value;
             Texture2D texture2D20 = ModContent.Request<Texture2D>($"{Texture}2", AssetRequestMode.ImmediateLoad).Value;

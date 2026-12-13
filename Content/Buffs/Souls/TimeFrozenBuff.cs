@@ -4,9 +4,9 @@ using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -35,21 +35,23 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 
             if (!Main.dedServ && player.whoAmI == Main.myPlayer)
             {
-                ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
+                Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
+                var focusPos = Vector2.Zero;
+                
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
                         && Main.npc[EModeGlobalNPC.championBoss].ai[0] == 15)
                 {
-                    filter.SetFocusPosition(Main.npc[EModeGlobalNPC.championBoss].Center);
+                    focusPos = Main.npc[EModeGlobalNPC.championBoss].Center;
                 }
 
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                     && ModeHandler.MasochistMode && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5)
                 {
-                    filter.SetFocusPosition(Main.npc[EModeGlobalNPC.mutantBoss].Center);
+                    focusPos = Main.npc[EModeGlobalNPC.mutantBoss].Center;
                 }
 
                 if (player.buffTime[buffIndex] > 60)
-                    filter.Activate();
+                    filter.Activate(focusPos);
 
                 if (player.buffTime[buffIndex] == 90)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/ZaWarudoResume"), player.Center);

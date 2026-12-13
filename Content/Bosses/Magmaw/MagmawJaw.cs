@@ -1,6 +1,4 @@
-﻿
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.ModLoader;
@@ -62,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
 
             Projectile.timeLeft = 60; //don't despawn
 
-            Vector2 desiredPos = parent.As<Magmaw>().JawCenter;
+            Vector2 desiredPos = (parent?.ModNPC as Magmaw).JawCenter;
             Projectile.velocity = (desiredPos - Projectile.Center) * 0.95f;
 
             Projectile.damage = parent.damage;

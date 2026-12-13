@@ -1,12 +1,9 @@
-using Daybreak.Common.Rendering;
-
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -293,6 +290,15 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = Color.Red;
                         maxTime = 15;
                         alphaModifier = 3;
+                        radius = Projectile.ai[1] * (float)Math.Sqrt(Math.Sin(Math.PI / 2 * Projectile.localAI[0] / maxTime));
+                    }
+                    break;
+
+                case 16: //dumbass patreon name effect
+                    {
+                        color = Color.Aqua;
+                        maxTime = 15;
+                        alphaModifier = 1;
                         radius = Projectile.ai[1] * (float)Math.Sqrt(Math.Sin(Math.PI / 2 * Projectile.localAI[0] / maxTime));
                     }
                     break;

@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, Scale: 4f);
                 npc.velocity.Y += 0.2f;
 
-                npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(npc.Center + npc.velocity);
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(npc.Center + npc.velocity).X.NonZeroSign();
                 npc.rotation = npc.AngleTo(npc.Center + npc.velocity);
                 if (npc.direction == -1)
                     npc.rotation += MathHelper.Pi;

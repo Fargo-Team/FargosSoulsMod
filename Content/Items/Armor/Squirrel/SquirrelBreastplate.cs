@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil.Cil;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

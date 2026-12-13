@@ -1,7 +1,5 @@
-﻿ 
+﻿using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Luminance.Assets;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -221,7 +219,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                 FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 25);
             }
-            Texture2D flare2 = MiscTexturesRegistry.BloomFlare.Value;
+            Texture2D flare2 = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw

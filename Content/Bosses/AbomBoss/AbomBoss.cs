@@ -1,11 +1,9 @@
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using Fargowiltas.Content.NPCs.MutantNPC;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -23,7 +21,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -173,9 +170,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override bool PreAI()
         {
             EModeGlobalNPC.abomBoss = NPC.whoAmI;
-
-            Main.dayTime = false;
-            Main.time = 16200; //midnight
 
             Main.raining = false; //disable rain
             Main.rainTime = 0;
@@ -686,7 +680,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     NPC.ai[0] += ++NPC.localAI[0];
 
                     if (NPC.ai[0] == 5) // remove ship attack
-                        NPC.ai[0] = 6;
+                        NPC.ai[0] = 7;
+
+                    if (NPC.ai[0] == 6) // remove ice queen attack
+                        NPC.ai[0] = 7;
 
                     if (NPC.localAI[0] >= 3) //reset p1 hard option counter
                         NPC.localAI[0] = 0;
@@ -1254,7 +1251,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         {
                             NPC.netUpdate = true;
                             NPC.ai[0] = NPC.dontTakeDamage ? -4 : 0;
-                            
+
                             NPC.ai[1] = 0;
                             NPC.ai[2] = 0;
                             NPC.ai[3] = 0;
@@ -1752,7 +1749,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Color color = NPC.GetAlpha(drawColor);
+            Color color = Color.White;
 
             bool glowAura = NPC.localAI[3] == 2 && ModeHandler.EternityMode;
 
@@ -1790,13 +1787,56 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
 
-            Main.EntitySpriteDraw(texture, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, NPC.rotation, origin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, color, NPC.rotation, origin, NPC.scale, effects, 0);
 
             if (NPC.localAI[3] == 1) // draw aura
             {
                 MutantBoss.MutantBoss.DrawAura(spriteBatch, NPC.Center, 2000f, Color.DarkOrange, NPC.Opacity);
             }
             return false;
+        }
+    }
+    public class AbomLightingSystem : ModSystem
+    {
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (EModeGlobalNPC.abomBoss != -1)
+            {
+                tileColor = Color.White;
+                // Vanilla eclipse background colors
+                float num9 = 1f - 0.925f;
+                float num10 = 1f - 0.96f;
+                float num11 = 1f - 1f;
+                int num12 = (int)(backgroundColor.R * num9);
+                int num13 = (int)(backgroundColor.G * num10);
+                int num14 = (int)(backgroundColor.B * num11);
+                backgroundColor.R = (byte)num12;
+                backgroundColor.G = (byte)num13;
+                backgroundColor.B = (byte)num14;
+                if (backgroundColor.R < 20)
+                {
+                    backgroundColor.R = 20;
+                }
+                if (backgroundColor.G < 10)
+                {
+                    backgroundColor.G = 10;
+                }
+                if (!Lighting.NotRetro)
+                {
+                    if (backgroundColor.R < 20)
+                    {
+                        backgroundColor.R = 20;
+                    }
+                    if (backgroundColor.G < 14)
+                    {
+                        backgroundColor.G = 14;
+                    }
+                    if (backgroundColor.B < 6)
+                    {
+                        backgroundColor.B = 6;
+                    }
+                }
+            }
         }
     }
 }

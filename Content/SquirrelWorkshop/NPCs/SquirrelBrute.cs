@@ -1,13 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.SquirrelWorkshop;
-using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -165,7 +162,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     Frame = 0;
                                     NPC.frameCounter = 0;
                                     Animation = 2;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                 }
                             }
 
@@ -181,7 +178,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                             }
@@ -275,10 +272,10 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                                 void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
                                 {
-                                    new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+                                    SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.325f * scale, 1f * growRate);
 
                                     if (Main.rand.NextBool(4))
-                                        new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                                        CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
                                 }
 
                                 SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 1f, 0.25f);
@@ -303,7 +300,16 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             NPC.noTileCollide = false;
                             if (NPC.HasPlayerTarget)
                             {
-                                NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(50, 100) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
+                                Vector2 oldPos = NPC.Center;
+
+                                NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center, true) - Vector2.UnitY * 8;
+
+                                Vector2 newPos = NPC.Center;
+                                if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
+                                {
+                                    NPC.active = false;
+                                    break;
+                                }
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime)
@@ -326,7 +332,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 NPC.position.Y += NPC.height;
                                 NPC.velocity = -Vector2.UnitY * 8;
                                 if (NPC.HasPlayerTarget)
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(Main.player[NPC.target].Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign();
                             }
                             if (NPC.velocity.Y > 0)
                                 NPC.noTileCollide = false;

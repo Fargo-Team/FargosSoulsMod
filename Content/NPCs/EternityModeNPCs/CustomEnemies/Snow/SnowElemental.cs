@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -124,7 +123,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
                     Vector2 vel = Main.rand.NextVector2Circular(2, 2);
-                    new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 20, 0.3f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 20, 0.3f, 1f);
                 }
             }
 
@@ -210,7 +209,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                         Vector2 dest;
                         if (NPC.HasPlayerTarget)
-                            dest = Main.player[NPC.target].Center - Vector2.UnitY * 150 + Vector2.UnitX * Main.player[NPC.target].HorizontalDirectionTo(NPC.Center) * 50;
+                            dest = Main.player[NPC.target].Center - Vector2.UnitY * 150 + Vector2.UnitX * Main.player[NPC.target].DirectionTo(NPC.Center).X.NonZeroSign() * 50;
                         else
                             dest = NPC.Center + Vector2.UnitX * NPC.direction;
                         NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, dest, NPC.velocity, 0.2f, 0.04f);

@@ -1,10 +1,11 @@
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.Projectiles.Explosives;
- 
+
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
@@ -28,7 +29,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -841,14 +841,14 @@ namespace FargowiltasSouls.Content.Projectiles
                                 {
                                     projectile.rotation += (float)Math.PI;
                                 }
-                                vector2.SafeDirectionTo(projectile.Center);
-                                Vector2 vector3 = vector2.SafeDirectionTo(target);
+                                vector2.DirectionTo(projectile.Center);
+                                Vector2 vector3 = vector2.DirectionTo(target);
                                 Vector2 vector4 = projectile.velocity.SafeNormalize(Vector2.UnitY);
                                 float num6 = 2f;
                                 for (int i = 0; (float)i < num6; i++)
                                 {
                                     Dust dust = Dust.NewDustDirect(projectile.Center, 14, 14, DustID.GoldFlame, 0f, 0f, 110);
-                                    dust.velocity = vector2.SafeDirectionTo(dust.position) * 2f;
+                                    dust.velocity = vector2.DirectionTo(dust.position) * 2f;
                                     dust.position = projectile.Center + vector4.RotatedBy(num2 * ((float)Math.PI * 2f) * 2f + (float)i / num6 * ((float)Math.PI * 2f)) * 10f;
                                     dust.scale = 1f + 0.6f * Main.rand.NextFloat();
                                     dust.velocity += vector4 * 3f;
@@ -859,7 +859,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                     if (Main.rand.NextBool(3))
                                     {
                                         Dust dust2 = Dust.NewDustDirect(projectile.Center, 20, 20, DustID.GoldFlame, 0f, 0f, 110);
-                                        dust2.velocity = vector2.SafeDirectionTo(dust2.position) * 2f;
+                                        dust2.velocity = vector2.DirectionTo(dust2.position) * 2f;
                                         dust2.position = projectile.Center + vector3 * -110f;
                                         dust2.scale = 0.45f + 0.4f * Main.rand.NextFloat();
                                         dust2.fadeIn = 0.7f + 0.4f * Main.rand.NextFloat();
@@ -1463,7 +1463,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 vel.Y -= projectile.height / 10;
                 Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
                 if (Main.rand.NextBool(8))
-                    new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                    ExpandingBloomParticle.Spawn(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30);
                 Lighting.AddLight(projectile.Center, TorchID.Crimson);
             }
         }
@@ -1609,8 +1609,17 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             Vector2 vel = Main.rand.NextFloat(4, 8) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
                             Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                            Particle p = new SmallSparkle(target.Center + vel * 2, vel, color, Main.rand.NextFloat(), Main.rand.Next(12, 20), Main.rand.NextFloat(MathHelper.TwoPi), 20);
-                            p.Spawn();
+                            ParticleSpawnSettings settings = new()
+                            {
+                                SpawnPosition = target.Center + vel * 2,
+                                Velocity = vel,
+                                DrawColor = color,
+                                Scale = Vector2.One * Main.rand.NextFloat(),
+                                Lifetime = Main.rand.Next(12, 20),
+                                Rotation = Main.rand.NextFloat(MathHelper.TwoPi)
+                            };
+                            SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 20);
+
                         }
                         break;
                     }

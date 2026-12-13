@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -7,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.GameContent.Animations;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -86,6 +84,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+
             Vector2 auraPosition = AuraCenter;
             if (ShouldDrawAura)
                 DrawAura(spriteBatch, auraPosition, AuraScale, Color.CadetBlue, NPC.Opacity);
@@ -113,7 +112,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 spriteBatch.Draw(mutant, afterimagePosition, new Microsoft.Xna.Framework.Rectangle?(mutantRectangle), color27, rot, mutantOrigin, scale, SpriteEffects.None, 0);
             }
             #endregion
-            DrawRing(spriteBatch, screenPos);
+            if (!NPC.IsABestiaryIconDummy)
+                DrawRing(spriteBatch, screenPos);
             spriteBatch.Draw(tail, position, mutantRectangle, NPC.GetAlpha(drawColor), NPC.rotation, mutantOrigin, scale, SpriteEffects.None, 0);
             #region energy wings
             Shader ??= ShaderEffect.Trails.EnergyWings.CreateAutoloadPass();
@@ -203,7 +203,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 drawPos.X += 6 * NPC.spriteDirection;
                 drawPos.Y -= 11;
 
-                spriteBatch.UseBlendState(BlendState.Additive);
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
 
                 spriteBatch.Draw(star, drawPos, new Rectangle?(rect), color * opacity, rotation, origin, glareScale, SpriteEffects.None, 0);

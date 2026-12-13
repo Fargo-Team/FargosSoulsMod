@@ -5,7 +5,6 @@ using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using Terraria;
 
 namespace FargowiltasSouls.Common.Graphics.Particles.Emitters;
 

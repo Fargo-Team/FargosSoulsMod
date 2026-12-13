@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<Planks>(20)
+                .AddIngredient<Planks>(10)
                 .AddRecipeGroup("FargowiltasSouls:AnySquirrel")
                 .AddTile(TileID.WorkBenches)
                 .DisableDecraft()

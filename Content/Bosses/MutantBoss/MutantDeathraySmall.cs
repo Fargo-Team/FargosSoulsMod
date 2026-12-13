@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
@@ -134,9 +133,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Deathray.Parameters.color2 = new Vector4(0.784f, 0.98f, 1, 1);
             Deathray.Apply();
 
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+            Vector2 laserStart = Projectile.Center;
+            Vector2 laserEnd = laserStart + Projectile.velocity.SafeNormalize(Vector2.Zero) * drawDistance;
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Projectile.Size * 0, Deathray.Shader, 100, BlendState.AlphaBlend);
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < 12; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
+
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Projectile.Size * 0, Deathray.Shader, 100, BlendState.AlphaBlend);
 
             return false;
         }

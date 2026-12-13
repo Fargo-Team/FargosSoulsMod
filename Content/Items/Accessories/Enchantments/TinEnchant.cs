@@ -1,10 +1,7 @@
 using Fargowiltas.Content.Items.Tiles;
- 
-using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;

@@ -1,9 +1,9 @@
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -122,8 +122,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                             };
                             Vector2 sparkDir = (Projectile.rotation - MathHelper.PiOver2 + j * MathHelper.PiOver2).ToRotationVector2().RotatedByRandom(MathHelper.PiOver2 * 0.28f);
                             float spd = Main.rand.NextFloat(14f, 20f);
-                            Particle spark = new ElectricSpark(center, sparkDir * spd, color, Main.rand.NextFloat(0.7f, 1f), 40);
-                            spark.Spawn();
+                            ElectricSpark.Spawn(center, sparkDir * spd, color, Main.rand.NextFloat(0.7f, 1f), 40);
                         }
                         Projectile.Kill();
                         p.Kill();
@@ -185,7 +184,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             Color color26 = Projectile.GetAlpha(lightColor);
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             float scale = (Main.mouseTextColor / 200f - 0.35f) * 0.3f + 0.9f;
             scale *= Projectile.scale;
@@ -194,6 +195,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Color color27 = color26 * 0.75f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                color27.A /= 2;
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, SpriteEffects.None, 0);

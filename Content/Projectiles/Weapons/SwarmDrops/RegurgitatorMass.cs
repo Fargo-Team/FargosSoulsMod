@@ -1,7 +1,7 @@
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Verlet;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile.velocity *= 1.02f;
 
                     if (Main.rand.NextBool(5))
-                        new ElectricSpark(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(1f, 1.4f), 40, true, Color.DarkRed).Spawn();
+                        ElectricSpark.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(1f, 1.4f), 40, true, Color.DarkRed);
                     break;
 
                 case 5: //appendaged to the regrug
@@ -194,7 +194,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Vector2 dir = Vector2.Normalize(-Projectile.velocity.RotatedByRandom(MathHelper.Pi / 5));
                 float spd = Math.Max(4, Projectile.velocity.Length() / 2);
-                new ElectricSpark(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), dir * spd, Color.DarkRed, Main.rand.NextFloat(0.75f, 1.25f), 40, true, Color.DarkRed).Spawn();
+                ElectricSpark.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), dir * spd, Color.DarkRed, Main.rand.NextFloat(0.75f, 1.25f), 40, true, Color.DarkRed);
             }
         }
 
@@ -235,7 +235,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 for (int i = 0; i <= 8; i++)
                 {
-                    new ElectricSpark(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(10, 10), Color.DarkRed, 1f, 45, true, Color.DarkRed).Spawn();
+                    ElectricSpark.Spawn(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(10, 10), Color.DarkRed, 1f, 45, true, Color.DarkRed);
                 }
             }
         }

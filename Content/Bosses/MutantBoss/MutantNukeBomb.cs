@@ -3,7 +3,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;

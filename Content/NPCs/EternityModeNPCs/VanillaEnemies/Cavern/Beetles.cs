@@ -3,7 +3,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -101,7 +100,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     {
                         npc.SimpleFlyMovement(Main.player[npc.target].Center - npc.Center, 0.05f);
                         //npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Main.player[npc.target].Center, npc.velocity, 0.03f, 0.2f);
-                        npc.direction = npc.spriteDirection = Math.Sign(npc.HorizontalDirectionTo(Main.player[npc.target].Center));
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                     }
                     if (npc.type == NPCID.LacBeetle) LacCloudTimer++;
                     npc.netUpdate = true;

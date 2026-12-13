@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -269,7 +268,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             int crystal = NPC.FindFirstNPC(NPCID.DD2EterniaCrystal);
             if (crystal != -1)
             {
-                npc.direction = (int)npc.HorizontalDirectionTo(Main.npc[crystal].Center);
+                npc.direction = (int)npc.DirectionTo(Main.npc[crystal].Center).X.NonZeroSign();
                 npc.spriteDirection = npc.direction;
                 if (Main.npc[crystal].Center.Distance(npc.Center) < 500)
                     return;
@@ -277,7 +276,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             }
             else if (npc.HasPlayerTarget)
             {
-                npc.direction = (int)npc.HorizontalDirectionTo(Main.player[npc.target].Center);
+                npc.direction = (int)npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                 npc.spriteDirection = npc.direction;
                 if (Main.player[npc.target].Center.Distance(npc.Center) < 500 || Math.Abs(Main.player[npc.target].Center.X - npc.Center.X) < 5)
                     return;

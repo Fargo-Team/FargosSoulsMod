@@ -1,6 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;

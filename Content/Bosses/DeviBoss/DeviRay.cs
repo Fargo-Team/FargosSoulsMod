@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -73,13 +74,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     Vector2 pos = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(0, Length);
                     Color fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
-                    FireParticle fire = new(pos, Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(4f, 7f) * (Main.rand.NextBool() ? 1 : -1), fireColor, (int)(Main.rand.Next(25, 40)), 0.75f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: false);
-                    fire.Spawn();
+                    FireParticle.Spawn(pos, Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(4f, 7f) * (Main.rand.NextBool() ? 1 : -1), fireColor, (int)(Main.rand.Next(25, 40)), 0.75f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: false);
 
                     pos = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(0, Length);
                     fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
-                    var part = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(5, 5) + Projectile.velocity.SafeNormalize(Vector2.Zero) * 16, fireColor, 30, 1f * Projectile.scale, 1f);
-                    part.Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, Main.rand.NextVector2Circular(5, 5) + Projectile.velocity.SafeNormalize(Vector2.Zero) * 16, fireColor, 30, 1f * Projectile.scale, 1f);
                 }
             }
             if (Projectile.localAI[0] >= maxTime)
@@ -163,9 +162,14 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             Shader.Apply();
 
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, Length);
+            Vector2 laserStart = Projectile.Center;
+            Vector2 laserEnd = laserStart + Projectile.velocity.SafeNormalize(Vector2.Zero) * Length;
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 30, BlendState.AlphaBlend);
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < 12; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
+
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 30, BlendState.AlphaBlend);
 
             return false;
         }

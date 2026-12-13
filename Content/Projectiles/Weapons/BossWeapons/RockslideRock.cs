@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -233,7 +232,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 2, targetHitbox);
+            return FargoSoulsUtil.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 2, targetHitbox);
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -429,7 +428,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 }
                 if (GlowTimer > 0)
                 {
-                    Main.spriteBatch.UseBlendState(BlendState.Additive);
+                    Main.spriteBatch.End();
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                     float mult = MathHelper.Lerp(0, 1, GlowTimer / 60f);
                     for (int j = 0; j < 12; j++)
                     {

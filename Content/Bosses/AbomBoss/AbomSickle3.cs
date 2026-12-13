@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 

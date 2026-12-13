@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            modifiers.HitDirectionOverride = Projectile.HorizontalDirectionTo(target.Center).NonZeroSign();
+            modifiers.HitDirectionOverride = Projectile.DirectionTo(target.Center).X.NonZeroSign();
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {

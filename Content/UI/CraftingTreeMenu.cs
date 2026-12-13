@@ -27,8 +27,8 @@ namespace FargowiltasSouls.Content.UI
         public override bool MenuToggleSound => true;
         public override int InterfaceIndex(List<GameInterfaceLayer> layers, int vanillaInventoryIndex) => vanillaInventoryIndex + 1;
         public override string InterfaceLayerName => "Fargos: Active Skill Menu";
-        public static int BackWidth => 440;
-        public static int BackHeight => 440;
+        public static int BackWidth => Main.screenHeight * 4 / 5;
+        public static int BackHeight => Main.screenHeight * 3 / 5;
         public static int DragPanelHeight => 26;
         public static int TopPanelHeight => 40;
         public static int Outline => 6;

@@ -304,7 +304,7 @@ namespace FargowiltasSouls.Core.ModSupport
                     continue;
                 if (T2.Contains(type)) // t2, lock behind OS
                 {
-                    recipe.AddCondition(new Condition("Defeat Omega Slayer", () => (bool)downedOmega4.GetValue(null)));
+                    recipe.AddCondition(new Condition("Defeat 4th Omega Prototype", () => (bool)downedOmega4.GetValue(null)));
                 }
                 else if (T1.Contains(type) || recipe.createItem?.ModItem is BaseForce) // t1, lock behind nebuleus
                 {

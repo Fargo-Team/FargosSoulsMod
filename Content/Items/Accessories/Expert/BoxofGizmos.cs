@@ -1,9 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.UI;
-
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -366,13 +366,29 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             }
             return base.HijackSendData(whoAmI, msgType, remoteClient, ignoreClient, text, number, number2, number3, number4, number5, number6, number7);
         }
-        /*public override void Load()
+        public override void Load()
         {
-            IL_Player.DropAnglerAccByMissing += CountBoxofGizmo;
+            IL_Player.DropAnglerAccByMissing += CountBoxofGizmos;
         }
-        public static void CountBoxofGizmo(ILContext context)
+        public static void CountBoxofGizmos(ILContext context)
         {
             ILCursor cursor = new(context);
-        }*/
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchCallvirt<List<int>>("get_Count")))
+            {
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate((List<int> list, Player player) =>
+            {
+                Item[]? items = player.GetModPlayer<GizmoPlayer>().BoxofGizmos?.storedItems;
+                if (items == null)
+                    return list;
+                for (int i = 0; i < items.Length; i++)
+                {
+                    player.RemoveAnglerAccOptionsFromRewardPool(list, items[i]);
+                }
+                return list;
+            });
+        }
     }
 }

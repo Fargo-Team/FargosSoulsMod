@@ -495,23 +495,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Vector2 auraPosition = npc.Center;
             bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
 
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFlesh].Value;
             Rectangle rect = resprite ? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
             spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
             return false;
-        }
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            if (ResistDamage && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            }
         }
         private static WrapperShaderData<ShaderEffect.Auras.WoFAuraShader.Parameters> WoFAuraShader;
         public static void DrawAura()

@@ -1,6 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -25,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.hostile = true;
             Projectile.penetrate = -1;
             Projectile.aiStyle = -1;
-            Projectile.timeLeft = 3600;
+            Projectile.timeLeft = 60 * 6;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             CooldownSlot = ImmunityCooldownID.Bosses;
@@ -35,7 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             Projectile.rotation += Projectile.ai[1] >= 0 ? 1f : 0.4f;
 
-            if (--Projectile.ai[0] <= 0)
+            if (--Projectile.ai[0] <= 0 || !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
                 Projectile.Kill();
         }
 

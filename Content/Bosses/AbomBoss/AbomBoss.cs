@@ -1149,8 +1149,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
 
                         float timeLeft = 2400 / Math.Abs(NPC.velocity.X) * 2 - NPC.ai[1] + 120;
-                        if (NPC.dontTakeDamage) //desp, make rays leave scythes for laevateinn
-                            timeLeft += 3600;
+                        if (NPC.dontTakeDamage) //desp, don't spawn second sets of scythes
+                            timeLeft = 0;
 
                         if (NPC.ai[1] <= 15)
                         {
@@ -1480,7 +1480,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             if (NPC.ai[0] >= 9 && NPC.dontTakeDamage)
             {
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 2; i++)
                 {
                     int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1.5f);
                     Main.dust[d].noGravity = true;

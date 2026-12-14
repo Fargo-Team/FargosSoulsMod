@@ -37,9 +37,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
 
         public static void BeeZone(Vector2 pos, int range, int timer, IEntitySource source)
         {
-            int freq = range / 180;
+            float freq = range / 180f;
             freq = Math.Min(freq, 1);
-            if (Main.rand.NextBool(freq))
+            if (Main.rand.NextBoolLuminance(freq))
             {
                 for (int i = 0; i < 2; i++)
                     SmokeCloudParticle.EasySpawn(pos + Main.rand.NextVector2Circular(range, range), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 60, 0.5f, 1f);

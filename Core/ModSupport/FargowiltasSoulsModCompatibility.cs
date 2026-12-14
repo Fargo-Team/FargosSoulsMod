@@ -84,8 +84,8 @@ namespace FargowiltasSouls
             {"SpiritChampion", 19.4f},
             {"WillChampion", 19.45f},
             // endgame
-            {"CosmosChampion", 21.2f},
-            {"AbomBoss", 22.6f},
+            {"CosmosChampion", 22.6f},
+            {"AbomBoss", 23.6f},
             {"MutantBoss", highAsFuck}
         };
         private void BossChecklistCompatibility()

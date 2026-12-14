@@ -72,7 +72,7 @@ namespace FargowiltasSouls
                 }
                 else
                 {
-                    Debug.Assert(false, "Could not find any mod calls matching this command");
+                     Debug.Assert(false, "Could not find any mod calls matching this command");
                     Instance.Logger.Error("Could not find any mod calls matching this command");
                     return false;
                 }

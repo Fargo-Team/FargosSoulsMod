@@ -455,8 +455,6 @@ namespace FargowiltasSouls
 
                 BossChecklistCompatibility();
 
-                RedemptionSupport.MakeCalls();
-
                 MutantModCalls();
                 BoBWCalls();
 

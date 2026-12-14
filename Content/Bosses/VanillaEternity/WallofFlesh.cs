@@ -520,8 +520,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (!npc.TryGetGlobalNPC<WallofFlesh>(out _))
                     continue;
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, WoFAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
-                #region Draw
                 SpriteBatch spriteBatch = Main.spriteBatch;
                 Vector2 auraPos = npc.Center;
                 float radius = 2000;
@@ -542,12 +540,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 WoFAuraShader.Parameters.maxOpacity = maxOpacity;
 
                 Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, WoFAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
                 WoFAuraShader.Apply();
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-                #endregion Draw
-
                 Main.spriteBatch.End();
             }
         }

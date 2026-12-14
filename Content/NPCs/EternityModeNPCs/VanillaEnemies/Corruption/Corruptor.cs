@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corrupti
                 Vector2 dir = (npc.rotation + MathHelper.PiOver2).ToRotationVector2();
                 float buildup = (AttackTimer - 140) / (220 - 140);
                 int size = (int)(buildup * 16);
-                if (Main.rand.NextBool((int)(0.25f + 0.75f * buildup)))
+                if (Main.rand.NextBoolLuminance(0.25f + 0.75f * buildup))
                 {
                     Dust d = Dust.NewDustDirect(npc.Center + npc.velocity + dir * 30 * npc.scale - Vector2.One * size / 2, size, size, DustID.CursedTorch, dir.X * 3f, dir.Y * 3f, Scale: 2f + 1 * buildup);
                     if (!Main.rand.NextBool(3))

@@ -1,11 +1,26 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class AnglerEnchant : BaseEnchant
     {
+        public override void Load()
+        {
+            base.Load();
+            On_Player.RemoveAnglerAccOptionsFromRewardPool += AnglerRewardHack_Detour;
+        }
+        private void AnglerRewardHack_Detour(On_Player.orig_RemoveAnglerAccOptionsFromRewardPool orig, Player self, List<int> rewards, Item duplicate)
+        {
+            orig(self, rewards, duplicate);
+            if (duplicate.type == ModContent.ItemType<AnglerEnchant>())
+            {
+                rewards.Remove(ItemID.FishingBobber);
+            }
+        }
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

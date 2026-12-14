@@ -256,7 +256,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                     Main.LocalPlayer.mouseInterface = true;
                     if (Main.mouseItem == null || Main.mouseItem.IsAir || BoxofGizmos.GizmoApplicable(Main.mouseItem))
                     {
+                        GizmoAnglerHack.HijackGizmoData = true;
                         ItemSlot.Handle(ref _itemArray[_itemIndex], _itemSlotContext);
+                        GizmoAnglerHack.HijackGizmoData = false;
                     }
                     Item item = _itemArray[_itemIndex];
                     Main.HoverItem = item.Clone();
@@ -350,5 +352,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                 }
             }
         }
+    }
+    public class GizmoAnglerHack : ModSystem
+    {
+        internal static bool HijackGizmoData;
+        public override bool HijackSendData(int whoAmI, int msgType, int remoteClient, int ignoreClient, NetworkText text, int number, float number2, float number3, float number4, int number5, int number6, int number7)
+        {
+            if (msgType == MessageID.SyncChestItem && HijackGizmoData)
+            {
+                HijackGizmoData = false;
+                // Could use a modpacket here if needed
+                return true;
+            }
+            return base.HijackSendData(whoAmI, msgType, remoteClient, ignoreClient, text, number, number2, number3, number4, number5, number6, number7);
+        }
+        /*public override void Load()
+        {
+            IL_Player.DropAnglerAccByMissing += CountBoxofGizmo;
+        }
+        public static void CountBoxofGizmo(ILContext context)
+        {
+            ILCursor cursor = new(context);
+        }*/
     }
 }

@@ -372,7 +372,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 }
                                 NPC.direction = NPC.spriteDirection = NPC.DirectionTo(Main.player[NPC.target].Center).X.NonZeroSign();
                                 Vector2 newPos = NPC.Center;
-                                Main.NewText(newPos.Distance(oldPos));
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime * 0.7f)

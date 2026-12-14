@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class SolarResonance : ModBuff
     {
-        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.SolarResonance.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
     }
     public class VortexResonance : ModBuff
     {
-        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.VortexResonance.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
     }
     public class NebulaResonance : ModBuff
     {
-        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.NebulaResonance.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
     }
     public class StardustResonance : ModBuff
     {
-        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.StardustResonance.KEY;
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

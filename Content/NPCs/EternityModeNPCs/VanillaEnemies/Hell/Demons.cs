@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
             }
 
-            if (npc.type == NPCID.VoodooDemon) //can ignite itself to burn up its doll
+            /*if (npc.type == NPCID.VoodooDemon) //can ignite itself to burn up its doll
             {
                 const int dollBurningTime = 600;
 
@@ -260,7 +260,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                     }
                 }
-            }
+            }*/
             return base.SafePreAI(npc);
         }
 

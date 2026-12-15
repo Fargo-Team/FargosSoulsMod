@@ -283,7 +283,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     // Normal shot
                     if (Timer % (RetiglaiveData.FireballFireRate * RetiglaiveData.SpeedMultiplier) == 0)
                     {
-                        SoundEngine.PlaySound(SoundID.Item75, Projectile.Center);   // change this probably
+                        //SoundEngine.PlaySound(SoundID.Item75, Projectile.Center);   // change this probably
                         if (Projectile.owner == Main.myPlayer)
                         {
                             var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, (n.Center - Projectile.Center).SafeNormalize(Vector2.One) * 30f,

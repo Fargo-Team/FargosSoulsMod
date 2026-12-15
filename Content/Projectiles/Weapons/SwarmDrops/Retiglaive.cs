@@ -283,7 +283,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     // Normal shot
                     if (Timer % (RetiglaiveData.FireballFireRate * RetiglaiveData.SpeedMultiplier) == 0)
                     {
-                        SoundEngine.PlaySound(SoundID.Item75, Projectile.Center);   // change this probably
+                        //SoundEngine.PlaySound(SoundID.Item75, Projectile.Center);   // change this probably
                         if (Projectile.owner == Main.myPlayer)
                         {
                             var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, (n.Center - Projectile.Center).SafeNormalize(Vector2.One) * 30f,
@@ -338,7 +338,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (drawAfterImg)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 for (int i = ProjectileID.Sets.TrailCacheLength[Projectile.type] - 1; i >= 0; i--)
                 {
                     float scaleFactor = ProjectileID.Sets.TrailCacheLength[Projectile.type];

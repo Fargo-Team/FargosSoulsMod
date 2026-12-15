@@ -1092,8 +1092,8 @@ namespace FargowiltasSouls //lets everything access it without using
 
         }
 
-        public static Vector2 FindGround(Vector2 position, bool allowPlatforms = false) => FindGround(position.ToTileCoordinates(), allowPlatforms).ToWorldCoordinates();
-        public static Point FindGround(Point p, bool allowPlatforms = false)
+        public static Vector2 FindGround(Vector2 position, bool allowPlatforms = false, bool up = false) => FindGround(position.ToTileCoordinates(), allowPlatforms, up).ToWorldCoordinates();
+        public static Point FindGround(Point p, bool allowPlatforms = false, bool up = false)
         {
             bool solid(Point po)
             {
@@ -1105,16 +1105,16 @@ namespace FargowiltasSouls //lets everything access it without using
                 Point result = p;
                 if (solid(result))
                 {
-                    while (solid(new(result.X, result.Y - 1)) && result.Y >= 1)
+                    while (solid(new(result.X, result.Y - 1)) && result.Y >= 1 && result.Y < Main.maxTilesY)
                     {
-                        result.Y--;
+                        result.Y -= up.ToDirectionInt();
                     }
                 }
                 else
                 {
-                    while (!solid(new(result.X, result.Y)) && result.Y < Main.maxTilesY)
+                    while (!solid(new(result.X, result.Y)) && result.Y >= 1 && result.Y < Main.maxTilesY)
                     {
-                        result.Y++;
+                        result.Y += up.ToDirectionInt();
                     }
                 }
                 if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))

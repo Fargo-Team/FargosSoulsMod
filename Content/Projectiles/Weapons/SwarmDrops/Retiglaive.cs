@@ -338,7 +338,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (drawAfterImg)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 for (int i = ProjectileID.Sets.TrailCacheLength[Projectile.type] - 1; i >= 0; i--)
                 {
                     float scaleFactor = ProjectileID.Sets.TrailCacheLength[Projectile.type];

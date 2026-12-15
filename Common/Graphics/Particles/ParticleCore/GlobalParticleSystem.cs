@@ -313,9 +313,4 @@ public static class GlobalParticlePools
     public static ParticlePool<Bubble> BubblePool = new(300, () => new Bubble()); // boble pool :)
     public static ParticlePool<BigSparkle> BigSparklePool = new(300, () => new BigSparkle());
     public static ParticlePool<AlphaBloomParticle> AlphaBloomParticlePool = new(50, () => new AlphaBloomParticle());
-    
-
-
-
-    public static ParticlePool<ShockwaveParticle> ShockwaveParticlePool = new(300, () => new ShockwaveParticle());
 }

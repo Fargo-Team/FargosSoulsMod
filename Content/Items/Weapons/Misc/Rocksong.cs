@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Fargowiltas.Common.Systems.Recipes;
 using FargowiltasSouls.Common.Utilities;
+using Humanizer.Localisation.DateToOrdinalWords;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -108,41 +110,65 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             if (Timer <= 0) // proj
             {
-                bool nearGround = false;
+                // this code is fucking stupid.
+                // do not replicate this for anything.
 
-                Vector2 pos = owner.Center;
-                Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
-                tilePos.Y += 1;
-                if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
+                Point center = owner.Center.ToTileCoordinates();
+                Vector2 previousProjPos = Vector2.Zero;
+                int projs = 0;
+
+                bool Shoot(Vector2 pos, Vector2 vel, bool grounded)
                 {
-                    pos = tilePos.ToWorldCoordinates();
-                    if (pos.Distance(owner.Center) < 16 * 8)
+                    if (projs > 0 && pos.DistanceSQ(previousProjPos) < 32 * 32)
                     {
-                        nearGround = true;
+                        return false;
                     }
+                    previousProjPos = pos;
+                    Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos + new Vector2(8, -8), vel * Main.rand.NextFloat(4.5f, 8.5f), ModContent.ProjectileType<RocksongProj>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: grounded.ToInt());
+                    return true;
                 }
 
-                int amt = nearGround ? 2 : 1;
-                for (int i = 0; i < amt; i++)
+                for (int i = 1; i < 10; i++)
                 {
-                    int minBound = !nearGround || i == 0 ? -16 * 4 : 16;
-                    int maxBound = !nearGround || i != 0 ? 16 * 4 : -16;
-                    pos = owner.Center;
-                    bool ground = false;
-                    for (int atp = 0; atp < 50; atp++)
+                    if (projs >= 2)
+                        break;
+                    for (int j = 0; j < 100; j++)
                     {
-                        pos = owner.Center + Vector2.UnitX * Main.rand.NextFloat(minBound, maxBound);
-                        var pos2 = FargoSoulsUtil.FindGround(pos);
-                        if (Math.Abs(pos2.Y - owner.Center.Y) < 16 * 8)
-                        {
-                            pos = pos2;
-                            ground = true;
+                        if (projs >= 2)
                             break;
+                        int rand = Main.rand.Next(-4, 5);
+                        Point down = new(center.X + rand, center.Y + i);
+                        Point up = new(center.X + rand, center.Y - i);
+                        Point left = new(center.X - i, center.Y + rand);
+                        Point right = new(center.X + i, center.Y + rand);
+                        if (WorldGen.SolidTile(down) && !WorldGen.SolidTile(down.X, down.Y - 1))
+                        {
+                            if (Shoot(down.ToWorldCoordinates(), -Vector2.UnitY, true))
+                            projs++;
+                            continue;
+                        }
+                        if (WorldGen.SolidTile(up) && !WorldGen.SolidTile(up.X, up.Y + 1))
+                        {
+                            if (Shoot(up.ToWorldCoordinates(), Vector2.UnitY, true))
+                                projs++;
+                            continue;
+                        }
+                        if (WorldGen.SolidTile(left) && !WorldGen.SolidTile(left.X + 1, left.Y))
+                        {
+                            if (Shoot(left.ToWorldCoordinates(), Vector2.UnitX, true))
+                                projs++;
+                            continue;
+                        }
+                        if (WorldGen.SolidTile(right) && !WorldGen.SolidTile(right.X - 1, right.Y))
+                        {
+                            if (Shoot(right.ToWorldCoordinates(), -Vector2.UnitX, true))
+                                projs++;
+                            continue;
                         }
                     }
-
-                    Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos + new Vector2(8, -8), -Vector2.UnitY * Main.rand.NextFloat(4.5f, 8.5f), ModContent.ProjectileType<RocksongProj>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: ground.ToInt());
                 }
+                if (projs == 0)
+                    Shoot(owner.Center + Vector2.UnitX * owner.direction * (owner.direction < 0 ? 30 : 18), -Vector2.UnitY, false);
             }
 
             Timer += owner.FargoSouls().CachedAttackSpeed;

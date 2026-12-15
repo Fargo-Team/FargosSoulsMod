@@ -257,6 +257,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f, bool fastY = false)
         {
+            float accel = 1f * speedModifier;
+            float decel = 1.5f * speedModifier;
+            float resistance = NPC.velocity.Length() * accel / (35f * speedModifier);
+            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, targetPos, NPC.velocity, accel - resistance, decel + resistance, true);
+
+            /*
             if (NPC.Center.X < targetPos.X)
             {
                 NPC.velocity.X += speedModifier;
@@ -285,6 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 NPC.velocity.X = cap * Math.Sign(NPC.velocity.X);
             if (Math.Abs(NPC.velocity.Y) > cap)
                 NPC.velocity.Y = cap * Math.Sign(NPC.velocity.Y);
+            */
         }
 
         public override void FindFrame(int frameHeight)

@@ -2,7 +2,6 @@
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;

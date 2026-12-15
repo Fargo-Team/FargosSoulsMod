@@ -1,10 +1,9 @@
 using Fargowiltas.Common.Systems.Collections;
- 
+
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

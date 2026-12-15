@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;

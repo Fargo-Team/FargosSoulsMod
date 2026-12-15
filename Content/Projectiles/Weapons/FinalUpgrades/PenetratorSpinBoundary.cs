@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
                 if (++Projectile.localAI[0] > 5)
                 {
-                    SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item84 with { Pitch = 0.3f, Volume = 0.8f }, Projectile.Center);
                     Projectile.localAI[0] = -5;
                     for (int j = -1; j <= 1; j += 2)
                     {

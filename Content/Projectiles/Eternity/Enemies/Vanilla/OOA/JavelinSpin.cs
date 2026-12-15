@@ -1,6 +1,5 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
@@ -52,7 +51,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                 {
                     if (Vector2.Distance(x.Center, npc.Center) <= distance)
                     {
-                        new SmallSparkle(x.Center, Vector2.UnitX, Color.White, 1f, 10).Spawn();
+                        ParticleSpawnSettings settings = new()
+                        {
+                            SpawnPosition = x.Center,
+                            Velocity = Vector2.UnitX,
+                            DrawColor = Color.White,
+                            Scale = Vector2.One,
+                            Lifetime = 10,
+                            Rotation = 0
+                        };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                         SoundEngine.PlaySound(SoundID.Item52 with { Pitch = -0.3f }, Projectile.Center);
                         SoundEngine.PlaySound(SoundID.Item13 with { Volume = 0.7f }, Projectile.Center);
 

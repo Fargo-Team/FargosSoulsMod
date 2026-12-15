@@ -1,4 +1,5 @@
 ﻿
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -277,7 +278,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Color color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.4f);
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             RenderGlow();
             Main.spriteBatch.ResetToDefault();
 

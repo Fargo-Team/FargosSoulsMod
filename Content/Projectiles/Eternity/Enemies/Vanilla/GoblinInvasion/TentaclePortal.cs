@@ -82,7 +82,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             }
             if (whiteness > 0)
             {
-                Main.spriteBatch.PrepareForShaders();
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 ArmorShaderData shader3 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
                 shader3.Apply(Projectile, new Terraria.DataStructures.DrawData?());
                 Main.EntitySpriteDraw(portal.Value,

@@ -2,7 +2,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Primitives;
-using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -130,7 +129,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 if (p.ModProjectile is MutantMark3 mproj)
                 {
-                    Main.spriteBatch.Begin();
+                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, Main.Rasterizer, null, Main.GameViewMatrix.ZoomMatrix);
                     mproj.DrawFunc(p);
                     Main.spriteBatch.End();
                 }

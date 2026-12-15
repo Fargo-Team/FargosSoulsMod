@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Main.myPlayer == Projectile.owner)
             {
-                Projectile.spriteDirection = Projectile.direction = Projectile.HorizontalDirectionTo(Main.MouseWorld).NonZeroSign();
+                Projectile.spriteDirection = Projectile.direction = Projectile.DirectionTo(Main.MouseWorld).X.NonZeroSign();
                 Projectile.rotation = Projectile.DirectionTo(Main.MouseWorld).ToRotation();
 
                 if (regurg != null && Timer >= 10) //checks if player can shoot etc

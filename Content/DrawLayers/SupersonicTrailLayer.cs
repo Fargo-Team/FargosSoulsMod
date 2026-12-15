@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.DrawLayers
         }
     }*/
 
-    //drawplayer approach that is less likely to break but wont copy modded layers like SoulsWingLayers
+    //drawplayer approach that is less likely to break but wont copy modded layers like SoulsWingLayers, but ModifyEquipDraw does work so no issue
     public class SupersonicTrailLayer : ModPlayer
     {
         public Color TrailColor = Color.White;
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.DrawLayers
             for (int i = 0; i < drawInfo.DrawDataCache.Count; i++)
             {
                 var value = drawInfo.DrawDataCache[i];
-                value.shader = 108;
+                value.shader = 108; //color only dye id
                 value.color = TrailColor;
                 drawInfo.DrawDataCache[i] = value;
             }

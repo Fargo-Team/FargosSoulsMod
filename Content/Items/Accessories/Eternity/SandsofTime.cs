@@ -1,8 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;

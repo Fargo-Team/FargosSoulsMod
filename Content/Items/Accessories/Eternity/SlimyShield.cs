@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -75,9 +74,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 if (n.knockBackResist > 0f)
                 {
                     float strength = 7f;
-                    n.velocity = new Vector2(-n.HorizontalDirectionTo(player.Bottom) * strength, -1.4f * strength) * MathHelper.Lerp(n.knockBackResist, 1f, 0.5f);
+                    n.velocity = new Vector2(-n.DirectionTo(player.Bottom).X * strength, -1.4f * strength) * MathHelper.Lerp(n.knockBackResist, 1f, 0.5f);
                 }
-                n.SimpleStrikeNPC(BaseDamage(player), n.HorizontalDirectionTo(player.Bottom).NonZeroSign(), damageVariation: true);
+                n.SimpleStrikeNPC(BaseDamage(player), n.DirectionTo(player.Bottom).X.NonZeroSign(), damageVariation: true);
                 n.AddBuff(BuffID.Slimed, 300);
             }
 

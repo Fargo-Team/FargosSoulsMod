@@ -106,5 +106,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         {
             Utils.DrawBorderString(spriteBatch, Charge.ToString(), position - Vector2.UnitX * 15 * scale, Color.SandyBrown, scale: 0.75f);
         }
+        public static int SavedAmmo = -1;
+        public override void PreReforge()
+        {
+            SavedAmmo = Charge;
+        }
+        public override void PostReforge()
+        {
+            if (SavedAmmo != -1)
+                Charge = SavedAmmo;
+        }
     }
 }

@@ -109,9 +109,10 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                     d.noGravity = true;
                 }
 
-                if (StarIframes > 0 && Projectile.IsFinalExtraUpdate())
+                // last extra update
+                if (StarIframes > 0 && Projectile.numUpdates == -1)
                     StarIframes--;
-                if (VisualHitTimer > 0 && Projectile.IsFinalExtraUpdate())
+                if (VisualHitTimer > 0 && Projectile.numUpdates == -1)
                     VisualHitTimer--;
 
                 if (StarIframes <= 0)

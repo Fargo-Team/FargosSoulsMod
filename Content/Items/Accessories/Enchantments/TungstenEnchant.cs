@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -90,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (!HasEffectEnchant(player))
                 return;
-            if (projectile != null && (projectile.FargoSouls().TungstenAffected || ProjectileID.Sets.IsAWhip[projectile.type]))
+            if (projectile != null && (projectile.IsMinionOrSentryRelated || (projectile.FargoSouls().TungstenAffected || ProjectileID.Sets.IsAWhip[projectile.type])))
                 return;
             if (item != null && FargoGlobalItem.TungstenCondition(item) && player.HasEffect<TungstenEffect>())
                 return;

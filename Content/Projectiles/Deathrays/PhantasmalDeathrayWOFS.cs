@@ -1,7 +1,10 @@
 ﻿ 
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
@@ -31,7 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             else
             {
-                Projectile.Center = npc.Center + (npc.width - 48) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
+                Projectile.Center = npc.Center + (npc.width - 52) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
             }
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
@@ -93,6 +96,16 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
+
+            if (endOpacity < 0)
+            {
+                endOpacity++;
+            }
+            if (Projectile.localAI[0] >= 45)
+            {
+                endOpacity = 1;
+                startOpacity -= 0.3f;
+            }
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -102,6 +115,44 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
         public override bool? CanDamage()
         {
+            return false;
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.MutantDeathrayTelegraph.Parameters>? Deathray;
+        private float startOpacity = 1;
+        private float endOpacity = -10;
+        private float multOpacity = 1;
+        public float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale;
+            return width * 3;
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = Color.OrangeRed;
+            col.A = 255;
+            return col;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.Projectiles.MutantDeathrayTelegraph.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Deathray.Parameters.laserDirection = Projectile.velocity;
+            Deathray.Parameters.screenPosition = Main.screenPosition;
+            Deathray.Parameters.opacity1 = startOpacity;
+            Deathray.Parameters.opacity2 = endOpacity;
+            Deathray.Parameters.opacity3 = multOpacity;
+            Deathray.Parameters.color2 = new Vector4(1, 0.737f, 0.255f, 1);
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Projectile.Size * 0, Deathray.Shader, 100, BlendState.AlphaBlend);
+
             return false;
         }
     }

@@ -1,7 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;

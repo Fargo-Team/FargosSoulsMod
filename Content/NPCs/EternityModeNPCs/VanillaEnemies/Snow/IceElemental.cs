@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -52,7 +53,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     {
                         float rot = (MathHelper.TwoPi / 10f) * i;
                         //float rot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                        new SmallSparkle(npc.Center, 3 * Vector2.UnitX.RotatedBy(rot), Color.Blue, 1f, 25).Spawn();
+                        ParticleSpawnSettings settings = new()
+                        {
+                            SpawnPosition = npc.Center,
+                            Velocity = 3f * Vector2.UnitX.RotatedBy(rot),
+                            DrawColor = Color.Blue,
+                            Scale = Vector2.One,
+                            Lifetime = 25,
+                            Rotation = 0
+                        };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                     }
                 }
                 else

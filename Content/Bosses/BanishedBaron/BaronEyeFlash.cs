@@ -1,9 +1,6 @@
 ﻿using FargowiltasSouls.Common.Utilities;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
@@ -61,7 +58,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Texture2D star = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             Rectangle rect = new(0, 0, star.Width, star.Height);
             float scale = Projectile.scale * Main.rand.NextFloat(1.2f, 1.4f);

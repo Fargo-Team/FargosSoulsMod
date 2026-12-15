@@ -106,7 +106,8 @@ namespace FargowiltasSouls
             SpriteEffects effects = spriteDir > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             if (additiveGlow)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             }
             for (int j = 0; j < 12; j++)
             {
@@ -134,7 +135,8 @@ namespace FargowiltasSouls
 
             if (additiveGlow)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             }
 
             for (int j = 0; j < 12; j++)
@@ -177,7 +179,8 @@ namespace FargowiltasSouls
 
             if (additiveTrail)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             }
             for (int i = 0; i < trailLength.Value; i++)
             {

@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         NPC lifelight = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<Lifelight>());
                         if (lifelight != null && lifelight.active)
                         {
-                            Projectile.rotation = lifelight.As<Lifelight>().GunRotation;
+                            Projectile.rotation = (lifelight?.ModNPC as Lifelight).GunRotation;
                             Projectile.Center = lifelight.Center;
                         }
                     }

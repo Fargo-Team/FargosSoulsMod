@@ -1,5 +1,4 @@
-﻿using Fargowiltas;
-using Terraria.GameContent.ItemDropRules;
+﻿using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
 
 namespace FargowiltasSouls.Core.ItemDropRules.Conditions

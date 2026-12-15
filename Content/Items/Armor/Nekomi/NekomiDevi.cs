@@ -161,7 +161,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             Rectangle rectangle = new(80 * (Projectile.spriteDirection == -1 ? 3 : 2), 64 * Projectile.frame, 80, 64);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            Main.spriteBatch.PrepareForShaders();
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.PinkDye);
             shader.Apply(Projectile, new Terraria.DataStructures.DrawData?());
 

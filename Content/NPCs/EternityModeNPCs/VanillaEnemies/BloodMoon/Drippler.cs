@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                                 float randRot = Main.rand.NextFloat(-MathHelper.TwoPi, MathHelper.TwoPi);
                                 Vector2 rot = Vector2.UnitX.RotatedBy(randRot);
                                 Player player = Main.player[npc.target];
-                                new SmokeCloudParticle(npc.Center + Main.rand.NextVector2Circular(npc.width / 3, npc.width / 3), npc.DirectionTo(player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.2f) * 4, Color.Crimson, 40, 0.25f, 1.02f).Spawn();
+                                SmokeCloudParticle.EasySpawn(npc.Center + Main.rand.NextVector2Circular(npc.width / 3, npc.width / 3), npc.DirectionTo(player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.2f) * 4, Color.Crimson, 40, 0.25f, 1.02f);
                             }
                         }
                         if (ShotTimer >= start + teleTime && (ShotTimer - start - teleTime) % freqer == 0)

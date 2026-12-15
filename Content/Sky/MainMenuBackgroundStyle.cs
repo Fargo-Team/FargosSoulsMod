@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Sky.Mutant;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ModLoader;
 

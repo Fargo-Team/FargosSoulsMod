@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Assets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -77,7 +76,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 if (TeleDashTimer < 390)
                 {
                     npc.velocity = Vector2.Zero;
-                    npc.spriteDirection = npc.direction = Math.Sign(npc.HorizontalDirectionTo(Pos1));
+                    npc.spriteDirection = npc.direction = npc.DirectionTo(Pos1).X.NonZeroSign();
                     npc.rotation = npc.SafeDirectionTo(Pos1).ToRotation() + (npc.spriteDirection == -1 ? MathHelper.Pi : 0);
                 }
                 if (TeleDashTimer >= 390)
@@ -140,7 +139,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D shine = MiscTexturesRegistry.ShineFlareTexture.Value;
+            Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
             if (TeleDashTimer >= 360 && TeleDashTimer <= 375)
             {
                 Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;

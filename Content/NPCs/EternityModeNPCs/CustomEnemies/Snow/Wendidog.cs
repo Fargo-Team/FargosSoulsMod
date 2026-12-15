@@ -1,6 +1,4 @@
-﻿using Daybreak.Common.Features.Hooks;
- 
-using FargowiltasSouls.Content.Items.Armor;
+﻿using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

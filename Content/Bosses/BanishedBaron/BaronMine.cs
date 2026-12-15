@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -128,11 +128,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                             pos.Y = Math.Min(pos.Y, FargoSoulsUtil.FindGround(pos).Y);
                             pos.Y += Main.rand.Next(-6, 6);
-                            Particle p = new Bubble(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
-                            p.Spawn();
+                            Bubble.Spawn(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
 
-                            p = new SmokeCloudParticle(pos, -Vector2.UnitY * 16, Color.WhiteSmoke, 60, 0.4f, 1f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(pos, -Vector2.UnitY * 16, Color.WhiteSmoke, 60, 0.4f, 1f);
                         }
                         Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Water, 0, -24, 0, default, 1f);
                     }
@@ -222,8 +220,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     vel /= 1.2f;
                     Vector2 cloudoffset = Main.rand.NextVector2Circular(200f, 200f);
                     cloudoffset /= 30;
-                    var p = new SmokeCloudParticle(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
                 }
                 for (int i = 1; i <= 3; i++)
                 {

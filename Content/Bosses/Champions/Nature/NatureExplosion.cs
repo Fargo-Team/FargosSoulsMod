@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 });
             }
 
-            new AlphaBloomParticle(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30).Spawn();
+            AlphaBloomParticle.Spawn(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30);
 
             for (int i = 0; i < 200; i++)
             {

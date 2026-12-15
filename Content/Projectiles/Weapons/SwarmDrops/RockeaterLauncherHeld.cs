@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -41,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Vector2 center = player.RotatedRelativePoint(player.MountedCenter, true);
 
-            Projectile.direction = player.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).NonZeroSign();
+            Projectile.direction = player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).X.NonZeroSign();
             Projectile.velocity = center.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width));
 
             for (int i = 0; i < 5; i++)

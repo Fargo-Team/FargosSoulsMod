@@ -1,8 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
+﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.StateMachine;
+using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core;
-using Luminance.Common.StateMachines;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
@@ -115,7 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 LockVector1 = Player.Top - Vector2.UnitY * 250;
                 NPC.velocity.Y = -4;
                 NPC.velocity.X /= 2;
-                if (NPC.velocity.X.NonZeroSign() != NPC.HorizontalDirectionTo(Player.Center))
+                if (NPC.velocity.X.NonZeroSign() != NPC.DirectionTo(Player.Center).X.NonZeroSign())
                     NPC.velocity.X = 0;
             });
 

@@ -2,8 +2,6 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Assets;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
@@ -107,7 +105,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (AttackTimer >= 8 * 60 && AttackTimer <= 8 * 60 + 15)
             {
                 Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;
-                Texture2D shine = MiscTexturesRegistry.ShineFlareTexture.Value;
+                Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
                 float flarescale = Math.Abs((AttackTimer - 485));
                 for (int i = 0; i < 1; i++)
                 {

@@ -71,7 +71,7 @@ public abstract class BaseParticle : IPooledParticle, IParticle
         Position += Velocity;
         Time++;
         if (Time >= Lifetime)
-            ShouldBeRemovedFromRenderer = true;
+            Kill();
     }
 
     /// <summary>
@@ -105,6 +105,11 @@ public abstract class BaseParticle : IPooledParticle, IParticle
     {
         ShouldBeRemovedFromRenderer = true;
         IsRestingInPool = true;
+    }
+
+    public void Kill()
+    {
+        ShouldBeRemovedFromRenderer = true;
     }
 
     public void MapSpawnSettings(ParticleSpawnSettings settings)

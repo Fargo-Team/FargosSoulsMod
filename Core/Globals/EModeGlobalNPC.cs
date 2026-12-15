@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Fargowiltas;
 using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Achievements.Boss;
@@ -13,11 +12,8 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
-using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -170,9 +166,20 @@ namespace FargowiltasSouls.Core.Globals
                 if (BeetleDefenseAura)
                 {
                     Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(1.6f, 2.4f));
-                    Particle p = new SmallSparkle(pos + npc.velocity, vel, Color.DarkCyan, scale, Main.rand.Next(20, 30));
-                    if (Main.rand.NextBool(5)) p.Spawn();
 
+                    if (Main.rand.NextBool(5))
+                    {
+                        ParticleSpawnSettings settings = new()
+                        {
+                            SpawnPosition = pos + npc.velocity,
+                            Velocity = vel,
+                            DrawColor = Color.DarkCyan,
+                            Scale = Vector2.One * scale,
+                            Lifetime = Main.rand.Next(20, 30),
+                            Rotation = 0
+                        };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                    }
                     //knockback res up
                     if (BeetleTimer != 1)
                     {

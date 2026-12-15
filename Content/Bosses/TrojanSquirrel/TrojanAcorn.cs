@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;

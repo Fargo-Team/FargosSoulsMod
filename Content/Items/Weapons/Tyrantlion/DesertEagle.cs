@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -57,7 +56,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             else
             {
                 Vector2 dir = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
-                player.direction = player.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition()).NonZeroSign();
+                player.direction = player.DirectionTo(player.FargoSouls().GetLocalMousePosition()).X.NonZeroSign();
                 player.itemRotation = (float)Math.Atan2(dir.Y * player.direction, dir.X * player.direction) - player.fullRotation;
             }
 

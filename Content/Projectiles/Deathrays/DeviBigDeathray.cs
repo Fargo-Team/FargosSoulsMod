@@ -159,9 +159,14 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
             Shader.Apply();
 
-            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(24, drawDistance);
+            Vector2 laserStart = Projectile.Center;
+            Vector2 laserEnd = laserStart + Projectile.velocity.SafeNormalize(Vector2.Zero) * drawDistance;
 
-            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 60, BlendState.AlphaBlend);
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < 24; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(24 - 1f)));
+
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 60, BlendState.AlphaBlend);
 
             return false;
         }

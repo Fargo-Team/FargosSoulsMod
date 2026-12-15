@@ -21,14 +21,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             Asset<Texture2D> glow = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/AdditiveTextures/Bloom");
             if (AttackTimer >= 2)
             {
-                spriteBatch.UseBlendState(BlendState.Additive);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 float opacity = 1;
                 if (AttackTimer > 300)
                 {
                     opacity = MathHelper.Lerp(1, 0, (AttackTimer - 300) / 60f);
                 }
                 spriteBatch.Draw(glow.Value, npc.Center - Main.screenPosition, null, Color.Orange * (MathHelper.Lerp(0, 0.3f, AttackTimer / 300f)) * opacity, 0, glow.Size() / 2, 8.3f, SpriteEffects.None, 1);
-                spriteBatch.UseBlendState(BlendState.AlphaBlend);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }

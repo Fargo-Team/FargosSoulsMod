@@ -1,6 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -58,11 +57,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Vector2 center = owner.Center;
             Vector2 vel = Vector2.UnitX.RotatedBy(rot + (MathHelper.TwoPi * timer / rotTime));
             Projectile.Center = center + dist * vel;
-            Projectile.spriteDirection = -1 * (int)Projectile.HorizontalDirectionTo(center);
+            Projectile.spriteDirection = -1 * (int)Projectile.DirectionTo(center).X.NonZeroSign();
 
             Color sparkColor = Color.Lerp(Color.White, Color.DarkViolet, 0.7f);
-            new ElectricSpark(Projectile.Center - 13 * vel.RotatedBy(MathHelper.PiOver2), 0.5f * vel.RotatedBy(MathHelper.PiOver2), sparkColor, 0.8f, 9).Spawn();
-            new ExpandingBloomParticle(Projectile.Center, Vector2.Zero, sparkColor, Vector2.One, Vector2.Zero, 15).Spawn();
+            ElectricSpark.Spawn(Projectile.Center - 13 * vel.RotatedBy(MathHelper.PiOver2), 0.5f * vel.RotatedBy(MathHelper.PiOver2), sparkColor, 0.8f, 9);
+            ExpandingBloomParticle.Spawn(Projectile.Center, Vector2.Zero, sparkColor, Vector2.One, Vector2.Zero, 15);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

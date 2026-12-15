@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -20,6 +16,10 @@ using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -262,7 +262,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
                         if (Counter == 0) // go diagonally top left of player
                         {
-                            Vector2 desiredPos = player.Center - Vector2.UnitY * 800 + Vector2.UnitX * 1200 * player.HorizontalDirectionTo(NPC.Center);
+                            Vector2 desiredPos = player.Center - Vector2.UnitY * 800 + Vector2.UnitX * 1200 * player.DirectionTo(NPC.Center).X.NonZeroSign();
                             NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 1f, 1f, false);
 
                             if (NPC.Distance(desiredPos) < 300)
@@ -307,8 +307,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
                                 for (int i = 0; i < 8; i++)
                                 {
-                                    var part = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitY * Main.rand.NextFloat(10f, 60f), Color.Lerp(Color.DarkGray, Color.Brown, 0.2f), 40, 0.55f, 1f);
-                                    part.Spawn();
+                                    SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Vector2.UnitY * Main.rand.NextFloat(10f, 60f), Color.Lerp(Color.DarkGray, Color.Brown, 0.2f), 40, 0.55f, 1f);
                                 }
                                 
                             }
@@ -614,7 +613,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             //lightning dash
             if (LightningDraw > 0)
             {
-                Main.spriteBatch.PrepareForShaders();
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.CyanDye);
                 shader.Apply(NPC, new Terraria.DataStructures.DrawData?());
                 Main.spriteBatch.Draw(glowmask, NPC.GetDrawPosition(), rectangle, Color.White * LightningDraw, NPC.rotation, origin2, NPC.scale, effects, 0);

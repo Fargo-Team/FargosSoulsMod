@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void SetStaticDefaults()
         {
             ArmorIDs.Legs.Sets.HidesBottomSkin[Item.legSlot] = true;
+            ArmorIDs.Legs.Sets.OverridesLegs[Item.legSlot] = true;
         }
         public override void SetDefaults()
         {

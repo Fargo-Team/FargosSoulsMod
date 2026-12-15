@@ -1,19 +1,10 @@
-﻿
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -80,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
             {
 
-                Projectile.velocity = Vector2.UnitX * npc.HorizontalDirectionTo(p.Center);
+                Projectile.velocity = Vector2.UnitX * npc.DirectionTo(p.Center).X;
                 Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
                 int delayTime = ModeHandler.MasochistMode ? 60 : 100;
                 int totalTime = 600;
@@ -96,7 +87,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (SubTimer < casts)
                         {
                             for (int i = 0; i < 3; i++)
-                                new SmallSparkle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(4, 4) + npc.velocity, Color.Red, 0.5f, 15, 0, 0, true, Color.White).Spawn();
+                            {
+                                ParticleSpawnSettings settings = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Main.rand.NextVector2Circular(4, 4) + npc.velocity, DrawColor = Color.Red, Scale = Vector2.One / 2, Lifetime = 15, Rotation = 0 };
+                                SparkleParticleEmitter.SpawnSmallSparkleWithBloom(settings, rotationSpeed: 0, bloomColor: Color.White);
+                            }
                         }
                         else
                         {
@@ -108,7 +102,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Vector2 spawnVel = Vector2.UnitX * npc.HorizontalDirectionTo(p.Center).NonZeroSign();
+                            Vector2 spawnVel = Vector2.UnitX * npc.DirectionTo(p.Center).X.NonZeroSign();
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Projectile.Center, spawnVel, ModContent.ProjectileType<DeviRay>(), Projectile.damage, 0f, Main.myPlayer, 0, npc.whoAmI, npc.target);
                         }
                     }

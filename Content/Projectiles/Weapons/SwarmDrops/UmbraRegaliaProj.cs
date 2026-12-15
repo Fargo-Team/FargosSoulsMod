@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.Reworks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -37,6 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.localNPCHitCooldown = 150;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.hide = true;
+            Projectile.ownerHitCheck = true;
             Projectile.noEnchantmentVisuals = true;
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -67,6 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (thrown > 0)
             {
+                Projectile.ownerHitCheck = false;
                 Projectile.scale = 1.1f; //override tungsten intentionally, thrown weapons not meant to be boosted
                 ThrownAI();
                 return false;

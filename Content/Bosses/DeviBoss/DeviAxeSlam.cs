@@ -1,12 +1,14 @@
-﻿using System;
+﻿
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -185,15 +187,14 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 {
                                     pos = Projectile.Center + Main.rand.NextVector2Circular(4, 4);
                                     fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
-                                    FireParticle fire = new(pos, 40f * (pos - Projectile.Center).SafeNormalize(Vector2.One) * (2 + 0.5f * (pos - Projectile.Center).Length()) * Main.rand.NextFloat(0.2f, 0.5f), fireColor, 4 * (int)(Main.rand.Next(25, 40)), 0.5f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: true);
-                                    fire.Spawn();
+                                    FireParticle.Spawn(pos, 40f * (pos - Projectile.Center).SafeNormalize(Vector2.One) * (2 + 0.5f * (pos - Projectile.Center).Length()) * Main.rand.NextFloat(0.2f, 0.5f), fireColor, 4 * (int)(Main.rand.Next(25, 40)), 0.5f * Main.rand.NextFloat(0.25f, 0.75f), invertOpacity: true);
                                 }
                                 
 
                                 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                                 fireColor = Color.Lerp(Color.LightPink, Color.Red, 0.2f * Main.rand.NextFloat());
-                                var part = new SmokeCloudParticle(pos, 0.2f * (pos - Projectile.Center) * Main.rand.NextFloat(0.2f, 0.5f), fireColor, 60, 0.5f * Projectile.scale, 1f);
-                                part.Spawn();
+                                SmokeCloudParticle.EasySpawn(pos, 0.2f * (pos - Projectile.Center) * Main.rand.NextFloat(0.2f, 0.5f), fireColor, 60, 0.5f * Projectile.scale, 1f);
+                                
                             }
 
                             npc.velocity *= 0f;

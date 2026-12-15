@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

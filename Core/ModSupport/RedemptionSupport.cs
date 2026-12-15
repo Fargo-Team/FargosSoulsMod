@@ -1,4 +1,12 @@
-﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
@@ -6,12 +14,17 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using System.Collections.Generic;
+using System.Reflection;
+using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModSupport
 {
-    public class RedemptionSupport
+    public class RedemptionSupport : ModSystem
     {
+
         public static Mod redemptionMod => FargowiltasSouls.RedemptionMod;
 
         public static class ElementID
@@ -33,8 +46,10 @@ namespace FargowiltasSouls.Core.ModSupport
             public const short Explosive = 15;
         }
 
-        public static void MakeCalls()
+        public override void PostSetupContent()
         {
+            if (redemptionMod == null)
+                return;
             //king slime
             AddElementToItem(ModContent.ItemType<SlimeKingsSlasher>(), ElementID.Water, true);
             AddElementToItem(ModContent.ItemType<SlimeSlingingSlasher>(), ElementID.Water, true);
@@ -228,5 +243,74 @@ namespace FargowiltasSouls.Core.ModSupport
 
 
 
+    }
+
+    public class RedemptionSupportBalance : GlobalNPC
+    {
+
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.RedemptionMod != null;
+        public override void SetDefaults(NPC npc)
+        {
+            if (npc.type == ModContent.NPCType<CosmosChampion>())
+                npc.lifeMax = (int)(npc.lifeMax * 1.5f);
+            if (npc.type == ModContent.NPCType<AbomBoss>())
+                npc.lifeMax = (int)(npc.lifeMax * 1.5f);
+            if (npc.type == ModContent.NPCType<MutantBoss>())
+                npc.lifeMax = (int)(npc.lifeMax * 2f);
+        }
+    }
+    public class RedemptionSupportRecipes : ModSystem
+    {
+        public HashSet<int> T1 => [
+            ModContent.ItemType<BerserkerSoul>(),
+            ModContent.ItemType<SnipersSoul>(),
+            ModContent.ItemType<ArchWizardsSoul>(),
+            ModContent.ItemType<ConjuristsSoul>(),
+            ModContent.ItemType<ColossusSoul>(),
+            ModContent.ItemType<SupersonicSoul>(),
+            ModContent.ItemType<FlightMasterySoul>()
+            ];
+        public HashSet<int> T2 => [
+            ModContent.ItemType<TerrariaSoul>(),
+            ModContent.ItemType<MasochistSoul>(),
+            ModContent.ItemType<UniverseSoul>(),
+            ModContent.ItemType<DimensionSoul>(),
+            ModContent.ItemType<BurningDesire>()
+            ];
+        private FieldInfo downedNebuleus;
+        private FieldInfo downedOmega4;
+        public override void Load()
+        {
+            if (ModLoader.TryGetMod("Redemption", out Mod redemption))
+            {
+                var downed = redemption.Code.GetType("Redemption.Globals.RedeBossDowned");
+                if (downed != null)
+                {
+                    downedNebuleus = downed.GetField("downedNebuleus", FargoSoulsUtil.UniversalBindingFlags);
+                    downedOmega4 = downed.GetField("downedOmega4", FargoSoulsUtil.UniversalBindingFlags);
+                }
+                
+            }
+            
+        }
+        public override void PostAddRecipes()
+        {
+            if (FargowiltasSouls.RedemptionMod == null)
+                return;
+            foreach (Recipe recipe in Main.recipe)
+            {
+                int type = recipe.createItem.type;
+                if (type < ItemID.Count || type == ModContent.ItemType<EternitySoul>())
+                    continue;
+                if (T2.Contains(type)) // t2, lock behind OS
+                {
+                    recipe.AddCondition(new Condition("Defeat 4th Omega Prototype", () => (bool)downedOmega4.GetValue(null)));
+                }
+                else if (T1.Contains(type) || recipe.createItem?.ModItem is BaseForce) // t1, lock behind nebuleus
+                {
+                    recipe.AddCondition(new Condition("Defeat Nebuleus", () => (bool)downedNebuleus.GetValue(null)));
+                }
+            }
+        }
     }
 }

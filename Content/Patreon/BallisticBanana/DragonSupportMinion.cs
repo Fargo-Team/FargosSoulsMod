@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -80,7 +81,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 if (Projectile.Distance(closestMinion.Center) > 320)
                     Movement(closestMinion.Center);
                 else Movement(closestMinion.Center - Projectile.SafeDirectionTo(closestMinion.Center) * 200);
-                Projectile.direction = (int)Projectile.HorizontalDirectionTo(closestMinion.Center).NonZeroSign();
+                Projectile.direction = (int)Projectile.DirectionTo(closestMinion.Center).X.NonZeroSign();
 
                 float offset = (Math.Abs(Projectile.frame - 4) - 2) * 5;
                 Vector2 mouth = new(Projectile.Center.X + 16 * Projectile.direction + (offset / 2), Projectile.Center.Y + offset);
@@ -88,7 +89,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 if (ShotTimer-- <= ShotCooldown(Projectile) / 4)
                 {
                     if (ShotTimer % 2 == 0)
-                        new FlameParticle(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, rotateToVelocity: true, useBloom: true, bloomColor: Color.Red).Spawn();
+                        FlameParticle.Spawn(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, rotateToVelocity: true, useBloom: true, bloomColor: Color.Red);
 
                     //new SparkParticle(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, true, Color.Red).Spawn();
                     Lighting.AddLight(mouth, TorchID.Orange);
@@ -293,7 +294,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                     if (Main.rand.NextBool(10))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(projectile.Hitbox);
-                        new FlameParticle(pos, projectile.velocity / 10, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red).Spawn();
+                        FlameParticle.Spawn(pos, projectile.velocity / 10, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red);
                     }
                 }
             }
@@ -312,7 +313,6 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             if (Main.rand.NextBool(5) && DragonBuffTime > 0)
             {
                 modifiers.SetCrit();
-                modifiers.SetCritOverride(true); //automatically ignores crit damage reduction of spider ench
             }
         }
     }

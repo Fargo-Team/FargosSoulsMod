@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     if (State == 0)
                         State = 1;
                     npc.ai[0] = 0;
-                    npc.direction = (int)npc.HorizontalDirectionTo(crystalCenter);
+                    npc.direction = (int)npc.DirectionTo(crystalCenter).X.NonZeroSign();
                     npc.spriteDirection = npc.direction;
                     npc.velocity *= 0.8f;
                     if (npc.Center.Y - crystalCenter.Y < 50 && crystalDist < 100)

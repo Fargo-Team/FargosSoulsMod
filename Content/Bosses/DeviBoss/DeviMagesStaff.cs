@@ -1,15 +1,7 @@
-﻿
-using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -85,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
             {
                
-                bool p2 = npc.As<DeviBoss>().Phase > 1;
+                bool p2 = (npc.ModNPC as DeviBoss)?.Phase > 1;
 
                 int casts = 1;
 
@@ -109,7 +101,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (SubTimer < casts)
                         {
                             for (int i = 0; i < 6; i++)
-                                new SmallSparkle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.07f) * Main.rand.NextFloat(6f, 9f) + npc.velocity, Color.Purple, 0.5f, 15, 0, 0, true, Color.White).Spawn();
+                            {
+                                ParticleSpawnSettings settings = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.07f) * Main.rand.NextFloat(6f, 9f) + npc.velocity, DrawColor = Color.Purple, Scale = Vector2.One / 2, Lifetime = 15, Rotation = 0 };
+                                SparkleParticleEmitter.SpawnSmallSparkleWithBloom(settings, rotationSpeed: 0, bloomColor: Color.White);
+                            }
                         }
                         if (ItemTime < 25)
                         {
@@ -157,8 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         for (int i = 0; i < 3; i++)
                         {
                             Color fireColor = Color.Lerp(darkColor, midColor, Main.rand.NextFloat());
-                            FireParticle fire = new(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(4, 4) + npc.velocity, fireColor, (int)(Main.rand.Next(20, 42)), Main.rand.NextFloat(0.25f, 0.4f), invertOpacity: false);
-                            fire.Spawn();
+                            FireParticle.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(4, 4) + npc.velocity, fireColor, (int)(Main.rand.Next(20, 42)), Main.rand.NextFloat(0.25f, 0.4f), invertOpacity: false);
                         }
                     }
 
@@ -177,12 +171,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     }
                     if (ItemTime >= swingStart)
                     {
-                        float swingProgress = LumUtils.InverseLerp(swingStart, swingEnd, ItemTime, false);
+                        float swingProgress = Utils.GetLerpValue(swingStart, swingEnd, ItemTime);
                         if (swingProgress < 1)
                         {
                             float slashModifier = 0.125f;
                             float rotFactor = MathHelper.PiOver2 * slashModifier;
-                            float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, swingProgress));
+                            float sine = FargoSoulsUtil.Convert01To010(MathHelper.SmoothStep(0, 1, swingProgress));
                             sine *= sine * sine;
                             ExtraRotation += LockVector.X.NonZeroSign() * sine * rotFactor;
 
@@ -227,7 +221,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         for (int i = 0; i < 3; i++)
                         {
-                            new SmallSparkle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(4, 4) + npc.velocity, Color.White, 0.5f, 15, 0, 0, true, Color.White).Spawn();
+                            ParticleSpawnSettings settings = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Main.rand.NextVector2Circular(4, 4) + npc.velocity, DrawColor = Color.White, Scale = Vector2.One / 2, Lifetime = 15, Rotation = 0 };
+                            SparkleParticleEmitter.SpawnSmallSparkleWithBloom(settings, rotationSpeed: 0, bloomColor: Color.White);
                         }
                     }
 
@@ -238,12 +233,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     }
                     if (ItemTime >= swingStart)
                     {
-                        float swingProgress = LumUtils.InverseLerp(swingStart, swingEnd, ItemTime, false);
+                        float swingProgress = Utils.GetLerpValue(swingStart, swingEnd, ItemTime);
                         if (swingProgress < 1)
                         {
                             float slashModifier = 0.125f;
                             float rotFactor = MathHelper.PiOver2 * slashModifier;
-                            float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, swingProgress));
+                            float sine = FargoSoulsUtil.Convert01To010(MathHelper.SmoothStep(0, 1, swingProgress));
                             sine *= sine * sine;
                             ExtraRotation += LockVector.X.NonZeroSign() * sine * rotFactor;
 

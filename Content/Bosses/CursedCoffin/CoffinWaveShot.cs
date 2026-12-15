@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.velocity = Projectile.velocity.RotatedBy(rot);
 
             float accel = ModeHandler.MasochistMode ? 1.012f : 1.008f;
-            if (Projectile.velocity.LengthSquared() < 11f.Squared())
+            if (Projectile.velocity.LengthSquared() < (11f * 11f))
                 Projectile.velocity *= accel;
 
             Projectile.ai[1]++;

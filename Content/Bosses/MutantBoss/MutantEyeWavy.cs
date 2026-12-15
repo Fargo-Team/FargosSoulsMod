@@ -1,10 +1,5 @@
-using Fargowiltas.Content.NPCs.MutantNPC;
-using FargowiltasSouls.Common.Graphics.Layering;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;

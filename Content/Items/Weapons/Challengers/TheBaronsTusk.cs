@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
         public override void ModifyHitNPC(Player player, NPC target, ref NPC.HitModifiers modifiers)
         {
-            IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == player.whoAmI && p.As<BaronTuskShrapnel>().EmbeddedNPC == target);
+            IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == player.whoAmI && (p.ModProjectile as BaronTuskShrapnel)?.EmbeddedNPC == target);
             int shrapnel = embeddedShrapnel.Count();
             if (shrapnel >= 15)
             {

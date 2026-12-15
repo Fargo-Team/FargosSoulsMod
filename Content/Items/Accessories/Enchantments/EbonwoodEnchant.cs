@@ -3,7 +3,6 @@ using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;

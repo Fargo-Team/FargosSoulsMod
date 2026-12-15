@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
@@ -795,7 +796,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
             }
-            if (SpearRework.Reworked(item.shoot))
+            if (SpearRework.Reworked(item.shoot) && !SpearRework.WorksOutsideEmode.Contains(item.shoot))
             {
                 ItemBalance(tooltips, EModeChange.Buff, "SpearRework");
             }

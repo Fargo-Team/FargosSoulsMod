@@ -1,6 +1,5 @@
- 
+
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -1,7 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -56,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ModContent.ItemType<MinerEnchant>())
                 .AddRecipeGroup("FargowiltasSouls:AnyMythrilBar", 30)
                 .AddRecipeGroup("FargowiltasSouls:AnyRubblemaker")
-                .AddIngredient(ItemID.DeadMansSweater) //preparation for it becoming an armor piece OHGOD
+                .AddIngredient(ItemID.DiggingMoleMinecart)
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }

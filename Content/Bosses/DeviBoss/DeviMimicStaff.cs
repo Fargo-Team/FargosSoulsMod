@@ -1,15 +1,11 @@
 ﻿
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -123,8 +119,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 else if (cycleTimer == 0)
                 {
-                    var baseAngle = Vector2.UnitX * p.HorizontalDirectionTo(npc.Center);
-                    float rand = MathHelper.PiOver2 * (0.22f + Main.rand.NextFloat(0.13f)) * Math.Sign(Projectile.Center.Y - p.Center.Y) * p.HorizontalDirectionTo(npc.Center);
+                    var baseAngle = Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign();
+                    float rand = MathHelper.PiOver2 * (0.22f + Main.rand.NextFloat(0.13f)) * Math.Sign(Projectile.Center.Y - p.Center.Y) * p.DirectionTo(npc.Center).X;
                     LockAngle = baseAngle.ToRotation() + rand;
                     Projectile.netUpdate = true;
                     npc.netUpdate = true;
@@ -170,8 +166,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                             for (int i = 0; i < 2; i++)
                             {
-                                var part = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(20, 20) + npc.velocity, Color.WhiteSmoke, 25, 0.55f, 1f);
-                                part.Spawn();
+                                SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(20, 20) + npc.velocity, Color.WhiteSmoke, 25, 0.55f, 1f);
                             }
                             if (explosionTimer >= explosionTime)
                             {

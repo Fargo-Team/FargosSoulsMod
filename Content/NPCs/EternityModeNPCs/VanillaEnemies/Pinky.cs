@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         npc.velocity.Y = 0;
                         npc.velocity.X *= 0.1f;
                         npc.noGravity = true;
-                        SaveDir = npc.HorizontalDirectionTo(Main.player[npc.target].Center);
+                        SaveDir = npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
                     }
                     else //falling
                     {

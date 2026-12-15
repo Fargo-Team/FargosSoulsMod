@@ -1,6 +1,8 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -17,7 +19,6 @@ using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -579,17 +580,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     //SoundEngine.PlaySound(SoundID.Tink, Main.LocalPlayer.Center);
 
                     Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                    Particle p = new SmallSparkle(
-                        worldPosition: NPC.Center,
-                        velocity: (Main.rand.NextFloat(5, 50) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi),
-                        drawColor: color,
-                        scale: 1f,
-                        lifetime: Main.rand.Next(20, 80),
-                        rotation: 0,
-                        rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8)
-                        );
-                    p.Spawn();
-                    p.Position -= p.Velocity * 4; //implosion
+                    Vector2 vel = (Main.rand.NextFloat(5, 50) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi);
+                    ParticleSpawnSettings settings = new() { SpawnPosition = NPC.Center - vel * 4, Velocity = vel, DrawColor = color, Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
                 }
                 if (AI_Timer == 60f)
                 {
@@ -604,17 +597,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     for (int i = 0; i < 100; i++)
                     {
                         Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                        Particle p = new SmallSparkle(
-                            worldPosition: NPC.Center,
-                            velocity: (Main.rand.NextFloat(5, 50) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi),
-                            drawColor: color,
-                            scale: 1f,
-                            lifetime: Main.rand.Next(20, 80),
-                            rotation: 0,
-                            rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8)
-                            );
-                        p.Spawn();
-                        //p.Position -= p.Velocity * 4; //implosion
+                        ParticleSpawnSettings settings = new() { SpawnPosition = NPC.Center, Velocity = (Main.rand.NextFloat(5, 50) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi), DrawColor = color, Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
                     }
                 }
                 int mineAmount = ModeHandler.EternityMode ? 45 : 0;
@@ -1076,8 +1060,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                         scale = MathHelper.Clamp(scale, 0, 6);
 
-                        Particle p = new ExpandingBloomParticle(tipPos, NPC.velocity, Color.Cyan, Vector2.One * scale, Vector2.One * scale, 10);
-                        p.Spawn();
+                        ExpandingBloomParticle.Spawn(tipPos, NPC.velocity, Color.Cyan, Vector2.One * scale, Vector2.One * scale, 10);
                     }
                 }
 
@@ -1896,7 +1879,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (AI_Timer < StartTime) // prep, get in position
             {
                 HitPlayer = false;
-                float directionToPlayer = NPC.HorizontalDirectionTo(player.Center);
+                float directionToPlayer = NPC.DirectionTo(player.Center).X.NonZeroSign();
 
                 Vector2 desiredPos = player.Center - Vector2.UnitY * 200 - Vector2.UnitX * directionToPlayer * 240;
                 FlyingState(1.5f, false, desiredPos, orient: true);
@@ -2151,7 +2134,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 for (int i = 0; i < Main.maxProjectiles; i++)
                 {
                     Projectile p = Main.projectile[i];
-                    if (p.TypeAlive<CongregatingPixie>() && p.As<CongregatingPixie>().lifelight.whoAmI == NPC.whoAmI)
+                    if (p.TypeAlive<CongregatingPixie>() && (p.ModProjectile as CongregatingPixie)?.lifelight.whoAmI == NPC.whoAmI)
                     {
                         p.ai[1] = 1000 - count * 2;
                         p.ai[2] = count;
@@ -2256,17 +2239,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 for (int i = 0; i < 400; i++)
                 {
                     Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                    Particle p = new SmallSparkle(
-                        worldPosition: NPC.Center,
-                        velocity: (Main.rand.NextFloat(5, 50) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi),
-                        drawColor: color,
-                        scale: 1f,
-                        lifetime: Main.rand.Next(20, 80),
-                        rotation: 0,
-                        rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8)
-                        );
-                    p.Spawn();
-                    p.Position -= p.Velocity * 4; //implosion
+                    Vector2 vel = (Main.rand.NextFloat(5, 50) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi);
+                    ParticleSpawnSettings settings = new() { SpawnPosition = NPC.Center - vel*4, Velocity = vel, DrawColor = color, Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
 
                     if (i % 4 == 0)
                     {
@@ -2466,8 +2441,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 //draws 4 things: 2 upper wings, 2 lower wings
                 if (ChunkDistance > 3)
                 {
-                    AtlasTexture wingUtexture = AtlasManager.GetTexture("FargowiltasSouls.Lifelight_WingUpper");
-                    AtlasTexture wingLtexture = AtlasManager.GetTexture("FargowiltasSouls.Lifelight_WingLower");
+                    Texture2D wingUtexture = FargoTexture.Content.Bosses.Lifelight.Lifelight_WingUpper.Asset.Value;
+                    Texture2D wingLtexture = FargoTexture.Content.Bosses.Lifelight.Lifelight_WingLower.Asset.Value;
                     Vector2 wingdrawPos = NPC.Center - screenPos;
                     int currentFrame = NPC.frame.Y;
                     int wingUHeight = wingUtexture.Height / Main.npcFrameCount[NPC.type];
@@ -2487,8 +2462,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         float wingURotation = NPC.rotation - MathHelper.PiOver2 + MathHelper.ToRadians(70 * i);
                         SpriteEffects flip = i == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
-                        Utilities.Draw(spriteBatch, wingUtexture, wingdrawPos + wingURotation.ToRotationVector2() * (distance + 30), wingURectangle, drawColor, wingURotation, wingUOrigin, new Vector2(NPC.scale), flip);
-                        Utilities.Draw(spriteBatch, wingLtexture, wingdrawPos + wingLRotation.ToRotationVector2() * (distance + 30), wingLRectangle, drawColor, wingLRotation, wingLOrigin, new Vector2(NPC.scale), flip);
+                        spriteBatch.Draw(wingUtexture, wingdrawPos + wingURotation.ToRotationVector2() * (distance + 30), wingURectangle, drawColor, wingURotation, wingUOrigin, new Vector2(NPC.scale), flip, 0);
+                        spriteBatch.Draw(wingLtexture, wingdrawPos + wingLRotation.ToRotationVector2() * (distance + 30), wingLRectangle, drawColor, wingLRotation, wingLOrigin, new Vector2(NPC.scale), flip, 0);
                     }
                 }
 
@@ -2508,8 +2483,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (ChunkDistance > 20)
             {
 
-                spriteBatch.UseBlendState(BlendState.Additive);
-
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
                 Texture2D star = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Effects/LifeStar", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
                 Rectangle rect = new(0, 0, star.Width, star.Height);
@@ -2539,23 +2514,23 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 float pyramidRot = LockVector1.RotatedBy(rot + MathHelper.PiOver2).ToRotation();
                 if (PyramidPhase == 1 && PyramidTimer > PyramidAnimationTime)
                 {
-                    AtlasTexture pyramid = AtlasManager.GetTexture("FargowiltasSouls.PyramidFull");
+                    Texture2D pyramid = FargoTexture.Content.Bosses.Lifelight.Lifelight_Bosses.Asset.Value;
                     Rectangle pyramidRect = new(0, 0, pyramid.Width, pyramid.Height);
                     Vector2 pyramidOrigin = pyramidRect.Size() / 2;
                     //spriteBatch.Draw(origin: pyramidOrigin, texture: pyramid.Atlas.Texture.Value, position: NPC.Center - screenPos, sourceRectangle: pyramidRect, color: drawColor, rotation: pyramidRot, scale: NPC.scale, effects: SpriteEffects.None, layerDepth: 0f);
-                    Utilities.Draw(spriteBatch, pyramid, NPC.Center - screenPos, pyramidRect, drawColor, pyramidRot, pyramidOrigin, new Vector2(NPC.scale), SpriteEffects.None);
+                    spriteBatch.Draw(pyramid, NPC.Center - screenPos, pyramidRect, drawColor, pyramidRot, pyramidOrigin, new Vector2(NPC.scale), SpriteEffects.None, 0);
                 }
                 else
                 {
-                    AtlasTexture[] pyramidp = new AtlasTexture[4];
+                    Texture2D[] pyramidp = new Texture2D[4];
                     Rectangle[] rects = new Rectangle[4];
                     Vector2[] origins = new Vector2[4];
                     Vector2[] offsets = new Vector2[4];
 
-                    pyramidp[0] = AtlasManager.GetTexture("FargowiltasSouls.Pyramid_U");
-                    pyramidp[1] = AtlasManager.GetTexture("FargowiltasSouls.Pyramid_L");
-                    pyramidp[2] = AtlasManager.GetTexture("FargowiltasSouls.Pyramid_R");
-                    pyramidp[3] = AtlasManager.GetTexture("FargowiltasSouls.Pyramid_D");
+                    pyramidp[0] = FargoTexture.Content.Bosses.Lifelight.Pyramid_U.Asset.Value;
+                    pyramidp[1] = FargoTexture.Content.Bosses.Lifelight.Pyramid_L.Asset.Value;
+                    pyramidp[2] = FargoTexture.Content.Bosses.Lifelight.Pyramid_R.Asset.Value;
+                    pyramidp[3] = FargoTexture.Content.Bosses.Lifelight.Pyramid_D.Asset.Value;
                     float progress = 0;
                     if (PyramidPhase > 0)
                     {
@@ -2579,12 +2554,12 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     for (int i = 0; i < 4; i++)
                     {
                         rects[i] = new Rectangle(0, 0, pyramidp[i].Width, pyramidp[i].Height);
-                        origins[i] = pyramidp[i].Size / 2;
+                        origins[i] = pyramidp[i].Size() / 2;
                         offsets[i] = offsets[i].RotatedBy(pyramidRot);
 
 
                         //spriteBatch.Draw(origin: origins[i], texture: pyramidp[i].Atlas.Texture.Value, position: NPC.Center + offsets[i] - screenPos, sourceRectangle: rects[i], color: color, rotation: pyramidRot, scale: NPC.scale, effects: SpriteEffects.None, layerDepth: 0f);
-                        Utilities.Draw(spriteBatch, pyramidp[i], NPC.Center + offsets[i] - screenPos, rects[i], color, pyramidRot, origins[i], new Vector2(NPC.scale), SpriteEffects.None);
+                        spriteBatch.Draw(pyramidp[i], NPC.Center + offsets[i] - screenPos, rects[i], color, pyramidRot, origins[i], new Vector2(NPC.scale), SpriteEffects.None, 0);
                     }
                 }
             }
@@ -2600,7 +2575,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 }
             }
         }
-        AtlasTexture GetTexture(string name) => AtlasManager.GetTexture(name);
         //Main.zenithWorld || (Main.getGoodWorld && ((States)State == States.FTWDesperation
         //|| (States)State == States.P1Transition
         //|| (States)State == States.Opening))
@@ -2608,7 +2582,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         private void DrawRune(Rune rune, SpriteBatch spriteBatch, Color drawColor)
         {
             int i = rune.Index;
-            AtlasTexture RuneTexture = GetTexture("FargowiltasSouls." + $"Rune{i + 1}");
+            Texture2D RuneTexture = FargoTexture.Content.Bosses.Lifelight.Runes.Asset.Value;
+            Rectangle rect = new(0, 18 * i, 18, 18);
             Vector2 drawPos = new(rune.Center.X, rune.Center.Y);
             //rune glow
             for (int j = 0; j < 12; j++)
@@ -2624,7 +2599,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     glowColor = new Color(1, 192 / 255f, 203 / 255f, 0f) * 0.7f;
 
                 //Main.spriteBatch.Draw(RuneTexture.Atlas.Texture.Value, drawPos + afterimageOffset, null, glowColor, rune.Rotation, RuneTexture.Size * 0.5f, rune.Scale, SpriteEffects.None, 0f);
-                Utilities.Draw(spriteBatch, RuneTexture, drawPos + afterimageOffset, null, glowColor, rune.Rotation, RuneTexture.Size * 0.5f, new Vector2(rune.Scale), SpriteEffects.None);
+                spriteBatch.Draw(RuneTexture, drawPos + afterimageOffset, rect, glowColor, rune.Rotation, rect.Size() / 2f, new Vector2(rune.Scale), SpriteEffects.None, 0);
             }
             Color color = Color.White;
             if (RuneBlinkTimer > 0)
@@ -2638,7 +2613,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 spriteBatch.Draw(origin: ringorigin, texture: ringTexture.Value, position: drawPos, sourceRectangle: ringrect, color: color, rotation: rune.Rotation, scale: rune.Scale * 0.4f, effects: SpriteEffects.None, layerDepth: 0f);
             }
             //spriteBatch.Draw(origin: new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), texture: RuneTexture.Atlas.Texture.Value, position: drawPos, sourceRectangle: null, color: color, rotation: rune.Rotation, scale: rune.Scale, effects: SpriteEffects.None, layerDepth: 0f);
-            Utilities.Draw(spriteBatch, RuneTexture, drawPos, null, color, rune.Rotation, new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), new Vector2(rune.Scale), SpriteEffects.None);
+            spriteBatch.Draw(RuneTexture, drawPos, rect, color, rune.Rotation, rect.Size() / 2f, new Vector2(rune.Scale), SpriteEffects.None, 0);
         }
         private void DrawChunk(Vector4 chunk, SpriteBatch spriteBatch, Color drawColor)
         {
@@ -2660,9 +2635,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 distance /= MathHelper.Lerp(1, 1.5f, MathHelper.Clamp((float)RuneFormationTimer / FormationTime, 0, 1));
             Vector2 chunkOffset = pos.X * Vector2.UnitX * distance + pos.Y * Vector2.UnitY * distance;
             Vector2 drawPos = drawCenter + chunkOffset;
-            AtlasTexture ChunkTexture = GetTexture("FargowiltasSouls." + $"ShardGold{chunk.W}");
+            Texture2D ChunkTexture = FargoTexture.Content.Bosses.Lifelight.ShardGold.Asset.Value;
+            Rectangle rect = new(0, 28 * (int)(chunk.W - 1), 26, 28);
             //spriteBatch.Draw(origin: new Vector2(ChunkTexture.Width / 2, ChunkTexture.Height / 2), texture: ChunkTexture.Atlas.Texture.Value, position: drawPos, sourceRectangle: null, color: color, rotation: 0, scale: NPC.scale + scale, effects: SpriteEffects.None, layerDepth: 0f);
-            Utilities.Draw(spriteBatch, ChunkTexture, drawPos, null, color, 0, new Vector2(ChunkTexture.Width / 2, ChunkTexture.Height / 2), new Vector2(NPC.scale + scale), SpriteEffects.None);
+            spriteBatch.Draw(ChunkTexture, drawPos, rect, color, 0, rect.Size() / 2f, new Vector2(NPC.scale + scale), SpriteEffects.None, 0);
         }
 
         public float WidthFunction(float completionRatio)

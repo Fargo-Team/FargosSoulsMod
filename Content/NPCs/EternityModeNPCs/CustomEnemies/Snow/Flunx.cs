@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     Scale.X = 0.2f;
                     jumpCD = 10;
                 }
-                int dir = (int)NPC.HorizontalDirectionTo(target.Center);
+                int dir = (int)NPC.DirectionTo(target.Center).X.NonZeroSign();
                 if (landedOnce && (MathF.Abs(NPC.velocity.X) < 6f || dir != NPC.velocity.X.NonZeroSign()))
                     NPC.velocity.X += dir * 0.15f;
             }

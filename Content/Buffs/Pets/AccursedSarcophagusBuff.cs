@@ -1,7 +1,5 @@
 ﻿
 using FargowiltasSouls.Content.Projectiles.Pets;
-using Microsoft.CodeAnalysis.FlowAnalysis;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 

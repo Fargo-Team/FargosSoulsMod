@@ -1,7 +1,6 @@
 ﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -107,7 +106,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
 
             int i = (int)Projectile.ai[1];
-            AtlasTexture RuneTexture = AtlasManager.GetTexture("FargowiltasSouls." + $"Rune{i + 1}");
+            Texture2D RuneTexture = FargoTexture.Content.Bosses.Lifelight.Runes.Asset.Value;
+            Rectangle rect = new(0, 18 * i, 18, 18);
+            Vector2 origin = rect.Size() / 2f;
 
             //rune glow
             for (int j = 0; j < 12; j++)
@@ -122,10 +123,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 else //pink
                     glowColor = new Color(1, 192 / 255f, 203 / 255f, 0f) * 0.7f;
 
-                Utilities.Draw(Main.spriteBatch, RuneTexture, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, RuneTexture.Size * 0.5f, new Vector2(Projectile.scale), SpriteEffects.None);
+                Main.EntitySpriteDraw(RuneTexture, Projectile.Center + afterimageOffset - Main.screenPosition, rect, glowColor, Projectile.rotation, origin, new Vector2(Projectile.scale), SpriteEffects.None);
             }
 
-            Utilities.Draw(Main.spriteBatch, RuneTexture, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), new Vector2(Projectile.scale), SpriteEffects.None);
+            Main.EntitySpriteDraw(RuneTexture, Projectile.Center - Main.screenPosition, rect, Color.White, Projectile.rotation, origin, new Vector2(Projectile.scale), SpriteEffects.None);
             return false;
         }
 

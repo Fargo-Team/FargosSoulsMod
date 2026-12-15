@@ -1,8 +1,6 @@
 ﻿
 using FargowiltasSouls.Common.Utilities;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -45,8 +43,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             base.SetStaticDefaults();
             int slot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Back);
-            ArmorIDs.Body.Sets.IncludedCapeBack[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body)] = slot;
-            ArmorIDs.Body.Sets.IncludedCapeBackFemale[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body)] = slot;
+            ArmorIDs.Body.Sets.IncludedCapeBack[Item.bodySlot] = slot;
+            ArmorIDs.Body.Sets.IncludedCapeBackFemale[Item.bodySlot] = slot;
+
+            ArmorIDs.Body.Sets.showsShouldersWhileJumping[Item.bodySlot] = true;
         }
         public override void SetDefaults()
         {

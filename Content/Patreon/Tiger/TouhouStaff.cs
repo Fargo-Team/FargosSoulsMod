@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;

@@ -1,7 +1,5 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;

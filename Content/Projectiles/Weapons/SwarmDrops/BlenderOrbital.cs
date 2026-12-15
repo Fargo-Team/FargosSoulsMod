@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             else
             {
                 Projectile proj = Main.projectile[byIdentity];
-                float distNum = proj.As<BlenderYoyoProj>().secondaryYoyo ? 40 : 75;
+                float distNum = (proj?.ModProjectile as BlenderYoyoProj).secondaryYoyo ? 40 : 75;
 
                 //rotation mumbo jumbo
                 float distanceFromPlayer = distNum + (distNum * (1 - (float)Math.Cos(Projectile.localAI[1])) / 2); // + Projectile.ai[0] * 32;
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 offset = new Vector2(distanceFromPlayer, 0f).RotatedBy(Projectile.ai[1]);
                 Vector2 oldCenter = Projectile.Center - offset;
                 Vector2 desiredPos = proj.Center + offset;
-                Projectile.position += Vector2.Lerp(oldCenter, proj.Center, proj.As<BlenderYoyoProj>().secondaryYoyo ? 0.2f : 0.05f) - oldCenter;
+                Projectile.position += Vector2.Lerp(oldCenter, proj.Center, (proj?.ModProjectile as BlenderYoyoProj).secondaryYoyo ? 0.2f : 0.05f) - oldCenter;
                 Projectile.position += (Main.player[Projectile.owner].position - Main.player[Projectile.owner].oldPosition) / 2;
                 Projectile.Center = Vector2.Lerp(Projectile.Center, desiredPos, 0.1f);
                 float rotation = MathHelper.Pi / 20 / Projectile.MaxUpdates * 0.75f;
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.knockBack = proj.knockBack;
             }
 
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
             {
                 if (Main.rand.NextBool(12))
                 {

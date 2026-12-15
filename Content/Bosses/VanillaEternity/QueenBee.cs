@@ -1,8 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Bosses.Champions.Will;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
@@ -15,13 +14,10 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Numerics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
@@ -207,10 +203,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 380;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 380;
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -311,7 +307,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     AI2++;
                                     if (AI2 < 3)
                                     {
-                                        NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                                        NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();
                                         Timer = 1;
                                         SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
                                         NPC.netUpdate = true;
@@ -337,7 +333,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 LockVector1 = Vector2.UnitX.RotatedBy(Main.rand.NextFloat(minRot, maxRot) * Main.rand.NextFromList([1, -1]) * MathHelper.PiOver2);
                             }
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             
 
@@ -434,10 +430,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 400 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 400;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 400 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 400;
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -522,12 +518,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.StingerBarrage:
                     {
-                        var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 300 - Vector2.UnitY * 312;
+                        var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 300 - Vector2.UnitY * 312;
                         if (Timer == 0)
                         {
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -546,9 +542,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (Timer < telegraphTime)
                             {
                                 Movement(npc, desiredPos, 2, 15);
-                                npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                                npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
-                                new SmokeCloudParticle(projPos + Main.rand.NextVector2Circular(16, 16), dir.RotatedByRandom(MathHelper.PiOver2 * 0.22f), Color.Goldenrod, 20, 0.25f, 1f).Spawn();
+                                SmokeCloudParticle.EasySpawn(projPos + Main.rand.NextVector2Circular(16, 16), dir.RotatedByRandom(MathHelper.PiOver2 * 0.22f), Color.Goldenrod, 20, 0.25f, 1f);
                             }
                             if (Timer == telegraphTime)
                             {
@@ -601,7 +597,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 int side = Main.rand.NextBool() ? 1 : -1;
                                 for (int i = -1; i <= 1; i += 2)
                                 {
-                                    var dir = npc.HorizontalDirectionTo(player.Center);
+                                    var dir = npc.DirectionTo(player.Center).X;
                                     float xOffset = (i == 1 ? 450 : 50) + Main.rand.NextFloat(80);
                                     float yOffset = i * side * Main.rand.NextFloat(150, 250);
 
@@ -609,10 +605,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
 
                             }
-                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 380;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 380;
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -693,10 +689,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 750;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 750;
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -717,7 +713,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
                                 Movement(npc, desiredPos, 1, 15);
 
-                                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f).Spawn();
+                                SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f);
 
                                 float rot = MathHelper.PiOver2 * 0.22f;
                                 npc.rotation = MathHelper.Lerp(npc.rotation, rot * -npc.direction, 0.1f);
@@ -773,10 +769,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 350;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 350;
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -816,13 +812,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.BeeZoneDashVertical:
                     {
-                        var desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(npc.Center) * 60 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 700;
+                        var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 60 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 700;
                         if (Timer == 0)
                         {
                             
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -846,7 +842,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 desiredPos -= NPC.DirectionTo(player.Center) * 4f * Timer;
                                 Movement(npc, desiredPos, 1, 15);
 
-                                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f).Spawn();
+                                SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.Goldenrod, 30, 0.5f, 1f);
 
                                 float rot = MathHelper.PiOver2 * 0.22f;
                                 npc.rotation = MathHelper.Lerp(npc.rotation, (NPC.DirectionTo(player.Center) * NPC.direction).ToRotation() + rot * -npc.direction, 0.1f);
@@ -910,7 +906,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             var desiredPos = player.Center + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 300;
                             Movement(npc, desiredPos, 1, 15);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                             if (npc.Distance(desiredPos) < 30)
                             {
@@ -919,7 +915,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     InPhase3 = true;
                                 InPhase2 = true;
                                 SoundEngine.PlaySound(SoundID.Zombie125 with { MaxInstances = 0 }, npc.Center);
-                                new ScreamParticle(NPC.Top, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                                ScreamParticle.EasySpawn(NPC.Top, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                                 AvailableStates.Clear();
                             }
@@ -986,7 +982,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             var tex = TextureAssets.Npc[npc.type].Value;
             if (Dashing)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
                 {
                     Color color27 = Color.Goldenrod * 1f;

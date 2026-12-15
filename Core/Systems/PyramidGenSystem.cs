@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.WorldGeneration;
-using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,6 +1,5 @@
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 

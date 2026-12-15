@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 

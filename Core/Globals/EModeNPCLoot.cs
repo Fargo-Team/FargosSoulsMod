@@ -78,9 +78,7 @@ namespace FargowiltasSouls.Core.Globals
             NPCID.MushiLadybug,
             NPCID.AnomuraFungus,
             NPCID.ZombieMushroom,
-            NPCID.ZombieMushroomHat,
-            NPCID.IceGolem,
-            NPCID.RedDevil
+            NPCID.ZombieMushroomHat
         ];
         static List<int> Hornets =
         [
@@ -431,33 +429,6 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.SporeBat:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Shroomerang, 10));
-                    break;
-
-                case NPCID.RedDevil:
-                    // evil evil evil
-                    foreach (var rule in npcLoot.Get(includeGlobalDrops: false))
-                    {
-                        if (rule is CommonDrop commonDrop)
-                        {
-                            if (commonDrop.itemId == ItemID.FireFeather)
-                            {
-                                npcLoot.Remove(rule);
-                                FargoSoulsUtil.DropBasedOnEmode(npcLoot, ItemDropRule.Common(ItemID.FireFeather, 5), rule);
-                            }
-                        }
-                        if (rule is LeadingConditionRule leadingRule)
-                        {
-                            var enumerator = new List<IItemDropRuleChainAttempt>(leadingRule.ChainedRules);
-                            foreach (var chainedRule in enumerator)
-                            {
-                                if (chainedRule.RuleToChain is CommonDrop chainedCommonDrop && (chainedCommonDrop.itemId == ItemID.UnholyTrident || chainedCommonDrop.itemId == ItemID.FlowerofFire))
-                                {
-                                    leadingRule.ChainedRules.Remove(chainedRule);
-                                    leadingRule.OnSuccess(new DropBasedOnEMode(ItemDropRule.Common(chainedCommonDrop.itemId, 3), chainedCommonDrop));
-                                }
-                            }
-                        }
-                    }
                     break;
             }
             npcLoot.Add(emodeRule);

@@ -1,17 +1,12 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
 {
@@ -165,7 +160,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
             float drawScale = DrawScale;
             drawScale *= (1f + 0.05f * MathF.Sin(MathHelper.Pi * Main.GlobalTimeWrappedHourly / 0.09f));
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Lerp(Color.Brown, Color.DarkGoldenrod, 0.5f) * 2f * Projectile.Opacity, Projectile.rotation, bloomTexture.Size() / 2, drawScale, SpriteEffects.None, 0);
 
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.White * 2f * 2f * Projectile.Opacity, Projectile.rotation, bloomTexture.Size() / 2, drawScale * 0.66f, SpriteEffects.None, 0f);

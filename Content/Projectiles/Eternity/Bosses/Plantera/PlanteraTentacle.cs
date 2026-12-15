@@ -243,7 +243,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     glowOpacity = 1 - ((counter - fadeInTime - fadeDelay) / fadeOutTime);
                 Color glowColor = Color.White * glowOpacity;
 
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 if (Projectile.localAI[0] != 0 && Projectile.localAI[1] != 0)
                 {
                     Vector2 position = Projectile.Center + spikeOffset * Projectile.rotation.ToRotationVector2();

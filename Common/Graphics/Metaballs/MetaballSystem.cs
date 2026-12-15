@@ -89,7 +89,7 @@ public class MetaballSystem : ModSystem
 
     public override void PreUpdateEntities()
     {
-        if (Main.dedServ)
+        if (Main.dedServ || Main.gameMenu)
             return;
 
         // Get a list of all metaballs currently in use.
@@ -111,7 +111,7 @@ public class MetaballSystem : ModSystem
 
     private static void DrawMetaballs(DrawLayer targetLayer)
     {
-        if (Main.gameMenu && (!GameShaders.Misc.ContainsKey("FargoswiltasSouls:Masking") || !GameShaders.Misc.ContainsKey("FargoswiltasSouls:MaskEdge")))
+        if (Main.gameMenu || !GameShaders.Misc.TryGetValue("FargowiltasSouls:Masking", out MiscShaderData? maskingShader) || !GameShaders.Misc.TryGetValue("FargowiltasSouls:MaskEdge", out MiscShaderData? edgeShader))
             return;
 
         var activeMetaballs = metaballs.Where(m => m.ShouldRender && m.DrawLayers.Contains(targetLayer));
@@ -142,8 +142,6 @@ public class MetaballSystem : ModSystem
                     Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, Main.Rasterizer, null, Main.Transform);
                 }
 
-                //Apply masking shader
-                MiscShaderData maskingShader = GameShaders.Misc["FargowiltasSouls:Masking"];
                 maskingShader.Shader.Parameters["screenSize"]?.SetValue(new Vector2(Main.screenWidth, Main.screenHeight));
 
                 Main.spriteBatch.End();
@@ -167,8 +165,6 @@ public class MetaballSystem : ModSystem
                     layerNum++;
                 }
 
-                //Reset for edge drawing
-                MiscShaderData edgeShader = GameShaders.Misc["FargowiltasSouls:MaskEdge"];
                 edgeShader.Shader.Parameters["screenSize"]?.SetValue(new Vector2(Main.screenWidth, Main.screenHeight));
                 edgeShader.Shader.Parameters["edgeWidth"]?.SetValue(1);
 

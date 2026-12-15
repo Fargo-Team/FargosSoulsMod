@@ -1,13 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 using Daybreak.Common.Mathematics;
 using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -248,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             else
             {
-                Projectile.spriteDirection = (int)Projectile.HorizontalDirectionTo(targetDir);
+                Projectile.spriteDirection = (int)Projectile.DirectionTo(targetDir).X.NonZeroSign();
             }
 
             if (target != null)
@@ -269,8 +264,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                     for (int i = 0; i < 20; i++)
                     {
-                        new ElectricSpark(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(3, 7),
-                            Color.Cyan, Main.rand.NextFloat(0.7f, 1f), Main.rand.Next(90, 120), true, Color.Cyan).Spawn();
+                        ElectricSpark.Spawn(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(3, 7),
+                            Color.Cyan, Main.rand.NextFloat(0.7f, 1f), Main.rand.Next(90, 120), true, Color.Cyan);
                     }
 
                     Projectile.velocity = -7f * rotVector;
@@ -280,8 +275,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     for (int i = 0; i < 2; i++)
                     {
-                        new ElectricSpark(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(1, 2.5f),
-                            Color.Cyan, Main.rand.NextFloat(0.2f, 0.5f), Main.rand.Next(60, 90), true, Color.Cyan).Spawn();
+                        ElectricSpark.Spawn(Projectile.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(1, 2.5f),
+                            Color.Cyan, Main.rand.NextFloat(0.2f, 0.5f), Main.rand.Next(60, 90), true, Color.Cyan);
                     }
 
                     if (Projectile.ai[1] == ChargeDelay)
@@ -372,7 +367,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Projectile.velocity.Y += 0.3f;
             float speedCap = 0.02f * MathF.Abs(targetPos.X - Projectile.Center.X);
-            Projectile.velocity.X += 0.2f * Projectile.HorizontalDirectionTo(targetPos);
+            Projectile.velocity.X += 0.2f * Projectile.DirectionTo(targetPos).X;
             Projectile.velocity.X = MathHelper.Clamp(Projectile.velocity.X, -speedCap, speedCap);
             Projectile.rotation += 0.05f * Projectile.velocity.X;
 
@@ -606,7 +601,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         }
         public override void AI()
         {
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
             {
                 if (Projectile.frameCounter++ >= 3)
                 {
@@ -694,7 +689,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.velocity.Y += 0.3f;
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
             {
                 if (Projectile.frameCounter++ > 4)
                 {

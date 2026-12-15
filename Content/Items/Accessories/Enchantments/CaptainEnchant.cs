@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,6 +9,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class CaptainEnchant : BaseEnchant
     {
+        public override void Load()
+        {
+            base.Load();
+            On_Player.RemoveAnglerAccOptionsFromRewardPool += AnglerRewardHack_Detour;
+        }
+        private void AnglerRewardHack_Detour(On_Player.orig_RemoveAnglerAccOptionsFromRewardPool orig, Player self, List<int> rewards, Item duplicate)
+        {
+            orig(self, rewards, duplicate);
+            if (duplicate.ModItem is CaptainEnchant or TrawlerSoul or DimensionSoul or EternitySoul)
+            {
+                rewards.Remove(ItemID.HighTestFishingLine);
+                rewards.Remove(ItemID.AnglerEarring);
+                rewards.Remove(ItemID.TackleBox);
+                rewards.Remove(ItemID.FishingBobber);
+            }
+        }
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

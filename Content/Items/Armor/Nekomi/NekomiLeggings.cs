@@ -12,6 +12,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     public class NekomiLeggings : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiLeggings.KEY;
+
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Legs.Sets.OverridesLegs[Item.legSlot] = true;
+        }
         public override void SetDefaults()
         {
             Item.width = 18;

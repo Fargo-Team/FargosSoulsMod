@@ -57,9 +57,9 @@ namespace FargowiltasSouls.Content.Quests
                         {
                             quest.ProgressQuestTask(task, Player.CountItem(id, cTask.GetMaxCount()));
                         }
-                        else if (player.HeldMouseItem().type == id) // also check mouse index
+                        else if (!Main.mouseItem.IsAir && Main.mouseItem.type == id) // also check mouse index
                         {
-                            quest.ProgressQuestTask(task, player.HeldMouseItem().stack);
+                            quest.ProgressQuestTask(task, Main.mouseItem.stack);
                         }
                     }
                 }

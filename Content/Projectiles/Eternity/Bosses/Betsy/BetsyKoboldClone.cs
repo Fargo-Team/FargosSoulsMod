@@ -1,6 +1,5 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -51,14 +50,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (Timer % 2 == 0)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Scale: 2f);
 
-            new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), -Projectile.velocity / 2, Color.WhiteSmoke, 60, 0.15f, 1f).Spawn();
+            SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), -Projectile.velocity / 2, Color.WhiteSmoke, 60, 0.15f, 1f);
 
             if (Timer == 1)
             {
                 Vector2 target = new Vector2(Projectile.ai[1], Projectile.ai[2]);
                 Projectile.velocity = 12 * Projectile.Center.SafeDirectionTo(target);
                 Projectile.rotation = MathHelper.Pi + Projectile.velocity.ToRotation();
-                Projectile.spriteDirection = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                Projectile.spriteDirection = (int)Projectile.DirectionTo(Projectile.Center - Projectile.velocity).X.NonZeroSign();
                 Projectile.ai[1] = -1;
                 Projectile.ai[2] = 0;
             }
@@ -72,7 +71,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         Projectile.velocity *= 0.9f;
                     }
                     Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.Center.AngleTo(p.Center), 0.04f);
-                    int dir = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                    int dir = (int)Projectile.DirectionTo(Projectile.Center - Projectile.velocity).X.NonZeroSign();
                     Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + (MathHelper.PiOver2 * dir);
                     Projectile.spriteDirection = dir;
                     if (Projectile.ai[1] > 50)
@@ -94,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     {
                         Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.Center.AngleTo(p.Center), 0.01f);
                         Projectile.velocity.Y = MathF.Max(Projectile.velocity.Y, 4);
-                        int dir = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                        int dir = (int)Projectile.DirectionTo(Projectile.Center - Projectile.velocity).X.NonZeroSign();
                         Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + (MathHelper.PiOver2 * dir);
                         Projectile.spriteDirection = dir;
                     }
@@ -170,8 +169,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 vel /= 1.2f;
                 Vector2 cloudoffset = Main.rand.NextVector2Circular(200f, 200f);
                 cloudoffset /= 30;
-                var p = new SmokeCloudParticle(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
             }
             if (FargoSoulsUtil.HostCheck)
                 Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BetsyFusedSigilProj>(),

@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -105,7 +104,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             float rotationTimer = -Timer * realRotation * 2;
 
             Vector2 starPos = Projectile.Center;
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int x = 0; x < visualCount; x++)
             {
                 int framesX = 2;

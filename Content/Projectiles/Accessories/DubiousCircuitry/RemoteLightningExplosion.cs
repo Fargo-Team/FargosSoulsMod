@@ -1,9 +1,6 @@
-﻿ 
-using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             Side = Side.NonZeroSign(); //Make sure it's always 1 or -1 (default to 1 if 0)
 
             NPC parent = GetParent();
-            Magmaw magmaw = parent.As<Magmaw>();
+            Magmaw? magmaw = parent.ModNPC as Magmaw;
 
             Projectile.timeLeft = 60; //don't despawn
             Projectile.damage = parent.damage;

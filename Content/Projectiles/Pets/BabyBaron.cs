@@ -1,7 +1,6 @@
 ﻿
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Buffs.Pets;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
@@ -129,7 +128,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public static void PlayEmote(Projectile projectile, Emotes emote)
         {
-            var p = projectile.As<BabyBaron>();
+            var p = projectile.ModProjectile as BabyBaron;
             if (p.PlayingEmote)
                 return;
 

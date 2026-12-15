@@ -2,7 +2,6 @@
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -67,12 +66,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 {
                     DoingTheThing = true;
                     var target = Main.player[npc.target];
-                    npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                    npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
                     npc.rotation = npc.velocity.X / 10;
-
-
-
-                    npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
 
                     int teleTime = 30;
                     if (ShootTimer == timeMax - teleTime)

@@ -1,13 +1,12 @@
 ﻿using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
-using static Terraria.GameContent.TextureAssets;
 
 namespace FargowiltasSouls.Common.Graphics.Renderers
 {
@@ -63,6 +62,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                     DarknessTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
                     Main.OnPreDraw += PrepareRenderTarget;
                 });
+
             }
         }
 
@@ -133,18 +133,24 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             var devi = FargoSoulsUtil.NPCExists(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
             bool border = devi.ai[0] == 14 || devi.ai[0] == 13 || devi.ai[0] == 12;
 
+            Filter filter = Filters.Scene["FargowiltasSouls:Darkness"];
+
             if (!border)
             {
-                if (Opacity > 0) Opacity -= inc / 3;
+                if (Opacity > 0)
+                    Opacity -= inc / 3;
+
+                if (Opacity <= 0)
+                    filter.Deactivate();
+
                 return;
             }
 
             Opacity += inc;
 
-            var filter = ShaderManager.GetFilter("FargowiltasSouls.Darkness");
-            filter.SetTexture(DarknessTarget, 1);
-            filter.TrySetParameter("opacity", Opacity);
-            filter.Activate();
+            filter.GetShader().Shader.Parameters["opacity"].SetValue(Opacity);
+            filter.GetShader().UseImage(DarknessTarget, 1);
+            filter.Activate(Vector2.Zero);
         }
     }
 }

@@ -1,6 +1,5 @@
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
-using Luminance.Assets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -193,7 +192,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.spriteDirection < 0)
                 rotation += MathHelper.Pi;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 float chargescale = MathHelper.Clamp(Projectile.localAI[0] / 360f * 3.5f, 0f, 3.5f);
@@ -225,7 +225,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.localAI[2] > 0)
             {
                 Vector2 position = Projectile.Center + new Vector2(0, 6);
-                Texture2D shine = MiscTexturesRegistry.ShineFlareTexture.Value;
+                Texture2D shine = FargoTexture.AdditiveTextures.ShineFlare.Asset.Value;
                 float flarescale = Projectile.localAI[2] / 60;
                 for (int i = 0; i < 4; i++)
                 {

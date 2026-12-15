@@ -1,17 +1,11 @@
-﻿using Daybreak.Common.Rendering;
-using FargowiltasSouls.Common.Graphics.Layering;
-using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Renderers;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 

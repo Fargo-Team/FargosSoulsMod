@@ -42,7 +42,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> t = TextureAssets.Npc[Type];
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             for (int i = 0; i < NPC.oldPos.Length; i++)
             {
@@ -54,7 +55,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon
             Main.EntitySpriteDraw(t.Value, NPC.Center - Main.screenPosition, null, drawColor * 1, NPC.rotation * 1.5f, t.Size() / 2, NPC.scale * 1.5f, SpriteEffects.None);
             Main.EntitySpriteDraw(t.Value, NPC.Center - Main.screenPosition, null, drawColor * 1, -NPC.rotation * 1.25f, t.Size() / 2, NPC.scale * 1.25f, SpriteEffects.FlipHorizontally);
             Main.EntitySpriteDraw(t.Value, NPC.Center - Main.screenPosition, null, drawColor * 1, NPC.rotation, t.Size() / 2, NPC.scale, SpriteEffects.None);
-            Main.spriteBatch.UseBlendState(BlendState.AlphaBlend);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             return false;
         }
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)

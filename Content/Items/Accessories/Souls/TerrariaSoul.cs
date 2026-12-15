@@ -1,5 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -9,7 +10,6 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -320,9 +320,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         }
         public static readonly Color blackColor = new(23, 26, 76);
         public static readonly Color[] LunarColors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
+
+        static Color multiColorLerp(float interpolant, params Color[] colors)
+        {
+            interpolant %= 0.999f;
+
+            int gradientStartingIndex = (int)(interpolant * colors.Length);
+            float currentColorInterpolant = interpolant * colors.Length % 1f;
+            Color gradientSubdivisionA = colors[gradientStartingIndex];
+            Color gradientSubdivisionB = colors[(gradientStartingIndex + 1) % colors.Length];
+            return Color.Lerp(gradientSubdivisionA, gradientSubdivisionB, currentColorInterpolant);
+        }
         public static Color ColorFunction(float completionRatio)
         {
-            Color color = LumUtils.MulticolorLerp((completionRatio + 10f * Main.GlobalTimeWrappedHourly) % 1, LunarColors);
+            Color color = multiColorLerp((completionRatio + 10f * Main.GlobalTimeWrappedHourly) % 1, LunarColors);
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
         private static Core.WrapperShaderData<ShaderEffect.Trails.TerraBoltTrail.Parameters> Shader;

@@ -76,7 +76,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
                 if (Main.rand.NextBool(100 / TheDestroyer.TagCrit))
                 {
                     modifiers.SetCrit();
-                    modifiers.SetCritOverride(true);
                 }
             }
         }

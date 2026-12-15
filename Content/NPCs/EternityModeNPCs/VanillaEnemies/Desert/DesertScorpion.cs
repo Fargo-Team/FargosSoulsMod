@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

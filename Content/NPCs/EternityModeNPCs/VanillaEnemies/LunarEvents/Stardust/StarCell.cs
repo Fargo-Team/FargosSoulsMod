@@ -1,22 +1,13 @@
+using System;
 using Daybreak.Common.Mathematics;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Stardust
 {
@@ -59,12 +50,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             npc.lifeMax *= 1;
             npc.knockBackResist *= 0f;
-            npc.npcSlots = 1;
+            npc.npcSlots = 0.5f;
+            npc.DeathSound = SoundID.NPCDeath63 with { MaxInstances = 1 };
         }
-        public static float ExplosionTime => 70;
+        public static float ExplosionTime => 60;
         public static float ExplosionRadius => 100;
         public override bool SafePreAI(NPC npc)
         {
+            if (npc.ai[0] == 0 && FargoSoulsUtil.HostCheck)
+            {
+                npc.ai[0] = Main.rand.Next(1, 21);
+            }
             npc.dontTakeDamage = true;
             npc.damage = 0;
             switch (State)
@@ -85,20 +81,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                             npc.netUpdate = true;
                         }
                         npc.velocity *= 0.96f;
-                        if (Timer >= ExplosionTime)
+                        npc.rotation += npc.velocity.X * 0.1f;
+
+                        if (Timer >= ExplosionTime + npc.ai[0])
                         {
-                            SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                            SoundEngine.PlaySound(SoundID.NPCDeath56 with { Volume = 0.5f, MaxInstances = 1, Pitch = 1f}, npc.Center);
 
                             // damage
                             foreach (var player in Main.ActivePlayers)
                             {
                                 if (player.Hitbox.ClosestPointInRect(npc.Center).DistanceSQ(npc.Center) < ExplosionRadius * ExplosionRadius)
                                 {
-                                    player.Hurt(PlayerDeathReason.ByNPC(npc.whoAmI), npc.defDamage, npc.HorizontalDirectionTo(player.Center).NonZeroSign(), false, false, false, -1, npc.IsDamageDodgeable());
+                                    player.Hurt(PlayerDeathReason.ByNPC(npc.whoAmI), npc.defDamage, npc.DirectionTo(player.Center).X.NonZeroSign(), false, false, false, -1, npc.IsDamageDodgeable());
                                 }
-
                             }
 
+                            npc.PlayerInteraction(Player.FindClosest(npc.position, npc.width, npc.height)); //so banner/bestiary isnt unobtainable
                             npc.StrikeInstantKill();
                             return false;
                         }
@@ -112,6 +110,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         public float TelegraphOpacity = 1f;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+                return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+
             Vector2 drawPos = npc.GetDrawPosition();
             //draw glow ring
             if (!Main.gamePaused)
@@ -122,8 +123,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             float bloomOpacity = 0.3f * TelegraphOpacity;
             Texture2D bloomTexture = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
             float bloomScale = ExplosionRadius * ringScale * 0.05f;
-            Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.LightCyan with { A = 0 } * bloomOpacity, npc.rotation, bloomTexture.Size() * 0.5f, bloomScale, SpriteEffects.None, 0f);
-            Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Cyan with { A = 0 } * 0.4f * bloomOpacity, npc.rotation, bloomTexture.Size() * 0.5f, bloomScale * 0.66f, SpriteEffects.None, 0f);
+            Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Cyan with { A = 0 } * bloomOpacity, npc.rotation, bloomTexture.Size() * 0.5f, bloomScale, SpriteEffects.None, 0f);
+            Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.DarkCyan with { A = 0 } * 0.4f * bloomOpacity, npc.rotation, bloomTexture.Size() * 0.5f, bloomScale * 0.66f, SpriteEffects.None, 0f);
 
             //Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, MathHelper.Lerp(0, RingScale, ringScale) * 1.5f, SpriteEffects.None, 0);
 
@@ -131,7 +132,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             float drawScale = npc.scale;
             drawScale *= (1f + 0.05f * MathF.Sin(MathHelper.Pi * Main.GlobalTimeWrappedHourly / 0.09f));
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Lerp(Color.Brown, Color.LightCyan, 0.5f) * 0.6f * npc.Opacity, npc.rotation, bloomTexture.Size() / 2, drawScale, SpriteEffects.None, 0);
 
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.White * 0.6f * npc.Opacity, npc.rotation, bloomTexture.Size() / 2, drawScale * 0.66f, SpriteEffects.None, 0f);

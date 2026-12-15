@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             Timer++;
             Projectile.rotation = Projectile.AngleTo(aura.Center);
-            Projectile.spriteDirection = (int)Projectile.HorizontalDirectionTo(aura.Center);
+            Projectile.spriteDirection = (int)Projectile.DirectionTo(aura.Center).X.NonZeroSign();
 
 
             if (Projectile.frameCounter++ > 8)

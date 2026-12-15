@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -51,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 
             if (Projectile.ai[0] == 2f)
             {
-                if (ShockTimer >= 0 && Projectile.IsFinalExtraUpdate()) //mahog should not charge this faster
+                if (ShockTimer >= 0 && Projectile.numUpdates == -1) //mahog should not charge this faster
                 {
                     ShockTimer++;
                     if (ShockTimer % 2 == 0)
@@ -171,7 +172,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                     d.velocity -= Projectile.velocity / 5;
                 }
 
-                if (Projectile.IsFinalExtraUpdate())
+                if (Projectile.numUpdates == -1)
                     Projectile.Animate(3);
 
                 NPC target = Main.npc[(int)Projectile.ai[0]];

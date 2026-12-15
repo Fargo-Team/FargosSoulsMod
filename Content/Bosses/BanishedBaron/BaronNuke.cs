@@ -4,7 +4,6 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -14,6 +13,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -102,8 +102,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     if (Main.netMode != NetmodeID.Server)
                     {
-                        Particle p = new Bubble(backPos, -Projectile.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
-                        p.Spawn();
+                        Bubble.Spawn(backPos, -Projectile.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                     }
                     Dust.NewDust(backPos, 2, 2, DustID.Water, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
                 }
@@ -111,8 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Rocket)
             {
-                var p = new SmokeCloudParticle(backPos, -Projectile.velocity / 2, Color.WhiteSmoke, 25, 0.25f, 1f);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(backPos, -Projectile.velocity / 2, Color.WhiteSmoke, 25, 0.25f, 1f);
             }
 
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
@@ -189,7 +187,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
 
-            new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
+            //new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
+            ShockwaveParticle.EasySpawn(Projectile.Center, 30, 12);
             if (ModeHandler.MasochistMode)
             {
                 for (int i = 0; i < 12; i++)
@@ -249,8 +248,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 vel /= 1.2f;
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
                 offset /= 30;
-                var p = new SmokeCloudParticle(center + offset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(center + offset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
             }
         }
 

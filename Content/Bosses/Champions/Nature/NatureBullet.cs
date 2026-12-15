@@ -1,8 +1,6 @@
 ﻿
 using System;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
@@ -61,10 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.AncientLight, Scale: 2f);
                     d.noGravity = true;
                     d.velocity = Main.rand.NextVector2Circular(6, 6);
-                    int desiredVanillaDustTexture = DustID.GlowingMushroom;
-                    int frameX = desiredVanillaDustTexture * 10 % 1000;
-                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-                    d.frame = new Rectangle(frameX, frameY, 8, 8);
+                    d.SetDustTexture(DustID.GlowingMushroom);
                 }
             }
             else if (Projectile.ai[0] <= -40 * Projectile.MaxUpdates && Projectile.velocity == Vector2.Zero)

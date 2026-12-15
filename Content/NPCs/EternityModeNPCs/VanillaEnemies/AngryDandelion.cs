@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -41,7 +40,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
                     for (int i = 0; i < 1 + Main.rand.Next(3); i++)
                     {
-                        int dir = (int)npc.HorizontalDirectionTo(target.Center);
+                        int dir = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
 
                         Vector2 vector = new(dir * Main.rand.Next(-2, 10), 10 + Main.rand.Next(-6, 6));
                         Vector2 vel = new Vector2(2f * dir, -2f) + (vector * 0.25f);
@@ -65,7 +64,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                 return;
 
             if (npc.ai[0] == 1 && Math.Abs(npc.Center.X - target.Center.X) <= 600 && Math.Abs(npc.Center.Y - target.Center.Y) <= 250)
-                npc.spriteDirection = (int)-npc.HorizontalDirectionTo(target.Center);
+                npc.spriteDirection = (int)-npc.DirectionTo(target.Center).X.NonZeroSign();
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

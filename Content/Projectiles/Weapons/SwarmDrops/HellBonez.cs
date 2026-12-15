@@ -1,7 +1,6 @@
- 
+
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Core;
 using System;
 using Terraria;
 using Terraria.Audio;

@@ -1,9 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.UI;
- 
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -14,9 +14,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Terraria.ModLoader.UI;
 using Terraria.UI;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
@@ -258,7 +256,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                     Main.LocalPlayer.mouseInterface = true;
                     if (Main.mouseItem == null || Main.mouseItem.IsAir || BoxofGizmos.GizmoApplicable(Main.mouseItem))
                     {
+                        GizmoAnglerHack.HijackGizmoData = true;
                         ItemSlot.Handle(ref _itemArray[_itemIndex], _itemSlotContext);
+                        GizmoAnglerHack.HijackGizmoData = false;
                     }
                     Item item = _itemArray[_itemIndex];
                     Main.HoverItem = item.Clone();
@@ -351,6 +351,44 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                     xOff++;
                 }
             }
+        }
+    }
+    public class GizmoAnglerHack : ModSystem
+    {
+        internal static bool HijackGizmoData;
+        public override bool HijackSendData(int whoAmI, int msgType, int remoteClient, int ignoreClient, NetworkText text, int number, float number2, float number3, float number4, int number5, int number6, int number7)
+        {
+            if (msgType == MessageID.SyncChestItem && HijackGizmoData)
+            {
+                HijackGizmoData = false;
+                // Could use a modpacket here if needed
+                return true;
+            }
+            return base.HijackSendData(whoAmI, msgType, remoteClient, ignoreClient, text, number, number2, number3, number4, number5, number6, number7);
+        }
+        public override void Load()
+        {
+            IL_Player.DropAnglerAccByMissing += CountBoxofGizmos;
+        }
+        public static void CountBoxofGizmos(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchCallvirt<List<int>>("get_Count")))
+            {
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate((List<int> list, Player player) =>
+            {
+                Item[]? items = player.GetModPlayer<GizmoPlayer>().BoxofGizmos?.storedItems;
+                if (items == null)
+                    return list;
+                for (int i = 0; i < items.Length; i++)
+                {
+                    player.RemoveAnglerAccOptionsFromRewardPool(list, items[i]);
+                }
+                return list;
+            });
         }
     }
 }

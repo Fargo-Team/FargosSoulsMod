@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using Fargowiltas;
+﻿using Fargowiltas;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
@@ -24,6 +22,8 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -33,7 +33,6 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
-using static Terraria.ModLoader.BackupIO;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -420,6 +419,18 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #endregion dashes
 
+            if (IsInADashState && Player.HasEffect<SpinDashVisual>())
+            {
+                DashSpinRotation += 0.6f * Math.Sign(Player.velocity.X == 0 ? Player.direction : Player.velocity.X);
+                Player.fullRotation = DashSpinRotation;
+                Player.fullRotationOrigin = Player.Center - Player.position;
+            }
+            else if (DashSpinRotation != 0)
+            {
+                Player.fullRotation = 0f;
+                DashSpinRotation = 0f;
+            }
+
             if (IsInADashState && Player.HasEffect<LensDashBoost>())
             {
                 float dashSpeedBoost = 0.2f * Player.velocity.X;
@@ -445,11 +456,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Rotation = 10 * -vel.Y.NonZeroSign() * Player.velocity.X.NonZeroSign()
                     });
                 }
-            }
-            else if (DashSpinRotation != 0)
-            {
-                Player.fullRotation = 0f;
-                DashSpinRotation = 0f;
             }
             if (Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();

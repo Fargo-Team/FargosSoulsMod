@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

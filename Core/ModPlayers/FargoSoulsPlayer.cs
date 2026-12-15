@@ -30,7 +30,6 @@ using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
@@ -52,7 +51,6 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Default;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Core.Systems.DashManager;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -173,8 +171,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public Vector2 LocalMousePosition;
         public int MouseSyncTimer;
-
-        public bool SummonCrits;
         public float FlatSummonCrit;
 
         public DamageClass StrongestClass = DamageClass.Generic;
@@ -390,7 +386,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
-            SummonCrits = false;
             FlatSummonCrit = 0;
             MiningImmunity = false;
 
@@ -707,11 +702,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         internal List<int> prevDyes = null;
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            
+
         }
         public override void ModifyWeaponCrit(Item item, ref float crit)
         {
-            
+
         }
         public override float UseSpeedMultiplier(Item item)
         {
@@ -1036,7 +1031,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (Main.rand.NextBool(5))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                        FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
                     }
 
                     if (Main.rand.NextBool(5))

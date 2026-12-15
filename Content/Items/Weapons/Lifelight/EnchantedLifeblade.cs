@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Daybreak.Common.Rendering;
 using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Primitives;
@@ -199,7 +198,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 OutFactor = 1f - swingProgress;
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
 
-                ForwardFactor = LumUtils.Convert01To010(swingProgress);
+                ForwardFactor = FargoSoulsUtil.Convert01To010(swingProgress);
             }
             else if (progress < pauseEnd)
             {
@@ -239,7 +238,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 
                 OutFactor = 1f - swingProgress;
 
-                ForwardFactor = LumUtils.Convert01To010(swingProgress);
+                ForwardFactor = FargoSoulsUtil.Convert01To010(swingProgress);
             }
 
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;

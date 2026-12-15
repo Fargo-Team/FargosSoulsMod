@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -156,11 +155,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (Projectile.ai[1] < -0f)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 for (int j = 0; j < 12; j++)
                 {
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * Main.rand.NextFloat(5f);
-                    float lerper = LumUtils.InverseLerp(Projectile.ai[1], -0f, -25f);
+                    float lerper = Utils.GetLerpValue(Projectile.ai[1], -0f, -25f, true);
                     Color glowColor = (Color.Cyan) * lerper;
 
                     Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + afterimageOffset, rectangle, glowColor, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);

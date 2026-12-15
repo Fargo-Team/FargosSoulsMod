@@ -1,9 +1,6 @@
-﻿using Daybreak.Common.Features.Hooks;
-using Daybreak.Core.SourceGen;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Graphics.Shaders;
@@ -175,7 +172,8 @@ namespace FargowiltasSouls.Core.Globals
                 spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, swordColor.Value, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);
                 if (whiteTelegraph > 0)
                 {
-                    spriteBatch.PrepareForShaders();
+                    Main.spriteBatch.End();
+                    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                     ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
                     shader.Apply();
                     spriteBatch.Draw(sword.Value, handPos - Main.screenPosition - Vector2.UnitY * npc.gfxOffY, swRect, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRot, sworigin, npc.scale, swordEffects, 1);

@@ -1,16 +1,10 @@
 ﻿
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
-using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -18,7 +12,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
@@ -179,7 +172,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             float swingProgress = (float)(swingTimer - windupTime) / dashTime;
                             float slashModifier = 0.125f * 1f;
                             float rotFactor = MathHelper.PiOver2 * slashModifier;
-                            float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, swingProgress));
+                            float sine = FargoSoulsUtil.Convert01To010(MathHelper.SmoothStep(0, 1, swingProgress));
                             sine *= sine * sine;
                             Projectile.velocity = (Projectile.velocity.ToRotation() + SavedDirection * SwingSide * sine * rotFactor).ToRotationVector2();
 
@@ -198,10 +191,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             {
                                 for (int i = 0; i < 3; i++)
                                 {
-                                    Particle p1 = new SmallSparkle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(2, 2), Color.Pink, 0.5f, 30, 0, 0, false);
-                                    Particle p2 = new HeartParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(3, 3), Color.Red, 0.7f, 20, false);
-                                    p1.Spawn();
-                                    p2.Spawn();
+                                    ParticleSpawnSettings settings = new() { SpawnPosition= Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Velocity = Main.rand.NextVector2Circular(2, 2), DrawColor = Color.Pink, Scale = Vector2.One / 2, Lifetime = 30, Rotation = 0 };
+                                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                                    HeartParticle.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(3, 3), 0, Color.Red, 0.7f, 20, false);
                                 }
                                 
                             }

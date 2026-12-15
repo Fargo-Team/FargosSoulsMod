@@ -1,9 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
-using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;

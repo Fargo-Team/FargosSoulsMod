@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 Projectile.Kill();
             }
-            Lifelight lifelightMNPC = lifelight.As<Lifelight>();
+            Lifelight? lifelightMNPC = lifelight.ModNPC as Lifelight;
 
             Projectile.Center = lifelight.Center + lifelightMNPC.LockVector1;
             Projectile.rotation = lifelightMNPC.LockVector2.ToRotation();

@@ -1,6 +1,4 @@
-﻿ 
-using Microsoft.Xna.Framework;
-using System;
+﻿using System;
 using System.Reflection;
 using Terraria;
 using Terraria.GameContent;

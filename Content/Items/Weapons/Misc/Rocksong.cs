@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Fargowiltas.Common.Systems.Recipes;
+using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -97,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             //direction
             Vector2 pcenter = owner.RotatedRelativePoint(owner.MountedCenter);
-            Projectile.spriteDirection = Projectile.direction = owner.HorizontalDirectionTo(owner.FargoSouls().GetLocalMousePosition()).NonZeroSign();
+            Projectile.spriteDirection = Projectile.direction = owner.DirectionTo(owner.FargoSouls().GetLocalMousePosition()).X.NonZeroSign();
             Projectile.position = pcenter + new Vector2(20f * owner.direction, 0) - Projectile.Size / 2f;
             Projectile.position = Projectile.position.Floor();
             owner.ChangeDir(Projectile.direction);

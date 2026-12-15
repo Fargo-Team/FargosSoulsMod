@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     {
                         AttackTimer = 0;
                         Projectile.netUpdate = true;
-                        if (FargoSoulsUtil.HostCheck)
+                        if (Main.myPlayer == Projectile.owner)
                         {
                             Vector2 pos = EyeCenter + Projectile.velocity;
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, pos.DirectionTo(target.Center), ModContent.ProjectileType<MasterBeam>(), Projectile.damage, 1f, Projectile.owner, Projectile.identity, target.whoAmI);
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                             Projectile.netUpdate = true;
                         }
 
-                        if (FargoSoulsUtil.HostCheck)
+                        if (Main.myPlayer == Projectile.owner)
                         {
                             for (int i = -1; i <= 1; i++)
                             {

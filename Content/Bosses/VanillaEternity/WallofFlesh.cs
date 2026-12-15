@@ -1,8 +1,9 @@
 using Fargowiltas.Content.Items.Misc;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Layering;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
@@ -11,11 +12,9 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -24,8 +23,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
-using static Terraria.GameContent.Animations.Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -131,7 +128,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             MadeEyeInvul = bitReader.ReadBit();
             ResistDamage = bitReader.ReadBit();
         }
-
+        public override void Load()
+        {
+            base.Load();
+            DrawAtLayerSystem.OnAfterNPCs += DrawAura;
+        }
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
@@ -238,9 +239,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         Vector2 direction = npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedByRandom(MathHelper.Pi / 10);
                         Vector2 vel = speed * direction * Main.rand.NextFloat(0.4f, 0.8f);
-                        Particle p = new SmokeCloudParticle(npc.Center + 32f * direction + vel * 50, -vel, color, 25, 0.1f, 1.105f);
-                        p.Velocity *= 2f;
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(npc.Center + 32f * direction + vel * 50, -vel * 2, color, 25, 0.1f, 1.105f);
                     }
                 }
                 else if (WorldEvilAttackCycleTimer < 240) //special attacks
@@ -496,57 +495,47 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Vector2 auraPosition = npc.Center;
-            DrawAura(npc, spriteBatch, auraPosition);
             bool resprite = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
 
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFlesh].Value;
             Rectangle rect = resprite ? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
             spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
             return false;
         }
-        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            if (ResistDamage && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            }
-        }
         private static WrapperShaderData<ShaderEffect.Auras.WoFAuraShader.Parameters> WoFAuraShader;
-        public void DrawAura(NPC npc, SpriteBatch spriteBatch, Vector2 position)
+        public static void DrawAura()
         {
-            Vector2 auraPos = npc.Center;
-            float radius = 2000;
-            var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
-            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                return;
-            var maxOpacity = npc.Opacity;
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (!npc.TryGetGlobalNPC<WallofFlesh>(out _))
+                    continue;
+                SpriteBatch spriteBatch = Main.spriteBatch;
+                Vector2 auraPos = npc.Center;
+                float radius = 2000;
+                var blackTile = TextureAssets.MagicPixel;
+                var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
+                if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+                    return;
+                var maxOpacity = npc.Opacity;
 
-            WoFAuraShader ??= ShaderEffect.Auras.WoFAuraShader.CreateAutoloadPass();
+                WoFAuraShader ??= ShaderEffect.Auras.WoFAuraShader.CreateAutoloadPass();
 
-            WoFAuraShader.Parameters.colorMult = 7.35f;
-            WoFAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly * 2;
-            WoFAuraShader.Parameters.radius = radius;
-            WoFAuraShader.Parameters.anchorPoint = auraPos;
-            WoFAuraShader.Parameters.screenPosition = Main.screenPosition;
-            WoFAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            WoFAuraShader.Parameters.maxOpacity = maxOpacity;
+                WoFAuraShader.Parameters.colorMult = 7.35f;
+                WoFAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly * 2;
+                WoFAuraShader.Parameters.radius = radius;
+                WoFAuraShader.Parameters.anchorPoint = auraPos;
+                WoFAuraShader.Parameters.screenPosition = Main.screenPosition;
+                WoFAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                WoFAuraShader.Parameters.maxOpacity = maxOpacity;
 
-            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, WoFAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
-            
-            WoFAuraShader.Apply();
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, WoFAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+                WoFAuraShader.Apply();
+                Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+                Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+                Main.spriteBatch.End();
+            }
         }
 
         public override void UpdateLifeRegen(NPC npc, ref int damage)
@@ -730,7 +719,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (ai_State > 0) //FIRE LASER
                 {
-                    
+
                     Vector2 speed = Vector2.UnitX.RotatedBy(npc.ai[3]);
                     if (FargoSoulsUtil.HostCheck && PreventAttacks <= 0)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<PhantasmalDeathrayWOF>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 0, npc.whoAmI);
@@ -888,7 +877,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.HasValidTarget)
                 {
                     npc.velocity = npc.DirectionTo(Main.player[npc.target].Center) * 0.6f;
-                    
+
                 }
             }
             npc.netUpdate = true;
@@ -941,7 +930,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.dontTakeDamage = false;
                         npc.chaseable = false;
                     }
-                        
+
                     if (dirTimer > 60 * 6)
                     {
                         npc.StrikeInstantKill();
@@ -1029,7 +1018,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (npc.type == NPCID.TheHungryII)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 var tex = TextureAssets.Npc[npc.type].Value;
                 for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
                 {
@@ -1039,7 +1029,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     float num165 = npc.oldRot[i];
                     spriteBatch.Draw(tex, value4 + npc.Size / 2f - screenPos + new Vector2(0, npc.gfxOffY), npc.frame, color27, num165, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
                 }
-                
+
                 for (int j = 0; j < 12; j++)
                 {
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 3f;

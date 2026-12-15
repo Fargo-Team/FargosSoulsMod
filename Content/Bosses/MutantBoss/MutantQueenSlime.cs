@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -249,13 +248,17 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 GameShaders.Misc["QueenSlime"] = queenSlimeBuffer;
             }
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             if (Projectile.scale > 1f)
             {
                 Texture2D bloom = FargoTexture.AdditiveTextures.BloomParticle.Asset.Value;
                 Main.EntitySpriteDraw(bloom, Projectile.Top - Main.screenPosition, null, Color.Magenta * (Projectile.scale - 1f), 0f, bloom.Size() * 0.5f, 16f, SpriteEffects.None);
             }
-            Main.spriteBatch.UseBlendState(BlendState.AlphaBlend);
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             return false;
         }
     }

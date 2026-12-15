@@ -166,7 +166,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, Projectile.GetAlpha(lightColor), Projectile.rotation, texture.Size() / 2, scale, spriteEffects, 0);
             if (flareup > 0)
             {
-                Main.spriteBatch.PrepareForShaders();
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                 shader.Apply(Projectile, new Terraria.DataStructures.DrawData?());

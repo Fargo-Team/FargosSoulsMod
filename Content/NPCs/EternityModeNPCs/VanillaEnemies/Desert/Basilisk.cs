@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Dusts;
+﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -96,7 +97,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     BurrowTimer = 0;
                     BurrowCancelTimer = -300; //this is the cd while negative
                     SavedRotation = npc.rotation;
-                    npc.spriteDirection = npc.direction = (int)npc.HorizontalDirectionTo(target.Center);
+                    npc.spriteDirection = npc.direction = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
                     npc.noTileCollide = false;
                     npc.noGravity = false;
                     npc.knockBackResist = npc.FargoSouls().defKnockBackResist;

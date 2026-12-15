@@ -1,13 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Terra

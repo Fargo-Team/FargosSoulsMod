@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;

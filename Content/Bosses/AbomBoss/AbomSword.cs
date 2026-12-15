@@ -1,16 +1,14 @@
-﻿using System;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Assets;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -141,7 +139,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 {
                     float progress = (timer - slashStart) / (slashEnd - slashStart);
                     float rotFactor = MathHelper.PiOver2 * slashModifier;
-                    float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
+                    float sine = (float)Math.Sin(Math.PI * MathHelper.Clamp(MathHelper.SmoothStep(0, 1, progress), 0, 1));
                     sine *= sine * sine;
                     rotation += abom.direction * sine * rotFactor;
 
@@ -181,7 +179,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     float progress = (timer - slashStart2) / (slashEnd2 - slashStart2);
                     float rotFactor = MathHelper.PiOver2 * slashModifier;
-                    float sine = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress));
+                    float sine = (float)Math.Sin(Math.PI * MathHelper.Clamp(MathHelper.SmoothStep(0, 1, progress), 0, 1));
                     sine *= sine * sine;
                     rotation -= abom.direction * sine * rotFactor;
 
@@ -254,8 +252,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
                         vel *= 1.3f;
 
-                        FireParticle fire = new(spawnPos, vel, fireColor, (int)(Main.rand.Next(20, 42) * (slashing ? 4 : 1f)), fireScale, invertOpacity: slashing);
-                        fire.Spawn();
+                        FireParticle.Spawn(spawnPos, vel, fireColor, (int)(Main.rand.Next(20, 42) * (slashing ? 4 : 1f)), fireScale, invertOpacity: slashing);
                     }
                 }
 
@@ -290,8 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             vel *= Main.rand.NextFloat(2f, 4f);
                             vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
 
-                            Particle p = new SmokeCloudParticle(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), Vector2.One / 2f, 1f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), 0.5f, 1f);
                         }
                     }
                 }
@@ -354,7 +350,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public static readonly Color midColor = FromDecimal(0.96, 0.60, 0.09, 1);
         public static readonly Color lightColor = FromDecimal(0.98, 0.95, 0.79, 1);
 
-        public static Color ColorFunction(float x) => darkColor * LumUtils.InverseLerp(1.1f, 0.8f, x);
+        public static Color ColorFunction(float x) => darkColor * Utils.GetLerpValue(1.1f, 0.8f, x, true);
 
         public override bool PreDraw(ref Color lightColor)
         {
@@ -400,13 +396,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             float BloomWidthFunction(float completionRatio)
             {
-                float widthFactor = MathHelper.SmoothStep(0.75f, 1f, LumUtils.InverseLerp(0.012f, 0.115f, completionRatio)) * 1.4f;
+                float widthFactor = MathHelper.SmoothStep(0.75f, 1f, Utils.GetLerpValue(0.012f, 0.115f, completionRatio, true)) * 1.4f;
                 return widthFunction(1f) * widthFactor * 1.75f;
             }
 
             Color BloomColorFunction(float completionRatio)
             {
-                float opacity = projectile.Opacity * LumUtils.InverseLerp(1.1f, 0.8f, completionRatio);
+                float opacity = projectile.Opacity * Utils.GetLerpValue(1.1f, 0.8f, completionRatio, true);
                 return darkColor * opacity * 0.4f;
             }
 
@@ -420,7 +416,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             FlameShader.Parameters.glowColor = midColor.ToVector4();
             FlameShader.Parameters.edgeFadeThreshold = 0.1f;
 
-            Main.graphics.GraphicsDevice.Textures[1] = MiscTexturesRegistry.WavyBlotchNoise.Value;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyBlotchNoise.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
             FlameShader.Apply();

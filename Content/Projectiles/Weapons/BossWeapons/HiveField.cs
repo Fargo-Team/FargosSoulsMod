@@ -1,10 +1,5 @@
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 

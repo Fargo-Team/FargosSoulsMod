@@ -1,6 +1,5 @@
 ﻿using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.Items.Armor.Eridanus;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;

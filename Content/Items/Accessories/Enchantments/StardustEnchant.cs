@@ -4,11 +4,10 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -99,11 +98,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 if (modPlayer.freezeLength > 0 && Main.netMode != NetmodeID.Server)
                 {
-                    ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
-                    filter.SetFocusPosition(player.Center);
+                    Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
                     if (modPlayer.freezeLength > 60)
                     {
-                        filter.Activate();
+                        filter.Activate(player.Center);
                     }
 
                     if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)

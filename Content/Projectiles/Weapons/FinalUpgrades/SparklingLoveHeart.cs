@@ -1,7 +1,5 @@
 using System;
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -83,9 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.scale -= ContentSamples.ProjectilesByType[Type].scale * 0.1f;
 
             Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)) * Projectile.Opacity * 0.75f, Color.Transparent, 0.25f);
-            Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f * 0.5f, 1f * Projectile.scale, 20 / Projectile.MaxUpdates, false);
-            p.Rotation = Projectile.rotation;
-            p.Spawn();
+            HeartParticle.Spawn(Projectile.Center, Vector2.Zero, Projectile.rotation, f * 0.5f, 1f * Projectile.scale, 20 / Projectile.MaxUpdates, false);
         }
 
         public override void OnKill(int timeLeft)

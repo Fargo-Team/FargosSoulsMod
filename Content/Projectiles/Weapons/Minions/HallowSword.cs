@@ -1,5 +1,5 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
@@ -121,7 +121,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                     for (int i = 0; i < 10; i++)
                     {
-                        new SmallSparkle(visualCenter, Main.rand.NextFloat(0f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Silver, Main.rand.NextFloat(1f, 1.6f), 18).Spawn();
+                        ParticleSpawnSettings settings = new()
+                        {
+                            SpawnPosition = visualCenter,
+                            Velocity = Main.rand.NextFloat(0f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                            DrawColor = Color.Silver,
+                            Scale = Vector2.One * Main.rand.NextFloat(1f, 1.6f),
+                            Lifetime = 18,
+                            Rotation = 0
+                        };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                     }
                     break;
                 }

@@ -3,9 +3,6 @@ using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -82,7 +79,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     {
                         CameraSystem.StartUniversalScreenshake(1.5f, 5);
                         SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Volume = 2f }, p.Center);
-                        crystal.SimpleStrikeNPC(ModeHandler.MasochistMode ? 1000 : 400, (int)p.HorizontalDirectionTo(crystal.Center));
+                        crystal.SimpleStrikeNPC(ModeHandler.MasochistMode ? 1000 : 400, (int)p.DirectionTo(crystal.Center).X.NonZeroSign());
                         Projectile.ai[2] = 90;
                     }
                 }

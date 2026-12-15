@@ -1,14 +1,6 @@
-﻿using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using System.Linq;
+﻿using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Stardust
 {

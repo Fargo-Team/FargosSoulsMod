@@ -1,5 +1,4 @@
-﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+﻿using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Toggler.Content

@@ -1,6 +1,4 @@
-﻿
-using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
-using FargowiltasSouls.Content.UI.Elements;
+﻿using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -25,6 +23,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         UITextScroll text;
         int timerMax;
         float timer;
+        int headVariant;
 
         public void Refresh()
         {
@@ -35,9 +34,10 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             text.SetText("");
         }
 
-        public AdvisorTipsPanel(string tipText, bool unlocked)
+        public AdvisorTipsPanel(string tipText, bool unlocked, int headVariant = 0)
         {
             this.unlocked = unlocked;
+            this.headVariant = headVariant;
             string totalString = "";
 
             if (!unlocked)
@@ -64,6 +64,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 Height = new StyleDimension(0, 1f)
             };
             Append(text);
+           
         }
 
         private void GenerateGems()
@@ -102,7 +103,10 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         }
 
         private static Asset<Texture2D> PanelTexture = FargoTexture.UI.Advisor.AdvisorTipsPanel.Asset;
+        private Asset<Texture2D> Head => headVariant != 0 ? headVariant == 2 ? MutantHead : AbomHead : DeviHead;
         private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/DevianttNPC/Deviantt_Head");
+        private static Asset<Texture2D> AbomHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/AbominationnNPC/Abominationn_Head");
+        private static Asset<Texture2D> MutantHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/MutantNPC/Mutant_Head");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
 
@@ -117,29 +121,51 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             base.DrawChildren(spriteBatch);
 
             float rot = 0f;
-            Rectangle frame = DeviHead.Frame();
+            Rectangle frame = Head.Frame();
             Vector2 pos = GetOuterDimensions().Position() + frame.Size() / 2 - new Vector2(16, 0);
             if (timer <= timerMax)
                 pos.Y -= 3 * (timer % 10 / 10f);
             float scale = 1f;
             if (pokeTimer >= 110)
                 scale *= MathHelper.Lerp(0.75f, 1f, (120f - pokeTimer) / 10f);
-            spriteBatch.Draw(DeviHead.Value, pos, frame, Color.White, rot, frame.Size() / 2, scale, SpriteEffects.FlipHorizontally, 0f);
+            if (headVariant == 1)
+                pos += new Vector2(20, 8);
+            else if (headVariant == 2)
+                pos += new Vector2(16, 8);
+            spriteBatch.Draw(Head.Value, pos, frame, Color.White, rot, frame.Size() / 2, scale, SpriteEffects.FlipHorizontally, 0f);
         }
 
         public override void LeftClick(UIMouseEvent evt)
         {
             base.LeftClick(evt);
 
-            Vector2 pos = GetOuterDimensions().Position() + DeviHead.Size() / 2 - new Vector2(16, 0);
+            Vector2 pos = GetOuterDimensions().Position() + Head.Size() / 2 - new Vector2(16, 0);
             if (pos.Distance(Main.MouseScreen) <= 20) // poke devi
             {
                 pokeTimer = 120;
-                timer = 0;
-                SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = 0.5f });
-                tipText = Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.DeviPoke_{Main.rand.Next(0, 4)}");
-                timerMax = tipText.Length;
-                text.SetText("");
+                
+                if (headVariant == 0)
+                {
+                    timer = 0;
+                    SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = 0.5f });
+                    tipText = Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.DeviPoke_{Main.rand.Next(0, 4)}");
+                    timerMax = tipText.Length;
+                    text.SetText("");
+                }
+                else if (headVariant == 1)
+                {
+                    timer = 0;
+                    SoundEngine.PlaySound(SoundID.NPCHit1 with { Volume = 0.5f });
+                    tipText = Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.AbomPoke");
+                    timerMax = tipText.Length;
+                    text.SetText("");
+                }
+                else
+                {
+                    SoundEngine.PlaySound(SoundID.NPCHit57 with { Volume = 0.5f });
+                    
+                }
+                
                 return;
             }
 

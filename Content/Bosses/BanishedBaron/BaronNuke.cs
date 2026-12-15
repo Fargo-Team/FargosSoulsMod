@@ -14,6 +14,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Common.Graphics.Renderers;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -186,9 +187,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             CameraSystem.StartScreenshake(Projectile.Center, 10, 60);
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
+            ShockwaveRenderer.Spawn(new(Projectile.Center, 30, 15));
 
-            //new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
-            ShockwaveParticle.EasySpawn(Projectile.Center, 30, 12);
             if (ModeHandler.MasochistMode)
             {
                 for (int i = 0; i < 12; i++)

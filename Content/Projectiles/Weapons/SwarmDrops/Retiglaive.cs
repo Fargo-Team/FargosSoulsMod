@@ -1,45 +1,61 @@
-﻿using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Items.Weapons.SwarmDrops.GeminiGlaives;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class Retiglaive : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.Retiglaive.KEY;
-        bool empowered = false;
+        // TODO: Add target here so it can be accessed anywhere outside specific functions
 
-        public bool DrawTrail = false;
-        public Vector2 mousePos = Vector2.Zero;
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.Retiglaive.KEY;
+
+        bool init = false;
+        ref float Timer => ref Projectile.ai[0];
+        int AfterShotTimer = 0;
+        Vector2 AfterShotVelocity = Vector2.Zero;
+        public ref float GlaiveIndex => ref Projectile.ai[1];
+        ref float GlaiveTarget => ref Projectile.ai[2];     // For merging with spaz glaive
+        bool Empowered
+        {
+            get => Projectile.localAI[0] > 0;
+            set => Projectile.localAI[0] = value ? 1 : 0;
+        }
+        readonly int ReturnTime = RetiglaiveData.ReturnTime * RetiglaiveData.SpeedMultiplier;
+        Player Owner => Main.player[Projectile.owner];
+        Vector2 OriginalVelocity;
+        Vector2 GoalPos;
+        float maxSpeed;
+        bool drawAfterImg = true;
+        float curveDir;
+        float curveStr;
+        float glowFactor = 0.5f;
+        float orbFactor = 0.5f;
+
+        float orbitAngle;
+        float FanGap = 0.6f;
+        int targetWho = -1;
+        NPC? Target;
+        bool TargetExists => Target != null && Target.Alive();
+        float visualTimeOffset => 0.5f * MathF.Cos(Main.GlobalTimeWrappedHourly * 5f) + 0.5f;
+
+        Vector2 SlotOffset() => new Vector2(RetiglaiveData.OrbitDistance).RotatedBy((MathHelper.TwoPi / RetiglaiveData.OrbitingGlaiveCount * GlaiveIndex * 2) + MathHelper.PiOver4);
+
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
+            ProjectileID.Sets.NoMeleeSpeedVelocityScaling[Type] = true;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(empowered);
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            empowered = reader.ReadBoolean();
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-                mousePos = buffer;
         }
 
         public override void SetDefaults()
@@ -47,219 +63,299 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.DamageType = DamageClass.Melee;
             Projectile.friendly = true;
             Projectile.light = 0.4f;
-
-            Projectile.width = 50;
-            Projectile.height = 50;
+            Projectile.width = 90;
+            Projectile.height = 90;
             Projectile.penetrate = -1;
             Projectile.aiStyle = -1;
-            Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
-
-            Projectile.extraUpdates = 1;
+            Projectile.localNPCHitCooldown = -1;
+            Projectile.timeLeft = RetiglaiveData.OrbitTime * 3;
+            Projectile.tileCollide = false;
+            Projectile.FargoSouls().CanSplit = false;
+            Projectile.extraUpdates = RetiglaiveData.SpeedMultiplier - 1;
         }
 
-        public override bool? CanDamage() => Projectile.ai[0] == 3 ? true : false;
-
-        public override bool PreAI()
+        public override void SendExtraAI(BinaryWriter writer)
         {
-            if (Projectile.owner == Main.myPlayer)
+            writer.Write(AfterShotTimer);
+            writer.WriteVector2(AfterShotVelocity);
+        }
+
+        void Initialize()
+        {
+            if (GlaiveIndex == -1)
+                return;
+
+            OriginalVelocity = Projectile.velocity;
+            maxSpeed = OriginalVelocity.Length();
+            GoalPos = Owner.Center;
+            curveDir = Main.rand.NextBool() ? 1 : -1;
+            curveStr = Main.rand.NextFloat(0.04f, 0.07f);
+
+            if (Main.myPlayer == Projectile.owner)
             {
-                mousePos = Main.MouseWorld;
-            }
-            if (Projectile.ai[0] == 1)
-            {
-                if (Projectile.ai[1] == 0)
-                    Projectile.velocity = Projectile.velocity.ClampLength(0, 15);
-                Projectile.ai[1]++;
-                Projectile.rotation += Projectile.direction * -0.4f;
+                var glaives = (from x in Main.projectile
+                               where x.active && x.type == Type && x.owner == Projectile.owner && x.timeLeft > 60 && x.whoAmI != Projectile.whoAmI && x.ai[1] != -1
+                               orderby x.ai[1]
+                               select x).ToArray();
 
-                if (Projectile.ai[1] <= 50)
+                List<int> freeIndices = [.. Enumerable.Range(0, RetiglaiveData.OrbitingGlaiveCount)];
+
+                for (int i = 0; i < glaives.Length; i++)
                 {
-                    int buh = empowered ? 10 : 15;
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Vector2.Zero, 0.1f);
-                    //fire lasers at cursor
-                    if (Projectile.ai[1] % buh == buh - 3) // mp sync
-                        Projectile.netUpdate = true;
-                    if (Projectile.ai[1] % buh == 0)
-                    {
-                        Vector2 cursor = mousePos;
-                        Vector2 velocity = Vector2.Normalize(cursor - Projectile.Center);
-
-                        if (Projectile.ai[1] > 10)
-                            velocity = velocity.RotatedByRandom(Math.PI / 24);
-
-                        float num = 24f;
-                        for (int index1 = 0; index1 < num; ++index1)
-                        {
-                            int type = 235;
-
-                            Vector2 v = (Vector2.UnitX * 0.0f + -Vector2.UnitY.RotatedBy(index1 * (MathHelper.TwoPi / num), new Vector2()) * new Vector2(1f, 4f)).RotatedBy(velocity.ToRotation());
-                            int index2 = Dust.NewDust(Projectile.Center, 0, 0, type, 0.0f, 0.0f, 150, new Color(255, 153, 145), 1f);
-                            Main.dust[index2].scale = 1.5f;
-                            Main.dust[index2].fadeIn = 1.3f;
-                            Main.dust[index2].noGravity = true;
-                            Main.dust[index2].position = Projectile.Center + v * Projectile.scale * 1.5f;
-                            Main.dust[index2].velocity = v.SafeNormalize(Vector2.UnitY);
-                        }
-
-                        Player player = Main.player[Projectile.owner];
-                        if (!player.Alive())
-                        {
-                            Projectile.Kill();
-                            return false;
-                        }
-
-                        Projectile.velocity = -velocity * 8;
-
-                        if (!empowered)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Normalize(mousePos - Projectile.Center) * 20, ModContent.ProjectileType<PrimeLaser>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, Projectile.owner);
-                                if (p != Main.maxProjectiles)
-                                {
-                                    Main.projectile[p].DamageType = DamageClass.Melee;
-                                    Main.projectile[p].tileCollide = false;
-                                    Main.projectile[p].localNPCHitCooldown = 30;
-                                    Main.projectile[p].usesLocalNPCImmunity = true;
-                                }
-                            }
-                        }
-                        else if (FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<RetiDeathray>(), Projectile.damage, 1f, Projectile.owner, 0, Projectile.identity, Projectile.Distance(mousePos) + 320);
-                        }
-                    }
+                    var proj = glaives[i];
+                    freeIndices.Remove((int)proj.ai[1]);
                 }
-
-                if (Projectile.ai[1] > 60)
+                if (freeIndices.Count == 0)
                 {
-                    Projectile.ai[1] = 15;
-                    Projectile.ai[0] = 2;
-                }
+                    for (int i = 0; i < glaives.Length; i++)
+                        glaives[i].localAI[0] = 1;  // Empower all existing glaives
 
-                return false;
+                    // TODO: Make special sound
+                    SoundEngine.PlaySound(SoundID.NPCDeath14, Owner.Center);
+
+                    Projectile.Kill();
+                    return;
+                }
+                else
+                    GlaiveIndex = freeIndices.Min();
+
             }
 
-            return true;
+            orbitAngle = SlotOffset().ToRotation();
+        }
+
+        NPC? GetTarget()
+        {
+            NPC? target = null;
+            float targetRadius = 1600;
+            if (targetWho >= 0 && Main.npc[targetWho].Alive() && Projectile.Distance(Main.npc[targetWho].Center) < targetRadius)
+                target = Main.npc[targetWho];
+            else
+            {
+                NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, targetRadius, false, false));
+                if (n.Alive())
+                    target = n;
+            }
+
+            if (target == null)
+            {
+                targetWho = -1;
+                Target = null;
+                return null;
+            }
+
+            float angle = Owner.DirectionTo(target.Center).ToRotation();
+            float mergeAngle = FanGap * RetiglaiveData.OrbitingGlaiveCount / 2f;
+
+            foreach (Projectile p in Main.projectile)
+            {
+                if (!p.active || p.type != Type || p.owner != Projectile.owner || p.whoAmI == Projectile.whoAmI)
+                    continue;
+                if (p.ModProjectile is not Retiglaive g || g.GlaiveIndex < 0 || g.targetWho < 0)
+                    continue;
+
+                NPC other = Main.npc[g.targetWho];
+                if (other == target || !other.Alive())
+                    continue;
+
+                float diff = MathHelper.WrapAngle(Owner.DirectionTo(other.Center).ToRotation() - angle);
+                if (Math.Abs(diff) < mergeAngle && other.whoAmI < target.whoAmI)
+                {
+                    target = other;
+                    angle = Owner.DirectionTo(target.Center).ToRotation();
+                }
+            }
+
+            targetWho = target.whoAmI;
+            Target = target;
+            return target;
+        }
+
+        // why did i spend so much time on all this
+        void UpdateOrbitAngle()
+        {
+            float desiredAngle;
+            NPC? target = GetTarget();
+
+            if (target == null)
+                desiredAngle = SlotOffset().ToRotation();
+            else
+            {
+                float targetAngle = Owner.DirectionTo(target.Center).ToRotation();
+
+                var fan = Main.projectile
+                    .Where(p => p.active && p.type == Type && p.owner == Projectile.owner
+                             && p.ModProjectile is Retiglaive g && g.GlaiveIndex >= 0 && g.targetWho == targetWho)
+                    .OrderBy(p => MathHelper.WrapAngle(((Retiglaive)p.ModProjectile).orbitAngle - targetAngle))
+                    .ToList();
+
+                int rank = fan.IndexOf(Projectile);
+                desiredAngle = targetAngle + (rank - (fan.Count - 1) / 2f) * FanGap;
+            }
+
+            orbitAngle = Utils.AngleTowards(orbitAngle, desiredAngle, 0.1f);
         }
 
         public override void AI()
         {
-            if (Projectile.ai[0] == ModContent.ProjectileType<Spazmaglaive>())
-            {
-                empowered = true;
-                Projectile.ai[0] = 0;
-            }
-            else if (Projectile.ai[0] == ModContent.ProjectileType<Retiglaive>())
-            {
-                Projectile.ai[0] = 0;
+            float afterShotTime = 15f;
+            drawAfterImg = true;
+
+            if (!init) {
+                Initialize();
+                init = true;
             }
 
-            //travelling out
-            if (Projectile.ai[0] == 0)
-            {
-                Projectile.ai[1]++;
-
-                if (Projectile.ai[1] > 30)
+            // Movement Logic
+            float completion = Math.Clamp(Timer / ReturnTime, 0, 1);
+            float dist;
+            if (completion > 0.3f && GlaiveIndex >= 0)
+                if (Timer > (RetiglaiveData.ReturnTime + RetiglaiveData.OrbitTime) * RetiglaiveData.SpeedMultiplier)
                 {
-                    //Projectile.velocity /= 3;
-                    Projectile.ai[0] = 1;
-                    Projectile.ai[1] = 0;
-                    Projectile.netUpdate = true;
+                    GoalPos = Owner.Center;
+                    maxSpeed += 0.2f;
+                    dist = Projectile.Distance(GoalPos);
+                    if (dist < 32)
+                    {
+                        Projectile.Kill();
+                        return;
+                    }
+                }
+                else
+                {
+                    UpdateOrbitAngle();
+                    GoalPos = Owner.Center + orbitAngle.ToRotationVector2() * SlotOffset().Length();
+                }
+
+            // Merging with spazmaglaive
+            if (GlaiveIndex <= -1)
+            {
+                Projectile spaz = Main.projectile[(int)GlaiveTarget];
+                if (spaz.Alive() && Projectile.owner == spaz.owner)
+                {
+                    GoalPos = spaz.Center;
+                    if (GlaiveIndex == -1)
+                        OriginalVelocity = Projectile.velocity;
+
+                    float mergeCompletion = Math.Clamp(-GlaiveIndex / 20f, 0f, 1f);
+                    Projectile.velocity = Vector2.Lerp(OriginalVelocity, Projectile.DirectionTo(GoalPos) * maxSpeed, mergeCompletion);
+                    Projectile.rotation += (0.4f + GlaiveIndex * GlaiveIndex * 0.001f) / RetiglaiveData.SpeedMultiplier;
+
+                    GlaiveIndex--;
+
+                    if (GlaiveIndex <= -40 * RetiglaiveData.SpeedMultiplier || Projectile.Distance(GoalPos) < 64)
+                    {
+                        spaz.ai[2] = 1;
+                        Projectile.Kill();
+                    }
+                }
+                else
+                    Projectile.Kill();
+
+                return;
+            }
+
+            // Movement
+            dist = Projectile.Distance(GoalPos);
+            if (completion < 1f)
+                OriginalVelocity = OriginalVelocity.RotatedBy(MathHelper.Lerp(0f, curveStr, completion) * curveDir); // Gives it a bit of a curve
+            if (dist > 0)
+                Projectile.velocity = Vector2.Lerp(OriginalVelocity, Projectile.DirectionTo(GoalPos) * maxSpeed, completion);
+            if (completion > 0.75f && Projectile.velocity.Length() > dist)
+            {
+                Projectile.velocity.Normalize();
+                Projectile.velocity *= dist;
+            }
+            Projectile.velocity -= AfterShotVelocity * (AfterShotTimer / afterShotTime) / RetiglaiveData.SpeedMultiplier;
+            if (!TargetExists && completion >= 1f)
+                Projectile.velocity *= 0.3f + Math.Max(0, (dist / 50f) - 5);    // Fluid movement when idle
+
+            // Shot logic
+            if (completion >= 1f && Projectile.Distance(GoalPos) < 64)
+            {
+                NPC? n = targetWho > -1 ? Main.npc[targetWho] : null;
+                if (n != null && n.Alive())
+                {
+                    drawAfterImg = false;
+                    Projectile.rotation = Projectile.SafeDirectionTo(n.Center).ToRotation() + MathHelper.Pi;
+
+                    // Normal shot
+                    if (Timer % (RetiglaiveData.FireballFireRate * RetiglaiveData.SpeedMultiplier) == 0)
+                    {
+                        //SoundEngine.PlaySound(SoundID.Item75, Projectile.Center);   // change this probably
+                        if (Projectile.owner == Main.myPlayer)
+                        {
+                            var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, (n.Center - Projectile.Center).SafeNormalize(Vector2.One) * 30f,
+                                ModContent.ProjectileType<RetiglaiveFireball>(), Projectile.damage, Projectile.knockBack, Projectile.owner, n.whoAmI);
+                            p.DamageType = DamageClass.Melee;
+                            p.tileCollide = false;
+                        }
+
+                        Projectile.velocity -= (n.Center - Projectile.Center).SafeNormalize(Vector2.One);
+
+                        AfterShotTimer = (int)afterShotTime;
+                        AfterShotVelocity = Projectile.SafeDirectionTo(n.Center) * 20;
+                        Projectile.netUpdate = true;
+
+                        // Visuals here
+                    }
+
+                    // Empowered shot
+                    if (Empowered)
+                    {
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            Vector2 pos = Projectile.Center + (Vector2.UnitX * 20f).RotateTowards(Projectile.Center.SafeDirectionTo(n.Center).ToRotation(), 10);
+                            Vector2 vel = (n.Center - pos).RotateTowards(pos.SafeDirectionTo(n.Center).ToRotation(), 10);
+
+                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RetiDeathray>(),
+                                (int)(Projectile.damage * RetiglaiveData.EmpoweredShotMultiplier), RetiglaiveData.Knockback, Projectile.owner, ai1: Projectile.whoAmI, ai2: n.whoAmI);
+                        }
+
+                        Projectile.velocity -= (n.Center - Projectile.Center).SafeNormalize(Vector2.One);
+                        AfterShotTimer += (int)(afterShotTime);
+                        AfterShotVelocity += Projectile.SafeDirectionTo(n.Center) * 20;
+
+                        // Visuals here
+                    }
                 }
             }
-            //travel back to player
-            else if (Projectile.ai[0] == 2)
-            {
 
-                Projectile.ai[1] += 0.6f;
-                //Projectile.extraUpdates = (Projectile.ai[1] < 40) ? 0 : 1;
-                float lerpspeed = Projectile.ai[1] < 40 ? 0.07f : 0.3f;
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Vector2.Normalize(Main.player[Projectile.owner].Center - Projectile.Center) * Projectile.ai[1], lerpspeed);
-
-                //kill when back to player
-                if (Projectile.Distance(Main.player[Projectile.owner].Center) <= 30)
-                    Projectile.Kill();
-            }
-
-            //spin
-            Projectile.rotation += Projectile.direction * -0.4f;
+            Timer++;
+            if (AfterShotTimer > 0)
+                AfterShotTimer--;
+            Empowered = false;
+            Projectile.rotation += 0.3f / RetiglaiveData.SpeedMultiplier;
+            Lighting.AddLight(Projectile.Center, 0.9f, 0.6f, 0.6f);
         }
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-
-        }
-
-        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
-        {
-            //smaller tile hitbox
-            width = 22;
-            height = 22;
-            return true;
-        }
-
-        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            if (DrawTrail)
+            var tex = TextureAssets.Projectile[Projectile.type].Value;
+            var origin = tex.Size() * 0.5f;
+            Color glowColor = Color.Lerp(new Color(255, 0, 0), new Color(255, 200, 200), visualTimeOffset);
+
+            if (drawAfterImg)
             {
-                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
-                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
-
-                Shader.Apply();
-
-                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
-                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.Techno1Noise.Asset.Value;
-                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
-
-                FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 25);
-            }
-            Texture2D flare2 = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
-            if (empowered)
-            {
-                Main.spriteBatch.Draw(flare2, Projectile.Center - Main.screenPosition, null, Color.Red with { A = 0 } * Projectile.Opacity, Main.GlobalTimeWrappedHourly * -2f, flare2.Size() * 0.5f, 0.2f, 0, 0f);
-                DrawTrail = true;
-            }
-
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                if (i < 4)
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+                for (int i = ProjectileID.Sets.TrailCacheLength[Projectile.type] - 1; i >= 0; i--)
                 {
-                    Color color27 = color26;
-                    color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                    Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27 * 0.4f, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
+                    float scaleFactor = ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                    Color trailColor = glowColor;
+                    Main.EntitySpriteDraw(tex, Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition,
+                        null, trailColor * (scaleFactor / (i + scaleFactor)), Projectile.oldRot[i], origin, Projectile.scale * scaleFactor / (i + scaleFactor), SpriteEffects.None);
                 }
+                Main.spriteBatch.ResetToDefault();
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-            return false;
-        }
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.width * 0.8f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
+            FargoSoulsUtil.DrawGlow(TextureAssets.Projectile[Projectile.type], Projectile.Center, Projectile.rotation, 1f, glowColor * 0.5f, 5f);
 
-        public Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(Color.DarkRed, Color.Red, completionRatio);
+            // Main sprite
+            Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);
+
+            return false;
         }
     }
 }

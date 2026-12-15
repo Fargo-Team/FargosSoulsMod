@@ -1,14 +1,10 @@
 ﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Sounds;
- 
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,67 +12,81 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
     public class GeminiGlaives : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.GeminiGlaives.KEY;
-        private int lastThrown = 0;
+        #region Balancing
 
-        public override void SetStaticDefaults()
+        public static class RetiglaiveData
         {
-            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
-            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+            public static int ID => ModContent.ProjectileType<Retiglaive>();
+            public static int SpeedMultiplier => 2;     // All other values should automatically account for this
+            public static float ThrowVelocity => 55 / SpeedMultiplier;
+            public static int ReturnTime => 50;
+            public static int BaseDamage => 500;
+            public static float EmpoweredShotMultiplier = 2f;
+            public static int UseTime => 60;
+            public static float Knockback => 3;
+            public static int OrbitingGlaiveCount => 5;
+            public static int OrbitTime => 420;
+            public static int OrbitDistance => 125;
+            public static int FireballFireRate => 40;
         }
+
+        public static class SpazmaglaiveData
+        {
+            public static int ID => ModContent.ProjectileType<Spazmaglaive>();
+            public static int SpeedMultiplier => 2;     // All other values should automatically account for this
+            public static int BaseDamage => 500;
+            public static float EmpoweredDamageMultiplier => 1f;
+            public static float ThrowVelocity => 70 / SpeedMultiplier;
+            public static int ReturnTime => 60;
+            public static int UseTime => 60;
+            public static float Knockback => 3;
+            public static int RendTime => 90;
+            public static float EmpoweredRendTimeMultiplier => 1.5f;
+            public static int ImmunityFrames => 15;
+        }
+
+        #endregion
+
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.GeminiGlaives.KEY;
+        public override void SetStaticDefaults() => ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+        public override bool AltFunctionUse(Player player) => true;
 
         public override void SetDefaults()
         {
-            Item.damage = 395;
+            Item.damage = RetiglaiveData.BaseDamage;
             Item.DamageType = DamageClass.Melee;
             Item.width = 30;
             Item.height = 30;
-            Item.useTime = 25;
-            Item.useAnimation = 25;
-            Item.reuseDelay = 25;
+            Item.useTime = RetiglaiveData.UseTime;
+            Item.useAnimation = RetiglaiveData.UseTime;
             Item.noUseGraphic = true;
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.knockBack = 3;
+            Item.knockBack = RetiglaiveData.Knockback;
             Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
-            Item.shootSpeed = 20;
-            Item.shoot = ProjectileID.WoodenArrowFriendly;
-            Item.UseSound = null;
+            Item.shootSpeed = RetiglaiveData.ThrowVelocity;
+            Item.shoot = RetiglaiveData.ID;
+            Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
         }
 
-        public override bool AltFunctionUse(Player player)
-        {
-            return true;
-        }
+        // public override LocalizedText Tooltip => smth;
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
-            {
-                Item.shoot = ModContent.ProjectileType<Retiglaive>();
-                Item.shootSpeed = 15f;
-                Item.UseSound = FargosSoundRegistry.GeminiReti with { Volume = 0.8f };
-            }
-            else
-            {
-                Item.shoot = ModContent.ProjectileType<Spazmaglaive>();
-                Item.shootSpeed = 45f;
-                Item.UseSound = FargosSoundRegistry.GeminiSpaz with { Volume = 0.8f };
-            }
+            Item.useTime = Item.useAnimation = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed ? RetiglaiveData.UseTime : SpazmaglaiveData.UseTime;
             return true;
         }
 
-        public override bool CanShoot(Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<Retiglaive>()] <= 0 || player.ownedProjectileCounts[ModContent.ProjectileType<Spazmaglaive>()] <= 0;
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            for (int i = -1; i <= 1; i++)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
-                Projectile.NewProjectile(source, position, velocity.RotatedBy(MathHelper.ToRadians(30) * i), type, damage, knockback, player.whoAmI, lastThrown);
+                knockback *= SpazmaglaiveData.Knockback / RetiglaiveData.Knockback;
+                damage = (int)(damage * SpazmaglaiveData.BaseDamage / (float)RetiglaiveData.BaseDamage);
+                type = SpazmaglaiveData.ID;
+                velocity *= SpazmaglaiveData.ThrowVelocity / RetiglaiveData.ThrowVelocity;
             }
-
-            lastThrown = type;
-            return false;
         }
 
         public override void AddRecipes()

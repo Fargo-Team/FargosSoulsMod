@@ -282,6 +282,15 @@ namespace FargowiltasSouls
 
         public static float MonitorResScale(Texture2D texture) => MonitorResOffset(texture).X;
 
+        public static void ResizeRenderTarget(ref RenderTarget2D target, Vector2 screenSize, bool dispose = true)
+        {
+            if (dispose)
+            {
+                target?.Dispose();
+            }
+            target = new RenderTarget2D(Main.graphics.GraphicsDevice, (int)screenSize.X, (int)screenSize.Y);
+        }
+
         public static bool EModeRespritesActive => ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
     }
 }

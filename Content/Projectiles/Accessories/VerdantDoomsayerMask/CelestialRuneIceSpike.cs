@@ -53,8 +53,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask
 
             if (Projectile.velocity != Vector2.Zero)
             {
-                int index3 = Dust.NewDust(Projectile.Center + Utils.RandomVector2(Main.rand, -8f, 8f) / 2f, 8, 8, DustID.NorthPole, 0.0f, 0.0f, 100, Color.Transparent, 1f);
-                Main.dust[index3].noGravity = true;
+                if (Projectile.numUpdates == -1)
+                {
+                    Dust d = Dust.NewDustPerfect(Projectile.Center + Utils.RandomVector2(Main.rand, -8f, 8f) / 2f, DustID.Frost, Alpha: 255, Scale: 0.7f);
+                    d.noGravity = true;
+                    d.velocity *= 0.4f;
+                }
                 Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
                 Lighting.AddLight(Projectile.Center, 0.3f, 0.75f, 0.9f);
             }

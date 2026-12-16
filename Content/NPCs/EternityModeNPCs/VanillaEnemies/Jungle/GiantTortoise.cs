@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
                     if (npc.soundDelay == 0)
                     {
-                        SoundEngine.PlaySound(SoundID.NPCHit42 with { MaxInstances = 1, Pitch = 0.5f }, npc.Center);
+                        SoundEngine.PlaySound(SoundID.NPCHit42 with { MaxInstances = 1, Pitch = 0.5f, Volume = 0.4f }, npc.Center);
                         npc.soundDelay = 10;
                     }
                 }

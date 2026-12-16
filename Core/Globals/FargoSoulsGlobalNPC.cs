@@ -91,7 +91,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
-        public bool Corroding;
         public int SqueakyToyTimer;
         //        public bool Villain;
         public bool FlamesoftheCosmos;
@@ -184,7 +183,6 @@ namespace FargowiltasSouls.Core.Globals
             MagicalCurse = false;
             IvyVenom = false;
             PungentGazeTime = 0;
-            Corroding = false;
         }
         public override void SetStaticDefaults()
         {
@@ -1401,9 +1399,6 @@ namespace FargowiltasSouls.Core.Globals
             {
                 modifiers.Defense.Flat += 15; //25 total ap
             }
-
-            if (Corroding)
-                modifiers.ArmorPenetration += 5;
 
             if (DeathMarked)
                 modifiers.FinalDamage *= 1.15f;

@@ -1107,14 +1107,14 @@ namespace FargowiltasSouls //lets everything access it without using
                 {
                     while (solid(new(result.X, result.Y - 1)) && result.Y >= 1 && result.Y < Main.maxTilesY)
                     {
-                        result.Y -= up.ToDirectionInt();
+                        result.Y += up.ToDirectionInt();
                     }
                 }
                 else
                 {
                     while (!solid(new(result.X, result.Y)) && result.Y >= 1 && result.Y < Main.maxTilesY)
                     {
-                        result.Y += up.ToDirectionInt();
+                        result.Y -= up.ToDirectionInt();
                     }
                 }
                 if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))

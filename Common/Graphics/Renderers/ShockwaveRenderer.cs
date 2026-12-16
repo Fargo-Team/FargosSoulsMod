@@ -126,6 +126,10 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         {
             UpdateShockwaves();
 
+            if (Main.netMode == NetmodeID.Server)
+            {
+                return;
+            }
             float inc = 0.1f;
             Opacity = float.Clamp(Opacity, 0, 1);
 

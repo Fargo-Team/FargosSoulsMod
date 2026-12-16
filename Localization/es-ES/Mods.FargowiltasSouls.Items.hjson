@@ -2696,7 +2696,7 @@ TwinRangs: {
 		Throws [c/ffaaaa:retinarangs] that orbit you when returning and fire lasers at the closest target
 		Up to {0} [c/ffaaaa:retinarangs] can orbit at a time
 		<right> to throw long-range [c/aaffaa:spazmarangs], which can ricochet off [c/ffaaaa:retinarangs] upon returning
-		After a ricochet, [c/aaffaa:spazmarangs] charge the strongest foe for high damage and inflict Cursed Inferno
+		After a ricochet, [c/aaffaa:spazmarangs] charge at the strongest foe for high damage and inflict Cursed Inferno
 		'Prepare for trouble!'
 		''' */
 }
@@ -2889,9 +2889,10 @@ GeminiGlaives: {
 	// DisplayName: Gemini Glaives
 	/* Tooltip:
 		'''
-		Throws 3 Spazmaglaives that rapidly tear enemies apart
-		<right> to throw 3 Retiglaives that rapidly fire lasers at the cursor
-		Alternating clicks will enhance attacks
+		Throws [c/ffaaaa:Retiglaives] that orbit you when returning and fire homing bolts at the closest target
+		Up to 5 [c/ffaaaa:Retiglaives] can orbit at a time, throwing any more will make other [c/ffaaaa:Retiglaives] fire laser beams
+		<right> to throw long-range [c/aaffaa:Spazmaglaive] to shred your enemies before quickly returning
+		Throwing [c/aaffaa:Spazmaglaives] with [c/ffaaaa:Retiglaives] active combines the two and makes them home in on enemies
 		'And make it double!'
 		''' */
 }
@@ -2948,7 +2949,7 @@ OmniscienceStaff: {
 		'''
 		Summons the real twins to fight for you
 		Needs 3 minion slots
-		'The reward for a mighty rematch...''
+		'The reward for a mighty rematch...'
 		''' */
 }
 

@@ -30,7 +30,7 @@ ChibiDeviBuff: {
 
 MutantSpawnBuff: {
 	DisplayName: Отпрыск Мутанта
-	// Description: Yes, you still need to pay child support
+	Description: Да, всё равно придётся платить алименты
 }
 
 SeekerOfTreasuresBuff: {

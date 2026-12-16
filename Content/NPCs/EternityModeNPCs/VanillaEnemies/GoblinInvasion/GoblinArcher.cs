@@ -85,6 +85,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override bool SafePreAI(NPC npc)
         {
+            if (!npc.HasValidTarget)
+            {
+                shootTimer = 0;
+                int dir = Math.Sign(npc.Center.X - Main.spawnTileX * 16);
+                //npc.spriteDirection = -dir;
+                FargoSoulsUtil.FighterAI(npc, Goblins.ArcherSpeed, 8, targetRect: npc.Hitbox with { X = (int)npc.position.X + dir*10});
+                npc.EncourageDespawn(120);
+                return false;
+            }
             if (npc.HasValidTarget)
             {
                 Player player = Main.player[npc.target];

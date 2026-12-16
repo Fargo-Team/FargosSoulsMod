@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 }
                 else
                 {
-                    new Vector2(Main.rand.NextFloat(-2, 2), -10);
+                    npc.velocity = new Vector2(Main.rand.NextFloat(-2, 2), -10);
                 }
                 npc.lifeMax /= 2;
                 npc.life = npc.lifeMax;
@@ -85,8 +85,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             if (spinning && npc.velocity.Y != 0)
             {
-                npc.rotation += MathHelper.ToRadians(5 * npc.direction);
-                npc.spriteDirection = npc.direction;
+                npc.rotation += MathHelper.ToRadians(5 * npc.spriteDirection);
+                npc.direction = npc.spriteDirection = Math.Sign(npc.velocity.X);
             }
             else if (npc.collideY && spinning)
             {
@@ -103,9 +103,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (!spinning)
             {
                 if (npc.localAI[0] > 0) npc.localAI[0]--;
-
                 float walkSpeed = Goblins.PeonSpeed;
-
+                if (!npc.HasValidTarget)
+                {
+                    npc.TargetClosest();
+                    Timer = 0;
+                    armRotation = MathHelper.ToRadians(10);
+                    int dir = Math.Sign(npc.Center.X - Main.spawnTileX * 16);
+                    FargoSoulsUtil.FighterAI(npc, walkSpeed, 8, targetRect: npc.Hitbox with { X = (int)npc.position.X + dir * 10 });
+                    npc.EncourageDespawn(120);
+                    return false;
+                }
                 if (npc.HasValidTarget)
                 {
                     Player target = Main.player[npc.target];
@@ -148,10 +156,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         }
                     }
                     FargoSoulsUtil.FighterAI(npc, walkSpeed, 8);
-                }
-                else
-                {
-                    npc.TargetClosest();
                 }
             }
             return false;

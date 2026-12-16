@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
         public override void SetStaticDefaults()
         {
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+            NPCID.Sets.CantTakeLunchMoney[Type] = true;
             base.SetStaticDefaults();
         }
         public override void SetDefaults()
@@ -30,7 +31,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
             NPC.friendly = false;
             NPC.lifeMax = 1000;
             NPC.noGravity = true;
-            NPC.damage = 100;
+            NPC.damage = 90;
             NPC.noTileCollide = true;
             NPC.knockBackResist = 0f;
             NPC.dontTakeDamage = true;
@@ -63,6 +64,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
             Vector2 rotvec = oprot.ToRotationVector2();
             rotvec.Y *= NPC.spriteDirection;
             oprot = rotvec.ToRotation();
+            drawColor = NPC.GetNPCColorTintedByBuffs(drawColor);
 
             Vector2 leftArmOffset = new Vector2(4, -4); Vector2 leftLegOffset = new Vector2(0, 7); Vector2 rightLegOffset = new Vector2(-4, 7); Vector2 swordOffset = new Vector2(0, 8); Vector2 rightArmOffset = new Vector2(-6, -4);
             if (NPC.spriteDirection == -1)
@@ -129,7 +131,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
 
             NPC.TargetClosest(false);
             NPC.spriteDirection = owner.spriteDirection;
-
+            if (!owner.HasValidTarget) //reel in and despawn when no target
+            {
+                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, owner.Center, NPC.velocity, 0.4f, 0.4f);
+                if (NPC.Distance(owner.Center) < 50)
+                {
+                    NPC.active = false;
+                    return;
+                }
+                return;
+            }
             if (owner.HasValidTarget)
             {
                 Player target = Main.player[owner.target];
@@ -144,45 +155,47 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
                 int swingTime = 10;
                 int pauseTime = 15;
 
-                if (NPC.ai[3] < 12)
+                if (owner.GetLifePercent() < 0.5f) pauseTime = 9; //swing faster at low health
+
+                if (NPC.ai[3] < 8)
                 {
                     if (ChainLength < 13)
                         ChainLength++;
-                    if (NPC.ai[1] < readyupTime)
+                    if (NPC.ai[1] < readyupTime) //slowly raise arm
                     {
                         float x = NPC.ai[1] / readyupTime;
                         NPC.ai[2] = Utils.AngleLerp(0, MathHelper.ToRadians(-135), x);
                     }
-                    else if (NPC.ai[1] < readyupTime + swingTime)
+                    else if (NPC.ai[1] < readyupTime + swingTime) //swing down
                     {
-                        if (NPC.ai[1] == readyupTime + swingTime / 2)
+                        if (NPC.ai[1] == readyupTime + swingTime / 2 && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + NPC.DirectionTo(target.Center) * 30, NPC.DirectionTo(target.Center) * 10, ModContent.ProjectileType<BrokenHeroSwordSlash>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 1);
                         }
                         float x = (NPC.ai[1] - readyupTime) / swingTime;
                         NPC.ai[2] = Utils.AngleLerp(MathHelper.ToRadians(-135), MathHelper.ToRadians(135 + 360), x);
                     }
-                    else if (NPC.ai[1] < readyupTime + swingTime + pauseTime)
+                    else if (NPC.ai[1] < readyupTime + swingTime + pauseTime) //pause
                     {
                         NPC.ai[2] = MathHelper.ToRadians(135);
 
                     }
-                    else if (NPC.ai[1] < readyupTime + swingTime + swingTime + pauseTime)
+                    else if (NPC.ai[1] < readyupTime + swingTime + swingTime + pauseTime) //swing up
                     {
-                        if (NPC.ai[1] == readyupTime + swingTime + swingTime / 2 + pauseTime)
+                        if (NPC.ai[1] == readyupTime + swingTime + swingTime / 2 + pauseTime && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + NPC.DirectionTo(target.Center) * 30, NPC.DirectionTo(target.Center) * 10, ModContent.ProjectileType<BrokenHeroSwordSlash>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 1);
                         }
                         float x = (NPC.ai[1] - (readyupTime + swingTime + swingTime + pauseTime)) / swingTime;
                         NPC.ai[2] = Utils.AngleLerp(MathHelper.ToRadians(135 + 360), MathHelper.ToRadians(-135), x);
                     }
-                    else if (NPC.ai[1] < readyupTime + swingTime + swingTime + pauseTime + pauseTime)
+                    else if (NPC.ai[1] < readyupTime + swingTime + swingTime + pauseTime + pauseTime) //pause
                     {
                         NPC.ai[2] = MathHelper.ToRadians(-135);
                     }
-                    else
+                    else //reset to start of swing down
                     {
-                        NPC.ai[1] = 120;
+                        NPC.ai[1] = readyupTime;
                         NPC.ai[3]++;
                     }
 
@@ -197,7 +210,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
                     if (ChainLength > 2) ChainLength--;
                     NPC.ai[2] = 0;
                     Vector2 targetPos = owner.Center;
-                    NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, targetPos, NPC.velocity, 0.4f, 0.4f);
+                    float x = Math.Min((NPC.ai[1] - 120) / 80f, 1);
+                    float accel = MathHelper.Lerp(0.4f, 1.2f, x); //speed up as time reeling in increases
+                    NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, targetPos, NPC.velocity, accel, accel);
                     if (NPC.Distance(owner.Center) < 50)
                     {
                         

@@ -1,10 +1,10 @@
+using System;
 using Daybreak.Common.Mathematics;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                                 Timer = 0;
                                 State = 1;
                                 npc.netUpdate = true;
-                                return false;
+                                return base.PreAI(npc);
                             }
                         }
 
@@ -61,49 +61,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                     return true;
                 case 1: // attack
                     {
-                        // first of all, replicate grab AI
-                        if (npc.HasPlayerTarget)
-                        {
-                            if (!Collision.CanHit(npc.Center, 1, 1, Main.player[npc.target].Center, 1, 1))
-                            {
-                                npc.ai[0] = 0f;
-                                npc.ai[1] = 0f;
-                            }
-
-                            var dif = Main.player[npc.target].Top - npc.Center;
-
-                            float difLength = dif.Length();
-
-                            if (difLength < 40f && Main.player[npc.target].active && !Main.player[npc.target].dead)
-                            {
-                                bool flag83 = true;
-                                for (int num1357 = 0; num1357 < 200; num1357++)
-                                {
-                                    NPC nPC10 = Main.npc[num1357];
-                                    if (nPC10.active && nPC10.type == npc.type && nPC10.ai[0] == 5f && nPC10.target == npc.target)
-                                    {
-                                        flag83 = false;
-                                        break;
-                                    }
-                                }
-
-                                if (flag83)
-                                {
-                                    if (npc.ai[0] == 5) // grabbed
-                                    {
-                                        npc.Center = Main.player[npc.target].Top;
-                                        npc.velocity = Vector2.Zero;
-                                        npc.ai[0] = 5f;
-                                        npc.ai[1] = 0f;
-                                        State = 0;
-                                        Timer = 0;
-                                        npc.netUpdate = true;
-                                        return true;
-                                    }
-
-                                }
-                            }
-                        }
+                        if (GrabAI())
+                            return base.PreAI(npc);
                         float startTime = 10f;
                         float chargeTime = 60f;
                         float midTime = 10f;
@@ -162,12 +121,57 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                     return false;
             }
 
-            return true;
+            bool GrabAI()
+            {
+                // first of all, replicate grab AI
+                if (npc.HasPlayerTarget)
+                {
+                    if (!Collision.CanHit(npc.Center, 1, 1, Main.player[npc.target].Center, 1, 1))
+                    {
+                        npc.ai[0] = 0f;
+                        npc.ai[1] = 0f;
+                    }
+
+                    var dif = Main.player[npc.target].Top - npc.Center;
+
+                    float difLength = dif.Length();
+
+                    if (difLength < 40f && Main.player[npc.target].active && !Main.player[npc.target].dead)
+                    {
+                        bool flag83 = true;
+                        for (int num1357 = 0; num1357 < 200; num1357++)
+                        {
+                            NPC nPC10 = Main.npc[num1357];
+                            if (nPC10.active && nPC10.type == npc.type && nPC10.ai[0] == 5f && nPC10.target == npc.target)
+                            {
+                                flag83 = false;
+                                break;
+                            }
+                        }
+
+                        if (flag83)
+                        {
+                            if (npc.ai[0] == 5) // grabbed
+                            {
+                                npc.Center = Main.player[npc.target].Top;
+                                npc.velocity = Vector2.Zero;
+                                npc.ai[0] = 5f;
+                                npc.ai[1] = 0f;
+                                State = 0;
+                                Timer = 0;
+                                npc.netUpdate = true;
+                                return true;
+                            }
+
+                        }
+                    }
+                }
+                return false;
+            }
+
+            return base.SafePreAI(npc);
         }
-        public override bool? CanFallThroughPlatforms(NPC npc)
-        {
-            return true;
-        }
+        public override bool? CanFallThroughPlatforms(NPC npc) => true;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

@@ -1,3 +1,4 @@
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using Fargowiltas.Content.NPCs.MutantNPC;
@@ -44,6 +45,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     {
         public override string Texture => FargoTexture.Content.Bosses.AbomBoss.AbomBoss_Bosses.KEY;
         public bool playerInvulTriggered;
+
+        public int hitCount;
         private bool droppedSummon = false;
         public int ritualProj, ringProj, spriteProj, ritualProjMaso, ritualProjFTW;
 
@@ -264,6 +267,22 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center,
                                     Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * Math.PI) * Main.rand.NextFloat(30f),
                                     ModContent.ProjectileType<AbomDeathScythe>(), 0, 0f, Main.myPlayer);
+                            }
+
+                            Abominationn.bossHitCount = hitCount;
+                            Abominationn.defeatQuoteState = (int)DefeatQuote.Defeat;
+                            if (ModeHandler.EternityMode)
+                            {
+                                Abominationn.defeatQuoteState = (int)DefeatQuote.Eternity;
+                                if (!playerInvulTriggered)
+                                    Abominationn.defeatQuoteState = (int)DefeatQuote.EternityNohit;
+                            }
+
+                            if (ModeHandler.MasochistMode)
+                            {
+                                Abominationn.defeatQuoteState = (int)DefeatQuote.MasochistDefeat;
+                                if (!playerInvulTriggered)
+                                    Abominationn.defeatQuoteState = (int)DefeatQuote.MasochistNohit;
                             }
 
                             if (!NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
@@ -1649,7 +1668,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override bool CheckDead()
         {
             if (NPC.ai[0] == -4 && NPC.ai[1] >= 180)
+            {
+                hitCount = 0;
                 return true;
+            }
 
             NPC.life = 1;
             NPC.active = true;

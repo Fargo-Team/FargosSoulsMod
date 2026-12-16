@@ -14,13 +14,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
     public class MilkyWay : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.StardustTowerMark);
-
+        public static int MaxTime => 600;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 20;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 480;
+            Projectile.timeLeft = MaxTime;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1.25f;
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             Projectile.rotation += Projectile.velocity.X * 0.05f;
         }
 
-        public override bool? CanDamage() => (Projectile.ai[0] > 10 && Projectile.ai[0] < 460) ? base.CanDamage() : false;
+        public override bool? CanDamage() => (Projectile.ai[0] > 10 && Projectile.ai[0] < MaxTime - 20) ? base.CanDamage() : false;
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
             if (Projectile.ai[2] > 0 && Main.projectile[(int)Projectile.ai[2]] is Projectile p && p.type == Type)
@@ -72,12 +72,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 Texture2D line = TextureAssets.Extra[ExtrasID.StardustTowerMark].Value;
                 float dist = (Projectile.Center - p.Center).Length();
                 float rot = Projectile.Center.AngleTo(p.Center) - MathHelper.PiOver2;
-                float opa = Utils.GetLerpValue(-5f, 20f, Projectile.ai[0], clamped: true) * Utils.GetLerpValue(480, 440, Projectile.ai[0], clamped: true);
+                float opa = Utils.GetLerpValue(-5f, 20f, Projectile.ai[0], clamped: true) * Utils.GetLerpValue(MaxTime, MaxTime - 40, Projectile.ai[0], clamped: true);
                 Vector2 scale = new(1f, (dist / (float)line.Height) * opa * opa);
                 Main.EntitySpriteDraw(line, Projectile.GetDrawPosition(), null, Color.LightCyan * 0.5f * opa * opa, rot, Vector2.UnitX * line.Width / 2, scale, SpriteEffects.None);
             }
 
-            Main.DrawPrettyStarSparkle(1f, SpriteEffects.None, Projectile.GetDrawPosition(), new(255, 255, 255, 0), Color.CornflowerBlue, Projectile.ai[0], -5f, 20f, 440, 480, Projectile.rotation, new(Projectile.scale), new(Projectile.scale));
+            Main.DrawPrettyStarSparkle(1f, SpriteEffects.None, Projectile.GetDrawPosition(), new(255, 255, 255, 0), Color.CornflowerBlue, Projectile.ai[0], -5f, 20f, MaxTime - 40, MaxTime, Projectile.rotation, new(Projectile.scale), new(Projectile.scale));
             return false;
         }
     }

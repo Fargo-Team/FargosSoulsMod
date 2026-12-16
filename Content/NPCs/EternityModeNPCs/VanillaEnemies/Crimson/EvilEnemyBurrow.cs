@@ -1,13 +1,13 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.IO;
+using System.Linq;
+using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -112,8 +112,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                         }
 
                         SmokeParticle(pos, vel, (CrimsonBurrowers.Contains(npc.type) ? Color.Salmon : Color.MediumPurple) * 0.6f, 30, 1f, 0.25f);
-
-
                     }
                 }
 
@@ -142,6 +140,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                 {
                     Smoke();
                     npc.velocity = Vector2.Zero;
+                    npc.GravityMultiplier *= 0;
                     if (Timer % 8 == 0)
                     {
                         SoundEngine.PlaySound(SoundID.Dig with { Pitch = -0.5f, Volume = 0.6f }, npc.Center);

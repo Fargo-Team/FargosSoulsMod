@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -30,6 +31,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             npc.lifeMax *= 2;
             npc.knockBackResist *= 0f;
             npc.npcSlots = 2;
+        }
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            npc.ai[2] = Main.rand.Next(0, 501);
+            npc.netUpdate = true;
         }
 		public override void AI(NPC npc)
 		{

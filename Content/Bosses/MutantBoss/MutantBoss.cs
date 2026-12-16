@@ -1311,7 +1311,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public static float shouldSoundPlay2 = 0;
         void VoidRaysP1()
         {
-            Main.NewText(shouldSoundPlay2);
             if (Phase2Check())
                 return;
 

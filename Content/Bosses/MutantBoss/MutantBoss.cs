@@ -1310,6 +1310,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public static float shouldSoundPlay2 = 0;
         void VoidRaysP1()
         {
+            Main.NewText(shouldSoundPlay2);
             if (Phase2Check())
                 return;
 
@@ -1332,7 +1333,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (cycleTimer == burstDelay - 1) // prepare variables
                 {
                     lockAngle = NPC.DirectionTo(player.Center).ToRotation();
-
                     NPC.netUpdate = true;
                     EdgyBossText(GFBQuote(6));
                 }
@@ -1343,6 +1343,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 else
                 {
                     // movement
+
                     Vector2 offset = player.SafeDirectionTo(NPC.Center) * 600;
                     offset = offset.RotatedBy(MathHelper.PiOver2 * 0.05f * lockDirection);
                     Vector2 targetPos = player.Center + offset;

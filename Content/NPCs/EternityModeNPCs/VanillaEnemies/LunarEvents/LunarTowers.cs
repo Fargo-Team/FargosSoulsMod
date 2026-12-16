@@ -88,9 +88,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             if (spawnInfo.Player.ZoneTowerVortex)
             {
                 pool.Remove(0);
-                pool[NPCID.VortexRifleman] = 1f;
-                pool[NPCID.VortexSoldier] = 0.6f;
-                pool[NPCID.VortexHornetQueen] = 0.4f;
+                pool[NPCID.VortexRifleman] = 0.7f; // storm diver
+                pool[NPCID.VortexSoldier] = 0.7f; // vortexian
+                pool[NPCID.VortexHornetQueen] = 0.5f;
             }
 
             if (spawnInfo.Player.ZoneTowerNebula)

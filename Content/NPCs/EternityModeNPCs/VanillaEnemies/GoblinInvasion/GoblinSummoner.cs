@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 npc.noTileCollide = false;
                 int dir = Math.Sign(npc.Center.X - Main.spawnTileX * 16);
                 FargoSoulsUtil.FighterAI(npc, 2, 8, 0.1f, targetRect: npc.Hitbox with { X = (int)npc.position.X + dir * 10 });
-                npc.EncourageDespawn(120);
+                //npc.EncourageDespawn(120);
                 return false;
             }
             else

@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 ShoulderOffset = new Vector2(8, 2);
                 int dir = Math.Sign(npc.Center.X - Main.spawnTileX * 16);
                 FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed, 8, targetRect: npc.Hitbox with { X = (int)npc.position.X + dir * 10 });
-                npc.EncourageDespawn(120);
+                //npc.EncourageDespawn(120);
                 return false;
 
             }

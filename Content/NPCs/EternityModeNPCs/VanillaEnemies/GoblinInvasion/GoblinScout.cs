@@ -1,12 +1,15 @@
-﻿using FargowiltasSouls.Core.NPCMatching;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
+using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
 {
     public class GoblinScout : Shooters
     {
-        public GoblinScout() : base(250, ProjectileID.ThrowingKnife, 14f, 1.25f, DustID.Grass, 1000, 30, true) { }
+        public GoblinScout() : base(250, ModContent.ProjectileType<GoblinKnife>(), 14f, 1.25f, DustID.Grass, 1000, 30, true) { }
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.GoblinScout);
         public override void AI(NPC npc)
         {

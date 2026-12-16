@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             public static int SpeedMultiplier => 2;     // All other values should automatically account for this
             public static float ThrowVelocity => 55 / SpeedMultiplier;
             public static int ReturnTime => 50;
-            public static int BaseDamage => 500;
+            public static int BaseDamage => 300;
             public static float EmpoweredShotMultiplier = 2f;
             public static int UseTime => 60;
             public static float Knockback => 3;
@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             public static int ID => ModContent.ProjectileType<Spazmaglaive>();
             public static int SpeedMultiplier => 2;     // All other values should automatically account for this
-            public static int BaseDamage => 500;
+            public static int BaseDamage => 300;
             public static float EmpoweredDamageMultiplier => 1f;
             public static float ThrowVelocity => 70 / SpeedMultiplier;
             public static int ReturnTime => 60;

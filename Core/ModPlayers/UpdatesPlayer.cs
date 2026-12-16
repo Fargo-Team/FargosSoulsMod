@@ -1,5 +1,6 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
@@ -42,12 +43,18 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Toggler.TryLoad();
 
-            if (DevianttIntroduction)
+            if (WorldSavingSystem.MatthewCanSpawn && !WorldSavingSystem.DownedMatthew)
+                MatthewWorld.IsSomeoneWearingMatthew = true; // matthew is wearing matthew
+
+            if (WorldSavingSystem.DownedMatthew && !ReceivedMasoGift)
             {
-                if (Player.TalkNPC?.type == ModContent.NPCType<Deviantt>() && Player.TalkNPC.HasGivenName)
+                if (Player.TalkNPC?.type == ModContent.NPCType<Deviantt>())
                 {
-                    Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Introduction", Player.TalkNPC.GivenName);
-                    DevianttIntroduction = false;
+                    Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.HatReward", Player.TalkNPC.GivenName);
+                    ReceivedMasoGift = true;
+
+                    if (Main.netMode != NetmodeID.Server)
+                        FargowiltasSouls.Instance.Call("GiveDevianttGifts");
                 }
             }
 

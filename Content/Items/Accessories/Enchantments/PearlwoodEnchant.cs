@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 if (Main.netMode == NetmodeID.SinglePlayer)
                 {
-                    Item.NewItem(player.GetSource_OnHit(target), target.Hitbox, ItemID.ManaCloakStar);
+                    Item.NewItem(player.GetSource_OnHit(target), player.FargoSouls().TerrariaSoul ? player.Hitbox : target.Hitbox, ItemID.ManaCloakStar);
                 }
                 else if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
@@ -156,6 +156,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     netMessage.Write((byte)FargowiltasSouls.PacketID.RequestPearlwoodStar);
                     netMessage.Write((byte)player.whoAmI);
                     netMessage.Write((byte)target.whoAmI);
+                    netMessage.Write(player.FargoSouls().TerrariaSoul);
                     netMessage.Send();
                 }
             }

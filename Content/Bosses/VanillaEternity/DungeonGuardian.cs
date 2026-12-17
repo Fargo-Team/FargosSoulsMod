@@ -290,7 +290,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (AITimer < 700) //mindless bone spray
             {
-                AITimer = 700; //REMOVED
+                //REMOVED
+                AITimer++;
                 /*if (AITimer == 541)
                 {
                     if (FargoSoulsUtil.HostCheck)

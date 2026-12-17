@@ -22,6 +22,7 @@ Emotes: {
 	// TrojanEmote.Command: trojan
 	// WillEmote.Command: will
 	// SoulOfEternityEmote.Command: soe
+	// EnchantedTreeEmote.Command: enchantedtreeemote
 }
 
 Biomes.SquirrelWorkshopBiome.TownNPCDialogueName: беличья мастерская

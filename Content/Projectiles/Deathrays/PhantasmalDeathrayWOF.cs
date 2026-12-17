@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             else
             {
-                Projectile.Center = npc.Center + (npc.width - 36) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
+                Projectile.Center = npc.Center + (npc.width - 52) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
             }
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {

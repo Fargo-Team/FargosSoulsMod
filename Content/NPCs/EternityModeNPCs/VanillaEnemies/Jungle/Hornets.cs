@@ -2,7 +2,6 @@
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -50,29 +49,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         }
         public override bool SafePreAI(NPC npc)
         {
-            DoingTheThing = false;
+            /*DoingTheThing = false;
             int timeMax = 140;
             ShootTimer++;
-            ShootTimer %= (timeMax + 1);
+            ShootTimer %= (timeMax + 1);*/
             //put here so they dont all dash at once after you get swarming
             if (++Timer > (ModeHandler.MasochistMode ? 240 : 420))
             {
                 Timer = 0;
             }
-            npc.ai[0] = -3000; // no vanilla stingers
+            //npc.ai[0] = -3000; // no vanilla stingers
             if (npc.HasPlayerTarget)
             {
                 bool lineOfSight = Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0) && npc.Distance(Main.player[npc.target].Center) < 1000;
                 if (lineOfSight)
                 {
-                    DoingTheThing = true;
+                    /*DoingTheThing = true;
                     var target = Main.player[npc.target];
-                    npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                    npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
                     npc.rotation = npc.velocity.X / 10;
-
-
-
-                    npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
 
                     int teleTime = 30;
                     if (ShootTimer == timeMax - teleTime)
@@ -136,7 +131,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                             npc.netUpdate = true;
                         }
                     }
-                    return false;
+                    return false;*/
 
                 }
                 else
@@ -151,8 +146,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
                     if (npc.noTileCollide || (npc.HasValidTarget && Main.player[npc.target].FargoSouls().Swarming))
                     {
-                        int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.JungleSpore, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
+                        int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.PureSpray, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
                         Main.dust[d].noGravity = true;
+                        Main.dust[d].SetDustTexture(DustID.JungleSpore);
 
                         if (Timer == 0) //if player behind blocks, periodically dash closer
                         {

@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -12,7 +11,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -26,7 +24,6 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static FargowiltasSouls.Core.AssetReferences.Assets.Textures.EModeResprites;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -88,7 +85,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             // base damage is 40
-            npc.damage = 35;
+            if (!Fargowiltas.Fargowiltas.SwarmActive)
+                npc.damage = 35;
+            else npc.damage = (int)MathF.Round(npc.damage * 0.875f);
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -239,7 +238,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (JumpWindup())
                 return;
-            float xDir = NPC.HorizontalDirectionTo(Target.Center);
+            float xDir = NPC.DirectionTo(Target.Center).X;
             if (Timer == 0) // before jump
             {
                 if (NPC.velocity.Y == 0) // grounded
@@ -338,7 +337,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (JumpWindup())
                 return;
-            float xDir = NPC.HorizontalDirectionTo(Target.Center);
+            float xDir = NPC.DirectionTo(Target.Center).X;
             if (Timer == 0) // before jump
             {
                 if (NPC.velocity.Y == 0) // grounded
@@ -437,7 +436,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (Timer < fadeTime / 6)
                 {
-                    teleX = Target.Bottom.X + NPC.HorizontalDirectionTo(Target.Center) * 400;
+                    teleX = Target.Bottom.X + NPC.DirectionTo(Target.Center).X * 400;
                     teleY = Target.Bottom.Y;
                     bool InTerrain(float x, float y) => Collision.SolidCollision(new Vector2(x - NPC.width / 2, y - NPC.height), NPC.width, NPC.height);
                     for (int i = 0; i < 40; i++)
@@ -547,7 +546,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (JumpWindup())
                 return;
 
-            float xDir = NPC.HorizontalDirectionTo(Target.Center);
+            float xDir = NPC.DirectionTo(Target.Center).X;
             if (Timer == 0) // before jump
             {
                 if (NPC.velocity.Y == 0) // grounded
@@ -864,7 +863,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float crownUp = 30 * StretchX;
             if (!npc.IsABestiaryIconDummy)
             {
-                spriteBatch.UseBlendState(BlendState.Additive);
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 if (PhaseTwo && P2Visuals < 1)
                     P2Visuals += 0.025f;
                 if (P2Visuals > 0)
@@ -889,8 +889,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public void DeathAnimation(NPC npc)
         {
-
-            Particle p;
             float scaleMult;
             int screenshake = 3;
             npc.velocity.X *= 0.9f;

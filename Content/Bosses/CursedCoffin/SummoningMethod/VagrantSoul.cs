@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core;
@@ -240,7 +241,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                 NPC.dontTakeDamage = true;
                 NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
 
-                if (NPC.DistanceSQ(desiredPos) < 24f.Squared())
+                if (NPC.DistanceSQ(desiredPos) < (24f * 24f))
                 {
                     NPC.active = false;
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
@@ -281,7 +282,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                         desiredPos = CoffinArena.FightCenter;
                     NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
                     NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
-                    if (NPC.DistanceSQ(Target.Center) > 1500f.Squared() || NPC.DistanceSQ(desiredPos) < CoffinArena.VectorHeight * CoffinArena.VectorHeight / 3f.Squared())
+                    if (NPC.DistanceSQ(Target.Center) > (1500f * 1500f) || NPC.DistanceSQ(desiredPos) < CoffinArena.VectorHeight * CoffinArena.VectorHeight / 9f)
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
@@ -430,7 +431,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                 return true;
             }
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             for (int j = 0; j < 12; j++)
             {

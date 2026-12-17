@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.height = 62;
             Item.shoot = ModContent.ProjectileType<HellFlame>();
             Item.useAmmo = AmmoID.Gel;
-            Item.UseSound = SoundID.DD2_BetsyFlameBreath;
+            Item.UseSound = SoundID.DD2_BetsyFlameBreath with { Volume = 0.66f};
 
             Item.noMelee = true;
             Item.value = Item.sellPrice(0, 50);
@@ -44,12 +44,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            Projectile.NewProjectile(source, position + Vector2.Normalize(velocity) * 60f, velocity.RotatedByRandom(MathHelper.ToRadians(5)), type, damage, knockback, player.whoAmI, Main.rand.Next(3));
+            Projectile.NewProjectile(source, position + Vector2.Normalize(velocity) * 20f, velocity.RotatedByRandom(MathHelper.ToRadians(5)), type, damage, knockback, player.whoAmI, Main.rand.NextBool(3) ? 1 : 0);
 
             if (--skullTimer < 0)
             {
                 skullTimer = 5;
-                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot);
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Volume = 0.66f}, player.Center);
                 Projectile.NewProjectile(source, position, 2f * velocity,//.RotatedByRandom(MathHelper.Pi / 18),
                     ModContent.ProjectileType<DragonFireball>(), damage, knockback * 6f, player.whoAmI);
             }
@@ -61,10 +61,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return Main.rand.NextBool(3);
         }
 
-        //make them hold it different
         public override Vector2? HoldoutOffset()
         {
-            return new Vector2(-30, 0);
+            return new Vector2(-30, -8);
         }
 
         public override void AddRecipes()

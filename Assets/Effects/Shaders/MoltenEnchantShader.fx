@@ -8,7 +8,6 @@ float radius;
 float2 screenPosition;
 float2 screenSize;
 float2 anchorPoint;
-float2 playerPosition;
 
 float InverseLerp(float a, float b, float t)
 {

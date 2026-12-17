@@ -1,7 +1,6 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;

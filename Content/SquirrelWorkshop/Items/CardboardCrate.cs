@@ -1,10 +1,5 @@
 ﻿
 using FargowiltasSouls.Core.Systems;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -31,6 +26,7 @@ public class CardboardCrate : SoulsItem
     {
         Item.DefaultToPlaceableTile(ModContent.TileType<CardboardCrateTile>());
         Item.width = Item.height = 32;
+        Item.rare = ItemRarityID.Green;
     }
 
     public override bool CanRightClick() => true;
@@ -110,6 +106,7 @@ public class HeavyDutyCardboardCrate : SoulsItem
     {
         Item.DefaultToPlaceableTile(ModContent.TileType<HeavyDutyCardboardCrateTile>());
         Item.width = Item.height = 32;
+        Item.rare = ItemRarityID.Green;
     }
 
     public override bool CanRightClick() => true;

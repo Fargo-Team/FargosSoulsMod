@@ -1,9 +1,7 @@
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System;
 using System.IO;
 using Terraria;
@@ -66,7 +64,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             if (Counter > dashStart)
             {
                 npc.rotation = lockedRotation;
-                float progress = LumUtils.InverseLerp(dashStart, dashReal, Counter);
+                float progress = Utils.GetLerpValue(dashStart, dashReal, Counter, true);
                 float mod = progress < 0.5f ? -0.7f : 2f;
                 mod /= 3;
                 npc.velocity += lockedDirection.ToRotationVector2() * mod;

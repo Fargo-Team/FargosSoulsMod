@@ -1,7 +1,7 @@
-﻿using FargowiltasSouls.Content.Bosses.Champions.Earth;
+﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;

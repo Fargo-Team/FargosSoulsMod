@@ -4,11 +4,8 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -34,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<ObsidianEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 5, 10));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(8, 5, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }

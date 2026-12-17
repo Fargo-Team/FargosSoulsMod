@@ -30,7 +30,7 @@ ChibiDeviBuff: {
 
 MutantSpawnBuff: {
 	DisplayName: 突变体的卵
-	Description: 突变体的卵
+	// Description: Yes, you still need to pay child support
 }
 
 SeekerOfTreasuresBuff: {
@@ -225,11 +225,6 @@ FusedBuff: {
 		你和爆炸有个约会
 		站定不动1秒以拆除引信
 		'''
-}
-
-GodEaterBuff: {
-	DisplayName: 噬神者
-	Description: 你的灵魂被神明的忿怒所诅咒
 }
 
 HexedBuff: {

@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -39,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void AI()
         {
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
             {
                 if (Projectile.frameCounter++ >= 3)
                 {

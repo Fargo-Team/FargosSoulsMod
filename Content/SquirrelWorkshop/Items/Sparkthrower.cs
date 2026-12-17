@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -134,8 +134,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                         SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Volume = 0.33f }, Projectile.Center);
 
                         Vector2 smokePosition = Projectile.Center + Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 12;
-                        new SmokeCloudParticle(smokePosition, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), -4), Color.Gray, 90, 0.3f, 0.8f).Spawn();
-                        new SmokeCloudParticle(smokePosition, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), -4), Color.WhiteSmoke, 90, 0.45f, 0.8f).Spawn();
+                        SmokeCloudParticle.EasySpawn(smokePosition, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), -4), Color.Gray, 90, 0.3f, 0.8f);
+                        SmokeCloudParticle.EasySpawn(smokePosition, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), -4), Color.WhiteSmoke, 90, 0.45f, 0.8f);
 
                         Vector2 vel = player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * player.HeldItem.shootSpeed;
                         vel.Y += Main.rand.NextFloat(-2f, 2f);

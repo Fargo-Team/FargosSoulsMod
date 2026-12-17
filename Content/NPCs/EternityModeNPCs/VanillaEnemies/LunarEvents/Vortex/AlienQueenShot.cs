@@ -1,11 +1,7 @@
 
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -35,11 +31,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             for (int i = 0; i < 4; i++)
             {
-                var metaball = ModContent.GetInstance<VortexMetaball>();
                 Vector2 pos = Projectile.Center;
                 pos += Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
                 pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2;
-                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(3f, 3f) + 1f * Projectile.velocity * 0.35f, Projectile.width * 1f);
+                VortexMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(3f, 3f) + 1f * Projectile.velocity * 0.35f, 0.5f);
             }
 
             Projectile.velocity.Y += Projectile.ai[0];

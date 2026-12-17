@@ -1,6 +1,4 @@
-﻿using Fargowiltas.Common.Systems.Collections;
-
-using FargowiltasSouls.Content.Bosses.MutantBoss;
+﻿using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
@@ -56,7 +54,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Vector2 difference = Trail[index + 1] - Trail[index];
             float lengthLeft = difference.Length();
 
-            Texture2D spikeTexture = ModContent.Request<Texture2D>(Texture + "End").Value;
             if (targetHitbox.Intersects(projHitbox))
                 return true;
 
@@ -128,10 +125,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             if (Timer >= 60 && mutantID.IsWithinBounds(Main.maxNPCs) && Projectile.velocity != Vector2.Zero)
             {
                 NPC mutant = Main.npc[(int)mutantID];
-                var p = FargoSoulsUtil.ProjectileExists(mutant.As<MutantBoss>().ritualProj, ModContent.ProjectileType<MutantRitual>());
+                var p = FargoSoulsUtil.ProjectileExists((mutant?.ModNPC as MutantBoss).ritualProj, ModContent.ProjectileType<MutantRitual>());
                 if (p != null)
                 {
-                    if (Projectile.Distance(p.Center) >= p.As<MutantRitual>().threshold - 60)
+                    if (Projectile.Distance(p.Center) >= (p?.ModProjectile as MutantRitual).threshold - 60)
                     {
                         //Projectile.position = Projectile.velocity;
                         Projectile.velocity *= 0;

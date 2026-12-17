@@ -5,6 +5,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -15,12 +16,18 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSlimeBall : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Accessories.SlimeBall.KEY;
+        public int sheet => (int)Projectile.localAI[0];
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantSlimeBall_2.KEY;
+        private static Asset<Texture2D> MutantSlimeBall_1;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSlimeBall_1 = FargoTexture.Content.Bosses.MutantBoss.MutantSlimeBall_1.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -104,12 +111,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            int sheetClamped = (int)Projectile.localAI[0];
-            if (sheetClamped < 1)
-                sheetClamped = 1;
-            if (sheetClamped > 2)
-                sheetClamped = 2;
-            Texture2D texture2D13 = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/MutantBoss/MutantSlimeBall{FargoSoulsUtil.TryAprilFoolsTexture}_{sheetClamped}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture2D13 = MathHelper.Clamp(sheet, 1, 2) == 2 ? Terraria.GameContent.TextureAssets.Projectile[Type].Value : MutantSlimeBall_1.Value;
             int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new((texture2D13.Width / (Projectile.localAI[0] == 2 ? 12 : 18)) * (int)Projectile.ai[2], y3, texture2D13.Width / (Projectile.localAI[0] == 2 ? 12 : 18), num156);

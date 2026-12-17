@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -18,9 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantPillar : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantPillar_April" :
-            "FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/LunaticCultist/CelestialPillar";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.CelestialPillar.KEY;
 
         private int target = -1;
 
@@ -208,15 +205,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     fragmentDuration = (int)Main.npc[EModeGlobalNPC.mutantBoss].localAI[0];
                 }
 
-                int max = 24;
+                int max = 18;
                 if (Projectile.ai[2] == 1)
                 {
-                    max = 18;
+                    max = 12;
                     if (ModeHandler.MasochistMode)
                     {
-                        max = 20;
+                        max = 16;
                         if (Main.getGoodWorld)
-                            max = 22; // 22
+                            max = 20; // 22
                     }
                 }
                 float rotationInterval = 2f * (float)Math.PI / max;

@@ -6,6 +6,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -17,9 +18,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSphereRing : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere_April" :
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantSphere.KEY;
+        private static Asset<Texture2D> MutantSphere_Glow;
 
         protected bool DieOutsideArena;
 
@@ -30,6 +30,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSphere_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantSphereGlow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -176,8 +180,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeleft)
         {
-            //if (Main.rand.NextBool(Main.player[Projectile.owner].ownedProjectileCounts[Projectile.type] / 10 + 1))
-            //SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
             MutantDust.ExplosionDust(10, Projectile.position, Projectile.width, Projectile.height, 1.5f, velocityMult: 5);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 208;
@@ -190,14 +192,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
 
         protected virtual float GlowLerpToClear => 0.9f;
-        protected Color GlowColor => Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Red : new Color(196, 247, 255, 0), Color.Transparent, GlowLerpToClear);
+        protected Color GlowColor => Color.Lerp(new Color(196, 247, 255, 0), Color.Transparent, GlowLerpToClear);
 
         public override bool PreDraw(ref Color lightColor)
         {
             if (SoulConfig.Instance.PerformanceMode)
                 return false;
 
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphereGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glow = MutantSphere_Glow.Value;
             int rect1 = glow.Height;
             int rect2 = 0;
             Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);

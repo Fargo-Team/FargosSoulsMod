@@ -1,19 +1,17 @@
 ﻿using System;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -38,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<NecroEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(8, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
@@ -186,13 +184,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (farg.IFrameDashTimer == 1 && player.HasEffect<MonkDashEffect>())
             {
                 SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { Pitch = -0.5f });
-                Particle boom = new AlphaBloomParticle(player.Center, Vector2.Zero, Color.Black, Vector2.One * 8, Vector2.One * 1, 40, false);
-                boom.Spawn();
+                AlphaBloomParticle.Spawn(player.Center, Vector2.Zero, Color.Black, Vector2.One * 8, Vector2.One * 1, 40, false);
                 for (int i = 0; i < 10; i++)
                 {
                     Vector2 pos = player.Center + new Vector2(0, Main.rand.NextFloat(20, 100)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle boom2 = new AlphaBloomParticle(pos, (player.Center - pos).SafeNormalize(Vector2.Zero) * 2, Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 50, false);
-                    boom2.Spawn();
+                    AlphaBloomParticle.Spawn(pos, (player.Center - pos).SafeNormalize(Vector2.Zero) * 2, Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 50, false);
                 }
             }
             if (farg.IsDashingTimer <= 0)
@@ -207,14 +203,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     player.immune = true;
                     player.AddImmuneTime(ImmunityCooldownID.Bosses, 1);
                     color = Color.Black;
-                    Particle part = new AlphaSparkParticle(player.oldPosition + player.Size * 0.5f, player.velocity * 0.4f, Color.Black, 1, 10, false);
-                    part.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = player.oldPosition + player.Size * 0.5f,
+                        Velocity = player.velocity * 0.4f,
+                        DrawColor = Color.Black,
+                        Scale = new(1),
+                        Lifetime = 10,
+                        DrawAdditively = false
+                    });
                     player.Yoraiz0rEye();
                 }
                 player.IncrementCooldownTowards<ShadowForceDashEffect>(-1, 0);
 
-                Particle bub = new AlphaSparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f), color, 0.5f, 10, false);
-                bub.Spawn();
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)),
+                    Velocity = -(player.velocity * 0.1f),
+                    DrawColor = color,
+                    Scale = new(0.5f),
+                    Lifetime = 10,
+                    DrawAdditively = false
+                });
             }
         }
         public override void DrawEffects(Player player, PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
@@ -264,12 +274,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 player.FargoSouls().IFrameDashTimer = 250;
                 SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot with { Pitch = -0.5f });
 
-                Particle boom = new AlphaBloomParticle(player.Center, Vector2.Zero, Color.Black, Vector2.One * 1, Vector2.One * 10, 20, false);
-                boom.Spawn();
+                AlphaBloomParticle.Spawn(player.Center, Vector2.Zero, Color.Black, Vector2.One * 1, Vector2.One * 10, 20, false);
                 for (int i = 0; i < 10; i++)
                 {
-                    Particle boom2 = new AlphaBloomParticle(player.Center, -player.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-30, 30))) * Main.rand.NextFloat(0.1f, 0.4f), Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 100, false);
-                    boom2.Spawn();
+                    AlphaBloomParticle.Spawn(player.Center, -player.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-30, 30))) * Main.rand.NextFloat(0.1f, 0.4f), Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 100, false);
                 }
 
                 if (player.HasEffect<SpookyEffect>())

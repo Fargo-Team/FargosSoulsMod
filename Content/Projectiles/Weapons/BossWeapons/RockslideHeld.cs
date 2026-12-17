@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             //direction
             Vector2 pcenter = owner.RotatedRelativePoint(owner.MountedCenter);
-            Projectile.spriteDirection = Projectile.direction = owner.HorizontalDirectionTo(owner.FargoSouls().GetLocalMousePosition()).NonZeroSign();
+            Projectile.spriteDirection = Projectile.direction = owner.DirectionTo(owner.FargoSouls().GetLocalMousePosition()).X.NonZeroSign();
             Projectile.position = pcenter + new Vector2(24f * owner.direction, 0) - Projectile.Size / 2f;
             owner.ChangeDir(Projectile.direction);
             owner.heldProj = Projectile.whoAmI;

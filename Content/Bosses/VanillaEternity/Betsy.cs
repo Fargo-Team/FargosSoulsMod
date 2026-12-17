@@ -254,7 +254,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (targetPos.X == npc.Center.X) // gets stuck on perfect veritcals??
                     npc.position += Vector2.UnitX;
 
-                npc.direction = (int)npc.HorizontalDirectionTo(targetPos);
+                npc.direction = (int)npc.DirectionTo(targetPos).X.NonZeroSign();
                 Movement(npc, targetPos, traction: 0.6f);
                 Timer = 1;
                 if (dist < 30)
@@ -295,7 +295,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
 
                     if (Timer == 5)
-                        new ScreamParticle(npc.Center, 115, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                        ScreamParticle.EasySpawn(npc.Center, 115, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                 }
 
@@ -315,7 +315,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FireballRain(NPC npc)
         {
             Player target = Main.player[npc.target];
-            Vector2 targetPos = target.Center - 1200 * npc.HorizontalDirectionTo(target.Center) * Vector2.UnitX - 600 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 1200 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 600 * Vector2.UnitY;
             float distToTarget = npc.Distance(targetPos);
 
             // done after 2 dashes; 1 in p2
@@ -323,7 +323,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (SubState % 4 == 0) // get to position
             {
-                npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X;
                 Movement(npc, targetPos);
                 Timer = 0;
                 if (distToTarget <= (SubState == 0 ? 40 : 80))
@@ -333,7 +333,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (SubState % 4 == 1) // prepare
             {
-                npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X;
                 npc.velocity *= 0.9f;
                 if (Timer % 3 == 0)
                 {
@@ -373,7 +373,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 frameY = 0;
                 if (SubState >= substates - 1)
                 {
-                    Movement(npc, target.Center + Vector2.UnitX * target.HorizontalDirectionTo(npc.Center) * 600 - Vector2.UnitY * 250);
+                    Movement(npc, target.Center + Vector2.UnitX * target.DirectionTo(npc.Center).X * 600 - Vector2.UnitY * 250);
                     npc.direction = npc.spriteDirection = npc.velocity.X.NonZeroSign();
                 }
                 else
@@ -398,13 +398,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void DirectDashes(NPC npc)
         {
             Player target = Main.player[npc.target];
-            Vector2 targetPos = target.Center - 750 * npc.HorizontalDirectionTo(target.Center) * Vector2.UnitX - 70 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 750 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 70 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
 
             if (SubState % 3 == 0) // get into position
             {
                 Movement(npc, targetPos);
-                npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X;
 
                 if (dist < 100)
                 {
@@ -470,13 +470,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void WindVortex(NPC npc)
         {
             Player target = Main.player[npc.target];
-            Vector2 targetPos = target.Center - 200 * npc.HorizontalDirectionTo(target.Center) * Vector2.UnitX - 250 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 200 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 250 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
 
             if (SubState == 0) // move to position
             {
                 Movement(npc, targetPos);
-                npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
 
                 if (dist < 100)
                 {
@@ -507,7 +507,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SoundEngine.PlaySound(SoundID.DD2_BetsyFlyingCircleAttack, npc.Center);
                     SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item66, npc.Center);
-                    new ScreamParticle(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                    ScreamParticle.EasySpawn(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                     if (FargoSoulsUtil.HostCheck)
                         heldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyWindVortex>(), 0, 0, ai0: npc.whoAmI);
@@ -643,7 +643,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FusedSigils(NPC npc)
         {
             Player target = Main.player[npc.target];
-            npc.direction = (int)npc.HorizontalDirectionTo(target.Center);
+            npc.direction = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
             Vector2 targetPos = target.Center + new Vector2(-npc.direction * 450, -200 + 50 * MathF.Sin(Timer / 30f));
 
             Movement(npc, targetPos, 0.7f);
@@ -711,10 +711,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void LightningAura(NPC npc)
         {
             Player player = Main.player[npc.target];
-            Vector2 targetPos = player.Center + new Vector2(-200 * npc.HorizontalDirectionTo(player.Center), -200);
+            Vector2 targetPos = player.Center + new Vector2(-200 * npc.DirectionTo(player.Center).X, -200);
             float dist = npc.Distance(targetPos);
             if (SubState < 2)
-                npc.direction = (int)npc.HorizontalDirectionTo(player.Center);
+                npc.direction = (int)npc.DirectionTo(player.Center).X.NonZeroSign();
 
             if (Main.LocalPlayer.Alive())
                 Main.LocalPlayer.wingTime++; // inf flight
@@ -733,7 +733,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (Timer == 20)
                 {
-                    new ScreamParticle(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                    ScreamParticle.EasySpawn(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
                     SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -823,7 +823,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int i = 2; i < 6; i++)
                         {
-                            float d = npc.HorizontalDirectionTo(p.Center);
+                            float d = npc.DirectionTo(p.Center).X;
                             Vector2 vel = new Vector2(d, -1.7f) * 11;
                             vel.X += Main.rand.NextFloat(-1, 1) * 1.4f;
                             vel.Y -= Main.rand.NextFloat(0, 1) * 2.7f * 4;
@@ -859,7 +859,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Vector2 heldPos = p.Center;
 
                 wingRate = 1;
-                npc.direction = (int)npc.HorizontalDirectionTo(heldPos);
+                npc.direction = (int)npc.DirectionTo(heldPos).X.NonZeroSign();
                 npc.rotation = MathHelper.PiOver2 - npc.direction * MathHelper.PiOver2 + npc.AngleTo(heldPos);
             }
         }
@@ -872,7 +872,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 return;
             }
-            Vector2 targetPos = target.Center - 250 * npc.HorizontalDirectionTo(target.Center) * Vector2.UnitX - 100 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 250 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 100 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
             npc.rotation = 0;
 
@@ -881,7 +881,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 frameY = 0;
                 Movement(npc, targetPos);
-                npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
 
                 if (dist < 30)
                 {
@@ -972,13 +972,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (NPCID.Sets.BelongsToInvasionOldOnesArmy[n.type] && n.type != NPCID.DD2Betsy && n.type != NPCID.DD2EterniaCrystal)
                                 {
                                     SoundEngine.PlaySound(SoundID.DD2_LightningBugZap with { Volume = 0.3f }, n.Center);
-                                    n.SimpleStrikeNPC(n.lifeMax / 5, (int)npc.HorizontalDirectionTo(n.Center));
+                                    n.SimpleStrikeNPC(n.lifeMax / 5, (int)npc.DirectionTo(n.Center).X.NonZeroSign());
                                 }
                             }
                         }
 
                         if (Timer == 5)
-                            new ScreamParticle(npc.Center, 300 - 5, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                            ScreamParticle.EasySpawn(npc.Center, 300 - 5, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                         if (Timer > 300)
                         {
@@ -1015,7 +1015,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ResetToIdle(npc);
                     return;
                 }
-                targetPos = portal.Center + new Vector2(150 * npc.HorizontalDirectionTo(crystal.Center), -150);
+                targetPos = portal.Center + new Vector2(150 * npc.DirectionTo(crystal.Center).X, -150);
                 dist = npc.Distance(targetPos);
 
                 if (dist > 50)
@@ -1025,7 +1025,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
-                    npc.direction = (int)npc.HorizontalDirectionTo(crystal.Center);
+                    npc.direction = (int)npc.DirectionTo(crystal.Center).X.NonZeroSign();
                     npc.velocity *= 0.9f;
                     frameY = Math.Min(3, (int)Math.Floor(Timer / 6f));
 
@@ -1041,7 +1041,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
                         if (Timer == 5)
-                            new ScreamParticle(npc.Center, 220 - 5, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                            ScreamParticle.EasySpawn(npc.Center, 220 - 5, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                         const float speedMult = 3f;
                         foreach (NPC n in Main.ActiveNPCs)
@@ -1098,7 +1098,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     else
                     {
-                        npc.direction = (int)npc.HorizontalDirectionTo(crystal.Center);
+                        npc.direction = (int)npc.DirectionTo(crystal.Center).X.NonZeroSign();
                         npc.velocity *= 0.9f;
                         frameY = Math.Min(3, (int)Math.Floor(Timer / 6f));
 
@@ -1114,7 +1114,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
 
                             if (Timer == 5)
-                                new ScreamParticle(npc.Center, 115, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                                ScreamParticle.EasySpawn(npc.Center, 115, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                             int range = DD2Event.ArenaHitbox.Width / 4;
                             JamAllDD2Sentries(npc, range);
@@ -1170,14 +1170,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 SubState++;
                                 Timer = 0;
                                 frameY = 0;
-                                npc.direction = (int)npc.HorizontalDirectionTo(crystal.Center);
+                                npc.direction = (int)npc.DirectionTo(crystal.Center).X.NonZeroSign();
                             }
                         }
                     }
                     else
                     {
                         npc.velocity *= 0.9f;
-                        npc.direction = (int)npc.HorizontalDirectionTo(crystal.Center);
+                        npc.direction = (int)npc.DirectionTo(crystal.Center).X.NonZeroSign();
                     }
                 }
             }
@@ -1223,13 +1223,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (frameY == 3)
                 {
                     if (Timer == 5)
-                        new ScreamParticle(npc.Center, 175, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                        ScreamParticle.EasySpawn(npc.Center, 175, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
                     if (Timer % 60 == 20)
                     {
                         SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                     }
 
-                    new AlphaBloomParticle(cPos, Vector2.Zero, Color.White, Vector2.One, (Timer / 5f) * Vector2.One, 5).Spawn();
+                    AlphaBloomParticle.Spawn(cPos, Vector2.Zero, Color.White, Vector2.One, (Timer / 5f) * Vector2.One, 5);
                     if (Timer > 180)
                     {
                         if (FargoSoulsUtil.HostCheck)

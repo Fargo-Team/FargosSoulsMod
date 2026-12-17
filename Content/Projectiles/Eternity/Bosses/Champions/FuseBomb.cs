@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions
                 });
             }
 
-            new AlphaBloomParticle(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30).Spawn();
+            AlphaBloomParticle.Spawn(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30);
 
             for (int i = 0; i < 120; i++)
             {

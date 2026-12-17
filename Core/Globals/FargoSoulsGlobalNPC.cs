@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using Fargowiltas.Content.NPCs.MutantNPC;
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
@@ -28,13 +24,16 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.SquirrelWorkshop;
-using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Content.UI.Emotes;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -45,6 +44,8 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Content.Bosses.Escarghost;
+using FargowiltasSouls.Content.Bosses.Matthew;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -90,11 +91,9 @@ namespace FargowiltasSouls.Core.Globals
         public bool Sadism;
         public bool OceanicMaul;
         public int LifePrevious = -1;
-        public bool GodEater;
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
-        public bool Corroding;
         public int SqueakyToyTimer;
         //        public bool Villain;
         public bool FlamesoftheCosmos;
@@ -174,7 +173,6 @@ namespace FargowiltasSouls.Core.Globals
             CurseoftheMoon = false;
             Sadism = false;
             OceanicMaul = false;
-            GodEater = false;
             Sublimation = false;
             DeathMarked = false;
             Fused = false;
@@ -188,7 +186,6 @@ namespace FargowiltasSouls.Core.Globals
             MagicalCurse = false;
             IvyVenom = false;
             PungentGazeTime = 0;
-            Corroding = false;
         }
         public override void SetStaticDefaults()
         {
@@ -301,8 +298,8 @@ namespace FargowiltasSouls.Core.Globals
                         hitbox.Inflate(12, 12);
                         if (hitbox.Intersects(n.Hitbox))
                         {
-                            player.ApplyDamageToNPC(npc, HeavyKnockbackDamage, 12f, n.HorizontalDirectionTo(npc.Center).NonZeroSign(), true, DamageClass.Melee);
-                            player.ApplyDamageToNPC(n, HeavyKnockbackDamage, 12f, npc.HorizontalDirectionTo(n.Center).NonZeroSign(), true, DamageClass.Melee);
+                            player.ApplyDamageToNPC(npc, HeavyKnockbackDamage, 12f, n.DirectionTo(npc.Center).X.NonZeroSign(), true, DamageClass.Melee);
+                            player.ApplyDamageToNPC(n, HeavyKnockbackDamage, 12f, npc.DirectionTo(n.Center).X.NonZeroSign(), true, DamageClass.Melee);
                             HeavyKnockbackTimer = 0;
                             return;
                         }
@@ -330,7 +327,7 @@ namespace FargowiltasSouls.Core.Globals
                 SqueakyToyTimer--;
 
             if (!npc.friendly && npc.damage > 0
-                && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(ModeHandler.EternityMode && npc.type is NPCID.TheHungry or NPCID.TheHungryII))
+                && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(ModeHandler.EternityMode && npc.type is NPCID.TheHungry))
             {
                 if (--GrazeCD < 0) //managed by the npc itself so worm segments dont make it count down faster
                     GrazeCD = 6;
@@ -447,9 +444,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     Color co = Main.rand.NextFromList(cobalt, mythril, adam, pallad, orichal, titanium);
                     co = Color.Lerp(Color.Black, co, 0.5f);
-                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), co, 0.6f, 40, true, co);
-                    p.Rotation = Main.rand.NextFloat(MathHelper.TwoPi);
-                    p.Spawn();
+                    HexagonParticle.Spawn(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), Main.rand.NextFloat(MathHelper.TwoPi), co, 0.6f, 40, true, co);
                 }
 
                 //color that lerps between enchantment colors idk
@@ -504,8 +499,16 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     float ratio = (float)PureGazeTime / PungentGazeBuff.MAX_TIME;
                     float sparkScale = MathHelper.Lerp(0.25f, 1.5f, ratio);
-                    Particle spark = new SmallSparkle(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), Vector2.Zero, Color.Lime, sparkScale, 15);
-                    spark.Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)),
+                        Velocity = Vector2.Zero,
+                        DrawColor = Color.Lime,
+                        Scale = Vector2.One * sparkScale,
+                        Lifetime = 15,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
             }
 
@@ -569,20 +572,6 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.Center, TorchID.UltraBright);
             }
 
-            if (GodEater)
-            {
-                //this is eternal armor themed instead of normal god eater visuals
-                if (Main.rand.NextBool(3) && !Main.gamePaused)
-                {
-                    Color c = Color.Lerp(Color.HotPink, new(51, 255, 191), Main.rand.NextFloat());
-                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Vector2.Zero, c, Main.rand.NextFloat(0.5f, 0.9f), Main.rand.Next(30, 50), true, c);
-                    p.Rotation = Main.rand.NextBool() ? MathHelper.PiOver2 : 0;
-                    p.Velocity.Y -= Main.rand.NextFloat(1, 3);
-                    p.Spawn();
-                }
-                Lighting.AddLight(npc.Center, TorchID.Rainbow);
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (!Main.gamePaused)
@@ -590,7 +579,7 @@ namespace FargowiltasSouls.Core.Globals
                     if (Main.rand.NextBool(8))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
-                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                        FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
                     }
 
                     if (Main.rand.NextBool(8))
@@ -637,7 +626,7 @@ namespace FargowiltasSouls.Core.Globals
                 vel.Y -= npc.height / 10;
                 Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
                 if (Main.rand.NextBool())
-                    new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                    ExpandingBloomParticle.Spawn(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30);
                 Lighting.AddLight(npc.position, TorchID.Crimson);
             }
 
@@ -664,8 +653,16 @@ namespace FargowiltasSouls.Core.Globals
                     float sparkTime = 15;
                     Vector2 sparkVel = (npc.Center - sparkCenter) / sparkTime;
                     float sparkScale = MathHelper.Lerp(0.25f, 1.5f, ratio);
-                    Particle spark = new SmallSparkle(npc.Center, sparkVel, Color.Red, sparkScale, (int)sparkTime);
-                    spark.Spawn();
+                    ParticleSpawnSettings settings = new()
+                    {
+                        SpawnPosition = npc.Center,
+                        Velocity = sparkVel,
+                        DrawColor = Color.Red,
+                        Scale = Vector2.One * sparkScale,
+                        Lifetime = (int)sparkTime,
+                        Rotation = 0
+                    };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
             }
 
@@ -896,17 +893,6 @@ namespace FargowiltasSouls.Core.Globals
                     damage = 70;
             }
 
-            if (GodEater)
-            {
-                if (npc.lifeRegen > 0)
-                    npc.lifeRegen = 0;
-
-                npc.lifeRegen -= 4200;
-
-                if (damage < 777)
-                    damage = 777;
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (npc.lifeRegen > 0)
@@ -1036,6 +1022,13 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
+            if (WorldSavingSystem.MatthewCanSpawn && spawnInfo.SpawnTileY <= Main.worldSurface && !NPC.AnyNPCs(ModContent.NPCType<Matthew>()))
+            {
+                pool[ModContent.NPCType<Matthew>()] = 2f;
+                
+            }
+                
+
             if (FargowiltasSouls.LoadWIP)
             {
                 Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
@@ -1121,9 +1114,16 @@ namespace FargowiltasSouls.Core.Globals
                                 Color lightColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
                                 float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
                                 Color c = Color.Lerp(Color.Silver, Color.White, 0.25f) * lightLevel;
-                                Particle spark = new SmallSparkle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2CircularEdge(2, 2), c, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(20, 30), MathHelper.PiOver4);
-                                spark.RotationSpeed = Main.rand.NextFloat(-0.05f, 0.05f);
-                                spark.Spawn();
+                                ParticleSpawnSettings settings = new()
+                                {
+                                    SpawnPosition = Main.rand.NextVector2FromRectangle(npc.Hitbox),
+                                    Velocity = Main.rand.NextVector2CircularEdge(2, 2),
+                                    DrawColor = c,
+                                    Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.4f) * 1.5f,
+                                    Lifetime = Main.rand.Next(20, 30),
+                                    Rotation = MathHelper.PiOver4
+                                };
+                                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-0.05f, 0.05f));
                             }
                         }
                     }
@@ -1409,9 +1409,6 @@ namespace FargowiltasSouls.Core.Globals
             {
                 modifiers.Defense.Flat += 15; //25 total ap
             }
-
-            if (Corroding)
-                modifiers.ArmorPenetration += 5;
 
             if (DeathMarked)
                 modifiers.FinalDamage *= 1.15f;

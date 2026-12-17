@@ -1780,7 +1780,7 @@ DimensionSoul: {
 		[i:FargowiltasSouls/HallowedPendant] 延长受伤后的无敌帧，[i:BrainOfConfusion]有几率闪避攻击并[i:FargowiltasSouls/HallowedPendant]反击
 		[i:FargowiltasSouls/AnglerEnchant] 大幅增强钓鱼能力，[i:FargowiltasSouls/MinerEnchant]挖掘能力，[i:HandOfCreation]放置速度和范围，[i:FargowiltasSouls/AnglerEnchant]钓竿会额外扔出6根鱼线
 		[i:RoyalGel] 史莱姆变得友好，[i:FargowiltasSouls/AeolusBoots]你走过的草地上会生长花朵，[i:VolatileGelatin][i:SporeSac][i:BoneHelm]向附近敌人释放伤害性雾气
-		[i:3624] 自动放置制动器，[i:HandOfCreation]刷油漆或涂料
+		[i:3624] 自动放置制动器，[i:HandOfCreation]刷油漆或涂料，并[i:2768]可以召唤强化钻头坐骑
 		你能够开启“建筑师模式”，[i:FargowiltasSouls/MinerEnchant] 发光并显露附近宝藏
 		“泰拉瑞亚的维度触手可及”
 		'''
@@ -1890,7 +1890,7 @@ TerrariaSoul: {
 		'''
 	RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/CosmoForce] 你的攻击会伴随强力泰拉矢，爆发出月亮强化焰
+		[i:FargowiltasSouls/CosmoForce] 你的攻击会伴随强力泰拉矢，命中时为你提供增益
 		[i:FargowiltasSouls/CosmoForce] 增加移动速度和加速度，发光并强化装备的其他魔石效果
 		[i:FargowiltasSouls/WillForce] 提高你的治疗量和坐骑属性，攻击命中会获得伤害加成
 		[i:FargowiltasSouls/WillForce] 获得持久的角斗士之力增益，敌人有受运气影响的几率额外掉落战利品
@@ -3722,18 +3722,18 @@ DraconicCrystal: {
 }
 
 SoulGuyBody: {
-	DisplayName: T恤
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	// DisplayName: Soul Body
+	// Tooltip: ""
 }
 
 SoulGuyHead: {
-	DisplayName: W面具
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	// DisplayName: Soul Head
+	// Tooltip: ""
 }
 
 SoulGuyLegs: {
-	DisplayName: F裤
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	// DisplayName: Soul Legs
+	// Tooltip: ""
 }
 
 TerrysChocolateOrange: {
@@ -4677,11 +4677,6 @@ DragonSeed: {
 		'''
 }
 
-SquirrelWorkshopPin: {
-	DisplayName: 工坊图钉
-	// Tooltip: ""
-}
-
 BeaconofLight: {
 	DisplayName: 圣光道标
 	Tooltip: “驾驭一丝神圣之力”
@@ -4699,5 +4694,10 @@ CoatOfArmsHolder: {
 
 CoatOfArmsHolderEmpty: {
 	DisplayName: 松鼠基座（空）
+	// Tooltip: ""
+}
+
+WorkshopPin: {
+	// DisplayName: Workshop Pin
 	// Tooltip: ""
 }

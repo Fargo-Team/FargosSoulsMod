@@ -1,43 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 {
     public class TerraDebris : ModProjectile
     {
-
-        public override void SetStaticDefaults()
-        {
-            Main.projFrames[Type] = 3;
-        }
         public override void SetDefaults()
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = 48;
+            Projectile.height = 48;
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.timeLeft = 60 * 3;
             //CooldownSlot = ImmunityCooldownID.Bosses;
 
-            Projectile.scale = 2;
-
             Projectile.hide = true;
         }
         public ref float Timer => ref Projectile.ai[0];
-        public override void OnSpawn(IEntitySource source)
-        {
-            Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
-        }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) //circular hitbox
         {
             int clampedX = projHitbox.Center.X - targetHitbox.Center.X;
@@ -68,9 +54,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            var tex = TextureAssets.Projectile[Type].Value;
-            var frame = new Rectangle(Projectile.frame * tex.Width / Main.projFrames[Type], 0, tex.Width / Main.projFrames[Type], tex.Height);
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, frame: frame);
+            var tex = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Terra/TerraDebris_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Projectile.GetAlpha(Color.White), tex);
             return false;
         }
     }

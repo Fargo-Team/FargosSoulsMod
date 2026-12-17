@@ -1,7 +1,6 @@
 
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -16,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class CongregatingPixie : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture; //FargoTexture.Content.Bosses.Lifelight.CongregatingPixie.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.ShardGem.KEY;
 
         private int rGem = 1;
         public bool home = true;
@@ -183,18 +182,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            AtlasTexture texture = AtlasManager.GetTexture($"FargowiltasSouls.ShardGem{rGem}");
-            int height = texture.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            Rectangle rectangle = new(0, height * Projectile.frame, texture.Width, height);
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Texture2D gem = TextureAssets.Projectile[Type].Value;
+            Rectangle rectangle = new(0, 30 * (rGem - 1), gem.Width, 30);
+            Vector2 origin = rectangle.Size() / 2f;
             /*
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle rectangle = new(68 * frameX, 50 * Projectile.frame, 68, 50);
             Vector2 origin2 = rectangle.Size() / 2f;
             */
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
 
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
@@ -204,12 +199,12 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Utilities.Draw(Main.spriteBatch, texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, new Vector2(Projectile.scale), effects);
+                Main.EntitySpriteDraw(gem, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin, new Vector2(Projectile.scale), effects, 0);
                 //Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), rectangle, color27, num165, origin2, new Vector2(Projectile.scale), effects);
             }
 
             //Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
-            Utilities.Draw(Main.spriteBatch, texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
+            Main.EntitySpriteDraw(gem, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin, new Vector2(Projectile.scale), effects, 0);
             return false;
         }
     }

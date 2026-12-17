@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -63,9 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
                             for (int i = 0; i < 3; i++)
                             {
-                                Particle p = new HeartParticle(n.Center + n.velocity, Main.rand.NextVector2Circular(10, 10), color, 2f, 30, true, color);
-                                p.Rotation += MathHelper.PiOver2;
-                                p.Spawn();
+                                HeartParticle.Spawn(n.Center + n.velocity, Main.rand.NextVector2Circular(10, 10), 0f, color, 2f, 30, true, color);
                             }
 
                             Projectile.Kill();

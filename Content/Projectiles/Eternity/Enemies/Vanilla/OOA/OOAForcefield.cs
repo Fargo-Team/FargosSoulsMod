@@ -1,8 +1,7 @@
-﻿using Daybreak.Common.Rendering;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -73,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                 Projectile.timeLeft++;
                 Projectile.Center = parent.Center - 10 * Vector2.UnitY;
                 Projectile.velocity *= 0;
-                Projectile.direction = (int)Projectile.HorizontalDirectionTo(EModeDD2Event.GetEterniaCrystal().Center);
+                Projectile.direction = (int)Projectile.DirectionTo(EModeDD2Event.GetEterniaCrystal().Center).X.NonZeroSign();
 
                 float n = Timer > 60 ? 60 : Timer;
                 float radius = 20 * MathF.Pow(n, 0.5f);
@@ -93,9 +92,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                             //}
                             for (int i = 0; i < 3; i++)
                             {
-                                new SmallSparkle(x.Center, 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Purple, 1f, 7).Spawn();
+                                ParticleSpawnSettings settings = new()
+                                {
+                                    SpawnPosition = x.Center,
+                                    Velocity = 5 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                                    DrawColor = Color.Purple,
+                                    Scale = Vector2.One,
+                                    Lifetime = 7,
+                                    Rotation = 0
+                                };
+                                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                             }
-                            new BigSparkle(x.Center, Vector2.Zero, Color.Purple, 0.5f, 5).Spawn();
+                            BigSparkle.Spawn(x.Center, Vector2.Zero, Color.Purple, 0.5f, 5);
                             SoundEngine.PlaySound(SoundID.MaxMana with { MaxInstances = 2 }, x.Center);
                             x.active = false;
                         }

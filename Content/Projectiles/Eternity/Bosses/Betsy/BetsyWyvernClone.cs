@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             }
 
             if (Projectile.Opacity > 0.9f)
-                new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), -Projectile.velocity / 2, Color.WhiteSmoke, 60, 0.15f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), -Projectile.velocity / 2, Color.WhiteSmoke, 60, 0.15f, 1f);
 
             Projectile.scale = MathHelper.Clamp(MathHelper.SmoothStep(0f, 1f, Projectile.ai[1] / 60), 0, 1);
             Projectile.Opacity = MathHelper.Clamp(MathHelper.Lerp(0f, 1f, Projectile.ai[1] / 60), 0, 1);
@@ -88,7 +88,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Vector2 origin2 = frame.Size() / 2;
             SpriteEffects flip = Projectile.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * Projectile.scale;

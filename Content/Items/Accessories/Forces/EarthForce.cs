@@ -1,22 +1,21 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class EarthForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1f;
+        public override float DrawScaleMultiplier => 1.3f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -29,6 +28,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<AdamantiteEnchant>(),
                 ModContent.ItemType<TitaniumEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 10, 5));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -105,7 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 farg.EarthAdamantiteCharge = 0;
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("EarthForceCharge", FargoTexture.Content.Items.Accessories.Forces.EarthForce.Asset.Value, MythrilEnchant.NameColor,
-                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, new(-1, 1), true, activeFunction: () => player.HasEffect<EarthForceEffect>());
+                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, new(-1, 1), true, activeFunction: () => player.HasEffect<EarthForceEffect>(), itemType: ModContent.ItemType<EarthForce>());
 
             float lerper = GetEarthForceLerpValue(player);
             //player.GetDamage(DamageClass.Generic) *= MathHelper.Lerp(1, 0.3f, lerper);
@@ -132,7 +134,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     float pitch = 0;
                     if (player.HasEffect<MythrilEffect>()) pitch = -0.2f;
                     farg.MythrilSoundCooldown = 90;
-                    SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged") with { Pitch = pitch }, player.Center);
+                    SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.5f, Pitch = pitch }, player.Center);
                 }
 
                 for (int i = 0; i < 5; i++)

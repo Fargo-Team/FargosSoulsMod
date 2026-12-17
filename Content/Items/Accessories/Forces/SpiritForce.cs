@@ -7,10 +7,8 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -33,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<SpectreEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 6, 9, 52));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 6, 9, 52));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
@@ -92,11 +90,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                         Vector2 vel = new(Main.rand.NextFloat(4f, 8f) * Math.Sign(i), Main.rand.NextFloat(0, -6f));
                         Dust d = Dust.NewDustPerfect(player.Bottom + player.velocity + vel, DustID.Sandnado, vel, 100, Scale: 2.5f);
                         d.noGravity = true;
-
-                        int desiredVanillaDustTexture = DustID.FoodPiece;
-                        int frameX = desiredVanillaDustTexture * 10 % 1000;
-                        int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-                        d.frame = new Rectangle(frameX, frameY, 8, 8);
+                        d.SetDustTexture(DustID.FoodPiece);
                     }
                 }
 
@@ -126,7 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 Projectile projectile = Main.projectile[i];
                 if (projectile.active && projectile.type == ModContent.ProjectileType<SpiritTornado>() && projectile.owner == Player.whoAmI)
                 {
-                    projectile.As<SpiritTornado>().Unleash();
+                    (projectile.ModProjectile as SpiritTornado)?.Unleash();
                     return;
                 }
             }

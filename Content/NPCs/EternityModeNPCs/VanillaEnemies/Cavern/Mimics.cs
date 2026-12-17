@@ -1,4 +1,4 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
@@ -236,7 +236,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                                                     if (Math.Abs(oldY - pos.Y) < 16 * 4)
                                                     {
                                                         Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                                                        new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 40, 0.25f, 1f).Spawn();
+                                                        SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 40, 0.25f, 1f);
                                                     }
 
                                                 }

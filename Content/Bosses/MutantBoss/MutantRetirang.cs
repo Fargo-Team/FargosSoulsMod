@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -12,9 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantRetirang : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantRetirang_April" :
-            "FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/BossWeapons/Retirang";
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.BossWeapons.Retirang.KEY;
 
         public override void SetStaticDefaults()
         {

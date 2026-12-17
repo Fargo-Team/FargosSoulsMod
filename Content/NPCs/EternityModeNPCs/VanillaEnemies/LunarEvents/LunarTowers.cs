@@ -1,16 +1,11 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Vortex;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents
 {
@@ -18,6 +13,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
     {
         public abstract int ShieldStrength { get; set; }
         public abstract int MaxShieldStrength { get; }
+        public override void SetDefaults(NPC npc)
+        {
+            npc.lifeMax *= 2;
+        }
         public sealed override void AI(NPC npc)
         {
             if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
@@ -89,9 +88,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             if (spawnInfo.Player.ZoneTowerVortex)
             {
                 pool.Remove(0);
-                pool[NPCID.VortexRifleman] = 1f;
-                pool[NPCID.VortexSoldier] = 0.6f;
-                pool[NPCID.VortexHornetQueen] = 0.4f;
+                pool[NPCID.VortexRifleman] = 0.7f; // storm diver
+                pool[NPCID.VortexSoldier] = 0.7f; // vortexian
+                pool[NPCID.VortexHornetQueen] = 0.5f;
             }
 
             if (spawnInfo.Player.ZoneTowerNebula)
@@ -113,13 +112,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 if (NPC.CountNPCS(NPCID.StardustCellBig) < 3)
                     pool[NPCID.StardustCellBig] = 1f;
                 if (NPC.CountNPCS(NPCID.StardustSoldier) < 2)
-                    pool[NPCID.StardustSoldier] = 0.6f;
+                    pool[NPCID.StardustSoldier] = 0.6f; // stargazer
                 if (NPC.CountNPCS(NPCID.StardustJellyfishBig) < 2)
-                    pool[NPCID.StardustJellyfishBig] = 0.6f;
+                    pool[NPCID.StardustJellyfishBig] = 0.6f; // flow invader
                 if (NPC.CountNPCS(NPCID.StardustSpiderBig) < 1)
-                    pool[NPCID.StardustSpiderBig] = 0.6f;
+                    pool[NPCID.StardustSpiderBig] = 0.6f; // twinkle popper
                 if (NPC.CountNPCS(NPCID.StardustWormHead) < 1)
-                    pool[NPCID.StardustWormHead] = 0.6f;
+                    pool[NPCID.StardustWormHead] = 0.6f; // milkyway weaver
             }
         }
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
@@ -154,8 +153,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
     {
         public static int SolarFlarePillarHealth => 25;
         public static int VortexPillarHealth => 20;
-        public static int NebulaPillarHealth => 25;
-        public static int StardustPillarHealth => 50;
+        public static int NebulaPillarHealth => 35;
+        public static int StardustPillarHealth => 35;
         public static bool Condition => ModeHandler.EternityMode;
         public override void Load()
         {

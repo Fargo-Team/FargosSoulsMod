@@ -1,4 +1,6 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Collections.Generic;
+using Fargowiltas;
 using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Pets;
@@ -6,16 +8,16 @@ using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Content.Patreon.Potato;
 using FargowiltasSouls.Content.Patreon.Tiger;
+using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Graphics;
-using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -143,7 +145,6 @@ namespace FargowiltasSouls.Content.Patreon
             Miyabi = false;
             Toad = false;
 
-            lastNeedsAfterimage = needsAfterimage;
             needsAfterimage = false;
 
             AubreyFlower = false;
@@ -481,6 +482,18 @@ namespace FargowiltasSouls.Content.Patreon
 
                     int index = Main.rand.Next(FargowiltasSouls.DebuffIDs.Count);
                     Player.AddBuff(FargowiltasSouls.DebuffIDs[index], 600);
+                }
+            }
+
+            if (Toad)
+            {
+                if (Player.FargoSouls().IsInADashState)
+                    Player.shadowPos = new Vector2[3]; //try to kill normal dash afterimages
+
+                if (Player.whoAmI == Main.myPlayer && Player.timeSinceLastDashStarted == 1)
+                {
+                    Projectile.NewProjectile(Player.GetSource_Misc("Toad"), Player.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 16, 90);
+                    Projectile.NewProjectile(Player.GetSource_Misc("Toad"), Player.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 16, 70);
                 }
             }
         }
@@ -890,129 +903,73 @@ namespace FargowiltasSouls.Content.Patreon
                 mult *= 0.7f;
         }
 
-        public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
-        {
-            Player drawPlayer = drawInfo.drawPlayer;
-        }
-
         //AFTER IMAGE HELL
-        private static bool drawingAfterimage = false;
-        private static Color afterimageColor = default; //what is being drawn actively
+        private static Color afterimageColor = Color.White; //what is being drawn actively
         private static Color afterimageColor1 = default; //saved color 1
         private static Color afterimageColor2 = default; //saved color 2
-        private List<float> afterimageRotations = [];
-        private List<Vector2> afterimagePositions = [];
-        private List<Vector2> afterimageOrigins = [];
-        private const int MaxAfterimageLength = 20; //Total maximum length, no individual effect can go above it
         private int numAfterImages;
         private static int afterImageInterval = 1;
-
         public bool needsAfterimage = false;
-        private bool lastNeedsAfterimage = false; //needed bacause checked too early compared to when it's set
 
-        public override void Initialize()
+        public override void DrawPlayer(Camera camera)
         {
-            afterimageRotations = new List<float>();
-            afterimagePositions = new List<Vector2>();
-            afterimageOrigins = new List<Vector2>();
+            if (!Player.Alive() || !needsAfterimage)
+                return;
+
+            int totalShadows = numAfterImages;
+            int skip = afterImageInterval;
+            for (int i = totalShadows - totalShadows % skip; i > 0; i -= skip)
+            {
+                Color c = i % 2 == 0 ? afterimageColor2 : afterimageColor1;
+                c *= MathHelper.Lerp(0.6f, 0f, i / (float)totalShadows);
+                afterimageColor = c;
+                float opacity = 1f - (float)afterimageColor.A / 255f;
+
+                Main.PlayerRenderer.DrawPlayer(camera, Player, Player.GetAdvancedShadow(i).Position, Player.GetAdvancedShadow(i).Rotation, Player.GetAdvancedShadow(i).Origin, opacity);
+            }
+
+            afterimageColor = Color.White;
         }
 
-        public override void PreUpdateBuffs()
+        public override void TransformDrawData(ref PlayerDrawSet drawInfo)
         {
-            if (!Main.dedServ)
+            if (afterimageColor == Color.White)
+                return;
+
+            for (int i = 0; i < drawInfo.DrawDataCache.Count; i++)
             {
-                if (!lastNeedsAfterimage)
-                {
-                    afterimagePositions.Clear();
-                    afterimageRotations.Clear();
-                    afterimageOrigins.Clear();
-                    return;
-                }
-
-                Vector2 pos = Player.position;
-                pos.Y += Player.gfxOffY;
-                afterimagePositions.Add(pos);
-                afterimageRotations.Add(Player.fullRotation);
-                afterimageOrigins.Add(Player.fullRotationOrigin);
-
-                if (afterimagePositions.Count > MaxAfterimageLength || afterimagePositions.Count > numAfterImages)
-                {
-                    afterimagePositions.RemoveAt(0);
-                    afterimageRotations.RemoveAt(0);
-                    afterimageOrigins.RemoveAt(0);
-                }
+                var value = drawInfo.DrawDataCache[i];
+                value.shader = 108; //color only dye id
+                value.color = afterimageColor;
+                drawInfo.DrawDataCache[i] = value;
             }
         }
 
-        private static void On_LegacyPlayerRenderer_DrawPlayerFull(On_LegacyPlayerRenderer.orig_DrawPlayerFull orig, LegacyPlayerRenderer self, Camera camera, Player drawPlayer)
-        {
-            SpriteBatch spriteBatch = camera.SpriteBatch;
-
-            try
-            {
-                if (drawPlayer.TryGetModPlayer(out PatreonPlayer modPlayer) &&
-                    modPlayer.needsAfterimage)
-                {
-                    SamplerState samplerState = camera.Sampler;
-                    if (drawPlayer.mount.Active && drawPlayer.fullRotation != 0f)
-                    {
-                        samplerState = LegacyPlayerRenderer.MountedSamplerState;
-                    }
-
-                    spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, samplerState, DepthStencilState.None, camera.Rasterizer, null, camera.GameViewMatrix.TransformationMatrix);
-
-                    drawingAfterimage = true;
-                    var count = modPlayer.afterimagePositions.Count;
-                    //Only draw every second position
-                    for (var i = 1; i <= count; i += afterImageInterval)
-                    {
-                        //Assign a color to afterimageColor here
-                        if (afterimageColor2 == default || i % (afterImageInterval * 2) == 0) //switch off colors if set
-                        {
-                            afterimageColor = afterimageColor1;
-                        }
-                        else
-                        {
-                            afterimageColor = afterimageColor2;
-                        }
-
-                        self.DrawPlayer(camera, drawPlayer, modPlayer.afterimagePositions[i], modPlayer.afterimageRotations[i], modPlayer.afterimageOrigins[i], (float)(1 - (i / (float)(count + 1))));
-                    }
-                }
-            }
-            finally
-            {
-                if (drawingAfterimage)
-                {
-                    spriteBatch.End();
-                }
-                drawingAfterimage = false;
-            }
-
-            orig(self, camera, drawPlayer);
-        }
-
-        private static void On_PlayerDrawLayers_DrawPlayer_RenderAllLayers(On_PlayerDrawLayers.orig_DrawPlayer_RenderAllLayers orig, ref PlayerDrawSet drawinfo)
-        {
-            //Runs within LegacyPlayerRenderer.DrawPlayer
-            if (drawingAfterimage)
-            {
-                for (int i = 0; i < drawinfo.DrawDataCache.Count; i++)
-                {
-                    var data = drawinfo.DrawDataCache[i];
-                    data.color = afterimageColor;
-                    drawinfo.DrawDataCache[i] = data;
-                }
-            }
-
-            orig(ref drawinfo);
-        }
-
+        static bool ShouldOverrideDust = false;
         public override void Load()
         {
-            On_LegacyPlayerRenderer.DrawPlayerFull += On_LegacyPlayerRenderer_DrawPlayerFull;
-            On_PlayerDrawLayers.DrawPlayer_RenderAllLayers += On_PlayerDrawLayers_DrawPlayer_RenderAllLayers;
+            base.Load();
+            On_Player.DashMovement += DashVisualDetour;
+            On_Dust.NewDust += NewDust_Detour;
         }
 
+        private void DashVisualDetour(On_Player.orig_DashMovement orig, Player self)
+        {
+            if (self.Patreon().Toad)
+                ShouldOverrideDust = true;
+            orig(self);
+            ShouldOverrideDust = false;
+        }
+
+        private static int NewDust_Detour(On_Dust.orig_NewDust orig, Vector2 Position, int Width, int Height, int Type, float SpeedX, float SpeedY, int Alpha, Color newColor, float Scale)
+        {
+            if (ShouldOverrideDust)
+            {
+                newColor = Color.Aqua; 
+            }
+
+            int ret = orig(Position, Width, Height, Type, SpeedX, SpeedY, Alpha, newColor, Scale);
+            return ret;
+        }
     }
 }

@@ -72,7 +72,7 @@ namespace FargowiltasSouls
                 }
                 else
                 {
-                    Debug.Assert(false, "Could not find any mod calls matching this command");
+                     Debug.Assert(false, "Could not find any mod calls matching this command");
                     Instance.Logger.Error("Could not find any mod calls matching this command");
                     return false;
                 }
@@ -403,6 +403,18 @@ namespace FargowiltasSouls
             return Main.LocalPlayer.FargoSouls().ReceivedMasoGift;
         }
     }
+    internal sealed class CanReceiveGiftCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "CanReceiveGift";
+        }
+
+        internal override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            return WorldSavingSystem.DownedMatthew && !Main.LocalPlayer.FargoSouls().ReceivedMasoGift;
+        }
+    }
     internal sealed class GiveDevianttGiftsCall : ModCall
     {
         public override IEnumerable<string> GetCallCommands()
@@ -424,7 +436,7 @@ namespace FargowiltasSouls
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
                 netMessage.Send();
             }
-            Main.npcChatText = Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.Chat.GiveGifts"); // mutant mod entry
+            //Main.npcChatText = Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.Chat.GiveGifts"); // mutant mod entry
             return true;
         }
     }

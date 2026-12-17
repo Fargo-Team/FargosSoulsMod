@@ -1,4 +1,5 @@
 ﻿using System;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -49,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     d.velocity -= Projectile.velocity / 5;
                 }
 
-                if (Projectile.IsFinalExtraUpdate())
+                if (Projectile.numUpdates == -1)
                 {
                     if (Projectile.frameCounter++ >= 3)
                     {

@@ -1,12 +1,9 @@
-﻿using Daybreak.Common.Features.Rarities;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -37,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(4, 6, 10));
             }
             else
-                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
+                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)

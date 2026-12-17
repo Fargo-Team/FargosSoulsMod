@@ -426,15 +426,15 @@ SpikyBallPlanterasChild.DisplayName: Колючий шар
 TrueEyeL.DisplayName: Истинный глаз Ктулху
 TrueEyeR.DisplayName: Истинный глаз Ктулху
 TrueEyeS.DisplayName: Истинный глаз Ктулху
-BossRush.DisplayName: Печать Мутанта
-MutantBomb.DisplayName: Призрачный взрыв
-MutantBombSmall.DisplayName: Призрачный взрыв
-MutantCrystalLeaf.DisplayName: Кристальный лист
-MutantDeathray1.DisplayName: Призрачный луч смерти
-MutantDeathray2.DisplayName: Призрачный луч смерти
+BossRush.DisplayName: Печать Вечности
+MutantBomb.DisplayName: Взрыв Вечности
+MutantBombSmall.DisplayName: Взрыв Вечности
+MutantCrystalLeaf.DisplayName: Спора Плантеры
+MutantDeathray1.DisplayName: Луч смерти Вечности
+MutantDeathray2.DisplayName: Луч смерти Вечности
 MutantDeathray3.DisplayName: Пламенный луч смерти
 MutantDeathrayAim.DisplayName: Призрачный луч смерти
-MutantDeathraySmall.DisplayName: Призрачный луч смерти
+MutantDeathraySmall.DisplayName: Вечный Луч смерти Телеграф
 MutantDestroyerBody.DisplayName: Уничтожитель
 MutantDestroyerHead.DisplayName: Уничтожитель
 MutantDestroyerTail.DisplayName: Уничтожитель
@@ -449,22 +449,20 @@ MutantGiantDeathray2.DisplayName: Призрачный луч смерти
 MutantGlowything.DisplayName: Ретилуч телеграф
 MutantGuardian.DisplayName: Скелетрон Прайм
 MutantHeal.DisplayName: Лечение Мутанта
-MutantMark1.DisplayName: Призрачная сфера
+MutantMark1.DisplayName: Звёздная метка
 MutantMark2.DisplayName: Кристальный лист
 MutantNuke.DisplayName: Ядерыбная ракета
 MutantPillar.DisplayName: Небесная башня
-MutantQueenGel.DisplayName: Королевский гель
 MutantQueenSlime.DisplayName: Королева слизней
 MutantReticle.DisplayName: Прицел Мутанта
 MutantReticle2.DisplayName: Прицел Мутанта
 MutantRetirang.DisplayName: Ретиранг
-MutantRitual.DisplayName: Печать Мутанта
-MutantRitual2.DisplayName: Печать Мутанта
-MutantRitual3.DisplayName: Печать Мутанта
-MutantRitual4.DisplayName: Печать Мутанта
-MutantRitual5.DisplayName: Печать Мутанта
-MutantScythe1.DisplayName: Серп Мутанта
-MutantScythe2.DisplayName: Серп Мутанта
+MutantRitual.DisplayName: Печать Вечности
+MutantRitual2.DisplayName: Печать Вечности
+MutantRitual3.DisplayName: Печать Вечности
+MutantRitual4.DisplayName: Печать Вечности
+MutantRitualRing.DisplayName: Печать Вечности
+MutantScythe1.DisplayName: Серп Вечности
 MutantSlimeBall.DisplayName: Дождь слизней
 MutantSlimeBall2.DisplayName: Дождь слизней
 MutantSlimeRain.DisplayName: Дождь слизней
@@ -1035,6 +1033,8 @@ CorpseFlower.DisplayName: Завянувший цветок
 PollenProjectile.DisplayName: Облако пыльцы
 SpazmatismFlameThrower.DisplayName: Проклятый огнемёт
 AcornHammerProj.DisplayName: Желудёвый молот
+MutantQueenExplosion.DisplayName: Королевский слизевзрыв
+QueenSlimesplosion.DisplayName: Королевский слизевзрыв
 Razorleaf.DisplayName: Острый лист
 GuyThatKillsIceBlocks.DisplayName: Парень что убивает ледяные блоки
 BeelProjectile.DisplayName: Медовый угорь
@@ -1045,31 +1045,31 @@ TrueEyeMinion.DisplayName: Глаз Вечности
 PhantasmalEyeShot.DisplayName: Глаз Вечности
 MasterBeam.DisplayName: Луч Властителя
 TailWhipProj.DisplayName: Хвостохлыст
-// StormDiverShot.DisplayName: Storm Diver Shot
-// StormDiverChargedShot.DisplayName: Storm Diver Charged Shot
-// VortexianLaser.DisplayName: Vortexian Laser
-// AlienQueenShot.DisplayName: Alien Queen Shot
-// SolarBomb.DisplayName: Solar Bomb
+StormDiverShot.DisplayName: Выстрел вихря
+StormDiverChargedShot.DisplayName: Выстрел вихря
+VortexianLaser.DisplayName: Лазер вихрянина
+AlienQueenShot.DisplayName: Выстрел вихря
+SolarBomb.DisplayName: Солнечная бомба
 EridanusExplosion.DisplayName: Пуля Космоса
 EridanusMeteor.DisplayName: Метеор Космоса
 GlaiveLightning.DisplayName: Молния глефы
 ApprenticeFireball.DisplayName: Огненный шар ученика
 ApprenticeExplosion.DisplayName: Взрыв ученика
-// DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
-// FakeHeartGravity.DisplayName: Fake Heart Gravity
-// DeviFrostStaff.DisplayName: Devi Frost Staff
-// DeviHeartStaff.DisplayName: Devi Heart Staff
-// DeviMagesStaff.DisplayName: Devi Mages Staff
-// DeviMimicStaff.DisplayName: Devi Mimic Staff
-// DeviWyvernStaff.DisplayName: Devi Wyvern Staff
-// DeviRay.DisplayName: Devi Ray
-// DeviRayStaff.DisplayName: Devi Ray Staff
-// HeartilleryHat.DisplayName: Heartillery Hat
-// DeviDeathrayStaff.DisplayName: Devi Deathray Staff
-// DeviInferno.DisplayName: Devi Inferno
-// DeviAxeDash.DisplayName: Devi Axe Dash
-// DeviAxeSlam.DisplayName: Devi Axe Slam
-// SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+DeviWyvernShockwave.DisplayName: Ударная волна
+FakeHeartGravity.DisplayName: Ложное сердце
+DeviFrostStaff.DisplayName: Сверкающий посох
+DeviHeartStaff.DisplayName: Сверкающий посох
+DeviMagesStaff.DisplayName: Сверкающий посох
+DeviMimicStaff.DisplayName: Сверкающий посох
+DeviWyvernStaff.DisplayName: Сверкающий посох
+DeviRay.DisplayName: Сверкающий луч
+DeviRayStaff.DisplayName: Сверкающий посох
+HeartilleryHat.DisplayName: Дуглас
+DeviDeathrayStaff.DisplayName: Сверкающий посох
+DeviInferno.DisplayName: Адское пекло
+DeviAxeDash.DisplayName: Сверкающая влюблённость
+DeviAxeSlam.DisplayName: Сверкающая влюблённость
+SquirrelBruteShockwave.DisplayName: Ударная волна
 OrganPileBrain.DisplayName: Призрачный мозг
 OrganPileHeart.DisplayName: Призрачное сердце
 OrganPileStomach.DisplayName: Призрачный желудок
@@ -1085,11 +1085,19 @@ VenomousFlames.DisplayName: Ядовитое пламя
 BurstingBulbProjectile.DisplayName: Разрывной бутон
 BurstingBulbCloud.DisplayName: Ядовитое облако
 BurstingBulbShockwave.DisplayName: Ударная волна
-// ShadowNinjaStar.DisplayName: Shadow Ninja Star
-// ShadowSpinScythe.DisplayName: Shadow Spin Scythe
-// StargazerLaser.DisplayName: Stargazer Laser
-// WillArrow.DisplayName: Will Arrow
-// TerraInferno.DisplayName: Terra Inferno
-// TerraInfernoGravity.DisplayName: Terra Inferno Gravity
-// TerraDebris.DisplayName: Terra Debris
-// PumpkingFireball.DisplayName: Pumpking Fireball
+ShadowNinjaStar.DisplayName: Звезда ниндзя
+ShadowSpinScythe.DisplayName: Теневая коса
+MutantEyeServant.DisplayName: Глаз-прислужник
+MutantMark3.DisplayName: Вихрь Вечности
+StargazerLaser.DisplayName: Лазер звездочёта
+WillArrow.DisplayName: Стрела
+TerraInferno.DisplayName: Пекло
+TerraInfernoGravity.DisplayName: Пекло
+TerraDebris.DisplayName: Обломок
+PumpkingFireball.DisplayName: Огненный шар
+RetiglaiveFireball.DisplayName: Огненный шар
+QueenIceSpike.DisplayName: Ледяной шип
+BrokenHeroSwordSlash.DisplayName: Разрез героя
+MilkyWay.DisplayName: Млечный путь
+MatthewHeart.DisplayName: Дуглас
+GoblinKnife.DisplayName: Гоблинский нож

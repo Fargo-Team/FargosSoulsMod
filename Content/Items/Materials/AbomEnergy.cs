@@ -1,7 +1,6 @@
 using Fargowiltas.Common.Systems.Collections;
 
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

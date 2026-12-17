@@ -5,7 +5,6 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -19,9 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantNuke : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantNuke_April" :
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantNuke";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantNuke.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -33,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             Projectile.width = 20;
             Projectile.height = 20;
-            Projectile.scale = FargoSoulsUtil.AprilFools ? 2f : 1f;
+            Projectile.scale = 1f;
             Projectile.aiStyle = -1;
             Projectile.penetrate = -1;
             Projectile.hostile = true;

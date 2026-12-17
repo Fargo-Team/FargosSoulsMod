@@ -1,8 +1,6 @@
-﻿ 
+﻿
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;

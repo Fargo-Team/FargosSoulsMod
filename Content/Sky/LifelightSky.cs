@@ -1,12 +1,11 @@
 ﻿using Daybreak.Common.Rendering;
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -81,7 +80,7 @@ namespace FargowiltasSouls.Content.Sky
                     Vector2 position = Vector2.UnitX * Main.rand.NextFloat(-Main.screenWidth * 1.2f, Main.screenWidth * 1.2f);
                     Vector2 velocity = Vector2.UnitY * 6;
 
-                    new LifelightLeaf(time, Main.screenPosition + position, velocity, scale).Spawn();
+                    LifelightLeaf.Spawn(time, Main.screenPosition + position, velocity, scale);
                 }
 
                 int count = 2;
@@ -93,18 +92,19 @@ namespace FargowiltasSouls.Content.Sky
 
             void CheckFilter()
             {
-                var filter = ShaderManager.GetFilter("FargowiltasSouls.LifelightColor");
-                if (filter.IsActive)
+                Filter filter = Filters.Scene["FargowiltasSouls:Darkness"];
+                if (filter.IsActive())
                     return;
 
-                filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-                filter.TrySetParameter("opacity", opacity);
-                filter.TrySetParameter("mainColor", MainColor.ToVector4());
+                //filter.GetShader().Shader.Parameters["globalTime"].SetValue(Main.GlobalTimeWrappedHourly);
+                filter.GetShader().Shader.Parameters["opacity"].SetValue(opacity);
+                //filter.GetShader().Shader.Parameters["mainColor"].SetValue(MainColor.ToVector4());
 
-                filter.TrySetParameter("strength", 0.25f);
-                filter.TrySetParameter("scroll", new Vector2(0.1f * float.Sin(Main.GlobalTimeWrappedHourly * 0.0001f), 0));
-                filter.SetTexture(FargoTexture.Noise.TurbulentNoise.Asset, 1, SamplerState.LinearWrap);
-                filter.Activate();
+                //filter.GetShader().Shader.Parameters["strength"].SetValue(0.25f);
+                //filter.GetShader().Shader.Parameters["scroll"].SetValue(new Vector2(0.1f * float.Sin(Main.GlobalTimeWrappedHourly * 0.0001f), 0));
+                filter.GetShader().UseImage(FargoTexture.Noise.TurbulentNoise.Asset, 1, SamplerState.LinearWrap);
+
+                filter.Activate(Vector2.Zero);
             }
         }
 
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Sky
     public class LifelightSkySystem : ModSystem
     {
         public const string SkyName = "FargowiltasSouls:LifelightSky";
-        public static bool IsActive => SkyManager.Instance[SkyName].IsActive();
+        public static bool IsActive => SkyManager.Instance[SkyName] != null && SkyManager.Instance[SkyName].IsActive();
         public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
         {
             if (Main.gameMenu)

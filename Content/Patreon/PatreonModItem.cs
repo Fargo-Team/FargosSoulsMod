@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Content.Items;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria.Localization;
 using Terraria.ModLoader;

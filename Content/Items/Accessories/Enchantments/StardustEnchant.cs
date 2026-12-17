@@ -4,11 +4,10 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -97,13 +96,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 player.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = true;
 
-                if (modPlayer.freezeLength > 0 && Main.netMode != NetmodeID.Server)
+                if (modPlayer.freezeLength > 0 && !Main.dedServ)
                 {
-                    ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
-                    filter.SetFocusPosition(player.Center);
-                    if (modPlayer.freezeLength > 60)
+                    if (modPlayer.freezeLength > 60) // TODO: hohwohwo how the fuck do i sync it with other clients
                     {
-                        filter.Activate();
+                        TimeFrozenFilter.Activate(player.Center);
                     }
 
                     if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)

@@ -1,7 +1,4 @@
 using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -69,7 +66,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             if (State == 0)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
                 int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
                 int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw

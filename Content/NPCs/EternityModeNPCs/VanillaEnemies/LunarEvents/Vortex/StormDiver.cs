@@ -1,19 +1,15 @@
 using Daybreak.Common.Mathematics;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -37,7 +33,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             npc.lifeMax *= 5;
             npc.knockBackResist *= 0;
-            npc.npcSlots = 2;
+            npc.npcSlots = 3;
         }
 		public override void AI(NPC npc)
 		{
@@ -89,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.HorizontalDirectionTo(npc.Center) * 350;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 350;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1.5f, 1.5f);
                             }
                         }
@@ -151,7 +147,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         if (Timer == 0)
                         {
                             Vector2 projectilePos = npc.Center + new Vector2(30, -2f);
-                            new StormDiverBallParticle(npc.Center, npc, projectilePos - npc.Center, glowColor * 2f, Vector2.One * 3, 0.2f, 0.1f, telegraphTime, true, Color.White * 2f).Spawn();
+                            StormDiverBallParticle.Spawn(npc.Center, npc, projectilePos - npc.Center, glowColor * 2f, Vector2.One * 3, 0.2f, 0.1f, telegraphTime, true, Color.White * 2f);
                         }
                         /*
 						if (Timer < telegraphTime)
@@ -169,7 +165,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         {
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.HorizontalDirectionTo(npc.Center) * 600;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 600;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1.5f, 1.5f);
                             }
                         }
@@ -201,8 +197,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
                                 vel *= 5.5f;
 
-                                var p = new ScorchParticle(projectilePos + vel * 5, vel, glowColor, 15, 0.5f, false);
-                                p.Spawn();
+                                ScorchParticle.Spawn(projectilePos + vel * 5, vel, glowColor, 15, 0.5f, false);
                             }
 
                             npc.velocity.X -= npc.direction * 12;
@@ -250,7 +245,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         {
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.HorizontalDirectionTo(npc.Center) * 200 - Vector2.UnitY * 40;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 200 - Vector2.UnitY * 40;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.5f, 0.5f);
                             }
                         }
@@ -290,8 +285,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                                 Vector2 armPos = center + armOffset;
 
                                 Vector2 pos = armPos + dir.ToRotationVector2() * SwordLength * 0.92f * npc.direction;
-                                var p = new ScorchParticle(pos, Vector2.Zero, glowColor, 4, 2f, false);
-                                p.Spawn();
+                                ScorchParticle.Spawn(pos, Vector2.Zero, glowColor, 4, 2f, false);
                             }
 
                             Vector2 laserStart = npc.Center + armOffset;
@@ -302,7 +296,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                                 float num6 = 0f;
                                 if (Collision.CheckAABBvLineCollision(player.position, player.Size, laserStart, laserStart + laserAngle * SwordLength * npc.direction, 20f, ref num6))
                                 {
-                                    player.Hurt(PlayerDeathReason.ByNPC(npc.whoAmI), npc.damage, npc.HorizontalDirectionTo(player.Center).NonZeroSign(), false, false, false, -1, npc.IsDamageDodgeable());
+                                    player.Hurt(PlayerDeathReason.ByNPC(npc.whoAmI), npc.damage, npc.DirectionTo(player.Center).X.NonZeroSign(), false, false, false, -1, npc.IsDamageDodgeable());
                                 }
                                 
                             }

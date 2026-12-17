@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
@@ -59,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
             }
 
-            Projectile.spriteDirection = Projectile.direction = -Projectile.HorizontalDirectionTo(hive.Center).NonZeroSign();
+            Projectile.spriteDirection = Projectile.direction = -Projectile.DirectionTo(hive.Center).X.NonZeroSign();
         }
         public override void OnSpawn(IEntitySource source)
         {

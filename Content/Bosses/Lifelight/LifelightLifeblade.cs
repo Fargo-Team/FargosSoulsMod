@@ -1,5 +1,3 @@
-
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
@@ -109,7 +107,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                             SpawnPosition = Projectile.Center,
                             Velocity = -Projectile.velocity * 0.01f,
                             DrawColor = Color.DeepPink,
-                            Scale = new(1),
+                            Scale = new(1, 2f),
                             Lifetime = 20
                         }, Color.Pink);
                         Projectile.velocity += Projectile.velocity.SafeNormalize(Vector2.Zero) * 1.8f;

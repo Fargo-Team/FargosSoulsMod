@@ -1,10 +1,7 @@
-﻿using Daybreak.Common.Rendering;
-
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
+﻿using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -12,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.GameContent.RGB;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 

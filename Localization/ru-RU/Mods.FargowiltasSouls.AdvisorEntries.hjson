@@ -1,209 +1,161 @@
 TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-	// DeviTip: That rebellious rodent is a real rearkicker, I'll tell you what! Its acorn assault asks for a sidestep away, its squirrel shunting a skip closer, and its snowball storm a step higher! It charges Its chains to pick at you, so just be sure to avoid getting caged! Once it loses its head, its jumps become explosive; stay on your toes and it'll fall like Troy!
+	// DeviTip: Can't jump over that thing's head? Prepare a stage with elevated platforms to aid your ascent. That way, you can beat it even with nothing but your fuzzy socks!
 	// SummonMethod: ""
 }
 
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
-	// DeviTip: It's time for everyones favorite punching bag! This royal runt refuses randomness; a pattern of three large leaps that leave you with a lowly legion of his lousy lackeys! Don't slack out on your positioning either, stagehand! Frantic movement can end this show sooner rather than later; slowly adjust to the rain and you'll do wonderfully. That obscenely oversized ooze won't know what hit him!
+	// DeviTip: A vivacious jumper, this one! The further you flee the bigger the leap, and one large fling by rule of threes! Steady your movement, stagehand; there's beauty in a calm and calculated performance!
 	SummonMethod: Используйте [i:560]
 }
 
 EyeOfCthulhuEntry: {
 	// EntryName: "{$NPCName.EyeofCthulhu}"
-	// DeviTip: ""
+	// DeviTip: I like this thing.. one massive eye laced with meaty teeth! Throughout its recital, landing blows may prove challenging.. aim toward its sights and cut it off! And don't let those servants off the hook either, they will easily band together and cause a ruckus in the seats.
 	SummonMethod: Используйте [i:43]
 }
 
 CursedCoffinEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: Forbidden artifact this, Cursed Coffin that, they all try to give you the heebee-jeebies and it all falls flat when you realize you can touch and walk past them without a scratch! I will warn you stagehand, the chamber looks very shoddy; this coffer's slams could send rubble right down on that 'noggin of yours.
 	// SummonMethod: ""
 }
 
 BrainOfCthulhuEntry: {
 	// EntryName: "{$NPCName.BrainofCthulhu}"
-	// DeviTip: ""
+	// DeviTip: That's one massive cortex leading a vortex of creepers, so peel your peepers! The creepers may be strong in groups, but their dances make them very prone to area attacks and piercing gear. And don't get mixed up in that brain-fog! That sickly purple glow will jumble up your nerves and catch you off guard as you're struggling to get your bearings.. Pay attention to it!
 	SummonMethod: Сломайте 3 багряных сердец в багрянце или используйте [i:1331]
 }
 
 EaterOfWorldsEntry: {
 	// EntryName: "{$NPCName.EaterofWorldsHead}"
-	// DeviTip: ""
+	// DeviTip: This worm's segments have suspiciously good coordination, almost like they have a hive mind! Keep an eye out for what formations they make before attacking, otherwise you'll be surprised by cursed flames and vile spit. At least most of it isn't aimed directly at you, so you can get away with moving slowly sometimes.
 	SummonMethod: Сломайте 3 теневых сфер в порче или используйте [i:70]
 }
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
-	// DeviTip: ""
+	// DeviTip: Poisoned? Swim around in the honey pools with your mouth open to counteract it, most giant beehives are full of the stuff, even if you have to coax it out with explosives. As for the monarch herself, she’s fragile but nightmarishly evasive. Either lead your shots, or try to slap her with a sword while she’s dashing by!
 	SummonMethod: Сломайте личинку в подземных джунглях или используйте [i:1133]
 }
 
 DeerclopsEntry: {
 	// EntryName: "{$NPCName.Deerclops}"
-	// DeviTip: ""
+	// DeviTip: They sure weren't kidding when they said it comes from the Constant, its pattern is very consistently predictable! A one-two-slam is all you need to kite this terrible giant of the winter. However, it will try to mix it up later; charging up an attack from its myopic eye with a big red flash. You don't want to be in front of it when that happens, stagehand!
 	SummonMethod: Используйте [i:5120]
-}
-
-DevianttEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
 }
 
 SkeletronEntry: {
 	// EntryName: "{$NPCName.SkeletronHead}"
-	// DeviTip: ""
+	// DeviTip: You have to destroy his original hands to make him vulnerable, but later he gets a pair of ghost hands that are immune to harm. Watch out for his bone-shattering punches!
 	SummonMethod: Пробудите проклятие портного
+}
+
+DevianttEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
+	// DeviTip: You’ve been working hard; let’s goof off and stage a duel! Even things as simple as how I’m holding my weapons are important; if I’m charging at you while holding my axe out to my left, maybe don’t jump to the left unless you want to get cut in half. And it’s a shame that the nymphs have been copying my tricks lately, so the deadly hearts aren’t really much of a surprise...
+	// SummonMethod: ""
 }
 
 WallOfFleshEntry: {
 	// EntryName: "{$NPCName.WallofFlesh}"
-	// DeviTip: ""
+	// DeviTip: It's a flesh automaton animated by neurotransmitters, meaning the mouth takes half damage when it's not doing a huge attack, and all of its attacks are on timed cycles! This means you can run from the ichor and cursed flames before they even appear.
 	SummonMethod: Бросьте [i:267] в лаву в преисподней
 }
 
 QueenSlimeEntry: {
 	// EntryName: "{$NPCName.QueenSlimeBoss}"
-	// DeviTip: ""
+	// DeviTip: She doesn't use three-jump combos like King Slime, but staying close and barely moving still works. She likes to do a horizontal jump before most of her attacks, so stay a little further away than with King Slime. Then when she grows wings, you can start running around like crazy again.
 	SummonMethod: Используйте [i:4988]
 }
 
 BanishedBaronEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: This guy's smart! He knows being at a medium range gives you the freedom to avoid many of his attacks, so he'll combine attacks to make it hard to move or force you into a bad spot. Lasers and shockwaves punish long range combat, and dashes are hard to avoid at close range.
 	// SummonMethod: ""
 }
 
 DestroyerEntry: {
 	// EntryName: "{$NPCName.TheDestroyer}"
-	// DeviTip: ""
+	// DeviTip: Make sure to bring a powerful worm-killing weapon to this one. It runs through attacks on a set cycle, almost like the Wall of Flesh does! Its deadliest attack is the coil attack; orbs shoot from its face and home in on you, so try to circle around the inside while dodging the extra lasers.
 	SummonMethod: Редко приходит ночью после разрушения алтаря, либо используйте [i:556]
 }
 
 SkeletronPrimeEntry: {
 	// EntryName: "{$NPCName.SkeletronPrime}"
-	// DeviTip: ""
+	// DeviTip: Ignore the arms and aim for the head! Try to avoid being combo hit as well, because the Defenseless debuff lowers your defense whenever you get hit. Later on when it grows a second set of arms, you can predict all their swings ahead of time, so make sure to do that constantly.
 	SummonMethod: Редко приходит ночью после разрушения алтаря, либо используйте [i:557]
 }
 
 TwinsEntry: {
 	EntryName: Близнецы
-	// DeviTip: ""
+	// DeviTip: You do know how to bait Spazmatism's dashes, right? Move in a way that's always at an angle compared to its next dash, and keep your distance. The twins have a combo attack later on where Retinazer fires a giant laser; maybe try to start behind the laser so you don't have to circle as far.
 	SummonMethod: Редко приходит ночью после разрушения алтаря, либо используйте [i:544]
 }
 
 LifelightEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: Incomprehensible fairy-commanding horror? Looks comprehensible to me! The deathrays punish staying at long range, the consecutive aimed dashes should remind you of Spazmatism, and the javelin toss has some good safe spots. See? Comprehensible.
 	// SummonMethod: ""
 }
 
 PlanteraEntry: {
 	// EntryName: "{$NPCName.Plantera}"
-	// DeviTip: ""
+	// DeviTip: Her protective ring requires good aim to bypass if your particular weapon isn't able to ignore them. In general, you should try to circle her, except when it's impossible due to the spiky vine hazards she shoots out. In that case, weave at a distance!
 	SummonMethod: Сломайте бутон Плантеры в подземных джунглях
 }
 
 GolemEntry: {
 	// EntryName: "{$NPCName.Golem}"
-	// DeviTip: ""
+	// DeviTip: Hey... you *are* equipping items that give immunity to debuffs, right? Or using the skill from that thing you got off Plantera's corpse instead, right? Good, just checking, because you don't want the Defenseless debuff. And remember, a few of its attacks are timed with it landing from a jump!
 	SummonMethod: Используйте [i:1293] на алтаре ящщеров
 }
 
 BetsyEntry: {
 	// EntryName: "{$NPCName.DD2Betsy}"
-	// DeviTip: ""
+	// DeviTip: Deviantt asked me to do this one. Here's my advice: place sentries, shoot your 'kill ten guys at once' gun or whatever, and kill them all. I don't get why it's so hard.
 	SummonMethod: Появляется на последней волне Армии древнего после победы над Големом. Начните нашествие, поместив [i:3828] на [i:3816]
 }
 
 DukeFishronEntry: {
 	// EntryName: "{$NPCName.DukeFishron}"
-	// DeviTip: ""
+	// DeviTip: I borrowed money from the Duke, and I'd rather not pay him back! Making an enormous circle around the ocean is always a good idea, since he has nothing that punishes being at long range. When he's near death, he'll use the same order of attacks every time. I think it's' One dash, two dashes, then three turbo nightmare dashes?
 	SummonMethod: Порыбачьте, используя [i:2673] как приманку
 }
 
 EmpressOfLightEntry: {
 	// EntryName: "{$NPCName.HallowBoss}"
-	// DeviTip: ""
+	// DeviTip: I made her a new outfit and she never paid me! Beat her to death please. Horizontal mobility helps a lot, so try using wing hover or a mount for some parts. For the attack with the two rows of swords, maybe try dodging one and then the other?
 	SummonMethod: Убейте [i:4961] в освящении
 }
 
 LunaticCultistEntry: {
 	// EntryName: "{$NPCName.CultistBoss}"
-	// DeviTip: ""
+	// DeviTip: "I don't know how they did it, but the Lunatic Cultist figured out how to make stronger clones of itself. They all have the same attack patterns, but only the real one takes damage, so aim at that one! "
 	SummonMethod: Убейте 4 культистов у темницы
 }
 
 MoonLordEntry: {
 	// EntryName: "{$NPCName.MoonLordHead}"
-	// DeviTip: ""
+	// DeviTip: There he is! The big guy! Put on Gaia Armor, grab a set of weapons for every class, and exploit his cycling damage vulnerabilities. And did you know the eyes, whether in or out of his body, will move their gaze in different ways depending on what attack they'll do next? Keep that in mind if you're getting cut in half by deathrays!
 	SummonMethod: Одолейте все 4 небесные башни или используйте[i:3601]
 }
 
 MutantEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-EarthChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.EarthChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-LifeChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-NatureChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-ShadowChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.ShadowChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-SpiritChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.SpiritChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-TerraChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TerraChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-TimberChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
-	// DeviTip: ""
-	// SummonMethod: ""
-}
-
-WillChampionEntry: {
-	// EntryName: "{$Mods.FargowiltasSouls.NPCs.WillChampion.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: Good luck.
 	// SummonMethod: ""
 }
 
 EridanusEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: Kill him! Kill him immediately! That's him! I hate that guy! 'Ahem, since he likes to spam his Stardust Enchantment, why not go nuts with your own active skills? And at the very end when he goes into panic mode, remember that he'll do his attacks in the same order for the rest of the fight.
 	// SummonMethod: ""
 }
 
 AbominationnEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: It's all in good fun, and it'll look great on camera, so here's some tips for my big (but not biggest) bro.. Yes, I've been filming all your fights! Just think of the ad revenue! No, you can't have any. Don't forget to use your active skills, and if you don't trust yourself to not dash into the arena border, there are multiple ways to disable dashes or switch them to a hotkey.
 	// SummonMethod: ""
 }

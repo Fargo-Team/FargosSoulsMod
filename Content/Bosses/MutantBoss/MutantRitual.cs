@@ -5,7 +5,6 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -18,9 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantRitual : BaseArena
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere_April" :
-            "Terraria/Images/Projectile_454";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.PhantasmalSphere);
 
         private const float realRotation = MathHelper.Pi / 140f;
         private bool MutantDead;
@@ -56,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             float targetRotation;
             //if (unmovingArenaStates.Contains((int)npc.ai[0])) //be stationary
-            if (npc.ai[0] == 12 || npc.ai[0] == 19) //queen slime or pillars
+            if (npc.ai[0] == 19) //pillars
             {
                 Projectile.velocity = Vector2.Zero;
 
@@ -76,6 +73,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     targetRotation = -realRotation / 2; //denote arena isn't moving
                 }
+            }
+            else if (npc.ai[0] == 20 && npc.ai[1] > 180) //phantasmal leash
+            {
+                Projectile.velocity = Vector2.Zero;
+                targetRotation = -realRotation / 2; //denote arena isn't moving
             }
             else
             {
@@ -145,7 +147,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         private static WrapperShaderData<ShaderEffect.Auras.MutantP2Aura.Parameters> MutantP2Aura;
         public override bool PreDraw(ref Color lightColor)
         {
-            Color outerColor = FargoSoulsUtil.AprilFools ? Color.Red : Color.CadetBlue;
+            Color outerColor = Color.CadetBlue;
             outerColor.A = 0;
 
             Color darkColor = outerColor;

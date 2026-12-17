@@ -1,10 +1,7 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Projectiles.Enemies;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -16,7 +13,6 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Underground
 {
@@ -121,7 +117,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
                                     Frame = 0;
                                     NPC.frameCounter = 0;
                                     NPC.netUpdate = true;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                 }
                             }
                         }
@@ -151,8 +147,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Undergrou
 
                         if (StuckTimer <= 0)
                         {
-                            Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(2, 2) - NPC.velocity, Color.Lerp(Color.Blue, Color.Violet, 0.4f), 50, 0.185f, 1f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(2, 2) - NPC.velocity, Color.Lerp(Color.Blue, Color.Violet, 0.4f), 50, 0.185f, 1f);
                         }
 
                         if (Timer < telegraphTime)

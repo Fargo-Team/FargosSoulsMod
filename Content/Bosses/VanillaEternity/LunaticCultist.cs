@@ -222,7 +222,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         npc.velocity = (Vector2.Lerp(npc.Center, desiredPos, 0.3f * timer / (float)duration) - npc.Center) * 0.25f;
 
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                         if (timer >= duration - 7)
                         {
                             npc.velocity *= 0.7f;
@@ -239,7 +239,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         animation = (int)Animation.Laugh;
                         Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
                         Movement(npc, desiredPos, 0.8f, 0.8f);
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
                         if (timer == 1 && npc.type == NPCID.CultistBoss)
                         {
@@ -309,7 +309,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         float start = 30;
                         if (timer < start)
                         {
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                             if (npc.Distance(player.Center) < 420)
                             {
                                 npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.1f;
@@ -345,7 +345,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case States.IceShatter:
                     {
                         animation = (int)Animation.HoldForward;
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                         int positionTime = 5;
                         int shatterTime = alone ? 110 : 130;
                         if (ModeHandler.MasochistMode)
@@ -384,7 +384,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case States.Lightning:
                     {
                         animation = (int)Animation.HoldUp;
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                         Vector2 dir = player.SafeDirectionTo(npc.Center);
                         dir = dir.RotateTowards(player.velocity.ToRotation(), 0.1f);
                         Vector2 desiredPos = player.Center + dir * 400;
@@ -416,7 +416,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case States.Shadow:
                     {
                         animation = alone ? (int)Animation.HoldForward : (int)Animation.HoldUp;
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                         Vector2 dir = player.SafeDirectionTo(npc.Center);
                         if (alone)
                         {
@@ -496,15 +496,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         int windup = 45;
                         int swingTime = 40;
 
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                        npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
-                        Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * 600;
+                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X * Vector2.UnitX * 600;
                         if (timer < windup)
                         {
 
                             Movement(npc, desiredPos, 1.2f, 1.2f);
 
-                            npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                            npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                             if (npc.Distance(player.Center) < 550)
                             {
                                 npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.8f;
@@ -529,7 +529,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     Vector2 pos = npc.Center + new Vector2(npc.direction * 30, 12f);
-                                    float dir = npc.HorizontalDirectionTo(player.Center);
+                                    float dir = npc.DirectionTo(player.Center).X;
                                     float speed = 8f + 6f * progress;
                                     Vector2 vel = (dir * Vector2.UnitX * speed).RotatedBy(dir * MathHelper.Lerp(-MathHelper.PiOver2 * 0.9f, MathHelper.PiOver2 * 1.2f, progress));
                                     float ai = (Main.rand.NextFloat() - 0.5f) * 0.3f * ((float)Math.PI * 2f) / 60f;

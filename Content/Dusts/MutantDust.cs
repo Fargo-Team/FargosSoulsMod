@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using FargowiltasSouls.Common.Utilities;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,41 +7,43 @@ namespace FargowiltasSouls.Content.Dusts
 {
     public class MutantDust : ModDust
     {
-        public override string Texture => null;
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantDust.KEY;
         public override void OnSpawn(Dust dust)
         {
             dust.noGravity = true;
-            int desiredVanillaDustTexture = FargoSoulsUtil.AprilFools ? DustID.SolarFlare : DustID.UltraBrightTorch;
-            int frameX = desiredVanillaDustTexture * 10 % 1000;
-            int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-            dust.frame = new Rectangle(frameX, frameY, 8, 8);
+            if (Main.rand.NextBool(4))
+                dust.frame.X = 16;
+            else
+                dust.frame.X = 0;
+            dust.frame.Y = Main.rand.Next(3) * 16;
+            dust.frame = new Rectangle(dust.frame.X, dust.frame.Y, 16, 16);
         }
 
         public override bool Update(Dust dust)
         {
             if (dust.customData != null && dust.customData is float dir)
-                dust.velocity = dust.velocity.RotatedBy(dir / 10);
+                dust.velocity = dust.velocity.RotatedBy(dir / 15);
             return true;
         }
 
-        public static void ExplosionDust(int loops, Vector2 position, int width, int height, float scale = 1f, float velocityMult = 10f, bool secondLoop = true)
+        public static void ExplosionDust(int loops, Vector2 position, int width, int height, float scale = 1f, float velocityMult = 10f, bool secondLoop = true, bool blue = false)
         {
             for (int i = 0; i < loops; i++)
             {
-                Dust big = Dust.NewDustDirect(position, width, height, ModContent.DustType<MutantDust>(), Scale: scale * Main.rand.NextFloat(0.8f, 1.2f));
+                Dust big = Dust.NewDustDirect(position, width, height, blue ? ModContent.DustType<MutantDust>() : ModContent.DustType<MutantDustCyan>(), Scale: scale * Main.rand.NextFloat(0.5f, 1f));
                 big.velocity *= velocityMult;
                 big.customData = Main.rand.NextBool() ? 1f : -1f;
 
                 if (secondLoop)
                 {
-                    Dust small = Dust.NewDustDirect(position, width, height, ModContent.DustType<MutantDust>(), Scale: scale / 1.5f * Main.rand.NextFloat(0.8f, 1.2f));
+                    Dust small = Dust.NewDustDirect(position, width, height, blue ? ModContent.DustType<MutantDust>() : ModContent.DustType<MutantDustCyan>(), Scale: scale / 1.5f * Main.rand.NextFloat(0.4f, 0.7f));
                     small.velocity *= velocityMult;
                     small.customData = Main.rand.NextBool() ? 1f : -1f;
                 }
             }
         }
 
-        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with { A = 25 };
+        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with { A = 200};
 
         public override bool PreDraw(Dust dust)
         {
@@ -53,6 +56,7 @@ namespace FargowiltasSouls.Content.Dusts
             for (int i = 0; i < trailLength; i++)
             {
                 Vector2 trailPosition = dust.position - dust.velocity * i;
+                drawColor.A = (byte)(drawColor.A * (1 - i / 6));
                 float trailScale = dust.scale * (1f - i / 8f);
                 Main.spriteBatch.Draw(Texture2D.Value, trailPosition - Main.screenPosition, dust.frame, drawColor, dust.rotation, new Vector2(4f, 4f), trailScale, 0, 0f);
             }
@@ -60,6 +64,19 @@ namespace FargowiltasSouls.Content.Dusts
         }
     }
 
+    public class MutantDustCyan : MutantDust
+    {
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantDustCyan.KEY;
+        public override void OnSpawn(Dust dust)
+        {
+            dust.noGravity = true;
+            dust.frame.X = 0;
+            dust.frame.Y = Main.rand.Next(3) * 10;
+            dust.frame = new Rectangle(dust.frame.X, dust.frame.Y, 10, 10);
+        }
+
+        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.White with { A = 150 };
+    }
     //exclusively used during desp
     public class MutantSpecialDust : ModDust
     {
@@ -67,7 +84,7 @@ namespace FargowiltasSouls.Content.Dusts
         public override void OnSpawn(Dust dust)
         {
             dust.noGravity = true;
-            int desiredVanillaDustTexture = FargoSoulsUtil.AprilFools ? DustID.SolarFlare : DustID.UltraBrightTorch;
+            int desiredVanillaDustTexture = DustID.UltraBrightTorch;
             int frameX = desiredVanillaDustTexture * 10 % 1000;
             int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
             dust.frame = new Rectangle(frameX, frameY, 8, 8);

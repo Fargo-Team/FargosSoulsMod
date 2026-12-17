@@ -1,10 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Summons;
-using Microsoft.Build.Tasks;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
@@ -179,7 +174,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
                 {
                     NetMessage.SendTileSquare(-1, topX + 1, topY + 1, 4, TileChangeType.None);
                 }
-                Main.LocalPlayer.HeldItem.TurnToAir();
+                Main.LocalPlayer.HeldItem.stack--;
+                if (Main.mouseItem != null && !Main.mouseItem.IsAir && Main.mouseItem.type == ModContent.ItemType<SquirrelCoatofArms>())
+                    Main.mouseItem.stack--;
             }
             return true;
         }

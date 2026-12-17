@@ -1834,7 +1834,7 @@ DimensionSoul: {
 		[i:FargowiltasSouls/HallowedPendant] Increases length of invincibility after taking damage, [i:BrainOfConfusion] you have a chance to dodge attacks and [i:FargowiltasSouls/HallowedPendant] retaliate
 		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency, [i:FargowiltasSouls/MinerEnchant] mining ability and [i:HandOfCreation] placement speed and range, and [i:FargowiltasSouls/AnglerEnchant] your rods have 6 extra lures
 		[i:RoyalGel] Slimes become friendly, [i:FargowiltasSouls/AeolusBoots] flowers grow on the grass you walk on, and [i:VolatileGelatin][i:SporeSac][i:BoneHelm] you release damaging fog at nearby enemies
-		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects
+		[i:3624] Automatically places actuators, [i:HandOfCreation] paints or coats placed objects, and [i:2768] can summon an improved drill mount
 		Grants the ability to enable Builder Mode, [i:FargowiltasSouls/MinerEnchant] emit light and expose nearby treasure
 		'The dimensions of Terraria at your fingertips'
 		''' */
@@ -1977,7 +1977,7 @@ TerrariaSoul: {
 		'''
 	/* RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
+		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts that buff you on hit
 		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
 		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
@@ -1992,7 +1992,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
 		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, increases item grab range, pickups grant damage reduction
 		[i:FargowiltasSouls/TimberForce] Retrieving pickups grants crit rerolls and empowers Terra Bolts to shred defense
-		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally spawn mana stars on hit, grants bestiary completion speed and shop discounts
+		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally grants mana on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		''' */
 }
@@ -3033,7 +3033,7 @@ OmniscienceStaff: {
 		'''
 		Summons the real twins to fight for you
 		Needs 3 minion slots
-		'The reward for a mighty rematch...''
+		'The reward for a mighty rematch...'
 		''' */
 }
 
@@ -3779,18 +3779,18 @@ DraconicCrystal: {
 }
 
 SoulGuyBody: {
-	// DisplayName: T Shirt
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	// DisplayName: Soul Body
+	// Tooltip: ""
 }
 
 SoulGuyHead: {
-	// DisplayName: W Mask
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	// DisplayName: Soul Head
+	// Tooltip: ""
 }
 
 SoulGuyLegs: {
-	// DisplayName: F Legs
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	// DisplayName: Soul Legs
+	// Tooltip: ""
 }
 
 TerrysChocolateOrange: {
@@ -4737,11 +4737,6 @@ DragonSeed: {
 		''' */
 }
 
-SquirrelWorkshopPin: {
-	// DisplayName: Workshop Pin
-	// Tooltip: ""
-}
-
 BeaconofLight: {
 	// DisplayName: Beacon of Light
 	// Tooltip: "'Harness a glimpse of the Hallow's power'"
@@ -4759,5 +4754,10 @@ CoatOfArmsHolder: {
 
 CoatOfArmsHolderEmpty: {
 	// DisplayName: Squirrel Pedestal (Empty)
+	// Tooltip: ""
+}
+
+WorkshopPin: {
+	// DisplayName: Workshop Pin
 	// Tooltip: ""
 }

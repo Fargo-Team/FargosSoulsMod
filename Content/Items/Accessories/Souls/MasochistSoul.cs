@@ -70,7 +70,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         }
 
         public override void UpdateInventory(Player player) => PassiveEffect(player, Item);
-        public override void UpdateVanity(Player player) => PassiveEffect(player, Item);
+        public override void UpdateVanity(Player player)
+        {
+            PassiveEffect(player, Item);
+            player.AddEffect<SpinDashVisual>(Item);
+        }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
@@ -121,6 +125,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[BuffID.Frozen] = true;
             player.AddEffect<DeerclawpsEffect>(Item);
             player.AddEffect<DeerclawpsDashDR>(Item);
+            player.AddEffect<SpinDashVisual>(Item);
 
             //supreme deathbringer fairy
             fargoPlayer.SupremeDeathbringerFairy = true;
@@ -250,7 +255,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient<SinisterIcon>()
+             // .AddIngredient<SinisterIcon>()
             .AddIngredient<SupremeDeathbringerFairy>()
             .AddIngredient<BionomicCluster>()
             .AddIngredient<DubiousCircuitry>()

@@ -1,9 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Bosses.Escarghost;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -109,7 +107,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 Vector2 pos = npc.Bottom + Vector2.UnitX * Main.rand.NextFloat(-npc.width / 2, npc.width / 2);
                 Vector2 vel = Main.rand.NextVector2Circular(3, 1);
-                new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f).Spawn();
+                SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
             }
 
             if (npc.ai[1] > 0f) //while jumping
@@ -130,7 +128,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
                     Vector2 vel = Main.rand.NextVector2Circular(2, 2);
-                    new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
                 }
                 
 

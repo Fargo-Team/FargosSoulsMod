@@ -1,6 +1,5 @@
 ﻿
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -36,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             if (!player.HandPosition.HasValue)
                 return;
-            player.direction = (int)player.HorizontalDirectionTo(Main.MouseWorld);
+            player.direction = (int)player.DirectionTo(Main.MouseWorld).X.NonZeroSign();
             player.itemLocation = player.HandPosition.Value - Vector2.UnitX * 15 * player.direction;
             player.itemLocation -= Vector2.UnitY * player.gfxOffY;
         }

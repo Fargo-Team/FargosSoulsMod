@@ -1,12 +1,8 @@
-﻿
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -41,7 +37,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             else
             {
                 Projectile.Center = npc.Center;
-                Lifelight lifelight = npc.As<Lifelight>();
+                Lifelight? lifelight = npc.ModNPC as Lifelight;
                 Projectile.rotation = lifelight.GunRotation;
                 Projectile.velocity = Projectile.rotation.ToRotationVector2();
                 maxTime = Projectile.ai[2];

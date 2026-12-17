@@ -1,11 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Layering;
-
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Metaballs
@@ -27,7 +23,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             foreach (var p in MutantEyeMetaballParticle.MutantEyeMetaball)
                 p.Update();
 
-            MutantEyeMetaballParticle.MutantEyeMetaball.RemoveAll(p => p.Size <= 0.01f);
+            MutantEyeMetaballParticle.MutantEyeMetaball.RemoveAll(p => p.Size <= 0.06f);
         }
 
         internal override void PreDrawCallContent()

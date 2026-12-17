@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria.ModLoader;
+﻿using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core
 {
@@ -15,7 +10,16 @@ namespace FargowiltasSouls.Core
 
             public static bool Loaded => ModLoader.HasMod(Name);
 
-            public static Mod Mod => ModLoader.GetMod(Name);
+            public static Mod Mod => FargowiltasSouls.SpiritReforged;
+        }
+
+        public static class CalamityFables
+        {
+            public const string Name = "CalamityFables";
+
+            public static bool Loaded => ModLoader.HasMod(Name);
+
+            public static Mod Mod => FargowiltasSouls.CalamityFables;
         }
     }
 }

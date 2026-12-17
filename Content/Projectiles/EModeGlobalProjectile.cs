@@ -1,13 +1,9 @@
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
-using FargowiltasSouls.Content.Bosses.Champions.Earth;
-using FargowiltasSouls.Content.Bosses.Champions.Terra;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
-using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
@@ -16,7 +12,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
@@ -35,7 +30,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -907,7 +901,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (Main.rand.NextBool(4))
                     {
                         float rot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                        new ElectricSpark(projectile.Center, 5 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 25).Spawn();
+                        ElectricSpark.Spawn(projectile.Center, 5 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 25);
                     }
                 }
                 else
@@ -920,7 +914,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 if (JammedRecoverTime % 10 == 0)
                 {
                     float rot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                    new ElectricSpark(projectile.Center, 5 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 25).Spawn();
+                    ElectricSpark.Spawn(projectile.Center, 5 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 25);
                 }
                 return false;
             }
@@ -1060,6 +1054,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.FairyQueenLance:
                     EModeCanHurt = projectile.localAI[0] > 60;
+                    if (projectile.GetSourceNPC() is NPC swordNPC && swordNPC.type == ModContent.NPCType<MutantBoss>())
+                    {
+                        if (projectile.localAI[0] == 60)
+                            projectile.extraUpdates += 1;
+                    }
                     if (altBehaviour)
                     {
                         const float slowdown = 0.33f;
@@ -1425,11 +1424,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.damage = FargoSoulsUtil.ScaledProjectileDamage(sourceNPC.defDamage, 1.25f);
                     else
                         projectile.damage = 40;
-                    break;
-
-                case ProjectileID.UnholyTridentHostile:
-                    if (sourceNPC is NPC && sourceNPC.type == NPCID.RedDevil && !Main.hardMode)
-                        projectile.damage = 26;
                     break;
 
                 case ProjectileID.QueenSlimeGelAttack:
@@ -2323,7 +2317,8 @@ namespace FargowiltasSouls.Content.Projectiles
                         SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
 
-                        Main.spriteBatch.UseBlendState(BlendState.Additive);
+                        Main.spriteBatch.End();
+                        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                         for (int j = 0; j < 12; j++)
                         {
                             Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 1f * projectile.scale;

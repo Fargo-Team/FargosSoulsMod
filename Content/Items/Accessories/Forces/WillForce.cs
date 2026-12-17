@@ -1,11 +1,8 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<ValhallaKnightEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 9));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(8, 9));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)

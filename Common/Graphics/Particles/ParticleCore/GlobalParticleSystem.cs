@@ -1,6 +1,5 @@
 ﻿using Daybreak.Common.Rendering;
 using FargowiltasSouls.Common.Graphics.Layering;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -297,4 +296,21 @@ public static class GlobalParticlePools
     public static ParticlePool<SmokeParticle> SmokeParticlePool = new(300, () => new SmokeParticle());
 
     public static ParticlePool<SmokeParticle> BlendingSmokeParticlePool = new(300, () => new BlendingSmokeParticle());
+    public static ParticlePool<SmokeCloudParticle> SmokeCloudParticlePool = new(300, () => new SmokeCloudParticle());
+    public static ParticlePool<ScreamParticle> ScreamParticlePool = new(50, () => new ScreamParticle());
+    public static ParticlePool<StormDiverBallParticle> StormDiverBallParticlePool = new(30, () => new StormDiverBallParticle());
+    public static ParticlePool<ScorchParticle> ScorchParticlePool = new(300, () => new ScorchParticle());
+    public static ParticlePool<LightningBoltParticle> LightningBoltParticlePool = new(300, () => new LightningBoltParticle());
+    public static ParticlePool<LifelightLeaf> LifelightLeafPool = new(300, () => new LifelightLeaf());
+    public static ParticlePool<HexagonParticle> HexagonParticlePool = new(300, () => new HexagonParticle());
+    public static ParticlePool<HeartParticle> HeartParticlePool = new(300, () => new HeartParticle());
+    public static ParticlePool<FlameParticle> FlameParticlePool = new(600, () => new FlameParticle());
+    public static ParticlePool<FireParticle> FireParticlePool = new(600, () => new FireParticle());
+    public static ParticlePool<FeatherParticle> FeatherParticlePool = new(300, () => new FeatherParticle());
+    public static ParticlePool<ExpandingBloomParticle> ExpandingBloomParticlePool = new(300, () => new ExpandingBloomParticle());
+    public static ParticlePool<ElectricSpark> ElectricSparkPool = new(300, () => new ElectricSpark());
+    public static ParticlePool<CloudParticle> CloudParticlePool = new(300, () => new CloudParticle());
+    public static ParticlePool<Bubble> BubblePool = new(300, () => new Bubble()); // boble pool :)
+    public static ParticlePool<BigSparkle> BigSparklePool = new(300, () => new BigSparkle());
+    public static ParticlePool<AlphaBloomParticle> AlphaBloomParticlePool = new(50, () => new AlphaBloomParticle());
 }

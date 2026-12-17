@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Camera;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -14,7 +15,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PenetratorSword : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantSphere.KEY;
+        private static Asset<Texture2D> MutantSphere_Glow;
         private bool? runkeymode;
         public bool Runkeymode
         {
@@ -35,6 +37,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSphere_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantSphereGlow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -175,7 +181,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                         CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder"), spawnPos);
+                        SoundEngine.PlaySound(FargosSoundRegistry.MutantSword, spawnPos);
 
                     Vector2 baseDirection = Main.rand.NextVector2Unit();
                     const int max = 8; //spread
@@ -207,7 +213,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     angle, Vector2.UnitY * tex.Height, scale, SpriteEffects.None, 0);
                 return false;
             }
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphereGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glow = MutantSphere_Glow.Value;
             int rect1 = glow.Height;
             int rect2 = 0;
             Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);

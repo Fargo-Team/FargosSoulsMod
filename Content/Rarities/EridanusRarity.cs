@@ -1,5 +1,4 @@
 ﻿using Daybreak.Common.Features.Rarities;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
 using Terraria;

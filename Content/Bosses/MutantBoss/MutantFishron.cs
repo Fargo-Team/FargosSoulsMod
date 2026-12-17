@@ -16,9 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantFishron : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantFishron_April" :
-            "FargowiltasSouls/Assets/Textures/EModeResprites/NPC_370";
+        public override string Texture => FargoTexture.EModeResprites.NPC_370.KEY;
 
         protected int p = -1;
 

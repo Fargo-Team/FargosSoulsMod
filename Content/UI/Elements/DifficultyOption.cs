@@ -1,21 +1,14 @@
 ﻿using Fargowiltas;
-using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
- 
-using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
 

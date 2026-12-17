@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -61,8 +59,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                     vel *= 2.5f;
 
                     var spawnPos = Projectile.Center - direction * 30;
-                    var p = new ScorchParticle(spawnPos + vel * 7, vel, GlowColor, 30, 0.5f, false);
-                    p.Spawn();
+                    ScorchParticle.Spawn(spawnPos + vel * 7, vel, GlowColor, 30, 0.5f, false);
                 }
                 
             }
@@ -136,7 +133,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 10);
 
             return base.PreDraw(ref lightColor);
         }

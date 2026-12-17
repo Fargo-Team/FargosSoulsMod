@@ -1,4 +1,5 @@
 ﻿
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -128,7 +129,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.Kill();
                 return;
             }
-            CursedCoffin coffin = owner.As<CursedCoffin>();
+            CursedCoffin? coffin = owner.ModNPC as CursedCoffin;
             Entity target = Main.player[owner.target];
             if (State == 22 || State == 44)
             {

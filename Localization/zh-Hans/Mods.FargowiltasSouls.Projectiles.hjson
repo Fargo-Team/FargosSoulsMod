@@ -453,7 +453,6 @@ MutantMark1.DisplayName: 幻影球
 MutantMark2.DisplayName: 叶绿水晶
 MutantNuke.DisplayName: 猪鲨核弹
 MutantPillar.DisplayName: 天界柱
-// MutantQueenGel.DisplayName: Gel Projectile
 // MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: 突变瞄准点
 MutantReticle2.DisplayName: 突变瞄准点
@@ -462,9 +461,8 @@ MutantRitual.DisplayName: 突变结界
 MutantRitual2.DisplayName: 突变结界
 MutantRitual3.DisplayName: 突变结界
 MutantRitual4.DisplayName: 突变结界
-MutantRitual5.DisplayName: 突变结界
+// MutantRitualRing.DisplayName: Eternal Seal
 MutantScythe1.DisplayName: 突变镰刀
-MutantScythe2.DisplayName: 突变镰刀
 MutantSlimeBall.DisplayName: 史莱姆雨
 MutantSlimeBall2.DisplayName: 史莱姆雨
 MutantSlimeRain.DisplayName: 史莱姆雨
@@ -971,7 +969,7 @@ TimFireball.DisplayName: 火球
 // UndeadMinerBomb.DisplayName: Undead Miner Bomb
 // SoulpiercerProj.DisplayName: Soulpiercer
 // TerrorclawProj.DisplayName: Terrorclaw
-// WiffleBatProj.DisplayName: Wiffle Bat Proj
+// WiffleBatProj.DisplayName: Wiffle Bat
 // WiffleBall.DisplayName: Wiffle Ball
 // TyrantlionSpike.DisplayName: Tyrantlion Spike
 // TyrantlionSpikeDiagonal.DisplayName: Tyrantlion Spike
@@ -1002,39 +1000,41 @@ TimFireball.DisplayName: 火球
 // SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
 BlenderCounterweight.DisplayName: 绞肉机
 BlenderCounterweightLoose.DisplayName: 绞肉机
-// ChipmunkAcorn.DisplayName: Chipmunk Acorn
+ChipmunkAcorn.DisplayName: 橡实
 // ApprenticeApparition.DisplayName: Apprentice Apparition
-// TrojanShockwave.DisplayName: Trojan Shockwave
-// GolemShockwave.DisplayName: Golem Shockwave
-// TrojanEmber.DisplayName: Trojan Ember
+// TrojanShockwave.DisplayName: Shockwave
+// GolemShockwave.DisplayName: Shockwave
+// TrojanEmber.DisplayName: Ember
 // SparkthrowerEmber.DisplayName: Sparkthrower Ember
-// SparkthrowerHoldout.DisplayName: Sparkthrower Holdout
+// SparkthrowerHoldout.DisplayName: Sparkthrower
 // SquirrelMageStaff.DisplayName: Squirrel Mage Staff
-// SquirrelMageStaffShot.DisplayName: Squirrel Mage Staff Shot
-// HiveHornet.DisplayName: Hive Hornet
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Blast
+// HiveHornet.DisplayName: Hornet
 // CoinProjectile.DisplayName: Coin
-// NinjaShuriken.DisplayName: Ninja Shuriken
+// NinjaShuriken.DisplayName: Shuriken
 // RocksongHeld.DisplayName: Rocksong
 // RocksongProjHostile.DisplayName: Rocksong
 // RocksongProj.DisplayName: Pebble
 // RockSlam.DisplayName: Rock Slam
 // BeeField.DisplayName: Bee Field
-// BeeVisual.DisplayName: Bee Visual
+// BeeVisual.DisplayName: Bee Field
 // Parachute.DisplayName: Parachute
 // PirateExplosion.DisplayName: Pirate Explosion
-// LaunchedNPC.DisplayName: Launched NPC
+// LaunchedNPC.DisplayName: ???
 // PirateDebris.DisplayName: Pirate Debris
-// SlimyShieldExplosion.DisplayName: Slimy Shield Explosion
+// SlimyShieldExplosion.DisplayName: Slimy Explosion
 // FreezingLungsProjectile.DisplayName: Freezing Lungs
-// HiveField.DisplayName: Hive Field
+// HiveField.DisplayName: Bee Swarm
 // Cannonball.DisplayName: Cannonball
 // GoldCannonball.DisplayName: Gold Cannonball
 // SilverCannonball.DisplayName: Silver Cannonball
 // GhostCutlass.DisplayName: Ghost Cutlass
 // CorpseFlower.DisplayName: Corpse Flower
 // PollenProjectile.DisplayName: Pollen Cloud
-// SpazmatismFlameThrower.DisplayName: Spazmatism Flame Thrower
+// SpazmatismFlameThrower.DisplayName: Cursed Flamethrower
 // AcornHammerProj.DisplayName: Acorn Hammer
+// MutantQueenExplosion.DisplayName: Queen Slimesplosion
+// QueenSlimesplosion.DisplayName: Queen Slimesplosion
 // Razorleaf.DisplayName: Razorleaf
 // GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
 // BeelProjectile.DisplayName: Beel
@@ -1045,31 +1045,31 @@ BlenderCounterweightLoose.DisplayName: 绞肉机
 // PhantasmalEyeShot.DisplayName: Eternal Eye
 // MasterBeam.DisplayName: Master Beam
 // TailWhipProj.DisplayName: Tail Whip
-// StormDiverShot.DisplayName: Storm Diver Shot
-// StormDiverChargedShot.DisplayName: Storm Diver Charged Shot
+// StormDiverShot.DisplayName: Vortex Shot
+// StormDiverChargedShot.DisplayName: Vortex Shot
 // VortexianLaser.DisplayName: Vortexian Laser
-// AlienQueenShot.DisplayName: Alien Queen Shot
+// AlienQueenShot.DisplayName: Vortex Shot
 // SolarBomb.DisplayName: Solar Bomb
-// EridanusExplosion.DisplayName: Eridanus Bullet
-// EridanusMeteor.DisplayName: Eridanus Meteor
-// GlaiveLightning.DisplayName: Glaive Lightning
-// ApprenticeFireball.DisplayName: Apprentice Fireball
-// ApprenticeExplosion.DisplayName: Apprentice Explosion
-// DeviWyvernShockwave.DisplayName: Devi Wyvern Shockwave
-// FakeHeartGravity.DisplayName: Fake Heart Gravity
-// DeviFrostStaff.DisplayName: Devi Frost Staff
-// DeviHeartStaff.DisplayName: Devi Heart Staff
-// DeviMagesStaff.DisplayName: Devi Mages Staff
-// DeviMimicStaff.DisplayName: Devi Mimic Staff
-// DeviWyvernStaff.DisplayName: Devi Wyvern Staff
-// DeviRay.DisplayName: Devi Ray
-// DeviRayStaff.DisplayName: Devi Ray Staff
-// HeartilleryHat.DisplayName: Heartillery Hat
-// DeviDeathrayStaff.DisplayName: Devi Deathray Staff
-// DeviInferno.DisplayName: Devi Inferno
-// DeviAxeDash.DisplayName: Devi Axe Dash
-// DeviAxeSlam.DisplayName: Devi Axe Slam
-// SquirrelBruteShockwave.DisplayName: Squirrel Brute Shockwave
+// EridanusExplosion.DisplayName: Bullet
+// EridanusMeteor.DisplayName: Meteor
+// GlaiveLightning.DisplayName: Lightning
+// ApprenticeFireball.DisplayName: Fireball
+// ApprenticeExplosion.DisplayName: Explosion
+// DeviWyvernShockwave.DisplayName: Air Blast
+// FakeHeartGravity.DisplayName: Fake Heart
+// DeviFrostStaff.DisplayName: Sparkling Wand
+// DeviHeartStaff.DisplayName: Sparkling Wand
+// DeviMagesStaff.DisplayName: Sparkling Wand
+// DeviMimicStaff.DisplayName: Sparkling Wand
+// DeviWyvernStaff.DisplayName: Sparkling Wand
+// DeviRay.DisplayName: Sparkling Blast
+// DeviRayStaff.DisplayName: Sparkling Wand
+// HeartilleryHat.DisplayName: Matthew
+// DeviDeathrayStaff.DisplayName: Sparkling Ray
+// DeviInferno.DisplayName: Inferno
+// DeviAxeDash.DisplayName: Sparkling Love
+// DeviAxeSlam.DisplayName: Sparkling Love
+// SquirrelBruteShockwave.DisplayName: Shockwave
 // OrganPileBrain.DisplayName: Ghastly Brain
 // OrganPileHeart.DisplayName: Ghastly Heart
 // OrganPileStomach.DisplayName: Ghastly Stomach
@@ -1085,11 +1085,19 @@ BlenderCounterweightLoose.DisplayName: 绞肉机
 // BurstingBulbProjectile.DisplayName: Bursting Bulb
 // BurstingBulbCloud.DisplayName: Venom Cloud
 // BurstingBulbShockwave.DisplayName: Shockwave
-// ShadowNinjaStar.DisplayName: Shadow Ninja Star
-// ShadowSpinScythe.DisplayName: Shadow Spin Scythe
+// ShadowNinjaStar.DisplayName: Ninja Star
+// ShadowSpinScythe.DisplayName: Shadow Scythe
+// MutantEyeServant.DisplayName: Mutant Eye Servant
+// MutantMark3.DisplayName: Eternal Vortex
 // StargazerLaser.DisplayName: Stargazer Laser
-// WillArrow.DisplayName: Will Arrow
-// TerraInferno.DisplayName: Terra Inferno
-// TerraInfernoGravity.DisplayName: Terra Inferno Gravity
-// TerraDebris.DisplayName: Terra Debris
-// PumpkingFireball.DisplayName: Pumpking Fireball
+// WillArrow.DisplayName: Arrow
+// TerraInferno.DisplayName: Inferno
+// TerraInfernoGravity.DisplayName: Inferno
+// TerraDebris.DisplayName: Debris
+// PumpkingFireball.DisplayName: Fireball
+// RetiglaiveFireball.DisplayName: Fireball
+// QueenIceSpike.DisplayName: Ice Spike
+// BrokenHeroSwordSlash.DisplayName: Hero Slash
+// MilkyWay.DisplayName: Milky Way
+// MatthewHeart.DisplayName: Heartthew
+// GoblinKnife.DisplayName: Goblin Knife

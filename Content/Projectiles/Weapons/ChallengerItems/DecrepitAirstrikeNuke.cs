@@ -3,7 +3,6 @@ using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -104,7 +103,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Vector2 backPos = Projectile.Center + (Projectile.rotation.ToRotationVector2() * 85) + Main.rand.NextVector2Circular(10, 10);
             if (Main.rand.NextBool(3))
             {
-                new Bubble(backPos, -Projectile.rotation.ToRotationVector2().RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+                Bubble.Spawn(backPos, -Projectile.rotation.ToRotationVector2().RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
             }
             Dust d = Dust.NewDustPerfect(backPos, DustID.BubbleBlock, Scale: 1.6f);
             d.velocity -= Projectile.velocity;
@@ -168,7 +167,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = color26 * 0.5f;

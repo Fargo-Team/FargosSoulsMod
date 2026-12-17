@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.SetLifeMaxByMode(1000, 1000, 1000);
+            npc.lifeMax = 1000;
         }
 
         public override void LoadSprites(NPC npc, bool recolor)
@@ -398,7 +398,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 420);
         }
 

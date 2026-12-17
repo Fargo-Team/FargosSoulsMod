@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Content.WorldGeneration;
-using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -58,6 +57,12 @@ namespace FargowiltasSouls.Core.Systems
         internal static bool downedDragonSnatcher;
         private static bool tavernkeepPortalEvent;
         internal static bool deviUnconscious;
+
+        internal static bool matthewCanSpawn;
+        internal static bool downedMatthew;
+
+        public static bool MatthewCanSpawn { get => matthewCanSpawn; set => matthewCanSpawn = value; }
+        public static bool DownedMatthew { get => downedMatthew; set => downedMatthew = value; }
 
         public static bool DownedAnyBoss { get => downedAnyBoss; set => downedAnyBoss = value; }
 
@@ -141,6 +146,9 @@ namespace FargowiltasSouls.Core.Systems
             DownedAnyBoss = false;
             WOFDroppedDeviGift2 = false;
             ShiftingSandEvent = false;
+
+            MatthewCanSpawn = false;
+            DownedMatthew = false;
         }
 
         //public override void OnWorldLoad() => ResetFlags();
@@ -210,6 +218,12 @@ namespace FargowiltasSouls.Core.Systems
             if (DownedEscarghost)
                 downed.Add("DownedEscarghost");
 
+            if (MatthewCanSpawn)
+                downed.Add("MatthewCanSpawn");
+
+            if (DownedMatthew)
+                downed.Add("DownedMatthew");
+
             for (int i = 0; i < DownedBoss.Length; i++)
             {
                 if (DownedBoss[i])
@@ -226,6 +240,7 @@ namespace FargowiltasSouls.Core.Systems
             tag.Add("IceGolemTimer", WorldUpdatingSystem.IceGolemTimer);
             tag.Add("SandElementalTimer", WorldUpdatingSystem.SandElementalTimer);
             tag.Add("WyvernTimer", WorldUpdatingSystem.WyvernTimer);
+
         }
 
         public override void LoadWorldData(TagCompound tag)
@@ -251,6 +266,9 @@ namespace FargowiltasSouls.Core.Systems
             DownedTyrantlion = downed.Contains("DownedTyrantlion");
             DownedEscarghost = downed.Contains("DownedEscarghost");
 
+            MatthewCanSpawn = downed.Contains("MatthewCanSpawn");
+            DownedMatthew = downed.Contains("DownedMatthew");
+            
             for (int i = 0; i < DownedBoss.Length; i++)
                 DownedBoss[i] = downed.Contains($"downedBoss{i}") || downed.Contains($"downedChampion{i}");
 
@@ -283,6 +301,8 @@ namespace FargowiltasSouls.Core.Systems
             VagrantSoulCount = reader.ReadInt32();
             DownedTyrantlion = reader.ReadBoolean();
             DownedEscarghost = reader.ReadBoolean();
+            MatthewCanSpawn = reader.ReadBoolean();
+            DownedMatthew = reader.ReadBoolean();
             DownedEater = reader.ReadBoolean();
             DownedBrain = reader.ReadBoolean();
 
@@ -333,6 +353,8 @@ namespace FargowiltasSouls.Core.Systems
             writer.Write(VagrantSoulCount);
             writer.Write(DownedTyrantlion);
             writer.Write(DownedEscarghost);
+            writer.Write(MatthewCanSpawn);
+            writer.Write(DownedMatthew);
             writer.Write(DownedEater);
             writer.Write(DownedBrain);
 

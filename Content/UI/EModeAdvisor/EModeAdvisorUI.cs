@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             summonPanel.Height.Set(230, 0);
             BackPanel.Append(summonPanel);
 
-            tipPanel = new AdvisorTipsPanel(Entry.DeviTip.Value, Entry.IsUnlocked());
+            tipPanel = new AdvisorTipsPanel(Entry.DeviTip.Value, Entry.IsUnlocked(), Entry.HeadVariant);
             tipPanel.Top.Set(250 + 14 + 4, 0);
             tipPanel.Left.Set(16, 0);
             tipPanel.Width.Set(300 + 6 + 120, 0);

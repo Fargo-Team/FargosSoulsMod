@@ -1,9 +1,8 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
- 
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.BossBags;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -286,8 +285,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 for (int j = 0; j < 32; j++)
                 {
                     Vector2 offset = Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
-                    Particle p = new SmallSparkle(Projectile.Center + offset, Main.rand.NextVector2Circular(0.2f, 0.2f), Color.Goldenrod, Main.rand.NextFloat(0.8f, 1.2f), Main.rand.Next(20, 80));
-                    p.Spawn();
+                    ParticleSpawnSettings settings = new() { SpawnPosition = Projectile.Center + offset, Velocity = Main.rand.NextVector2Circular(0.2f, 0.2f), DrawColor = Color.Goldenrod, Scale = Vector2.One * Main.rand.NextFloat(0.8f, 1.2f), Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                 }
 
                 for (int i = 0; i < 20; i++)

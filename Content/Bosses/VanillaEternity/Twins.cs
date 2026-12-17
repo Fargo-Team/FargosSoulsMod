@@ -1,8 +1,6 @@
-using Daybreak.Common.Rendering;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
@@ -10,8 +8,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Assets;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -357,7 +353,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         if (spreadType != 0 && i == 0)
                                             continue;
                                         float offset = i;
-                                        offset *= (int)npc.HorizontalDirectionTo(player.Center);
+                                        offset *= (int)npc.DirectionTo(player.Center).X;
                                         Vector2 vel2 = vel.RotatedBy(MathHelper.PiOver2 * laserSpread * offset);
                                         //shootPos += vel2 * 6f;
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), shootPos.X, shootPos.Y, vel2.X, vel2.Y, num430, projDamage, 0f, Main.myPlayer);
@@ -485,8 +481,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         for (int j = -3; j <= 3; j++)
                         {
                             Vector2 particleVel = (shotVel2 * 1.1f).RotatedBy(MathHelper.PiOver2 * 0.075f * j).RotatedByRandom(MathHelper.PiOver2 * 0.04f) * Main.rand.NextFloat(0.8f, 1.2f);
-                            Particle p = new ElectricSpark(npc.Center + (npc.width - 24) * vel - shotVel2, particleVel, Color.Yellow, Main.rand.NextFloat(0.7f, 1f), 20);
-                            p.Spawn();
+                            ElectricSpark.Spawn(npc.Center + (npc.width - 24) * vel - shotVel2, particleVel, Color.Yellow, Main.rand.NextFloat(0.7f, 1f), 20);
                         }
                     }
                     if (npc.ai[1] == 0)
@@ -769,10 +764,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
-            
             Vector2 offset = new Vector2(npc.width - 18, 0).RotatedBy(npc.rotation + 1.57079637);
             Vector2 position = npc.Center + offset;
-            Texture2D flare = MiscTexturesRegistry.BloomFlare.Value;
+            Texture2D flare = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
             float flarescale = Main.rand.NextFloat(0.08f, 0.1f);
 
             npc.TryGetGlobalNPC<Retinazer>(out Retinazer reti);
@@ -815,7 +809,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             }
 
-            if (!FargoSoulsUtil.EModeRespritesActive)
+            if (!FargoSoulsUtil.EModeRespritesActive || npc.IsABestiaryIconDummy)
                 return true;
 
             Asset<Texture2D> retinazer = TextureAssets.Npc[NPCID.Retinazer];
@@ -831,7 +825,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Asset<Texture2D> deathRayLight = FargoTexture.EModeResprites.NPC_125_alphaGlow.Asset;
 
             Color colorToUse = (reti.DeathrayState == 2 || reti.DeathrayState == 3) ? Color.Red : Phase2? Color.Yellow : Color.Purple;
-            Color rayGlowColor = npc.GetNPCColorTintedByBuffs(colorToUse * extraneousLightValue) with { A = 0 };
+            Color rayGlowColor = npc.GetAlpha(colorToUse * extraneousLightValue) with { A = 0 };
 
             DrawData laserGlow = retiDrawData with { texture = deathRayLight.Value, color = rayGlowColor };
             laserGlow.Draw(sb);
@@ -1133,8 +1127,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     for (int i = -3; i <= 3; i++)
                                     {
                                         Vector2 particleVel = (shotVel * 1.2f).RotatedBy(MathHelper.PiOver2 * 0.1f * i).RotatedByRandom(MathHelper.PiOver2 * 0.04f) * Main.rand.NextFloat(0.8f, 1.2f);
-                                        Particle p = new ElectricSpark(shootPos - shotVel, particleVel, Color.Green, Main.rand.NextFloat(0.7f, 1f), 20);
-                                        p.Spawn();
+                                        ElectricSpark.Spawn(shootPos - shotVel, particleVel, Color.Green, Main.rand.NextFloat(0.7f, 1f), 20);
                                     }
 
                                 }
@@ -1498,7 +1491,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
-            if (!FargoSoulsUtil.EModeRespritesActive)
+            if (!FargoSoulsUtil.EModeRespritesActive || npc.IsABestiaryIconDummy)
                 return true;
 
             Asset<Texture2D> spazmatism = TextureAssets.Npc[NPCID.Spazmatism];
@@ -1517,7 +1510,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             Asset<Texture2D> alphaMask = FargoTexture.EModeResprites.NPC_126_alphaGlow.Asset;
 
-            Color alphaColor = npc.GetNPCColorTintedByBuffs(Color.Green * extraneousLightValue) with { A = 0 };
+            Color alphaColor = npc.GetAlpha(Color.Green * extraneousLightValue) with { A = 0 };
 
             DrawData alphaMaskData = spazDrawData with { texture = alphaMask.Value, color = alphaColor };
             alphaMaskData.Draw(sb);

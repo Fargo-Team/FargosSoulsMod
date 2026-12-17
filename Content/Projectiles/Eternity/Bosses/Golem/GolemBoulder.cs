@@ -1,5 +1,4 @@
-﻿
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -117,8 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                     Vector2 velocity = Main.rand.NextVector2Circular(4, 1);
-                    var p = new SmokeCloudParticle(pos, velocity, Color.WhiteSmoke, 40, 0.25f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(pos, velocity, Color.WhiteSmoke, 40, 0.25f, 1f);
                 }
 
                 Projectile.Kill();

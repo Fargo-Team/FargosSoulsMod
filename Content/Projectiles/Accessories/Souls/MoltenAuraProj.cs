@@ -1,15 +1,11 @@
 ﻿using Fargowiltas.Common.Configs;
- 
+
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -85,12 +81,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.Kill();
                 return false;
             }
-            Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasEffect<MoltenEffect>() || !player.HasEffectEnchant<MoltenEffect>())
-            {
-                Projectile.Kill();
-                return false;
-            }
 
             Vector2 auraPos = Projectile.Center;
             float radius = Projectile.ai[0] / 4;
@@ -110,7 +100,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Shader.Parameters.anchorPoint = auraPos;
             Shader.Parameters.screenPosition = Main.screenPosition;
             Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.playerPosition = target.Center;
             Shader.Parameters.maxOpacity = maxOpacity;
 
             Shader.Apply();

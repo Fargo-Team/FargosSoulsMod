@@ -1,6 +1,5 @@
 
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -138,10 +137,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Timer >= 60 && mutantID.IsWithinBounds(Main.maxNPCs) && Projectile.velocity != Vector2.Zero)
             {
                 NPC mutant = Main.npc[mutantID];
-                var p = FargoSoulsUtil.ProjectileExists(mutant.As<MutantBoss>().ritualProj, ModContent.ProjectileType<MutantRitual>());
+                var p = FargoSoulsUtil.ProjectileExists((mutant?.ModNPC as MutantBoss).ritualProj, ModContent.ProjectileType<MutantRitual>());
                 if (p != null)
                 {
-                    if (Projectile.Distance(p.Center) >= p.As<MutantRitual>().threshold - 60)
+                    if (Projectile.Distance(p.Center) >= (p?.ModProjectile as MutantRitual).threshold - 60)
                     {
                         Projectile.velocity *= 0;
                     }

@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Assets.Textures;
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.UI;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

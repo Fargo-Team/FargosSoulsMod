@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 if (Projectile.Distance(targetPos) <= Projectile.width + 10)
                 {
-                    npc.As<DeviBoss>().hatless = false;
+                    (npc.ModNPC as DeviBoss)?.hatless = false;
                     Projectile.Kill();
                     return false;
                 }

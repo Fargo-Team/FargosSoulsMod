@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -13,9 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSlimeRain : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSlimeRain_April" :
-            FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
 
         public override void SetStaticDefaults()
         {

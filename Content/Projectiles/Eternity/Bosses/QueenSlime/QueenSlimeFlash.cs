@@ -68,7 +68,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenSlime
         {
             Color color = Color.Pink;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Texture2D star = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Effects/LifeStar", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Rectangle rect = new(0, 0, star.Width, star.Height);
             float scale = Projectile.scale * Main.rand.NextFloat(1.5f, 3f);

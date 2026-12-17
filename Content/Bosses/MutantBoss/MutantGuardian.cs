@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -12,9 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantGuardian : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantGuardian_April" :
-            "FargowiltasSouls/Assets/Textures/EModeResprites/NPC_127";
+        public override string Texture => FargoTexture.EModeResprites.NPC_127.KEY;
 
         public override void SetStaticDefaults()
         {

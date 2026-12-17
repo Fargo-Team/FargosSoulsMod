@@ -2,7 +2,6 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -15,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantWallOfFlesh : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Assets/Textures/EModeResprites/WallOfFlesh";
+        public override string Texture => FargoTexture.EModeResprites.WallOfFlesh.KEY;
 
         public override void SetStaticDefaults()
         {

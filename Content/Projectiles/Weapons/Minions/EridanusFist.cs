@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.ai[0] >= 10)
                 Projectile.velocity *= 0.9f;
 
-            if (Projectile.IsFinalExtraUpdate())
+            if (Projectile.numUpdates == -1)
                 Projectile.Animate(2);
 
             if (Projectile.timeLeft < 15)

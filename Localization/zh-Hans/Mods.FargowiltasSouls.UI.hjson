@@ -129,8 +129,9 @@ EModeAdvisor: {
 	DeviPoke_1: 别这样！
 	DeviPoke_2: 停下！
 	DeviPoke_3: 打住！
+	AbomPoke: ……
 	EqualEntry: 可改为与此战斗：
-	Defeated: 你已经击败了此条目！
+	Defeated: 你已经击败了这个敌人！
 }
 
 Categories: {

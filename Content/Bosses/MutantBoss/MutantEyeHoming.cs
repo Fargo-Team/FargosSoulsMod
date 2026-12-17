@@ -1,6 +1,5 @@
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;
@@ -10,7 +9,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantEyeHoming : MutantEye
     {
-
         public override void SetDefaults()
         {
             base.SetDefaults();

@@ -1,8 +1,5 @@
- 
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -407,7 +404,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            modifiers.HitDirectionOverride = Main.player[Projectile.owner].HorizontalDirectionTo(target.Center).NonZeroSign();
+            modifiers.HitDirectionOverride = Main.player[Projectile.owner].DirectionTo(target.Center).X.NonZeroSign();
         }
     }
 }

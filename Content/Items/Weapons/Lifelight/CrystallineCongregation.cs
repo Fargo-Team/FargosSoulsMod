@@ -1,7 +1,6 @@
 using Fargowiltas.Common.Systems.Collections;
- 
+
 using FargowiltasSouls.Content.Items.BossBags;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -103,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             float oldrot = Projectile.rotation;
             if (LockRotation == 0)
             {
-                Projectile.direction = player.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition()).NonZeroSign();
+                Projectile.direction = player.DirectionTo(player.FargoSouls().GetLocalMousePosition()).X.NonZeroSign();
                 player.ChangeDir(Projectile.direction);
                 Projectile.velocity = pcenter.DirectionTo(player.FargoSouls().GetLocalMousePosition());
                 Projectile.rotation = Projectile.velocity.ToRotation();
@@ -123,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             {
                 if (player.channel && !player.WillSwapItemNextUse()) //holding
                 {
-                    int count = Main.projectile.Where(p => p.TypeAlive(ModContent.ProjectileType<CrystallineCongregationProj>()) && p.owner == player.whoAmI && p.As<CrystallineCongregationProj>().home).Count();
+                    int count = Main.projectile.Where(p => p.TypeAlive(ModContent.ProjectileType<CrystallineCongregationProj>()) && p.owner == player.whoAmI && (p?.ModProjectile as CrystallineCongregationProj).home).Count();
                     if (Timer++ >= player.itemAnimationMax && count < 30 && player.CheckMana(player.HeldItem, pay: true))
                     {
                         int spread = 35;
@@ -362,14 +361,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             */
             #endregion
 
-            AtlasTexture texture2D13 = AtlasManager.GetTexture($"FargowiltasSouls.ShardGem{rGem}");
-            int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Texture2D gem = TextureAssets.Projectile[Type].Value;
+            Rectangle rectangle = gem.Frame();
+            //Main.NewText(rGem - 1);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
+            /*
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            Rectangle rectangle = new(68 * frameX, 50 * Projectile.frame, 68, 50);
+            Vector2 origin2 = rectangle.Size() / 2f;
+            */
 
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
@@ -379,12 +379,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Utilities.Draw(Main.spriteBatch, texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, new Vector2(Projectile.scale), effects);
+                Main.EntitySpriteDraw(gem, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, new Vector2(Projectile.scale), effects, 0);
+                //Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), rectangle, color27, num165, origin2, new Vector2(Projectile.scale), effects);
             }
 
-            Utilities.Draw(Main.spriteBatch, texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
-            return false;
-
+            //Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
+            Main.EntitySpriteDraw(gem, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects, 0);
             return false;
         }
     }

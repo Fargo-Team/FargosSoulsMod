@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -9,6 +8,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 if (timer % 2 == 0)
                 {
                     float r = Main.rand.NextFloat(0f, MathHelper.TwoPi);
-                    new ElectricSpark(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -5 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.5f * scale, 10).Spawn();
+                    ElectricSpark.Spawn(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -5 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.5f * scale, 10);
                 }
 
             }
@@ -122,17 +122,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             {
                 float speed = 2f * MathF.Floor(Projectile.ai[1] / 60f);
 
-                ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Shockwave");
-                filter.SetFocusPosition(Projectile.Center);
-                filter.TrySetParameter("progress", (30 + Projectile.ai[2]) / 30f);
-                filter.TrySetParameter("screenPosition", Main.screenPosition);
-                filter.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-                filter.TrySetParameter("distortStrength", 75f);
-                filter.TrySetParameter("rippleCount", 2f);
-                filter.TrySetParameter("rippleSize", 4f);
-                filter.TrySetParameter("waveSpeed", speed);
+                Filter filter = Filters.Scene["FargowiltasSouls:Shockwave"];
 
-                filter.Activate();
+                filter.GetShader().Shader.Parameters["progress"].SetValue((30 + Projectile.ai[2]) / 30f);
+                filter.GetShader().Shader.Parameters["screenPosition"].SetValue(Main.screenPosition);
+                filter.GetShader().Shader.Parameters["screenSize"].SetValue(Main.ScreenSize.ToVector2());
+                filter.GetShader().Shader.Parameters["distortStrength"].SetValue(75f);
+                filter.GetShader().Shader.Parameters["rippleCount"].SetValue(2f);
+                filter.GetShader().Shader.Parameters["rippleSize"].SetValue(4f);
+                filter.GetShader().Shader.Parameters["waveSpeed"].SetValue(speed);
+
+                filter.Activate(Projectile.Center);
             }
 
             return false;

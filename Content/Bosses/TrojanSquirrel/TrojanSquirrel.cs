@@ -1,11 +1,9 @@
-using System;
-using System.IO;
 using Fargowiltas.Content.Items.Weapons;
 using Fargowiltas.Content.NPCs.SquirrelNPC;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -18,10 +16,11 @@ using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -361,8 +360,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             float speed = Main.rand.NextFloat(4, 24);
                             Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                             Vector2 pos = NPC.Bottom - Vector2.UnitY * 10;
-                            Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 90, 0.75f, 0.98f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 90, 0.75f, 0.98f);
                         }
                     }
                     Jumping = false;
@@ -481,8 +479,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         Rectangle area = NPC.Hitbox;
                         area.Inflate(30, 30);
                         Vector2 pos = Main.rand.NextVector2FromRectangle(area);
-                        Particle p = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
                     }
                 }
             }
@@ -516,13 +513,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 NPC.localAI[3] -= 1;
                                 State = (int)StateEnum.TelegraphAttack;
                                 NPC.ai[3] = 1f;
-                            }
-
-                            if (ModeHandler.MasochistMode)
-                            {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
-
-                                ExplodeAttack();
                             }
                         }
 
@@ -633,9 +623,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             vel /= 2;
                         
                             Vector2 pos = NPC.Bottom - Vector2.UnitY * 15;
-                        
-                            Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 60, 0.3f, 1f);
-                            p.Spawn();
+
+                            SmokeCloudParticle.EasySpawn(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 60, 0.3f, 1f);
                         }
                         
                         if (stopTreading)
@@ -828,8 +817,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                     float speed = Main.rand.NextFloat(1, 2);
                                     Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                                     Vector2 pos = NPC.Bottom - Vector2.UnitY * 10 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * NPC.width * 0.7f;
-                                    Particle p = new SmokeCloudParticle(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 160, 0.65f, 0.98f);
-                                    p.Spawn();
+                                    SmokeCloudParticle.EasySpawn(pos, vel, Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 160, 0.65f, 0.98f);
                                 }
                             }
                             Jumping = true;
@@ -894,8 +882,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     {
                         Vector2 smokepos = Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height));
                         Lighting l;
-                        Particle p = new SmokeCloudParticle(smokepos, NPC.velocity * 0.9f - Vector2.UnitY * 6, Lighting.GetColor(smokepos.ToTileCoordinates(), Color.Gray), 50, 0.3f, 1f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(smokepos, NPC.velocity * 0.9f - Vector2.UnitY * 6, Lighting.GetColor(smokepos.ToTileCoordinates(), Color.Gray), 50, 0.3f, 1f);
                     }
                 }
             }
@@ -933,8 +920,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     for (int i = 0; i < 20; i++)
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
-                        Particle p = new SmokeCloudParticle(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(pos, Main.rand.NextVector2Circular(3, 3), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke * 3f), 60, 0.6f, 1f);
                     }
                 }
             }
@@ -992,16 +978,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             {
                 if (Main.rand.NextBool(smokeAmount) && head == null)
                 {
-                    Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Gray), 50, 0.5f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Lighting.GetColor(headsmokepos.ToTileCoordinates(), Color.Gray), 50, 0.5f, 1f);
                     ParticleSpawnSettings s = new() { SpawnPosition = headsmokepos, Velocity = new(0, Main.rand.Next(-10, -5)), DrawColor = Color.Black, Lifetime = 50, Scale = new(1.6f) };
                     SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
                 }
 
                 if (Main.rand.NextBool(3) && arms == null && head != null)
                 {
-                    Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Gray * 3f), 50, 0.25f, 1f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Lighting.GetColor(armsmokepos.ToTileCoordinates(), Color.Gray * 3f), 50, 0.25f, 1f);
                     ParticleSpawnSettings s = new() { SpawnPosition = armsmokepos, Velocity = new(0, Main.rand.Next(-3, 0)), DrawColor = Color.Black, Lifetime = 25, Scale = new(1.6f) };
                     SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
                 }
@@ -1281,7 +1265,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (arms != null)
             {
-                var trojanArms = arms.As<TrojanSquirrelArms>();
+                var trojanArms = arms.ModNPC as TrojanSquirrelArms;
                 int animationType = trojanArms.AltArmAnimationType switch
                 {
                     0 => 0,

@@ -1,9 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             for (int i = 0; i < 12; i++)
             {
                 Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / 12f).RotatedByRandom(MathHelper.PiOver2 / 40f) * 6f * Projectile.scale;
-                new SmokeCloudParticle(Projectile.Center + vel * 3, vel, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 15, 0.4f, 0.98f).Spawn();
+                SmokeCloudParticle.EasySpawn(Projectile.Center + vel * 3, vel, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 15, 0.4f, 0.98f);
             }
 
             Projectile.position -= Projectile.velocity.SafeNormalize(Vector2.Zero) * width;
@@ -194,6 +194,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 HitsLeft = 4;
 
             float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
+            float delay = 32f;
 
             if (progress < prepEnd)
                 increment *= 2;
@@ -202,7 +203,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 
             float maxAngle = MathHelper.PiOver2 * 2f;
 
-            SlashOpacity = 0;
+            SlashOpacity = 0; 
 
             if (progress < firstSwingEnd)
             {
@@ -221,13 +222,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                     }
                     for (int i = 0; i < 1; i++)
                     {
-                        new SmokeCloudParticle(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 25, 0.25f, 0.98f).Spawn();
+                        SmokeCloudParticle.EasySpawn(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 25, 0.25f, 0.98f);
                     }
-                    
+
                 }
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
 
-                SlashOpacity = 0.25f * MathF.Pow(LumUtils.Convert01To010(swingProgress), 2);
+                SlashOpacity = 0.25f * MathF.Pow(FargoSoulsUtil.Convert01To010(swingProgress), 2);
             }
             else if (progress < pauseEnd)
             {
@@ -239,6 +240,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 Projectile.ResetLocalNPCHitImmunity();
                 Projectile.damage = player.GetWeaponDamage(player.HeldItem);
                 Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
+
+                if (!player.channel || player.WillSwapItemNextUse())
+                {
+                    player.SetDummyItemTime((int)(delay / increment / 2)); //can afford to be nicer here
+                    Projectile.Kill();
+                    return false;
+                }
             }
             else
             {
@@ -251,9 +259,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 Projectile.netUpdate = true;
 
                 SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                float delay = 32f;
-                player.itemTime = (int)(delay / increment);
-                player.itemAnimation = (int)(delay / increment);
+                player.SetDummyItemTime((int)(delay / increment));
+
                 return false;
             }
 

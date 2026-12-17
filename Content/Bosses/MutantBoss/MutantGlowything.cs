@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -8,6 +7,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantGlowything : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantGlowything.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 18;

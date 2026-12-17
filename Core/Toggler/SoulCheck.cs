@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Toggler

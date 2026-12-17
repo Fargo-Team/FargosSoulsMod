@@ -1,10 +1,9 @@
 ﻿using Fargowiltas.Common.Configs;
- 
+
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

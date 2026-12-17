@@ -3,7 +3,6 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -55,9 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.rotation = Projectile.velocity.X / 30f;
 
             Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)) * Projectile.Opacity, Color.Transparent, 0.25f);
-            Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f * 0.5f, 1f, 20, false);
-            p.Rotation = Projectile.rotation;
-            p.Spawn();
+            HeartParticle.Spawn(Projectile.Center, Vector2.Zero, Projectile.rotation, f * 0.5f, 1f, 20, false);
 
             Player target = FargoSoulsUtil.PlayerExists(TargetID);
             if (target != null)
@@ -90,7 +87,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         public override bool PreDraw(ref Color lightColor)
         {
             return false;
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
@@ -158,9 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Timer++;
 
             Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)), Color.Transparent, 0.25f);
-            Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f, 0.5f, 15, false);
-            p.Rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
-            p.Spawn();
+            HeartParticle.Spawn(Projectile.Center, Vector2.Zero, Projectile.velocity.ToRotation() - MathHelper.PiOver2, f, 0.5f, 15, false);
         }
         public override bool CanHitPlayer(Player target)
         {

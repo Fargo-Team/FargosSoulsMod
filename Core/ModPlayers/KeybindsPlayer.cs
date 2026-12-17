@@ -1,8 +1,7 @@
 ﻿using Fargowiltas.Content.UI;
- 
+
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;

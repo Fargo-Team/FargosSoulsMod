@@ -1,11 +1,8 @@
-using FargowiltasSouls.Assets.Sounds;
- 
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.UI.Elements;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Assets.Sounds;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -26,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void SetDefaults()
         {
-            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
+            Projectile.aiStyle = ProjAIStyleID.Spear;
             Projectile.width = 196;
             Projectile.height = 196;
             Projectile.friendly = true;
@@ -37,6 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.localNPCHitCooldown = 150;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.hide = true;
+            Projectile.ownerHitCheck = true;
             Projectile.noEnchantmentVisuals = true;
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -59,12 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         int OrigAnimMax = 30;
         bool Charged;
         bool canDamage;
-        public override bool? CanDamage()
-        {
-            if (canDamage)
-                return true;
-            else return false;
-        }
+        public override bool? CanDamage() => canDamage ? base.CanDamage() : false;
 
         public override bool PreAI()
         {
@@ -72,81 +65,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (thrown > 0)
             {
+                Projectile.ownerHitCheck = false;
+                Projectile.scale = 1.1f; //override tungsten intentionally, thrown weapons not meant to be boosted
                 ThrownAI();
                 return false;
             }
-
-            ref float timer = ref Projectile.ai[1];
-
-            Player player = Main.player[Projectile.owner];
-            player.heldProj = Projectile.whoAmI;
-            if (Projectile.localAI[0] == 0)
-            {
-                OrigAnimMax = player.itemAnimationMax;
-                Projectile.localAI[0] = 1;
-                Projectile.damage = (int)(Projectile.damage * 1.25f);
-            }
-            float HoldoutRangeMax = (float)Projectile.Size.Length() / 2; //since sprite is diagonal
-            float HoldoutRangeMin = (float)-Projectile.Size.Length() / 6;
-
             canDamage = true;
-            int duration = (int)(OrigAnimMax / 1.5f);
-            int WaitTime = OrigAnimMax / 5;
-
-
-            if (timer == 0)
-                SwingDirection = Main.rand.NextBool(2) ? 1 : -1;
-            float Swing = 13; //higher value = less swing
-            Projectile.localNPCHitCooldown = OrigAnimMax;   //only hit once per swing
-                                                            //projectile.ai[1] is time from spawn
-                                                            //Extension is between 0 and 1
-            if (Projectile.timeLeft > OrigAnimMax)
-            {
-                Projectile.timeLeft = OrigAnimMax;
-            }
-            if (timer <= duration / 2)
-            {
-                Extension = timer / (duration / 2);
-                Projectile.velocity = Projectile.velocity.RotatedBy(SwingDirection * Projectile.spriteDirection * -Math.PI / (Swing * OrigAnimMax));
-            }
-            else if (timer <= duration / 2 + WaitTime)
-            {
-                Extension = 1;
-                Projectile.velocity = Projectile.velocity.RotatedBy(SwingDirection * Projectile.spriteDirection * (1.5 * duration / WaitTime) * Math.PI / (Swing * OrigAnimMax)); //i know how wacky this looks
-            }
-            else
-            {
-                canDamage = false; //no hit on backswing
-                Extension = (duration + WaitTime - timer) / (duration / 2);
-                Projectile.velocity = Projectile.velocity.RotatedBy(SwingDirection * Projectile.spriteDirection * -Math.PI / (Swing * OrigAnimMax));
-            }
-
-            if (timer == duration / 2)
-            {
-                float pitch = -0.5f;
-                SoundEngine.PlaySound(SoundID.Item1 with { Pitch = pitch }, player.Center);
-            }
-
-            timer++;
-            Projectile.velocity = Vector2.Normalize(Projectile.velocity); //store direction
-            Projectile.Center = player.MountedCenter + Vector2.SmoothStep(Projectile.velocity * HoldoutRangeMin, Projectile.velocity * HoldoutRangeMax, Extension);
-            //}
-
-            Projectile.rotation = Projectile.velocity.ToRotation();
-            Projectile.spriteDirection = Projectile.direction;
-            player.ChangeDir(Projectile.direction);
-            player.itemRotation = (Projectile.velocity * Projectile.direction).ToRotation();
-            player.itemTime = 2;
-            player.itemAnimation = 2;
-            if (Projectile.spriteDirection == -1)
-            {
-                Projectile.rotation += MathHelper.ToRadians(-45f) + (float)Math.PI;
-            }
-            else
-            {
-                Projectile.rotation += MathHelper.ToRadians(-135f) + (float)Math.PI;
-            }
-            return false;
+            Projectile.Resize((int)(40 * Projectile.scale), (int)(40 * Projectile.scale));
+            return base.PreAI();
         }
         public void ThrownAI()
         {
@@ -171,9 +97,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 canDamage = false;
                 if (chargeLevel < maxCharge * 5) //yes, allow overcharge
                     chargeLevel++;
-                if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("UmbraRegaliaCharge", FargoTexture.Content.Items.Weapons.SwarmDrops.UmbraRegalia.Asset.Value, Color.DarkRed,
-                        () => Projectile.ai[2] / maxCharge, new(-2, -2), true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<UmbraRegalia>());
                 if (chargeLevel == (int)maxCharge - 1 && player.whoAmI == Main.myPlayer)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, Projectile.Center + Projectile.velocity * Projectile.Size.Length() / 2);
@@ -190,13 +113,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 player.itemTime = 2;
                 player.itemAnimation = 2;
                 if (Projectile.spriteDirection == -1)
-                {
-                    Projectile.rotation += MathHelper.ToRadians(-45f) + (float)Math.PI;
-                }
-                else
-                {
-                    Projectile.rotation += MathHelper.ToRadians(-135f) + (float)Math.PI;
-                }
+                    Projectile.rotation += MathHelper.ToRadians(45f);
+                else Projectile.rotation += MathHelper.ToRadians(135f);
             }
             else
             {
@@ -240,7 +158,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     player.statLife = player.statLifeMax2;
                 player.HealEffect(amount);
             }
-            Vector2 pos = Projectile.Center + Vector2.Normalize(Projectile.velocity) * (Projectile.Size.Length() / 2f);
+            Vector2 pos = thrown <= 0 ? target.Center : Projectile.Center + Vector2.Normalize(Projectile.velocity) * (Projectile.Size.Length() / 2f);
             int count = 4;
             if (Charged)
             {
@@ -273,7 +191,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Vector2 pos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
 
 
-            if (!Main.player[Projectile.owner].channel)
+            if (!Main.player[Projectile.owner].channel && canDamage)
             {
                 for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                 {
@@ -338,7 +256,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             string name = Main.player[self.owner].name;
             bool overrid = false;
 
-            if (self.type == ProjectileID.FairyQueenMagicItemShot && self.TryGetGlobalProjectile(out DarkFairyQueenMagicItemShot modProj) && modProj.Dark)
+            if ((self.type == ProjectileID.FairyQueenMagicItemShot && self.TryGetGlobalProjectile(out DarkFairyQueenMagicItemShot modProj) && modProj.Dark) || self.type == ModContent.ProjectileType<UmbraRegaliaProj>())
             {
                 Main.player[self.owner].name = "Mid";
                 overrid = true;

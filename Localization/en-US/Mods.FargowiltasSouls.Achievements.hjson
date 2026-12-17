@@ -100,7 +100,7 @@ ReviveAchievement: {
 
 AbominationnAchievement: {
 	FriendlyName: Out of Season
-	Description: Defeat the Abominationn, the middle and scariest of the three siblings.
+	Description: Defeat Abominationn, a terrifying presence carrying advanced weaponry and the power of weather itself.
 }
 
 DevianttAchievement: {
@@ -110,7 +110,7 @@ DevianttAchievement: {
 
 MutantAchievement: {
 	FriendlyName: Monstrosity
-	Description: Defeat the Mutant, the eldest and strongest of the three siblings.
+	Description: Defeat Mutant, the last thing standing between you and your ascension towards eternal power.
 }
 
 SoulOfEternityAchievement: {

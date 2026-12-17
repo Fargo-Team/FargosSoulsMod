@@ -1,6 +1,5 @@
 ﻿
 using FargowiltasSouls.Content.Bosses.DragonSnatcher;
-using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

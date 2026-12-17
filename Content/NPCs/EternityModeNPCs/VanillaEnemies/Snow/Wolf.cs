@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     float distanceScale = MathHelper.Clamp(npc.Distance(targetPoint) / 1000f, 0f, 1f);
                     float vel = 5f + 20f * distanceScale;
                     npc.velocity = npc.DirectionTo(targetPoint) * vel;
-                    npc.spriteDirection = npc.direction = (int)npc.HorizontalDirectionTo(targetPoint);
+                    npc.spriteDirection = npc.direction = (int)npc.DirectionTo(targetPoint).X.NonZeroSign();
                     SoundEngine.PlaySound(FargosSoundRegistry.ThrowShort with { Pitch = 0.5f }, npc.Center);
                 }
                 else if (AttackTimer >= timeToCharge)

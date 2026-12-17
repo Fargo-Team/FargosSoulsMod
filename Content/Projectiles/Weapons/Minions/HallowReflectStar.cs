@@ -1,7 +1,5 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -96,7 +94,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             SoundEngine.PlaySound(SoundID.Item9 with { Pitch = 0.5f }, Projectile.Center);
             for (int i = 0; i < 10; i++)
             {
-                new SmallSparkle(Projectile.Center, Main.rand.NextFloat(0f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Silver, Main.rand.NextFloat(1f, 1.6f), 18).Spawn();
+                ParticleSpawnSettings settings = new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = Main.rand.NextFloat(0f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi),
+                    DrawColor = Color.Silver,
+                    Scale = Vector2.One * Main.rand.NextFloat(1f, 1.6f),
+                    Lifetime = 18,
+                    Rotation = 0
+                };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+
             }
         }
 

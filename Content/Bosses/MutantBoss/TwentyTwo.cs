@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -9,6 +8,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class TwentyTwo : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.TwentyTwo.KEY;
         public override void SetDefaults()
         {
             Projectile.width = Player.defaultHeight;

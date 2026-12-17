@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -144,6 +143,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
             Projectile.velocity -= AfterShotVelocity * (AfterShotTimer / 30f);
 
+            if (completion >= 1)
+                Projectile.noEnchantmentVisuals = true;
+
             //Shot Logic
             if (completion >= 1 && Projectile.Distance(GoalPos) < 64)
             {
@@ -156,8 +158,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                     if (Timer % RetirangData.LaserFirerate == 0)
                     {
-
-                        SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f, Pitch = 0.3f }, Projectile.Center);
                         if (Projectile.owner == Main.myPlayer)
                         {
                             var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Normalize(n.Center - Projectile.Center) * 20, ModContent.ProjectileType<PrimeLaser>(), (int)(Projectile.damage * RetirangData.LaserDamageMult), Projectile.knockBack, Projectile.owner);

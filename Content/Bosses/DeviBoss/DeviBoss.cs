@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
@@ -29,10 +26,13 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -394,14 +394,38 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 hatless = false;
                 NPC.velocity *= 0.9f;
                 NPC.dontTakeDamage = true;
-                for (int i = 0; i < 5; i++)
+                if (Timer % 6 == 0)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemAmethyst, 0f, 0f, 0, default, 2.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 12f;
+                    for (int i = 0; i < 120f; i++)
+                    {
+                        float t = MathHelper.TwoPi * i / 120f;
+                        float x = 16f * (float)Math.Pow(Math.Sin(t), 3);
+                        float y = -(13f * (float)Math.Cos(t) - 5f * (float)Math.Cos(2f * t) - 2f * (float)Math.Cos(3f * t) - (float)Math.Cos(4f * t));
+
+                        Vector2 position = NPC.Center + new Vector2(x, y);
+
+                        int d = Dust.NewDust(position - Vector2.UnitY * 10, 0, 0, DustID.GemAmethyst, 0f, 0f, 0, default, 1f);
+                        Main.dust[d].noGravity = true;
+                        Main.dust[d].velocity = new Vector2(x, y);
+                    }
                 }
                 if (++Timer > 180)
                 {
+                    Deviantt.defeatQuoteState = (int)DefeatQuote.Defeat;
+                    if (ModeHandler.EternityMode)
+                    {
+                        Deviantt.defeatQuoteState = (int)DefeatQuote.Eternity;
+                        if (!playerInvulTriggered)
+                            Deviantt.defeatQuoteState = (int)DefeatQuote.EternityNohit;
+                    }
+
+                    if (ModeHandler.MasochistMode)
+                    {
+                        Deviantt.defeatQuoteState = (int)DefeatQuote.MasochistDefeat;
+                        if (!playerInvulTriggered)
+                            Deviantt.defeatQuoteState = (int)DefeatQuote.MasochistNohit;
+                    }
+
                     int deviType = ModContent.NPCType<Deviantt>();
                     if (FargoSoulsUtil.HostCheck && !NPC.AnyNPCs(deviType))
                     {
@@ -427,12 +451,22 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     NPC.DelBuff(0);
                 if (++Timer > 120)
                 {
-                    for (int i = 0; i < 5; i++)
+                    if (Timer % 10 == 0)
                     {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemAmethyst, 0f, 0f, 0, default, 2f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 8f;
+                        for (int i = 0; i < 120f; i++)
+                        {
+                            float t = MathHelper.TwoPi * i / 120f;
+                            float x = 16f * (float)Math.Pow(Math.Sin(t), 3);
+                            float y = -(13f * (float)Math.Cos(t) - 5f * (float)Math.Cos(2f * t) - 2f * (float)Math.Cos(3f * t) - (float)Math.Cos(4f * t));
+
+                            Vector2 position = NPC.Center + new Vector2(x, y);
+
+                            int d = Dust.NewDust(position - Vector2.UnitY * 10, 0, 0, DustID.GemAmethyst, 0f, 0f, 0, default, 1f);
+                            Main.dust[d].noGravity = true;
+                            Main.dust[d].velocity = new Vector2(x, y);
+                        }
                     }
+                    
                     Phase = 2; //npc marks p2
                     if (ModeHandler.MasochistMode)
                     {
@@ -1959,10 +1993,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             for (int index1 = 0; index1 < 25; ++index1)
             {
-                Particle p = new SmallSparkle(NPC.Center, Main.rand.NextVector2Circular(8, 8), Color.Pink, 1, 50, 0, 0, false);
-                Particle p2 = new HeartParticle(NPC.Center, Main.rand.NextVector2Circular(12, 12), Color.Red, 1.5f, 35, false);
-                p.Spawn();
-                p2.Spawn();
+                ParticleSpawnSettings settings = new() { SpawnPosition = NPC.Center, Velocity = Main.rand.NextVector2Circular(8, 8), DrawColor = Color.Pink, Scale = Vector2.One, Lifetime = 50, Rotation = 0 };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
+                HeartParticle.Spawn(NPC.Center, Main.rand.NextVector2Circular(12, 12), 0f, Color.Red, 1.5f, 35, false);
             }
         }
 

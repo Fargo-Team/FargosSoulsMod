@@ -1,15 +1,17 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Effects;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -150,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             {
                 Projectile.ai[0] = 0;
 
-                SoundEngine.PlaySound(SoundID.Item84, player.Center);
+                SoundEngine.PlaySound(SoundID.Item84 with { Pitch = 0.3f, Volume = 0.8f }, Projectile.Center);
 
                 if (Projectile.owner == Main.myPlayer)
                 {
@@ -177,8 +179,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
             if (!Main.dedServ)
             {
-                ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.FinalSpark");
-                filter.Activate();
+                Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:FinalSpark"];
+                filter.Activate(Vector2.Zero);
                 if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)
                     Main.WaveQuality = 1;
             }
@@ -193,6 +195,49 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         {
             target.immune[Projectile.owner] = 1; //balanceing
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
+        }
+
+        public override void Particles()
+        {
+            
+        }
+
+        private static Core.WrapperShaderData<ShaderEffect.FinalSpark.Parameters>? Deathray;
+        public float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale;
+            float s = 0.1f;
+            if (x < s)
+                return MathHelper.SmoothStep(0, width, (float)Math.Sqrt(x) * 3);
+            return width;
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = new Color(24, 26, 79, 255);
+            var col2 = new Color(68, 45, 138, 255);
+            return Color.Lerp(col2, col, x * 2);
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.SandyNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+            Main.graphics.GraphicsDevice.Textures[2] = FargoTexture.Noise.CrustNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.FinalSpark.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Deathray.Parameters.scalingTime = CountUp;
+            Deathray.Parameters.laserDirection = Projectile.velocity;
+            Deathray.Parameters.screenPosition = Main.screenPosition;
+
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+            return false;
         }
     }
 }

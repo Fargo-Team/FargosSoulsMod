@@ -1,7 +1,6 @@
 ﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -80,7 +79,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             float runeRot = (float)(BodyRotation + Math.PI * 2 / RuneCount * i);
             Projectile.rotation = runeRot + MathHelper.PiOver2;
-            Projectile.Center = lifelight.As<Lifelight>().CustomRunePositions[i];
+            Projectile.Center = (lifelight?.ModNPC as Lifelight).CustomRunePositions[i];
 
             if (Timer > Projectile.ai[2])
                 Projectile.Kill();

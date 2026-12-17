@@ -2,6 +2,7 @@
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -17,7 +18,6 @@ using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -32,7 +32,6 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using static FargowiltasSouls.FargowiltasSouls;
-using static Terraria.NPC.NPCNameFakeLanguageCategoryPassthrough;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -538,8 +537,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (Main.rand.NextBool(2) && Main.netMode != NetmodeID.Server)
                         {
                             Vector2 backPos = NPC.Center - Vector2.Normalize(NPC.velocity) * 220 / 2f + Main.rand.NextVector2Circular(10, 10);
-                            Particle p = new Bubble(backPos, -NPC.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
-                            p.Spawn();
+                            Bubble.Spawn(backPos, -NPC.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                             Dust.NewDust(backPos, 2, 2, DustID.Water, -NPC.velocity.X, -NPC.velocity.Y, 0, default, 1f);
                         }
                     }
@@ -620,8 +618,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Vector2 smokePos = NPC.Center - NPC.rotation.ToRotationVector2() * NPC.width * 0.4f + Main.rand.NextVector2Circular(14, 14);
                 smokePos -= (NPC.rotation + NPC.direction * MathHelper.PiOver2).ToRotationVector2() * NPC.height * 0.2f;
-                var p = new SmokeCloudParticle(smokePos, (-NPC.velocity / 2).RotatedByRandom(MathHelper.PiOver2 * 0.14f), Color.HotPink, 25, 0.44f, 1f);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(smokePos, (-NPC.velocity / 2).RotatedByRandom(MathHelper.PiOver2 * 0.14f), Color.HotPink, 25, 0.44f, 1f);
             }
         }
         bool Wet(Vector2? pos = null) //small helper
@@ -679,7 +676,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
 
             //hold pan until cutscene ends.
-            if (CalamityFables != null && LockVector1 != player.Center)
+            if (CrossMod.CalamityFables.Loaded && LockVector1 != player.Center)
             {
                 CameraSystem.SlideCameraToPosition(LockVector1, 0.5f);
                 CameraSystem.ZoomIn(0.5f / 3f);
@@ -689,15 +686,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronSummon"), NPC.Center);
 
-                new ScreamParticle(NPC.Center, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                ScreamParticle.EasySpawn(NPC.Center, 90, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<MechLure>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], ref droppedSummon, ModeHandler.EternityMode);
 
                 string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
                 string composerName = "Zentaque & Azathoth";
 
-                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CalamityFables != null)
+                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CrossMod.CalamityFables.Mod != null)
                 {
-                    CalamityFables.Call("vfx.displayBossIntroCard",
+                    CrossMod.CalamityFables.Mod.Call("vfx.displayBossIntroCard",
                         Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName"),
                         Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.FablesTitle"),
                         90,
@@ -710,7 +707,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         composerName
                     );
 
-                    CalamityFables.Call("vfx.toggleUIVisibilty", false);
+                    CrossMod.CalamityFables.Mod.Call("vfx.toggleUIVisibilty", false);
                 }
 
                 HeadFrameType = (int)HeadAnimationID.ClosingMouth;
@@ -1074,7 +1071,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 float rotSpeed = 5;
 
 
-                Vector2 target = player.Center + (NPC.Center.Y - player.Center.Y).NonZeroSign() * Vector2.UnitY * 400 + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 100;
+                Vector2 target = player.Center + (NPC.Center.Y - player.Center.Y).NonZeroSign() * Vector2.UnitY * 400 + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * 100;
                 target = FindSeafloor(target);
 
                 for (int i = 0; i < 400 / 16; i++)
@@ -1227,7 +1224,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 // sfx
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronRoar with { Pitch = -0.25f }, NPC.Center);
 
-                new ScreamParticle(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                ScreamParticle.EasySpawn(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                 LockVector1 = player.Center;
                 CameraSystem.StartScreenshake(NPC.Center, 4, 5);
@@ -1447,8 +1444,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         for (int i = -amt; i <= amt; i++)
                         {
                             Vector2 vel = NPC.rotation.ToRotationVector2().RotatedBy(MathHelper.PiOver2 * Math.Sign(i)) * Main.rand.NextFloat(4f, 18f);
-                            var p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), vel, Color.WhiteSmoke, 90, 0.55f, 1f);
-                            p.Spawn();
+                            SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), vel, Color.WhiteSmoke, 90, 0.55f, 1f);
                         }
                     }
                 }
@@ -1457,8 +1453,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     for (int i = 0; i < 6; i++)
                     {
-                        var p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.WhiteSmoke, 25, 0.55f, 1f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.WhiteSmoke, 25, 0.55f, 1f);
                     }
                     
                 }
@@ -1904,12 +1899,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserTelegraph with { Volume = 1.25f }, NPC.Center);
                     NPC.netUpdate = true;
-                    new ScreamParticle(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
+                    ScreamParticle.EasySpawn(NPC.Center, 45, 2, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
                     LockVector2 = player.Center;
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.rotation.ToRotationVector2(), ModContent.ProjectileType<BaronEyeFlash>(), 0, 0f, Main.myPlayer, ai0: NPC.whoAmI);
                 }
                 //AI3 = MathHelper.SmoothStep(0, 1, (Timer - PositioningTime) / WindupTime); // telegraph opacity
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(LockVector2) + 1f * Vector2.UnitY * Math.Sign(NPC.Center.Y - LockVector2.Y), 1f);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.DirectionTo(LockVector2).X.NonZeroSign() + 1f * Vector2.UnitY * Math.Sign(NPC.Center.Y - LockVector2.Y), 1f);
             }
             else if (Timer < PositioningTime + WindupTime + AttackTime) //rotate back with attack deathray
             {

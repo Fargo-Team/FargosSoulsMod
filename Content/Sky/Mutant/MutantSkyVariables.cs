@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
         private Color drawColor;
 
         public static readonly Color MutantColor = new(51, 255, 191);
-        public static Color MainColor => Main.LocalPlayer.Patreon().Lumina ? Color.Lerp(Color.Purple, Color.White, 0.7f) : FargoSoulsUtil.AprilFools ? Color.OrangeRed : MutantColor;
+        public static Color MainColor => Main.LocalPlayer.Patreon().Lumina ? Color.Lerp(Color.Purple, Color.White, 0.7f) : MutantColor;
         //
 
         private static Asset<Texture2D> Background;

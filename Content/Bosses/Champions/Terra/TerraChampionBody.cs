@@ -168,7 +168,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             NPC head = FargoSoulsUtil.NPCExists(NPC.ai[3], ModContent.NPCType<TerraChampion>());
             if (head != null && head.localAI[1] > 0)
             {
-                Main.spriteBatch.PrepareForShaders();
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.CyanDye);
                 shader.Apply(NPC, new Terraria.DataStructures.DrawData?());
                 Main.spriteBatch.Draw(glowmask, NPC.GetDrawPosition(), rectangle, Color.White * head.localAI[1], NPC.rotation, origin2, NPC.scale, effects, 0);

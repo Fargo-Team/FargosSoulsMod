@@ -1,25 +1,17 @@
-﻿using Fargowiltas.Content.NPCs;
-using Fargowiltas.Content.NPCs.DevianttNPC;
+﻿using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core.Systems;
-using JetBrains.Annotations;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs
 {
@@ -51,7 +43,13 @@ namespace FargowiltasSouls.Content.NPCs
 
         public override void SetChatButtons(ref string button, ref string button2)
         {
-            button = "button";
+            State state = (State)NPC.ai[0];
+            if (state == State.WakeUp)
+                button = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Button2");
+            else if (state == State.Panic)
+                button = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Button3");
+            else
+                button = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Button1");
         }
 
         public override void OnChatButtonClicked(bool firstButton, ref string shopName)
@@ -63,12 +61,12 @@ namespace FargowiltasSouls.Content.NPCs
 
                 State state = (State)NPC.ai[0];
                 if (state == State.AwaitingWake)
-                    Main.npcChatText = "ouughh my head";
+                    Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Hat1");
                 else if (state == State.WakeUp)
-                    Main.npcChatText = "oh... where'd my hat go";
+                    Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Hat2");
                 else if (state == State.Panic)
                 {
-                    FargowiltasSouls.Instance.Call("GiveDevianttGifts");
+                    //FargowiltasSouls.Instance.Call("GiveDevianttGifts");
 
                     if (Main.netMode != NetmodeID.SinglePlayer)
                     {
@@ -76,7 +74,6 @@ namespace FargowiltasSouls.Content.NPCs
                         packet.Write((byte)FargowiltasSouls.PacketID.WakeUpDeviantt);
                         packet.Write((byte)NPC.whoAmI);
                         packet.Send();
-                        Main.LocalPlayer.FargoSouls().DevianttIntroduction = true;
                     }
                     else
                         WakeUp(NPC);
@@ -87,6 +84,7 @@ namespace FargowiltasSouls.Content.NPCs
         public static void WakeUp(NPC npc)
         {
             WorldSavingSystem.deviUnconscious = false;
+            WorldSavingSystem.matthewCanSpawn = true;
             npc.Transform(ModContent.NPCType<Deviantt>());
             npc.velocity.Y += -3;
         }
@@ -95,9 +93,9 @@ namespace FargowiltasSouls.Content.NPCs
         {
             State state = (State)NPC.ai[0];
             if (state == State.WakeUp)
-                return "ouughh my head";
+                return Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Hat1");
             else if (state == State.Panic)
-                return "oh... where'd my hat go";
+                return Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Hat2");
             return Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Unconscious");
         }
 
@@ -277,7 +275,7 @@ namespace FargowiltasSouls.Content.NPCs
 
         public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
         {
-            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width * 3, NPC.height * 3);
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height);
         }
 
         int frame;

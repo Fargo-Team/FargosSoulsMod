@@ -1,10 +1,6 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Creative;

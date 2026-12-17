@@ -1,8 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
- 
+
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;

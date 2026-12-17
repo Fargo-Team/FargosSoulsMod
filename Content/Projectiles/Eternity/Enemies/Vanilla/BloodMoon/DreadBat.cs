@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             if (owner.ai[1] > 90)
                 Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
             else if (owner.HasPlayerTarget)
-                Projectile.spriteDirection = Math.Sign(-Projectile.HorizontalDirectionTo(owner.Center));
+                Projectile.spriteDirection = Math.Sign(-Projectile.DirectionTo(owner.Center).X);
 
             Dreadnautilus.BloodNautilus_GetMouthPositionAndRotation(owner, out var mouthpos, out var mouthdir);
             Player target = Main.player[owner.target];
@@ -126,7 +126,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             //red trail
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
                 float oldRot = Projectile.oldRot[i];
                 Color color = Color.Crimson;

@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -20,8 +18,9 @@ using FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -887,8 +886,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             Vector2 spawnpos = Player.Center + Main.rand.NextVector2Circular(48, 48);
                             Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), Main.rand.NextFloat(-2, -3));
-                            Particle sparkle = new SmallSparkle(spawnpos, vel, Main.rand.Next(colors), Main.rand.NextFloat(1f, 1.5f), Main.rand.Next(20, 40));
-                            sparkle.Spawn();
+                            ParticleSpawnSettings settings = new()
+                            {
+                                SpawnPosition = spawnpos,
+                                Velocity = vel,
+                                DrawColor = Main.rand.Next(colors),
+                                Scale = Vector2.One * Main.rand.NextFloat(1f, 1.5f),
+                                Lifetime = Main.rand.Next(20, 40),
+                                Rotation = 0
+                            };
+                            SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                         }
                     }
                 }

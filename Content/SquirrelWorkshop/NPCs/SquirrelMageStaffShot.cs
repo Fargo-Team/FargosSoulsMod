@@ -1,7 +1,4 @@
-﻿using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -66,10 +63,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Enemies
                 if (d.type == DustID.GemAmber) // narcissist dipshit who thinks he doesnt have to abide by noLightEmittence fuc kyou
                 {
                     d.type = DustID.GemAmethyst;
-                    int desiredVanillaDustTexture = DustID.AmberBolt;
-                    int frameX = desiredVanillaDustTexture * 10 % 1000;
-                    int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-                    d.frame = new Rectangle(frameX, frameY, 8, 8);
+                    d.SetDustTexture(DustID.AmberBolt);
                 }
             }
 

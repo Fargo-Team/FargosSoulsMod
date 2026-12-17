@@ -1,8 +1,7 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -32,7 +31,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 if (Counter >= 0)
                 {
                     npc.velocity *= 0.94f;
-                    new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), npc.velocity, Color.Purple, 40, 0.5f, 1f).Spawn();
+                    SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(npc.Hitbox), npc.velocity, Color.Purple, 40, 0.5f, 1f);
                 }
                 if (Counter++ >= 60)
                 {

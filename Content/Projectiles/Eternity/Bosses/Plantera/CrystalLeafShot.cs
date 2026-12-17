@@ -125,14 +125,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             if (Projectile.ai[1] > netWindow || hasRedirect)
             {
                 Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4f, Projectile.width / 4f);
-                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
-                PlanteraMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * -0.65f, 0.5625f, true);
+                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 4;
+                PlanteraMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * -0.3f, 0.4f, true);
             }
             else
             {
                 Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4f, Projectile.width / 4f);
-                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
-                PlanteraMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * -0.65f, 0.5625f);
+                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 4;
+                PlanteraMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * -0.3f, 0.4f);
             }
 
             VanillaAIStyleCrystalLeafShot();
@@ -176,7 +176,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             float redirStrength = hasRedirect ? 1 : Projectile.ai[1] / 70f;
             if (Projectile.ai[1] > 0 || hasRedirect)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26 * redirStrength, rotation, origin2, scale, spriteEffects, 1);
                 Main.spriteBatch.ResetToDefault();
             }

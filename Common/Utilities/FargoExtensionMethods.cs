@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Misc;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
@@ -17,6 +18,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Utilities;
 using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls //lets everything access it without using
@@ -129,6 +131,16 @@ namespace FargowiltasSouls //lets everything access it without using
             {
                 NPCID.Sets.SpecificDebuffImmunity[npc.type][buffType] = true;
             }
+        }
+
+        /// <summary>
+        /// Forces a dust to use the texture of a different type of dust, while retaining the initial dust's movement and lighting/alpha drawing behavior.
+        /// </summary>
+        public static void SetDustTexture(this Dust dust, int newDustID)
+        {
+            int frameX = newDustID * 10 % 1000;
+            int frameY = newDustID * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+            dust.frame = new Rectangle(frameX, frameY, 8, 8);
         }
 
         public static FargoSoulsGlobalNPC FargoSouls(this NPC npc)
@@ -267,6 +279,24 @@ namespace FargowiltasSouls //lets everything access it without using
             }
             return -1;
         }
+        /// <summary>
+        ///     Generates an arbitrary quantity of evenly spaced laser point positions for a projectile. Commonly used when calculating points for primitive-based laser beams.
+        /// </summary>
+        /// <param name="projectile">The projectile to calculate positions from.</param>
+        /// <param name="samplesCount">The amount of subdivisions that should be performed. Larger values are more precise, but also more computationally expensive to use.</param>
+        /// <param name="laserLength">The length of the laser. Used for determining the end point of the laser.</param>
+        /// <param name="laserDirection">The direction of the laser. By default uses the unit direction of the projectile's velocity.</param>
+        public static List<Vector2> GetLaserControlPoints(this Projectile projectile, int samplesCount, float laserLength, Vector2? laserDirection = null)
+        {
+            Vector2 laserStart = projectile.Center;
+            Vector2 laserEnd = laserStart + (laserDirection ?? projectile.velocity.SafeNormalize(Vector2.Zero)) * laserLength;
+
+            List<Vector2> controlPoints = [];
+            for (int i = 0; i < samplesCount; i++)
+                controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(samplesCount - 1f)));
+
+            return controlPoints;
+        }
         public static Item FindAmmo(this Player player, List<int> ammoID)
         {
             Item ammo = new();
@@ -359,7 +389,7 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="player"></param>
         /// <returns></returns>
         public static bool CanSummonsCrit(this Player player)
-            => player.FargoSouls().SummonCrits;
+            => player.FargoSouls().UniverseCore || player.HasEffectEnchant<SpiderEffect>();
 
         public static bool FeralGloveReuse(this Player player, Item item)
             => player.autoReuseGlove && (item.CountsAsClass(DamageClass.Melee) || item.CountsAsClass(DamageClass.SummonMeleeSpeed));
@@ -496,7 +526,7 @@ namespace FargowiltasSouls //lets everything access it without using
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, ui ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix);
         }
-
+        public static bool NextBoolLuminance(this UnifiedRandom rng, float probability) => rng.NextFloat() < probability;
         public static bool WillSwapItemNextUse(this Player player) => player.selectItemOnNextUse && player.nonTorch != player.selectedItem;
         public static readonly FieldInfo? _protectedStructures_Info = typeof(StructureMap).GetField("_protectedStructures", FargoSoulsUtil.UniversalBindingFlags);
         public static readonly FieldInfo? _lock_Info = typeof(StructureMap).GetField("_lock", FargoSoulsUtil.UniversalBindingFlags);

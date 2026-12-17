@@ -1,8 +1,5 @@
-﻿ 
-using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Rarities;
+﻿using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;

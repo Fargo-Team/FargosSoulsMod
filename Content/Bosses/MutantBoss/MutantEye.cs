@@ -16,9 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantEye : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_April" :
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
 
         public virtual int TrailAdditive => 0;
 
@@ -96,12 +94,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
-
-            Vector2 pos = Projectile.Center;
-            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            MutantEyeMetaballParticle.SpawnParticle(pos, Projectile.velocity, 0.03125f, 0.1875f);
+            MetaballVisuals();
         }
 
+        public virtual void MetaballVisuals()
+        {
+            bool homing = Projectile.velocity.SafeNormalize(Vector2.Zero) != Projectile.oldVelocity.SafeNormalize(Vector2.Zero);
+            MutantEyeMetaballParticle.SpawnParticle(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnKill(int timeleft)
         {
             SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
-            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5);
+            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5, blue: true);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 144;
             Projectile.position.X -= Projectile.width / 2;
@@ -124,26 +124,16 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             return Color.White * Projectile.Opacity;
         }
-
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.scale * Projectile.width * 1.7f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public static Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Yellow : Color.Cyan, Color.Transparent, completionRatio) * 0.7f;
-        }
-
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Projectile.GetTexture();
-            Vector2 drawPos = Projectile.GetDrawPosition();
+            Vector2 drawPos = Projectile.GetDrawPosition() - (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * (texture.Width / 2);
             Rectangle frame = Projectile.GetDefaultFrame();
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 6f * Projectile.scale;
@@ -161,12 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void PostDraw(Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+
         }
     }
 }

@@ -1,8 +1,6 @@
-using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,6 +9,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Bestiary.IL_BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions;
 
 namespace FargowiltasSouls.Content.Sky
 {
@@ -45,44 +44,44 @@ namespace FargowiltasSouls.Content.Sky
         {
             if (maxDepth >= 0 && minDepth < 0)
             {
-                var rituals = LumUtils.AllProjectilesByID(ModContent.ProjectileType<AbomRitual>());
-                if (rituals.Any())
+                foreach (var proj in Main.ActiveProjectiles)
                 {
-                    Projectile proj = rituals.First();
-                    AbomRitual ritual = proj.As<AbomRitual>();
+                    if (proj.Alive() && proj.type == ModContent.ProjectileType<AbomRitual>())
+                    {
+                        AbomRitual? ritual = proj.ModProjectile as AbomRitual;
 
-                    float leeway = proj.width / 2 * proj.scale;
-                    leeway *= 0.75f;
-                    float radius = ritual.threshold - leeway;
-                    Vector2 auraPos = proj.Center;
-                    var target = Main.LocalPlayer;
-                    float scale = MathF.Sqrt(ritual.VisualScale);
+                        float leeway = proj.width / 2 * proj.scale;
+                        leeway *= 0.75f;
+                        float radius = ritual.threshold - leeway;
+                        Vector2 auraPos = proj.Center;
+                        var target = Main.LocalPlayer;
+                        float scale = MathF.Sqrt(ritual.VisualScale);
 
-                    var blackTile = TextureAssets.MagicPixel;
+                        var blackTile = TextureAssets.MagicPixel;
 
-                    if (!blackTile.IsLoaded)
-                        return;
+                        if (!blackTile.IsLoaded)
+                            return;
 
-                    AbomRitualBackgroundShader ??= ShaderEffect.Auras.AbomRitualBackgroundShader.CreateAutoloadPass();
+                        AbomRitualBackgroundShader ??= ShaderEffect.Auras.AbomRitualBackgroundShader.CreateAutoloadPass();
 
-                    AbomRitualBackgroundShader.Parameters.radius = radius * scale;
-                    AbomRitualBackgroundShader.Parameters.anchorPoint = auraPos;
-                    AbomRitualBackgroundShader.Parameters.screenPosition = Main.screenPosition;
-                    AbomRitualBackgroundShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-                    AbomRitualBackgroundShader.Parameters.playerPosition = target.Center;
-                    AbomRitualBackgroundShader.Parameters.maxOpacity = intensity;
+                        AbomRitualBackgroundShader.Parameters.radius = radius * scale;
+                        AbomRitualBackgroundShader.Parameters.anchorPoint = auraPos;
+                        AbomRitualBackgroundShader.Parameters.screenPosition = Main.screenPosition;
+                        AbomRitualBackgroundShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+                        AbomRitualBackgroundShader.Parameters.playerPosition = target.Center;
+                        AbomRitualBackgroundShader.Parameters.maxOpacity = intensity;
 
-                    spriteBatch.End();
-                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, AbomRitualBackgroundShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
+                        spriteBatch.End();
+                        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, AbomRitualBackgroundShader.Shader, FargoSoulsUtil.VanillaTransformationMatrix);
 
-                    AbomRitualBackgroundShader.Apply();
+                        AbomRitualBackgroundShader.Apply();
 
-                    Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
-                    spriteBatch.Draw(blackTile.Value, rekt, default);
-                    spriteBatch.End();
-                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                        Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
+                        spriteBatch.Draw(blackTile.Value, rekt, default);
+                        spriteBatch.End();
+                        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                    }
                 }
-                //spriteBatch.Draw(ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/AbomSky", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value, new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), Color.White * intensity * 0.75f);
             }
         }
 
@@ -113,7 +112,8 @@ namespace FargowiltasSouls.Content.Sky
 
         public override Color OnTileColor(Color inColor)
         {
-            return new Color(Vector4.Lerp(new Vector4(1f, 0.9f, 0.6f, 1f), inColor.ToVector4(), 1f - intensity));
+            return inColor;
+            //return new Color(Vector4.Lerp(new Vector4(1f, 0.9f, 0.6f, 1f), inColor.ToVector4(), 1f - intensity));
         }
     }
 }

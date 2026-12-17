@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -11,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class PhantasmalRing2 : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantSphere.KEY;
 
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 47f;

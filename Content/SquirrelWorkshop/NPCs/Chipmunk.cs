@@ -1,14 +1,13 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Projectiles.Enemies;
-using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Buffers.Text;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -75,8 +74,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
             Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
             if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
-                rate = 0.34f;
+                return 0.34f;
 
+            List<int> walls = [WallID.LivingWoodUnsafe, WallID.LivingWood];
+            int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
+            int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
+            if (walls.Contains(playerWall) || walls.Contains(spawnWall))
+                rate = 1f;
             return rate;
         }
         public override void DrawBehind(int index)
@@ -160,7 +164,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                                 if (Math.Abs(NPC.Center.X - target.Center.X) < 200 && Math.Abs(NPC.Center.Y - target.Center.Y) < 16 * 5)
@@ -184,7 +188,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     NPC.velocity.X *= 0;
                                     Frame = 0;
                                     NPC.frameCounter = 0;
-                                    NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(target.Center).NonZeroSign();
+                                    NPC.direction = NPC.spriteDirection = NPC.DirectionTo(target.Center).X.NonZeroSign();
                                     CannotReachTimer = 0;
                                 }
                             }
@@ -310,10 +314,10 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                                 void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
                                 {
-                                    new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+                                    SmokeCloudParticle.EasySpawn(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate);
 
                                     if (Main.rand.NextBool(4))
-                                        new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+                                        CloudParticle.Spawn(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate);
                                 }
 
                                 SmokeParticle(pos, vel, Color.WhiteSmoke * 0.6f, 30, 0.4f, 0.25f);
@@ -335,6 +339,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         {
                             if (NPC.HasPlayerTarget)
                             {
+                                Vector2 oldPos = NPC.Center;
                                 for (int i = 0; i < 120; i++)
                                 {
                                     NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(100, 350) * (Main.rand.NextBool() ? 1 : -1), true) - Vector2.UnitY * 8;
@@ -345,7 +350,12 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }
-
+                                Vector2 newPos = NPC.Center;
+                                if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
+                                {
+                                    NPC.active = false;
+                                    break;
+                                }
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime)

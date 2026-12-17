@@ -1,10 +1,9 @@
-﻿ 
+﻿
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
+using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Renderers
@@ -13,14 +12,16 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
     {
         public float Intensity;
         public const float MaxIntensity = 1;
+        public static bool Active = false;
 
         public override void PostUpdateDusts()
         {
             float inc = 0.01f;
             Intensity = Math.Clamp(Intensity, 0, 1);
 
-            var instance = ModContent.GetInstance<ScreamParticleRenderer>();
-            if (instance == null || instance.Count == 0)
+            //var instance = ModContent.GetInstance<ScreamParticleRenderer>();
+            //Main.NewText();
+            if (!Active)
             {
                 if (Intensity > 0)
                     Intensity -= inc;
@@ -31,6 +32,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
             if (!ClientConfig.Instance.PhotosensitivityMode)
                 SetFilter();
+            Active = false;
         }
 
         private void SetFilter()
@@ -38,16 +40,17 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             float filterPower = 1f;
             float offset = 1;
 
-            var filter = ShaderManager.GetFilter("FargowiltasSouls.Scream");
-            filter.SetTexture(FargoTexture.Noise.DottedNoise.Asset, 1);
-            filter.SetTexture(ScreamParticleRenderer.RenderTarget, 2);
-            filter.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            filter.TrySetParameter("opacity", Intensity);
+            Filter filter = Filters.Scene["FargowiltasSouls:Scream"];
+            filter.GetShader().UseImage(FargoTexture.Noise.DottedNoise.Asset, 1);
+            filter.GetShader().UseImage(ScreamParticleRenderer.RenderTarget, 2);
+            filter.GetShader().Shader.Parameters["globalTime"].SetValue(Main.GlobalTimeWrappedHourly);
+            filter.GetShader().Shader.Parameters["opacity"].SetValue(Intensity);
 
-            filter.TrySetParameter("noisePower", filterPower * 0.01f);
-            filter.TrySetParameter("noiseScroll", -new Vector2(0.5f, 1.5f));
-            filter.TrySetParameter("chromaticOffset", offset);
-            filter.Activate();
+
+            filter.GetShader().Shader.Parameters["noisePower"].SetValue(filterPower * 0.01f);
+            filter.GetShader().Shader.Parameters["noiseScroll"].SetValue(-new Vector2(0.5f, 1.5f));
+            filter.GetShader().Shader.Parameters["chromaticOffset"].SetValue(offset);
+            filter.Activate(Vector2.Zero);
         }
     }
 }

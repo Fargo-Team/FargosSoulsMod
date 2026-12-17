@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public Vector2 MaskCenter() => NPC.Center - Vector2.UnitY * NPC.height * NPC.scale / 4;
 
         private static readonly Color glowColor = Color.Purple with { A = 0 };//new(224, 196, 252, 0);
-        public static Color GlowColor => Main.npc.Any(n => n.TypeAlive<CursedCoffin>() && n.As<CursedCoffin>().Enraged) ? Color.Lerp(Color.Red, glowColor, 0.75f) : glowColor;
+        public static Color GlowColor => Main.npc.Any(n => n.TypeAlive<CursedCoffin>() && (n.ModNPC as CursedCoffin).Enraged) ? Color.Lerp(Color.Red, glowColor, 0.75f) : glowColor;
 
         #endregion
         #region Standard

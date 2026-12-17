@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
                 if (SwoopTimer <= startupEnd) // startup movement
                 {
-                    Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
+                    Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
                     float maxSpeed = 18f;
                     float accel = 0.6f;
                     float decel = 0.8f;
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                             npc.netUpdate = true;
                         }
                     }
-                    npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                    npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                 }
                 if (SwoopTimer > startupEnd && SwoopTimer <= telegraphEnd) // telegraph, slowdown
                 {
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                         FargoSoulsUtil.DustRing(npc.Center, 32, DustID.Sand, 10f);
                     }
                     npc.velocity *= 0.85f;
-                    npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
+                    npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
                     SwoopTimer++;
                 }
                 if (SwoopTimer > telegraphEnd && SwoopTimer <= swoopEnd) // swoop
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
                     if (Main.rand.NextBool(8))
                     {
-                        new FeatherParticle(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), npc.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, Color.Lerp(Color.Tan, Color.Black, 0.5f), 0.6f, 60).Spawn();
+                        FeatherParticle.Spawn(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), npc.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, Color.Lerp(Color.Tan, Color.Black, 0.5f), 0.6f, 60);
                     }
 
                     SwoopTimer++;
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                 if (SwoopTimer > swoopEnd && SwoopTimer <= endlagEnd)
                 {
                     npc.velocity *= 0.96f;
-                    Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
+                    Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
                     float maxSpeed = 8f;
                     float accel = 0.25f;
                     float decel = 0.5f;

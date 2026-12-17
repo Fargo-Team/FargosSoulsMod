@@ -2,12 +2,12 @@
 RoombaPetSold: Когда включена конфигурация Румбы
 // ItemDropRuleConditions (used in NPC loot, etc)
 DownedEvilBoss: После победы над любым боссом зла
-EMode: "[s:FargowiltasSouls/EModeIcon] Шанс выпадения в режиме Вечность"
-EModeEarlyBirdHM: "[s:FargowiltasSouls/EModeIcon] Шанс выпадения в режиме Вечность в хардмоде"
-EModeEarlyBirdPHM: "[s:FargowiltasSouls/EModeIcon] Шанс выпадения в режиме Вечность в пре-хардмоде"
-EModeNotMaster: Шанс выпадения в режиме мастера/Вечность
-NotEMode: Шанс выпадения вне режима Вечность
-TimsConcoction: "[i:FargowiltasSouls/TimsConcoction] Шанс выпадения со смесью Тима"
+EMode: "[s:FargowiltasSouls/EModeIcon] Это шанс выпадения в режиме Вечность"
+EModeEarlyBirdHM: "[s:FargowiltasSouls/EModeIcon] Это шанс выпадения в режиме Вечность в сложном режиме"
+EModeEarlyBirdPHM: "[s:FargowiltasSouls/EModeIcon] Это шанс выпадения в режиме Вечность до сложного режима"
+EModeNotMaster: Это шанс выпадения в режиме мастера/Вечность
+NotEMode: Это шанс выпадения вне режима Вечность
+TimsConcoction: "[i:FargowiltasSouls/TimsConcoction] Это шанс выпадения со смесью Тима"
 Patreon: "[i:FargowiltasSouls/RoombaPet] Предмет Патреона"
 PatreonEMode: "[i:FargowiltasSouls/RoombaPet] Предмет Патреона, в режиме Вечность"
 PatreonPlant: "[i:FargowiltasSouls/RoombaPet] Предмет Патреона, в джунглях во время кровавой луны"

@@ -1,5 +1,4 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using Microsoft.Xna.Framework;
 using System;
@@ -101,8 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 {
                     //Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width / 2, Projectile.height, DustID.SandstormInABottle, 0, Main.rand.NextFloat(4, 9), Scale: Main.rand.NextFloat(1f, 2f));
                     //d.noGravity = true;
-                    var p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + Vector2.UnitX * Main.rand.NextFloat(-16, 16), Vector2.UnitY * Main.rand.NextFloat(2, 5), TyrantlionSpike.DustColor * 1f, 90, Main.rand.NextFloat(0.2f, 0.5f), 0.97f);
-                    p.Spawn();
+                    SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + Vector2.UnitX * Main.rand.NextFloat(-16, 16), Vector2.UnitY * Main.rand.NextFloat(2, 5), TyrantlionSpike.DustColor * 1f, 90, Main.rand.NextFloat(0.2f, 0.5f), 0.97f);
                 }
             }
             else if (TimeUntilFall == 0)

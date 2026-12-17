@@ -1,8 +1,6 @@
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Dusts;
-using Luminance.Assets;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -70,7 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Main.myPlayer == Projectile.owner)
             {
-                Projectile.direction = player.HorizontalDirectionTo(Main.MouseWorld).NonZeroSign();
+                Projectile.direction = player.DirectionTo(Main.MouseWorld).X.NonZeroSign();
                 Projectile.velocity = pcenter.DirectionTo(Main.MouseWorld);
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
                 Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 34 : -34).RotatedBy(Projectile.rotation);
@@ -155,8 +153,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     int chance = (int)Math.Abs(7 - ReleaseHungry) * 5;
                     if (ReleaseHungry > 0 && Main.rand.NextBool(chance))
                     {
-                        Particle p = new ElectricSpark(position, velocity / 5 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(0.75f, 1.5f), Main.rand.Next(35, 55), true, Color.DarkRed);
-                        p.Spawn();
+                        ElectricSpark.Spawn(position, velocity / 5 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(0.75f, 1.5f), Main.rand.Next(35, 55), true, Color.DarkRed);
                     }
 
                     if (ReleaseHungry == 6 && !Main.gamePaused)
@@ -166,7 +163,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         vel.Y -= Projectile.height / 10;
                         Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
                         if (Main.rand.NextBool(4))
-                            new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                            ExpandingBloomParticle.Spawn(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30);
                     }
 
                     HungryBuffer = ReleaseHungry;
@@ -228,7 +225,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Vector2 velocity = Projectile.velocity * player.HeldItem.shootSpeed;
                 Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 30 : -34).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width;
-                Texture2D shine = MiscTexturesRegistry.ShineFlareTexture.Value;
+                Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
                 float flarescale = Projectile.localAI[0] / 90;
                 for (int i = 0; i < 4; i++)
                 {

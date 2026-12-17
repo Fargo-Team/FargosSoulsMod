@@ -1,7 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Items.Summons
                 Projectile.rotation = 0f + MathHelper.Pi * Projectile.velocity.X / 25;
             }
 
-            if (FargowiltasSouls.CalamityFables != null)
+            if (CrossMod.CalamityFables.Loaded)
             {
                 panInterpolant += 0.01f;
                 if (panInterpolant >= 0.5f)

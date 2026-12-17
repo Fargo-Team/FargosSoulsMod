@@ -1,5 +1,3 @@
- 
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using Terraria;
 using Terraria.ModLoader;

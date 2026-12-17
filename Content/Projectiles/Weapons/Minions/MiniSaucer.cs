@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, pos + hoverrng, Projectile.velocity, 1.5f, 1.5f);
                         Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.DirectionTo(target.Center).ToRotation() - MathHelper.PiOver2, 0.2f);
 
-                        if (Projectile.DistanceSQ(pos + hoverrng) < 64f.Squared())
+                        if (Projectile.DistanceSQ(pos + hoverrng) < 64f * 64f)
                         {
                             if (AttackTimer >= AttackCooldown.Arrows / 2 && AttackTimer % (AttackCooldown.Arrows / 10) == 0)
                             {
@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         float rotation;
                         Vector2 corner = hoverleft ? target.TopLeft : target.TopRight;
                         Vector2 dest = new(corner.X + target.width * 3 * (hoverleft ? 1 : -1), corner.Y - target.height * 1.5f);
-                        if (Projectile.Center.DistanceSQ(dest) > 4f.Squared())
+                        if (Projectile.Center.DistanceSQ(dest) > 4f * 4f)
                         {
                             Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, dest, Projectile.velocity, 1f, 1.5f);
                             rotation = dest.X > Projectile.Center.X ? 0.5f : -0.5f;
@@ -212,7 +212,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
 
             float dist = Projectile.DistanceSQ(player.Center);
-            if ((switcher == AttackMode.Default && dist > 2000f.Squared()) || (switcher != AttackMode.Default && dist > 3500f.Squared()))
+            if ((switcher == AttackMode.Default && dist > 2000f * 2000f) || (switcher != AttackMode.Default && dist > 3500f * 3500f))
             {
                 AttackTimer = 0;
                 Projectile.Center = player.Center;

@@ -1,12 +1,9 @@
-using Daybreak.Common.Rendering;
-
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -109,7 +106,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case 5: //mutant subphase transition
                     Projectile.FargoSouls().TimeFreezeImmune = true;
-                    color = FargoSoulsUtil.AprilFools ? Color.Red : new Color(51, 255, 191);
+                    color = new Color(51, 255, 191);
                     maxTime = 120;
                     radius = 1200 * (float)Math.Cos(Math.PI / 2 * Projectile.localAI[0] / maxTime);
                     alphaModifier = -1;
@@ -293,6 +290,15 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = Color.Red;
                         maxTime = 15;
                         alphaModifier = 3;
+                        radius = Projectile.ai[1] * (float)Math.Sqrt(Math.Sin(Math.PI / 2 * Projectile.localAI[0] / maxTime));
+                    }
+                    break;
+
+                case 16: //dumbass patreon name effect
+                    {
+                        color = Color.Aqua;
+                        maxTime = 15;
+                        alphaModifier = 1;
                         radius = Projectile.ai[1] * (float)Math.Sqrt(Math.Sin(Math.PI / 2 * Projectile.localAI[0] / maxTime));
                     }
                     break;

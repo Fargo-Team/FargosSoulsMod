@@ -26,27 +26,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
         public int Counter;
         public float Angle;
-        public List<int> DevilDemons = [];
         public override void SetDefaults(NPC npc)
         {
             if (npc.type == NPCID.RedDevil)
             {
-                npc.npcSlots = 3;
                 if (npc.knockBackResist > 0.2f)
                     npc.knockBackResist = 0.2f;
-                if (Main.hardMode)
-                {
-                    if (npc.lifeMax < 2200)
-                        npc.lifeMax = 2200;
-                }
-                else
-                {
-                    if (npc.lifeMax > 600)
-                        npc.lifeMax = 600;
-                    npc.defense = 10;
-                    npc.damage = 40;
-                }
-                npc.value = 100 * 100 * 5; // 5 gold
+                if (npc.lifeMax < 800)
+                    npc.lifeMax = 800;
             }
             else
             {
@@ -66,48 +53,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             binaryWriter.Write(Angle);
             binaryWriter.Write(Counter);
-            binaryWriter.Write(DevilDemons.Count);
-            for (int i = 0; i < DevilDemons.Count; i++)
-                binaryWriter.Write(DevilDemons[i]);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             Angle = binaryReader.ReadSingle();
             Counter = binaryReader.ReadInt32();
             int demonCount = binaryReader.ReadInt32();
-            DevilDemons = new(demonCount);
-            for (int i = 0; i < demonCount; i++)
-                DevilDemons.Insert(i, binaryReader.ReadInt32());
         }
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
 
-            if (npc.type == NPCID.RedDevil)
-            {
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    int type = NPCID.Demon;
-                    int count = Main.hardMode ? 3 : 2;
-                    for (int i = 0; i < count; i++)
-                    {
-                        int j = NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X + npc.width / 2, (int)npc.Center.Y + npc.height / 2, type);
-                        if (j != Main.maxNPCs)
-                        {
-                            NPC newNPC = Main.npc[j];
-                            if (newNPC != null && newNPC.active)
-                            {
-                                newNPC.velocity = Vector2.UnitX.RotatedByRandom(2 * Math.PI) * 5f;
-                                newNPC.FargoSouls().CanHordeSplit = false;
-                                DevilDemons.Add(j);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, j);
-                            }
-                        }
-                    }
-                    npc.netUpdate = true;
-                }
-            }
 
             if (npc.type == NPCID.Demon)
             {
@@ -125,167 +81,75 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
             if (npc.type == NPCID.Demon || npc.type == NPCID.VoodooDemon)
             {
-                NPC devil = Main.npc.FirstOrDefault(n => n.TypeAlive(NPCID.RedDevil) && n.GetGlobalNPC<Demons>().DevilDemons.Contains(npc.whoAmI));
 
-                if (npc.HasPlayerTarget && (Main.hardMode || devil != null))
+                if (npc.HasPlayerTarget && Main.hardMode)
                 {
                     npc.noTileCollide = !lineOfSight;
                 }
-                if (devil != null)
+                if (npc.ai[0] == 295f && Counter == 0 && npc.HasPlayerTarget && Main.player[npc.target].Distance(npc.Center) < 800 && lineOfSight && !Main.player[npc.target].npcTypeNoAggro[npc.type])
                 {
-                    npc.target = devil.target;
-
-
-                    if (Counter < 0 && !Main.player[npc.target].npcTypeNoAggro[npc.type]) // dash attack
+                    Counter = -1;
+                    npc.netUpdate = true;
+                }
+                if (Counter < 0) // dash attack
+                {
+                    if (!npc.HasPlayerTarget)
                     {
-                        if (!npc.HasPlayerTarget)
+                        Counter = 0;
+                        npc.netUpdate = true;
+                    }
+                    Counter--;
+                    npc.knockBackResist = 0f;
+
+                    int timer = -Counter;
+
+                    int windupTime = 90;
+                    int chargeTime = 35 + 15;
+                    int endTime = 10;
+                    if (timer < windupTime) // windup
+                    {
+                        if (timer == 2 && FargoSoulsUtil.HostCheck)
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
+                                0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
+
+                        Vector2 angle = Main.player[npc.target].DirectionTo(npc.Center).X.NonZeroSign() * Vector2.UnitX; //.RotatedBy(Angle);
+                        npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
+                        if (timer < windupTime - chargeTime)
                         {
-                            Counter = 0;
-                            npc.netUpdate = true;
+                            Vector2 windupPos = Main.player[npc.target].Center + angle * 250;
+                            float maxSpeed = 18f;
+                            float accel = 0.3f;
+                            float decel = 0.5f;
+                            float resistance = npc.velocity.Length() * accel / maxSpeed;
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, accel - resistance, decel + resistance);
                         }
-                        Counter--;
-                        npc.knockBackResist = 0f;
-
-                        int timer = -Counter;
-
-                        int windupTime = 90;
-                        int chargeTime = 35 + 15;
-                        int endTime = 150;
-                        if (timer < windupTime) // windup
+                        else if (timer == windupTime - chargeTime)
                         {
-                            if (timer == 2 && FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
-                                    0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
-
-                            Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
-                            npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
-                            if (timer < windupTime - chargeTime)
-                            {
-                                Vector2 windupPos = Main.player[npc.target].Center + angle * 250;
-                                float maxSpeed = 18f;
-                                float accel = 0.3f;
-                                float decel = 0.5f;
-                                float resistance = npc.velocity.Length() * accel / maxSpeed;
-                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, accel - resistance, decel + resistance);
-                            }
-                            else if (timer == windupTime - chargeTime)
-                            {
-                                SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
-                                npc.velocity *= 0;
-                            }
-                            else
-                            {
-                                npc.velocity.X += npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.7f;
-                                npc.velocity.Y += Math.Sign(Main.player[npc.target].Center.Y - npc.Center.Y) * 0.15f;
-                                npc.noGravity = true;
-                            }
-                        }
-                        else if (timer < windupTime + endTime) // dash end
-                        {
-                            MoveToDevil();
+                            SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
+                            npc.velocity *= 0;
                         }
                         else
                         {
-                            Counter = 0;
-                            npc.netUpdate = true;
+                            npc.velocity.X += npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign() * 0.7f;
+                            npc.velocity.Y += Math.Sign(Main.player[npc.target].Center.Y - npc.Center.Y) * 0.15f;
+                            npc.noGravity = true;
                         }
+                    }
+                    else if (timer < windupTime + endTime) // dash end
+                    {
+                        npc.velocity *= 0.85f;
                     }
                     else
                     {
-                        npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
-                        MoveToDevil();
-
+                        Counter = 0;
+                        npc.ai[0] = 296f;
+                        npc.netUpdate = true;
                     }
                     return false;
-                    void MoveToDevil()
-                    {
-                        npc.noGravity = false;
-                        Vector2 idlePosition = devil.Center;
-                        if (devil.HasPlayerTarget)
-                            idlePosition += devil.DirectionTo(Main.player[devil.target].Center) * 80;
-                        Vector2 toIdlePosition = idlePosition - npc.Center;
-                        float distance = toIdlePosition.Length();
-                        float speed = 16f;
-                        float inertia = 40f;
-                        toIdlePosition.Normalize();
-                        toIdlePosition *= speed;
-                        npc.velocity = (npc.velocity * (inertia - 1f) + toIdlePosition) / inertia;
-                        if (npc.velocity == Vector2.Zero)
-                        {
-
-                            npc.velocity.X = -0.15f;
-                            npc.velocity.Y = -0.05f;
-                        }
-                        npc.spriteDirection = npc.direction = npc.velocity.X.NonZeroSign();
-                    }
                 }
                 else
                 {
-                    if (npc.ai[0] == 295f && Counter == 0 && npc.HasPlayerTarget && Main.player[npc.target].Distance(npc.Center) < 800 && lineOfSight && !Main.player[npc.target].npcTypeNoAggro[npc.type])
-                    {
-                        Counter = -1;
-                        npc.netUpdate = true;
-                    }
-                    if (Counter < 0) // dash attack
-                    {
-                        if (!npc.HasPlayerTarget)
-                        {
-                            Counter = 0;
-                            npc.netUpdate = true;
-                        }
-                        Counter--;
-                        npc.knockBackResist = 0f;
-
-                        int timer = -Counter;
-
-                        int windupTime = 90;
-                        int chargeTime = 35 + 15;
-                        int endTime = 10;
-                        if (timer < windupTime) // windup
-                        {
-                            if (timer == 2 && FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
-                                    0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
-
-                            Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
-                            npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
-                            if (timer < windupTime - chargeTime)
-                            {
-                                Vector2 windupPos = Main.player[npc.target].Center + angle * 250;
-                                float maxSpeed = 18f;
-                                float accel = 0.3f;
-                                float decel = 0.5f;
-                                float resistance = npc.velocity.Length() * accel / maxSpeed;
-                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, accel - resistance, decel + resistance);
-                            }
-                            else if (timer == windupTime - chargeTime)
-                            {
-                                SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
-                                npc.velocity *= 0;
-                            }
-                            else
-                            {
-                                npc.velocity.X += npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.7f;
-                                npc.velocity.Y += Math.Sign(Main.player[npc.target].Center.Y - npc.Center.Y) * 0.15f;
-                                npc.noGravity = true;
-                            }
-                        }
-                        else if (timer < windupTime + endTime) // dash end
-                        {
-                            npc.velocity *= 0.85f;
-                        }
-                        else
-                        {
-                            Counter = 0;
-                            npc.ai[0] = 296f;
-                            npc.netUpdate = true;
-                        }
-                        return false;
-                    }
-                    else
-                    {
-                        npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
-                    }
+                    npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
                 }
             }
             else if (npc.type == NPCID.RedDevil)
@@ -294,87 +158,62 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 {
                     npc.noTileCollide = !lineOfSight;
                 }
-                bool anyDemons = DevilDemons.Any(i => Main.npc[i].TypeAlive(NPCID.Demon));
-                if (anyDemons) // phase 1: demons
-                {
-                    npc.defense = npc.defDefense + 50;
+                npc.defense = npc.defDefense;
 
-                    Counter++;
-                    int attackDelay = 60 * 3;
-                    if (Counter >= attackDelay && lineOfSight && npc.Distance(Main.player[npc.target].Center) < 800) // force a demon to do a dash attack
+                int attackDelay = 60 * 4;
+                int artilleryWindup = 70;
+                int artilleryTelegraph = 40;
+                npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
+                Counter++;
+                if (Counter > attackDelay && Counter < attackDelay + artilleryWindup)
+                {
+                    npc.knockBackResist = 0f;
+                    Vector2 windupPos = Main.player[npc.target].Center + Vector2.UnitX * Main.player[npc.target].DirectionTo(npc.Center).X.NonZeroSign() * 450;
+                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, 0.8f, 0.8f);
+                    npc.direction = npc.spriteDirection = npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign();
+                    if (Counter > attackDelay + artilleryWindup - artilleryTelegraph)
                     {
-                        Counter = 0;
-                        var readyDemons = DevilDemons.Where(n => Main.npc[n].TypeAlive(NPCID.Demon) && Main.npc[n].GetGlobalNPC<Demons>().Counter == 0);
-                        if (readyDemons.Any() && FargoSoulsUtil.HostCheck)
+                        // dust
+                        for (int i = 0; i < 3; i++)
                         {
-                            int demonID = Main.rand.NextFromCollection(readyDemons.ToList());
-                            Demons demon = Main.npc[demonID].GetGlobalNPC<Demons>();
-                            demon.Counter = -1;
-                            demon.Angle = Main.rand.Next(-1, 2) * MathHelper.PiOver2 * 0.6f;
-                            Main.npc[demonID].netUpdate = true;
-                            npc.netUpdate = true;
+                            Vector2 vel = new Vector2(npc.direction, -1.7f) * 9;
+                            vel.X += Main.rand.NextFloat(-1, 1) * 4f;
+                            vel.Y -= Main.rand.NextFloat(0, 1) * 6f;
+                            vel *= 2;
+                            vel += npc.velocity;
+                            int d = Dust.NewDust(npc.Center + vel, 10, 10, DustID.Torch, vel.X, vel.Y, Scale: 2f);
+                            Main.dust[d].noGravity = true;
                         }
                     }
+                    return false;
                 }
-                else // phase 2: no demons
+                else if (Counter >= attackDelay + artilleryWindup)
                 {
-                    npc.defense = npc.defDefense;
-
-                    int attackDelay = 60 * 4;
-                    int artilleryWindup = 70;
-                    int artilleryTelegraph = 40;
-                    npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
-                    Counter++;
-                    if (Counter > attackDelay && Counter < attackDelay + artilleryWindup)
+                    Counter = 0;
+                    // fireballs
+                    SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
+                    npc.velocity.X = npc.direction * 3;
+                    npc.velocity.Y = 1.5f;
+                    if (FargoSoulsUtil.HostCheck)
                     {
-                        npc.knockBackResist = 0f;
-                        Vector2 windupPos = Main.player[npc.target].Center + Vector2.UnitX * Main.player[npc.target].HorizontalDirectionTo(npc.Center) * 450;
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, 0.8f, 0.8f);
-                        npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(Main.player[npc.target].Center).NonZeroSign();
-                        if (Counter > attackDelay + artilleryWindup - artilleryTelegraph)
+                        for (int i = 0; i < 3; i++)
                         {
-                            // dust
-                            for (int i = 0; i < 3; i++)
-                            {
-                                Vector2 vel = new Vector2(npc.direction, -1.7f) * 9;
-                                vel.X += Main.rand.NextFloat(-1, 1) * 4f;
-                                vel.Y -= Main.rand.NextFloat(0, 1) * 6f;
-                                vel *= 2;
-                                vel += npc.velocity;
-                                int d = Dust.NewDust(npc.Center + vel, 10, 10, DustID.Torch, vel.X, vel.Y, Scale: 2f);
-                                Main.dust[d].noGravity = true;
-                            }
-                        }
-                        return false;
-                    }
-                    else if (Counter >= attackDelay + artilleryWindup)
-                    {
-                        Counter = 0;
-                        // fireballs
-                        SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
-                        npc.velocity.X = npc.direction * 3;
-                        npc.velocity.Y = 1.5f;
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            for (int i = 0; i < 3; i++)
-                            {
-                                Vector2 vel = new Vector2(npc.direction, -1.7f) * 9;
-                                vel.X += Main.rand.NextFloat(-1, 1) * 1.4f;
-                                vel.Y -= Main.rand.NextFloat(0, 1) * 3.7f;
-                                vel.X += (i - 1) * 5;
-                                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + vel * 2, vel, ModContent.ProjectileType<DemonFireball>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1f);
-                            }
+                            Vector2 vel = new Vector2(npc.direction, -1.7f) * 9;
+                            vel.X += Main.rand.NextFloat(-1, 1) * 1.4f;
+                            vel.Y -= Main.rand.NextFloat(0, 1) * 3.7f;
+                            vel.X += (i - 1) * 5;
+                            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + vel * 2, vel, ModContent.ProjectileType<DemonFireball>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1f);
                         }
                     }
                 }
             }
 
-            if (npc.type == NPCID.VoodooDemon) //can ignite itself to burn up its doll
+            /*if (npc.type == NPCID.VoodooDemon) //can ignite itself to burn up its doll
             {
                 const int dollBurningTime = 600;
 
                 if (npc.lavaWet && npc.HasValidTarget
-                    && (npc.Distance(Main.player[npc.target].Center) < 450 || Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0)))
+                    && (npc.DirectionTo(Main.player[npc.target].Center).X < 450 || Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0)))
                 {
                     npc.buffImmune[BuffID.OnFire] = false;
                     npc.buffImmune[BuffID.OnFire3] = false;
@@ -421,7 +260,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                     }
                 }
-            }
+            }*/
             return base.SafePreAI(npc);
         }
 

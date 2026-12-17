@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -14,27 +15,36 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantMark1 : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere_April" :
-            "Terraria/Images/Projectile_454";
-
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantMark_1.KEY;
+        private static Asset<Texture2D> MutantSphere_Glow;
+        private int LoopType;
+        public enum AnimationLoops
+        {
+            FirstCircle = 0,
+            Circle = 1,
+            SmallCircle = 2,
+            Star = 3,
+        }
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 2;
+            Main.projFrames[Projectile.type] = 6;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSphere_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantMark_1_Glow.Asset;
+            }
         }
-
         public override void SetDefaults()
         {
-            Projectile.width = 46;
-            Projectile.height = 46;
+            Projectile.width = 54;
+            Projectile.height = 54;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.hostile = true;
-            Projectile.timeLeft = 90;
+            Projectile.timeLeft = 120;
             Projectile.aiStyle = -1;
-            Projectile.scale = 0.5f;
+            Projectile.scale = 0.7f;
             Projectile.alpha = 0;
             Projectile.penetrate = -1;
             CooldownSlot = ImmunityCooldownID.Bosses;
@@ -46,21 +56,98 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             return target.hurtCooldowns[1] == 0;
         }
-        public ref float Variant => ref Projectile.ai[2];
+        public float Rotation = 0.09f;
+        public float Scale = -0.1f;
         public override void AI()
         {
-            if (Projectile.localAI[0] == 0)
+            if (Projectile.timeLeft > 100)
             {
-                Projectile.localAI[0] = 1;
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center + Projectile.velocity * Projectile.timeLeft, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathraySmall>(), Projectile.damage, 0f, Projectile.owner);
+                LoopType = (int)AnimationLoops.FirstCircle;
+                if (Projectile.localAI[0] == 0)
+                {
+                    Projectile.localAI[0] = 1;
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathraySmall>(), Projectile.damage, 0f, Projectile.owner, ai2: Projectile.identity);
+                    }
+                    if (MutantBoss.shouldSoundPlay % 3 == 0)
+                        SoundEngine.PlaySound(FargosSoundRegistry.MutantVoidRayCharge, Projectile.Center);
+                }
             }
-            //Projectile.velocity *= 0.96f;
-            if (++Projectile.frameCounter >= 6)
+            if (Projectile.timeLeft < 100 && Projectile.timeLeft > 80)
             {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame > 1)
-                    Projectile.frame = 0;
+                Projectile.scale = 0.7f;
+                LoopType = (int)AnimationLoops.Circle;
+            }
+            if (Projectile.timeLeft < 80 && Projectile.timeLeft > 69)
+            {
+                Projectile.scale += 0.03f;
+            }
+            if (Projectile.timeLeft < 69 && Projectile.timeLeft > 67)
+            {
+                Projectile.scale = 0.7f;
+                LoopType = (int)AnimationLoops.SmallCircle;
+            }
+            if (Projectile.timeLeft < 67)
+            {
+                LoopType = (int)AnimationLoops.Star;
+                Projectile.position = Projectile.Center;
+                Projectile.width = Projectile.height = 208;
+                Projectile.Center = Projectile.position;
+
+                if (Projectile.timeLeft < 64 && Projectile.timeLeft >= 63)
+                {
+                    if (FargoSoulsUtil.HostCheck)
+                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathray1>(), Projectile.damage, 0f, Projectile.owner);
+                    Projectile.velocity = Projectile.velocity * 0.05f;
+                    MutantBoss.shouldSoundPlay2 += 1;
+                }
+
+                if (Rotation >= 0)
+                    Rotation -= 0.001f;
+                Projectile.rotation += MathHelper.Lerp(0, Rotation, Projectile.timeLeft * 0.05f);
+                if (Projectile.timeLeft < 10)
+                {
+                    if (Scale < 0)
+                        Scale += 0.01f;
+                    Projectile.scale += Scale;
+                }
+
+            }
+
+            switch (LoopType)
+            {
+                case (int)AnimationLoops.FirstCircle:
+                    {
+                        Projectile.frame = 0;
+                    }
+                    break;
+                case (int)AnimationLoops.Circle:
+                    {
+                        if (++Projectile.frameCounter >= 6)
+                        {
+                            Projectile.frameCounter = 0;
+                            if (++Projectile.frame > 2)
+                                Projectile.frame = 1;
+                        }
+                    }
+                    break;
+
+                case (int)AnimationLoops.SmallCircle:
+                    {
+                        Projectile.frame = 3;
+                    }
+                    break;
+                case (int)AnimationLoops.Star:
+                    {
+                        if (++Projectile.frameCounter >= 6)
+                        {
+                            Projectile.frameCounter = 0;
+                            if (++Projectile.frame > 5)
+                                Projectile.frame = 4;
+                        }
+                    }
+                    break;
             }
         }
 
@@ -74,12 +161,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnKill(int timeleft)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
-            Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = 208;
-            Projectile.Center = Projectile.position;
-
-            if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathray1>(), Projectile.damage, 0f, Projectile.owner);
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -89,20 +170,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphereGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            int rect1 = glow.Height;
-            int rect2 = 0;
-            Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);
-            Vector2 gloworigin2 = glowrectangle.Size() / 2f;
-            Color glowcolor = Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Red : new Color(255, 255, 255, 0), Color.Transparent, 0.85f);
-
-            if (ModeHandler.MasochistMode && (Variant != 0 || !Main.getGoodWorld))
-            {
-                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                float opacity = 1f;
-                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Cyan * opacity, Projectile.velocity.ToRotation(), new Vector2(0, line.Height() * 0.5f),
-                    new Vector2(0.4f, Projectile.scale * 7), SpriteEffects.None);
-            }
+            Texture2D glow = MutantSphere_Glow.Value;
+            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            int frameY = 56 * Projectile.frame;
+            Rectangle rectangle = new(0, frameY, glow.Width, num156);
+            Vector2 gloworigin = rectangle.Size() / 2f;
+            Color glowcolor = Color.Lerp(new Color(255, 255, 255, 0), Color.Transparent, 0.85f);
+            Main.EntitySpriteDraw(glow, Projectile.position + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glowcolor,
+                    Projectile.rotation, gloworigin, Projectile.scale, SpriteEffects.None, 0);
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++) //reused betsy fireball scaling trail thing
             {
@@ -111,23 +186,21 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 float scale = Projectile.scale * (ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
-                Main.EntitySpriteDraw(glow, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
-                    Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale * 1.5f, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(glow, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27,
+                    Projectile.rotation, gloworigin, scale, SpriteEffects.None, 0);
             }
-            Main.EntitySpriteDraw(glow, Projectile.position + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), new Color(255, 255, 255, 200),
-                    Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, Projectile.scale * 1.5f, SpriteEffects.None, 0);
 
             return false;
         }
 
         public override void PostDraw(Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Texture2D markSprite = TextureAssets.Projectile[Projectile.type].Value;
+            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            int frameY = 56 * Projectile.frame;
+            Rectangle rectangle = new(0, frameY, markSprite.Width, num156);
+            Vector2 origin = rectangle.Size() / 2f;
+            Main.EntitySpriteDraw(markSprite, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, SpriteEffects.None, 0);
         }
     }
 }

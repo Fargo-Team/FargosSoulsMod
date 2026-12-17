@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -1154,8 +1154,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         vector7.X += num21 * num23 - 16f;
                         vector7.Y += num22 * num23 - 6f;
                         Vector2 pos = vector7 + Vector2.UnitX * Main.rand.Next(0, 30) + Vector2.UnitY * Main.rand.NextFloat(0, 10);
-                        var p = new SmokeCloudParticle(pos, new(num21 * 0.01f, num22 * 0.01f), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 20, 0.2f, 1f);
-                        p.Spawn();
+                        SmokeCloudParticle.EasySpawn(pos, new(num21 * 0.01f, num22 * 0.01f), Lighting.GetColor(pos.ToTileCoordinates(), Color.WhiteSmoke), 20, 0.2f, 1f);
                     }
                 }
 

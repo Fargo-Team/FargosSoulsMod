@@ -5,7 +5,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             ];
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200, 14.5f);
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 4, 7));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)

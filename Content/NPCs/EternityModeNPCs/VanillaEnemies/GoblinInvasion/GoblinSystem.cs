@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
     {
         public override void PreUpdateInvasions()
         {
+            
             //get rid of this to re enable abom cage
             return;
             //WorldSavingSystem.HaveForcedAbomFromGoblins = false;

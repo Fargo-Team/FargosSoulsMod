@@ -1,10 +1,7 @@
 ﻿global using FargowiltasSouls.Core.ModPlayers;
 global using FargowiltasSouls.Core.Toggler;
-global using Luminance.Common.Utilities;
-global using static FargowiltasSouls.Core.AssetReferences;
 global using Color = Microsoft.Xna.Framework.Color;
 global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
-global using LumUtils = Luminance.Common.Utilities.Utilities;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
@@ -12,9 +9,7 @@ global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using Player = Terraria.Player;
 using Fargowiltas.Common.Systems.Collections;
-using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.MutantNPC;
-using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -57,7 +52,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Terraria;
-using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -413,7 +407,6 @@ namespace FargowiltasSouls
                     ModContent.BuffType<FlamesoftheUniverseBuff>(),
                     ModContent.BuffType<HallowIlluminatedBuff>(),
                     ModContent.BuffType<FusedBuff>(),
-                    ModContent.BuffType<GodEaterBuff>(),
                     ModContent.BuffType<HexedBuff>(),
                     ModContent.BuffType<NeurotoxinBuff>(),
                     ModContent.BuffType<IvyVenomBuff>(),
@@ -462,8 +455,6 @@ namespace FargowiltasSouls
 
                 BossChecklistCompatibility();
 
-                RedemptionSupport.MakeCalls();
-
                 MutantModCalls();
                 BoBWCalls();
 
@@ -500,8 +491,8 @@ namespace FargowiltasSouls
         }
         public void BoBWCalls()
         {
-            string genToggle = "AddWorldGenToggle";
-            string newFeature = "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures";
+            string genToggle = "AddToggle";
+            string newFeature = "Mods.FargoSeeds.WorldGenMenu.Header.NewFeatures";
             string ui = "Mods.FargowiltasSouls.UI.";
 
             Action<bool> chestLootChanges = (value) =>
@@ -509,16 +500,16 @@ namespace FargowiltasSouls
                 WorldGenSystem.ToggleWaterChestBait = value;
                 // Add more here when necessary
             };
-            BOBW?.Call(genToggle, Name, newFeature, ui + "ChestLootChanges", ui + "TogglesChestLootChanges", Color.White, FargoSoulsUtil.VanillaTextureItem(ItemID.ApprenticeBait), true, chestLootChanges, true, 5f);
+            BOBW?.Call(genToggle, this, ui + "ChestLootChanges", ui + "TogglesChestLootChanges", newFeature, chestLootChanges, FargoSoulsUtil.VanillaTextureItem(ItemID.ApprenticeBait), 5f, true);
 
             if (LoadWIP)
             {
                 Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                BOBW?.Call(genToggle, Name, newFeature, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", Color.White, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, true, setWorkshop, true, 10f);
+                BOBW?.Call(genToggle, this, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", newFeature, setWorkshop, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, 10f, true);
             }
 
             Action<bool> setSnatcher = (value) => SnatcherWorldGeneration.ShouldGenerate = value;
-            BOBW?.Call(genToggle, Name, newFeature, ui + "SnatcherDen", ui + "TogglesSnatcherDen", Color.White, "FargowiltasSouls/Assets/Textures/Content/Bosses/DragonSnatcher/Drops/DragonSnatcherMask", true, setSnatcher, true, 10f);
+            BOBW?.Call(genToggle, this, ui + "SnatcherDen", ui + "TogglesSnatcherDen", newFeature, setSnatcher, FargoTexture.Content.Bosses.DragonSnatcher.Drops.DragonSnatcherMask.KEY, 10f, true);
         }
 
         public static void ManageMusicTimestop(bool playMusicAgain)
@@ -622,7 +613,8 @@ namespace FargowiltasSouls
                         {
                             int p = reader.ReadByte();
                             int n = reader.ReadByte();
-                            Item.NewItem(Main.player[p].GetSource_OnHit(Main.npc[n]), Main.npc[n].Hitbox, ItemID.ManaCloakStar);
+                            bool tersoul = reader.ReadBoolean();
+                            Item.NewItem(Main.player[p].GetSource_OnHit(Main.npc[n]), tersoul ? Main.player[p].Hitbox : Main.npc[n].Hitbox, ItemID.ManaCloakStar);
                         }
                         break;
 
@@ -754,7 +746,7 @@ namespace FargowiltasSouls
                                 if (owner.TypeAlive<CursedCoffin>())
                                 {
                                     // Forces Coffin to enter grab punish state
-                                    owner.As<CursedCoffin>().ForceGrabPunish = 1;
+                                    (owner.ModNPC as CursedCoffin)?.ForceGrabPunish = 1;
                                     owner.netUpdate = true;
                                 }
                             }
@@ -793,7 +785,7 @@ namespace FargowiltasSouls
                         {
                             NPC target = FargoSoulsUtil.NPCExists(reader.ReadByte());
                             Player player = FargoSoulsUtil.PlayerExists(reader.ReadByte());
-                            IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == player.whoAmI && p.As<BaronTuskShrapnel>().EmbeddedNPC == target);
+                            IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == player.whoAmI && (p.ModProjectile as BaronTuskShrapnel)?.EmbeddedNPC == target);
                             foreach (Projectile proj in embeddedShrapnel)
                             {
                                 proj.ai[1] = 2;

@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,11 +14,9 @@ namespace FargowiltasSouls.Content.Dusts
             dust.noGravity = true;
             dust.noLight = false;
             dust.alpha = 255;
-            int desiredVanillaDustTexture = DustID.Firefly;
             dust.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
-            int frameX = desiredVanillaDustTexture * 10 % 1000;
-            int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
-            dust.frame = new Rectangle(frameX, frameY, 8, 8);
+            dust.SetDustTexture(DustID.Firefly);
+
         }
 
         public override bool Update(Dust dust)

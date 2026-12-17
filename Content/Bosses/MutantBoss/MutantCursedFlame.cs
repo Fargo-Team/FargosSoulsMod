@@ -2,7 +2,6 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -96,9 +95,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 for (float i = 0; i < dist; i += jump)
                 {
                     Vector2 spawnPos = origin + Projectile.velocity.SafeNormalize(Vector2.Zero) * i;
-                    Particle p = new ExpandingBloomParticle(spawnPos + Main.rand.NextVector2Circular(jump / 2, jump / 2),
+                    ExpandingBloomParticle.Spawn(spawnPos + Main.rand.NextVector2Circular(jump / 2, jump / 2),
                         Projectile.velocity.RotatedByRandom(MathHelper.ToRadians(2)), new(96, 248, 2), startScale: Vector2.Zero, endScale: Vector2.One * 2f, lifetime: 30);
-                    p.Spawn();
                 }
             }
         }

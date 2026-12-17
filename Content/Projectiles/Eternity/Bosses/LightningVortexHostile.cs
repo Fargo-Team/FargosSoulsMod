@@ -1,4 +1,6 @@
 ﻿
+using Daybreak.Common.Rendering;
+using FargowiltasSouls.Common.Graphics.Primitives;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -218,23 +220,54 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
             Projectile.netUpdate = true;
         }
 
+        private float WidthFunc(float progress) => Projectile.width * float.Pow((1 - progress) * 1.5f, 2);
+        private Color ColorFunc(float progress)
+        {
+            float opacity = float.Sin(Projectile.localAI[0] * float.Pi / 90f);
+            return Color.Lerp(DrawColor, DrawColor * 2, progress) * 0.8f * opacity;
+        }
+
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             if (Projectile.localAI[0] <= 90 && Projectile.ai[0] != 0)
             {
-                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                float opacity = Projectile.localAI[0] / 90f;
-                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, DrawColor * opacity, Projectile.ai[1], new Vector2(0, line.Height() * 0.5f), new Vector2(0.66f, 6), SpriteEffects.None);
+                DrawTelegraph();
             }
 
-            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Black * Projectile.Opacity, -Projectile.rotation, origin2, Projectile.scale * 1.25f, SpriteEffects.FlipHorizontally, 0);
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(DrawColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            DrawVortex();
             return false;
+
+            void DrawTelegraph()
+            {
+                Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+                Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+                Shader.Apply();
+
+                Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+                FargoSoulsUtil.RenderTrail(GetPositions(Projectile, Projectile.Center), WidthFunc, ColorFunc, Vector2.Zero, Shader.Shader, 5, BlendState.Additive);
+            }
+
+            void DrawVortex()
+            {
+                Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
+                int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+                int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+                Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+                Vector2 origin2 = rectangle.Size() / 2f;
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Black * Projectile.Opacity, -Projectile.rotation, origin2, Projectile.scale * 1.25f, SpriteEffects.FlipHorizontally, 0);
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(DrawColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            }
+        }
+
+        private static Vector2[] GetPositions(Projectile projectile, Vector2 center)
+        {
+            return [center, center + projectile.ai[1].ToRotationVector2() * 400];
         }
     }
 }

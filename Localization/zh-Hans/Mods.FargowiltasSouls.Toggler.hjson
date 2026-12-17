@@ -186,3 +186,4 @@ TrawlerHeader: "{$Mods.FargowiltasSouls.Items.TrawlerSoul.DisplayName}"
 TrawlerFogEffect: 伤害性雾气
 EternityHeader: "{$Mods.FargowiltasSouls.Items.EternitySoul.DisplayName}"
 EternityTin: 永恒之魂属性叠加
+// SpinDashVisual: Spin Dash Visual

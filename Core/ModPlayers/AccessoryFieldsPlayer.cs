@@ -10,7 +10,6 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         #region armor
         public Item MutantSetBonusItem;
-        public bool GodEaterImbue;
         public bool AbomMinion;
         public bool PhantasmalRing;
         public bool EridanusSet;
@@ -330,7 +329,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BloodDrinker;
         public bool IvyVenom;
         public bool Neurotoxin;
-        public bool GodEater;               //defense removed, endurance removed, colossal DOT
         public bool FlamesoftheCosmos;    //activates various vanilla debuffs
         public int StatLifePrevious = -1;   //used for mutantNibble
         public bool Asocial;                //disables minions, disables pets
@@ -394,7 +392,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int NoUsingItems;
 
-        public bool HasDash => FargoDash != DashType.None || Player.dashType > 0;
+        private bool hasCrossmodDash;
+        public bool HasDash 
+        {
+            get => hasCrossmodDash || FargoDash != DashType.None || Player.dashType > 0;
+            set => hasCrossmodDash = value;
+        }
         public DashType FargoDash { get; set; }
 
         public bool XolrDashActive;

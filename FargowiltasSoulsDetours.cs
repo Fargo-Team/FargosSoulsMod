@@ -78,7 +78,6 @@ namespace FargowiltasSouls
             On_Main.DrawMenu += DrawMenu;
             On_Main.DrawWalls += DrawWithWalls;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
-            On_Main.DrawPendingMouseText += SpoofTooltipUseTime;
 
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
@@ -142,19 +141,6 @@ namespace FargowiltasSouls
                 return;
             }
             orig(self, projRectangle, j);
-        }
-
-        private void SpoofTooltipUseTime(On_Main.orig_DrawPendingMouseText orig)
-        {
-            if (Main.HoverItem.type == ModContent.ItemType<SisypheanFist>())
-            {
-                Main.HoverItem.useAnimation = 85;
-            }
-            orig();
-            if (Main.HoverItem.type == ModContent.ItemType<SisypheanFist>())
-            {
-                Main.HoverItem.useAnimation = ContentSamples.ItemsByType[ModContent.ItemType<SisypheanFist>()].useAnimation;
-            }
         }
 
         private static void ItemColorChanger(On_CommonCode.orig_ModifyItemDropFromNPC orig, NPC npc, int itemIndex)

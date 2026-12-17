@@ -1,4 +1,9 @@
-﻿namespace FargowiltasSouls.Common.Utilities
+﻿using Microsoft.Xna.Framework;
+using System;
+using Terraria;
+using Terraria.Utilities;
+
+namespace FargowiltasSouls.Common.Utilities
 {
     public static class MathUtils
     {

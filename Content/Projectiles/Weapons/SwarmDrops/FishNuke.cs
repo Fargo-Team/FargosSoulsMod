@@ -1,7 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -75,14 +74,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Projectile.localAI[2] == 0)
             {
-                Projectile.direction = Projectile.spriteDirection = Projectile.HorizontalDirectionTo(Projectile.Center + Projectile.velocity).NonZeroSign();
+                Projectile.direction = Projectile.spriteDirection = Projectile.DirectionTo(Projectile.Center + Projectile.velocity).X.NonZeroSign();
                 Projectile.localAI[2]++;
             }
 
             Vector2 backPos = Projectile.Center + ((Projectile.rotation + MathHelper.PiOver2).ToRotationVector2() * Projectile.width / 2) + Main.rand.NextVector2Circular(10, 10);
             if (Main.rand.NextBool(4) && Projectile.ai[0] != -2 && Projectile.localAI[0] > 10)
             {
-                new Bubble(backPos, -(Projectile.rotation + MathHelper.PiOver2).ToRotationVector2().RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, Main.rand.NextFloat(0.8f, 1.2f), 30, rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+                Bubble.Spawn(backPos, -(Projectile.rotation + MathHelper.PiOver2).ToRotationVector2().RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, Main.rand.NextFloat(0.8f, 1.2f), 30, rotation: Main.rand.NextFloat(MathF.Tau));
             }
 
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2f;
@@ -105,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 FargoSoulsUtil.DustRing(Projectile.Center, 36, DustID.DungeonWater, 30, scale: 1.4f);
                 for (int i = 0; i < 20; i++)
                 {
-                    new Bubble(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+                    Bubble.Spawn(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau));
                 }
             }
         }
@@ -134,7 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 FargoSoulsUtil.DustRing(Projectile.Center, 36, DustID.DungeonWater, 30, scale: 1.4f);
                 for (int i = 0; i < 20; i++)
                 {
-                    new Bubble(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+                    Bubble.Spawn(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau));
                 }
             }
             return false;

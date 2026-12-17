@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             TextExpandedFeatures = textExpandedFeatures;
             TextMasoMultiplayer = textMasoMultiplayer;
 
-            Width.Set(25, 0);
+            Width.Set(23, 0);
             Height.Set(25, 0);
 
             OverrideSamplerState = SamplerState.PointClamp;

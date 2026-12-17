@@ -1,7 +1,6 @@
-﻿ 
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -69,7 +68,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             if (timer > (initVel / accel) + 3)
             {
                 Vector2 pos = Projectile.Center + 20 * Vector2.UnitX.RotatedBy(Projectile.rotation) + Main.rand.Next(-4, 5) * Vector2.UnitY.RotatedBy(Projectile.rotation);
-                new SmallSparkle(pos, Vector2.Zero, Color.Purple, 1f, 7).Spawn();
+                ParticleSpawnSettings settings = new()
+                {
+                    SpawnPosition = pos,
+                    Velocity = Vector2.Zero,
+                    DrawColor = Color.Purple,
+                    Scale = Vector2.One,
+                    Lifetime = 7,
+                    Rotation = 0
+                };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
             }
         }
 

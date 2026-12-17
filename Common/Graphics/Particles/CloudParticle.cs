@@ -1,38 +1,48 @@
-﻿using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class CloudParticle : Particle
+    public class CloudParticle : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.CloudParticle";
-        public override BlendState BlendState => BlendState.AlphaBlend;
-        public override int FrameCount => 5;
+        private static Asset<Texture2D> Texture => Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.CloudParticle.Asset;
+        public int FrameCount => 5;
 
         public int FrameY;
         public float FrameCounter;
         public float GrowRate;
-
-        public CloudParticle(Vector2 position, Vector2 velocity, Color color, int lifeTime, Vector2 scale, float growRate)
+        public float RotationSpeed;
+        public static void Spawn(Vector2 position, Vector2 velocity, Color color, int lifeTime, Vector2 scale, float growRate, float rotation = 0, float? rotationSpeed = null)
         {
-            Position = position;
-            Velocity = velocity;
-            DrawColor = color;
-            Lifetime = lifeTime;
-            Scale = scale;
-            GrowRate = growRate;
+            CloudParticle p = GlobalParticlePools.CloudParticlePool.RequestParticle();
+            p.Position = position;
+            p.Velocity = velocity;
+            p.DrawColor = color;
+            p.Lifetime = lifeTime;
+            p.Scale = scale;
+            p.GrowRate = growRate;
+            p.Rotation = rotation;
 
-            float speedMax = 0.25f;
-            int side = Main.rand.NextBool() ? 1 : -1;
-            RotationSpeed = Main.rand.NextFloat(0.15f, speedMax) * side;
+            if (!rotationSpeed.HasValue)
+            {
+                float speedMax = 0.25f;
+                int side = Main.rand.NextBool() ? 1 : -1;
+                p.RotationSpeed = Main.rand.NextFloat(0.15f, speedMax) * side;
+            }
+            else
+                p.RotationSpeed = rotationSpeed.Value;
+
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, true);
         }
-
-        public override void Update()
+        public override void Update(ref ParticleRendererSettings settings)
         {
+            base.Update(ref settings);
+
             Velocity *= 0.96f;
-            Opacity = 1 - LifetimeRatio;
+            Opacity = 1 - LifetimeCompletionRatio;
             Opacity *= 0.4f;
             Scale += Vector2.One * 0.025f * GrowRate;
 
@@ -48,13 +58,12 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             //    FrameY = ++FrameY % FrameCount;
             //}
         }
-
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            int height = Texture.Frame.Height / FrameCount;
-            Frame = new(0, FrameY * height, Texture.Frame.Width, height);
+            int height = Texture.Value.Height / FrameCount;
+            var Frame = new Rectangle(0, FrameY * height, Texture.Value.Width, height);
 
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, Frame, DrawColor * Opacity, Rotation, null, Scale, SpriteEffects.None);
+            spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, Frame, DrawColor * Opacity, Rotation, Frame.Size() / 2, Scale, SpriteEffects.None, 0f);
         }
     }
 }

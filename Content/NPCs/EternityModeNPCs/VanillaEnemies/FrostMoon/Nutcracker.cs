@@ -2,7 +2,6 @@
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon
 {

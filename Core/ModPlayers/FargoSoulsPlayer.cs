@@ -30,7 +30,6 @@ using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.ActiveSkills;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.SoulToggler;
@@ -52,7 +51,6 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Default;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Core.Systems.DashManager;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -103,7 +101,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SisypheanFistCooldown = 0;
 
         public int The22Incident;
-        public bool DevianttIntroduction = false;
 
         public bool SpawnedCoffinGhost = false;
         public bool IsGrabbedBySpirit = false;
@@ -173,8 +170,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public Vector2 LocalMousePosition;
         public int MouseSyncTimer;
-
-        public bool SummonCrits;
         public float FlatSummonCrit;
 
         public DamageClass StrongestClass = DamageClass.Generic;
@@ -390,7 +385,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
-            SummonCrits = false;
             FlatSummonCrit = 0;
             MiningImmunity = false;
 
@@ -465,7 +459,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             MiniSaucer = false;
             TrueEye = false;
             SupremeDeathbringerFairy = false;
-            GodEaterImbue = false;
             MutantSetBonusItem = null;
             AbomMinion = false;
             PhantasmalRing = false;
@@ -512,7 +505,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             Smite = false;
             Anticoagulation = false;
             BloodDrinker = false;
-            GodEater = false;
             FlamesoftheCosmos = false;
             IvyVenom = false;
             Neurotoxin = false;
@@ -638,8 +630,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             SandsofTime = wasSandsOfTime;
 
-            DevianttIntroduction = false;
-
             if (!SpawnedCoffinGhost && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
             {
                 SpawnedCoffinGhost = true;
@@ -709,11 +699,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         internal List<int> prevDyes = null;
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            
+
         }
         public override void ModifyWeaponCrit(Item item, ref float crit)
         {
-            
+
         }
         public override float UseSpeedMultiplier(Item item)
         {
@@ -1031,30 +1021,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (GodEater)
-            {
-                if (Player.miscCounter % 2 == 0 && drawInfo.shadow == 0f && !Main.gamePaused)
-                {
-                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + (Player.position - Player.oldPosition);
-                    Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
-                    new ElectricSpark(pos, -pos.DirectionTo(Player.Center) * Main.rand.NextFloat(5, 10) + (Player.position - Player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
-
-                    SparkParticleEmitter.SpawnSparkWithBloom(new()
-                    {
-                        SpawnPosition = pos,
-                        Velocity = Vector2.UnitY * Main.rand.NextFloat(-2, 2),
-                        DrawColor = c,
-                        Scale = new Vector2(1f),
-                        Lifetime = 30,
-                    }, c);
-                }
-                r *= 0.15f;
-                g *= 0.03f;
-                b *= 0.09f;
-                fullBright = true;
-                Lighting.AddLight(Player.Center, TorchID.Purple);
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (!Main.gamePaused && drawInfo.shadow == 0)
@@ -1062,7 +1028,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (Main.rand.NextBool(5))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                        FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
                     }
 
                     if (Main.rand.NextBool(5))
@@ -1282,7 +1248,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Daybroken)
                     damageSource = PlayerDeathReason.ByOther(8);
 
-                if (GodEater || FlamesoftheCosmos || CurseoftheMoon || MutantFang)
+                if (FlamesoftheCosmos || CurseoftheMoon || MutantFang)
                     damageSource = DeathByLocalization("DivineWrath");
             }
 

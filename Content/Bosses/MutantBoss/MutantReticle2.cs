@@ -1,5 +1,4 @@
 using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -10,7 +9,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantReticle2 : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/TargetingReticle";
+    public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
 
         public override void SetDefaults()
         {

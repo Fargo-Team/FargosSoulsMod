@@ -1,8 +1,6 @@
-﻿using FargowiltasSouls.Content.Bosses.DeviBoss;
+﻿using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.SquirrelWorkshop.Enemies;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;

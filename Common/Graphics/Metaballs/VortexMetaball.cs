@@ -1,54 +1,74 @@
-﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
+
 namespace FargowiltasSouls.Common.Graphics.Metaballs
 {
-    public class VortexMetaball : MetaballType
+    public class VortexMetaball : Metaball
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
+        public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.CosmosMetaballLayer.Asset.Value];
 
-        public override bool ShouldRender => ActiveParticleCount >= 1;
+        public override bool ShouldRender => VortexMetaballParticle.VortexMetaball.Count >= 1;
 
-        public override Color EdgeColor => Color.Lerp(Color.Cyan, Color.Lime, 0.25f);
+        public override Color EdgeColor(int drawLayer) => Color.Lerp(Color.Cyan, Color.Lime, 0.25f);
+        public override bool FixedToScreen => true;
+        public override DrawLayer[] DrawLayers => [DrawLayer.AfterNPCs, DrawLayer.AfterDusts];
 
-        public override Func<Texture2D>[] LayerTextures =>
-        [
-        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CosmosMetaballLayer").Value
-        ];
-
-        public override bool LayerIsFixedToScreen(int layerIndex) => true;
-
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 0f;
-        public override bool DrawnManually => true;
-        public override void Load()
+        internal override void Update()
         {
-            On_Main.DrawNPCs += DrawMetaballs;
-            base.Load();
+            foreach (var p in VortexMetaballParticle.VortexMetaball)
+                p.Update();
+
+            VortexMetaballParticle.VortexMetaball.RemoveAll(p => p.Size <= 0.05f);
         }
 
-        private void DrawMetaballs(On_Main.orig_DrawNPCs orig, Main self, bool behindTiles)
+        internal override void PreDrawCallContent()
         {
-            var metaball = ModContent.GetInstance<VortexMetaball>();
-            if (metaball.ShouldRender)
-            {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                metaball.RenderLayerWithShader();
-                Main.spriteBatch.ResetToDefault();
-            }
-
-            orig(self, behindTiles);
+            foreach (var p in VortexMetaballParticle.VortexMetaball)
+                p.Draw();
         }
-        public override void UpdateParticle(MetaballInstance particle)
+
+        internal override void ClearInstances()
         {
-            particle.Velocity *= 0.96f;
-            particle.Size *= 0.9f;
+            VortexMetaballParticle.VortexMetaball.Clear();
+        }
+    }
+
+    public class VortexMetaballParticle
+    {
+        internal static List<VortexMetaballParticle> VortexMetaball { get; private set; } = [];
+
+        public float Size;
+        public Vector2 Velocity;
+        public Vector2 Center;
+
+        private VortexMetaballParticle(Vector2 center, Vector2 velocity, float size)
+        {
+            Size = size;
+            Velocity = velocity;
+            Center = center;
+        }
+
+        public void Update()
+        {
+            Velocity *= 0.96f;
+            Size *= 0.9f;
+            Center += Velocity;
+        }
+
+        public static void SpawnParticle(Vector2 center, Vector2 velocity, float size)
+        {
+            VortexMetaball.Add(new(center, velocity, size));
+        }
+
+        public void Draw()
+        {
+            Texture2D baseTex = FargoTexture.Metaballs.BasicCircle.Asset.Value;
+
+            ModContent.GetInstance<VortexMetaball>().AddMetaballFill(new(baseTex, Center - Main.screenPosition, null, 0f, baseTex.Size() / 2f, Size, SpriteEffects.None), 1);
         }
     }
 }

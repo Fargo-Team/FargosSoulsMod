@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Common.Graphics.Camera;
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
@@ -14,7 +13,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using System;
@@ -37,10 +35,16 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (proj.hostile)
                 return;
 
-            if (Player.CanSummonsCrit() && proj.DamageType.CountsAsClass(DamageClass.Summon))
+            if (FlatSummonCrit > 0 && proj.IsMinionOrSentryRelated)
             {
-                if (Main.rand.Next(100) < Player.ActualClassCrit(DamageClass.Summon))
+                // Ideally all three of adept, spider and cosmic core would be doing
+                // Pearlwood rolls by using the same rand outputs but it's whatever for now
+                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(100) < FlatSummonCrit;
+                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(100) < FlatSummonCrit;
+                if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
+                {
                     modifiers.SetCrit();
+                }
             }
 
             if (SqueakyToy)
@@ -104,28 +108,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) =>
             {
-                if (hitInfo.Crit)
-                {
-                    if (UniverseCore && !damageClass.CountsAsClass(DamageClass.Summon)) // cosmic core
-                    {
-                        float crit = Player.ActualClassCrit(damageClass) / 2;
-                        if (Main.rand.NextFloat(100) < crit) //supercrit
-                        {
-                            DoSupercrit(ref hitInfo);
-                        }
-                    }
-                }
-
-                if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
-                {
-                    float crit = Player.GetTotalCritChance(damageClass) / 2;
-                    if (Main.rand.NextFloat(100) < crit) // "supercrit"
-                    {
-                        DoSupercrit(ref hitInfo);
-                        hitInfo.Crit = true; //unlike modifiers.setcrit, does not multiply damage but allows crit effects.
-                    }
-                }
-
                 if (Hexed && HexedInflictor == target.whoAmI)
                 {
                     Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
@@ -135,18 +117,38 @@ namespace FargowiltasSouls.Core.ModPlayers
                     hitInfo.Null();
                     return;
                 }
-            };
 
-            if (FlatSummonCrit > 0)
-            {
-                bool pearlwood = Player.HasEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
-                bool pearlwood2 = Player.ForceEffect<PearlwoodEffect>() && Player.GetCooldown<PearlwoodEffect>() > 0 && Main.rand.NextFloat(101) < FlatSummonCrit;
-                if (Main.rand.Next(100) < FlatSummonCrit || pearlwood || pearlwood2)
+                if (hitInfo.Crit)
                 {
-                    modifiers.SetCrit();
-                    modifiers.SetCritOverride(true);
+                    if (UniverseCore && !damageClass.CountsAsClass(DamageClass.Summon)) // cosmic core
+                    {
+                        float crit = Player.GetTotalCritChance(damageClass) / 2;
+                        if (Main.rand.NextFloat(100) < crit) //supercrit
+                        {
+                            DoSupercrit(ref hitInfo);
+                        }
+                    }
                 }
-            }
+
+                if (critDisabled != false)
+                {
+                    if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon))
+                    {
+                        float crit = Player.GetTotalCritChance(damageClass) / 2;
+                        if (Main.rand.NextFloat(100) < crit) // "supercrit"
+                        {
+                            DoSupercrit(ref hitInfo);
+                            hitInfo.Crit = true; //unlike modifiers.setcrit, does not multiply damage but allows crit effects.
+                        }
+                    }
+
+                    if (!hitInfo.Crit && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
+                    {
+                        if (Main.rand.NextFloat(100) <= Player.GetTotalCritChance(damageClass))
+                            hitInfo.Crit = true;
+                    }
+                }
+            };
 
             if (DeerSinewNerf)
             {
@@ -210,11 +212,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (BrambleArmor)
             {
                 BrambleBattlemageHat.BrambleOnHit(Player, item, projectile, damageClass);
-            }
-
-            if (GodEaterImbue)
-            {
-                target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
             }
 
             if (FusedLensCursed)
@@ -413,7 +410,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 ((DeviBoss)Main.npc[EModeGlobalNPC.deviBoss].ModNPC).playerInvulTriggered = true;
 
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && EModeGlobalNPC.abomBoss.IsWithinBounds(Main.maxNPCs))
+            {
                 ((AbomBoss)Main.npc[EModeGlobalNPC.abomBoss].ModNPC).playerInvulTriggered = true;
+                ((AbomBoss)Main.npc[EModeGlobalNPC.abomBoss].ModNPC).hitCount++;
+            }
 
             if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
                 ((MutantBoss)Main.npc[EModeGlobalNPC.mutantBoss].ModNPC).playerInvulTriggered = true;

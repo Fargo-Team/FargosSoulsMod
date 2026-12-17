@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -73,7 +72,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     }
                     Vector2 targetPos = sentry.Center - 60 * Vector2.UnitY;
                     npc.velocity += 0.05f * Vector2.UnitX.RotatedBy((targetPos - npc.Center).ToRotation());
-                    npc.direction = (int)npc.HorizontalDirectionTo(targetPos);
+                    npc.direction = (int)npc.DirectionTo(targetPos).X.NonZeroSign();
                     float dist = npc.Distance(targetPos);
                     if (dist < 40f)
                     {
@@ -98,7 +97,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     {
                         Vector2 tailPos = npc.Bottom + new Vector2(npc.direction * -20, 0);
                         float rot = Main.rand.NextFloat((sentry.TopLeft - tailPos).ToRotation(), (sentry.BottomRight - tailPos).ToRotation());
-                        new ElectricSpark(tailPos, 3 * Vector2.UnitX.RotatedBy(rot), Color.Pink, 0.5f, 25).Spawn();
+                        ElectricSpark.Spawn(tailPos, 3 * Vector2.UnitX.RotatedBy(rot), Color.Pink, 0.5f, 25);
                     }
                     return false;
             }

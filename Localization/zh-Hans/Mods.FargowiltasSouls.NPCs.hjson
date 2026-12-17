@@ -425,8 +425,11 @@ CursedCoffinInactive.DisplayName: 神秘的棺材
 UnconsciousDeviantt: {
 	DisplayName: ？？？
 	Unconscious: ……
-	UnconsciousChatButton: 检查脉搏
-	Introduction: 哈？我没事吧？看来我那精心策划的从天而降确实有点疼呢。我是戴薇安，你的新晋（而且比那个更酷的）向导！出发前收好这些东西，定能助你一臂之力！
+	// Button1: Poke
+	// Button2: Continue
+	// Button3: Okay!
+	// Hat1: Ow, jeez, my head! What's with all the gravity here?
+	// Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
 }
 
 ReleasedMutant: {
@@ -501,5 +504,8 @@ DragonSnatcher: {
 }
 
 BabySnatcher.DisplayName: 抓人草宝宝
+// FaceMonsterHead.DisplayName: Face Monster
 FaceMonsterHead.DisplayName: 脸怪头
 ChipmunkAcorn.DisplayName: 花栗鼠橡实
+// BrokenHero.DisplayName: Broken Hero
+// Matthew.DisplayName: Matthew

@@ -61,7 +61,7 @@ public class PanCameraChainModifier : ICameraModifier
                 return;
             }
 
-            Main.NewText(cameraInfo.CameraPosition);
+            //Main.NewText(cameraInfo.CameraPosition);
             if (Events.TryDequeue(out var panEvent))
             {
                 CurrentPanEvent = panEvent;

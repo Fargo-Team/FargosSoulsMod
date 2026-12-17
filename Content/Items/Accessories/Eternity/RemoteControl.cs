@@ -1,20 +1,17 @@
-﻿ 
+﻿
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
-using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -108,8 +105,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 {
                     Vector2 dir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) - player.velocity / 10;
                     Vector2 spd = Main.rand.NextVector2Circular(15, 15);
-                    Particle p = new ElectricSpark(player.Center + dir * 10, spd, Color.Teal, Main.rand.NextFloat(2f, 4f), 120);
-                    p.Spawn();
+                    ElectricSpark.Spawn(player.Center + dir * 10, spd, Color.Teal, Main.rand.NextFloat(2f, 4f), 120);
                 }
             }
         }

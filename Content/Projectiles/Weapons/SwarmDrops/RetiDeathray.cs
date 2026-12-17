@@ -1,118 +1,100 @@
-﻿ 
-using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
-    public class RetiDeathray : BaseDeathray
+    public class RetiDeathray : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathray.KEY;
-        public RetiDeathray() : base(30) { }
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.MinecartMechLaser);
+        public ref float Timer => ref Projectile.ai[0];
+        public ref float Parent => ref Projectile.ai[1];
+        public ref float Target => ref Projectile.ai[2];
+
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
+        }
+
         public override void SetDefaults()
         {
-            base.SetDefaults();
-            CooldownSlot = ImmunityCooldownID.General;
-            Projectile.hostile = false;
+            Projectile.width = 8;
+            Projectile.height = 8;
+            Projectile.aiStyle = -1;
             Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Melee;
-            Projectile.FargoSouls().CanSplit = false;
-            Projectile.tileCollide = false;
-            Projectile.scale = 2f;
-            Projectile.localNPCHitCooldown = 40;
+            Projectile.penetrate = -1;
             Projectile.usesLocalNPCImmunity = true;
-
+            Projectile.localNPCHitCooldown = -1;
+            Projectile.DamageType = DamageClass.Melee;
             Projectile.hide = true;
-            Projectile.extraUpdates = 1;
+            Projectile.ignoreWater = true;
+            Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
+            Projectile.FargoSouls().CanSplit = false;
+        }
+
+        public override void AI()
+        {
+            float duration = 20f;
+
+            Projectile.alpha = (int)MathHelper.Lerp(0f, 255f, Timer / duration);
+            NPC targetAnchor = Main.npc[(int)Target];
+            Projectile projAnchor = Main.projectile[(int)Parent];
+
+            if (Timer == 0)
+            {
+                Projectile.Center = targetAnchor.Center;
+                Projectile.Damage();
+            }
+
+            if (Timer >= duration)
+            {
+                Projectile.Kill();
+                return;
+            }
+
+            //Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.TheDestroyer, Scale: 1f);
+            //d.noGravity = true;
+            //d.velocity *= 0;
+            //d.scale *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f);
+
+            Projectile.Center = projAnchor.Center + (Vector2.UnitX * 20f).RotateTowards(projAnchor.Center.SafeDirectionTo(targetAnchor.Center).ToRotation(), 10);
+            Projectile.velocity = (targetAnchor.Center - Projectile.Center).RotateTowards(Projectile.Center.SafeDirectionTo(targetAnchor.Center).ToRotation(), 10);
+            Projectile.position -= Projectile.velocity;
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+
+            Timer++;
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             behindProjectiles.Add(index);
         }
-        public override bool ShouldUpdatePosition() => false;
-        public override void AI()
-        {
-            Vector2? vector78 = null;
-            if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
-            {
-                Projectile.velocity = -Vector2.UnitY;
-            }
-            int byIdentity = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, (int)Projectile.ai[1], ModContent.ProjectileType<Retiglaive>());
-            if (byIdentity != -1)
-            {
-                Projectile.Center = Main.projectile[byIdentity].Center;
-            }
-            else
-            {
-                if (Projectile.owner == Main.myPlayer && Projectile.localAI[0] > 5)
-                {
-                    Projectile.Kill();
-                    return;
-                }
-            }
-            if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
-            {
-                Projectile.velocity = -Vector2.UnitY;
-            }
-            if (Projectile.localAI[0] == 0f)
-            {
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Zombie_104") { Volume = 0.1f }, Projectile.Center);
-            }
-            float num801 = .3f;
-            Projectile.localAI[0] += 1f;
-            if (Projectile.localAI[0] >= maxTime)
-            {
-                Projectile.Kill();
-                return;
-            }
-            Projectile.scale = (float)Math.Sin(Projectile.localAI[0] * 3.14159274f / maxTime) * 3f * num801;
-            if (Projectile.scale > num801)
-            {
-                Projectile.scale = num801;
-            }
-            float num805 = 3f;
-            float num806 = Projectile.width;
-            Vector2 samplingPoint = Projectile.Center;
-            if (vector78.HasValue)
-            {
-                samplingPoint = vector78.Value;
-            }
-            float[] array3 = new float[(int)num805];
-            Collision.LaserScan(samplingPoint, Projectile.velocity, num806 * Projectile.scale, 2000f, array3);
-            for (int i = 0; i < array3.Length; i++)
-            {
-                if (array3[i] > Projectile.ai[2])
-                    array3[i] = Projectile.ai[2];
-            }
-            //for (int i = 0; i < array3.Length; i++) array3[i] = Projectile.localAI[0] * Projectile.ai[1];
-            float num807 = 0f;
-            int num3;
-            for (int num808 = 0; num808 < array3.Length; num808 = num3 + 1)
-            {
-                num807 += array3[num808];
-                num3 = num808;
-            }
-            num807 /= num805;
-            float amount = 0.5f;
-            Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
 
-            Projectile.position -= Projectile.velocity;
-            Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        public override bool PreDraw(ref Color lightColor)
         {
-            target.AddBuff(BuffID.OnFire, 600);
+            if (Timer == 0) // no draw on first frame
+                return false;
+
+            //laser
+            Texture2D t = TextureAssets.Projectile[Type].Value;
+            Vector2 pos = Projectile.Center - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY;
+            Vector2 scale = new(2f, Projectile.velocity.Length() / t.Height);
+            scale.Y *= 1.1f;
+            scale.X *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f) * 1.5f;
+            Rectangle rect = t.Frame(2);
+            Main.EntitySpriteDraw(t, pos, t.Frame(2), new Color(255, 189, 163, 127), Projectile.rotation, rect.Bottom(), scale, 0);
+            Main.EntitySpriteDraw(t, pos, t.Frame(2, 1, 1), new Color(255, 21, 21, 127), Projectile.rotation, rect.Bottom(), scale, 0);
+
+            return false;
         }
     }
 }

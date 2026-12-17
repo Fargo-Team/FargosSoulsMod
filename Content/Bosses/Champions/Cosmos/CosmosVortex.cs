@@ -1,7 +1,8 @@
-﻿ 
+﻿
+using Daybreak.Common.Rendering;
+using FargowiltasSouls.Common.Graphics.Renderers;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -40,6 +41,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void AI()
         {
+            BlackHoleRenderer.NewBlackHole(new(Projectile.Center, Vector2.One * 0.35f * Projectile.scale));
+
             int time = 360;
             int maxScale = 3;
             float rotationMult = ModeHandler.MasochistMode ? 1.4f : 1f;
@@ -275,50 +278,35 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (Projectile.hide)
                 overWiresUI.Add(index);
         }
+
         private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
-            float radius = texture2D13.Width * Projectile.scale / 2;
-            var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoTexture.Noise.HoneycombNoise.Asset;
-            if (!blackTile.IsLoaded) // || !diagonalNoise.IsLoaded)
-                return false;
-            var maxOpacity = Projectile.Opacity;
+            var spriteBatch = Main.spriteBatch;
+            Color mainColor = Color.Cyan;
 
-            Vector4 shaderColor = Color.Cyan.ToVector4();
-            shaderColor.W = 1;
+            Shader ??= ShaderEffect.BlackHoleShader.CreateAutoloadPass();
 
-            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.CreateAutoloadPass();
-
-            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.radius = radius;
-            Shader.Parameters.midColor = shaderColor;
-            Shader.Parameters.anchorPoint = auraPos;
-            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
             Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.maxOpacity = maxOpacity;
-            Shader.Parameters.mults = new Vector2(0.125f, 14);
+            Shader.Parameters.opacity = 0.5f * Projectile.Opacity;
 
-            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-            Main.spriteBatch.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+            Shader.Parameters.mainColor = mainColor.ToVector4();
 
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
-
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
+            spriteBatch.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
             Shader.Apply();
 
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            var texture = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
+            Vector2 origin = texture.Size() / 2;
 
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-
+            using (spriteBatch.Scope())
+            {
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+                spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, mainColor * Projectile.Opacity, 0, origin, 0.5f * Projectile.scale, SpriteEffects.None, 0);
+                spriteBatch.End();
+            }
             return false;
         }
     }
-
 }

@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PhantasmalEyeBoundary : PhantasmalEyeHoming
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
 
         public override void SetDefaults()
         {
@@ -31,7 +31,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             else
                 Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Projectile.type];
 
-            Projectile.localAI[1] += 0.25f;
+            Projectile.alpha -= 50;
+            if (Projectile.alpha < 0)
+                Projectile.alpha = 0;
 
             if (++Projectile.frameCounter >= 6)
             {

@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria.UI.Chat;
 

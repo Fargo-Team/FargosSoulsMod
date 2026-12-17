@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -62,9 +62,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     for (int i = 0; i < 10; i++)
                     {
                         float rot = MathHelper.TwoPi * i / 10f;
-                        new SmallSparkle(npc.Center + Vector2.UnitX, 1.5f * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 15).Spawn();
+                        ParticleSpawnSettings settings = new()
+                        {
+                            SpawnPosition = npc.Center + Vector2.UnitX,
+                            Velocity = 1.5f * Vector2.UnitX.RotatedBy(rot),
+                            DrawColor = Color.Purple,
+                            Scale = Vector2.One,
+                            Lifetime = 15,
+                            Rotation = 0
+                        };
+                        SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                     }
-                    Shield = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - 10 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<OOAForcefield>(), 0, 0f, ai1: npc.HorizontalDirectionTo(EModeDD2Event.GetEterniaCrystal().Center));
+                    Shield = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - 10 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<OOAForcefield>(), 0, 0f, ai1: npc.DirectionTo(EModeDD2Event.GetEterniaCrystal().Center).X);
                 }
 
                 if (npc.Center.Distance(EModeDD2Event.GetEterniaCrystal().Center) > 900)

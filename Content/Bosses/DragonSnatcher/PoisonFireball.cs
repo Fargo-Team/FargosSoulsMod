@@ -1,22 +1,15 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.Graphics;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Fargowiltas.Assets.Textures.FargoMutantAssets;
 
 namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
@@ -142,8 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             Lighting.AddLight(Projectile.Center, TorchID.Orange);
             if (Projectile.timeLeft % 2 == 0 && !Main.dedServ) 
             {
-                Particle p = new SmokeCloudParticle(Projectile.Center + new Vector2(0, 10).RotatedByRandom(MathHelper.ToRadians(360)), Projectile.velocity * 0.8f, new Color(152, 52, 235), 30, Main.rand.NextFloat(0.5f, 0.7f), 1);
-                p.Spawn();
+                SmokeCloudParticle.EasySpawn(Projectile.Center + new Vector2(0, 10).RotatedByRandom(MathHelper.ToRadians(360)), Projectile.velocity * 0.8f, new Color(152, 52, 235), 30, Main.rand.NextFloat(0.5f, 0.7f), 1);
             }
             Projectile.rotation = Projectile.velocity.ToRotation();
             Projectile.frameCounter++;

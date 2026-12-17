@@ -292,7 +292,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 HopGravityTimer = 0;
                 if (hopTimer < hops) // start hop
                 {
-                    NPC.velocity.X = NPC.HorizontalDirectionTo(Target.Center) * 14;
+                    NPC.velocity.X = NPC.DirectionTo(Target.Center).X * 14;
                     float y = -12;
                     if (Target.Bottom.Y < NPC.Bottom.Y)
                     {
@@ -326,7 +326,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 float gravityMod = 1.75f * MathHelper.Clamp(HopGravityTimer / 220f, 0, 1);
                 NPC.velocity.Y += gravityMod;
 
-                float horDir = NPC.HorizontalDirectionTo(Target.Center);
+                float horDir = NPC.DirectionTo(Target.Center).X.NonZeroSign();
                 if (NPC.velocity.X.NonZeroSign() != horDir)
                     NPC.velocity.X += horDir * 0.5f;
             }
@@ -553,9 +553,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (hopTimer < hops) // start hop
                 {
                     float targetVel = Math.Abs(Target.Center.X - NPC.Center.X) / 28f;
-                    if (Target.velocity.X.NonZeroSign() != Target.HorizontalDirectionTo(NPC.Center))
+                    if (Target.velocity.X.NonZeroSign() != Target.DirectionTo(NPC.Center).X.NonZeroSign())
                         targetVel += Target.velocity.X / 3;
-                    NPC.velocity.X = NPC.HorizontalDirectionTo(Target.Center) * Math.Min(21, Math.Max(10, targetVel));
+                    NPC.velocity.X = NPC.DirectionTo(Target.Center).X * Math.Min(21, Math.Max(10, targetVel));
                     int y = -18;
                     if (Target.Bottom.Y < NPC.Bottom.Y)
                         y = -18;
@@ -567,7 +567,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (!ModeHandler.MasochistMode)
                         shotTimer *= -1;
                     shotTimer = shotTimer.NonZeroSign();
-                    minionDir = NPC.HorizontalDirectionTo(Target.Center);
+                    minionDir = NPC.DirectionTo(Target.Center).X;
                 }
                 else
                 {
@@ -607,7 +607,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
 
                 NPC.velocity.Y += 0.4f;
-                float horDir = NPC.HorizontalDirectionTo(Target.Center);
+                float horDir = NPC.DirectionTo(Target.Center).X.NonZeroSign();
                 if (NPC.velocity.X.NonZeroSign() != horDir)
                     NPC.velocity.X += horDir * 0.55f;
             }
@@ -867,7 +867,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             int windup = 60;
             int attackLength = 60;
             int endlag = 30;
-            float horDir = NPC.HorizontalDirectionTo(Target.Center);
+            float horDir = NPC.DirectionTo(Target.Center).X.NonZeroSign();
             if (Timer < windup - 3)
             {
                 Vector2 desiredPos = Target.Center + Vector2.UnitX * -horDir * 490;
@@ -923,7 +923,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (cycleTimer < 0)
             {
                 NoContactDamage = 1;
-                Vector2 desiredPos = Target.Center + new Vector2(Target.HorizontalDirectionTo(NPC.Center) * 350, -200);
+                Vector2 desiredPos = Target.Center + new Vector2(Target.DirectionTo(NPC.Center).X * 350, -200);
                 Movement(desiredPos, 1f);
 
                 NPC.ai[1] = 0; // reset animation timer
@@ -1003,7 +1003,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Timer++;
             if (Timer < startup)
             {
-                Vector2 desiredPos = Target.Center + new Vector2(Target.HorizontalDirectionTo(NPC.Center) * 100, -400);
+                Vector2 desiredPos = Target.Center + new Vector2(Target.DirectionTo(NPC.Center).X * 100, -400);
                 Movement(desiredPos, 2f);
             }
             else if (Timer == startup)
@@ -1370,7 +1370,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (!npc.IsABestiaryIconDummy)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 float glow = 6f - 3f * npc.scale;
                 if (NPC.scale < 0.95f)
                 {

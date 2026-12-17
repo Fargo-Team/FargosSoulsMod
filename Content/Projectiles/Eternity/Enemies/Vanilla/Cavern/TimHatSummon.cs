@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -77,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                 return;
             }
 
-            Projectile.direction = (int)Projectile.HorizontalDirectionTo(player.Center);
+            Projectile.direction = (int)Projectile.DirectionTo(player.Center).X.NonZeroSign();
             Projectile.spriteDirection = Projectile.direction;
             float rot = (player.Center - Projectile.Center).ToRotation();
 

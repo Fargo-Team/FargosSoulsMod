@@ -1,56 +1,58 @@
-﻿using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-    public class ElectricSpark : Particle
+    public class ElectricSpark : BaseParticle
     {
-        public override string AtlasTextureName => "FargowiltasSouls.ElectricSpark";
-        public readonly bool UseBloom;
-        public Color BloomColor;
-        public override BlendState BlendState => BlendState.Additive;
+        private static Asset<Texture2D> Texture => Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.ElectricSpark.Asset;
         public static int FadeTime => 15;
-
-        public ElectricSpark(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool useBloom = true, Color? bloomColor = null)
+        public bool UseBloom;
+        public Color BloomColor;
+        public static void Spawn(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool useBloom = true, Color? bloomColor = null)
         {
-            Position = worldPosition;
-            Velocity = velocity;
-            DrawColor = drawColor;
-            Scale = new(scale);
-            Lifetime = lifetime;
-            UseBloom = useBloom;
+            ElectricSpark p = GlobalParticlePools.ElectricSparkPool.RequestParticle();
+            p.Position = worldPosition;
+            p.Velocity = velocity;
+            p.DrawColor = drawColor;
+            p.Scale = new(scale);
+            p.Lifetime = lifetime;
+            p.UseBloom = useBloom;
             bloomColor ??= Color.White;
-            BloomColor = bloomColor.Value;
+            p.BloomColor = bloomColor.Value;
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, true);
         }
-
-        public override void Update()
+        public override void Update(ref ParticleRendererSettings settings)
         {
+            base.Update(ref settings);
+
             Velocity *= 0.95f;
             Scale *= 0.95f;
-            Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeRatio);
+            Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeCompletionRatio);
         }
-
-        public override void Draw(SpriteBatch spriteBatch)
+        public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
             Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
-            AtlasTexture lightningTexture = Texture;
+            var lightningTexture = Texture.Value;
             int lightningFrames = 5;
 
             Rectangle GetRandomLightningFrame()
             {
-                int frameHeight = lightningTexture.Frame.Height / lightningFrames;
+                int frameHeight = lightningTexture.Height / lightningFrames;
                 int frame = Main.rand.Next(lightningFrames);
-                return new(0, frameHeight * frame, lightningTexture.Frame.Width, frameHeight);
+                return new(0, frameHeight * frame, lightningTexture.Width, frameHeight);
             }
 
-            Frame = GetRandomLightningFrame();
-            spriteBatch.Draw(lightningTexture, Position - Main.screenPosition, Frame, DrawColor * Opacity, Rotation, null, Scale, SpriteEffects.None);
-            spriteBatch.Draw(lightningTexture, Position - Main.screenPosition, Frame, DrawColor * Opacity, Rotation, null, Scale * new Vector2(0.45f, 1f), SpriteEffects.None);
+            var Frame = GetRandomLightningFrame();
+            spriteBatch.Draw(lightningTexture, Position - Main.screenPosition, Frame, AdjustColorToAlphaZero(DrawColor) * Opacity, Rotation, Frame.Size() / 2, Scale, SpriteEffects.None, 0f);
+            spriteBatch.Draw(lightningTexture, Position - Main.screenPosition, Frame, AdjustColorToAlphaZero(DrawColor) * Opacity, Rotation, Frame.Size() / 2, Scale * new Vector2(0.45f, 1f), SpriteEffects.None, 0f);
 
             if (UseBloom)
-                spriteBatch.Draw(lightningTexture, Position - Main.screenPosition, Frame, BloomColor * 0.5f * Opacity, Rotation, null, Scale, SpriteEffects.None);
+                spriteBatch.Draw(lightningTexture, Position - Main.screenPosition, Frame, AdjustColorToAlphaZero(BloomColor) * 0.5f * Opacity, Rotation, Frame.Size() / 2, Scale, SpriteEffects.None, 0f);
         }
     }
 }

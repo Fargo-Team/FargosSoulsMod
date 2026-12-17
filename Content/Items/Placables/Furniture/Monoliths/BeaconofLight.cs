@@ -1,9 +1,4 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -87,7 +82,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
 
             LocalizedText name = CreateMapEntryName();
             AddMapEntry(new Microsoft.Xna.Framework.Color(101, 1299, 158), name);
-            RegisterItemDrop(ModContent.ItemType<BaronMonolith>());
+            RegisterItemDrop(ModContent.ItemType<BeaconofLight>());
 
             DustType = DustID.HallowedWeapons;
             AnimationFrameHeight = 54;

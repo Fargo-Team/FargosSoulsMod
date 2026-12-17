@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -94,7 +95,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                         Vector2 vel = (dustPos.SafeDirectionTo(npc.Bottom) * Main.rand.NextFloat(1.5f, 2.5f)).RotatedByRandom(MathHelper.PiOver4);
                         Color lightColor = Lighting.GetColor(dustPos.ToTileCoordinates());
                         float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                        new SmokeCloudParticle(dustPos, vel, Color.SandyBrown * lightLevel, 20, 0.15f, 1f).Spawn();
+                        SmokeCloudParticle.EasySpawn(dustPos, vel, Color.SandyBrown * lightLevel, 20, 0.15f, 1f);
                         Dust d = Dust.NewDustPerfect(dustPos, DustID.SandstormInABottle, newColor: Color.Lerp(Color.SandyBrown, default, 0.8f), Scale: 0.5f);
                         d.noGravity = true;
                         d.velocity = (d.position.SafeDirectionTo(npc.Bottom) * Main.rand.NextFloat(1.5f, 2.5f)).RotatedByRandom(MathHelper.PiOver4);

@@ -36,11 +36,11 @@ namespace FargowiltasSouls.Content.DrawLayers
                         modPlayer.frameMutantAura = 0;
                 }
 
-                Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantAura", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Texture2D texture = FargoTexture.Content.Bosses.MutantBoss.MutantAura.Asset.Value;
                 int frameSize = texture.Height / 19;
-                int drawX = (int)(drawPlayer.MountedCenter.X - Main.screenPosition.X);
-                int drawY = (int)(drawPlayer.MountedCenter.Y - Main.screenPosition.Y - 16 * drawPlayer.gravDir);
-                DrawData data = new(texture, new Vector2(drawX, drawY), new Rectangle(0, frameSize * modPlayer.frameMutantAura, texture.Width, frameSize), drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawPlayer.gravDir < 0 ? MathHelper.Pi : 0, new Vector2(texture.Width / 2f, frameSize / 2f), 1f, drawPlayer.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+                int drawX = (int)(drawPlayer.MountedCenter.X - Main.screenPosition.X) + (drawPlayer.direction < 0 ? 53 : 25);
+                int drawY = (int)(drawPlayer.MountedCenter.Y - Main.screenPosition.Y - 10 * drawPlayer.gravDir);
+                DrawData data = new(texture, new Vector2(drawX, drawY), new Rectangle(79 * (drawPlayer.direction < 0 ? 0 : 1), frameSize * modPlayer.frameMutantAura, texture.Width / 2, frameSize), drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawPlayer.gravDir < 0 ? MathHelper.Pi : 0, new Vector2(texture.Width / 2f, frameSize / 2f), 1f, SpriteEffects.None, 0); 
                 drawInfo.DrawDataCache.Add(data);
             }
         }

@@ -1,8 +1,8 @@
-using Fargowiltas;
 using Fargowiltas.Common.Systems;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -11,7 +11,6 @@ using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Patreon.Eight3One;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
@@ -19,15 +18,12 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 //using FargowiltasSouls.Content.Buffs.Souls;
 //using FargowiltasSouls.Content.Projectiles.Critters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Drawing;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -80,13 +76,14 @@ namespace FargowiltasSouls.Content.Items
                 {
                     player.FargoSouls().ApprenticeForceList.Add(force);
                 }
-            } else if (item.ModItem is BaseForce)
+            }
+            else if (item.ModItem is BaseForce)
             {
                 if (!player.FargoSouls().ApprenticeForceList.Contains(item.ModItem.Type))
                 {
                     player.FargoSouls().ApprenticeForceList.Add(item.ModItem.Type);
                 }
-            } 
+            }
         }
 
         public override void GrabRange(Item item, Player player, ref int grabRange)
@@ -371,8 +368,8 @@ namespace FargowiltasSouls.Content.Items
                         {
                             Vector2 vel = Main.rand.NextFloat(4, 8) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
                             Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                            Particle p = new SmallSparkle(target.Center + vel * 2, vel, color, Main.rand.NextFloat(), Main.rand.Next(12, 20), Main.rand.NextFloat(MathHelper.TwoPi), 20);
-                            p.Spawn();
+                            ParticleSpawnSettings settings = new() { SpawnPosition = target.Center + vel * 2, Velocity = vel, DrawColor = color, Scale = Vector2.One * Main.rand.NextFloat(), Lifetime = Main.rand.Next(12, 20), Rotation = Main.rand.NextFloat(MathHelper.TwoPi) };
+                            SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 20);
                         }
                         break;
                     }

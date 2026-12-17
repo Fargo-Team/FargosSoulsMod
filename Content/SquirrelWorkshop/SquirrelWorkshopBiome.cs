@@ -1,10 +1,6 @@
 using FargowiltasSouls.Content.SquirrelWorkshop.NPCs;
 using FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;

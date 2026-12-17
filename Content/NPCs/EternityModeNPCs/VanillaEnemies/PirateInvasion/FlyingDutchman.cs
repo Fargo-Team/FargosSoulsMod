@@ -1,12 +1,8 @@
-﻿using Daybreak.Common.Features.Hooks;
-using Fargowiltas;
- 
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity;
+﻿using Fargowiltas;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Pirates;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using JetBrains.Annotations;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -14,17 +10,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateInvasion
 {
@@ -121,7 +113,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             DrawShip(drawColor);
             if (BGTimer != 0 && BGEasing(BGAmount) > 0)
             {
-                spriteBatch.PrepareForShaders();
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                 //Main.NewText(Main.ColorOfTheSkies);
                 shader.Apply();
@@ -207,7 +200,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                     Main.EntitySpriteDraw(cannon.Value, cannonpos[i] + off- sharedOriginOff, new Rectangle(0, cannon.Height() / 9 * frame, cannon.Width(), cannon.Height() / 9), color, npc.rotation, new Vector2(cannon.Width(), cannon.Height() / 9) / 2 , npc.scale * scale, SpriteEffects.None);
                     if (CannonFlashes[i] > 0 && CannonFlashes[i] <= 1)
                     {
-                        spriteBatch.PrepareForShaders();
+                        spriteBatch.End();
+                        spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                         ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                         shader.Apply();
                         Main.EntitySpriteDraw(cannon.Value, cannonpos[i] + off- sharedOriginOff, new Rectangle(0, cannon.Height() / 9 * frame, cannon.Width(), cannon.Height() / 9), Color.White * CannonFlashes[i], npc.rotation, new Vector2(cannon.Width(), cannon.Height() / 9) / 2 , npc.scale * scale, SpriteEffects.None);

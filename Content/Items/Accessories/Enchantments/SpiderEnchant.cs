@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -66,12 +65,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             int spiderling = ModContent.ProjectileType<SpiderEnchantSpiderling>();
-            bool summonCrit = damageClass.CountsAsClass(DamageClass.Summon) && (hitInfo.Crit || (!player.CanSummonsCrit() && Main.rand.Next(100) < player.GetTotalCritChance(DamageClass.Summon)));
-            bool otherCrit = !damageClass.CountsAsClass(DamageClass.Summon) && hitInfo.Crit && Main.rand.NextBool(5);
+            bool summonCrit = damageClass.CountsAsClass(DamageClass.Summon) && hitInfo.Crit;
+            bool otherCrit = !damageClass.CountsAsClass(DamageClass.Summon) && hitInfo.Crit && Main.rand.NextBool(5); // 20% chance
             if (player.HasEffectEnchant<SpiderEffect>() && (summonCrit || otherCrit)
                 && (projectile == null || projectile.type != spiderling) && FargoSoulsUtil.HostCheck && player.GetCooldown<SpiderEffect>() <= 0)
             {
-                if (Main.projectile.Where(p => p.TypeAlive(spiderling) && p.owner == player.whoAmI).Count() >= 10)
+                if (Main.projectile.Count(p => p.TypeAlive(spiderling) && p.owner == player.whoAmI) >= 10)
                     return;
 
                 player.SetCooldown<SpiderEffect>(3);

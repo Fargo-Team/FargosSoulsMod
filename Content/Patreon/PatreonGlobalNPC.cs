@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Patreon
             if (npc.type == ModContent.NPCType<MutantBoss>())
             {
                 AddPatreonDrop(
-                    () => SoulConfig.Instance.PatreonDogs && !npc.As<MutantBoss>().playerInvulTriggered && Main.getGoodWorld && Main.masterMode && ModeHandler.MasochistMode,
+                    () => SoulConfig.Instance.PatreonDogs && !(npc?.ModNPC as MutantBoss).playerInvulTriggered && Main.getGoodWorld && Main.masterMode && ModeHandler.MasochistMode,
                     ModContent.ItemType<TigerFood>(),
                     1,
                     "PatreonEMode");

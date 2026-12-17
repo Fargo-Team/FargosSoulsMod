@@ -119,6 +119,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override Color? GetAlpha(Color lightColor)
         {
+            if (Projectile.Opacity > 0.25f)
+                return Color.White;
             Color color = lightColor * Projectile.Opacity;
             color.A = (byte)(255 * Projectile.Opacity);
             return color;

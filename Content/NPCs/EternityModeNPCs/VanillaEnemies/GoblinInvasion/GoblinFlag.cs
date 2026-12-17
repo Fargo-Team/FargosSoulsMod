@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+
 using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -201,7 +200,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
 
                 NPC.spriteDirection = -owner.spriteDirection;
-                NPC.Bottom = owner.Center + new Vector2(0 * owner.spriteDirection, -(owner.frame.Y / owner.frame.Height / 2) % 4);
+                NPC.Bottom = owner.Center + new Vector2(0 * owner.spriteDirection, -0);
             }
             if (NPC.ai[1] > 0)
                 NPC.ai[1] -= 1.5f;

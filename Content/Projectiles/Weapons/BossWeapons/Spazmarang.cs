@@ -60,7 +60,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             if (Ricochet)
             {
-                Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), DustID.CursedTorch, Main.rand.NextVector2Circular(5, 5), Scale: Main.rand.NextFloat(1,2));
+                Dust d = Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), DustID.CursedTorch, Main.rand.NextVector2Circular(5, 5), Scale: Main.rand.NextFloat(1,2));
+                d.noGravity = true;
                 SparkParticleEmitter.SpawnSpark(new()
                 {
                     SpawnPosition = Main.rand.NextVector2FromRectangle(Projectile.Hitbox),
@@ -146,7 +147,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             Lifetime = 7
                         });
                     }
-                    SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Pitch = 1 });
+                    SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact with { Pitch = 1 }, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item34 with { Pitch = 0.5f }, Projectile.Center);
+
 
                     NPC? n = SpazTargeting();
                     if (n!.Alive())

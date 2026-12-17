@@ -1878,7 +1878,7 @@ TerrariaSoul: {
 		''' */
 	/* RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
+		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts that buff you on hit
 		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
 		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
@@ -1893,7 +1893,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
 		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, increases item grab range, pickups grant damage reduction
 		[i:FargowiltasSouls/TimberForce] Retrieving pickups grants crit rerolls and empowers Terra Bolts to shred defense
-		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally spawn mana stars on hit, grants bestiary completion speed and shop discounts
+		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally grants mana on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		''' */
 }

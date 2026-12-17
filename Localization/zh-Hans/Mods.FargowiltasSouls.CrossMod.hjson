@@ -1,6 +1,6 @@
 SpiritReforged: {
 	Cartographer: {
-		// SquirrelWorkshop1: Right there! Hard to miss such a large and healthy tree around here. You ever wonder how those squirrels managed to build a tent way up in the leaves? Tried to ask them once, but they must've thought I was nuts, because that was what they threw at me in response!
-		// SquirrelWorkshop2: Should be... right here. Tried poking around underneath that tree once, but those roots are a maze, even for an experienced mapper like myself. What'd you think they use all that space for anyway? Always thought squirrels were primitive at best, but... well, best I don't think about it.
+		SquirrelWorkshop1: 就在那儿！在这附近，这么一棵又大又健壮的树，实在没法不注意到。你有没有想过，那些松鼠到底是怎么在高高的树叶上搭起帐篷来的？我曾经试着问过它们，可它们肯定觉得我是个橡实脑袋，因为它们回我扔过来的就是这个！
+		SquirrelWorkshop2: 应该就在……这儿。我曾经试着在那棵树底下探探，可那些树根简直像迷宫一样，就连像我这样的经验丰富的测绘者都应付不来。你觉得他们到底要那么大一片空间干什么呢？我一直以为松鼠还比较原始，不过……嗯，最好别去想这件事了。
 	}
 }

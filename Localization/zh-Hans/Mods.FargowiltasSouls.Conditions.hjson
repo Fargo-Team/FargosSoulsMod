@@ -6,7 +6,7 @@ EMode: "[s:FargowiltasSouls/EModeIcon] 在永恒模式下的掉落率"
 EModeEarlyBirdHM: "[s:FargowiltasSouls/EModeIcon] 在困难模式下的永恒模式下的的掉落率"
 EModeEarlyBirdPHM: "[s:FargowiltasSouls/EModeIcon] 在困难模式之前的永恒模式下的掉落率"
 EModeNotMaster: 这是大师或永恒模式下的掉落率
-NotEMode: "[s:FargowiltasSouls/EModeIcon] 在非永恒模式下的掉落率"
+NotEMode: 在非永恒模式下的掉落率
 TimsConcoction: "[i:FargowiltasSouls/TimsConcoction] 佩戴蒂姆的秘药时的掉落率"
 Patreon: "[i:FargowiltasSouls/RoombaPet] 作为捐赠者物品的掉落率"
 PatreonEMode: "[i:FargowiltasSouls/RoombaPet] 在永恒模式下作为捐赠者物品的掉落率"
@@ -14,7 +14,7 @@ PatreonPlant: "[i:FargowiltasSouls/RoombaPet] 在血月的丛林作为捐赠者�
 FirstKill: 在永恒模式中首次击败时掉落
 DownedCursedCoffin: 在击败咒缚灵棺后
 PostEvilEternity: 永恒模式：在任何邪恶boss被击败后
-// RabiesVaccine: Only drops if not already consumed by every player
-// Swarm: Energized boss drop rate
-// NotDownedSkeletron: Before Skeletron has been defeated
-// SnatcherSeedDrop: In the underground jungle, after any Evil Boss has been defeated
+RabiesVaccine: 仅在有任何玩家未使用时掉落
+Swarm: 过载BOSS掉落率
+NotDownedSkeletron: 在骷髅王被击败前
+SnatcherSeedDrop: 在地下丛林且任何邪恶BOSS被击败后

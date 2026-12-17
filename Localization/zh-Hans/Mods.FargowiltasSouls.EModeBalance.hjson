@@ -8,29 +8,29 @@ RodofDiscord: 混乱状态会降低你40%的伤害、防御和伤害减免
 ChaosState: 伤害、防御和伤害减免降低40%
 RodOfHarmony: 在打败突变体后才能获取
 Split: 降低分裂频率
-// EarlyPotionsWrath: Damage bonus reduced to 5% until an evil boss is defeated
-// EarlyPotionsRage: Critical strike chance bonus reduced to 5% until an evil boss is defeated
-// EarlyPotionsInferno: Inferno damage reduced by 60% and inflicts On Fire! instead of Hellfire debuff until an evil boss is defeated
-// HolyDodge: Dodge cooldown increased to 45 seconds
+EarlyPotionsWrath: 在击败邪恶BOSS前，伤害加成降低至5%
+EarlyPotionsRage: 在击败邪恶BOSS前，暴击率加成降低至5%
+EarlyPotionsInferno: 在击败邪恶BOSS前，狱火圈伤害降低60%，造成着火了！而不是狱火
+HolyDodge: 闪避冷却提高至45秒
 ZenithNone: 无削弱
 ZenithHitRate: 造成伤害的频率大幅降低，通过击败下列Boss可提高其输出能力：
 VampireKnives: 生命值高于33%时削弱吸血能力
 Zapinator: 无法堆叠弹幕伤害
 CoinGun: 铂金币和金币的伤害大幅降低，银币的伤害略微降低，铜币的伤害增加
-// OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
+OOAWaves: 重做事件波次流程，每波掉落双倍护卫奖章
 OOASet: 当你使用其他职业的武器攻击时，抵消部分召唤伤害降低惩罚
 MiningHelmet: 提高不死矿工的刷新率
 MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品
 MoonsWaves: 死亡会降低当前波数
 WhipStack: 标记伤害堆叠时效果降低
-DefensePrefix: 词缀效果调整：+5 最大生命值，但困难模式前从词缀获得的防御-1
-// ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
+DefensePrefix: 词缀效果调整：困难模式前从词缀获得的防御减少
+ArmoredPrefix: 前缀数值调整：以防御换取伤害减免
 ViolentPrefix: 词缀效果调整：不再增加近战攻速，但增加全职业攻速
-// Ironskin: Defense bonus reduced to 4 before Hardmode
+Ironskin: 在困难模式前防御加成降低至4点
 ManaPots: 魔力疾病期间无法使用，但是恢复速度提升50%
 MinionStack: 同时召唤超过3个相同召唤物时，它们的伤害会降低（超过12个后不再降低）
 SummonMulticlass: 当你使用其他职业的武器攻击时，召唤伤害降低（在撒旦军队中除外）
-// ShadowDodge: Eternity Mode: Dodge cooldown increased to 45 seconds
+ShadowDodge: 闪避冷却提高至45秒
 SwordRework: 重做阔剑挥舞动画
 SpearRework: 重做长矛挥舞动画
 PalladiumPikeRework: 增加大小，击中敌人后大幅增加生命恢复速度并恢复1点生命值（0.5秒冷却）
@@ -39,10 +39,10 @@ MythrilHalberdRework: 不攻击持续2秒后下一击造成八倍伤害，受攻
 OrichalcumHalberdRework: 对受减益伤害的敌人造成最多两倍伤害，随敌人的减益伤害增加而增加
 SuperStarCannon: 最大穿透次数降低为7次
 WarmthPotionNerf: 伤害减免效果减半且在防御后计算
-// FeatherfallPotionNerf: Decreased maximum fall speed while holding down
+FeatherfallPotionNerf: 按住下键时的最大下落速度降低
 CrossNecklaceNerf: 连续受击不会触发延长无敌时间的效果
 IceBladeFrostburn: 射弹击中敌人造成霜冻减益
-JungleRose: 增加抓人草类敌怪掉落世纪之果的几率
+JungleRose: 抓人草类敌怪最喜欢的食物
 WeatherPain: 伤害频率和最大穿透次数增加
 SniperRifle: 距离敌怪越远伤害越高，最高可翻倍
 ChlorophyteSaber: 弹幕速度更快，但命中后会减速
@@ -50,32 +50,32 @@ JackOLanternLauncher: 增加50%弹幕速度
 GolemFist: 根据拳头伸长距离造成至多三倍伤害
 Gladius: 提高命中频率以和挥舞速度一致
 FlowerPow: 花瓣发射频率增加200%
-// DynamicUpdating: Projectile damage updates dynamically
+DynamicUpdating: 弹幕伤害会动态更新
 PygmyStaff: 长矛可以穿透一次
 MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
-// AerialBane: Damage against airborne enemies decreased to 1.15x
-// ChlorophyteBullet: Homing range reduced to 0.5x
-// SporeSac: Improved projectile immunity frames
-// AvengerEmblem: Damage bonus increased by 3%
-// AmethystStaff: Bolts are faster and bounce towards enemies
-// TopazStaff: Critical strikes cause an explosion, increased base critical strike chance
-// SapphireStaff: Rapidly fires bolts in a spread
-// EmeraldStaff: Fires a large bolt with strong knockback and pierce
-// AmberStaff: Bolts boomerang back
-// RubyStaff: Bolts split in half after a duration
-// MeleeDamageBugFix: Fixed projectiles not dealing melee damage
-// VortexSet: Stealth lasts up to 7 seconds before going on cooldown
-// NebulaSet: Increased buff booster spawn cooldown
-// PossessedHatchet: Bounces off and between enemies
-// BetsysCurse: Decreased effectiveness and duration of Betsy's Curse
-// ScourgeoftheCorruptor: Eater Bites that graze an enemy at close range split into Tiny Eaters prematurely
-// BookofSkulls: Skulls travel through tiles while tracking an enemy
-// AntiSpam: Controlled projectiles hit faster
-// Tipsy: Tipsy buff additionally reduces defense by 2
-// SkyFracture: Increased projectile speed
-// FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
-// TitaniumMelee: +25% attack speed for 4 seconds after you take damage
-// AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
-// ImprovedGroundMinion: Improved minion targetting behaviour
-// ManaRegenPotion: Part of effect is now granted by default
-// Cutlass: Swings launch a ghostly cutlass
+AerialBane: 对空中敌怪伤害降低至1.15倍
+ChlorophyteBullet: 追踪范围减半
+SporeSac: 优化弹幕无敌帧
+AvengerEmblem: 增加3%伤害加成
+AmethystStaff: 弹幕速度增加并在敌人之间弹射
+TopazStaff: 暴击会引发爆炸，提高基础暴击率
+SapphireStaff: 快速发射带偏移的弹幕
+EmeraldStaff: 发射具有强力击退和穿透的大型弹幕
+AmberStaff: 弹幕会飞回
+RubyStaff: 弹幕在片刻后分裂成半
+MeleeDamageBugFix: 弹幕现在可以正确造成近战伤害
+VortexSet: 在进入冷却前，隐形模式会持续7秒
+NebulaSet: 提高强化焰生成冷却
+PossessedHatchet: 可以在敌人之间弹射
+BetsysCurse: 降低双足翼龙诅咒效果和持续时间
+ScourgeoftheCorruptor: 擦过敌人的吞噬怪咬刺会在片刻后分裂为小吞噬怪
+BookofSkulls: 骷髅头跟踪目标时可以穿墙
+AntiSpam: 弹幕不再骗伤
+Tipsy: 踉跄额外降低2点防御
+SkyFracture: 提高弹幕速度
+FlameburstSentry: 优先瞄准空中目标，弹幕更精准
+TitaniumMelee: 受伤后4秒内提高25%攻击速度
+AdamantiteMelee: 命中时增加5%攻击速度，至多增加25%，随时间衰减
+ImprovedGroundMinion: 优化仆从索敌行为
+ManaRegenPotion: 现在默认获得部分效果
+Cutlass: 挥舞会发射一把幽灵弯刀

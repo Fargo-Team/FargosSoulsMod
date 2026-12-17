@@ -4,16 +4,16 @@ Phasesaber: 晶光刃
 Butterfly: 蝴蝶
 CommonFish: 普通的鱼
 FishingTrash: 垃圾渔获
-// Fairy: Fairy
+Fairy: 仙灵
 Gem: 宝石
-// ForestFruit: Forest Fruit
-// ColorHusk: Colored Husk
-// SentryAccessory: Sentry Accessory
-// GemStaves: Gem Staff
-// HolidayWings: Holiday Wings
-// BossWings: Boss Wings
-// LunarWings: Lunar Wings
-// Phaseblade: Phaseblade
-// BionomicCluster: Bionomic Cluster
-// LithosphericLantern: Lithospheric Lantern
-// Rubblemaker: Rubblemaker
+ForestFruit: 森林水果
+ColorHusk: 染料外壳
+SentryAccessory: 哨兵配饰
+GemStaves: 宝石法杖
+HolidayWings: 节日翅膀
+BossWings: BOSS翅膀
+LunarWings: 天界翅膀
+Phaseblade: 相位剑
+BionomicCluster: 生态补剂
+LithosphericLantern: 地脉提灯
+Rubblemaker: 堆石器

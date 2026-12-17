@@ -1,19 +1,19 @@
 TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-	// DeviTip: That rebellious rodent is a real rearkicker, I'll tell you what! Its acorn assault asks for a sidestep away, its squirrel shunting a skip closer, and its snowball storm a step higher! It charges Its chains to pick at you, so just be sure to avoid getting caged! Once it loses its head, its jumps become explosive; stay on your toes and it'll fall like Troy!
+	DeviTip: 我跟你说，那只反骨的啮齿东西，可是真会从背后给你一脚！橡果齐发，要侧步外移；松鼠大跳，要轻跳贴近；雪球骤雨，再上一阶！它蓄势轮链，是一下下盯着你的方位，千万留意别被收进笼里！一旦它掉了脑袋，跳跃便会起爆；脚步不停，它自会像特洛伊那样陷落！
 	// SummonMethod: ""
 }
 
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
-	// DeviTip: It's time for everyones favorite punching bag! This royal runt refuses randomness; a pattern of three large leaps that leave you with a lowly legion of his lousy lackeys! Don't slack out on your positioning either, stagehand! Frantic movement can end this show sooner rather than later; slowly adjust to the rain and you'll do wonderfully. That obscenely oversized ooze won't know what hit him!
-	// SummonMethod: Spawn by using [i:560]
+	DeviTip: 接下来是大伙最喜欢的沙包！这个皇家小不点不喜欢随机；固定进行三次大跳，让你绕着它的那堆小跟班们团团转！站位也别松懈，场工！频繁多动只会让这场演出提前收场；慢慢顺着史莱姆雨微移，你就能做得很好。那团大得过分的粘液，到最后也不会知道是什么击中了它！
+	SummonMethod: 使用[i:560]召唤
 }
 
 EyeOfCthulhuEntry: {
 	// EntryName: "{$NPCName.EyeofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:43]
+	SummonMethod: 使用[i:43]召唤
 }
 
 CursedCoffinEntry: {
@@ -25,25 +25,25 @@ CursedCoffinEntry: {
 BrainOfCthulhuEntry: {
 	// EntryName: "{$NPCName.BrainofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by destroying 3 Crimson Hearts in the Crimson, or spawn by using [i:1331]
+	SummonMethod: 摧毁3颗猩红之地中的猩红之心后生成，或使用[i:1331]召唤
 }
 
 EaterOfWorldsEntry: {
 	// EntryName: "{$NPCName.EaterofWorldsHead}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by destroying 3 Shadow Orbs in the Corruption, or spawn by using [i:70]
+	SummonMethod: 摧毁3颗腐化之地中的暗影珠后生成，或使用[i:70]召唤
 }
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by destroying a larva in the underground Jungle, or spawn by using [i:1133]
+	SummonMethod: 摧毁地下丛林中的幼虫后生成，或使用[i:1133]召唤
 }
 
 DeerclopsEntry: {
 	// EntryName: "{$NPCName.Deerclops}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:5120]
+	SummonMethod: 使用[i:5120]召唤
 }
 
 DevianttEntry: {
@@ -55,19 +55,19 @@ DevianttEntry: {
 SkeletronEntry: {
 	// EntryName: "{$NPCName.SkeletronHead}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by invoking the Clothier's curse
+	SummonMethod: 选择老人的诅咒以召唤
 }
 
 WallOfFleshEntry: {
 	// EntryName: "{$NPCName.WallofFlesh}"
 	// DeviTip: ""
-	// SummonMethod: Spawns after throwing [i:267] into lava in the Underworld
+	SummonMethod: 在地狱中将[i:267]投入岩浆中召唤
 }
 
 QueenSlimeEntry: {
 	// EntryName: "{$NPCName.QueenSlimeBoss}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:4988]
+	SummonMethod: 使用[i:4988]召唤
 }
 
 BanishedBaronEntry: {
@@ -79,19 +79,19 @@ BanishedBaronEntry: {
 DestroyerEntry: {
 	// EntryName: "{$NPCName.TheDestroyer}"
 	// DeviTip: ""
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:556]
+	SummonMethod: 打碎一个恶魔祭坛后有小概率在夜晚生成，或使用[i:556]召唤
 }
 
 SkeletronPrimeEntry: {
 	// EntryName: "{$NPCName.SkeletronPrime}"
 	// DeviTip: ""
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:557]
+	SummonMethod: 打碎一个恶魔祭坛后有小概率在夜晚生成，或使用[i:557]召唤
 }
 
 TwinsEntry: {
-	// EntryName: The Twins
+	EntryName: 双子魔眼
 	// DeviTip: ""
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:544]
+	SummonMethod: 打碎一个恶魔祭坛后有小概率在夜晚生成，或使用[i:544]召唤
 }
 
 LifelightEntry: {
@@ -103,43 +103,43 @@ LifelightEntry: {
 PlanteraEntry: {
 	// EntryName: "{$NPCName.Plantera}"
 	// DeviTip: ""
-	// SummonMethod: Break a Plantera Bulb in the underground Jungle
+	SummonMethod: 摧毁地下丛林中的世纪之花花苞后生成
 }
 
 GolemEntry: {
 	// EntryName: "{$NPCName.Golem}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:1293] at a Lihzahrd Altar
+	SummonMethod: 在丛林蜥蜴祭坛处使用[i:1293]召唤
 }
 
 BetsyEntry: {
 	// EntryName: "{$NPCName.DD2Betsy}"
 	// DeviTip: ""
-	// SummonMethod: Spawns on the final wave of the Old One's Army after defeating Golem. Start the event by placing [i:3828] into [i:3816]
+	SummonMethod: 在击败石巨人后的撒旦军团最终波生成。将[i:3828]放入[i:3816]以开始事件
 }
 
 DukeFishronEntry: {
 	// EntryName: "{$NPCName.DukeFishron}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by fishing at the Ocean with [i:2673]
+	SummonMethod: 用[i:2673]在海洋钓鱼生成
 }
 
 EmpressOfLightEntry: {
 	// EntryName: "{$NPCName.HallowBoss}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by killing a [i:4961]
+	SummonMethod: 击杀[i:4961]后生成
 }
 
 LunaticCultistEntry: {
 	// EntryName: "{$NPCName.CultistBoss}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by killing the 4 cultists at the Dungeon
+	SummonMethod: 击杀地牢的4个邪教徒后生成
 }
 
 MoonLordEntry: {
 	// EntryName: "{$NPCName.MoonLordHead}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by defeating all 4 Celestial Pillars, or by using [i:3601]
+	SummonMethod: 摧毁所有4个天界柱后生成，或使用[i:3601]召唤
 }
 
 MutantEntry: {

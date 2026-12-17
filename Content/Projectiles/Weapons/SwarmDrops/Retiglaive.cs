@@ -322,9 +322,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Vector2 pos = Projectile.Center + (Vector2.UnitX * 20f).RotateTowards(Projectile.Center.SafeDirectionTo(n.Center).ToRotation(), 10);
-                            Vector2 vel = (n.Center - pos).RotateTowards(pos.SafeDirectionTo(n.Center).ToRotation(), 10);
-
                             int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RetiDeathray>(),
                                 (int)(Projectile.damage * RetiglaiveData.EmpoweredShotMultiplier), RetiglaiveData.Knockback, Projectile.owner, ai1: Projectile.whoAmI, ai2: n.whoAmI);
                         }

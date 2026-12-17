@@ -33,11 +33,10 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 
             FargowiltasSouls.ManageMusicTimestop(player.buffTime[buffIndex] < 5);
 
-            if (!Main.dedServ && player.whoAmI == Main.myPlayer)
+            if (!Main.dedServ)
             {
-                Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
                 var focusPos = Vector2.Zero;
-                
+
                 if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
                         && Main.npc[EModeGlobalNPC.championBoss].ai[0] == 15)
                 {
@@ -51,19 +50,84 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                 }
 
                 if (player.buffTime[buffIndex] > 60)
-                    filter.Activate(focusPos);
+                {
+                    TimeFrozenFilter.Activate(focusPos);
+                }
 
-                if (player.buffTime[buffIndex] == 90)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/ZaWarudoResume"), player.Center);
+                if ((player.whoAmI == Main.myPlayer))
+                {
+                    if (player.buffTime[buffIndex] == 90)
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/ZaWarudoResume"), player.Center);
 
-                if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)
-                    Main.WaveQuality = 1;
+                    if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)
+                        Main.WaveQuality = 1;
+                }
             }
         }
 
         public override void Update(NPC npc, ref int buffIndex)
         {
             npc.FargoSouls().TimeFrozen = true;
+        }
+    }
+
+    [Autoload(Side = ModSide.Client)]
+    public class TimeFrozenFilter : ModSystem // kill me.
+    {
+        public static bool IsActive;
+        public static Vector2 FocusPos;
+
+        public static int Timer;
+        public static int FrozeTime => 35;
+
+        public static void Activate(Vector2 focusPos)
+        {
+            FocusPos = focusPos;
+            IsActive = true;
+        }
+
+        public override void PostUpdatePlayers()
+        {
+            const string name = "FargowiltasSouls:Invert";
+            var filter = Filters.Scene[name];
+            var shader = filter.GetShader().Shader;
+
+            float opacity = Timer / (float)FrozeTime;
+
+            if (IsActive)
+            {
+                if (Timer < FrozeTime)
+                    Timer++;
+
+                if (!filter.IsActive() && !Main.dedServ)
+                {
+                    Filters.Scene.Activate(name);
+                }
+            }
+            else
+            {
+                if (Timer > 0)
+                    Timer--;
+
+                if (Timer == 0 && filter.IsActive())
+                {
+                    IsActive = false;
+                    FocusPos = default;
+                    filter.Opacity = 0;
+                    filter.Deactivate();
+                }
+            }
+
+            if (filter.IsActive())
+            {
+                shader.Parameters["opacity"]?.SetValue(opacity);
+                shader.Parameters["focusPosition"]?.SetValue(FocusPos == default ? Main.LocalPlayer.Center : FocusPos);
+                shader.Parameters["screenPosition"]?.SetValue(Main.screenPosition);
+                shader.Parameters["screenSize"]?.SetValue(Main.ScreenSize.ToVector2());
+            }
+
+            IsActive = false;
+            Timer = int.Clamp(Timer, 0, FrozeTime);
         }
     }
 }

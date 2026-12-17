@@ -30,6 +30,7 @@ namespace FargowiltasSouls.Assets.Effects.ScreenFilters
             Register("LifelightColor");
             Register("Shockwave");
             Register("ShockwaveDistort");
+            Register("BlackHoleDistortion");
         }
     }
 }

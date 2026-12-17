@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             }
             if (hiding && rope)
             {
-                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, npc.GetNPCColorTintedByBuffs(drawColor * 0.5f), -MathHelper.PiOver2, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, npc.GetRealDrawColor(drawColor * 0.5f), -MathHelper.PiOver2, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
                 return false;
             }
             if (hiding && !rope)
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 if (GenVars.crackedType == TileID.CrackedGreenDungeonBrick) type = 1;
                 if (GenVars.crackedType == TileID.CrackedPinkDungeonBrick) type = 2;
                 drawVase(npc.BottomLeft, type, drawColor);
-                spriteBatch.Draw(t.Value, npc.Top - Main.screenPosition + new Vector2(7, 18), source, npc.GetNPCColorTintedByBuffs(drawColor), 0, source.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Top - Main.screenPosition + new Vector2(7, 18), source, npc.GetRealDrawColor(drawColor), 0, source.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

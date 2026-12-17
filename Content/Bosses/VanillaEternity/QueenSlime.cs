@@ -1245,11 +1245,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 spriteEffects = SpriteEffects.FlipHorizontally;
             }
-            Color npcColor = Lighting.GetColor((int)((double)npc.position.X + (double)npc.width * 0.5) / 16, (int)(((double)npc.position.Y + (double)npc.height * 0.5) / 16.0));
-            if (npc.IsABestiaryIconDummy)
-            {
-                npcColor = npc.GetBestiaryEntryColor();
-            }
 
             Texture2D value10 = TextureAssets.Npc[npc.type].Value;
             Vector2 position7 = npc.Bottom - screenPos;
@@ -1259,7 +1254,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Rectangle rectangle3 = value10.Frame(2, 16, num54 / num53, num54 % num53);
             rectangle3.Inflate(0, -2);
             Vector2 origin4 = rectangle3.Size() * new Vector2(0.5f, 1f);
-            Color originColor = Color.Lerp(Microsoft.Xna.Framework.Color.White, npcColor, 0.5f);
+            Color originColor = Color.Lerp(Microsoft.Xna.Framework.Color.White, drawColor, 0.5f);
             if (npc.life <= npc.lifeMax / 2)
             {
                 // wings !!
@@ -1457,7 +1452,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 position7 = position7.RotatedBy(npc.rotation, npc.Bottom);
             }
             position7 -= screenPos;
-            spriteBatch.Draw(value13, position7, rectangle3, originColor, npc.rotation, origin4, npc.scale, spriteEffects ^ SpriteEffects.FlipHorizontally, 0f);
+            spriteBatch.Draw(value13, position7, rectangle3, npc.GetRealDrawColor(originColor), npc.rotation, origin4, npc.scale, spriteEffects ^ SpriteEffects.FlipHorizontally, 0f);
             return;
         }
 

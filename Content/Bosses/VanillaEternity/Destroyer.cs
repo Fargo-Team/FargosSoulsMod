@@ -1382,7 +1382,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
 
-            Main.EntitySpriteDraw(TextureAssets.Npc[npc.type].Value, npc.Center - Main.screenPosition, new Rectangle?(rectangle), drawColor, npc.rotation, rectangle.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+            Main.EntitySpriteDraw(TextureAssets.Npc[npc.type].Value, npc.Center - Main.screenPosition, new Rectangle?(rectangle), npc.GetRealDrawColor(drawColor), npc.rotation, rectangle.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
 
             Main.EntitySpriteDraw(TextureAssets.Probe.Value, npc.Center - Main.screenPosition, new Rectangle?(rectangle), Color.White * opacity, npc.rotation, rectangle.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             return false;

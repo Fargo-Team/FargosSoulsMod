@@ -591,10 +591,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             return !IsVenomEnraged ? base.GetAlpha(npc, drawColor) : new Color(255, drawColor.G / 2, drawColor.B / 2);
         }
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
-        }
         public static float DR(NPC npc) =>
             npc.GetLifePercent() < 0.5f ? 0.2f // phase 2
             : 0f; // phase 1

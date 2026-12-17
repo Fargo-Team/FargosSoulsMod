@@ -214,6 +214,8 @@ namespace FargowiltasSouls //lets everything access it without using
             return !value ^ preview;
         }
 
+        public static Color GetRealDrawColor(this NPC npc, Color drawColor) => npc.GetColor(npc.GetNPCColorTintedByBuffs(drawColor));
+
         /// <summary>
         /// Checks if the entity has line of sight to the given position
         /// </summary>

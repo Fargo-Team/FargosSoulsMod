@@ -86,9 +86,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             Vector2 origin2 = frame.Size() / 2;
             SpriteEffects flip = npc.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Color color = Color.Lerp(Color.Green, drawColor, (400 - Timer) / 300f);
+            Color color = Color.Lerp(Color.Green, npc.GetRealDrawColor(drawColor), (400 - Timer) / 300f);
             if (Timer < 100)
-                color = drawColor;
+                color = npc.GetRealDrawColor(drawColor);
 
             Main.EntitySpriteDraw(text, npc.Center - Main.screenPosition, frame, color, 0, origin2, npc.scale, flip);
             return false;

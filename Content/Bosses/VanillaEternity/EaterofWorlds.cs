@@ -1154,7 +1154,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             SpriteEffects spriteEffects = NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = new(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
 
-            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, npc.GetRealDrawColor(drawColor), NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
 
             return false;
         }

@@ -423,7 +423,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             Vector2 position = npc.Center - new Vector2(0, npc.gfxOffY + 4) - screenPos;
-            sb.Draw(armless.Value, position, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, effects, 0);
+            sb.Draw(armless.Value, position, npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, effects, 0);
 
             //Main.NewText(frameNumber);
             int[] upframes = [2, 3, 4, 9, 10, 11];
@@ -437,7 +437,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 else
                     spearGlowInterpolant -= 0.09f;
-                DrawSwordArm(npc, sb, npc.GetNPCColorTintedByBuffs(drawColor), spearGlowInterpolant, upShoulder: upframes.Contains(frameNumber), swordRect: spRect);
+                DrawSwordArm(npc, sb, npc.GetRealDrawColor(drawColor), spearGlowInterpolant, upShoulder: upframes.Contains(frameNumber), swordRect: spRect);
             }   else if(HeldProjectile == (int)WeaponType.Shield)
             {
 
@@ -449,11 +449,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 else
                     spearGlowInterpolant -= 0.09f;
-                DrawSwordArm(npc, sb, npc.GetNPCColorTintedByBuffs(drawColor), spearGlowInterpolant, upShoulder: upframes.Contains(frameNumber), swordRect: spRect, armBehind:true);
+                DrawSwordArm(npc, sb, npc.GetRealDrawColor(drawColor), spearGlowInterpolant, upShoulder: upframes.Contains(frameNumber), swordRect: spRect, armBehind:true);
                 
             }
             else
-                DrawArm(npc, sb, npc.GetNPCColorTintedByBuffs(drawColor), upShoulder: upframes.Contains(frameNumber));
+                DrawArm(npc, sb, npc.GetRealDrawColor(drawColor), upShoulder: upframes.Contains(frameNumber));
 
             return false;
         }

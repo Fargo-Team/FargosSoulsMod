@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.rotation += (float)Math.PI;
             Projectile.Animate(4 * Projectile.MaxUpdates);
 
-            Lighting.AddLight(Projectile.Center, TorchID.UltraBright);
+            Lighting.AddLight(Projectile.Center + Projectile.velocity, TorchID.UltraBright);
 
             Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.height / 3f);
             SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f) + Projectile.velocity * 0.3f, 0.953f, true);

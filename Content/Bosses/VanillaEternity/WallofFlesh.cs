@@ -1,4 +1,5 @@
 using Fargowiltas.Content.Items.Misc;
+using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Layering;
@@ -257,24 +258,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (WorldEvilAttackCycleTimer == 10 && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.UnitY, ModContent.ProjectileType<CursedDeathrayWOFS>(), 0, 0f, Main.myPlayer, Math.Sign(npc.velocity.X), npc.whoAmI);
-                        }
-
-                        if (WorldEvilAttackCycleTimer % 4 == 0)
-                        {
+                            
                             float xDistance = (2500f - 1800f * WorldEvilAttackCycleTimer / 240f) * Math.Sign(npc.velocity.X);
                             Vector2 spawnPos = new(npc.Center.X + xDistance, npc.Center.Y);
-
-                            SoundEngine.PlaySound(SoundID.Item34, spawnPos);
-
-                            const int offsetY = 800;
-                            const int speed = 14;
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * offsetY, Vector2.UnitY * -speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * offsetY / 2, Vector2.UnitY * speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * -offsetY / 2, Vector2.UnitY * -speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * -offsetY, Vector2.UnitY * speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                            }
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai0: npc.whoAmI);
                         }
                     }
                     else //ichor attack

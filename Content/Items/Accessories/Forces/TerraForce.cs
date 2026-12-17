@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<ObsidianEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 5, 10));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(8, 5, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }

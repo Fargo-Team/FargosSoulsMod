@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 11, 7, 74));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(8, 11, 7, 74));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 

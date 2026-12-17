@@ -36,7 +36,7 @@ EaterOfWorldsEntry: {
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
-	// DeviTip: ""
+	// DeviTip: Poisoned? Swim around in the honey pools with your mouth open to counteract it, most giant beehives are full of the stuff, even if you have to coax it out with explosives. As for the monarch herself, she’s fragile but nightmarishly evasive. Either lead your shots, or try to slap her with a sword while she’s dashing by!
 	SummonMethod: Сломайте личинку в подземных джунглях или используйте [i:1133]
 }
 
@@ -54,7 +54,7 @@ SkeletronEntry: {
 
 DevianttEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: You’ve been working hard; let’s goof off and stage a duel! Even things as simple as how I’m holding my weapons are important; if I’m charging at you while holding my axe out to my left, maybe don’t jump to the left unless you want to get cut in half. And it’s a shame that the nymphs have been copying my tricks lately, so the deadly hearts aren’t really much of a surprise...
 	// SummonMethod: ""
 }
 

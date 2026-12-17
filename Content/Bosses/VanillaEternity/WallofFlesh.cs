@@ -19,6 +19,7 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -65,6 +66,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int HungryTimer;
 
         public static int HungryFrequency(NPC npc) => (int)MathHelper.Lerp(60, 120, npc.GetLifePercent());
+
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            MouthAnimationType = 0;
+            frameY = 0;
+        }
         public override void FindFrame(NPC npc, int frameHeight)
         {
             if (!ModeHandler.EternityMode && !SoulConfig.Instance.BossRecolors)
@@ -77,11 +84,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (++frameY >= 4)
                 {
                     if (MouthAnimationType == (int)FrameType.ToFlesh)
-                        SetAnimationFrame(npc, (int)FrameType.FleshIdle);
+                        SetAnimationFrame((int)FrameType.FleshIdle);
                     else if (MouthAnimationType == (int)FrameType.ToStone)
-                        SetAnimationFrame(npc, (int)FrameType.StoneIdle);
+                        SetAnimationFrame((int)FrameType.StoneIdle);
                     else if (MouthAnimationType == (int)FrameType.IchorStartup)
-                        SetAnimationFrame(npc, (int)FrameType.IchorIdle);
+                        SetAnimationFrame((int)FrameType.IchorIdle);
                     else frameY = 0;
 
                 }
@@ -92,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             boundingBox = new((int)npc.position.X, (int)npc.position.Y, 142, 106);
         }
-        public void SetAnimationFrame(NPC npc, int x)
+        public void SetAnimationFrame(int x)
         {
             if (MouthAnimationType != x)
             {
@@ -224,7 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck with { PauseBehavior = PauseBehavior.PauseWithGame },
                                 npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
-                            SetAnimationFrame(npc, (int)FrameType.ToFlesh);
+                            SetAnimationFrame((int)FrameType.ToFlesh);
                         }
                         ResistDamage = false;
                     }
@@ -273,7 +280,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else //ichor attack
                     {
                         if (WorldEvilAttackCycleTimer == 10 && FargoSoulsUtil.HostCheck)
-                            SetAnimationFrame(npc, (int)FrameType.IchorStartup);
+                            SetAnimationFrame((int)FrameType.IchorStartup);
                         if (WorldEvilAttackCycleTimer % 8 == 0)
                         {
                             if (FargoSoulsUtil.HostCheck)
@@ -308,7 +315,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (!ResistDamage)
                     {
                         ResistDamage = true;
-                        SetAnimationFrame(npc, (int)FrameType.ToStone);
+                        SetAnimationFrame((int)FrameType.ToStone);
                     }
                 }
             }
@@ -571,14 +578,24 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int frameX;
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (!ModeHandler.EternityMode && !SoulConfig.Instance.BossRecolors)
+            if (!FargoSoulsUtil.EModeRespritesActive)
                 return;
             if (++frameCounter >= 5)
             {
                 frameCounter = 0;
-                if (++frameY >= 4)
+                frameY++;
+                if (frameY >= 4)
+                {
+                    if (frameX == 1)
+                        frameX = 2;
                     frameY = 0;
+                }
             }
+        }
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            frameX = 0;
+            frameY = 0;
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -640,10 +657,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.localAI[1] = -1f; //no more regular lasers
             npc.localAI[2] = 0f;
 
-
             float maxTime = 540f;
-
-            frameX = 0;
 
             if (TelegraphingLasers) //Telegraph imminent lasers with converging sparks
             {
@@ -708,7 +722,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (++ai_Timer >= maxTime)
             {
-                frameX = 1;
                 ai_Timer = 0f;
                 if (ai_State == 0f)
                     ai_State = 1f;
@@ -719,7 +732,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (ai_State > 0) //FIRE LASER
                 {
-
+                    frameX = 3;
                     Vector2 speed = Vector2.UnitX.RotatedBy(npc.ai[3]);
                     if (FargoSoulsUtil.HostCheck && PreventAttacks <= 0)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<PhantasmalDeathrayWOF>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 0, npc.whoAmI);
@@ -733,7 +746,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (ai_Timer <= 90) //still firing laser rn
                 {
-                    frameX = 1;
+                    frameX = 3;
                     RepeatingAI = true;
                     npc.AI();
                     RepeatingAI = false;
@@ -766,6 +779,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     float stopTime = maxTime - 90f;
                     if (ai_Timer == stopTime) //shoot warning dust in phase 2
                     {
+                        if (frameX != 1 && frameX != 2)
+                        {
+                            frameY = 0;
+                            frameX = 1;
+                        }
                         int t = npc.HasPlayerTarget ? npc.target : npc.FindClosestPlayer();
                         if (t != -1)
                         {

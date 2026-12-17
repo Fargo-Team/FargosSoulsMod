@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             else
             {
-                Projectile.Center = npc.Center + (npc.width - 40) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
+                Projectile.Center = npc.Center + (npc.width - 36) * Vector2.UnitX.RotatedBy(npc.rotation + (npc.direction > 0 ? 0 : MathHelper.Pi));
             }
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
@@ -78,6 +78,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 Projectile.scale = maxScale;
             }
 
+            float cachedNPCRotation = Projectile.ai[2];
+            Projectile.velocity = (cachedNPCRotation + (npc.direction > 0 ? 0 : MathHelper.Pi)).ToRotationVector2();
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
 
             float num805 = 3f;

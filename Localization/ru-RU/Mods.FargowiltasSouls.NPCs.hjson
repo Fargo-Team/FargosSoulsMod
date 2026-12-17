@@ -380,17 +380,17 @@ EMode: {
 
 RoyalSubjectVertical.DisplayName: Королевский субъект
 GelatinBouncer.DisplayName: Прыгучий слизень
-GelatinFlyer.DisplayName: Райский слизень
+GelatinFlyer.DisplayName: Райский слизень	
 CursedCoffinInactive.DisplayName: Загадочный саркофаг
 
 UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
-	// Button1: Poke
-	// Button2: Continue
-	// Button3: Okay!
-	// Hat1: Ow, jeez, my head! What's with all the gravity here?
-	// Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
+	Button1: Тыкнуть
+	Button2: Продолжить
+	Button3: Хорошо!
+	Hat1: Ай, ай-яй-яй, моя голова! Что не так со здешней гравитацией?
+	Hat2: П-подожди, а где?.. Э-э, эй, ты! Ты, кажется, обладаешь разумом. Помоги мне найти мою шляпу, и я награжу тебя!
 }
 
 ReleasedMutant: {
@@ -468,4 +468,4 @@ BabySnatcher.DisplayName: Малыш-хвататель
 FaceMonsterHead.DisplayName: Лицевой монстр
 ChipmunkAcorn.DisplayName: Жёлудь
 BrokenHero.DisplayName: Сломанный меч
-// Matthew.DisplayName: Matthew
+Matthew.DisplayName: Дуглас

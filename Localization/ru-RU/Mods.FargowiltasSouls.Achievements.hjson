@@ -100,7 +100,7 @@ ReviveAchievement: {
 
 AbominationnAchievement: {
 	FriendlyName: Несезонный овощ
-	Description: Победите Отвратта — среднего, самого страшного из трёх собратьев.
+	Description: Победите Отвратта — ужасающее существо, орудующее продвинутыми технологиями и самой погодой.
 }
 
 DevianttAchievement: {
@@ -110,7 +110,7 @@ DevianttAchievement: {
 
 MutantAchievement: {
 	FriendlyName: Ужас
-	Description: Победите Мутанта — старшего, самого сильного из трёх собратьев.
+	Description: Победите Мутанта — последнее препятствие между вами и Вечностью.
 }
 
 SoulOfEternityAchievement: {

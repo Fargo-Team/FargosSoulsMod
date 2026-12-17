@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             public static float ThrowVelocity => 55 / SpeedMultiplier;
             public static int ReturnTime => 50;
             public static int BaseDamage => 300;
-            public static float EmpoweredShotMultiplier = 2f;
+            public static float EmpoweredShotMultiplier => 0.8f;
             public static int UseTime => 60;
             public static float Knockback => 3;
             public static int OrbitingGlaiveCount => 5;

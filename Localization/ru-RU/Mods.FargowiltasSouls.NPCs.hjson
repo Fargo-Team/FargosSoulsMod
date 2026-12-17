@@ -386,8 +386,11 @@ CursedCoffinInactive.DisplayName: Загадочный саркофаг
 UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
-	UnconsciousChatButton: Проверить пульс
-	Introduction: А? В порядке ли я? Полагаю, что мой запланированный трюк с падением с неба всё же выглядел неудачно. Я Девиантт, твой новый (и более крутой, нежели тот) гид! Но сперва возьми это, оно тебе явно пригодится!
+	// Button1: Poke
+	// Button2: Continue
+	// Button3: Okay!
+	// Hat1: Ow, jeez, my head! What's with all the gravity here?
+	// Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
 }
 
 ReleasedMutant: {

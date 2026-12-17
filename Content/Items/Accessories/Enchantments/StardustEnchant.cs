@@ -96,12 +96,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 player.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = true;
 
-                if (modPlayer.freezeLength > 0 && Main.netMode != NetmodeID.Server)
+                if (modPlayer.freezeLength > 0 && !Main.dedServ)
                 {
-                    Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
-                    if (modPlayer.freezeLength > 60)
+                    if (modPlayer.freezeLength > 60) // TODO: hohwohwo how the fuck do i sync it with other clients
                     {
-                        filter.Activate(player.Center);
+                        TimeFrozenFilter.Activate(player.Center);
                     }
 
                     if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)

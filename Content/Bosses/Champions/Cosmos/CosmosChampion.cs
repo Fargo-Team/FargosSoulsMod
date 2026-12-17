@@ -2,6 +2,7 @@
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Renderers;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -392,7 +393,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         SoundEngine.PlaySound(new SoundStyle("Fargowiltas/Assets/Sounds/CityBusterExplosion") with { Pitch = 1f, Volume = 0.6f }, NPC.Center);
 
                         if (Main.LocalPlayer.active)
-                            CameraSystem.StartScreenshake(NPC.Center, 10, 3);
+                        {
+                            //CameraSystem.StartScreenshake(NPC.Center, 10, 120);
+                            ShockwaveRenderer.Spawn(new(NPC.Center, 90, 30, 0.75f));
+                        }
 
                         if (NPC.ai[3] == 0) //solar
                         {
@@ -1334,14 +1338,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                         NPC.position += player.velocity / 4f;
                     }
 
-                    if (NPC.ai[1] >= 10) //for timestop visual
-                    {
-                        if (Main.netMode != NetmodeID.Server)
-                        {
-                            Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
-                            filter.Activate(NPC.Center);
-                        }
-                    }
+                    //if (NPC.ai[1] >= 10) //for timestop visual
+                    //{
+                    //    Filter filter = Terraria.Graphics.Effects.Filters.Scene["FargowiltasSouls:Invert"];
+                    //    filter.Activate(NPC.Center);
+                    //}
 
                     if (NPC.ai[1] < 10)
                     {

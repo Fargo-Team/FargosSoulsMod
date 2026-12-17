@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using SpiritReforged.Content.Underground.Tiles;
 using System;
 using System.Collections.Generic;
 using Terraria;

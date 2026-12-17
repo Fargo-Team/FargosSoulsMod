@@ -4693,3 +4693,8 @@ CoatOfArmsHolderEmpty: {
 	DisplayName: Беличий пьедестал (Пустой)
 	// Tooltip: ""
 }
+
+WorkshopPin: {
+	// DisplayName: Workshop Pin
+	// Tooltip: ""
+}

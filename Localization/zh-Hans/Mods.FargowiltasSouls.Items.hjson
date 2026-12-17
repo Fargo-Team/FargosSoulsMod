@@ -4800,3 +4800,8 @@ CoatOfArmsHolderEmpty: {
 	// DisplayName: Squirrel Pedestal (Empty)
 	// Tooltip: ""
 }
+
+WorkshopPin: {
+	// DisplayName: Workshop Pin
+	// Tooltip: ""
+}

@@ -3,17 +3,19 @@ using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class EarthForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1f;
+        public override float DrawScaleMultiplier => 1.3f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -26,6 +28,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<AdamantiteEnchant>(),
                 ModContent.ItemType<TitaniumEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 10, 5));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)

@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<ValhallaKnightEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 9));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(8, 9));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)

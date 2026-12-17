@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
@@ -20,8 +21,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             public static int SpeedMultiplier => 2;     // All other values should automatically account for this
             public static float ThrowVelocity => 55 / SpeedMultiplier;
             public static int ReturnTime => 50;
-            public static int BaseDamage => 500;
-            public static float EmpoweredShotMultiplier = 2f;
+            public static int BaseDamage => 300;
+            public static float EmpoweredShotMultiplier => 0.8f;
             public static int UseTime => 60;
             public static float Knockback => 3;
             public static int OrbitingGlaiveCount => 5;
@@ -34,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             public static int ID => ModContent.ProjectileType<Spazmaglaive>();
             public static int SpeedMultiplier => 2;     // All other values should automatically account for this
-            public static int BaseDamage => 500;
+            public static int BaseDamage => 300;
             public static float EmpoweredDamageMultiplier => 1f;
             public static float ThrowVelocity => 70 / SpeedMultiplier;
             public static int ReturnTime => 60;
@@ -59,6 +60,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.height = 30;
             Item.useTime = RetiglaiveData.UseTime;
             Item.useAnimation = RetiglaiveData.UseTime;
+            Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = RetiglaiveData.Knockback;
@@ -66,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.shootSpeed = RetiglaiveData.ThrowVelocity;
             Item.shoot = RetiglaiveData.ID;
-            Item.UseSound = SoundID.Item1;
+            Item.UseSound = FargosSoundRegistry.GeminiReti with { Volume = 0.7f};
             Item.autoReuse = true;
         }
 
@@ -75,6 +77,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override bool CanUseItem(Player player)
         {
             Item.useTime = Item.useAnimation = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed ? RetiglaiveData.UseTime : SpazmaglaiveData.UseTime;
+            Item.UseSound = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed ? FargosSoundRegistry.GeminiReti with { Volume = 0.7f } : FargosSoundRegistry.GeminiSpaz with { Volume = 0.7f };
+            Item.useStyle = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed && player.ownedProjectileCounts[RetiglaiveData.ID] >= 5 ? ItemUseStyleID.Shoot : ItemUseStyleID.Swing;
             return true;
         }
 

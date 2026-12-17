@@ -613,7 +613,8 @@ namespace FargowiltasSouls
                         {
                             int p = reader.ReadByte();
                             int n = reader.ReadByte();
-                            Item.NewItem(Main.player[p].GetSource_OnHit(Main.npc[n]), Main.npc[n].Hitbox, ItemID.ManaCloakStar);
+                            bool tersoul = reader.ReadBoolean();
+                            Item.NewItem(Main.player[p].GetSource_OnHit(Main.npc[n]), tersoul ? Main.player[p].Hitbox : Main.npc[n].Hitbox, ItemID.ManaCloakStar);
                         }
                         break;
 

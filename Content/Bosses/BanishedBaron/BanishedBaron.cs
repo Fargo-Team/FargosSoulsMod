@@ -676,7 +676,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
 
             //hold pan until cutscene ends.
-            if (CalamityFables != null && LockVector1 != player.Center)
+            if (CrossMod.CalamityFables.Loaded && LockVector1 != player.Center)
             {
                 CameraSystem.SlideCameraToPosition(LockVector1, 0.5f);
                 CameraSystem.ZoomIn(0.5f / 3f);
@@ -692,9 +692,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
                 string composerName = "Zentaque & Azathoth";
 
-                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CalamityFables != null)
+                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CrossMod.CalamityFables.Mod != null)
                 {
-                    CalamityFables.Call("vfx.displayBossIntroCard",
+                    CrossMod.CalamityFables.Mod.Call("vfx.displayBossIntroCard",
                         Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName"),
                         Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.FablesTitle"),
                         90,
@@ -707,7 +707,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         composerName
                     );
 
-                    CalamityFables.Call("vfx.toggleUIVisibilty", false);
+                    CrossMod.CalamityFables.Mod.Call("vfx.toggleUIVisibilty", false);
                 }
 
                 HeadFrameType = (int)HeadAnimationID.ClosingMouth;

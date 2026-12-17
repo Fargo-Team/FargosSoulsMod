@@ -16,6 +16,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         public override void SetStaticDefaults()
         {
             ArmorIDs.Legs.Sets.OverridesLegs[Item.legSlot] = true;
+            ArmorIDs.Legs.Sets.IncompatibleWithFrogLeg[Item.legSlot] = true;
         }
         public override void SetDefaults()
         {

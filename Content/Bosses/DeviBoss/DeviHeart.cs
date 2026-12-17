@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
-            Main.NewText(Projectile.GetSourceNPC() != null);
+            //Main.NewText(Projectile.GetSourceNPC() != null);
             if (Projectile.GetSourceNPC() != null)
                 target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }

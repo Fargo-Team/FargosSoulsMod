@@ -1,3 +1,4 @@
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using Fargowiltas.Content.NPCs.MutantNPC;
@@ -1310,7 +1311,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public static float shouldSoundPlay2 = 0;
         void VoidRaysP1()
         {
-            Main.NewText(shouldSoundPlay2);
             if (Phase2Check())
                 return;
 
@@ -4024,19 +4024,19 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.checkDead();
 
 
-                Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.Defeat;
+                Mutant.defeatQuoteState = (int)DefeatQuote.Defeat;
                 if (ModeHandler.EternityMode)
                 {
-                    Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.Eternity;
+                    Mutant.defeatQuoteState = (int)DefeatQuote.Eternity;
                     if (!playerInvulTriggered)
-                        Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.EternityNohit;
+                        Mutant.defeatQuoteState = (int)DefeatQuote.EternityNohit;
                 }
 
                 if (ModeHandler.MasochistMode)
                 {
-                    Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.MasochistDefeat;
+                    Mutant.defeatQuoteState = (int)DefeatQuote.MasochistDefeat;
                     if (!playerInvulTriggered)
-                        Mutant.defeatQuoteState = (int)Mutant.DefeatQuote.MasochistNohit;
+                        Mutant.defeatQuoteState = (int)DefeatQuote.MasochistNohit;
                 }
 
                 if (FargoSoulsUtil.HostCheck && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()))

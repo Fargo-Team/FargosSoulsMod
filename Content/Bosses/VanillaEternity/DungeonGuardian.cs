@@ -1,6 +1,7 @@
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron;
 using FargowiltasSouls.Core.Globals;
@@ -140,9 +141,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.UnitY,
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1f, npc.target);
                         Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, -Vector2.UnitY,
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1f, npc.target);
                     }
 
                     npc.netUpdate = true;
@@ -174,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedBy(Math.PI / 3 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, -1f, npc.whoAmI);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, npc.whoAmI);
                         }
                     }
 
@@ -216,11 +217,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.UnitX.RotatedBy(Math.PI / 2 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center + 160 * Vector2.UnitY.RotatedBy(Math.PI / 2 * i), Vector2.UnitX.RotatedBy(Math.PI / 2 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center + -160 * Vector2.UnitY.RotatedBy(Math.PI / 2 * i), Vector2.UnitX.RotatedBy(Math.PI / 2 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                         }
                     }
 
@@ -262,7 +263,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.UnitX.RotatedBy(Math.PI / 8 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                         }
                     }
 
@@ -289,7 +290,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (AITimer < 700) //mindless bone spray
             {
-                if (AITimer == 541)
+                AITimer = 700; //REMOVED
+                /*if (AITimer == 541)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -324,7 +326,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     speed.Y -= Math.Abs(speed.X) * 0.2f;
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<SkeletronBone>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 4f / 20), 0f, Main.myPlayer);
-                }
+                }*/
             }
             else if (AITimer < 820) //fuck everywhere except where you're standing
             {
@@ -347,7 +349,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos, baseVel.RotatedBy(MathHelper.ToRadians(10) * j * k),
-                                        ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                        ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                                 }
                             }
                         }

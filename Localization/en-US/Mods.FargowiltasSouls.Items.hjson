@@ -1854,7 +1854,7 @@ TerrariaSoul: {
 		'''
 	RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
+		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts that buff you on hit
 		[i:FargowiltasSouls/CosmoForce] Increases movement speed, acceleration, provides light, and upgrades the effects of all worn Enchantments
 		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
 		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies have a luck-affected chance to drop extra loot
@@ -1869,7 +1869,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
 		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, increases item grab range, pickups grant damage reduction
 		[i:FargowiltasSouls/TimberForce] Retrieving pickups grants crit rerolls and empowers Terra Bolts to shred defense
-		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally spawn mana stars on hit, grants bestiary completion speed and shop discounts
+		[i:FargowiltasSouls/TimberForce] Improves hooks, occasionally grants mana on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		'''
 }
@@ -2672,7 +2672,7 @@ TwinRangs: {
 		Throws [c/ffaaaa:retinarangs] that orbit you when returning and fire lasers at the closest target
 		Up to {0} [c/ffaaaa:retinarangs] can orbit at a time
 		<right> to throw long-range [c/aaffaa:spazmarangs], which can ricochet off [c/ffaaaa:retinarangs] upon returning
-		After a ricochet, [c/aaffaa:spazmarangs] charge the strongest foe for high damage and inflict Cursed Inferno
+		After a ricochet, [c/aaffaa:spazmarangs] charge at the strongest foe for high damage and inflict Cursed Inferno
 		'Prepare for trouble!'
 		'''
 }
@@ -2865,9 +2865,10 @@ GeminiGlaives: {
 	DisplayName: Gemini Glaives
 	Tooltip:
 		'''
-		Throws 3 Spazmaglaives that rapidly tear enemies apart
-		<right> to throw 3 Retiglaives that rapidly fire lasers at the cursor
-		Alternating clicks will enhance attacks
+		Throws [c/ffaaaa:Retiglaives] that orbit you when returning and fire homing bolts at the closest target
+		Up to 5 [c/ffaaaa:Retiglaives] can orbit at a time, throwing any more will make other [c/ffaaaa:Retiglaives] fire laser beams
+		<right> to throw long-range [c/aaffaa:Spazmaglaive] to shred your enemies before quickly returning
+		Throwing [c/aaffaa:Spazmaglaives] with [c/ffaaaa:Retiglaives] active combines the two and makes them home in on enemies
 		'And make it double!'
 		'''
 }
@@ -2924,7 +2925,7 @@ OmniscienceStaff: {
 		'''
 		Summons the real twins to fight for you
 		Needs 3 minion slots
-		'The reward for a mighty rematch...''
+		'The reward for a mighty rematch...'
 		'''
 }
 
@@ -4633,11 +4634,6 @@ DragonSeed: {
 		'''
 }
 
-SquirrelWorkshopPin: {
-	DisplayName: Workshop Pin
-	Tooltip: ""
-}
-
 BeaconofLight: {
 	DisplayName: Beacon of Light
 	Tooltip: "'Harness a glimpse of the Hallow's power'"
@@ -4655,5 +4651,10 @@ CoatOfArmsHolder: {
 
 CoatOfArmsHolderEmpty: {
 	DisplayName: Squirrel Pedestal (Empty)
+	Tooltip: ""
+}
+
+WorkshopPin: {
+	DisplayName: Workshop Pin
 	Tooltip: ""
 }

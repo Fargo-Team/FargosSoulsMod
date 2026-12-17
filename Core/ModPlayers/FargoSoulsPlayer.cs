@@ -101,7 +101,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SisypheanFistCooldown = 0;
 
         public int The22Incident;
-        public bool DevianttIntroduction = false;
 
         public bool SpawnedCoffinGhost = false;
         public bool IsGrabbedBySpirit = false;
@@ -630,8 +629,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             ResetEffects();
 
             SandsofTime = wasSandsOfTime;
-
-            DevianttIntroduction = false;
 
             if (!SpawnedCoffinGhost && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
             {

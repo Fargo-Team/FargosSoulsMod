@@ -1,10 +1,11 @@
-﻿using Microsoft.CodeAnalysis;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -111,9 +112,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     for (int i = 0; i < glaives.Length; i++)
                         glaives[i].localAI[0] = 1;  // Empower all existing glaives
 
-                    // TODO: Make special sound
-                    SoundEngine.PlaySound(SoundID.NPCDeath14, Owner.Center);
-
                     Projectile.Kill();
                     return;
                 }
@@ -129,7 +127,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             NPC? target = null;
             float targetRadius = 1600;
-            if (targetWho >= 0 && Main.npc[targetWho].Alive() && Projectile.Distance(Main.npc[targetWho].Center) < targetRadius)
+            if (targetWho >= 0 && Main.npc[targetWho].Alive() && Main.npc[targetWho].CanBeChasedBy() && Projectile.Distance(Main.npc[targetWho].Center) < targetRadius)
                 target = Main.npc[targetWho];
             else
             {
@@ -156,7 +154,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     continue;
 
                 NPC other = Main.npc[g.targetWho];
-                if (other == target || !other.Alive())
+                if (other == target || !other.Alive() || !other.CanBeChasedBy())
                     continue;
 
                 float diff = MathHelper.WrapAngle(Owner.DirectionTo(other.Center).ToRotation() - angle);
@@ -247,6 +245,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     if (GlaiveIndex <= -40 * RetiglaiveData.SpeedMultiplier || Projectile.Distance(GoalPos) < 64)
                     {
                         spaz.ai[2] = 1;
+                        SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.3f}, Projectile.Center);
                         Projectile.Kill();
                     }
                 }
@@ -271,9 +270,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (!TargetExists && completion >= 1f)
                 Projectile.velocity *= 0.3f + Math.Max(0, (dist / 50f) - 5);    // Fluid movement when idle
 
+            Projectile.rotation += 0.3f / RetiglaiveData.SpeedMultiplier;
+
             // Shot logic
             if (completion >= 1f && Projectile.Distance(GoalPos) < 64)
             {
+                Projectile.noEnchantmentVisuals = true;
                 NPC? n = targetWho > -1 ? Main.npc[targetWho] : null;
                 if (n != null && n.Alive())
                 {
@@ -283,7 +285,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     // Normal shot
                     if (Timer % (RetiglaiveData.FireballFireRate * RetiglaiveData.SpeedMultiplier) == 0)
                     {
-                        //SoundEngine.PlaySound(SoundID.Item75, Projectile.Center);   // change this probably
+                        SoundEngine.PlaySound(SoundID.Item75 with { Volume = 0.5f, Pitch = 0.5f}, Projectile.Center);
                         if (Projectile.owner == Main.myPlayer)
                         {
                             var p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, (n.Center - Projectile.Center).SafeNormalize(Vector2.One) * 30f,
@@ -298,17 +300,28 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         AfterShotVelocity = Projectile.SafeDirectionTo(n.Center) * 20;
                         Projectile.netUpdate = true;
 
-                        // Visuals here
+                        for (var i = 0; i < 3; i++)
+                        {
+                            ParticleSpawnSettings spawninfo = new()
+                            {
+                                SpawnPosition = Projectile.Center,
+                                Velocity = (n.Center - Projectile.Center) * 0.02f + Main.rand.NextVector2Circular(5, 0),
+                                DrawColor = Color.Red,
+                                Scale = new(0.75f),
+                                Lifetime = 25
+                            };
+                            SparkParticleEmitter.SpawnSpark(spawninfo);
+                            SparkParticleEmitter.SpawnSpark(spawninfo with { DrawColor = Color.White, Scale = new(0.3f) });
+                        }
                     }
 
                     // Empowered shot
                     if (Empowered)
                     {
+                        SoundEngine.PlaySound(SoundID.Item91 with { Pitch = 0.5f, MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, Owner.Center);
+
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Vector2 pos = Projectile.Center + (Vector2.UnitX * 20f).RotateTowards(Projectile.Center.SafeDirectionTo(n.Center).ToRotation(), 10);
-                            Vector2 vel = (n.Center - pos).RotateTowards(pos.SafeDirectionTo(n.Center).ToRotation(), 10);
-
                             int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RetiDeathray>(),
                                 (int)(Projectile.damage * RetiglaiveData.EmpoweredShotMultiplier), RetiglaiveData.Knockback, Projectile.owner, ai1: Projectile.whoAmI, ai2: n.whoAmI);
                         }
@@ -326,7 +339,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (AfterShotTimer > 0)
                 AfterShotTimer--;
             Empowered = false;
-            Projectile.rotation += 0.3f / RetiglaiveData.SpeedMultiplier;
             Lighting.AddLight(Projectile.Center, 0.9f, 0.6f, 0.6f);
         }
 

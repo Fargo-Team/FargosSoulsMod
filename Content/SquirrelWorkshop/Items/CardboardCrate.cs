@@ -26,6 +26,7 @@ public class CardboardCrate : SoulsItem
     {
         Item.DefaultToPlaceableTile(ModContent.TileType<CardboardCrateTile>());
         Item.width = Item.height = 32;
+        Item.rare = ItemRarityID.Green;
     }
 
     public override bool CanRightClick() => true;
@@ -105,6 +106,7 @@ public class HeavyDutyCardboardCrate : SoulsItem
     {
         Item.DefaultToPlaceableTile(ModContent.TileType<HeavyDutyCardboardCrateTile>());
         Item.width = Item.height = 32;
+        Item.rare = ItemRarityID.Green;
     }
 
     public override bool CanRightClick() => true;

@@ -183,7 +183,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         }
                         Projectile.rotation = Projectile.rotation.AngleLerp(rotation, 0.2f);
 
-                        if (AttackTimer >= AttackCooldown.Rockets / 2 && AttackTimer % (AttackCooldown.Rockets / 10) == 0)
+                        if (AttackTimer >= AttackCooldown.Rockets / 2 && AttackTimer % (AttackCooldown.Rockets / 8) == 0) // 5 rockets
                         {
                             if (Projectile.owner == Main.myPlayer)
                             {

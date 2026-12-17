@@ -188,6 +188,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public static float TungstenIncreaseProjSize(Projectile projectile, FargoSoulsPlayer modPlayer, IEntitySource? source)
         {
+            // Prevents projectiles shot from size boosted sources from triggering shockwaves
+            if (source is EntitySource_ItemUse e2 && e2.Item is Item item)
+            {
+                if (FargoGlobalItem.TungstenCondition(item))
+                    projectile.FargoSouls().TungstenAffected = true;
+            }
+            else if (source is EntitySource_Parent e)
+            {
+                if (e.Entity is Item item2)
+                {
+                    if (FargoGlobalItem.TungstenCondition(item2))
+                        projectile.FargoSouls().TungstenAffected = true;
+                }
+                else if (e.Entity is Projectile sourceProj)
+                {
+                    if (sourceProj.FargoSouls().TungstenAffected)
+                        projectile.FargoSouls().TungstenAffected = true;
+                }
+            }
             if (TungstenNeverAffectsProj(projectile) || !projectile.DamageType.CountsAsClass(DamageClass.Melee))
                 return 0f;
             bool canAffect = false;

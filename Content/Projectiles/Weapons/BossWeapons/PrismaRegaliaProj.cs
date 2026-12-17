@@ -42,7 +42,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Vector2 HitboxSize = new(88 * Projectile.scale, 88 * Projectile.scale);
             Vector2 HitboxCenter = Projectile.Center + Projectile.velocity * (Projectile.Size.Length() / 2f - HitboxSize.Length() / 2f);
             hitbox = new Rectangle((int)(HitboxCenter.X - HitboxSize.X / 2f), (int)(HitboxCenter.Y - HitboxSize.Y / 2f), (int)HitboxSize.X, (int)HitboxSize.Y);
-            Projectile.EmitEnchantmentVisualsAt(HitboxCenter - (HitboxSize / 2f), hitbox.Width, hitbox.Height);
+            if (Projectile.noEnchantmentVisuals)
+                Projectile.EmitEnchantmentVisualsAt(HitboxCenter - (HitboxSize / 2f), hitbox.Width, hitbox.Height);
         }
         public float maxCharge = 60 * 2.5f;
         public override bool PreAI()
@@ -80,6 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             else
             {
                 Projectile.friendly = true;
+                Projectile.noEnchantmentVisuals = false;
                 if (chargeLevel > -1) //check once
                 {
                     Projectile.damage = (int)(Projectile.damage * (1.15f + chargeLevel / 60f)); //modify this to change damage charge

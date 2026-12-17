@@ -33,7 +33,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
             Projectile.timeLeft = 600;
             Projectile.hide = true;
-            Projectile.light = 0.5f;
 
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
@@ -94,7 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
         {
             Texture2D texture2D13 = TextureAssets.Npc[NPCID.DungeonGuardian].Value;
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture2D13);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.Lerp(lightColor, Color.White, 0.5f), texture2D13);
             return false;
         }
     }

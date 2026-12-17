@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<SpectreEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 6, 9, 52));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 6, 9, 52));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 

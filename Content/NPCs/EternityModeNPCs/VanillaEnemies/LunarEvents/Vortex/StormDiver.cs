@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             npc.lifeMax *= 5;
             npc.knockBackResist *= 0;
-            npc.npcSlots = 2;
+            npc.npcSlots = 3;
         }
 		public override void AI(NPC npc)
 		{

@@ -43,6 +43,9 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
+using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Content.Bosses.Escarghost;
+using FargowiltasSouls.Content.Bosses.Matthew;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -91,7 +94,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
-        public bool Corroding;
         public int SqueakyToyTimer;
         //        public bool Villain;
         public bool FlamesoftheCosmos;
@@ -184,7 +186,6 @@ namespace FargowiltasSouls.Core.Globals
             MagicalCurse = false;
             IvyVenom = false;
             PungentGazeTime = 0;
-            Corroding = false;
         }
         public override void SetStaticDefaults()
         {
@@ -1021,6 +1022,13 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
+            if (WorldSavingSystem.MatthewCanSpawn && spawnInfo.SpawnTileY <= Main.worldSurface && !NPC.AnyNPCs(ModContent.NPCType<Matthew>()))
+            {
+                pool[ModContent.NPCType<Matthew>()] = 2f;
+                
+            }
+                
+
             if (FargowiltasSouls.LoadWIP)
             {
                 Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
@@ -1401,9 +1409,6 @@ namespace FargowiltasSouls.Core.Globals
             {
                 modifiers.Defense.Flat += 15; //25 total ap
             }
-
-            if (Corroding)
-                modifiers.ArmorPenetration += 5;
 
             if (DeathMarked)
                 modifiers.FinalDamage *= 1.15f;

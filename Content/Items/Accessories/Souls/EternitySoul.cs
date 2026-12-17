@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(4, 6, 10));
             }
             else
-                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
+                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)

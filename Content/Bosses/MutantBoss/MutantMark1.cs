@@ -58,7 +58,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
         public float Rotation = 0.09f;
         public float Scale = -0.1f;
-        public ref float shouldSoundPlay => ref Projectile.ai[0];
         public override void AI()
         {
             if (Projectile.timeLeft > 100)
@@ -96,12 +95,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.width = Projectile.height = 208;
                 Projectile.Center = Projectile.position;
 
-                if (FargoSoulsUtil.HostCheck && Projectile.timeLeft < 64 && Projectile.timeLeft >= 63)
+                if (Projectile.timeLeft < 64 && Projectile.timeLeft >= 63)
                 {
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathray1>(), Projectile.damage, 0f, Projectile.owner);
+                    if (FargoSoulsUtil.HostCheck)
+                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Normalize(Projectile.velocity), ModContent.ProjectileType<MutantDeathray1>(), Projectile.damage, 0f, Projectile.owner);
                     Projectile.velocity = Projectile.velocity * 0.05f;
+                    MutantBoss.shouldSoundPlay2 += 1;
                 }
-                MutantBoss.shouldSoundPlay2 += 1;
+
                 if (Rotation >= 0)
                     Rotation -= 0.001f;
                 Projectile.rotation += MathHelper.Lerp(0, Rotation, Projectile.timeLeft * 0.05f);

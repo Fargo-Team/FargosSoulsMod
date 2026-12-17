@@ -764,7 +764,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
-            
             Vector2 offset = new Vector2(npc.width - 18, 0).RotatedBy(npc.rotation + 1.57079637);
             Vector2 position = npc.Center + offset;
             Texture2D flare = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
@@ -810,7 +809,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             }
 
-            if (!FargoSoulsUtil.EModeRespritesActive)
+            if (!FargoSoulsUtil.EModeRespritesActive || npc.IsABestiaryIconDummy)
                 return true;
 
             Asset<Texture2D> retinazer = TextureAssets.Npc[NPCID.Retinazer];
@@ -826,7 +825,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Asset<Texture2D> deathRayLight = FargoTexture.EModeResprites.NPC_125_alphaGlow.Asset;
 
             Color colorToUse = (reti.DeathrayState == 2 || reti.DeathrayState == 3) ? Color.Red : Phase2? Color.Yellow : Color.Purple;
-            Color rayGlowColor = npc.GetNPCColorTintedByBuffs(colorToUse * extraneousLightValue) with { A = 0 };
+            Color rayGlowColor = npc.GetAlpha(colorToUse * extraneousLightValue) with { A = 0 };
 
             DrawData laserGlow = retiDrawData with { texture = deathRayLight.Value, color = rayGlowColor };
             laserGlow.Draw(sb);
@@ -1492,7 +1491,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
-            if (!FargoSoulsUtil.EModeRespritesActive)
+            if (!FargoSoulsUtil.EModeRespritesActive || npc.IsABestiaryIconDummy)
                 return true;
 
             Asset<Texture2D> spazmatism = TextureAssets.Npc[NPCID.Spazmatism];
@@ -1511,7 +1510,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             Asset<Texture2D> alphaMask = FargoTexture.EModeResprites.NPC_126_alphaGlow.Asset;
 
-            Color alphaColor = npc.GetNPCColorTintedByBuffs(Color.Green * extraneousLightValue) with { A = 0 };
+            Color alphaColor = npc.GetAlpha(Color.Green * extraneousLightValue) with { A = 0 };
 
             DrawData alphaMaskData = spazDrawData with { texture = alphaMask.Value, color = alphaColor };
             alphaMaskData.Draw(sb);

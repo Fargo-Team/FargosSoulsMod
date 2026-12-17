@@ -133,6 +133,9 @@ namespace FargowiltasSouls //lets everything access it without using
             }
         }
 
+        /// <summary>
+        /// Forces a dust to use the texture of a different type of dust, while retaining the initial dust's movement and lighting/alpha drawing behavior.
+        /// </summary>
         public static void SetDustTexture(this Dust dust, int newDustID)
         {
             int frameX = newDustID * 10 % 1000;

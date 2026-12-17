@@ -386,8 +386,11 @@ CursedCoffinInactive.DisplayName: Mysterious Coffin
 UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
-	UnconsciousChatButton: Check for a pulse
-	Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm Deviantt, your new (and way cooler than the other) guide! Take this before you head off, I'm sure it'll be useful to you!
+	Button1: Poke
+	Button2: Continue
+	Button3: Okay!
+	Hat1: Ow, jeez, my head! What's with all the gravity here?
+	Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
 }
 
 ReleasedMutant: {
@@ -464,3 +467,5 @@ DragonSnatcher: {
 BabySnatcher.DisplayName: Baby Snatcher
 FaceMonsterHead.DisplayName: Face Monster
 ChipmunkAcorn.DisplayName: Chipmunk Acorn
+BrokenHero.DisplayName: Broken Hero
+Matthew.DisplayName: Matthew

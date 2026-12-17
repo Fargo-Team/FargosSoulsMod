@@ -97,6 +97,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     attackTimer++;
                 }
             }
+            else
+            {
+                attackTimer = 0;
+                npc.knockBackResist = npc.FargoSouls().defKnockBackResist / 10;
+                armRotation = MathHelper.ToRadians(70);
+                swordRotation = MathHelper.ToRadians(30);
+                flipSword = false;
+                int dir = Math.Sign(npc.Center.X - Main.spawnTileX * 16);
+                FargoSoulsUtil.FighterAI(npc, Goblins.WarriorSpeed, 8, targetRect: npc.Hitbox with { X = (int)npc.position.X + dir * 10 });
+                //npc.EncourageDespawn(120);
+                return false;
+            }
 
             //dont stop in the middle of animation
             if (attackTimer > -windupTime && !incremented)

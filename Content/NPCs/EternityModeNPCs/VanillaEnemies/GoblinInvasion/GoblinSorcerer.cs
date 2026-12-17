@@ -85,6 +85,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest();
+                npc.ai[0] = 0;
+                npc.localAI[0] = 0;
+                return false;
             }
             else
             {

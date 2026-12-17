@@ -238,9 +238,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 {
                     for (int i = 0; i < 16; i++)
                     {
-                        int d = Dust.NewDust(Projectile.Bottom - Vector2.UnitX * Projectile.width / 2, Projectile.width, 4, DustID.Stone);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity = -Vector2.UnitY * Main.rand.NextFloat(1, 5) + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * 1.4f;
+                        Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Stone);
+                        d.noGravity = true;
+                        d.velocity = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(0.1f, 0.5f);
                     }
                 }
             }

@@ -251,7 +251,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             int itemType = possibleBoosters[modPlayer.CosmosMoonCycle];
             if (!Main.item.Any(n => n.type == itemType))
             {
-                int n = Item.NewItem(Projectile.GetSource_FromThis(), Projectile.Hitbox, itemType, noGrabDelay: true);
+                int n = Item.NewItem(Projectile.GetSource_FromThis(), Main.player[Projectile.owner].Hitbox, itemType, noGrabDelay: true);
 
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                     NetMessage.SendData(MessageID.SyncItem, -1, -1, null, n, 1f);

@@ -1,5 +1,6 @@
 ﻿using Fargowiltas;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
@@ -42,12 +43,18 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Toggler.TryLoad();
 
-            if (DevianttIntroduction)
+            if (WorldSavingSystem.MatthewCanSpawn && !WorldSavingSystem.DownedMatthew)
+                MatthewWorld.IsSomeoneWearingMatthew = true; // matthew is wearing matthew
+
+            if (WorldSavingSystem.DownedMatthew && !ReceivedMasoGift)
             {
-                if (Player.TalkNPC?.type == ModContent.NPCType<Deviantt>() && Player.TalkNPC.HasGivenName)
+                if (Player.TalkNPC?.type == ModContent.NPCType<Deviantt>())
                 {
-                    Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.Introduction", Player.TalkNPC.GivenName);
-                    DevianttIntroduction = false;
+                    Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.HatReward", Player.TalkNPC.GivenName);
+                    ReceivedMasoGift = true;
+
+                    if (Main.netMode != NetmodeID.Server)
+                        FargowiltasSouls.Instance.Call("GiveDevianttGifts");
                 }
             }
 
@@ -434,28 +441,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (IsInADashState && Player.HasEffect<LensDashBoost>())
             {
                 float dashSpeedBoost = 0.2f * Player.velocity.X;
-                Player.position.X += dashSpeedBoost;
-                if (Collision.SolidCollision(Player.position, Player.width, Player.height))
-                    Player.position.X -= dashSpeedBoost;
-
-                if (Player.miscCounter % 2 == 0)
-                {
-                    Vector2 pos = Player.Center + new Vector2(16 * Player.velocity.Y.NonZeroSign(), Main.rand.NextFloat(-3, 3)) + Player.velocity;
-                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * Main.rand.NextFloatDirection() / 2);
-                    Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
-                    float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                    Color c = Color.Lerp(Color.Black, Color.White, 0.25f) * lightLevel;
-
-                    SparkParticleEmitter.SpawnSpark(new()
-                    {
-                        SpawnPosition = pos + vel,
-                        Velocity = vel,
-                        DrawColor = c,
-                        Scale = new Vector2(0.4f),
-                        Lifetime = Main.rand.Next(30, 61),
-                        Rotation = 10 * -vel.Y.NonZeroSign() * Player.velocity.X.NonZeroSign()
-                    });
-                }
+                if (!Collision.SolidCollision(Player.position, Player.width, Player.height))
+                    Player.position.X += dashSpeedBoost;
             }
             if (Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();

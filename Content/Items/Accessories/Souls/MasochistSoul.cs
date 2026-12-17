@@ -255,7 +255,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient<SinisterIcon>()
+             // .AddIngredient<SinisterIcon>()
             .AddIngredient<SupremeDeathbringerFairy>()
             .AddIngredient<BionomicCluster>()
             .AddIngredient<DubiousCircuitry>()

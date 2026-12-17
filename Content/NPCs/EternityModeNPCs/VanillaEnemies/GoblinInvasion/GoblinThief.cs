@@ -5,6 +5,7 @@ using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -83,8 +84,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest();
-            }
+                Timer = 0;
+                StabTimer = 0;
+                armRotation = MathHelper.ToRadians(10);
+                swordRotation = 0;
+                ShoulderOffset = new Vector2(8, 2);
+                int dir = Math.Sign(npc.Center.X - Main.spawnTileX * 16);
+                FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed, 8, targetRect: npc.Hitbox with { X = (int)npc.position.X + dir * 10 });
+                //npc.EncourageDespawn(120);
+                return false;
 
+            }
             else if ((PossibleWeapon == -1 && WeaponDurability == -1) || StabTimer > 20)
             {
                 int cooldown = 20;

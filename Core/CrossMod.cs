@@ -10,7 +10,16 @@ namespace FargowiltasSouls.Core
 
             public static bool Loaded => ModLoader.HasMod(Name);
 
-            public static Mod Mod => ModLoader.GetMod(Name);
+            public static Mod Mod => FargowiltasSouls.SpiritReforged;
+        }
+
+        public static class CalamityFables
+        {
+            public const string Name = "CalamityFables";
+
+            public static bool Loaded => ModLoader.HasMod(Name);
+
+            public static Mod Mod => FargowiltasSouls.CalamityFables;
         }
     }
 }

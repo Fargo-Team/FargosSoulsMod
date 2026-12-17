@@ -16,15 +16,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetDefaults()
         {
-            Projectile.width = 84;
-            Projectile.height = 84;
+            Projectile.width = 42;
+            Projectile.height = 42;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.penetrate = 3;
             Projectile.timeLeft = 50;
             Projectile.tileCollide = false;
-            Projectile.scale *= .5f;
             Projectile.timeLeft = 300;
 
             Projectile.usesLocalNPCImmunity = true;

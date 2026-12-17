@@ -9,7 +9,7 @@ AccursedSarcophagusBuff: {
 }
 
 BabyAbomBuff: {
-	DisplayName: Малыш Отвратикк
+	DisplayName: Малыш Отвратт
 	Description: Кикфлип на косе
 }
 
@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Присутствие Мутанта
-	Description: Получаемое здоровье и радиус грэйза снижены, уклонения отключены
+	Description: Получаемое здоровье и радиус грейза снижены, уклонения отключены
 }
 
 SoulBurnBuff: {

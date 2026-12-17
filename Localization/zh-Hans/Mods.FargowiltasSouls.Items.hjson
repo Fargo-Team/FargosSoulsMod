@@ -4776,11 +4776,6 @@ DragonSeed: {
 		''' */
 }
 
-SquirrelWorkshopPin: {
-	// DisplayName: Workshop Pin
-	// Tooltip: ""
-}
-
 BeaconofLight: {
 	// DisplayName: Beacon of Light
 	// Tooltip: "'Harness a glimpse of the Hallow's power'"

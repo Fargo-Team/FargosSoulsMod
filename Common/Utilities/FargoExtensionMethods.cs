@@ -214,7 +214,16 @@ namespace FargowiltasSouls //lets everything access it without using
             return !value ^ preview;
         }
 
-        public static Color GetRealDrawColor(this NPC npc, Color drawColor) => npc.GetColor(npc.GetNPCColorTintedByBuffs(drawColor));
+        public static Color GetRealDrawColor(this NPC npc, Color drawColor) 
+        {
+            if (npc.IsABestiaryIconDummy)
+                return drawColor;
+            Color c = npc.GetNPCColorTintedByBuffs(drawColor);
+            if (npc.color != Color.Transparent)
+                c = npc.GetColor(c); //vanilla is weird with this field, but only slimes should be using it
+
+            return npc.GetAlpha(c);
+        }
 
         /// <summary>
         /// Checks if the entity has line of sight to the given position

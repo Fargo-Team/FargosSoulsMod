@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Patreon.Potato;
+using FargowiltasSouls.Content.SquirrelWorkshop.Items;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Terraria.ID;
@@ -26,7 +27,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         public override void SetupCategories()
         {
             AddAccessoriesToCategory("Movement", [ModContent.ItemType<EurusSock>(), ModContent.ItemType<PuffInABottle>()]);
-            AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<PalmWoodEnchant>(), ItemID.Shackle]);
+            AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<PalmWoodEnchant>(), ModContent.ItemType<WoodlandCharm>()]);
             if (SoulConfig.Instance.PatreonRazor)
                 AddAccessoriesToCategory("Melee", [ModContent.ItemType<RazorContainer>()]);
         }

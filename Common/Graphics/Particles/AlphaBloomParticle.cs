@@ -33,10 +33,12 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             p.EndScale = endScale;
             p.Lifetime = lifetime;
             p.UseBloom = useExtraBloom;
+            p.ShouldDrawAdditively = true;
+            
             extraBloomColor ??= Color.White;
 
             p.BloomColor = extraBloomColor.Value;
-            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, true);
+            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts);
         }
         public override void Update(ref ParticleRendererSettings settings)
         {
@@ -48,11 +50,19 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         }
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+            Color drawColor = ShouldDrawAdditively ? AdjustColorToAlphaZero(DrawColor * Opacity) : DrawColor * Opacity;
+            Color bloomColor = ShouldDrawAdditively ? AdjustColorToAlphaZero(BloomColor * 0.4f * Opacity) : BloomColor * 0.4f * Opacity;
+
             SpriteEffects direction = Direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, Texture.Value.Size() / 2, DrawScale, direction, 0f);
+            spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, drawColor, Rotation, Texture.Value.Size() / 2, DrawScale, direction, 0f);
 
             if (UseBloom)
-                spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, BloomColor * 0.4f * Opacity, Rotation, Texture.Value.Size() / 2, DrawScale * 0.66f, direction, 0f);
+                spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, bloomColor, Rotation, Texture.Value.Size() / 2, DrawScale * 0.66f, direction, 0f);
+
+            spriteBatch.ResetToDefault();
         }
     }
 }

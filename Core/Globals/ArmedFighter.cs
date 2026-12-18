@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Core.Globals
             Asset<Texture2D> arm = ModContent.Request<Texture2D>(armTexture);
             Rectangle source = new Rectangle(0, 0, arm.Width(), arm.Height());
             if (armSource != null) source = (Rectangle)armSource;
-            DrawArm(npc, spriteBatch, arm, source, drawColor, armRotation, npc.scale, new Vector2(source.Width - 2 , source.Height / 2), upShoulder);
+            DrawArm(npc, spriteBatch, arm, source, npc.GetRealDrawColor(drawColor), armRotation, npc.scale, new Vector2(source.Width - 2 , source.Height / 2), upShoulder);
         }
         /// <summary>
         /// draws only the arm, with custom settings

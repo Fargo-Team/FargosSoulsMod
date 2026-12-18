@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void JungleAttack(Player player)
         {
             var modPlayer = player.FargoSouls();
-            if (modPlayer.ChlorophyteEnchantActive || player.ForceEffect<JungleDashEffect>())
+            if ((modPlayer.ChlorophyteEnchantActive || player.ForceEffect<JungleDashEffect>()) && player.HasEffectEnchant<JungleDashEffect>())
             {
                 if (Main.rand.NextBool(4))
                 {
@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (!modPlayer.ChlorophyteEnchantActive) // jungle
             {
-                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Hostile()))
+                foreach (NPC target in Main.npc.Where(target => target.Alive() && target.Hostile() && !target.buffImmune[ModContent.BuffType<NaturePoison>()]))
                 {
                     float range = player.ForceEffect<JungleDashEffect>() ? 500f : 200f;
                     if (!Collision.CanHitLine(player.Center, 1, 1, target.Center, 1, 1))

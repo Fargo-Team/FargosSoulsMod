@@ -234,8 +234,7 @@ HexedBuff: {
 
 IvyVenomBuff: {
 	// DisplayName: Ivy Venom
-	// Description: Losing life, will become Neurotoxin at 20 seconds
-	Transform: A sua Peçonha de Hera se tornou Neurotoxina!!
+	// Description: Losing life
 }
 
 BoneFractureBuff: {

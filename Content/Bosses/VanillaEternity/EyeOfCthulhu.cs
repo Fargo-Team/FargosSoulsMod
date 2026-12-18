@@ -473,7 +473,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (subTimer < dashStart)
                 {
                     Vector2 pos = Target.Center;
-                    Vector2 offset = Target.DirectionTo(NPC.Center).X * Vector2.UnitX * distance;
+                    Vector2 offset = Target.DirectionTo(NPC.Center).X.NonZeroSign() * Vector2.UnitX * distance;
                     float speed = 2f;
                     Movement(pos + offset, maxSpeed: 32, speedMultiplier: speed);
 
@@ -702,7 +702,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 // in emode, align for dash to pass directly over a stationary player instead of avoiding them
                 float horizOffset = ModeHandler.MasochistMode ? 400 : 400 + 160;
-                Vector2 startPos = targetCenter - NPC.DirectionTo(targetCenter).X * Vector2.UnitX * horizOffset - Vector2.UnitY * 400;
+                Vector2 startPos = targetCenter - NPC.DirectionTo(targetCenter).X.NonZeroSign() * Vector2.UnitX * horizOffset - Vector2.UnitY * 400;
                 float speed = 2f;
                 Movement(startPos, maxSpeed: 32, speedMultiplier: speed);
 

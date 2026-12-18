@@ -14,14 +14,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.HellGuardian.KEY;
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 42;
-            Projectile.height = 42;
+            Projectile.width = 80;
+            Projectile.height = 80;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
@@ -44,7 +45,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.hide = false;
             }
 
-            Projectile.rotation += 0.25f * Math.Sign(Projectile.velocity.X);
+            Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
+            Projectile.rotation = Projectile.velocity.ToRotation();
+            if (Projectile.direction < 0)
+                Projectile.rotation += (float)Math.PI;
+            Projectile.Animate(4 * Projectile.MaxUpdates);
+
+            Lighting.AddLight(Projectile.Center + Projectile.velocity, TorchID.UltraBright);
 
             Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.height / 3f);
             SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(3f, 3f) + Projectile.velocity * 0.3f, 0.953f, true);
@@ -58,33 +65,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
-            {
-                Vector2 pos = Projectile.position;
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Bone, 0, 0, 100, default, 1.5f);
-                Main.dust[dust].noGravity = true;
-            }
+
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            SpriteEffects effects = SpriteEffects.None;
-
-            for (int j = 0; j < 8; j++)
-            {
-                Texture2D t = FargoTexture.EModeResprites.NPC_68.Asset.Value;
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 8f).ToRotationVector2() * Main.rand.Next(3, 6);
-                Color glowColor = Color.MidnightBlue;
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, texture2D13.Size() / 2, Projectile.scale, effects);
-            }
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.White);
             return false;
         }
     }

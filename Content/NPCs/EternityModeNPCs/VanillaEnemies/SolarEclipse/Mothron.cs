@@ -190,7 +190,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
                     spriteBatch.ResetToDefault();
                 }
             }
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             return false;
         }
     }

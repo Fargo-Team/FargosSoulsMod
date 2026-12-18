@@ -676,7 +676,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
 
             //hold pan until cutscene ends.
-            if (CalamityFables != null && LockVector1 != player.Center)
+            if (CrossMod.CalamityFables.Loaded && LockVector1 != player.Center)
             {
                 CameraSystem.SlideCameraToPosition(LockVector1, 0.5f);
                 CameraSystem.ZoomIn(0.5f / 3f);
@@ -692,9 +692,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
                 string composerName = "Zentaque & Azathoth";
 
-                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CalamityFables != null)
+                if (Main.LocalPlayer.DistanceSQ(NPC.Center) < 2000 * 2000 && CrossMod.CalamityFables.Mod != null)
                 {
-                    CalamityFables.Call("vfx.displayBossIntroCard",
+                    CrossMod.CalamityFables.Mod.Call("vfx.displayBossIntroCard",
                         Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName"),
                         Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.FablesTitle"),
                         90,
@@ -707,7 +707,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         composerName
                     );
 
-                    CalamityFables.Call("vfx.toggleUIVisibilty", false);
+                    CrossMod.CalamityFables.Mod.Call("vfx.toggleUIVisibilty", false);
                 }
 
                 HeadFrameType = (int)HeadAnimationID.ClosingMouth;
@@ -826,7 +826,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public float camInterpolant;
         void DeathAnimation()
         {
-            HeadFrameType = (int)HeadAnimationID.Still;
+            if (HeadFrameType != (int)HeadAnimationID.Still && HeadFrameType != (int)HeadAnimationID.Inactive)
+                HeadFrameType = (int)HeadAnimationID.Still;
             const int AnimTime = 285;
             HitPlayer = false;
             Main.musicFade[Main.curMusic] = (float)Utils.Lerp(1f, 0.3f, Timer / AnimTime);
@@ -834,7 +835,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.Opacity = 1;
 
             if (Timer < 5)
-            NPC.direction = (NPC.Center.X <= player.Center.X ? 1 : -1);
+                NPC.direction = (NPC.Center.X <= player.Center.X ? 1 : -1);
             NPC.rotation = NPC.direction == -1 ? MathHelper.Pi : 0; //(float)Utils.Lerp(NPC.rotation, 0 + NPC.direction == -1 ? 0 : 0, Timer / AnimTime);
 
             if (Timer <= 25)
@@ -848,15 +849,45 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             CameraSystem.SlideCameraToPosition(NPC.Center, camInterpolant);
             CameraSystem.ZoomIn(0.7f / 8);
 
+            if (WillburFrameType == (int)WillburAnimationID.Stare && FargoSoulsUtil.HostCheck)
+            {
+                if (WillburFrameY == 5 && WillburFrameCounter <= 0)
+                    SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f }, NPC.Center);
+            }
+
+            if (Timer >= 15 && Timer <= 120)
+            {
+                if (Main.rand.NextBool(3))
+                {
+                    Vector2 sparkPosition = NPC.Top;
+                    Vector2 sparkVelocity = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.2f) * Main.rand.NextFloat(3, 13);
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = sparkPosition,
+                        Velocity = sparkVelocity,
+                        DrawColor = Color.Pink,
+                        Scale = new(0.45f, 1.2f),
+                        Lifetime = Main.rand.Next(10, 25)
+                    });
+                }
+            }
+            
+
             if (Timer == 120)
             {
-                //if (FargoSoulsUtil.HostCheck)
-                //    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.6f }, NPC.Center);
-                ShakeDuration = 3000;
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Vector2 position = NPC.Top - new Vector2(0, 800);
+                    Vector2 velocity = position.SafeDirectionTo(NPC.Center);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), position, velocity, ModContent.ProjectileType<BaronLightningStrike>(), 0, 0, Main.myPlayer, ai2: 840); 
+                    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.6f }, NPC.Center);
+                }
+                ShakeDuration = 30;
                 ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
                 WingFrameType = (int)WingAnimationID.InactiveThruster;
                 EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
                 WillburFrameType = (int)WillburAnimationID.Shock;
+                HeadFrameType = (int)HeadAnimationID.Inactive;
             }
 
             if (Timer == 155)

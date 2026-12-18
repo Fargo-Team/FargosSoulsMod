@@ -1,6 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
- 
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
@@ -32,8 +31,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
-            Item.useAnimation = 5;
-            Item.useTime = 5;
+            Item.useAnimation = 4;
+            Item.useTime = 4;
             Item.width = 54;
             Item.height = 14;
             Item.shoot = ModContent.ProjectileType<HellSkull2>();
@@ -47,21 +46,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool AltFunctionUse(Player player) => true;
 
-        public override bool CanUseItem(Player player)
-        {
-            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
-            {
-                Item.useAnimation = 40;
-                Item.useTime = 40;
-            }
-            else
-            {
-                Item.useAnimation = 4;
-                Item.useTime = 4;
-            }
-            return base.CanUseItem(player);
-        }
-
+        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
+        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
         private int counter;
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {

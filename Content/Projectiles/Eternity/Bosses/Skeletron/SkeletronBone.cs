@@ -25,7 +25,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
         {
             Projectile.CloneDefaults(ProjectileID.SkeletonBone);
             AIType = ProjectileID.SkeletonBone;
-            Projectile.light = 1f;
             Projectile.scale = 1.5f;
             Projectile.timeLeft = 240;
             Projectile.tileCollide = false;

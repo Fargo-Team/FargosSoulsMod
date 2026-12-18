@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
                 if (SwoopTimer <= startupEnd) // startup movement
                 {
-                    Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
+                    Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X.NonZeroSign() * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
                     float maxSpeed = 18f;
                     float accel = 0.6f;
                     float decel = 0.8f;
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                 if (SwoopTimer > swoopEnd && SwoopTimer <= endlagEnd)
                 {
                     npc.velocity *= 0.96f;
-                    Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
+                    Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X.NonZeroSign() * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
                     float maxSpeed = 8f;
                     float accel = 0.25f;
                     float decel = 0.5f;

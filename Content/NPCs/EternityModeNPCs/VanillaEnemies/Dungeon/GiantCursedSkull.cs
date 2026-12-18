@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (npc.rotation < -MathHelper.PiOver2 || npc.rotation > MathHelper.PiOver2) effects = SpriteEffects.FlipVertically;
             if (npc.ai[2] > 0) frame.Y = t.Height() / 6 * 3;
             else drawColor = Color.White;
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, frame, npc.GetRealDrawColor(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             return false;
         }
         public override bool SafePreAI(NPC npc)

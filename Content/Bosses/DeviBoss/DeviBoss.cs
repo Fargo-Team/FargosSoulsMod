@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using Fargowiltas.Content.NPCs.DevianttNPC;
 using FargowiltasSouls.Assets.Sounds;
@@ -32,6 +29,10 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -410,6 +411,21 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 if (++Timer > 180)
                 {
+                    Deviantt.defeatQuoteState = (int)DefeatQuote.Defeat;
+                    if (ModeHandler.EternityMode)
+                    {
+                        Deviantt.defeatQuoteState = (int)DefeatQuote.Eternity;
+                        if (!playerInvulTriggered)
+                            Deviantt.defeatQuoteState = (int)DefeatQuote.EternityNohit;
+                    }
+
+                    if (ModeHandler.MasochistMode)
+                    {
+                        Deviantt.defeatQuoteState = (int)DefeatQuote.MasochistDefeat;
+                        if (!playerInvulTriggered)
+                            Deviantt.defeatQuoteState = (int)DefeatQuote.MasochistNohit;
+                    }
+
                     int deviType = ModContent.NPCType<Deviantt>();
                     if (FargoSoulsUtil.HostCheck && !NPC.AnyNPCs(deviType))
                     {

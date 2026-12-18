@@ -2924,7 +2924,7 @@ OmniscienceStaff: {
 	Tooltip:
 		'''
 		Summons the real twins to fight for you
-		Needs 3 minion slots
+		Needs 2 minion slots
 		'The reward for a mighty rematch...'
 		'''
 }
@@ -3487,7 +3487,7 @@ UmbraRegalia: {
 }
 
 CoffinPainting: {
-	DisplayName: Coffin Painting
+	DisplayName: Ancient Stele
 	Tooltip: ""
 }
 
@@ -4634,11 +4634,6 @@ DragonSeed: {
 		'''
 }
 
-SquirrelWorkshopPin: {
-	DisplayName: Workshop Pin
-	Tooltip: ""
-}
-
 BeaconofLight: {
 	DisplayName: Beacon of Light
 	Tooltip: "'Harness a glimpse of the Hallow's power'"
@@ -4656,5 +4651,10 @@ CoatOfArmsHolder: {
 
 CoatOfArmsHolderEmpty: {
 	DisplayName: Squirrel Pedestal (Empty)
+	Tooltip: ""
+}
+
+WorkshopPin: {
+	DisplayName: Workshop Pin
 	Tooltip: ""
 }

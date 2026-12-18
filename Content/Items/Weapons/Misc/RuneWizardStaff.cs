@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         }
         public override void SetDefaults()
         {
-            Item.damage = 101; // wizard
+            Item.damage = 77;
             Item.DamageType = DamageClass.Magic;
             Item.width = 48;
             Item.height = 64;

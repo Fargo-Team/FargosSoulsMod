@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 Asset<Texture2D> t = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.RuneWizard_Armless.Asset;
                 spriteBatch.Draw(t.Value, npc.Bottom - Main.screenPosition, new Rectangle(0, 0, t.Width(), t.Height() / 3), drawColor, 0, new Vector2(t.Width()/2,t.Height()/3-4), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
                 ShoulderOffset = new Microsoft.Xna.Framework.Vector2(9, 1);
-                DrawArm(npc, spriteBatch, drawColor);
+                DrawArm(npc, spriteBatch, npc.GetRealDrawColor(drawColor));
                 return false;
             }
             //DrawArm(npc, spriteBatch, drawColor);

@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 
             float x = (attackTimer + 40) / 40f * 0.6f;
 
-            DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), (attackTimer > -windupTime && attackTimer < 0) ? x : 0, upShoulder: upShoulder);
+            DrawSwordArm(npc, spriteBatch, npc.GetRealDrawColor(drawColor), (attackTimer > -windupTime && attackTimer < 0) ? x : 0, upShoulder: upShoulder);
             return false;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)

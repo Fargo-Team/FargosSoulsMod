@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     SpawnPosition = Projectile.Center,
                     Velocity = rot.ToRotationVector2() * 0.01f,
                     DrawColor = Color.OrangeRed,
-                    Scale = new(5f),
+                    Scale = new(3f, 5f),
                     Lifetime = 30
                 });
             }

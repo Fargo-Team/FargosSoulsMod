@@ -56,10 +56,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
             Timer = binaryReader.ReadInt32();
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
         }
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
-        }
         private static ParticlePool<EvilGibParticle> particlePool = new(25, () => new EvilGibParticle());
         public override bool PreAI(NPC npc)
         {

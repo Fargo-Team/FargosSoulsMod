@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 Texture2D bTexture = TextureAssets.Npc[npc.type].Value;
                 Rectangle bFrame = npc.frame;
                 SpriteEffects flip = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                Main.EntitySpriteDraw(bTexture, npc.Center - screenPos, bFrame, drawColor, npc.rotation, new Vector2(bFrame.Width / 2, bFrame.Height / 2), npc.scale, flip);
+                Main.EntitySpriteDraw(bTexture, npc.Center - screenPos, bFrame, npc.GetRealDrawColor(drawColor), npc.rotation, new Vector2(bFrame.Width / 2, bFrame.Height / 2), npc.scale, flip);
                 Vector3 color = Color.SkyBlue.ToVector3();
                 Lighting.AddLight(npc.Center, color);
 
@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 Rectangle frame = new(0, 0, texture.Width, texture.Height);
                 Vector2 drawpos = npc.Center - screenPos + Main.rand.NextVector2CircularEdge(1, 1);
                 float rot = npc.rotation + (AttackTimer - 180) * npc.spriteDirection;
-                Main.EntitySpriteDraw(texture, drawpos, frame, npc.GetNPCColorTintedByBuffs(drawColor * 0.7f), rot, frame.Size() / 2f, npc.scale * 0.8f * scale, flip);
+                Main.EntitySpriteDraw(texture, drawpos, frame, npc.GetRealDrawColor(drawColor * 0.7f), rot, frame.Size() / 2f, npc.scale * 0.8f * scale, flip);
 
                 return false;
             }

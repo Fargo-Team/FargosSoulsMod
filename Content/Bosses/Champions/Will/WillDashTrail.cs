@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
             Shader.Apply();
 
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
             return false;
         }
 

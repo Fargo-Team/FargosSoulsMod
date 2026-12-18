@@ -1,124 +1,124 @@
 AeolusBootsAchievement: {
-	// FriendlyName: Infinity +1 Boots
-	// Description: Obtain the Aeolus Boots, the finest soles in all of the lands.
+	FriendlyName: 无限+1之靴
+	Description: 获得风神之靴，这是普天之下最好的靴子。
 }
 
 LifelightAchievement: {
-	// FriendlyName: Heaven Piercer
-	// Description: Defeat Lifelight, the Hallow's shiniest treasure hoarder.
+	FriendlyName: 白虹贯日
+	Description: 击败飘渺游光，它是神圣之地最闪亮的宝藏囤积者。
 }
 
 CursedCoffinAchievement: {
-	// FriendlyName: Tomb Raider
-	// Description: Defeat the Cursed Coffin, the restless collection of countless souls.
+	FriendlyName: 古墓丽影
+	Description: 击败咒缚灵棺，它是无数亡魂不得安息的囚笼。
 }
 
 EnchantmentAchievement: {
-	// FriendlyName: Enchanted
-	// Description: Obtain an Enchantment, a powerful embodiment of an armor set's true potential.
+	FriendlyName: 点石成魔
+	Description: 获得一个魔石，这是一套盔甲真正潜力的强大化型。
 }
 
 ForceAchievement: {
-	// FriendlyName: Forceful
-	// Description: Obtain a Force, an enhanced conglomeration of Enchantments.
+	FriendlyName: 强而有力
+	Description: 获得一个力，这是众多魔石的强化凝聚。
 }
 
 SoulAchievement: {
-	// FriendlyName: Spiritual
-	// Description: Obtain a Soul, the culmination of a skill set for those most adept.
+	FriendlyName: 炼气化魂
+	Description: 获得一个魂，这是臻至化境者的诸般技艺之顶峰。
 }
 
 EridanusAchievement: {
-	// FriendlyName: Underdog Upset
-	// Description: Defeat Eridanus.
+	FriendlyName: 以下克上
+	Description: 击败厄里达诺斯，宇宙英灵。
 }
 
 FirstEternityBossAchievement: {
-	// FriendlyName: Long Road Ahead
-	// Description: Defeat your first boss on Eternity Mode.
+	FriendlyName: 前路漫漫
+	Description: 击败你的第一个永恒模式BOSS。
 }
 
 PenetratorAchievement: {
-	// FriendlyName: New Boss in Town
-	// Description: Obtain the Penetrator, a weapon forged of creation and destruction.
+	FriendlyName: 新BOSS上任
+	Description: 获得洞察者，以创生与毁灭所铸就的武器。
 }
 
 SparklingLoveAchievement: {
-	// FriendlyName: With All Your Love
-	// Description: Obtain the Sparkling Love, a weapon forged of adoration and heartbreak.
+	FriendlyName: 饱含爱意
+	Description: 获得闪闪发光的爱，以爱慕与心碎所铸就的武器。
 }
 
 StyxGazerAchievement: {
-	// FriendlyName: Laevateinn
-	// Description: Obtain the Styx Gazer, a weapon forged of fear and trickery.
+	FriendlyName: 莱瓦汀
+	Description: 获得冥河凝视，以恐惧与诡骗所铸就的武器。
 }
 
 SwarmWeaponAchievement: {
-	// FriendlyName: Test Your Might
-	// Description: Using one of the potent energizers, craft yourself a weapon most powerful to add to your arsenal.
+	FriendlyName: 一试锋芒
+	Description: 用一种效力强劲的强化剂，为自己打造一把神兵利器，纳入武器库。
 }
 
 PerfectParryAchievement: {
-	// FriendlyName: Dodging Is Optional
-	// Description: Perfectly time your parry using Silver Enchant or similar and reap the benefits!
+	FriendlyName: 懦夫才躲
+	Description: 用银魔石或差不多的玩意完美招架并饱收增益！
 }
 
 SuperAttackAchievement: {
-	// FriendlyName: 632146P
-	// Description: Unleash a powerful attack whilst wearing the Nekomi or Styx armor sets.
+	FriendlyName: 632146P
+	Description: 穿着猫猫睡衣或冥河套装时释放一次强力攻击。
 }
 
 FiftyDeathToEternityBossAchievement: {
-	// FriendlyName: Capability Conundrum
-	// Description: Die fifty times to Eternity Mode bosses.
+	FriendlyName: 不自量力
+	Description: 死于永恒模式BOSS50次。
 }
 
 BanishedBaronAchievement: {
-	// FriendlyName: Back For Blood
-	// Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
+	FriendlyName: 喋血复仇
+	Description: 击败放逐遗爵，它是对猪鲨的拙劣模仿。
 }
 
 MasochistCompletionAchievement: {
-	// FriendlyName: Analgesia
-	// Description: Embrace Masochism.
+	FriendlyName: 不痛不痒
+	Description: 拥抱受虐。
 }
 
 EternityCompletionAchievement: {
-	// FriendlyName: Lemniscate
-	// Description: Embrace Eternity.
+	FriendlyName: 永恒之结
+	Description: 拥抱永恒。
 }
 
 TrojanSquirrelAchievement: {
-	// FriendlyName: Smarter Than They Look
-	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of timbers from all over the land.
+	FriendlyName: 不可貌相
+	Description: 击败特洛伊松鼠，它是汇集万方梁木拼就的巍然奇械。
 }
 
 ReviveAchievement: {
-	// FriendlyName: Down But Not Out
-	// Description: Win a boss fight after having your life saved by a revive.
+	FriendlyName: 还能再战
+	Description: 在复活后赢下一场BOSS战。
 }
 
 AbominationnAchievement: {
-	// FriendlyName: Out of Season
-	// Description: Defeat Abominationn, a terrifying presence carrying advanced weaponry and the power of weather itself.
+	FriendlyName: 不合时令
+	Description: 击败憎恶，他手握尖端兵器，举手投足间便能呼风唤雨，令人胆寒。
 }
 
 DevianttAchievement: {
-	// FriendlyName: Curtain Fall
-	// Description: Defeat Deviantt, a young and eccentric performer and playwright during her grandest new play.
+	FriendlyName: 谢幕
+	Description: 击败戴薇安，她是自编自演，新锐怪僻的剧作家，时值她最盛大的新戏开幕。
 }
 
 MutantAchievement: {
-	// FriendlyName: Monstrosity
-	// Description: Defeat Mutant, the last thing standing between you and your ascension towards eternal power.
+	FriendlyName: 畸变体
+	Description: 击败突变体，他是横亘在你与永恒之力之间的最后一道屏障。
 }
 
 SoulOfEternityAchievement: {
-	// FriendlyName: Apotheosis
-	// Description: Coalesce the Soul of Eternity.
+	FriendlyName: 神化
+	Description: 集众魂之大成，凝为永恒之魂。
 }
 
 FarceAchievement: {
-	// FriendlyName: Farce
-	// Description: Equip all of a Force's constituent Enchantments at once to show your commitment to the elements!
+	FriendlyName: 强而有戏
+	Description: 将一个力的所有组成魔石一股脑塞进装备栏，以示你对元素的忠诚！
 }

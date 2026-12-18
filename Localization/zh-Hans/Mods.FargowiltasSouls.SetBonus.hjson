@@ -1,24 +1,23 @@
-/* Squirrel:
+Squirrel:
 	'''
-	Increases jump height, building up the longer you stay grounded
-	Increased movement speed after moving in the same direction for 3 seconds
-	''' */
-/* BrambleBattlemage:
+	提高跳跃高度，在地面上越久加成越高
+	向一个方向移动超过3秒后提高移动速度
 	'''
-	Your attacks are accompanied by a magic slash once per second, consuming mana and dealing magic damage
-	Melee weapon swings steal mana
-	Your other mana regeneration is reduced, but increases the closer you are to enemies
-	Halved the mana restoration of mana potions
-	''' */
+BrambleBattlemage:
+	'''
+	你的攻击会伴随每秒1次的魔法挥砍，消耗魔力并造成魔法伤害
+	近战武器挥砍会偷取魔力
+	降低其他来源的魔力再生，但你靠近敌怪时改为提高
+	魔力药水回复量减半
+	'''
 Nekomi:
 	'''
-	增加7%手持武器职业伤害和该职业暴击率
 	增加1个召唤栏位
 	增加闪烁崇心的擦弹半径
-	擦弹以暂时积蓄能量
+	擦弹积蓄猫猫能量
 	受伤时消耗能量，增加生命恢复速度
-	双击{0}以消耗能量，释放吸血爱心
-	能量蓄满时会挥舞象征着爱与正义的恶魔之斧，恶魔之斧在困难模式中加强
+	双击{0}消耗能量以治疗
+	能量蓄满时会挥舞象征着爱与正义的恶魔之斧
 	'''
 Gaia:
 	'''
@@ -53,23 +52,22 @@ EridanusOn:
 Styx:
 	'''
 	增加20%手持武器职业的伤害
-	攻击敌人以积蓄冥河能量
+	攻击敌人或擦弹以积蓄冥河能量
 	受伤时消耗冥河能量，减免一部分伤害
-	双击{0}键以消耗能量，释放追踪镰刀
+	双击{0}消耗能量以治疗
 	能量蓄满时会释放出冥狱魔剑
 	'''
 Mutant:
 	'''
-	召唤会向周围的敌怪发射激光的幻影球
-	召唤幽灵憎恶与你一同战斗
-	攻击会造成狱火和噬神者减益
-	你复活时会爆发出巨大的幻影死亡射线
+	幻影球会向附近的敌人发射死亡射线
+	幽灵憎恶与你并肩作战
+	每次复活时，你都会爆发出巨大的幻影死亡射线
 	增加20%武器使用速度
 	'''
-/* Adept:
+Adept:
 	'''
-	{0}% increased summon damage
-	Being close to your sentries increases summon tag critical strike chance by {1}%
-	Allies close to your sentries instead gain {2} defense and {3}% critical strike chance
-	''' */
-// Explorer: Increased movement speed, life regeneration and +20% mining speed after 5 seconds of not taking damage
+	增加{0}%召唤伤害
+	靠近你的哨兵时提高{1}%召唤标记暴击率
+	靠近你的哨兵的队友改为获得{2}防御和{3}%暴击率
+	'''
+Explorer: 5秒不受伤害后提高移动速度，生命再生和20%挖掘速度

@@ -1,29 +1,29 @@
-// SoulToggler: Effect Toggles
-// ActiveSkillMenu: Active Skills
-// CraftingTreeMenu: Crafting Tree
+SoulToggler: 效果控件
+ActiveSkillMenu: 主动技能
+CraftingTreeMenu: 合成树
 
 DeviQuestBoard: {
-	// Menu: Quest Board
-	// Title: Quest Board
-	// InfoBlank: Select a Quest!
-	// TaskButton: Tasks
-	// RewardButton: Rewards
-	// SubmitButton: Submit
-	// TasksHeader: Current Tasks
-	// RewardsHeader: Completion Rewards
+	Menu: 任务面板
+	Title: 任务面板
+	InfoBlank: 选择一个任务！
+	TaskButton: 任务
+	RewardButton: 奖励
+	SubmitButton: 提交
+	TasksHeader: 当前任务
+	RewardsHeader: 完成奖励
 }
 
 StatSheet: {
-	// AttackSpeed: Attack Speed: {0}%
-	// SummonCritical: Summon Critical: {0}%
+	AttackSpeed: 攻击速度：{0}%
+	SummonCritical: 召唤暴击：{0}%
 }
 
-// Biomes.SquirrelWorkshop: Squirrel Workshop
+Biomes.SquirrelWorkshop: 松鼠工坊
 Standard: 标准模式
 Eternity: 永恒模式
-// EternityShort: Eternity
+EternityShort: 永恒
 Masochist: 受虐模式
-// MasochistShort: Masochist
+MasochistShort: 受虐
 EternityEnabled: 永恒模式已开启
 MasochistEnabled: 受虐模式已开启
 EternityDisabled: 永恒模式已关闭
@@ -32,22 +32,22 @@ RightClickSelectDifficulty: 右键单击以选择难度
 HoldShift: 按住Shift阅读更多内容
 Close: 关闭
 OpenKeybinds: 打开控件页面
-// ActiveSkillMenuButton: Open Active Skills
+ActiveSkillMenuButton: 打开主动技能菜单
 // ModName: "[c/00FFFF:Fargo's Souls] "
-// ThreatTeleportDeny: Defeat the current threat before you can teleport here!
+ThreatTeleportDeny: 先击败当前的威胁，否则无法传送到此处！
 
 TitleLinks: {
-	// Patreon: Patreon
-	// Github: Github
+	Patreon: Patreon
+	Github: Github
 }
 
 Controls: {
-	// LeftClick: Left Click
-	// RightClick: Right Click
+	LeftClick: 左键
+	RightClick: 右键
 }
 
-// EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
-// MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Eternity & Master Mode)
+EternityDescriptionShort: 预期的Fargo体验。（要求专家模式）
+MasochistDescriptionShort: 极其高难的挑战。（要求永恒和大师模式）
 ExpandedStandard:
 	'''
 	禁用永恒或受虐模式
@@ -77,12 +77,13 @@ MasochistOption:
 	'''
 ExpandedFeatures:
 	'''
-	- 重制的Boss和敌人，使其更加强大
+	- 重制的Boss和敌人，以及其他机制
 	- 启用大师模式掉落
 	- 新的永恒专属物品掉落
 	- 戴薇安提供新手礼包和一些基于进度的建议
-	- 增强玩家基础属性并将玩家伤害减免限制在75%以下
-	- 不攻击时减益效果会更快消失
+	- 增强玩家基础属性，以满生命值复活
+	- 玩家伤害减免现在乘算叠加，而不是加算
+	- 不攻击时减益效果会更快消失，你不会死于伤害性减益
 	- 调整某些物品的功能和强度
 	'''
 MasochistMultiplayer: - 在受虐多人模式中，每个玩家在每场Boss战中只能重生一次
@@ -98,58 +99,58 @@ DisplayAll: 显示全部饰品效果
 DisplayEquipped: 显示已装备的饰品效果
 SearchText: 搜索……
 MainMenu: Fargo's
-// BaronMenu: Riptide
+BaronMenu: 激流
 SelectDifficulty: 选择难度
 NoRespawn: 禁止重生：在{0}多人模式中每个玩家每场Boss战只能重生一次！
-// GameModeCategory: Game Modes
-/* TogglesEternity:
+GameModeCategory: 游戏模式
+TogglesEternity:
 	'''
-	Toggles the Eternity Mode, which overhauls many parts of the game. 
-	If combined with Master Mode, toggles Masochist Mode.
-	''' */
-// SquirrelWorkshop: Squirrel Workshop
-// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
-// SnatcherDen: Snatcher Dens
-// TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
-// SquirrelWorkshopGen: Constructing a squirrely hideout...
-// ChestLootChanges: Chest Loot Changes
-// TogglesChestLootChanges: Toggles various changes to chest loot.
-// ChestLootChangesGen: Adding shinies to containers...
+	开关永恒模式，此模式会从里到外彻底重构游戏。
+	如果和大师模式一同开启，改为开关受虐模式。
+	'''
+SquirrelWorkshop: 松鼠工坊
+TogglesSquirrelWorkshop: 开关松鼠工坊，一个前期地牢结构
+SnatcherDen: 抓人草巢穴
+TogglesSnatcherDen: 开关抓人草巢穴，一个小型地下丛林迷你BOSS结构
+SquirrelWorkshopGen: 正在建造毛绒绒的藏身处……
+ChestLootChanges: 宝箱战利品改动
+TogglesChestLootChanges: 开关向宝箱战利品的各种改动
+ChestLootChangesGen: 正在往宝箱中添加亮闪闪
 
 EModeAdvisor: {
-	// Summon: Summon Method
-	// NoneText: No Recommendations
-	// NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
-	// NotUnlockedDevi_0: Um, let's come back to this one later!
-	// NotUnlockedDevi_1: I'm not sure you're ready for this one...
-	// NotUnlockedDevi_2: This one's a problem for future you!
-	// NotUnlockedDevi_3: I'll get back to you later on this one...
-	// DeviPoke_0: Hey!
-	// DeviPoke_1: Quit it!
-	// DeviPoke_2: Stop!
-	// DeviPoke_3: Knock it off!
-	// AbomPoke: ...
-	// EqualEntry: Can be fought interchangeably with:
-	// Defeated: You have defeated this foe!
+	Summon: 生成方式
+	NoneText: 无建议
+	NoDeviTip: 嗯……这个我实在想不出什么好建议。不好意思！
+	NotUnlockedDevi_0: 嗯，让我们稍后再讨论这个吧！
+	NotUnlockedDevi_1: 我不确定你是否准备好面对这个……
+	NotUnlockedDevi_2: 这就是你未来要面对的玩意！
+	NotUnlockedDevi_3: 这个之后我会再通知你的……
+	DeviPoke_0: 嘿！
+	DeviPoke_1: 别这样！
+	DeviPoke_2: 停下！
+	DeviPoke_3: 打住！
+	AbomPoke: ……
+	EqualEntry: 可改为与此战斗：
+	Defeated: 你已经击败了这个敌人！
 }
 
 Categories: {
-	// Movement: Movement
-	// Combat: Combat
-	// Melee: Melee
-	// Ranged: Ranged
-	// Magic: Magic
-	// Summon: Summoner
+	Movement: 移动
+	Combat: 战斗
+	Melee: 近战
+	Ranged: 远程
+	Magic: 魔法
+	Summon: 召唤
 }
 
 ActiveSkillsUI: {
-	// ActiveSkills: Active Skills
-	// AvailableSkills: Available Skills
-	// DisabledUnequipped: Disabled: Not equipped
-	// DragSkill: Drag Skill
-	// UnbindSkill: Unbind Skill
-	// Unbound: Unbound
-	// SkillUnbound: Skill is not bound!
-	// SkillBound: Skill is bound to {0}!
-	// SkillUnequipped: Skill is not equipped!
+	ActiveSkills: 主动技能
+	AvailableSkills: 可用技能
+	DisabledUnequipped: 已禁用：未装备
+	DragSkill: 拖放技能
+	UnbindSkill: 解绑技能
+	Unbound: 未绑定
+	SkillUnbound: 技能未绑定
+	SkillBound: 技能已绑定至{0}！
+	SkillUnequipped: 技能未装备
 }

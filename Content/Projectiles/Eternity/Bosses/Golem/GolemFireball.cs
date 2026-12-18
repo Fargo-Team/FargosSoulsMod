@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Main.graphics.GraphicsDevice.Textures[1] = recolor ? FargoTexture.Trails.PixieTrail.Asset.Value : FargoTexture.Trails.MagmaStreak.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 44);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
 
             Texture2D t = recolor ? TextureAssets.Npc[NPCID.DungeonSpirit].Value : TextureAssets.Projectile[Type].Value;
             int sizeY = t.Height / (recolor ? Main.npcFrameCount[NPCID.DungeonSpirit] : 1); //ypos of lower right corner of sprite to draw

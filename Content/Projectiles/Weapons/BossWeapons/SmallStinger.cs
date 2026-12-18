@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             float progress = 1 - Projectile.ai[2] / TrailFadeTime;
             int num = (int)Math.Round(Projectile.oldPos.Length * progress);
             Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-            FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f, Shader.Shader, 25);
+            FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f, Shader.Shader, 10);
 
 
             SpriteEffects spriteEffects = SpriteEffects.None;

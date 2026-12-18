@@ -1,12 +1,12 @@
-// Disable: Off
-// Enable: On
-DisableAllAttackEffects: 禁用所有额外攻击效果
-DisableAllMinionEffects: 禁用所有召唤物效果
-// DisableAllExtraJumpEffects: Wings Disable All Extra Jumps: {0}
-// OpenTabs: Open All Tabs
-// CloseTabs: Close All Tabs
-// DisabledByToggle: Disabled by toggle settings
-// DisabledByPresence: Disabled by Mutant's Presence
+Disable: 关闭
+Enable: 开启
+DisableAllAttackEffects: 禁用所有额外攻击效果：{0}
+DisableAllMinionEffects: 禁用所有召唤物效果：{0}
+DisableAllExtraJumpEffects: 禁用所有额外跳跃效果的翅膀：{0}
+OpenTabs: 展开所有效果
+CloseTabs: 折叠所有效果
+DisabledByToggle: 受效果设置禁用
+DisabledByPresence: 受突变驾到影响禁用
 TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
 WoodCompletionEffect: 木 图鉴解锁加快
 BorealEffect: 针叶木 雪球
@@ -17,7 +17,7 @@ PalmwoodEffect: 棕榈木 召唤物
 PearlwoodStarEffect: 珍珠木 星星
 PearlwoodManaEffect: 珍珠木 魔力星掉落
 PearlwoodRainbowEffect: 珍珠木 彩虹轨迹
-// LeafStormEffect: Leaf Storm
+LeafStormEffect: 叶片风暴
 EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
 AdamantiteEffect: 精金 攻击速度和散射
 CobaltEffect: 钴蓝 跳跃增强
@@ -56,16 +56,16 @@ CactusEffect: 仙人掌 针刺
 PumpkinEffect: 南瓜 种植南瓜
 SpiderEffect: 蜘蛛 召唤物暴击
 TurtleEffect: 乌龟 缩壳减伤
-// TurtleSmashEffect: Shell Smash
+TurtleSmashEffect: 重壳猛击
 NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-// JungleDashCooldownEffect: Dash Delay Reduction
+JungleDashCooldownEffect: 冲刺冷却缩减
 CrimsonEffect: 猩红 治愈
 RainUmbrellaEffect: 雨云 雨伞盾牌
 RainInnerTubeEffect: 雨云 游泳圈效果
 RainFeatherfallEffect: 雨云 雨伞羽落效果
-SnowEffect: 冰雪 雪球
-// JungleDashEffect: Jungle Dash
-// JungleSporesEffect: Jungle Poisoning
+SnowEffect: 冰雪 冰雾
+JungleDashEffect: 丛林 冲刺
+JungleSporesEffect: 丛林 中毒
 MoltenEffect: 熔岩 狱火增益
 ShroomiteHealEffect: 蘑菇 蘑菇消耗增益
 ShroomiteMushroomPriority: 蘑菇 使用药水优先级
@@ -75,19 +75,19 @@ DarkArtistMinion: 暗黑艺术家 爆炸烈焰召唤物
 ApprenticeSupport: 学徒 相关效果
 NecroEffect: 死灵 骨堆
 ShadowBalls: 暗影 暗影珠
-// AncientShadowBolt: Ancient Shadow Bolts
+AncientShadowBolt: 远古暗影 爆弹
 MonkDashEffect: 武僧 武僧冲刺
 ShinobiDashEffect: 渗透忍者 武僧冲刺升级
 ShinobiThroughWalls: 渗透忍者 穿墙冲刺
 SpookyEffect: 阴森 镰刀攻击
-NinjaEffect: 忍者 弹幕速度
+NinjaEffect: 忍者 手里剑
 CrystalAssassinDash: 水晶刺客冲刺
 CrystalDiagonalDash: 水晶刺客斜向冲刺
-// ShadowForceTendrilEffect: Shadow Tendrils
+ShadowForceTendrilEffect: 暗影焰触手
 ShadowForceDashEffect: 暗影 冲刺
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: 化石 受击释放骨头
-HallowEffect: 神圣 治疗药水
+HallowEffect: 神圣 冲击波
 AncientHallowMinion: 远古神圣 泰拉棱镜
 SpectreOnHitEffect: 幽魂 攻击产生灵魂
 ForbiddenEffect: 禁戒 风暴
@@ -129,17 +129,17 @@ SqueakEffect: 击中发出吱吱声
 PungentMinion: 眼球召唤物
 WretchedPouchEffect: 诅咒暗影焰
 DreadShellEffect: 恐惧螺壳格挡
-WyvernBalls: 飞行光球
+WyvernBalls: 飞行光羽
 StabilizedGravity: 重力稳定
 DubiousHeader: "{$Mods.FargowiltasSouls.Items.DubiousCircuitry.DisplayName}"
 FusedLensInstall: 双子负载
 RemoteControlDR: 受击超级充能
 ProbeMinionEffect: 探测器召唤物
-// RemoteLightningEffect: Lightning Strike
-// InstallLightningEffect: Lightning Infuse
+RemoteLightningEffect: 闪电打击
+InstallLightningEffect: 闪电负载
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
-RottingHeartEaters: 迷你噬魂者
-// GuttedHeartEffect: Creeper Shield
+RottingHeartEaters: 小吞噬怪
+GuttedHeartEffect: 飞眼怪盾
 GelicWingSpikes: 明胶尖刺
 GelicWingJump: 明胶羽翼跳跃
 PungentEyeballCursor: 易伤区域光标
@@ -152,7 +152,7 @@ PrecisionSealHurtbox: 缩小碰撞箱
 PumpkingsCapeEffect: 南瓜王披肩格挡
 UfoMinionEffect: 迷你飞碟召唤物
 ChalicePotionEffect: 药水增益
-MasoTrueEyeMinion: 克苏鲁真眼召唤物
+MasoTrueEyeMinion: 永恒之眼召唤物
 MutantArmorHeader: 永恒套装
 MasoAbom: 幽灵憎恶
 MasoRing: 幻影球召唤物
@@ -160,8 +160,8 @@ UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"
 MeleeSpeedEffect: 近战攻速加成
 UniverseSpeedEffect: 寰宇之魂攻击速度加成
 WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-MiningSpelunk: 洞穴探险药水效果
-// MiningArea: Prospector Mining Area
+MiningSpelunk: 矿工 光照和洞穴探险药水效果
+MiningArea: 勘探者 范围挖掘
 BuilderEffect: 建筑师模式
 ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: 血肉指虎仇恨
@@ -173,17 +173,17 @@ FlightMasteryGravity: 增加重力
 SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
 RunSpeed: 提高基础奔跑速度
 NoMomentum: 不计算动量
-// SupersonicDashEffect: Supersonic Dash
+SupersonicDashEffect: 超音速 冲刺
 SupersonicClimbing: 猛虎攀爬装备
 SupersonicJumps: 超音速之魂五段跳
 SupersonicRocketBoots: 超音速之魂火箭靴
 SupersonicCarpet: 超音速之魂飞毯
 CthulhuShield: 克苏鲁护盾
-// SupersonicDodge: Supersonic Dodge
-// HallowedPendantEffect: Rays On Hit
+SupersonicDodge: 超音速 闪避
+HallowedPendantEffect: 受击激光
 SupersonicPanic: 受伤获得恐慌效果
 TrawlerHeader: "{$Mods.FargowiltasSouls.Items.TrawlerSoul.DisplayName}"
-// TrawlerFogEffect: Damaging Fog
+TrawlerFogEffect: 伤害性雾气
 EternityHeader: "{$Mods.FargowiltasSouls.Items.EternitySoul.DisplayName}"
 EternityTin: 永恒之魂属性叠加
-// SpinDashVisual: Spin Dash Visual
+SpinDashVisual: 旋转冲刺特效

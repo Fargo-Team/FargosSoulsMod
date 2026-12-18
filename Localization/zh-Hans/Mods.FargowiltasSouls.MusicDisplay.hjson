@@ -1,39 +1,44 @@
 NutsAndBolts: {
-	// DisplayName: Nuts and Bolts (Reinvented)
-	// Author: by ScubaDrivur & ProduceVGM
+	DisplayName: Nuts and Bolts (Reinvented)
+	Author: 由ScubaDrivur和ProduceVGM创作
 }
 
 SpiritedSands: {
-	// DisplayName: Spirited Sands
-	// Author: by ScubaDrivur
+	DisplayName: Spirited Sands
+	Author: 由ScubaDrivur创作
 }
 
 SquirrelWorkshop: {
-	// DisplayName: Acorns 'n Maintenance
-	// Author: by ScubaDrivur
+	DisplayName: Acorns 'n Maintenance
+	Author: 由ScubaDrivur创作
 }
 
 SparklyStrawberrySunrise: {
-	// DisplayName: Sparkly Strawberry Sunrise
-	// Author: by Yuri O
+	DisplayName: Sparkly Strawberry Sunrise
+	Author: 由Yuri O创作
 }
 
 WilloftheWaves: {
-	// DisplayName: Will of the Waves
-	// Author: by Zentaque & Azathoth
+	DisplayName: Will of the Waves
+	Author: 由Zentaque和Azathoth创作
 }
 
 IllustriousIlluminescence: {
-	// DisplayName: Illustrious Illuminescence
-	// Author: by ProduceVGM
+	DisplayName: Illustrious Illuminescence
+	Author: 由ProduceVGM创作
 }
 
 PlatinumStar: {
-	// DisplayName: Platinum Star
-	// Author: by Yuri O
+	DisplayName: Platinum Star
+	Author: 由Yuri O创作
 }
 
 Laevateinn: {
-	// DisplayName: Laevateinn
-	// Author: by Yuri O
+	DisplayName: Laevateinn
+	Author: 由Yuri O创作
+}
+
+TitleTheme: {
+	DisplayName: Eternity
+	Author: 由Yuri O创作
 }

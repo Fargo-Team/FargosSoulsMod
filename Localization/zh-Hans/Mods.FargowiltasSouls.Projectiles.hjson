@@ -10,7 +10,7 @@ AbomReticle.DisplayName: 憎恶瞄准点
 AbomRitual.DisplayName: 憎恶结界
 AbomRitual2.DisplayName: 憎恶结界
 AbomRitualMaso.DisplayName: 憎恶结界
-AbomRocket.DisplayName: 火箭
+AbomRocket.DisplayName: 冥河火箭
 AbomScytheFlaming.DisplayName: 憎恶镰刀
 AbomScytheSpin.DisplayName: 憎恶镰刀
 AbomScytheSplit.DisplayName: 憎恶镰刀
@@ -35,7 +35,7 @@ Bonez.DisplayName: 骸骨
 MechElectricOrbFriendly.DisplayName: 闪电球
 Dash.DisplayName: 洞察者冲刺
 Dash2.DisplayName: 洞察者冲刺
-// DicerPetal.DisplayName: The Dicer
+DicerPetal.DisplayName: 切肉机
 DicerSpray.DisplayName: 切肉机空雷尖刺
 DicerYoyo.DisplayName: 切肉机
 DragonBreathProj.DisplayName: 巨龙之息
@@ -48,9 +48,9 @@ FishNuke.DisplayName: 猪鲨核弹
 FishNukeExplosion.DisplayName: 猪鲨核弹
 FishStickProj.DisplayName: 鱼杖
 FishStickShark.DisplayName: 鲨鱼
-// RegurgitatorLaser.DisplayName: Blood Laser
+RegurgitatorLaser.DisplayName: 血激光
 GibExplosion.DisplayName: 爆炸
-// RockslideRock.DisplayName: Lihzahrd Boulder
+RockslideRock.DisplayName: 丛林蜥蜴巨石
 GolemHeadProj.DisplayName: 石巨人头
 HellBone.DisplayName: 地狱之骨
 HellBonez.DisplayName: 地狱骸骨
@@ -71,11 +71,11 @@ PenetratorSpinThrown.DisplayName: 洞察者
 PenetratorThrown.DisplayName: 洞察者
 PenetratorWand.DisplayName: 洞察者
 PenetratorSphereRing.DisplayName: 幻影球
-// FleshHandHungry.DisplayName: Hungry
-// RegurgitatorEye.DisplayName: Hungry
-// EyeleashFlail.DisplayName: Eyeleash Flail
-// LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
-// LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
+FleshHandHungry.DisplayName: 饿鬼
+RegurgitatorEye.DisplayName: 饿鬼
+EyeleashFlail.DisplayName: 眼睑黏连
+LeashofCthulhuEyeProjectile.DisplayName: 克苏鲁连枷眼球
+LeashofCthulhuFlail.DisplayName: 克苏鲁连枷
 PhantasmalBlast.DisplayName: 幻象爆炸
 PhantasmalBolt.DisplayName: 幻影矢
 PhantasmalEyeBoundary.DisplayName: 幻影眼
@@ -86,7 +86,7 @@ PhantasmalSphere2.DisplayName: 幻影球
 PrimeDeathray.DisplayName: 烈焰死亡射线
 PrimeLaser.DisplayName: 机械激光
 RazorbladeTyphoonFriendly.DisplayName: 利刃台风
-// DiffractorBlasterHeld.DisplayName: Diffractor Blaster
+DiffractorBlasterHeld.DisplayName: 衍射暗星炮
 RetiDeathray.DisplayName: 烈焰死亡射线
 Retiglaive.DisplayName: 激光飞轮刃
 Retirang.DisplayName: 激光回旋镖
@@ -115,19 +115,19 @@ Whirlpool.DisplayName: 旋涡
 WhirlpoolBase.DisplayName: 旋涡
 Acorn.DisplayName: 橡实
 RollingSnowball.DisplayName: 雪球
-// MiniAcorn.DisplayName: Acorn
+MiniAcorn.DisplayName: 橡实
 TheLightning.DisplayName: 闪电弧
 TheLightningRodProj.DisplayName: 避雷针
 TrojanAcorn.DisplayName: 橡实
 TrojanHook.DisplayName: 松鼠钩
 TrojanSnowball.DisplayName: 雪球
-TrojanSquirrelProj.DisplayName: 高顶礼帽松鼠
+TrojanSquirrelProj.DisplayName: 松鼠
 CactusMine.DisplayName: 仙人掌雷
 ChampionBee.DisplayName: 蜜蜂
 ChampionBeetle.DisplayName: 甲虫
 CosmosBolt.DisplayName: 宇宙矢
-CosmosDeathray.DisplayName: 宇宙死亡射线
-CosmosDeathray2.DisplayName: 宇宙死亡射线
+CosmosDeathray.DisplayName: 宇宙裂隙
+CosmosDeathray2.DisplayName: 宇宙裂隙
 CosmosGlowything.DisplayName: 宇宙入侵怪仆从
 CosmosInvader.DisplayName: 宇宙入侵怪仆从
 CosmosInvaderTime.DisplayName: 宇宙入侵怪仆从
@@ -151,7 +151,7 @@ LifeDeathray.DisplayName: 神圣死亡射线
 LifeDeathray2.DisplayName: 神圣死亡射线
 LifeDeathraySmall.DisplayName: 神圣死亡射线
 LifeDeathraySmall2.DisplayName: 神圣死亡射线
-// LifePumpkin.DisplayName: Pumpkin
+LifePumpkin.DisplayName: 南瓜
 LifeRitual.DisplayName: 生命结界
 NatureBullet.DisplayName: 自然子弹
 NatureCloudMoving.DisplayName: 自然雨云
@@ -160,7 +160,7 @@ NatureCrystalLeaf.DisplayName: 叶绿水晶
 NatureDeathray.DisplayName: 自然死亡射线
 NatureDeathraySmall.DisplayName: 自然死亡射线
 NatureExplosion.DisplayName: 自然爆炸
-NatureFireball.DisplayName: 火球
+NatureFireball.DisplayName: 自然火球
 NatureIcicle.DisplayName: 自然冰锥
 NatureRain.DisplayName: 自然之雨
 ShadowClone.DisplayName: 死亡英灵
@@ -209,9 +209,9 @@ DeviBigDeathray.DisplayName: 爱之光
 DeviDeathray.DisplayName: 爱之光
 DeviDeathraySmall.DisplayName: 爱之光
 DeviLightBeam.DisplayName: 光束
-GolemBeam.DisplayName: 烈焰死亡射线
-// StardustDeathrayML.DisplayName: Phantasmal Deathray II
-// StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
+GolemBeam.DisplayName: 金属粉碎墙
+StardustDeathrayML.DisplayName: 幻影死亡射线II
+StardustDeathrayMLSmall.DisplayName: 幻影死亡射线II
 PhantasmalDeathrayWOF.DisplayName: 神圣死亡射线
 PhantasmalDeathrayWOFS.DisplayName: 神圣死亡射线
 DeviAxe.DisplayName: 闪闪发光的爱
@@ -222,8 +222,8 @@ DeviGuardian.DisplayName: 宝宝守卫
 DeviHammer.DisplayName: 圣骑士之锤
 DeviHammerHeld.DisplayName: 圣骑士之锤
 DeviHeart.DisplayName: 假心
-DeviLightBall.DisplayName: 光球
-DeviLightBall2.DisplayName: 光球
+DeviLightBall.DisplayName: 光羽
+DeviLightBall2.DisplayName: 光羽
 DeviLostSoul.DisplayName: 迷失灵魂
 DeviMedusa.DisplayName: 美杜莎之头
 DeviMimic.DisplayName: 宝箱怪
@@ -268,12 +268,12 @@ CelestialRuneIceSpike.DisplayName: 冰刺
 CelestialRuneLightningArc.DisplayName: 闪电弧
 ClingerFlame.DisplayName: 诅咒焰
 ClownBomb.DisplayName: 小丑炸弹
-CrystalLeafShot.DisplayName: 叶绿水晶
+CrystalLeafShot.DisplayName: 世纪之花孢子
 CultistArrow.DisplayName: 教徒之箭
 CultistFireball.DisplayName: 火球
 CultistRitual.DisplayName: 教徒仪式
 CultistVortex.DisplayName: 星旋旋涡
-CursedFlamethrower.DisplayName: 魔眼烈火
+CursedFlamethrower.DisplayName: 诅咒烈火
 MechElectricOrb.DisplayName: 闪电球
 MechElectricOrbDestroyer.DisplayName: 闪电球
 MechElectricOrbHoming.DisplayName: 闪电球
@@ -282,7 +282,7 @@ MechElectricOrbSpaz.DisplayName: 闪电球
 DeathSkull.DisplayName: 死亡标记头骨
 DeerclopsHand.DisplayName: 暗影之手
 DestroyerLaser.DisplayName: 死亡激光
-DicerPlantera.DisplayName: 切肉机空雷
+DicerPlantera.DisplayName: 大王花
 DrakanianDaybreak.DisplayName: 破晓之光
 ElfArcherArrow.DisplayName: 霜冻箭
 ElfCopterBullet.DisplayName: 爆炸子弹
@@ -305,7 +305,7 @@ GoblinSpikyBall.DisplayName: 尖球
 GoldenShowerHoming.DisplayName: 黄金雨
 GoldenShowerWOF.DisplayName: 黄金雨
 GolemBoulder.DisplayName: 巨石
-GolemDeathraySmall.DisplayName: 烈焰死亡射线
+GolemDeathraySmall.DisplayName: 金属粉碎墙
 GolemFireball.DisplayName: 火球
 GolemGeyser.DisplayName: 喷泉
 GolemGeyser2.DisplayName: 喷泉
@@ -316,7 +316,7 @@ HoneyDrop.DisplayName: 蜂蜜滴
 HorsemansBlade.DisplayName: 无头骑士剑
 HostileHealingHeart.DisplayName: 敌方治疗爱心
 JungleTentacle.DisplayName: 丛林触手
-LightBall.DisplayName: 光球
+LightBall.DisplayName: 光羽
 LihzahrdBoulderFriendly.DisplayName: 巨石
 LunarRitual.DisplayName: 月亮仪式
 MimicCoin.DisplayName: 钱币
@@ -328,12 +328,12 @@ MoonLordNebulaBlaze2.DisplayName: 星云烈焰
 MoonLordSun.DisplayName: 太阳
 MoonLordSunBlast.DisplayName: 太阳爆炸
 MoonLordVortex.DisplayName: 星旋旋涡
-// MothWave.DisplayName: Moth Wave
+MothWave.DisplayName: 飞蛾波
 MothronZenith.DisplayName: 天顶剑
 PhantasmalBolt2.DisplayName: 幻影矢
 PhantasmalSphereDeathray.DisplayName: 幻影死亡射线
 PhantasmalSphereRing.DisplayName: 幻影球
-PlanteraCrystalLeafRing.DisplayName: 叶绿水晶
+PlanteraCrystalLeafRing.DisplayName: 世纪之花孢子
 PlanteraTentacle.DisplayName: 植物触手
 PrimeGuardian.DisplayName: 机械地牢守卫
 PrimeTrail.DisplayName: 轨迹
@@ -378,13 +378,13 @@ EaterBody.DisplayName: 吞噬者身体
 EaterHead.DisplayName: 吞噬者头
 EaterTail.DisplayName: 吞噬者尾
 EridanusBullet.DisplayName: 厄里达诺斯之能量弹
-EridanusDeathray.DisplayName: 厄里达诺斯之死亡射线
+EridanusDeathray.DisplayName: 厄里达诺斯之宇宙裂隙
 EridanusFist.DisplayName: 厄里达诺斯之拳
 EridanusMinion.DisplayName: 厄里达诺斯
 EridanusRitual.DisplayName: 月之仪式
 FlameburstMinion.DisplayName: 爆炸烈焰召唤物
 FriendRay.DisplayName: 爱心射线
-HallowSword.DisplayName: 泰拉棱镜
+HallowSword.DisplayName: 神圣魔剑
 LunarCultist.DisplayName: 拜月教邪教徒
 LunarCultistFireball.DisplayName: 火球
 LunarCultistIceMist.DisplayName: 冰雪雾
@@ -396,13 +396,13 @@ MiniSaucer.DisplayName: 迷你飞碟
 NekomiAxe.DisplayName: 闪闪发光的爱
 NekomiDevi.DisplayName: 戴薇安
 NekomiRitual.DisplayName: 猫猫睡衣仪式
-// OpticFlamethrower.DisplayName: Cursed Flamethrower
-// OpticElectricOrb.DisplayName: Ichor Orb
+OpticFlamethrower.DisplayName: 诅咒火焰喷射器
+OpticElectricOrb.DisplayName: 灵液球
 OpticRetinazer.DisplayName: 激光眼
 OpticSpazmatism.DisplayName: 魔焰眼
 PalmTreeSentry.DisplayName: 棕榈树
 PhantasmalBoltTrueEye.DisplayName: 幻影矢
-// ShadowflameBeam.DisplayName: Shadowflame Beam
+ShadowflameBeam.DisplayName: 暗影焰光束
 PhantasmalDeathrayTrueEye.DisplayName: 幻影死亡射线
 PhantasmalRing.DisplayName: 幻影之环
 PhantasmalRing2.DisplayName: 幻影之环
@@ -412,7 +412,7 @@ PoisonSeedPlanterasChild.DisplayName: 毒种子
 Probe1.DisplayName: 探测怪
 Probe2.DisplayName: 探测怪
 ProbeLaser.DisplayName: 迷你激光
-PungentEyeball.DisplayName: 尖刻眼球
+PungentEyeball.DisplayName: 黯光灯笼
 RainbowSlime.DisplayName: 彩虹史莱姆宝宝
 RingDeathray.DisplayName: 幻影死亡射线
 SaucerDeathray.DisplayName: 飞碟死亡射线
@@ -426,15 +426,15 @@ SpikyBallPlanterasChild.DisplayName: 刺球
 TrueEyeL.DisplayName: 克苏鲁真眼
 TrueEyeR.DisplayName: 克苏鲁真眼
 TrueEyeS.DisplayName: 克苏鲁真眼
-BossRush.DisplayName: 突变结界
-MutantBomb.DisplayName: 幻象爆炸
-MutantBombSmall.DisplayName: 幻象爆炸
-MutantCrystalLeaf.DisplayName: 叶绿水晶
-MutantDeathray1.DisplayName: 幻影死亡射线
-MutantDeathray2.DisplayName: 幻影死亡射线
+BossRush.DisplayName: 永恒结界
+MutantBomb.DisplayName: 永恒爆炸
+MutantBombSmall.DisplayName: 永恒爆炸
+MutantCrystalLeaf.DisplayName: 世纪之花孢子
+MutantDeathray1.DisplayName: 永恒死亡射线
+MutantDeathray2.DisplayName: 永恒死亡射线
 MutantDeathray3.DisplayName: 烈焰死亡射线
 MutantDeathrayAim.DisplayName: 幻影死亡射线
-MutantDeathraySmall.DisplayName: 幻影死亡射线
+MutantDeathraySmall.DisplayName: 永恒死亡射线预警
 MutantDestroyerBody.DisplayName: 毁灭者
 MutantDestroyerHead.DisplayName: 毁灭者
 MutantDestroyerTail.DisplayName: 毁灭者
@@ -449,20 +449,20 @@ MutantGiantDeathray2.DisplayName: 幻影死亡射线
 MutantGlowything.DisplayName: 魔眼激光预警
 MutantGuardian.DisplayName: 机械骷髅王
 MutantHeal.DisplayName: 突变治疗
-MutantMark1.DisplayName: 幻影球
+MutantMark1.DisplayName: 星之印记
 MutantMark2.DisplayName: 叶绿水晶
 MutantNuke.DisplayName: 猪鲨核弹
 MutantPillar.DisplayName: 天界柱
-// MutantQueenSlime.DisplayName: Queen Slime
+MutantQueenSlime.DisplayName: 史莱姆皇后
 MutantReticle.DisplayName: 突变瞄准点
 MutantReticle2.DisplayName: 突变瞄准点
 MutantRetirang.DisplayName: 激光回旋镖
-MutantRitual.DisplayName: 突变结界
-MutantRitual2.DisplayName: 突变结界
-MutantRitual3.DisplayName: 突变结界
-MutantRitual4.DisplayName: 突变结界
-// MutantRitualRing.DisplayName: Eternal Seal
-MutantScythe1.DisplayName: 突变镰刀
+MutantRitual.DisplayName: 永恒结界
+MutantRitual2.DisplayName: 永恒结界
+MutantRitual3.DisplayName: 永恒结界
+MutantRitual4.DisplayName: 永恒结界
+MutantRitualRing.DisplayName: 永恒结界
+MutantScythe1.DisplayName: 永恒镰刀
 MutantSlimeBall.DisplayName: 史莱姆雨
 MutantSlimeBall2.DisplayName: 史莱姆雨
 MutantSlimeRain.DisplayName: 史莱姆雨
@@ -507,7 +507,7 @@ PumpkinFlame.DisplayName: 火焰
 RainCloud.DisplayName: 雨云
 ShadowBall.DisplayName: 暗影球
 ShadowEnchantOrb.DisplayName: 暗影珠
-ShroomiteShroom.DisplayName: 蘑菇
+ShroomiteShroom.DisplayName: 蘑菇云
 Snowstorm.DisplayName: 暴雪
 SpookyScythe.DisplayName: 镰刀
 StardustKnife.DisplayName: 星尘飞刀
@@ -539,7 +539,7 @@ StyxArmorScythe2.DisplayName: 冥河镰刀
 StyxGazerArmor.DisplayName: 冥河凝视
 UniversalCollapseProj.DisplayName: 核弹
 KingSlimeBallPiercing.DisplayName: 粘液球
-// KingSlimeBall.DisplayName: King Slime Ball
+KingSlimeBall.DisplayName: 史莱姆王粘液球
 KingSlimeMinion.DisplayName: 史莱姆王
 KingSlimeSpike.DisplayName: 史莱姆尖刺
 DukeFishronMinion.DisplayName: 猪龙鱼公爵
@@ -557,12 +557,12 @@ PrimeMinionLaserGun.DisplayName: 机械激光
 PrimeMinionProj.DisplayName: 迷你机械骷髅王
 PrimeMinionSaw.DisplayName: 机械锯
 PrimeMinionVice.DisplayName: 机械钳
-Bubble.DisplayName: 泡泡
-FishMinion.DisplayName: 和风鱼
-PufferRang.DisplayName: 气泡环
-PufferSpray.DisplayName: 气泡泉
+Bubble.DisplayName: 酸性泡泡
+FishMinion.DisplayName: 骨鱼
+PufferRang.DisplayName: 鱼力镖
+PufferSpray.DisplayName: 鱼力镖泉
 SpikyLure.DisplayName: 尖刺鱼饵
-WaterStream.DisplayName: 水流
+WaterStream.DisplayName: 酸性水流
 Crimetroid.DisplayName: 血水母
 NanoBase.DisplayName: 纳米基核
 NanoBlade.DisplayName: 等离子能量刃
@@ -573,7 +573,7 @@ AbomBlast.DisplayName: 幻象爆炸
 AbomFlocko2.DisplayName: 超级雪花怪
 AbomFlocko3.DisplayName: 超级雪花怪
 AbomLaser.DisplayName: 激光
-// EyeleashProjectile.DisplayName: Eyeleash Servant
+EyeleashProjectile.DisplayName: 克苏鲁仆从
 PenetratorDash.DisplayName: 洞察者
 CosmosFireball.DisplayName: 宇宙火球
 CosmosFireball2.DisplayName: 宇宙火球
@@ -597,29 +597,29 @@ BaronShrapnel.DisplayName: 遗爵空雷弹片
 ShadowOrbProjectile.DisplayName: 暗影珠
 WillDeathrayBig.DisplayName: 意志死亡射线
 DeviBossProjectile.DisplayName: 戴薇安
-// LifelightLifeblade.DisplayName: Enchanted Lightblade
-// PixieBomb.DisplayName: Life Mine
-// PixieBombExplosion.DisplayName: Life Bomb
-// LifelightDeathray.DisplayName: Holy Deathray
-// HomingPixie.DisplayName: Homing Pixie
-// NegativeGravityPixie.DisplayName: Cross
-// PixieNuke.DisplayName: Life Bomb
-// SmallPixie.DisplayName: Lifeshot
+LifelightLifeblade.DisplayName: 附魔蕴生之剑
+PixieBomb.DisplayName: 生命之雷
+PixieBombExplosion.DisplayName: 生命炸弹
+LifelightDeathray.DisplayName: 神圣死亡射线
+HomingPixie.DisplayName: 追踪妖精
+NegativeGravityPixie.DisplayName: 十字
+PixieNuke.DisplayName: 生命炸弹
+SmallPixie.DisplayName: 生命之弹
 LifeRuneHitbox.DisplayName: 生命符文
 LifeSlurp.DisplayName: 水晶宝石
 LifeTpTelegraph.DisplayName: 传送预警
 LifeWave.DisplayName: 生命涌波
 MutantBossProjectile.DisplayName: 突变体
-ArcTelegraph.DisplayName: Arc Telegraph
+ArcTelegraph.DisplayName: 弧形预警
 BloomLine.DisplayName: 预警光线
 FishStickProjTornado.DisplayName: 鱼杖
 PrismaRegaliaProj.DisplayName: 晶霞华枪
 PrismaRegaliaStar.DisplayName: 追踪之星
 CrystallineCongregationProj.DisplayName: 水晶球
 EnchantedLifebladeProjectile.DisplayName: 附魔蕴生之剑
-LightslingerBomb.DisplayName: 光之炸弹
-// ExpixiveShot.DisplayName: Light Wave
-LightslingerShot.DisplayName: 曙光子弹
+LightslingerBomb.DisplayName: 妖精炸弹
+ExpixiveShot.DisplayName: 光波
+LightslingerShot.DisplayName: 小妖精
 SpiritArrow.DisplayName: 心灵之箭
 SpiritArrowFlame.DisplayName: 心灵焰火
 RetinazerDeathray.DisplayName: 烈焰死亡射线
@@ -667,7 +667,7 @@ ObsidianExplosion.DisplayName: 黑曜石爆炸
 DeviGuardianHarmless.DisplayName: 宝宝守卫者
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-// GloomingLantern.DisplayName: Glooming Lantern
+GloomingLantern.DisplayName: 黯光灯笼
 RainLightning.DisplayName: 闪电弧
 PlanteraTooth.DisplayName: 世纪之花牙齿
 PlanteraRitual.DisplayName: 世纪之花结界
@@ -677,7 +677,7 @@ PlanteraTrapper.DisplayName: 愤怒捕手
 PlanteraMushroomThing.DisplayName: 世纪之花孢子
 RainExplosion.DisplayName: 雨云爆炸
 CoffinSlamShockwave.DisplayName: 冲击波
-CoffinWaveShot.DisplayName: 波形弹
+CoffinWaveShot.DisplayName: 暗影焰蛇
 CoffinDarkSouls.DisplayName: 邪恶灵魂
 CoffinHand.DisplayName: 灵棺之手
 CoffinRandomStuff.DisplayName: 诅咒火炮
@@ -688,11 +688,11 @@ RazorBlade.DisplayName: 利刃刀片
 MutantShadowHand.DisplayName: 暗影之手
 TwentyTwo.DisplayName: "22"
 MutantSlimeSpike.DisplayName: 史莱姆尖刺
-// MutantGolemBeam.DisplayName: Golem Crusher
-// MutantGolemHead.DisplayName: Golem Head
-MoonBowHeld.DisplayName: Moon Bow Held
-MoonBowPortal.DisplayName: Moon Bow Portal
-FlightBall.DisplayName: 飞行光球
+MutantGolemBeam.DisplayName: 石巨人粉碎墙
+MutantGolemHead.DisplayName: 石巨人头
+MoonBowHeld.DisplayName: 弦月
+MoonBowPortal.DisplayName: 弦月传送门
+FlightBall.DisplayName: 飞行光羽
 AbomPhoenix.DisplayName: 幽灵凤凰
 FrostShardFriendly.DisplayName: 寒霜碎块
 PenetratorSword.DisplayName: 突变剑
@@ -706,7 +706,7 @@ RoyalSubjectProjectile.DisplayName: 贵重物品
 SandstoneBoulder.DisplayName: 砂岩巨石
 SandstoneShrapnel.DisplayName: 砂岩弹片
 EgyptianFlailProjectile.DisplayName: 奥西里斯沃壤鞭子
-// SpiritLongbowHoldout.DisplayName: Spirit Bow
+SpiritLongbowHoldout.DisplayName: 灵魂长弓
 TimberBranch.DisplayName: 森林树枝
 CosmosForceMoon.DisplayName: 宇宙之力月亮
 GladiatorSpirit.DisplayName: 角斗士灵魂
@@ -714,7 +714,7 @@ ShadowDash.DisplayName: 暗影冲刺
 SpiritTornado.DisplayName: 心灵龙卷风
 TerrariaSoulMoon.DisplayName: 泰拉之魂月亮
 DeviDevilScythe.DisplayName: 戴薇安恶魔镰刀
-// HomingSmallPixie.DisplayName: Homing Small Pixie
+HomingSmallPixie.DisplayName: 追踪小妖精
 LifeRuneExplosion.DisplayName: 生命符文爆炸
 LifeRunespearHitbox.DisplayName: 生命符文矛的碰撞箱
 LifeRunespearExplosion.DisplayName: 生命符文矛的爆炸
@@ -726,7 +726,7 @@ EffectVisual.DisplayName: 视觉效果
 SpectreGhostProj.DisplayName: 幽魂形态
 SpectreSpirit.DisplayName: 幽魂
 VortexLaser.DisplayName: 星旋激光
-DicerPlanteraSeed.DisplayName: 炸弹
+DicerPlanteraSeed.DisplayName: 大王花孢子
 MoltenAuraProj.DisplayName: 熔岩光环
 LifelightEnvironmentStar.DisplayName: 星光
 NebulaShot.DisplayName: 星云射击
@@ -750,7 +750,7 @@ PungentAuraProj.DisplayName: 喷气弹幕
 RockeaterAuraProj.DisplayName: 吞噬者光环
 FallenStarDay.DisplayName: 陨星日
 LightningRodLightning.DisplayName: 避雷针闪电
-// ReleasedLeashofCthulhu.DisplayName: Leash of Cthulhu
+ReleasedLeashofCthulhu.DisplayName: 克苏鲁连枷
 Tome.DisplayName: 巨著
 TomeShot.DisplayName: 巨著书页
 TungstenShockwave.DisplayName: 钨冲击波
@@ -766,339 +766,339 @@ MystiaNote.DisplayName: 米斯蒂娅音符
 MystiaNote2.DisplayName: 米斯蒂娅音符2
 RumiaOrb.DisplayName: 露米娅球
 EmpressRitual.DisplayName: 女皇结界
-// BoneSpear.DisplayName: Bone Spear
-// BoneFlail.DisplayName: Bone Flail
-// BoneShield.DisplayName: Bone Shield
-// BloodDroplet.DisplayName: Blood Droplet
-// BloodPuddle.DisplayName: Blood Puddle
-// VikingHook.DisplayName: Viking Hook
-// PaladinHammer.DisplayName: Paladin Hammer
-// DungeonDebris.DisplayName: Dungeon Debris
-// PalmwoodShot.DisplayName: Palmwood Shot
-// BeetleEnchantBeetle.DisplayName: Beetle
-// SpookySpinScythe.DisplayName: Deathhunt Scythe
-// SnowMist.DisplayName: Snow Mist
-// IceShard.DisplayName: Ice Shard
-// DeviSniperTelegraph.DisplayName: Sniper Rifle
-// SmallStingHitbox.DisplayName: Small Stinger
-// DeviShadowbeam.DisplayName: Shadowbeam
-// SupremeDash.DisplayName: Supreme Dash
-// RemoteLightningExplosion.DisplayName: Lightning Explosion
-// RemoteLightning.DisplayName: Lightning
-// RemoteScanTelegraph.DisplayName: Scan
-// RemoteProbe.DisplayName: Remote Probe
-// CorruptionSludge.DisplayName: Corrupted Sludge
-// WillDashTrail.DisplayName: Dash Trail
-// MechElectricOrbTelegraphed.DisplayName: Electric Orb
-// DiabolistExplosion.DisplayName: Diabolist Explosion
-// FireEffect.DisplayName: Fire Effect
-// PigronBubble.DisplayName: Bubble
-// NymphHeart.DisplayName: Nymph Heart
-// SpiderEnchantSpiderling.DisplayName: Spiderling
-// AbomFlamePillar.DisplayName: Flame Pillar
-// AbomFlamePillarMark.DisplayName: Flame Pillar Mark
-// DemonFireball.DisplayName: Demon Fireball
-// ImpFireOrb.DisplayName: Imp Fire Orb
-// BatExplosion.DisplayName: Bat Explosion
-// HallowRay.DisplayName: Hallow Ray
-// TrawlerFog.DisplayName: Trawler Fog
-// IceShield.DisplayName: Ice Shield
-// KingSlimeBallFriendly.DisplayName: Slime Ball
-// CultistFireballSpin.DisplayName: Fireball
-// CultistIceBall.DisplayName: Ice Sphere
-// CultistIceShard.DisplayName: Ice Shard
-// CosmosTelegraph.DisplayName: Punch Telegraph
-// NatureExplosionTelegraph.DisplayName: Explosion Telegraph
-// RockeaterLauncherHeld.DisplayName: Rockeater Launcher
-// MutantPenetratorNuke.DisplayName: Penetrator Nuke
-// MutantNukeBomb.DisplayName: Mutant Nuke Bomb
-// MutantSpikevine.DisplayName: Mutant Spikevine
-// TopazBoltExplosion.DisplayName: Topaz Burst
-// MutantTwin.DisplayName: Mutant Twin
-// EarthFireball.DisplayName: Earth Fireball
-// GraniteBolt.DisplayName: Granite Bolt
-// GranitePebble.DisplayName: Granite Pebble
-// DarkRune.DisplayName: Dark Rune
-// DarkTomeHostile.DisplayName: Dark Tome
-// DarkBolt.DisplayName: Dark Bolt
-// TomeShotHostile.DisplayName: Tome Shot
-// AbomShip.DisplayName: Abominable Ship
-// AbomCannonball.DisplayName: Ship Cannonball
-// AbomReticle2.DisplayName: Ship Reticle
-// AbomBullet.DisplayName: Ship Bullet
-// FallingIcicle.DisplayName: Falling Icicle
-// AbomGhost.DisplayName: Ship Ghost
-// MutantSphereHelix.DisplayName: Mutant Sphere Helix
-// Pumpscare.DisplayName: Pumpscare
-// CosmosDeathray3.DisplayName: Cosmic Rift
-// MutantChain.DisplayName: Vein Chain
-// MutantWallOfFlesh.DisplayName: Wall Of Flesh
-// MutantWofDeathray.DisplayName: Divine Deathray
-// MutantWofPart.DisplayName: Wall of Flesh
-// MutantCursedFlame.DisplayName: Cursed Flames
-// MutantIchor.DisplayName: Golden Shower
-// ExplosionVisual.DisplayName: Explosion
-// OOAForcefield.DisplayName: OOA Forcefield
-// OOAForceFieldProj.DisplayName: OOA Force Field Proj
-// LithoFlame.DisplayName: Glooming Spirits
-// CactusBall.DisplayName: Cactus Ball
-// DarkBall.DisplayName: Dark Feather
-// RoseFruitTransform.DisplayName: Rose Fruit Transform
-// JavelinSpin.DisplayName: Spinning Javelin
-// WyvernClone.DisplayName: Wyvern Clone
-// StinkBomb.DisplayName: Stink Bomb
-// StinkBombProj.DisplayName: Lingering Stink Cloud
-// SnotBaseball.DisplayName: Spit Ball
-// SnotBaseballSplit.DisplayName: Spit Chunk
-// TwilightStar.DisplayName: Twilight Galaxy
-// TwilightStarSpawn.DisplayName: Twilight Star
-// TimsInspectProjectile.DisplayName: Tims Inspect Projectile
-// LifeForceBeetle.DisplayName: Life Turret
-// LifeForceSpider.DisplayName: Life Turret
-// LifeForceWasp.DisplayName: Life Turret
-// TimMagicBlast.DisplayName: Magic Blast
-// TimInferno.DisplayName: Inferno Ring
-// TimFireball.DisplayName: Fireball
-// TimHatSummon.DisplayName: Tim's Magic Hat
-// BloodTrail.DisplayName: Blood Trail
-// MermanAnchor.DisplayName: Bloody Anchor
-// MoonChaliceCup.DisplayName: Moon Chalice Cup
-// MutantFancyMovementTell.DisplayName: Mutant Fancy Movement Tell
-// TrojanSnowPile.DisplayName: Snow Pile
-// ChloroBomb.DisplayName: Chlorophyte Bomb
-// ChloroRay.DisplayName: Chlorophyte Ray
-// ShadowBolt.DisplayName: Shadow Bolt
-// BetsyDarkMageClone.DisplayName: Dark Mage Clone
-// BetsyFusedSigil.DisplayName: Fused Sigil
-// BetsyFusedSigilProj.DisplayName: Sigil Explosion
-// BetsyKoboldClone.DisplayName: Kobold Clone
-// BetsyLightningAura.DisplayName: Lightning Aura
-// BetsyLightningBugClone.DisplayName: Lightning Bug Clone
-// BetsySpawnPortal.DisplayName: Spawn Portal
-// BetsyWindVortex.DisplayName: Wind Vortex
-// BetsyWyvernClone.DisplayName: Wyvern Clone
-// DD2CrystalAura.DisplayName: Crystal Aura
-// DD2CrystalDeathray.DisplayName: Crystal Deathray
-// FlyingDragonHostile.DisplayName: Flying Dragon Hostile
-// PhantasmalBoltEoC.DisplayName: Phantasmal Bolt
-// BloodThornWarning.DisplayName: Blood Thorn Warning
-// DreadSuck.DisplayName: Dreadnautilus Vortex
-// EelChum.DisplayName: Chum
-// EelChumBucket.DisplayName: Chum Bucket
-// EelDrippler.DisplayName: Eel Drippler
-// LacBeetleCloud.DisplayName: Violet Cloud
-// JavelinSpark.DisplayName: Javelin Spark
-// BetsyDD2Shield.DisplayName: Etherian Shield
-// DreadBat.DisplayName: Dread Bat
-// CursedFlameThrower.DisplayName: Cursed Flamethrower
-// MushroomSpore.DisplayName: Mushroom Spore
-// NekhakhaExplosion.DisplayName: Shadowflame Explosion
-// SuperBloodCut.DisplayName: Super Blood Cut
-// PalmwoodAcorn.DisplayName: Palm Acorn
-// ShadowTendril.DisplayName: Shadow Tendril
-// TimberLeafStorm.DisplayName: Timber Leaf Storm
-// CursedSkullShot.DisplayName: Cursed Skull Shot
-// FusedBomb.DisplayName: Fused Bomb
-// DD2KoboldDeathExplosion.DisplayName: Explosion
-// SnowEnchantMist.DisplayName: Icy Mist
-// NatureSporeCloud.DisplayName: Nature Spore Cloud
-// TerraBolt.DisplayName: Terra Bolt
-// SniperLaser.DisplayName: Sniper Laser
-// Landmine.DisplayName: Landmine
-// CactusMineNeedle.DisplayName: Cactus Needle
-// AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
-// DragonSupportMinion.DisplayName: Tartarian Dragon
-// DragonSupportFireball.DisplayName: Tartarian Fireball
-// Eridinis.DisplayName: Eridinis
-// BabyNature.DisplayName: Baby Nature
-// MiniCoffin.DisplayName: Mini Coffin
-// MiniTrojanSquirrel.DisplayName: Mini Trojan Squirrel
-// BabyEarth.DisplayName: Baby Earth
-// ProbeLaserHostile.DisplayName: Death Laser
-// Rambo.DisplayName: Rambo
-// TreeChainsawProj.DisplayName: Splintering Chainsaw
-// TreeChainsawSplinter.DisplayName: Wooden Splinter
-// FleshHandHeld.DisplayName: Flesh Hand
-// FleshHandLaser.DisplayName: Hand Laser
-// RegurgitatorHeld.DisplayName: Regurgitator
-// RegurgitatorMass.DisplayName: Regurgitated Mass
-// RockslideHeld.DisplayName: Rockslide
-// RockslideSolarFragment.DisplayName: Solar Fragment
-// GolemGib.DisplayName: Golem Gib
-// Dingo.DisplayName: Dingo
-// AcornCannonHeld.DisplayName: Acorn Cannon
-// AcornLog.DisplayName: Acorn Log
-// MeltingSnow.DisplayName: Melting Snow
-// MeltedSnowPile.DisplayName: Melted Snow Pile
-// WriggleFly.DisplayName: Wriggle Fly
-// GelatinMinion.DisplayName: Gelatin Subject
-// GelatinCrystalProj.DisplayName: Gelatin Crystal
-// BabyBaron.DisplayName: Baby Baron
-// GoblinArrow.DisplayName: Wooden Arrow
-// ChaosBall.DisplayName: Chaos Ball
-// GoblinSword.DisplayName: Sword
-// ChaosBallWarlock.DisplayName: Chaos Ball
-// ShadowTentacle.DisplayName: Shadow Tentacle
-// TentaclePortal.DisplayName: Tentacle Portal
-// BigCannonball.DisplayName: Big Cannonball
-// BorealSnowball.DisplayName: Boreal Snowball
-// SquirrelScratch.DisplayName: Dynamite Squirrel
-// DynamiteSquirrel.DisplayName: Dynamite Squirrel
-// Dynamite.DisplayName: Dynamite
-// QueenSlimeFlash.DisplayName: Queen Slime Flash
-// CrystallineCongregationHeld.DisplayName: Crystalline Congregation
-// BloodyGore.DisplayName: Bloody Gore
-// SwordHitbox.DisplayName: Sword
-// HazardCircle.DisplayName: Hazard Circle
-// SlimeBloodsplosion.DisplayName: Slime Explosion
-// ShadowflameSlash.DisplayName: Shadowflame Slash
-// ShadowflameStab.DisplayName: Shadowflame Stab
-// BrambleSlash.DisplayName: Magic Slash
-// GolemDeathrayBig.DisplayName: Metal Crusher
-// BloodyTeeth.DisplayName: Bloody Teeth
-// RuneWizardStaffHeld.DisplayName: Runeflame Staff
-// RuneWizardAura.DisplayName: Rune Ritual
-// RuneWizardStaffHostile.DisplayName: Runeflame Staff
-// RuneWizardStaffShot.DisplayName: Rune
-// RuneWizardStaffHostileShot.DisplayName: Rune
-// DemonFireballDash.DisplayName: Demon Dash
-// DeviMedusaTelegraph.DisplayName: Medusa Telegraph
-// SilverSkewerProj.DisplayName: Silver Skewer
-// TungstenSkewerProj.DisplayName: Tungsten Skewer
-// BaronShockwave.DisplayName: Water Shockwave
-// UndeadMinerBomb.DisplayName: Undead Miner Bomb
-// SoulpiercerProj.DisplayName: Soulpiercer
-// TerrorclawProj.DisplayName: Terrorclaw
-// WiffleBatProj.DisplayName: Wiffle Bat
-// WiffleBall.DisplayName: Wiffle Ball
-// TyrantlionSpike.DisplayName: Tyrantlion Spike
-// TyrantlionSpikeDiagonal.DisplayName: Tyrantlion Spike
-// TyrantlionAntlion.DisplayName: Antlion
-// DesertEagleHoldout.DisplayName: Desert Eagle
-// SandstoneRocks.DisplayName: Sandstone Rocks
-// DerplingTongue.DisplayName: Bloodsucking Tongue
-// RefractorBlasterHoldout.DisplayName: Refractor Blaster Holdout
-// AcornPileProjectile.DisplayName: Acorn Pile
-// LooseSpikeBall.DisplayName: Loose Spike Ball
-// ShadowMimicBallofFire.DisplayName: Ball of Fire
-// EscarghostSlam.DisplayName: Escarghost Slam
-// DestroyerWhipLaser.DisplayName: Death Laser
-// SandWave.DisplayName: Sand Wave
-// BoneRain.DisplayName: Bone Rain
-// GoblinFlagAura.DisplayName: Goblin Flag Aura
-// HallowReflectStar.DisplayName: Hallowed Missile
-// OrbitingStar.DisplayName: Orbiting Star
-// SoulMinion.DisplayName: Drifted Spirit
-// BrainBomb.DisplayName: Brain Bomb
-// NekomiToken.DisplayName: Nekomi Token
-// StyxToken.DisplayName: Styx Token
-// CongregatingPixie.DisplayName: Congregating Pixie
-// MantisBladeProj.DisplayName: Mantis Blade
-// SpiritShot.DisplayName: Escarghost Ectoplasm
-// BlowKissHeart.DisplayName: Fake Heart
-// OmmatophoreStaffProj.DisplayName: Ommatophore Staff
-// SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
-// BlenderCounterweight.DisplayName: The Blender
-// BlenderCounterweightLoose.DisplayName: The Blender
-// ChipmunkAcorn.DisplayName: Acorn
-// ApprenticeApparition.DisplayName: Apprentice Apparition
-// TrojanShockwave.DisplayName: Shockwave
-// GolemShockwave.DisplayName: Shockwave
-// TrojanEmber.DisplayName: Ember
-// SparkthrowerEmber.DisplayName: Sparkthrower Ember
-// SparkthrowerHoldout.DisplayName: Sparkthrower
-// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
-// SquirrelMageStaffShot.DisplayName: Squirrel Mage Blast
-// HiveHornet.DisplayName: Hornet
-// CoinProjectile.DisplayName: Coin
-// NinjaShuriken.DisplayName: Shuriken
-// RocksongHeld.DisplayName: Rocksong
-// RocksongProjHostile.DisplayName: Rocksong
-// RocksongProj.DisplayName: Pebble
-// RockSlam.DisplayName: Rock Slam
-// BeeField.DisplayName: Bee Field
-// BeeVisual.DisplayName: Bee Field
-// Parachute.DisplayName: Parachute
-// PirateExplosion.DisplayName: Pirate Explosion
+BoneSpear.DisplayName: 骨矛
+BoneFlail.DisplayName: 骨连枷
+BoneShield.DisplayName: 骨盾
+BloodDroplet.DisplayName: 血滴
+BloodPuddle.DisplayName: 血泊
+VikingHook.DisplayName: 维京钩爪
+PaladinHammer.DisplayName: 圣骑士之锤
+DungeonDebris.DisplayName: 地牢碎块
+PalmwoodShot.DisplayName: 棕榈木弹
+BeetleEnchantBeetle.DisplayName: 甲虫
+SpookySpinScythe.DisplayName: 死亡猎镰
+SnowMist.DisplayName: 冰雾
+IceShard.DisplayName: 冰晶碎块
+DeviSniperTelegraph.DisplayName: 狙击步枪
+SmallStingHitbox.DisplayName: 小刺
+DeviShadowbeam.DisplayName: 暗影束
+SupremeDash.DisplayName: 至高冲刺
+RemoteLightningExplosion.DisplayName: 闪电爆炸
+RemoteLightning.DisplayName: 闪电
+RemoteScanTelegraph.DisplayName: 扫描预警
+RemoteProbe.DisplayName: 遥控探测怪
+CorruptionSludge.DisplayName: 腐化淤泥
+WillDashTrail.DisplayName: 冲刺轨迹
+MechElectricOrbTelegraphed.DisplayName: 闪电球
+DiabolistExplosion.DisplayName: 魔教徒爆炸
+FireEffect.DisplayName: 火焰特效
+PigronBubble.DisplayName: 泡泡
+NymphHeart.DisplayName: 宁芙之心
+SpiderEnchantSpiderling.DisplayName: 小蜘蛛
+AbomFlamePillar.DisplayName: 烈焰柱
+AbomFlamePillarMark.DisplayName: 烈焰柱标记
+DemonFireball.DisplayName: 恶魔火球
+ImpFireOrb.DisplayName: 火焰小鬼火球
+BatExplosion.DisplayName: 蝙蝠爆炸
+HallowRay.DisplayName: 神圣光束
+TrawlerFog.DisplayName: 捕鱼迷雾
+IceShield.DisplayName: 冰盾
+KingSlimeBallFriendly.DisplayName: 粘液球
+CultistFireballSpin.DisplayName: 火球
+CultistIceBall.DisplayName: 冰球
+CultistIceShard.DisplayName: 冰晶碎块
+CosmosTelegraph.DisplayName: 重拳预警
+NatureExplosionTelegraph.DisplayName: 爆炸预警
+RockeaterLauncherHeld.DisplayName: 吞噬者发射器
+MutantPenetratorNuke.DisplayName: 洞察者核弹
+MutantNukeBomb.DisplayName: 突变核弹
+MutantSpikevine.DisplayName: 突变刺藤
+TopazBoltExplosion.DisplayName: 黄玉爆裂
+MutantTwin.DisplayName: 突变双子魔眼
+EarthFireball.DisplayName: 大地火球
+GraniteBolt.DisplayName: 花岗岩矢
+GranitePebble.DisplayName: 花岗岩石子
+DarkRune.DisplayName: 黑暗符文
+DarkTomeHostile.DisplayName: 黑暗巨著
+DarkBolt.DisplayName: 黑暗魔法矢
+TomeShotHostile.DisplayName: 巨著书页
+AbomShip.DisplayName: 憎恶战舰
+AbomCannonball.DisplayName: 战舰炮弹
+AbomReticle2.DisplayName: 舰炮瞄准点
+AbomBullet.DisplayName: 战舰子弹
+FallingIcicle.DisplayName: 坠落冰锥
+AbomGhost.DisplayName: 战舰幽灵
+MutantSphereHelix.DisplayName: 螺旋突变球
+Pumpscare.DisplayName: 南瓜惊魂
+CosmosDeathray3.DisplayName: 宇宙裂隙
+MutantChain.DisplayName: 血管锁链
+MutantWallOfFlesh.DisplayName: 血肉墙
+MutantWofDeathray.DisplayName: 神圣死亡射线
+MutantWofPart.DisplayName: 血肉墙
+MutantCursedFlame.DisplayName: 诅咒焰
+MutantIchor.DisplayName: 黄金雨
+ExplosionVisual.DisplayName: 爆炸
+OOAForcefield.DisplayName: 撒旦军队力场
+OOAForceFieldProj.DisplayName: 撒旦军队力场弹幕
+LithoFlame.DisplayName: 黯光幽魂
+CactusBall.DisplayName: 仙人掌球
+DarkBall.DisplayName: 黑暗之羽
+RoseFruitTransform.DisplayName: 丛林玫瑰化果
+JavelinSpin.DisplayName: 回旋标枪
+WyvernClone.DisplayName: 埃特尼亚飞龙分身
+StinkBomb.DisplayName: 臭弹
+StinkBombProj.DisplayName: 残留臭气
+SnotBaseball.DisplayName: 唾沫球
+SnotBaseballSplit.DisplayName: 唾沫块
+TwilightStar.DisplayName: 暮光星系
+TwilightStarSpawn.DisplayName: 暮光之星
+TimsInspectProjectile.DisplayName: 蒂姆的秘药光环
+LifeForceBeetle.DisplayName: 生命炮塔
+LifeForceSpider.DisplayName: 生命炮塔
+LifeForceWasp.DisplayName: 生命炮塔
+TimMagicBlast.DisplayName: 魔法爆炸
+TimInferno.DisplayName: 狱火环
+TimFireball.DisplayName: 火球
+TimHatSummon.DisplayName: 蒂姆的魔法帽
+BloodTrail.DisplayName: 血迹
+MermanAnchor.DisplayName: 血腥船锚
+MoonChaliceCup.DisplayName: 月之圣杯
+MutantFancyMovementTell.DisplayName: 突变体弹道预警
+TrojanSnowPile.DisplayName: 雪堆
+ChloroBomb.DisplayName: 叶绿炸弹
+ChloroRay.DisplayName: 叶绿光束
+ShadowBolt.DisplayName: 暗影矢
+BetsyDarkMageClone.DisplayName: 黑暗魔法师分身
+BetsyFusedSigil.DisplayName: 引爆符印
+BetsyFusedSigilProj.DisplayName: 符印爆炸
+BetsyKoboldClone.DisplayName: 小妖魔分身
+BetsyLightningAura.DisplayName: 闪电光环
+BetsyLightningBugClone.DisplayName: 埃特尼亚荧光虫分身
+BetsySpawnPortal.DisplayName: 召唤传送门
+BetsyWindVortex.DisplayName: 龙卷风
+BetsyWyvernClone.DisplayName: 埃特尼亚飞龙分身
+DD2CrystalAura.DisplayName: 水晶光环
+DD2CrystalDeathray.DisplayName: 水晶死亡射线
+FlyingDragonHostile.DisplayName: 飞龙剑气
+PhantasmalBoltEoC.DisplayName: 幻影矢
+BloodThornWarning.DisplayName: 血荆棘预警
+DreadSuck.DisplayName: 血鹦鹉螺漩涡
+EelChum.DisplayName: 鱼饵
+EelChumBucket.DisplayName: 鱼饵桶
+EelDrippler.DisplayName: 血鳗血球
+LacBeetleCloud.DisplayName: 紫云
+JavelinSpark.DisplayName: 标枪火花
+BetsyDD2Shield.DisplayName: 埃特尼亚护盾
+DreadBat.DisplayName: 恐惧蝙蝠
+CursedFlameThrower.DisplayName: 诅咒火焰喷射器
+MushroomSpore.DisplayName: 蘑菇孢子
+NekhakhaExplosion.DisplayName: 暗影焰爆炸
+SuperBloodCut.DisplayName: 大出血斩击
+PalmwoodAcorn.DisplayName: 棕榈树橡实
+ShadowTendril.DisplayName: 暗影卷须
+TimberLeafStorm.DisplayName: 叶片风暴
+CursedSkullShot.DisplayName: 诅咒骷髅头弹
+FusedBomb.DisplayName: 引信炸弹
+DD2KoboldDeathExplosion.DisplayName: 爆炸
+SnowEnchantMist.DisplayName: 冰雾
+NatureSporeCloud.DisplayName: 自然孢子云
+TerraBolt.DisplayName: 泰拉矢
+SniperLaser.DisplayName: 狙击激光
+Landmine.DisplayName: 地雷
+CactusMineNeedle.DisplayName: 仙人掌刺
+AbomMinionStyxGazer.DisplayName: 冥河凝视之魂
+DragonSupportMinion.DisplayName: 鞑靼龙
+DragonSupportFireball.DisplayName: 鞑靼火球
+Eridinis.DisplayName: 厄里达尼斯
+BabyNature.DisplayName: 自然宝宝
+MiniCoffin.DisplayName: 迷你棺材
+MiniTrojanSquirrel.DisplayName: 微型特洛伊松鼠
+BabyEarth.DisplayName: 大地宝宝
+ProbeLaserHostile.DisplayName: 死亡激光
+Rambo.DisplayName: Rambo
+TreeChainsawProj.DisplayName: 裂片链锯
+TreeChainsawSplinter.DisplayName: 木刺
+FleshHandHeld.DisplayName: 血肉之手
+FleshHandLaser.DisplayName: 掌心激光
+RegurgitatorHeld.DisplayName: 反刍者
+RegurgitatorMass.DisplayName: 反刍肉块
+RockslideHeld.DisplayName: 岩倾
+RockslideSolarFragment.DisplayName: 日耀碎片
+GolemGib.DisplayName: 石巨人残骸
+Dingo.DisplayName: Dingo
+AcornCannonHeld.DisplayName: 橡实炮
+AcornLog.DisplayName: 橡实原木
+MeltingSnow.DisplayName: 融雪
+MeltedSnowPile.DisplayName: 融化的雪堆
+WriggleFly.DisplayName: 莉格露的萤火虫
+GelatinMinion.DisplayName: 圣凝史莱姆
+GelatinCrystalProj.DisplayName: 明胶水晶
+BabyBaron.DisplayName: 小男爵
+GoblinArrow.DisplayName: 木箭
+ChaosBall.DisplayName: 混沌球
+GoblinSword.DisplayName: 剑
+ChaosBallWarlock.DisplayName: 混沌球
+ShadowTentacle.DisplayName: 暗影触手
+TentaclePortal.DisplayName: 触手传送门
+BigCannonball.DisplayName: 巨型炮弹
+BorealSnowball.DisplayName: 针叶木雪球
+SquirrelScratch.DisplayName: 爆破松鼠
+DynamiteSquirrel.DisplayName: 爆破松鼠
+Dynamite.DisplayName: 雷管
+QueenSlimeFlash.DisplayName: 史莱姆皇后闪光
+CrystallineCongregationHeld.DisplayName: 魔引凝晶
+BloodyGore.DisplayName: 血肉残块
+SwordHitbox.DisplayName: 剑
+HazardCircle.DisplayName: 危险区域
+SlimeBloodsplosion.DisplayName: 史莱姆爆炸
+ShadowflameSlash.DisplayName: 暗影焰斩击
+ShadowflameStab.DisplayName: 暗影焰突刺
+BrambleSlash.DisplayName: 魔法斩击
+GolemDeathrayBig.DisplayName: 金属粉碎墙
+BloodyTeeth.DisplayName: 血牙
+RuneWizardStaffHeld.DisplayName: 符文烈焰法杖
+RuneWizardAura.DisplayName: 符文仪式
+RuneWizardStaffHostile.DisplayName: 符文烈焰法杖
+RuneWizardStaffShot.DisplayName: 符文
+RuneWizardStaffHostileShot.DisplayName: 符文
+DemonFireballDash.DisplayName: 恶魔冲刺
+DeviMedusaTelegraph.DisplayName: 蛇发女妖预警
+SilverSkewerProj.DisplayName: 银质穿刺者
+TungstenSkewerProj.DisplayName: 钨质穿刺者
+BaronShockwave.DisplayName: 水波冲击
+UndeadMinerBomb.DisplayName: 不死矿工炸弹
+SoulpiercerProj.DisplayName: 灵魂穿刺者
+TerrorclawProj.DisplayName: 恐怖之爪
+WiffleBatProj.DisplayName: 碎裂棒球棒
+WiffleBall.DisplayName: 碎裂棒球
+TyrantlionSpike.DisplayName: 暴君蚁狮尖刺
+TyrantlionSpikeDiagonal.DisplayName: 暴君蚁狮尖刺
+TyrantlionAntlion.DisplayName: 蚁狮
+DesertEagleHoldout.DisplayName: 沙漠之鹰
+SandstoneRocks.DisplayName: 砂岩块
+DerplingTongue.DisplayName: 吸血长舌
+RefractorBlasterHoldout.DisplayName: 变轨激光炮
+AcornPileProjectile.DisplayName: 橡实堆
+LooseSpikeBall.DisplayName: 脱落的尖球
+ShadowMimicBallofFire.DisplayName: 火球
+EscarghostSlam.DisplayName: 幽蜗重砸
+DestroyerWhipLaser.DisplayName: 死亡激光
+SandWave.DisplayName: 沙浪
+BoneRain.DisplayName: 骨雨
+GoblinFlagAura.DisplayName: 哥布林旗光环
+HallowReflectStar.DisplayName: 神圣飞弹
+OrbitingStar.DisplayName: 环绕之星
+SoulMinion.DisplayName: 游离灵魂
+BrainBomb.DisplayName: 脑弹
+NekomiToken.DisplayName: 猫猫爱心标记
+StyxToken.DisplayName: 冥河镰刀标记
+CongregatingPixie.DisplayName: 聚集的妖精
+MantisBladeProj.DisplayName: 螳臂刀
+SpiritShot.DisplayName: 幽蜗灵气
+BlowKissHeart.DisplayName: 假心
+OmmatophoreStaffProj.DisplayName: 眼柄法杖
+SpiritShotFriendly.DisplayName: 眼柄法杖灵气
+BlenderCounterweight.DisplayName: 绞肉机
+BlenderCounterweightLoose.DisplayName: 绞肉机
+ChipmunkAcorn.DisplayName: 橡实
+ApprenticeApparition.DisplayName: 学徒幻影
+TrojanShockwave.DisplayName: 冲击波
+GolemShockwave.DisplayName: 冲击波
+TrojanEmber.DisplayName: 余烬
+SparkthrowerEmber.DisplayName: 火花喷射器余烬
+SparkthrowerHoldout.DisplayName: 火花喷射器
+SquirrelMageStaff.DisplayName: 松鼠法师的法杖
+SquirrelMageStaffShot.DisplayName: 松鼠法师的魔法弹
+HiveHornet.DisplayName: 黄蜂
+CoinProjectile.DisplayName: 钱币
+NinjaShuriken.DisplayName: 手里剑
+RocksongHeld.DisplayName: 摇滚之歌
+RocksongProjHostile.DisplayName: 摇滚之歌
+RocksongProj.DisplayName: 石子
+RockSlam.DisplayName: 巨石重砸
+BeeField.DisplayName: 蜜蜂力场
+BeeVisual.DisplayName: 蜜蜂力场
+Parachute.DisplayName: 降落伞
+PirateExplosion.DisplayName: 海盗爆炸
 // LaunchedNPC.DisplayName: ???
-// PirateDebris.DisplayName: Pirate Debris
-// SlimyShieldExplosion.DisplayName: Slimy Explosion
-// FreezingLungsProjectile.DisplayName: Freezing Lungs
-// HiveField.DisplayName: Bee Swarm
-// Cannonball.DisplayName: Cannonball
-// GoldCannonball.DisplayName: Gold Cannonball
-// SilverCannonball.DisplayName: Silver Cannonball
-// GhostCutlass.DisplayName: Ghost Cutlass
-// CorpseFlower.DisplayName: Corpse Flower
-// PollenProjectile.DisplayName: Pollen Cloud
-// SpazmatismFlameThrower.DisplayName: Cursed Flamethrower
-// AcornHammerProj.DisplayName: Acorn Hammer
-// MutantQueenExplosion.DisplayName: Queen Slimesplosion
-// QueenSlimesplosion.DisplayName: Queen Slimesplosion
-// Razorleaf.DisplayName: Razorleaf
-// GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
-// BeelProjectile.DisplayName: Beel
-// HoneyLightning.DisplayName: Honey Jolt
-// TerrariaExplosion.DisplayName: Terra Bolt
-// MoonLordSphereRing.DisplayName: Phantasmal Sphere
-// TrueEyeMinion.DisplayName: Eternal Eye
-// PhantasmalEyeShot.DisplayName: Eternal Eye
-// MasterBeam.DisplayName: Master Beam
-// TailWhipProj.DisplayName: Tail Whip
-// StormDiverShot.DisplayName: Vortex Shot
-// StormDiverChargedShot.DisplayName: Vortex Shot
-// VortexianLaser.DisplayName: Vortexian Laser
-// AlienQueenShot.DisplayName: Vortex Shot
-// SolarBomb.DisplayName: Solar Bomb
-// EridanusExplosion.DisplayName: Bullet
-// EridanusMeteor.DisplayName: Meteor
-// GlaiveLightning.DisplayName: Lightning
-// ApprenticeFireball.DisplayName: Fireball
-// ApprenticeExplosion.DisplayName: Explosion
-// DeviWyvernShockwave.DisplayName: Air Blast
-// FakeHeartGravity.DisplayName: Fake Heart
-// DeviFrostStaff.DisplayName: Sparkling Wand
-// DeviHeartStaff.DisplayName: Sparkling Wand
-// DeviMagesStaff.DisplayName: Sparkling Wand
-// DeviMimicStaff.DisplayName: Sparkling Wand
-// DeviWyvernStaff.DisplayName: Sparkling Wand
-// DeviRay.DisplayName: Sparkling Blast
-// DeviRayStaff.DisplayName: Sparkling Wand
-// HeartilleryHat.DisplayName: Matthew
-// DeviDeathrayStaff.DisplayName: Sparkling Ray
-// DeviInferno.DisplayName: Inferno
-// DeviAxeDash.DisplayName: Sparkling Love
-// DeviAxeSlam.DisplayName: Sparkling Love
-// SquirrelBruteShockwave.DisplayName: Shockwave
-// OrganPileBrain.DisplayName: Ghastly Brain
-// OrganPileHeart.DisplayName: Ghastly Heart
-// OrganPileStomach.DisplayName: Ghastly Stomach
-// OrganHeartShockwave.DisplayName: Ghastly Heartbeat
-// OrganBrainBolt.DisplayName: Ghastly Brain Bolt
-// OrganStomachBile.DisplayName: Stomach Acid
-// PoisonCloud.DisplayName: Venom Cloud
-// PoisonFireball.DisplayName: Venomous Fireball
-// PoisonFlamethrower.DisplayName: Venomous Flames
-// VenomDrop.DisplayName: Venom Drop
-// SnatcherSeed.DisplayName: Snatcher Seed
-// VenomousFlames.DisplayName: Venomous Flames
-// BurstingBulbProjectile.DisplayName: Bursting Bulb
-// BurstingBulbCloud.DisplayName: Venom Cloud
-// BurstingBulbShockwave.DisplayName: Shockwave
-// ShadowNinjaStar.DisplayName: Ninja Star
-// ShadowSpinScythe.DisplayName: Shadow Scythe
-// MutantEyeServant.DisplayName: Mutant Eye Servant
-// MutantMark3.DisplayName: Eternal Vortex
-// StargazerLaser.DisplayName: Stargazer Laser
-// WillArrow.DisplayName: Arrow
-// TerraInferno.DisplayName: Inferno
-// TerraInfernoGravity.DisplayName: Inferno
-// TerraDebris.DisplayName: Debris
-// PumpkingFireball.DisplayName: Fireball
-// RetiglaiveFireball.DisplayName: Fireball
-// QueenIceSpike.DisplayName: Ice Spike
-// BrokenHeroSwordSlash.DisplayName: Hero Slash
-// MilkyWay.DisplayName: Milky Way
-// MatthewHeart.DisplayName: Heartthew
-// GoblinKnife.DisplayName: Goblin Knife
-// BaronLightningStrike.DisplayName: Baron Lightning Strike
+PirateDebris.DisplayName: 海盗船残骸
+SlimyShieldExplosion.DisplayName: 粘液爆炸
+FreezingLungsProjectile.DisplayName: 冷冻肺脏
+HiveField.DisplayName: 蜂群
+Cannonball.DisplayName: 炮弹
+GoldCannonball.DisplayName: 金炮弹
+SilverCannonball.DisplayName: 银炮弹
+GhostCutlass.DisplayName: 幽灵弯刀
+CorpseFlower.DisplayName: 尸骸花
+PollenProjectile.DisplayName: 花粉云
+SpazmatismFlameThrower.DisplayName: 诅咒火焰喷射器
+AcornHammerProj.DisplayName: 橡实锤
+MutantQueenExplosion.DisplayName: 史莱姆皇后爆炸
+QueenSlimesplosion.DisplayName: 史莱姆皇后爆炸
+Razorleaf.DisplayName: 剃刀叶
+GuyThatKillsIceBlocks.DisplayName: 魔法冰块清除器
+BeelProjectile.DisplayName: 蜂钩
+HoneyLightning.DisplayName: 蜂蜜电击
+TerrariaExplosion.DisplayName: 泰拉矢
+MoonLordSphereRing.DisplayName: 幻影球
+TrueEyeMinion.DisplayName: 永恒之眼
+PhantasmalEyeShot.DisplayName: 永恒之眼
+MasterBeam.DisplayName: 主宰光束
+TailWhipProj.DisplayName: 尾鞭
+StormDiverShot.DisplayName: 星旋弹
+StormDiverChargedShot.DisplayName: 星旋弹
+VortexianLaser.DisplayName: 星旋怪激光
+AlienQueenShot.DisplayName: 星旋弹
+SolarBomb.DisplayName: 日耀炸弹
+EridanusExplosion.DisplayName: 子弹
+EridanusMeteor.DisplayName: 流星
+GlaiveLightning.DisplayName: 闪电
+ApprenticeFireball.DisplayName: 火球
+ApprenticeExplosion.DisplayName: 爆炸
+DeviWyvernShockwave.DisplayName: 气浪
+FakeHeartGravity.DisplayName: 假心
+DeviFrostStaff.DisplayName: 闪光魔杖
+DeviHeartStaff.DisplayName: 闪光魔杖
+DeviMagesStaff.DisplayName: 闪光魔杖
+DeviMimicStaff.DisplayName: 闪光魔杖
+DeviWyvernStaff.DisplayName: 闪光魔杖
+DeviRay.DisplayName: 闪光爆破
+DeviRayStaff.DisplayName: 闪光魔杖
+HeartilleryHat.DisplayName: 帽咻
+DeviDeathrayStaff.DisplayName: 闪光射线
+DeviInferno.DisplayName: 狱火
+DeviAxeDash.DisplayName: 闪闪发光的爱
+DeviAxeSlam.DisplayName: 闪闪发光的爱
+SquirrelBruteShockwave.DisplayName: 冲击波
+OrganPileBrain.DisplayName: 幽灵大脑
+OrganPileHeart.DisplayName: 幽灵心脏
+OrganPileStomach.DisplayName: 幽灵胃囊
+OrganHeartShockwave.DisplayName: 幽灵心跳
+OrganBrainBolt.DisplayName: 幽灵脑波
+OrganStomachBile.DisplayName: 胃酸
+PoisonCloud.DisplayName: 毒液云
+PoisonFireball.DisplayName: 毒液火球
+PoisonFlamethrower.DisplayName: 毒焰
+VenomDrop.DisplayName: 毒液滴
+SnatcherSeed.DisplayName: 抓人草种子
+VenomousFlames.DisplayName: 毒焰
+BurstingBulbProjectile.DisplayName: 爆裂花苞
+BurstingBulbCloud.DisplayName: 毒液云
+BurstingBulbShockwave.DisplayName: 冲击波
+ShadowNinjaStar.DisplayName: 忍者镖
+ShadowSpinScythe.DisplayName: 暗影镰刀
+MutantEyeServant.DisplayName: 突变魔眼仆从
+MutantMark3.DisplayName: 永恒漩涡
+StargazerLaser.DisplayName: 观星怪激光
+WillArrow.DisplayName: 箭
+TerraInferno.DisplayName: 狱火
+TerraInfernoGravity.DisplayName: 狱火
+TerraDebris.DisplayName: 碎块
+PumpkingFireball.DisplayName: 火球
+RetiglaiveFireball.DisplayName: 火球
+QueenIceSpike.DisplayName: 冰刺
+BrokenHeroSwordSlash.DisplayName: 英雄斩击
+MilkyWay.DisplayName: 银河
+MatthewHeart.DisplayName: 心咻
+GoblinKnife.DisplayName: 哥布林飞刀
+BaronLightningStrike.DisplayName: 遗爵闪电打击

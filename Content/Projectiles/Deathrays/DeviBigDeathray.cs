@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             for (int i = 0; i < 24; i++)
                 controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(24 - 1f)));
 
-            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 60, BlendState.AlphaBlend);
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 30, BlendState.AlphaBlend);
 
             return false;
         }

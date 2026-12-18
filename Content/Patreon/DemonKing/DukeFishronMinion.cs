@@ -1,8 +1,11 @@
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -33,7 +36,7 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
             Projectile.friendly = true;
             Projectile.minion = true;
             Projectile.DamageType = DamageClass.Summon;
-            Projectile.alpha = 100;
+            Projectile.alpha = 50;
             Projectile.minionSlots = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
@@ -104,7 +107,17 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
                 if (Projectile.spriteDirection < 0)
                     Projectile.rotation += (float)Math.PI;
 
-                int num22 = 7;
+                if (Projectile.localAI[0] % 2 == 0)
+                {
+                    for (int i = -1; i <= 1; i += 2)
+                    {
+                        Vector2 pos = Projectile.Center + (Projectile.rotation.ToRotationVector2() * 32).RotatedBy(MathHelper.PiOver2 * i);
+                        ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (-Projectile.velocity * 0.1f), Lifetime = 20, Scale = new(0.5f, 4f), DrawColor = Color.DarkSlateBlue * 0.33f, AdjustToLightColor = false };
+                        SparkParticleEmitter.SpawnSpark(p, easingFunction: Easing.InOutSine, pixelated: true, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
+                    }
+                }
+
+                /*int num22 = 3;
                 for (int index1 = 0; index1 < num22; ++index1)
                 {
                     Vector2 vector2_1 = (Vector2.Normalize(Projectile.velocity) * new Vector2((Projectile.width + 50) / 2f, Projectile.height) * 0.75f).RotatedBy((index1 - (num22 / 2 - 1)) * Math.PI / num22, new Vector2()) + Projectile.Center;
@@ -115,7 +128,7 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
                     Main.dust[index2].noLight = true;
                     Main.dust[index2].velocity /= 4f;
                     Main.dust[index2].velocity -= Projectile.velocity;
-                }
+                }*/
             }
             else //preparing to dash
             {
@@ -271,7 +284,7 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (Projectile.localAI[1] <= 0)
+            /*if (Projectile.localAI[1] <= 0)
             {
                 Projectile.localAI[1] = 60;
 
@@ -282,7 +295,7 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
                     SpawnRazorbladeRing(5, 24f, -0.75f * modifier);
                     SpawnRazorbladeRing(5, 24f, 1.5f * modifier);
                 }
-            }
+            }*/
         }
 
         private void SpawnRazorbladeRing(int max, float speed, float rotationModifier)
@@ -314,14 +327,14 @@ namespace FargowiltasSouls.Content.Patreon.DemonKing
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            /*for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = Color.Blue * Projectile.Opacity * 0.2f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }
+            }*/
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;

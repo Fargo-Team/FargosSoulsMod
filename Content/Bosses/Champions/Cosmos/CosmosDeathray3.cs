@@ -97,6 +97,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             target.velocity.X = target.Center.X < Projectile.Center.X ? -15f : 15f;
             target.velocity.Y = -10f;
         }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            return false;
+        }
         /*private static Core.WrapperShaderData<ShaderEffect.Trails.EridanusDeathray.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {

@@ -342,7 +342,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
                 Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-                FargoSoulsUtil.RenderTrail(positions, WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, Vector2.Zero, Shader.Shader, 44);
+                FargoSoulsUtil.RenderTrail(positions, WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, Vector2.Zero, Shader.Shader, 20);
             }
         }
     }

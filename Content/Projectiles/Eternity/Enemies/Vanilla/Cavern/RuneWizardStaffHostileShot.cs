@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2 + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f, Shader.Shader, 44);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2 + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f, Shader.Shader, 20);
 
 
             Texture2D runes = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Misc/RuneWizardRunes").Value;

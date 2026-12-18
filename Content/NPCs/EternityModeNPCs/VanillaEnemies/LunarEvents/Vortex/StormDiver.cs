@@ -427,7 +427,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                     Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
                     Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-                    FargoSoulsUtil.RenderTrail(list.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 44);
+                    FargoSoulsUtil.RenderTrail(list.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Shader.Shader, 20);
 
                 }
                 return false;

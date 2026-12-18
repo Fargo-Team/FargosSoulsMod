@@ -127,6 +127,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
             hasHit = true;
         }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            return false;
+        }
         /*private static Core.WrapperShaderData<ShaderEffect.Trails.EridanusDeathray.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {

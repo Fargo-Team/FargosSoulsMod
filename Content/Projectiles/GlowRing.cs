@@ -86,7 +86,10 @@ namespace FargowiltasSouls.Content.Projectiles
                         maxTime = 90;
                         float modifier = Projectile.localAI[0] / maxTime;
                         float progress = 1 - modifier;
-                        color = new Color(255, 105, 180);
+                        color = Color.DodgerBlue;
+
+                        //color = new Color(255, 105, 180);
+
                         //color = new Color(51, 255, 191) * modifier; OLD BLUE
                         //if (maxTime - Projectile.localAI[0] < 10)
                         //color = Color.White;
@@ -154,7 +157,10 @@ namespace FargowiltasSouls.Content.Projectiles
                         maxTime = 200;
                         float modifier = Projectile.localAI[0] / maxTime;
                         float progress = 1 - modifier;
-                        color = new Color(255, 105, 180);
+                        color = Color.DodgerBlue;
+
+                        //color = new Color(255, 105, 180);
+
                         //color = new Color(51, 255, 191) * modifier; OLD BLUE
                         //if (maxTime - Projectile.localAI[0] < 10)
                         //color = Color.White;

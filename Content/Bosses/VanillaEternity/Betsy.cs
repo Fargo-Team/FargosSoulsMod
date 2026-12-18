@@ -106,6 +106,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
+            FargoSoulsUtil.PrintAI(npc);
+            Main.NewText(State);
             if (DD2Event.Ongoing)
             {
                 EModeGlobalNPC.betsyBoss = npc.whoAmI;
@@ -1515,10 +1517,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Main.EntitySpriteDraw(bodyTexture, vector14, frame, color11, num41, vector12, 1f, spriteEffects2, 0f);
                 Main.EntitySpriteDraw(frontWingTexture, vector14 + spinningpoint.RotatedBy(num41), fwFrame, color11, num41, origin2, 1f, spriteEffects2, 0f);
             }
-            Main.EntitySpriteDraw(value3, npcToScreen + spinningpoint2.RotatedBy(rotation8), value4, npc.GetRealDrawColor(color9 * invOpac), rotation8, origin, 1f, spriteEffects2, 0f);
-            Main.EntitySpriteDraw(bodyTexture, npcToScreen, frame, npc.GetRealDrawColor(color9 * invOpac), rotation8, vector12, 1f, spriteEffects2, 0f);
+            Main.EntitySpriteDraw(value3, npcToScreen + spinningpoint2.RotatedBy(rotation8), value4, color9 * invOpac, rotation8, origin, 1f, spriteEffects2, 0f);
+            Main.EntitySpriteDraw(bodyTexture, npcToScreen, frame, color9 * invOpac, rotation8, vector12, 1f, spriteEffects2, 0f);
             Main.EntitySpriteDraw(TextureAssets.GlowMask[226].Value, npcToScreen, frame, color10 * (0.7f + 0.3f * lerpValue), rotation8, vector12, 1f, spriteEffects2, 0f);
-            Main.EntitySpriteDraw(frontWingTexture, npcToScreen + spinningpoint.RotatedBy(rotation8), fwFrame, npc.GetRealDrawColor(color9 * invOpac), rotation8, origin2, 1f, spriteEffects2, 0f);
+            Main.EntitySpriteDraw(frontWingTexture, npcToScreen + spinningpoint.RotatedBy(rotation8), fwFrame, color9 * invOpac, rotation8, origin2, 1f, spriteEffects2, 0f);
             #endregion
             return false;
         }

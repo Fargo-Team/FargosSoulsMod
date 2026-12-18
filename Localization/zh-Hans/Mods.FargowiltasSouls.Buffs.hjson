@@ -235,7 +235,6 @@ HexedBuff: {
 IvyVenomBuff: {
 	DisplayName: 常春藤毒素
 	Description: 流失生命, 持续时间超过20秒时变为神经毒素
-	Transform: 你身上的常春藤毒素转变为了神经毒素！！
 }
 
 BoneFractureBuff: {

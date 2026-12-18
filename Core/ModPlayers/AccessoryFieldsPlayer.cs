@@ -328,7 +328,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Anticoagulation;
         public bool BloodDrinker;
         public bool IvyVenom;
-        public bool Neurotoxin;
         public bool FlamesoftheCosmos;    //activates various vanilla debuffs
         public int StatLifePrevious = -1;   //used for mutantNibble
         public bool Asocial;                //disables minions, disables pets

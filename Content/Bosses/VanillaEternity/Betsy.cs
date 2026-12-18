@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             npc.boss = true;
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 4.0 / 3.0);
+            //npc.lifeMax = (int)Math.Round(npc.lifeMax * 4.0 / 3.0);
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)

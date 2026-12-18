@@ -100,7 +100,7 @@ ReviveAchievement: {
 
 AbominationnAchievement: {
 	FriendlyName: 不合时令
-	// Description: Defeat Abominationn, a terrifying presence carrying advanced weaponry and the power of weather itself.
+	Description: 击败憎恶，他手握尖端兵器，举手投足间便能呼风唤雨，令人胆寒。
 }
 
 DevianttAchievement: {
@@ -110,7 +110,7 @@ DevianttAchievement: {
 
 MutantAchievement: {
 	FriendlyName: 畸变体
-	// Description: Defeat Mutant, the last thing standing between you and your ascension towards eternal power.
+	Description: 击败突变体，他是横亘在你与永恒之力之间的最后一道屏障。
 }
 
 SoulOfEternityAchievement: {

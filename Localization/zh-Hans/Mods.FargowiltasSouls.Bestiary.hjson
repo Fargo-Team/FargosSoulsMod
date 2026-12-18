@@ -1,8 +1,8 @@
 TophatSquirrelCritter: 这只松鼠为自己找到了一顶小巧的帽子！它会用得到的全新力量做什么呢？事实上，或许，它能做到的事情不多。
 CactusMimic: 那个仙人掌刚刚移动了？还是只是沙漠高温的幻觉……？
 GuttedCreeper: 就算被装到某人的口袋里，它们仍然一直保护着血腥之心。它们过去很讨嫌，但现在表现不错！
-// DD2Shielder: A recent addition to the Etherian forces. Creates a projectile absorbing forcefield.
-// DD2Jammer: This electrifying fiend aims to paralyse your defenses! Keep an eye out for any sentries in need of assistance.
+DD2Shielder: 埃特尼亚大军的新兵。能张开一道力场，吸收迎面飞来的弹幕。
+DD2Jammer: 这家伙浑身带电，打的主意是让你的防线彻底瘫痪！多留个心眼，看看哪座哨兵需要你搭把手。
 RoyalSubject: 如果成长不受阻碍，它们本来也可成长为蜂群之后。蜂后释放信息素，召唤出皇家工蜂来帮助她。
 GelatinSubject: 史莱姆皇后的精英守护者。它们竖起了一道魔法屏障，宁愿为保卫皇后而牺牲。
 AbomSaucer: 与火星太空舰队建立联系似乎确实很有好处……
@@ -29,17 +29,17 @@ EarthChampion: 与大地之力融合，获得了强大的力量。这位英灵�
 CosmosChampion: 这位高贵的战士曾经周游星辰，寻找有价值的对手。遇到某个奇异的三人组合后，它就在他们附近安顿下来了。
 DeviBoss: 使用由邪恶制成的活的斧头，施展光明和爱的咒语。她对死亡之事一定十分怠慢，因为她从不为保护城镇而拼命战斗。
 AbomBoss: 他的剑刃撕裂了灵魂本身。他精于控制一切的超自然现象，但出于对突变体的尊重，他不会使用天界级别的攻击。
-MutantBoss: 永恒的守护者。终极力量的化身。支配一切，主宰着战斗的方方面面。也许它来自那个维度裂缝之外的世界……
+MutantBoss: 永恒的守护者。终极力量的化身。支配一切，主宰着战斗的方方面面。
 VagrantSoul: 有时候，关在咒缚灵棺里的灵魂会逃出来，一路游荡到沙漠深处。
 Harpoyle: 性情蛮横的鸟妖，以猛力冲撞保护自己的地盘不受侵犯
 Flonx: 族中长老。凭着它那光洁无暇的大鼻子在前方带路，领着小小雪怪穿行在严寒的冰洞里，再用一身柔软的雪白长毛把它们裹得暖暖的。
 Tyrantlion: 蚁狮群落本不兴称王，它却占着巢穴当起了暴君。同族被它差来遣去，在坑道里警惕地巡视；沙漠各处值钱的宝石和亮闪闪的零碎玩意儿，全被搜刮来缀在那一身结了沙壳的鬃毛上。
 Escarghost: 传说中，有一只由神经与脏器组成的幽影在浑蒙的暴风雪中飘浮游荡，引领迷失的冒险者深入寒冷的夜色之中……
-// Chipmunk: These small, general-purpose squirrels maintain the workshop and throw acorns at intruders like bricks.
-// SquirrelSquire: Fearless squirrel that would charge at Cthulhu himself with nothing but a pointy stick if given the opportunity.
-// SquirrelMage: Occasionally, a gem squirrel develops an interest in magic, puts on a robe and wizard hat, and starts showing off.
-// SquirrelBrute: Punches trees to make acorns rain down to the ground for collection. Hobbies include pummeling, clobbering, and walloping.
+Chipmunk: 这些小松鼠是工坊里的多面手，平日里负责修修补补。有外人闯进来，它们就把橡实当板砖使。
+SquirrelSquire: 这只松鼠天不怕地不怕。只要逮着机会，哪怕手里只有根削尖的木棍，它也敢冲上去单挑克苏鲁本尊。
+SquirrelMage: 偶尔会有那么一只宝石松鼠对魔法起了兴致，披上长袍，戴上巫师帽，就开始四处显摆。
+SquirrelBrute: 一拳捶在树干上，橡实就会雨点般落下来，捡起来可方便了。平日里的爱好有三样，痛揍、狠揍和往死里揍。
 Bungus: 弹力蘑菇的进化形态。它们凭借更为强劲的弹性，以更……具攻击性的方式摄取养分。其名由「弹跳」与「真菌」拼合而成。
 SnowElemental: 弱小的水元素在苔原的极寒里待太久，可能会不知不觉凝成雪。换上这身雪模样，倒是更方便藏身了。
 DragonSnatcher: 这种异域锐齿植物会极力守护自己的巢穴，还拥有像龙一样喷火的奇异能力。它怎么还没把自己的地下洞穴烧毁呢？
-// Matthew: This little guy was found by Abominationn, who then gifted him to Deviantt in hopes it could make her stronger. Though annoyed at first, he's gotten attached to Deviantt and now form a deadly duo.
+Matthew: 憎恶捡到了这个小家伙，把他送给了戴薇安，盼着能让她变得更强。起初他还老大不乐意，如今却黏上了戴薇安。两位一搭档，可是要出人命的。

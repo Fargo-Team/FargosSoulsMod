@@ -425,11 +425,11 @@ CursedCoffinInactive.DisplayName: 神秘的棺材
 UnconsciousDeviantt: {
 	DisplayName: ？？？
 	Unconscious: ……
-	// Button1: Poke
-	// Button2: Continue
-	// Button3: Okay!
-	// Hat1: Ow, jeez, my head! What's with all the gravity here?
-	// Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
+	Button1: 戳一戳
+	Button2: 继续
+	Button3: 好啊！
+	Hat1: 哎哟喂，我的脑袋！这地方的重力怎么这么大啊？
+	Hat2: 等、等等，我的……哪儿去了？呃，喂，那边那个！看你像是能听懂人话的样子。帮我找找帽子吧，少不了你的好处！
 }
 
 ReleasedMutant: {
@@ -504,8 +504,7 @@ DragonSnatcher: {
 }
 
 BabySnatcher.DisplayName: 抓人草宝宝
-// FaceMonsterHead.DisplayName: Face Monster
-FaceMonsterHead.DisplayName: 脸怪头
+FaceMonsterHead.DisplayName: 脸怪
 ChipmunkAcorn.DisplayName: 花栗鼠橡实
-// BrokenHero.DisplayName: Broken Hero
-// Matthew.DisplayName: Matthew
+BrokenHero.DisplayName: 破碎英雄
+Matthew.DisplayName: 帽咻

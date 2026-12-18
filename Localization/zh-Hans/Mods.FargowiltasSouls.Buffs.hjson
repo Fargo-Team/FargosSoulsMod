@@ -30,7 +30,7 @@ ChibiDeviBuff: {
 
 MutantSpawnBuff: {
 	DisplayName: 突变体的卵
-	// Description: Yes, you still need to pay child support
+	Description: 是的，你还要支付子女抚养费
 }
 
 SeekerOfTreasuresBuff: {

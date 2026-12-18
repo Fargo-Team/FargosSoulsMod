@@ -1049,7 +1049,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] 按住使用以记录你的位置，并可以通过地图点击来传送到那里，传送后清除标记
 		[i:FargowiltasSouls/TimsConcoction]某些敌人在死亡时会掉落药水
 		[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度（在背包中或时装栏时也会生效）
-		“由上千普通敌人融合而成”
+		“七彩流转”
 		'''
 	VanityTooltip: "[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度（在背包中或时装栏时也会生效）"
 	RuminateTooltip:
@@ -1060,7 +1060,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] 按住使用以记录你的位置，并可以通过地图点击来传送到那里，传送后清除标记
 		[i:FargowiltasSouls/TimsConcoction]某些敌人在死亡时会掉落药水
 		[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度（在背包中或时装栏时也会生效）
-		“流转着七彩色泽”
+		“七彩流转”
 		'''
 }
 
@@ -1489,7 +1489,7 @@ PureHeart: {
 		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] 每过60秒，获得一个能吸收命中你的弹幕的飞眼怪盾，盾受击时会释放迷你噬魂怪，接近地面时飞眼怪盾加速恢复
 		[i:FargowiltasSouls/GelicWings] 飞行时生成水晶尖刺
 		[i:FargowiltasSouls/PureHeart] 迷你噬魂怪和水晶尖刺命中也会施加升华
-		“它充满活力地跳动着”
+		“澄澄魂灵，熠熠辉光”
 		'''
 	RuminateTooltip:
 		'''
@@ -1874,8 +1874,7 @@ SupersonicSoul: {
 		增加跳跃高度，跳跃速度,允许自动跳跃
 		[i:FargowiltasSouls/HallowedPendant] 延长受伤后的无敌帧
 		[i:3223] 有几率闪避攻击，[i:FargowiltasSouls/HallowedPendant] 向附近敌怪发射光束
-		[i:FargowiltasSouls/AeolusBoots] 
-		获得水/岩浆上行走能力和[i:984]爬墙能力
+		[i:FargowiltasSouls/AeolusBoots] 获得水/岩浆上行走能力和[i:984]爬墙能力
 		[i:FargowiltasSouls/AeolusBoots] 免疫岩浆和坠落伤害，你走过的草地上会生长花朵
 		“我就是速度”
 		'''
@@ -1891,21 +1890,21 @@ TerrariaSoul: {
 	RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/CosmoForce] 你的攻击会伴随强力泰拉矢，命中时为你提供增益
-		[i:FargowiltasSouls/CosmoForce] 增加移动速度和加速度，发光并强化装备的其他魔石效果
-		[i:FargowiltasSouls/WillForce] 提高你的治疗量和坐骑属性，攻击命中会获得伤害加成
-		[i:FargowiltasSouls/WillForce] 获得持久的角斗士之力增益，敌人有受运气影响的几率额外掉落战利品
-		[i:FargowiltasSouls/DeathForce] 获得暗影冲刺，每4秒一次无敌阴影冲刺，冲刺击杀敌人会增强泰拉矢
-		[i:FargowiltasSouls/SpiritForce] 治疗药水可以过量治疗至多150额外最大生命值，你的鞭子可以增强击中的仆从和弹幕
-		[i:FargowiltasSouls/SpiritForce] 生命值降低至零时以300点生命值复活
-		[i:FargowiltasSouls/NatureForce] 在近距离内命中时，泰拉矢会汲取生命，提高你造成的伤害并降低受到的伤害
-		[i:FargowiltasSouls/NatureForce] 不攻击时增强泰拉矢，蘑菇治疗量提高并获得增益，泰拉矢会施加一些减益
-		[i:FargowiltasSouls/LifeForce] 获得持久的仙馔密酒增益，悬停不动进入龟壳，阻挡伤害，提高友好蜜蜂伤害
-		[i:FargowiltasSouls/EarthForce] 不攻击时蓄能以提高攻击速度，生命再生，伤害减免，并施加大地腐蚀
-		[i:FargowiltasSouls/EarthForce] 减益造成额外100%伤害，提高跳跃高度和速度，按住下键快速下落
-		[i:FargowiltasSouls/TerraForce] 泰拉矢命中时爆炸，减少你受到的减益伤害，增加近战武器尺寸
-		[i:FargowiltasSouls/TerraForce] 招架会提高25%暴击率，直到你受击，提高物品拾取范围，拾取物品会获得短暂伤害减免
-		[i:FargowiltasSouls/TimberForce] 回复性拾取物会提供暴击重掷增益，并增强泰拉矢的护甲穿透
-		[i:FargowiltasSouls/TimberForce] 增强钩爪，攻击命中时偶尔生成魔力星，获得图鉴解锁速度加成和商店折扣
+		[i:FargowiltasSouls/CosmoForce] 提高移动速度和加速度，使你发光并强化所有已装备魔石的效果
+		[i:FargowiltasSouls/WillForce] 提高治疗量和坐骑属性，连续攻击可获得额外伤害
+		[i:FargowiltasSouls/WillForce] 持续获得角斗士之力增益，敌人有几率额外掉落战利品，几率受运气影响
+		[i:FargowiltasSouls/DeathForce] 获得暗影冲刺，每4秒可发动一次无敌的阴影冲刺，击杀敌人会增强泰拉矢
+		[i:FargowiltasSouls/SpiritForce] 治疗药水可使生命值超出上限至多150点，鞭子会强化击中的仆从和弹幕
+		[i:FargowiltasSouls/SpiritForce] 生命值降至零时以300点生命值复活
+		[i:FargowiltasSouls/NatureForce] 泰拉矢在近距离命中敌人时会汲取生命，提高你造成的伤害并降低你受到的伤害
+		[i:FargowiltasSouls/NatureForce] 不攻击时增强泰拉矢，蘑菇的治疗量提高并提供增益，泰拉矢会施加多种减益
+		[i:FargowiltasSouls/LifeForce] 持续获得仙馔密酒增益，悬停不动时缩入龟壳抵挡伤害，提高友好蜜蜂的伤害
+		[i:FargowiltasSouls/EarthForce] 不攻击时蓄能，提高攻击速度、生命再生和伤害减免，并施加大地腐蚀
+		[i:FargowiltasSouls/EarthForce] 减益造成的伤害提高100%，提高跳跃高度和速度，按住下键加速下落
+		[i:FargowiltasSouls/TerraForce] 泰拉矢命中时爆炸，降低你受到的减益伤害，增大近战武器的尺寸
+		[i:FargowiltasSouls/TerraForce] 招架后提高25%暴击率，直至受击。扩大物品拾取范围，拾取物品时获得伤害减免
+		[i:FargowiltasSouls/TimberForce] 拾取回复物品后获得暴击重掷增益，并使泰拉矢能够削弱敌人的防御
+		[i:FargowiltasSouls/TimberForce] 强化钩爪，攻击命中时偶尔恢复魔力，加快图鉴解锁速度并获得商店折扣
 		“泰拉之主，天地共证”
 		'''
 }
@@ -2711,10 +2710,10 @@ TwinRangs: {
 	DisplayName: 双子
 	Tooltip:
 		'''
-		扔出返回时会环绕你并向最近目标发射激光的[c/ffaaaa:激光镖]
-		至多同时存在{0}个[c/ffaaaa:激光镖]
-		<right>扔出远程[c/aaffaa:魔焰镖]，返回时会被[c/ffaaaa:激光镖]反弹出去
-		反弹后，[c/aaffaa:魔焰镖]会射向附近伤害最高的敌人，并造成诅咒地狱
+		扔出[c/ffaaaa:激光镖]，返回后环绕你飞行，向最近的敌人发射激光
+		至多可有{0}个[c/ffaaaa:激光镖]同时环绕你
+		<right>远掷[c/aaffaa:魔焰镖]，返回时可被[c/ffaaaa:激光镖]弹开
+		反弹后，[c/aaffaa:魔焰镖]会冲向附近最强的敌人，造成高额伤害并施加诅咒狱火
 		“麻烦要来！”
 		'''
 }
@@ -2907,9 +2906,10 @@ GeminiGlaives: {
 	DisplayName: 双生旋刃
 	Tooltip:
 		'''
-		扔出3个快速撕裂敌人的魔焰旋刃
-		<right>扔出3个快速朝光标发射激光的激光旋刃
-		左右键交替攻击会增强攻击
+		扔出[c/ffaaaa:激光旋刃]，返回后环绕你飞行，向最近的敌人发射追踪火球
+		至多可有5把[c/ffaaaa:激光旋刃]同时环绕你，继续投掷会使其他[c/ffaaaa:激光旋刃]发射激光束
+		<right>远掷[c/aaffaa:魔焰旋刃]，撕裂敌人后迅速返回
+		扔出[c/aaffaa:魔焰旋刃]时，若场上已有[c/ffaaaa:激光旋刃]，两者会合为一体，追踪敌人
 		“就来双份！”
 		'''
 }
@@ -2965,8 +2965,8 @@ OmniscienceStaff: {
 	Tooltip:
 		'''
 		召唤真正的双子魔眼为你而战
-		需要3个召唤栏位
-		“屠戮众多的奖励……”
+		需要2个召唤栏位
+		“巅峰再战的奖励……”
 		'''
 }
 
@@ -3722,17 +3722,17 @@ DraconicCrystal: {
 }
 
 SoulGuyBody: {
-	// DisplayName: Soul Body
+	DisplayName: 魂石身体
 	// Tooltip: ""
 }
 
 SoulGuyHead: {
-	// DisplayName: Soul Head
+	DisplayName: 魂石头
 	// Tooltip: ""
 }
 
 SoulGuyLegs: {
-	// DisplayName: Soul Legs
+	DisplayName: 魂石腿
 	// Tooltip: ""
 }
 
@@ -4698,6 +4698,6 @@ CoatOfArmsHolderEmpty: {
 }
 
 WorkshopPin: {
-	// DisplayName: Workshop Pin
+	DisplayName: 工坊图钉
 	// Tooltip: ""
 }

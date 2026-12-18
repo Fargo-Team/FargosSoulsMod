@@ -995,7 +995,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Main.spriteBatch.ResetToDefault();
             }
 
-            spriteBatch.Draw(tex, npc.Center - screenPos + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+            spriteBatch.Draw(tex, npc.Center - screenPos + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
             return false;
         }
         void StateReset(bool randomizeState = true)

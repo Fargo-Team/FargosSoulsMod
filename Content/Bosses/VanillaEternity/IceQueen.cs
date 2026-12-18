@@ -53,18 +53,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             Rectangle source = new Rectangle(0, t.Height() / 6 * frame, t.Width(), t.Height() / 6);
 
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, source, npc.GetRealDrawColor(drawColor), npc.rotation, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
             if (npc.ai[0] == 0)
             {
                 for (int i = 0; i < npc.oldPos.Length; i++)
                 {
-                    spriteBatch.Draw(glow.Value, npc.oldPos[i] + npc.Hitbox.Size() / 2 - Main.screenPosition, source, npc.GetNPCColorTintedByBuffs(Color.White) * (1 - i / (float)npc.oldPos.Length) * 0.6f, npc.oldRot[i], source.Size() / 2, npc.scale, SpriteEffects.None, 1);
+                    spriteBatch.Draw(glow.Value, npc.oldPos[i] + npc.Hitbox.Size() / 2 - Main.screenPosition, source, npc.GetRealDrawColor(Color.White) * (1 - i / (float)npc.oldPos.Length) * 0.6f, npc.oldRot[i], source.Size() / 2, npc.scale, SpriteEffects.None, 1);
                 }
             }
-            spriteBatch.Draw(glow.Value, npc.Center - Main.screenPosition, source, npc.GetNPCColorTintedByBuffs(Color.White), npc.rotation, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
+            spriteBatch.Draw(glow.Value, npc.Center - Main.screenPosition, source, npc.GetRealDrawColor(Color.White), npc.rotation, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
             
             return false;
-            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public float aiSpeed = 1;
         public override bool SafePreAI(NPC npc)

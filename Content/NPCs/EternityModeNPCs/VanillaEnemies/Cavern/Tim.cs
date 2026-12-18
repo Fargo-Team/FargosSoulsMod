@@ -315,7 +315,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             Texture2D timText = TextureAssets.Npc[NPCID.Tim].Value;
             Rectangle timFrame = npc.frame;
             SpriteEffects flip = npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Main.EntitySpriteDraw(timText, npc.Center - screenPos - Vector2.UnitY * 11 * npc.scale, timFrame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, timFrame.Size() / 2, npc.scale, flip);
+            Main.EntitySpriteDraw(timText, npc.Center - screenPos - Vector2.UnitY * 11 * npc.scale, timFrame, npc.GetRealDrawColor(drawColor), npc.rotation, timFrame.Size() / 2, npc.scale, flip);
 
             Rectangle frame = texture.Frame();
             float rot = -1 * npc.spriteDirection * MathHelper.Lerp(-MathHelper.PiOver2, 0.75f * MathHelper.PiOver2, (time - 40) / 20f);

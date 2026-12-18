@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                 float rot = npc.spriteDirection > 0 ? npc.rotation : npc.rotation + MathHelper.Pi;
                 SpriteEffects effects = npc.spriteDirection > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-                spriteBatch.Draw(npc.GetTexture(), npc.GetDrawPosition(), npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), rot, npc.frame.Size() / 2, npc.scale, effects, 0f);
+                spriteBatch.Draw(npc.GetTexture(), npc.GetDrawPosition(), npc.frame, npc.GetRealDrawColor(drawColor), rot, npc.frame.Size() / 2, npc.scale, effects, 0f);
                 return false;
             }
 

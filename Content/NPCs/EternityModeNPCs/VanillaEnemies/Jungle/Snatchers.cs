@@ -799,7 +799,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                         sizeFactor = segment.Position.Distance(VerletChain[i - 1].Position) / (vine.Height() - 2);
                     }
 
-                    Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, null, npc.GetNPCColorTintedByBuffs(segmentColor), rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(npc.scale, sizeFactor), SpriteEffects.None);
+                    Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, null, npc.GetRealDrawColor(segmentColor), rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(npc.scale, sizeFactor), SpriteEffects.None);
                 }
 
             float mouthScale = 1;

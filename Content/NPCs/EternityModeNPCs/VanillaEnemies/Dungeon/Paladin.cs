@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 SpriteEffects effects = SpriteEffects.None;
                 if (npc.spriteDirection == 1) effects = SpriteEffects.FlipHorizontally;
-                Main.EntitySpriteDraw(armless.Value, npc.Center - Main.screenPosition + new Vector2(6 * npc.spriteDirection, 0), null, drawColor, npc.rotation, armless.Size() / 2, npc.scale, effects);
+                Main.EntitySpriteDraw(armless.Value, npc.Center - Main.screenPosition + new Vector2(6 * npc.spriteDirection, 0), null, npc.GetRealDrawColor(drawColor), npc.rotation, armless.Size() / 2, npc.scale, effects);
 
                 if (Counter < 75)
                 {
@@ -60,8 +60,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     rotation = MathHelper.WrapAngle(rotation);
                     Vector2 offset = new Vector2(npc.spriteDirection == 1 ? -10 : 10, -4);
 
-                    Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, npc.GetNPCColorTintedByBuffs(drawColor), rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
-                    Main.EntitySpriteDraw(arm.Value, npc.Center - Main.screenPosition + offset, null, npc.GetNPCColorTintedByBuffs(drawColor), rotation, npc.spriteDirection == 1 ? new Vector2(12, 25) : new Vector2(6, 25), npc.scale, effects);
+                    Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, npc.GetRealDrawColor(drawColor), rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+                    Main.EntitySpriteDraw(arm.Value, npc.Center - Main.screenPosition + offset, null, npc.GetRealDrawColor(drawColor), rotation, npc.spriteDirection == 1 ? new Vector2(12, 25) : new Vector2(6, 25), npc.scale, effects);
 
                 }
                 if (Counter > 75)
@@ -79,8 +79,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     Vector2 offset = new Vector2(npc.spriteDirection == 1 ? -10 : 10, -4);
 
                     if (counter < 5)
-                        Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
-                    Main.EntitySpriteDraw(arm.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, npc.spriteDirection == 1 ? new Vector2(12, 25) : new Vector2(6, 25), npc.scale, effects);
+                        Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, npc.GetRealDrawColor(drawColor), rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+                    Main.EntitySpriteDraw(arm.Value, npc.Center - Main.screenPosition + offset, null, npc.GetRealDrawColor(drawColor), rotation, npc.spriteDirection == 1 ? new Vector2(12, 25) : new Vector2(6, 25), npc.scale, effects);
                 }
 
                 return false;

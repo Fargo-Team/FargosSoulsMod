@@ -35,6 +35,7 @@ namespace FargowiltasSouls.Core.ModSupport
             AddMusic("Assets/Music/Laevateinn_P1", "Laevateinn");
 
             AddMusic("Assets/Music/SquirrelWorkshop", "SquirrelWorkshop");
+            AddMusic("Assets/Music/Nein", "TitleTheme");
             //if (musicMod.Version >= Version.Parse("0.1.7.4"))
             //    AddMusic("Assets/Music/WillChampion", "FinalWave");
         }

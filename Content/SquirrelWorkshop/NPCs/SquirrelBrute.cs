@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
-                new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SquirrelSquire")
+                new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SquirrelBrute")
             });
             base.SetBestiary(database, bestiaryEntry);
         }

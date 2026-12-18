@@ -30,7 +30,7 @@ ChibiDeviBuff: {
 
 MutantSpawnBuff: {
 	DisplayName: 突变体的卵
-	// Description: Yes, you still need to pay child support
+	Description: 是的，你还要支付子女抚养费
 }
 
 SeekerOfTreasuresBuff: {
@@ -115,7 +115,7 @@ AbomFangBuff: {
 
 AbomPresenceBuff: {
 	DisplayName: 憎恶驾到
-	Description: 减少防御力、伤害减免和生命恢复速度，附带月蛭凝块效果
+	Description: 无法偷取生命
 }
 
 BaronsBurdenBuff: {
@@ -145,11 +145,11 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: 突变驾到
-	Description: 减少防御力、伤害减免和生命恢复速度，减小擦弹范围，关闭部分饰品效果
+	Description: 减少防御力、伤害减免和生命恢复速度，减小擦弹范围，禁用闪避效果
 }
 
 SoulBurnBuff: {
-	// DisplayName: Soul Burn
+	DisplayName: 灵魂灼烧
 	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
@@ -159,23 +159,23 @@ MagicalCleanseCDBuff: {
 }
 
 AbomCooldownBuff: {
-	DisplayName: 憎恶冷却
+	DisplayName: 冥河冷却
 	Description: 还不能承受另一次攻击
 }
 
 AbomRebirthBuff: {
-	DisplayName: 憎恶重生
+	DisplayName: 复生
 	Description: 除非受击，你无法死亡
 }
 
 AnticoagulationBuff: {
 	DisplayName: 凝血失效
-	Description: 生命流失，受伤时鲜血四溅，敌怪会吸收你溅出的鲜血并变得更强
+	Description: 受伤时鲜血四溅，敌怪会吸收你溅出的鲜血并强化
 }
 
 BerserkedBuff: {
 	DisplayName: 狂暴
-	Description: 攻击欲望增强，防御力减少，你控几不住你记己
+	Description: 提高攻击速度，防御力减少，你控几不住你记己
 }
 
 BloodDrinkerBuff: {
@@ -185,7 +185,7 @@ BloodDrinkerBuff: {
 
 BloodthirstyBuff: {
 	DisplayName: 嗜血
-	Description: 极大提高刷怪速率
+	Description: 提高刷怪速率
 }
 
 ClippedWingsBuff: {
@@ -195,12 +195,12 @@ ClippedWingsBuff: {
 
 CurseoftheMoonBuff: {
 	DisplayName: 月之诅咒
-	Description: 月亮的愤怒正在吞噬你
+	Description: 月亮的愤怒正在吞噬你，降低防御、伤害减免、伤害和暴击率
 }
 
 DefenselessBuff: {
 	DisplayName: 毫无防御
-	Description: 你的防御完全崩溃了
+	Description: 受击会降低你的防御
 	// DefenseLoss: -{0}
 }
 
@@ -234,13 +234,12 @@ HexedBuff: {
 
 IvyVenomBuff: {
 	DisplayName: 常春藤毒素
-	Description: 流失生命, 持续时间超过20秒时变为神经毒素
-	Transform: 你身上的常春藤毒素转变为了神经毒素！！
+	Description: 正在流失生命
 }
 
 BoneFractureBuff: {
-	// DisplayName: Bone Fracture
-	// Description: Item speed reduced
+	DisplayName: 骨折
+	Description: 物品使用速度降低
 }
 
 LightningRodBuff: {
@@ -256,7 +255,7 @@ LihzahrdBlessingBuff: {
 
 LowGroundBuff: {
 	DisplayName: 下陷
-	Description: 钩爪被禁止，不能站在平台或液体上
+	Description: 禁用钩爪或飞行坐骑，不能站在平台或液体上
 }
 
 LowGroundEridanusBuff: {
@@ -266,7 +265,7 @@ LowGroundEridanusBuff: {
 
 MarkedforDeathBuff: {
 	DisplayName: 死亡标记
-	Description: 别被打到
+	Description: 增加受到的伤害
 }
 
 MidasBuff: {
@@ -280,19 +279,19 @@ NeurotoxinBuff: {
 }
 
 PoweroftheCosmosBuff: {
-	DisplayName: 无效诅咒
+	DisplayName: 宇宙谐鸣
 	Description: 月亮领主正在循环他的伤害免疫类型！
-	// CombatText: 1.75x {0} damage!
-	// Melee: melee
-	// Ranged: ranged
-	// Magic: magic
-	// Summon: summon
-	// All: all
+	CombatText: 1.75倍{0}伤害！
+	Melee: 近战
+	Ranged: 远程
+	Magic: 魔法
+	Summon: 召唤
+	All: 所有
 }
 
 OceanicMaulBuff: {
 	DisplayName: 海洋重击
-	Description: 防御力和最大生命值被大幅降低
+	Description: 防御力和最大生命值被大幅降低，流血效果
 	LifeUp: +5最大生命值
 	LifeDown: -5最大生命值
 }
@@ -340,12 +339,12 @@ ShadowflameBuff: {
 
 SmiteBuff: {
 	DisplayName: 惩戒
-	Description: 无法恢复生命，受到的伤害增加20%
+	Description: 增加受到的伤害，禁用闪避效果
 }
 
 SqueakyToyBuff: {
 	DisplayName: 吱吱响的玩具
-	Description: 你的攻击如同玩具一般作响！
+	Description: 你的攻击如同儿戏！
 }
 
 StunnedBuff: {
@@ -404,8 +403,8 @@ PlanterasChildBuff: {
 }
 
 LithosphericLanternBuff: {
-	// DisplayName: Glooming Lantern
-	// Description: The Glooming Lantern will protect you
+	DisplayName: 黯光灯笼
+	Description: 黯光灯笼会保护你
 }
 
 SaucerMinionBuff: {
@@ -429,8 +428,8 @@ TrueEyesBuff: {
 }
 
 OmniscienceBuff: {
-	// DisplayName: Omniscience
-	// Description: The real Twins will fight for you
+	DisplayName: 全知
+	Description: 真正的双子魔眼会为你而战
 }
 
 MutantRebirthBuff: {
@@ -519,8 +518,8 @@ SuperchargedBuff: {
 }
 
 MoonBowBuff: {
-	// DisplayName: Crescent Smile
-	// Description: Your bow is empowered by lunar magic
+	DisplayName: 新月惩戒
+	Description: 你的弓被月之魔力增幅
 }
 
 TwinsInstallBuff: {
@@ -591,23 +590,23 @@ MushroomPowerBuff: {
 }
 
 SolarBuff: {
-	DisplayName: 日耀之力
-	Description: 增加伤害减免
+	DisplayName: 日耀增幅
+	Description: 增加5%伤害减免
 }
 
 VortexBuff: {
-	DisplayName: 星旋之力
-	Description: 增加暴击率
+	DisplayName: 星旋增幅
+	Description: 增加15%暴击率
 }
 
 NebulaBuff: {
-	DisplayName: 星云之力
+	DisplayName: 星云增幅
 	Description: 增加生命再生
 }
 
 StardustBuff: {
-	DisplayName: 星尘之力
-	Description: 增加伤害
+	DisplayName: 星尘增幅
+	Description: 增加15%伤害
 }
 
 AmbrosiaBuff: {
@@ -626,105 +625,105 @@ TouhouHoardBuff: {
 }
 
 BleedingOutBuff: {
-	// DisplayName: Bleeding Out
-	// Description: You're bleeding quickly!
+	DisplayName: 血流不止
+	Description: 你正不停流血！
 }
 
 SilverBuff: {
-	// DisplayName: Parry Boost
-	// Description: 100% increased damage
+	DisplayName: 招架增幅
+	Description: 伤害提高100%
 }
 
 GrabbedHarmlessBuff: {
-	// DisplayName: Grabbed
-	// Description: Mash movement keys to escape!
+	DisplayName: 抓住你了
+	Description: 狂敲你的移动键来逃离！
 }
 
 DaybrokenBuff: {
-	// DisplayName: Daybroken
-	// Description: Incinerated by solar rays
+	DisplayName: 破晓
+	Description: 被日光射线焚毁
 }
 
 VortexStealthCDBuff: {
-	// DisplayName: Vortex Stealth Cooldown
-	// Description: Cannot be stealthy again yet
+	DisplayName: 星旋潜行冷却
+	Description: 不能再次潜行
 }
 
 ExpixiveBuff: {
-	// DisplayName: Expixive
-	// Description: The lesser fairies will fight to the end for you
+	DisplayName: 爆炸妖精
+	Description: 小妖精们会战至最后一刻
 }
 
 QuicksandBuff: {
-	// DisplayName: Quicksand
-	// Description: You are sinking
+	DisplayName: 速沙
+	Description: 你正在下沉
 }
 
 DragonSupportBuff: {
-	// DisplayName: The Dragon!
-	// Description: I'm not calling you a "good dragon," that buff was [i:5395]
+	DisplayName: 是龙！
+	Description: 我不会叫你“好龙”，那个增益是[i:5395]
 }
 
 TigerFoodBuff: {
-	// DisplayName: Rambo and Dingo
-	// Description: Friends forever
+	DisplayName: Rambo和Dingo
+	Description: 永远的好朋友
 }
 
 EridinisBuff: {
-	// DisplayName: Eridinis
-	// Description: Eridinis follows you
+	DisplayName: 厄里达尼斯
+	Description: 厄里达尼斯在跟着你
 }
 
 BabyNatureBuff: {
-	// DisplayName: Baby Nature
-	// Description: Baby Nature follows you
+	DisplayName: 自然宝宝
+	Description: 自然宝宝在跟着你
 }
 
 MiniCoffinBuff: {
-	// DisplayName: Mini Coffin
-	// Description: Miniature Cursed Coffin follows you
+	DisplayName: 迷你棺材
+	Description: 微型咒缚灵棺正跟着你
 }
 
 MiniTrojanSquirrelBuff: {
-	// DisplayName: Mini Trojan Squirrel
-	// Description: Miniature Trojan Squirrel follows you
+	DisplayName: 微型特洛伊松鼠
+	Description: 微型特洛伊松鼠正跟着你
 }
 
 BabyEarthBuff: {
-	// DisplayName: Baby Earth
-	// Description: Baby Earth follows you
+	DisplayName: 大地宝宝
+	Description: 大地宝宝在跟着你
 }
 
 DynamiteSquirrelBuff: {
-	// DisplayName: Dynamite Squirrel
-	// Description: The dynamite squirrel will fight for you
+	DisplayName: 爆破松鼠
+	Description: 爆破松鼠将为你而战
 }
 
 GelatinMinionBuff: {
-	// DisplayName: Gelatin Subject
-	// Description: The Gelatin Subject will fight for you
+	DisplayName: 圣凝史莱姆
+	Description: 圣凝史莱姆将为你而战
 }
 
 BabyBaronBuff: {
-	// DisplayName: Baronet, The Banished One
-	// Description: Baronet follows you
+	DisplayName: 小男爵，放逐者
+	Description: 小男爵在跟着你
 }
 
 DeerSinewBuff: {
-	// DisplayName: Deer Sinew
-	/* Description:
+	DisplayName: 鹿筋
+	Description:
 		'''
-		Allows the ability to dash without a dash accessory
-		Double tap a direction
-		Taking damage briefly Slows you
-		Your damage is reduced to 0.9x
-		All effects negated if toggled off or another dash is already in use
-		''' */
+		获得冲刺能力
+		双击一个方向
+		受到伤害有几率会短暂地冻住你
+		你的攻击只造成0.95倍伤害
+		所有效果在被关闭或已经在使用另一个冲刺时取消
+		'''
 }
 
 AdeptBuffAllies: {
-	// DisplayName: Adeptity
-	// Description: Increased defense and critical strike chance
+	DisplayName: 秘术
+	Description: 防御力和暴击率提高
 }
 
 FlonxMountBuff: {
@@ -733,106 +732,106 @@ FlonxMountBuff: {
 }
 
 DestroyerWhipDebuff: {
-	// DisplayName: Destroyer Whip Debuff
+	DisplayName: 毁灭者鞭减益
 	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
 }
 
 SoulMinionBuff: {
-	// DisplayName: Drifted Spirit
-	// Description: The drifted spirits will fight for you
+	DisplayName: 游离灵魂
+	Description: 游离灵魂将为你而战
 }
 
 GuttedHeartCDBuff: {
-	// DisplayName: Gutted Heart Cooldown
-	// Description: Your creeper shield is reforming
+	DisplayName: 破碎之心冷却
+	Description: 你的飞眼怪盾正在重塑
 }
 
 BeeDamageBuff: {
-	// DisplayName: Bzzzzzzzz
-	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+	DisplayName: Bzzzzzzzz
+	Description: Bzzzzzzzzzzzzzzzzz！！！！！！！！！！！
 }
 
 ShadowAmplifyBuff: {
-	// DisplayName: Shadow Amplify Buff
+	DisplayName: 暗影增幅
 	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
 }
 
 HiveDamageBuff: {
-	// DisplayName: Bzzzzzzzz
-	// Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+	DisplayName: Bzzzzzzzz
+	Description: Bzzzzzzzzzzzzzzzzz！！！！！！！！！！！
 }
 
 AdeptBuffUser: {
-	// DisplayName: Adeptity
-	// Description: Increased summon critical strike chance
+	DisplayName: 秘术
+	Description: 召唤暴击率提高
 }
 
 SkewerBleed: {
-	// DisplayName: Skewer Bleed
-	// Description: Bleeding Out
+	DisplayName: 穿刺流血
+	Description: 血流不止
 }
 
 NaturePoison: {
-	// DisplayName: Nature Poison
+	DisplayName: 自然毒素
 	// Description: Mods.FargowiltasSouls.Buffs.NaturePoison.Description
 }
 
 ChlorophyteSpored: {
-	// DisplayName: Chlorophyte Spored
+	DisplayName: 叶绿孢子
 	// Description: Mods.FargowiltasSouls.Buffs.ChlorophyteSpored.Description
 }
 
 TrueEyeBuff: {
-	// DisplayName: Eternal Eye
-	// Description: The Eternal Eye will protect you
+	DisplayName: 永恒之眼
+	Description: 永恒之眼将保护你
 }
 
 TailWhipDebuff: {
-	// DisplayName: Tail Whip Debuff
+	DisplayName: 尾鞭减益
 	// Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
 }
 
 ApprenticeEarthBuff: {
-	// DisplayName: Apprentice Earth Buff
-	// Description: The earth curses you
+	DisplayName: 学徒大地减益
+	Description: 大地会诅咒你
 }
 
 ApprenticeBuff: {
-	// DisplayName: Apprentice's Blessing
-	// Description: Your body feels stronger
+	DisplayName: 学徒祝福
+	Description: 你感觉更强大了
 }
 
 ApprenticeWillBuff: {
-	// DisplayName: Apprentice Will Buff
+	DisplayName: 学徒意志buff
 	// Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
 }
 
 OrganPileBuff: {
-	// DisplayName: Organ Pile
-	// Description: The ethereal organs will fight for you
+	DisplayName: 器官堆
+	Description: 虚灵器官将为你而战
 }
 
 OrganBileBuff: {
-	// DisplayName: Corrosion
-	// Description: Reduced defense
+	DisplayName: 腐蚀
+	Description: 防御降低
 }
 
 NebulaResonance: {
-	// DisplayName: Nebula Resonance
-	// Description: 1.3x magic damage
+	DisplayName: 星云谐鸣
+	Description: 魔法伤害x1.3
 }
 
 SolarResonance: {
-	// DisplayName: Solar Resonance
-	// Description: 1.3x melee damage
+	DisplayName: 日曜谐鸣
+	Description: 近战伤害x1.3
 }
 
 StardustResonance: {
-	// DisplayName: Stardust Resonance
-	// Description: 1.3x summon damage
+	DisplayName: 星尘谐鸣
+	Description: 召唤伤害x1.3
 }
 
 VortexResonance: {
-	// DisplayName: Vortex Resonance
-	// Description: 1.3x ranged damage
+	DisplayName: 星旋谐鸣
+	Description: 远程伤害x1.3
 }

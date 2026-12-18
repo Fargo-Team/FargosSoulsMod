@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             int frameNumber = npc.frame.Y / npc.frame.Height;
             Rectangle frame = new(0, skele.Height() / Main.npcFrameCount[npc.type] * frameNumber, skele.Width(), skele.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, npc.GetRealDrawColor(drawColor), npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
 
             float x = (1 - AttackTimer / (float)TelegraphTime) * 0.8f;
             DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), AttackTimer < TelegraphTime && AttackTimer > 0 ? x : 0, upShoulder: ((frameNumber >= 2 && frameNumber <= 4) || (frameNumber >= 9 && frameNumber <= 11)));

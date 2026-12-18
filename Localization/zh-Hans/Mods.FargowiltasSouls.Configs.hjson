@@ -2,26 +2,26 @@ ClientConfig: {
 	DisplayName: 客户端配置
 
 	Headers: {
-		Maso: 永恒模式
+		Maso: "[i:FargowiltasSouls/EternityAdvisor] 永恒模式"
 		Patreon: "[i:FargowiltasSouls/RoombaPet] [c/ffffff:捐赠者物品]"
-		// Graphics: "[i:FragmentStardust] Graphics"
-		// UI: "[i:LaserRuler] UI"
-		// Misc: "[i:WhitePearl] Miscellaneous"
+		Graphics: "[i:FragmentStardust] 图形"
+		UI: "[i:LaserRuler] UI"
+		Misc: "[i:WhitePearl] 杂项"
 	}
 
 	ItemDisabledTooltip: {
 		Label: 在物品信息中显示效果被禁用
-		Tooltip: 开启时，若饰品有效果被饰品效果配置禁用，会有一条物品信息提示你
+		Tooltip: 开启时，若饰品有效果被饰品效果配置禁用，会有一条物品信息提示
 	}
 
 	ItemBalanceTooltip: {
-		// Label: Item Change Tooltips
-		// Tooltip: Items that are changed in Eternity Mode have a tooltip line explaining the change
+		Label: 物品改动提示
+		Tooltip: 永恒模式改动的物品会有额外物品提示以解释改动
 	}
 
 	RainbowHealThreshold: {
 		Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] 自动使用治疗药水阈值"
-		Tooltip: ""
+		Tooltip: 使用浓缩彩虹物质时，可调整自动恢复的阈值
 	}
 
 	PrecisionSealIsHold: {
@@ -41,17 +41,17 @@ ClientConfig: {
 
 	CooldownBars: {
 		Label: 冷却条
-		Tooltip: ""
+		Tooltip: 是否显示自定义的冷却条UI
 	}
 
 	CooldownBarsX: {
 		Label: 冷却条水平位置
-		Tooltip: ""
+		Tooltip: 冷却条横向偏移量（X）
 	}
 
 	CooldownBarsY: {
 		Label: 冷却条竖直位置
-		Tooltip: ""
+		Tooltip: 冷却条纵向偏移量（Y）
 	}
 
 	ActiveSkillMenuX: {
@@ -66,50 +66,53 @@ ClientConfig: {
 
 	PhotosensitivityMode: {
 		Label: 光敏模式
-		Tooltip: ""
+		Tooltip:
+			'''
+			禁用或降低某些图形效果的强度
+			如果遇到视觉效果过强的问题，请启用此功能
+			'''
 	}
 
 	WikiNotification: {
-		// Label: Wiki Notification
-		// Tooltip: A notification for the Wiki is sent on entering the world
+		Label: 维基通知
+		Tooltip: 进入世界时发送关于维基百科的聊天讯息
 	}
 
 	CooldownBarInformationStyle: {
-		// Label: Cooldown Bar Information
-		// Tooltip: Determines what extra information is displayed on the Cooldown Bars
+		Label: 冷却条信息
+		Tooltip: 决定在冷却条上显示的额外信息
 	}
 
 	ParticleLimit: {
-		// Label: Particle Limit
-		/* Tooltip:
+		Label: 最大粒子限制
+		Tooltip:
 			'''
-			Controls how many custom particles can exist at once in the world
-			Adjust this if you are experiencing performance issues
-			[c/FF232C:Lowering this value too much will cause affect gameplay, like making certain enemy attacks unnoticeable]
-			''' */
+			调整世界中同时存在的自定义粒子数量
+			[c/FF232C:此数值过低会影响游戏体验，如导致某些敌人攻击难以察觉]
+			'''
 	}
 
 	ScreenshakeStrength: {
-		// Label: Screenshake Strength
-		/* Tooltip:
+		Label: 屏幕震动强度
+		Tooltip:
 			'''
-			Controls how strong the mod's screenshaking effects are
-			Adjust this if you are experiencing issues regarding motion and/or visual intensity
-			''' */
+			调整此模组的屏幕震动效果的强度
+			如果你遇到与动态效果和/或视觉强度相关的问题，请调整此项
+			'''
 	}
 
 	AllowCameraEffects: {
-		// Label: Allow Camera Effects
-		/* Tooltip:
+		Label: 启用相机效果
+		Tooltip:
 			'''
-			Whether or not camera effects are allowed to occur, such as camera pans and zooming in
-			[c/FF232C:Note that this will not affect screenshaking]
-			''' */
+			是否允许触发相机效果，如镜头平移或缩放
+			[c/FF232C:注意此效果不影响屏幕震动]
+			'''
 	}
 }
 
 SoulConfig: {
-	DisplayName: 魂石设置
+	DisplayName: 服务端设置
 
 	Headers: {
 		Maso: 永恒模式
@@ -295,17 +298,17 @@ BalanceTooltipSetting: {
 	// Tooltip: ""
 
 	All: {
-		// Label: All
+		Label: 所有
 		// Tooltip: ""
 	}
 
 	Reworks: {
-		// Label: Reworks and Mechanical Changes
+		Label: 重做和机制改动
 		// Tooltip: ""
 	}
 
 	None: {
-		// Label: None
+		Label: 无
 		// Tooltip: ""
 	}
 }
@@ -314,22 +317,22 @@ CooldownInformationStyle: {
 	// Tooltip: ""
 
 	Percentage: {
-		// Label: Percentage
+		Label: 百分比
 		// Tooltip: ""
 	}
 
 	Ticks: {
-		// Label: Ticks
+		Label: 帧
 		// Tooltip: ""
 	}
 
 	Both: {
-		// Label: Both
+		Label: 所有
 		// Tooltip: ""
 	}
 
 	None: {
-		// Label: None
+		Label: 无
 		// Tooltip: ""
 	}
 }

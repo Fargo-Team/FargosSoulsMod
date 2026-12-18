@@ -63,9 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (Projectile.Opacity < 1f)
                 Projectile.Opacity += 1 / 15f;
 
-            if (++Projectile.frameCounter > 4)
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 1;
+            Projectile.Animate(4, 1, 3);
 
             Lighting.AddLight(Projectile.Center, TorchID.Ice);
 

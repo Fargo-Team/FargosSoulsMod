@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
             if (HeadTimer == 241)
             {
                 Rectangle source = new Rectangle(0, npc.frame.Y, npc.frame.Width, npc.frame.Height);
-                Main.spriteBatch.Draw(t.Value, npc.Bottom - Main.screenPosition, source, drawColor, npc.rotation, new Vector2(source.Width / 2, source.Height-4), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                Main.spriteBatch.Draw(t.Value, npc.Bottom - Main.screenPosition, source, npc.GetRealDrawColor(drawColor), npc.rotation, new Vector2(source.Width / 2, source.Height-4), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

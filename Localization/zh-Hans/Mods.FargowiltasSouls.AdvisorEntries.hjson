@@ -1,161 +1,161 @@
 TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-	// DeviTip: Can't jump over that thing's head? Prepare a stage with elevated platforms to aid your ascent. That way, you can beat it even with nothing but your fuzzy socks!
+	DeviTip: 跳不过那玩意的头顶？先搭起层层高台，好助你登高（不是让你想不开）。这样，就算只穿一双毛绒袜，也能击败它！
 	// SummonMethod: ""
 }
 
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
-	// DeviTip: A vivacious jumper, this one! The further you flee the bigger the leap, and one large fling by rule of threes! Steady your movement, stagehand; there's beauty in a calm and calculated performance!
-	// SummonMethod: Spawn by using [i:560]
+	DeviTip: 这玩意跳得可欢了！你逃得越远，它跃得越高，每三次就要来一次大腾越。稳住步伐，搭台的；稳健从容的演出，才叫人赏心悦目。
+	SummonMethod: 使用[i:560]召唤
 }
 
 EyeOfCthulhuEntry: {
 	// EntryName: "{$NPCName.EyeofCthulhu}"
-	// DeviTip: I like this thing.. one massive eye laced with meaty teeth! Throughout its recital, landing blows may prove challenging.. aim toward its sights and cut it off! And don't let those servants off the hook either, they will easily band together and cause a ruckus in the seats.
-	// SummonMethod: Spawn by using [i:43]
+	DeviTip: 我挺喜欢这玩意……大大圆圆的眼球，镶着一圈肉乎乎的牙！它这整场独角戏里，想打中它没那么容易……瞄着它面前一点，这段咔掉不要！也别放那些克苏鲁之仆过场，它们一凑个小团体，就能搞得台座鸡犬不宁。
+	SummonMethod: 使用[i:43]召唤
 }
 
 CursedCoffinEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-	// DeviTip: Forbidden artifact this, Cursed Coffin that, they all try to give you the heebee-jeebies and it all falls flat when you realize you can touch and walk past them without a scratch! I will warn you stagehand, the chamber looks very shoddy; this coffer's slams could send rubble right down on that 'noggin of yours.
+	DeviTip: 「诅咒工艺品」啊，「咒缚灵棺」啊，都想唬得你心里发毛；可等你发现碰得、擦身走过也毫发无伤，这套把戏都是哄小孩的！我可得提醒你，搭台的：这密室看着就不结实，这口棺材一记记砸下来，碎石瓦砾说不准正落在你那脑瓜上。
 	// SummonMethod: ""
 }
 
 BrainOfCthulhuEntry: {
 	// EntryName: "{$NPCName.BrainofCthulhu}"
-	// DeviTip: That's one massive cortex leading a vortex of creepers, so peel your peepers! The creepers may be strong in groups, but their dances make them very prone to area attacks and piercing gear. And don't get mixed up in that brain-fog! That sickly purple glow will jumble up your nerves and catch you off guard as you're struggling to get your bearings.. Pay attention to it!
-	// SummonMethod: Spawn by destroying 3 Crimson Hearts in the Crimson, or spawn by using [i:1331]
+	DeviTip: 好大一颗脑仁，领着一涡飞眼怪，放亮你的眼睛！成群是有力，但它们这套走法，随便拿个范围大点的穿透的都能打得它们溃不成军。也别搅进那团脑雾里！病恹恹的紫光会扰乱你的神经，不等你找到哪里是北就给你来一下。给我盯住它！
+	SummonMethod: 摧毁3颗猩红之地中的猩红之心后生成，或使用[i:1331]召唤
 }
 
 EaterOfWorldsEntry: {
 	// EntryName: "{$NPCName.EaterofWorldsHead}"
-	// DeviTip: This worm's segments have suspiciously good coordination, almost like they have a hive mind! Keep an eye out for what formations they make before attacking, otherwise you'll be surprised by cursed flames and vile spit. At least most of it isn't aimed directly at you, so you can get away with moving slowly sometimes.
-	// SummonMethod: Spawn by destroying 3 Shadow Orbs in the Corruption, or spawn by using [i:70]
+	DeviTip: 这虫子的体节配合得邪门地整齐，简直像共用一个脑子！先看清它们出手前摆的阵型，不然诅咒焰和魔唾液会打个你措手不及。好在这些大多不是直接瞄着你来的，偶尔慢慢挪也能混过去。
+	SummonMethod: 摧毁3颗腐化之地中的暗影珠后生成，或使用[i:70]召唤
 }
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
-	// DeviTip: ""
-	// SummonMethod: Spawn by destroying a larva in the underground Jungle, or spawn by using [i:1133]
+	DeviTip: 中毒了？张着嘴在蜂蜜池里游上一圈，就能把中毒中和掉；大蜂巢里多半满是这东西，哪怕得拿炸药把它哄出来。至于女王陛下本人，脆是脆，可来去无踪：要么打提前量，要么趁她冲过来时拿剑拍她面板！
+	SummonMethod: 摧毁地下丛林中的幼虫后生成，或使用[i:1133]召唤
 }
 
 DeerclopsEntry: {
 	// EntryName: "{$NPCName.Deerclops}"
-	// DeviTip: They sure weren't kidding when they said it comes from the Constant, its pattern is very consistently predictable! A one-two-slam is all you need to kite this terrible giant of the winter. However, it will try to mix it up later; charging up an attack from its myopic eye with a big red flash. You don't want to be in front of it when that happens, stagehand!
-	// SummonMethod: Spawn by using [i:5120]
+	DeviTip: 说它是从「永恒领域」来的，还真不是说着玩的——它那套路恒定得能背下来！认准那一二连砸就够放这头冬日巨兽的风筝了。不过后半场它要换花样：用那只近视眼蓄力，先亮一大团红光。那会儿可别站它正前面，搭台的！
+	SummonMethod: 使用[i:5120]召唤
 }
 
 SkeletronEntry: {
 	// EntryName: "{$NPCName.SkeletronHead}"
-	// DeviTip: You have to destroy his original hands to make him vulnerable, but later he gets a pair of ghost hands that are immune to harm. Watch out for his bone-shattering punches!
-	// SummonMethod: Spawn by invoking the Clothier's curse
+	DeviTip: 先把他原先那双手打掉，才伤得到他；不过后面会再长出一双免疫伤害的幽灵手。当心他那几记碎骨重拳！
+	SummonMethod: 选择老人的诅咒以召唤
 }
 
 DevianttEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-	// DeviTip: ""
+	DeviTip: 你一直挺刻苦的，咱们忙里偷闲，搭台演场决斗吧！连我武器怎么拿这种小事都有讲究：要是我把斧头往左边一伸、冲着你来，就别往左跳，除非你想被劈成两半。可惜宁芙最近净抄我的招，那些要命的爱心也就不足为奇了……
 	// SummonMethod: ""
 }
 
 WallOfFleshEntry: {
 	// EntryName: "{$NPCName.WallofFlesh}"
-	// DeviTip: It's a flesh automaton animated by neurotransmitters, meaning the mouth takes half damage when it's not doing a huge attack, and all of its attacks are on timed cycles! This means you can run from the ichor and cursed flames before they even appear.
-	// SummonMethod: Spawns after throwing [i:267] into lava in the Underworld
+	DeviTip: 说白了，它就是台由神经递质牵动的血肉自动机：所以不放大招的时候，嘴只受一半伤害，而且所有招式都按定时循环走。也就是说，灵液和诅咒焰还没冒出来，你就能提前跑开。
+	SummonMethod: 在地狱中将[i:267]投入岩浆中召唤
 }
 
 QueenSlimeEntry: {
 	// EntryName: "{$NPCName.QueenSlimeBoss}"
-	// DeviTip: She doesn't use three-jump combos like King Slime, but staying close and barely moving still works. She likes to do a horizontal jump before most of her attacks, so stay a little further away than with King Slime. Then when she grows wings, you can start running around like crazy again.
-	// SummonMethod: Spawn by using [i:4988]
+	DeviTip: 她不像史莱姆王那样玩三连跳，不过贴着她、几乎不动，照样管用。她多数招式前都爱先横着跳一下，所以比对付史莱姆王时再站远一点点。等她长出翅膀，就又能放开了遛。
+	SummonMethod: 使用[i:4988]召唤
 }
 
 BanishedBaronEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
-	// DeviTip: This guy's smart! He knows being at a medium range gives you the freedom to avoid many of his attacks, so he'll combine attacks to make it hard to move or force you into a bad spot. Lasers and shockwaves punish long range combat, and dashes are hard to avoid at close range.
+	DeviTip: 这位可精着呢！他知道中距离留给你躲招的余地，所以会把招式串起来，要么让你挪不动，要么把你逼进死角。激光和冲击波专罚拉远，近了又躲不开冲刺。
 	// SummonMethod: ""
 }
 
 DestroyerEntry: {
 	// EntryName: "{$NPCName.TheDestroyer}"
-	// DeviTip: Make sure to bring a powerful worm-killing weapon to this one. It runs through attacks on a set cycle, almost like the Wall of Flesh does! Its deadliest attack is the coil attack; orbs shoot from its face and home in on you, so try to circle around the inside while dodging the extra lasers.
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:556]
+	DeviTip: 记得带把够狠的蠕虫专杀武器。它跟血肉墙差不多，招式也按定时循环走！最险的是盘旋绕圈那一招：电球从它脸前射出来追着你，所以尽量贴着圈内侧绕，顺带躲开那几道额外的激光。
+	SummonMethod: 打碎一个恶魔祭坛后有小概率在夜晚生成，或使用[i:556]召唤
 }
 
 SkeletronPrimeEntry: {
 	// EntryName: "{$NPCName.SkeletronPrime}"
-	// DeviTip: Ignore the arms and aim for the head! Try to avoid being combo hit as well, because the Defenseless debuff lowers your defense whenever you get hit. Later on when it grows a second set of arms, you can predict all their swings ahead of time, so make sure to do that constantly.
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:557]
+	DeviTip: 别管手臂，照着头打！也尽量别被连着打中，因为毫无防御会让你每挨一下，防御就降一截（感觉似曾相识？）。等后面它再长出一套手臂，每一记挥击都能提前看出来，所以得时刻当心。
+	SummonMethod: 打碎一个恶魔祭坛后有小概率在夜晚生成，或使用[i:557]召唤
 }
 
 TwinsEntry: {
-	// EntryName: The Twins
-	// DeviTip: You do know how to bait Spazmatism's dashes, right? Move in a way that's always at an angle compared to its next dash, and keep your distance. The twins have a combo attack later on where Retinazer fires a giant laser; maybe try to start behind the laser so you don't have to circle as far.
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:544]
+	EntryName: 双子魔眼
+	DeviTip: 魔焰眼的冲刺，你总该会骗吧？走位始终跟它下一记冲刺错开个角度，照旧保持距离。它俩后面还有一记合击：激光眼会放出一道巨大的激光；起手站到射线扫过方向的后面，省得绕那么大一圈。
+	SummonMethod: 打碎一个恶魔祭坛后有小概率在夜晚生成，或使用[i:544]召唤
 }
 
 LifelightEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
-	// DeviTip: Incomprehensible fairy-commanding horror? Looks comprehensible to me! The deathrays punish staying at long range, the consecutive aimed dashes should remind you of Spazmatism, and the javelin toss has some good safe spots. See? Comprehensible.
+	DeviTip: 不可名状、驱使妖精的恐怖玩意儿？我倒觉得也就那样吧！死亡射线专罚站得老远，那连着几记瞄准你的冲刺，该让你想起魔焰眼了吧，投矛那一下也有几处不错的安全点。瞧，有头绪了吧。
 	// SummonMethod: ""
 }
 
 PlanteraEntry: {
 	// EntryName: "{$NPCName.Plantera}"
-	// DeviTip: Her protective ring requires good aim to bypass if your particular weapon isn't able to ignore them. In general, you should try to circle her, except when it's impossible due to the spiky vine hazards she shoots out. In that case, weave at a distance!
-	// SummonMethod: Break a Plantera Bulb in the underground Jungle
+	DeviTip: 她那圈护身的水晶叶，得瞄得准才打得进去，除非你手上那把武器本来就不吃这一套。一般来说，绕着她打就行；可她甩出那片带刺藤蔓把路封了，就绕不成了。那就站远点，在缝里穿梭！
+	SummonMethod: 摧毁地下丛林中的世纪之花花苞后生成
 }
 
 GolemEntry: {
 	// EntryName: "{$NPCName.Golem}"
-	// DeviTip: Hey... you *are* equipping items that give immunity to debuffs, right? Or using the skill from that thing you got off Plantera's corpse instead, right? Good, just checking, because you don't want the Defenseless debuff. And remember, a few of its attacks are timed with it landing from a jump!
-	// SummonMethod: Spawn by using [i:1293] at a Lihzahrd Altar
+	DeviTip: 内个……你应该戴了能免疫减益的饰品吧？或者你终于想起来用从世纪之花尸首上捡的那玩意儿的主动技能了？没事，我就随便问问，绝对不是提醒你注意它给你上的雷霆毫无防御减益。还有，我不会告诉你它有几招是踩着跳落地那一下一起来的！
+	SummonMethod: 在丛林蜥蜴祭坛处使用[i:1293]召唤
 }
 
 BetsyEntry: {
 	// EntryName: "{$NPCName.DD2Betsy}"
-	// DeviTip: Deviantt asked me to do this one. Here's my advice: place sentries, shoot your 'kill ten guys at once' gun or whatever, and kill them all. I don't get why it's so hard.
-	// SummonMethod: Spawns on the final wave of the Old One's Army after defeating Golem. Start the event by placing [i:3828] into [i:3816]
+	DeviTip: 戴薇安让我写的这条。我的建议就这些：摆上哨兵，抄起你那把「我要打十个」的什么枪来着，随便扫，把它们全清了。真不懂这有什么难的。
+	SummonMethod: 在击败石巨人后的撒旦军团最终波生成。将[i:3828]放入[i:3816]以开始事件
 }
 
 DukeFishronEntry: {
 	// EntryName: "{$NPCName.DukeFishron}"
-	// DeviTip: I borrowed money from the Duke, and I'd rather not pay him back! Making an enormous circle around the ocean is always a good idea, since he has nothing that punishes being at long range. When he's near death, he'll use the same order of attacks every time. I think it's' One dash, two dashes, then three turbo nightmare dashes?
-	// SummonMethod: Spawn by fishing at the Ocean with [i:2673]
+	DeviTip: 我跟公爵借了点钱，这样等你送他升天我就不用还啦！绕着海洋画个大圈总没错，反正他没什么专罚拉远的招。等他快不行了，招式顺序回回都一样。依稀记着是……一冲、两冲、然后三记快到离谱的冲刺？
+	SummonMethod: 用[i:2673]在海洋钓鱼生成
 }
 
 EmpressOfLightEntry: {
 	// EntryName: "{$NPCName.HallowBoss}"
-	// DeviTip: I made her a new outfit and she never paid me! Beat her to death please. Horizontal mobility helps a lot, so try using wing hover or a mount for some parts. For the attack with the two rows of swords, maybe try dodging one and then the other?
-	// SummonMethod: Spawn by killing a [i:4961]
+	DeviTip: 我给她做了套新行头，她到现在一个子儿都没给！麻烦你帮我清理门户，谢谢。才不是为那笔钱才叫你去的。水平机动挺要紧的，有几段用用翅膀悬停、或者干脆换坐骑也行——我可没专门替你研究过。至于那招两排剑嘛，有没有可能，我是说可能，先躲一排、再躲另一排就行了？
+	SummonMethod: 击杀[i:4961]后生成
 }
 
 LunaticCultistEntry: {
 	// EntryName: "{$NPCName.CultistBoss}"
-	// DeviTip: "I don't know how they did it, but the Lunatic Cultist figured out how to make stronger clones of itself. They all have the same attack patterns, but only the real one takes damage, so aim at that one! "
-	// SummonMethod: Spawn by killing the 4 cultists at the Dungeon
+	DeviTip: 我也不知道他们研究了什么神秘咒术，反正拜月教邪教徒是真琢磨出更厉害的分身了。一个个出招全一个样，可只有本体吃伤害。打那个本体！
+	SummonMethod: 击杀地牢的4个邪教徒后生成
 }
 
 MoonLordEntry: {
 	// EntryName: "{$NPCName.MoonLordHead}"
-	// DeviTip: There he is! The big guy! Put on Gaia Armor, grab a set of weapons for every class, and exploit his cycling damage vulnerabilities. And did you know the eyes, whether in or out of his body, will move their gaze in different ways depending on what attack they'll do next? Keep that in mind if you're getting cut in half by deathrays!
-	// SummonMethod: Spawn by defeating all 4 Celestial Pillars, or by using [i:3601]
+	DeviTip: 就是他！那个大家伙！穿上盖亚盔甲，每个职业都带一套武器，专挑他轮换的伤害弱点打。对了，你知道吗，不知道我就告诉你——那些眼球，不管还长在身上还是已经飞出去了，下一招要出什么，视线挪法都不一样。要是老被死亡射线劈成两半，可别怪我没说！
+	SummonMethod: 摧毁所有4个天界柱后生成，或使用[i:3601]召唤
 }
 
 MutantEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-	// DeviTip: Good luck.
+	DeviTip: 祝你好运。
 	// SummonMethod: ""
 }
 
 EridanusEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
-	// DeviTip: Kill him! Kill him immediately! That's him! I hate that guy! 'Ahem, since he likes to spam his Stardust Enchantment, why not go nuts with your own active skills? And at the very end when he goes into panic mode, remember that he'll do his attacks in the same order for the rest of the fight.
+	DeviTip: 打死他！对，就他！他怎么还没死！我烦死这混蛋了！咳，他成天拿星尘魔石刷个没完，你的主动技能又是干什么吃的？用你的小脑瓜记好了，等他最后急了，就只会固定顺序复读那几招了。
 	// SummonMethod: ""
 }
 
 AbominationnEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
-	// DeviTip: It's all in good fun, and it'll look great on camera, so here's some tips for my big (but not biggest) bro.. Yes, I've been filming all your fights! Just think of the ad revenue! No, you can't have any. Don't forget to use your active skills, and if you don't trust yourself to not dash into the arena border, there are multiple ways to disable dashes or switch them to a hotkey.
+	DeviTip: 都是闹着玩，拍出来还挺好看，所以给我大哥（不是最大的那个）支两招。对，你打过的每一场我都拍下来了！想想广告分成！不过，你在梦里想想就行了，没有一分钱是你的！别让你的主动技能放着吃灰；对了，如果你管不住自己的老年人走位，一冲就撞上场地边界，有好几种办法能把冲刺关掉，或者改绑成一个键。
 	// SummonMethod: ""
 }

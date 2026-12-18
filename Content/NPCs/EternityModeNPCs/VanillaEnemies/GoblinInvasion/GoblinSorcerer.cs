@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             Rectangle source = new Rectangle(0, t.Height() / Main.npcFrameCount[npc.type] * frame, t.Width(), t.Height() / Main.npcFrameCount[npc.type]);
             spriteBatch.Draw(t.Value, npc.Bottom - new Vector2(0, t.Height() / Main.npcFrameCount[npc.type] / 2 * npc.scale - 2) - Main.screenPosition,
                 source,
-                npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation + rot, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                npc.GetRealDrawColor(drawColor), npc.rotation + rot, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             return false;
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)

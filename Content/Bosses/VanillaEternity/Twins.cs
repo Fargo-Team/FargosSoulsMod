@@ -353,7 +353,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         if (spreadType != 0 && i == 0)
                                             continue;
                                         float offset = i;
-                                        offset *= (int)npc.DirectionTo(player.Center).X;
+                                        offset *= (int)npc.DirectionTo(player.Center).X.NonZeroSign();
                                         Vector2 vel2 = vel.RotatedBy(MathHelper.PiOver2 * laserSpread * offset);
                                         //shootPos += vel2 * 6f;
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), shootPos.X, shootPos.Y, vel2.X, vel2.Y, num430, projDamage, 0f, Main.myPlayer);
@@ -764,7 +764,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
-            
             Vector2 offset = new Vector2(npc.width - 18, 0).RotatedBy(npc.rotation + 1.57079637);
             Vector2 position = npc.Center + offset;
             Texture2D flare = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
@@ -810,23 +809,23 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             }
 
-            if (!FargoSoulsUtil.EModeRespritesActive)
+            if (!FargoSoulsUtil.EModeRespritesActive || npc.IsABestiaryIconDummy)
                 return true;
 
             Asset<Texture2D> retinazer = TextureAssets.Npc[NPCID.Retinazer];
             Asset<Texture2D> glowMask = FargoTexture.EModeResprites.NPC_125_glow.Asset;
             Vector2 retiPosition = npc.Center - screenPos - new Vector2(0, npc.gfxOffY);
 
-            DrawData retiDrawData = new(retinazer.Value, retiPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, SpriteEffects.None, 0);
+            DrawData retiDrawData = new(retinazer.Value, retiPosition, npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, SpriteEffects.None, 0);
             retiDrawData.Draw(sb);
 
-            DrawData glowMaskData = retiDrawData with { texture = glowMask.Value, color = npc.GetNPCColorTintedByBuffs(Color.White) };
+            DrawData glowMaskData = retiDrawData with { texture = glowMask.Value, color = Color.White };
             glowMaskData.Draw(sb);
 
             Asset<Texture2D> deathRayLight = FargoTexture.EModeResprites.NPC_125_alphaGlow.Asset;
 
             Color colorToUse = (reti.DeathrayState == 2 || reti.DeathrayState == 3) ? Color.Red : Phase2? Color.Yellow : Color.Purple;
-            Color rayGlowColor = npc.GetNPCColorTintedByBuffs(colorToUse * extraneousLightValue) with { A = 0 };
+            Color rayGlowColor = npc.GetAlpha(colorToUse * extraneousLightValue) with { A = 0 };
 
             DrawData laserGlow = retiDrawData with { texture = deathRayLight.Value, color = rayGlowColor };
             laserGlow.Draw(sb);
@@ -1492,7 +1491,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
         {
-            if (!FargoSoulsUtil.EModeRespritesActive)
+            if (!FargoSoulsUtil.EModeRespritesActive || npc.IsABestiaryIconDummy)
                 return true;
 
             Asset<Texture2D> spazmatism = TextureAssets.Npc[NPCID.Spazmatism];
@@ -1503,15 +1502,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (!Main.gamePaused)
                 extraneousLightValue -= 0.08f;
 
-            DrawData spazDrawData = new(spazmatism.Value, spazPosition, npc.frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, SpriteEffects.None, 0);
+            DrawData spazDrawData = new(spazmatism.Value, spazPosition, npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, npc.frame.Size() / 2f, npc.scale, SpriteEffects.None, 0);
             spazDrawData.Draw(sb);
 
-            DrawData glowMaskData = spazDrawData with { texture = glowMask.Value, color = npc.GetNPCColorTintedByBuffs(Color.White) };
+            DrawData glowMaskData = spazDrawData with { texture = glowMask.Value, color = Color.White };
             glowMaskData.Draw(sb);
 
             Asset<Texture2D> alphaMask = FargoTexture.EModeResprites.NPC_126_alphaGlow.Asset;
 
-            Color alphaColor = npc.GetNPCColorTintedByBuffs(Color.Green * extraneousLightValue) with { A = 0 };
+            Color alphaColor = npc.GetAlpha(Color.Green * extraneousLightValue) with { A = 0 };
 
             DrawData alphaMaskData = spazDrawData with { texture = alphaMask.Value, color = alphaColor };
             alphaMaskData.Draw(sb);

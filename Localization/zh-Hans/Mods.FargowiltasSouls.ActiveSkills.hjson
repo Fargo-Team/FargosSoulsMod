@@ -15,17 +15,18 @@ BetsyDashEffect: {
 	Tooltip:
 		'''
 		朝光标方向进行无敌火球冲刺
+		冲刺命中敌怪会减少冷却时间
 		和蜜蜂冲刺共用冷却时间
 		'''
 }
 
 SupremeDashEffect: {
-	// DisplayName: Berserk Dash
-	/* Tooltip:
+	DisplayName: 狂暴冲刺
+	Tooltip:
 		'''
-		[i:FargowiltasSouls/QueenStinger][i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Perform a short skeletal punch dash towards your cursor, dealing high knockback
-		[i:FargowiltasSouls/AgitatingLens] Punching an enemy berserks you, temporarily increasing attack speed but making movement uncontrollable
-		''' */
+		[i:FargowiltasSouls/QueenStinger][i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] 进行一次短程骨骼冲拳，造成高额击退
+		[i:FargowiltasSouls/AgitatingLens] 冲拳命中敌怪会使你狂暴，短暂提高攻击速度但无法停止移动
+		'''
 }
 
 DiveEffect: {
@@ -33,7 +34,7 @@ DiveEffect: {
 	Tooltip:
 		'''
 		在空中使用来快速下落
-		如果未绑定键位，默认为双击“下”键
+		下落着地会造成大量火焰喷发
 		'''
 }
 
@@ -49,104 +50,105 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	DisplayName: 盾牌格挡
-	// CombinedDisplayName: Guard-Counter Parry
+	CombinedDisplayName: 格挡-招架反击
 	Tooltip:
 		'''
-		按住以格挡
+		按住以格挡并增加20点防御
 		在受击前短时间内格挡来招架这次攻击
-		如果未绑定键位，默认为右键
+		招架攻击的伤害越高，冷却越短
 		'''
-	/* PumpkingCape:
+	PumpkingCape:
 		'''
-		Hold to guard, increasing defense by 20 and massively increasing life generation
-		Guard shortly before being hit to parry, nullifying damage taken
-		Steals life based on the blocked damage
-		Cooldown is increased the more damage is negated
-		''' */
-	/* SilverDread:
+		按住以格挡，增加20防御并大幅提高生命再生
+		如果在格挡时正好受到攻击，反击并抵消伤害
+		根据被格挡的伤害治疗你
+		格挡抵消的伤害越高，冷却时间越长
 		'''
-		Hold to guard
-		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
-		Cooldown is increased the more damage is negated
-		''' */
+	SilverDread:
+		'''
+		按住以格挡
+		如果在格挡时正好受到攻击，抵消伤害并发动强力反击
+		格挡抵消的伤害越高，冷却时间越长
+		'''
 	// silver + pumpking is just pumpking
-	/* DreadPumpking:
+	DreadPumpking:
 		'''
-		Hold to guard, massively increasing life generation
-		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
-		Steals life based on the blocked damage
-		Cooldown is increased the more damage is negated
-		''' */
+		按住以格挡，大幅提高生命再生
+		如果在格挡时正好受到攻击，抵消伤害并发动强力反击
+		根据被格挡的伤害治疗你
+		格挡抵消的伤害越高，冷却时间越长
+		'''
 }
 
 DreadShellEffect: {
-	// DisplayName: Counter Parry
-	/* Tooltip:
+	DisplayName: 招架反击
+	Tooltip:
 		'''
-		Hold to prepare the shield, decreasing defense by 20
-		Prepare before being hit to cause a massive counterattack, nullifying damage taken
-		Cooldown is increased the more damage is negated
-		''' */
+		按住以举盾，减少20防御力
+		在受击前举盾可以招架攻击
+		冷却随招架的攻击伤害延长
+		'''
 }
 
 StardustEffect: {
 	DisplayName: 星尘静滞
 	Tooltip:
 		'''
-		冻结时间
+		冻结6秒时间
 		你的召唤物不受时间冻结影响
+		90秒冷却时间
 		'''
 }
 
 CosmosMoonEffect: {
-	// DisplayName: Stardust Stasis
-	/* Tooltip:
+	DisplayName: 星尘静滞
+	Tooltip:
 		'''
-		[i:FargowiltasSouls/StardustEnchant] Freezes time for 6 seconds
-		While time is frozen, your minions will continue to attack
-		75 second cooldown
-		''' */
+		[i:FargowiltasSouls/StardustEnchant] 冻结6秒时间
+		时间冻结期间，你的召唤物仍会攻击
+		75秒冷却时间
+		'''
 }
 
 AgitatingLensInstall: {
-	// DisplayName: Go Berserk
-	/* Tooltip:
+	DisplayName: 狂暴
+	Tooltip:
 		'''
-		Berserks yourself, increasing attack speed by 35% and increasing movement speed
-		While berserked, greatly reduced defenses and you cannot stop moving
-		Berserk state lasts for 5 seconds, 10 second cooldown
-		''' */
+		进入狂暴状态，增加35%攻击速度和20%移动速度
+		狂暴时，大幅降低防御力，你无法停止移动
+		狂暴状态持续5秒，10秒冷却时间
+		'''
 }
 
 FusedLensInstall: {
-	// DisplayName: Infuse
-	/* Tooltip:
+	DisplayName: 减益负载
+	Tooltip:
 		'''
-		You lose 5 defense and slowly take damage over time
-		Use again to cleanse effect
-		''' */
+		降低5点防御力，缓慢失去生命
+		再次使用以清除此减益
+		'''
 }
 
 RemoteLightningEffect: {
-	// DisplayName: Lightning Strike
-	/* Tooltip:
+	DisplayName: 闪电打击
+	Tooltip:
 		'''
-		Rain lightning on the cursor, dealing massive damage to enemies and players
-		Taking damage from your lightning supercharges you for 20 seconds
-		While charged, increased movement and attack speed and you summon 3 probes to fight for you
-		12 second cooldown
-		''' */
+		在光标处劈下闪电，对敌人和玩家造成大量伤害
+		闪电击中你会使你获得20秒超级充能
+		充能时，提高移动速度和攻击速度，并生成3个探测器为你而战
+		12秒冷却时间
+		'''
 }
 
 InstallLightningEffect: {
-	// DisplayName: Lightning Infuse
-	/* Tooltip:
+	DisplayName: 闪电负载
+	Tooltip:
 		'''
-		Rain lightning on the cursor, dealing massive damage to enemies
-		Getting hit by your lightning deals 1 damage and infuses you for 10 seconds
-		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
-		6 second cooldown
-		''' */
+		在光标处劈下闪电，对敌人造成大量伤害
+		闪电击中你会造成1点伤害并使你获得10秒负载
+		负载时，降低5点防御力，缓慢失去生命，但提高移动速度和攻击速度
+		6秒冷却时间
+		'''
 }
 
 FreezingLungsKeyEffect: {
@@ -155,14 +157,14 @@ FreezingLungsKeyEffect: {
 }
 
 IceShieldEffect: {
-	// DisplayName: Ice Shield
-	/* Tooltip:
+	DisplayName: 冰盾
+	Tooltip:
 		'''
-		Hold to spawn an ice shield aimed towards your cursor
-		After the shield gets hit, it shatters, dealing massive damage in a cone
-		Release the skill button before the shield breaks to shatter it manually, dealing increased damage
-		10 second cooldown
-		''' */
+		按住以生成一面冰雪之盾，跟随你的光标方向
+		冰雪之盾受击时破碎，对一片扇形区域造成大量伤害
+		在破碎前释放技能键以手动打碎，造成更高伤害
+		10秒冷却时间
+		'''
 }
 
 BombKeyEffect: {
@@ -179,14 +181,14 @@ BulbKeyEffect: {
 	Tooltip:
 		'''
 		治愈你身上绝大多数的减益，此效果冷却时间较长
-		并使附近的敌人受到的减益伤害增加100%
+		并使附近的敌人受到的减益伤害增加500%
 		不攻击时，冷却速度更快
 		'''
 }
 
 AmmoCycleEffect: {
 	DisplayName: 切换弹药
-	Tooltip: 循环切换弹药（放在背包和时装栏中也可生效）
+	Tooltip: 循环切换弹药
 }
 
 GladiatorBanner: {
@@ -205,14 +207,14 @@ PalmwoodEffect: {
 }
 
 SpookyEffect: {
-	// DisplayName: Deathhunt Scythe
-	/* Tooltip:
+	DisplayName: 死亡猎镰
+	Tooltip:
 		'''
-		Spin a large lifestealing scythe around yourself
-		Hitting an enemy inflicts Marked for Death for 6 seconds, causing them to take 1.15x damage
-		Hitting your summons causes them to fire a scythe at the closest enemy
-		12 second cooldown
-		''' */
+		挥舞一把巨型吸血镰刀
+		命中敌人施加6秒死亡标记，使它们受到1.15倍伤害
+		命中你的召唤物会使它们朝最近的敌人发射一把镰刀
+		12秒冷却时间
+		'''
 }
 
 ForbiddenEffect: {
@@ -238,31 +240,31 @@ SpiritTornadoEffect: {
 }
 
 SoulLanternEffect: {
-	// DisplayName: Soul Prison
-	// Tooltip: Use on an enemy to capture a part of their soul in the lantern
+	DisplayName: 灵魂囚笼
+	Tooltip: 对一个敌人使用以将其一部分灵魂收入灯笼中
 }
 
 TimsInspectEffect: {
-	// DisplayName: Potion Sense
-	// Tooltip: Grants an aura that reveals potions dropped by nearby enemies
+	DisplayName: 魔药感知
+	Tooltip: 获得一个显示附近敌人掉落的药水的光环
 }
 
 DCUEffect: {
-	// DisplayName: Drill Containment Unit
-	// Tooltip: "[i:2768] Summons an improved Drill mount"
+	DisplayName: 钻头控制装置
+	Tooltip: "[i:2768] 召唤强化钻头坐骑"
 }
 
 RunicCandleEffect: {
-	// DisplayName: Runic Ritual
-	// Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+	DisplayName: 符文仪式
+	Tooltip: 从你和附近敌人处汲取魔力以增强你武器的下一次攻击
 }
 
 AncientShadowBolt: {
-	// DisplayName: Shadow Blast
-	/* Tooltip:
+	DisplayName: 暗影爆发
+	Tooltip:
 		'''
-		Fire a pair of shadow blasts that arc towards your cursor
-		Blasted enemies take 40% more damage from damaging debuffs for 8 seconds
-		12 second cooldown
-		''' */
+		以弧形轨迹朝你的光标发射一对暗影爆弹
+		命中敌人会使其8秒内受到的持续伤害提高40%
+		12秒冷却时间
+		'''
 }

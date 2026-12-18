@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+﻿using System;
+using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -193,6 +194,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 targetOffset = Projectile.Center - target.Center;
                 targetHit = true;
             }
+            SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.3f}, Projectile.Center);
 
             base.OnHitNPC(target, hit, damageDone);
         }

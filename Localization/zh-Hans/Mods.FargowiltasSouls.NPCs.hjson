@@ -138,7 +138,7 @@ BrainIllusion.DisplayName: 克苏鲁之脑
 BrainIllusion2.DisplayName: 克苏鲁之脑
 BrainIllusionAttack.DisplayName: 克苏鲁之脑
 CreeperGutted.DisplayName: 飞眼怪
-CrystalLeaf.DisplayName: 叶绿水晶
+CrystalLeaf.DisplayName: 世纪之花孢子
 DetonatingBubble.DisplayName: 爆炸泡泡
 DetonatingBubbleEX.DisplayName: 爆炸泡泡
 GelatinSlime.DisplayName: 水晶史莱姆
@@ -148,11 +148,11 @@ MutantBoss_April.DisplayName: 弑神者，亚利姆
 
 MutantBoss: {
 	DisplayName: 突变体
-	// SurviveText: Survive!
+	SurviveText: 复活！
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse].
+		SpawnInfo: 使用[i:FargowiltasSouls/MutantsCurse]召唤
 		DespawnMessage: 突变体再次将自己的力量封印起来……
 		KilledAllMessage: 突变体肃清了他周围的每一个生灵。
 	}
@@ -331,22 +331,22 @@ DeviBoss: {
 		Reject1: 如果你证明过你足够强，那我不会介意收下它们……但你根本没有！
 		Reject2: 这，拿着你的钱走。
 		Reject3: 让我们回到战斗中吧！
-		// Maso: Nah, who am I kidding? Get outta here!
+		Maso: 得了吧，我骗谁呢？滚出去！
 	}
 }
 
 ShadowOrbNPC.DisplayName: 暗影珠
 
 Lifelight: {
-	// DisplayName: Lifelight
+	DisplayName: 飘渺游光
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
-		// SpawnInfo: Spawn by using [i:FargowiltasSouls/CrystallineEffigy] in the Hallow at day.
-		// DespawnMessage: Lifelight fades away...
+		SpawnInfo: 在神圣之地白天使用[i:FargowiltasSouls/CrystallineEffigy]召唤
+		DespawnMessage: 飘渺游光渐渐消逝……
 	}
 
-	// FatherOfLies: It was a mistake to come here.
+	FatherOfLies: 来这儿是个错误
 }
 
 BanishedBaron: {
@@ -359,8 +359,8 @@ BanishedBaron: {
 	}
 
 	Slurp: 吸溜
-	// Weather: Hurricane
-	// FablesTitle: Imperfect Mimicry
+	Weather: 飓风
+	FablesTitle: 拙劣模仿
 }
 
 CursedCoffin: {
@@ -368,7 +368,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: 在金字塔的一个特殊房间使用[i:FargowiltasSouls/CoffinSummon]以唤醒。
+		SpawnInfo: 击杀两只地下沙漠中[i:FargowiltasSouls/CursedUrn]中的游荡灵魂，然后在金字塔的一个特殊房间使用[i:FargowiltasSouls/CursedArtifact]以唤醒。
 		DespawnMessage: 咒缚灵棺隐匿于沙漠深处……
 	}
 }
@@ -425,8 +425,11 @@ CursedCoffinInactive.DisplayName: 神秘的棺材
 UnconsciousDeviantt: {
 	DisplayName: ？？？
 	Unconscious: ……
-	UnconsciousChatButton: 检查脉搏
-	Introduction: 哈？我没事吧？看来我那精心策划的从天而降确实有点疼呢。我是{0}，你的新晋（而且比那个更酷的）向导！出发前收好这些东西，定能助你一臂之力！
+	Button1: 戳一戳
+	Button2: 继续
+	Button3: 好啊！
+	Hat1: 哎哟喂，我的脑袋！这地方的重力怎么这么大啊？
+	Hat2: 等、等等，我的……哪儿去了？呃，喂，那边那个！看你像是能听懂人话的样子。帮我找找帽子吧，少不了你的好处！
 }
 
 ReleasedMutant: {
@@ -437,70 +440,71 @@ ReleasedMutant: {
 }
 
 ReleasedAbom: {
-	// DisplayName: ???
-	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it.
-	// TalkToHim: Who are you?
-	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+	DisplayName: ？？？
+	Chat: 我没事吧？哈？哦，那是计划的一部分啊！你毁了这个计划！唉，算了
+	TalkToHim: 你是谁？
+	Introduction: 我见人就杀。我不管了。我现在就想干掉那个混蛋
 }
 
 Tyrantlion: {
-	// DisplayName: Tyrantlion
+	DisplayName: 暴君蚁狮
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony].
-		// DespawnMessage: Tyrantlion burrows back into the sand...
-		// KilledAllMessage: Tyrantlion has protected its colony.
+		SpawnInfo: 可以在[i:Fargowiltas/ForbiddenScarab]沙尘暴期间生成，或用[i:FargowiltasSouls/PortableAntColony]召唤
+		DespawnMessage: 暴君蚁狮重新钻入沙中……
+		KilledAllMessage: 暴君蚁狮保护了它的蚁群
 	}
 }
 
-// BloodPuddle.DisplayName: Blood Puddle
-// SoulVortex.DisplayName: Soul Vortex
-// CactusMimic.DisplayName: Cactus Mimic
-// BowlingSpit.DisplayName: Spit Ball
-// TavernkeepPortal.DisplayName: Tavernkeep Portal
-// GoblinFlag.DisplayName: Goblin Flag
-// GoblinBarrel.DisplayName: Goblin Barrel
-// AbomCage.DisplayName: Caged Abominationn
-// VagrantSoul.DisplayName: Vagrant Soul
-// ShadowMaster.DisplayName: Shadow Master
-// Harpoyle.DisplayName: Harpoyle
+BloodPuddle.DisplayName: 血泊
+SoulVortex.DisplayName: 灵魂漩涡
+CactusMimic.DisplayName: 仙人掌魔法阵
+BowlingSpit.DisplayName: 滚动唾液
+TavernkeepPortal.DisplayName: 酒馆传送门
+GoblinFlag.DisplayName: 哥布林旗
+GoblinBarrel.DisplayName: 哥布林桶
+AbomCage.DisplayName: 关在笼子里的憎恶
+VagrantSoul.DisplayName: 游荡灵魂
+ShadowMaster.DisplayName: 暗影主宰
+Harpoyle.DisplayName: 鹰身石像鬼
 
 Escarghost: {
-	// DisplayName: Escarghost
+	DisplayName: 幽蜗
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch].
-		// DespawnMessage: Escarghost vanishes between the mist..
-		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+		SpawnInfo: 可以在[i:Fargowiltas/WeatherBalloon]暴风雪期间生成，或用[i:FargowiltasSouls/SlimyBranch]召唤
+		DespawnMessage: 幽蜗消失在雾气中……
+		KilledAllMessage: 幽蜗已使所有人迷失在迷雾中
 	}
 }
 
-// Flonx.DisplayName: Flonx
-// Flunx.DisplayName: Flunx
-// GoblinFlagAura.DisplayName: Goblin Flag Aura
-// SnowElemental.DisplayName: Snow Elemental
-// Wendidog.DisplayName: Wendidog
-// Chipmunk.DisplayName: Chipmunk
-// SquirrelSquire.DisplayName: Squirrel Squire
-// Bungus.DisplayName: Bungus
-// SquirrelMage.DisplayName: Squirrel Mage
-// Beehive.DisplayName: Beehive
-// SquirrelBrute.DisplayName: Squirrel Brute
+Flonx.DisplayName: 大雪怪
+Flunx.DisplayName: 小小雪怪
+GoblinFlagAura.DisplayName: 哥布林旗光环
+SnowElemental.DisplayName: 雪元素
+Wendidog.DisplayName: 温迪戈犬
+Chipmunk.DisplayName: 花栗鼠
+SquirrelSquire.DisplayName: 松鼠侍卫
+Bungus.DisplayName: 弹跳真菌
+SquirrelMage.DisplayName: 松鼠法师
+Beehive.DisplayName: 蜂巢
+SquirrelBrute.DisplayName: 松鼠暴徒
 
 DragonSnatcher: {
-	// DisplayName: Dragon Snatcher
+	DisplayName: 龙抓人草
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
-		// SpawnInfo: Found in dens in the Underground Jungle, or can be spawned using [i:FargowiltasSouls/DragonSeed].
-		// DespawnMessage: Dragon Snatcher returns to its den...
-		// KilledAllMessage: Dragon Snatcher has devoured every player.
+		SpawnInfo: 可以在地下丛林的巢穴中生成，或用[i:FargowiltasSouls/DragonSeed]召唤
+		DespawnMessage: 龙抓人草返回了它的巢穴
+		KilledAllMessage: 龙抓人草吞食了每个玩家
 	}
 }
 
-// BabySnatcher.DisplayName: Baby Snatcher
-// FaceMonsterHead.DisplayName: Face Monster
-// ChipmunkAcorn.DisplayName: Chipmunk Acorn
-// BrokenHero.DisplayName: Broken Hero
+BabySnatcher.DisplayName: 抓人草宝宝
+FaceMonsterHead.DisplayName: 脸怪
+ChipmunkAcorn.DisplayName: 花栗鼠橡实
+BrokenHero.DisplayName: 破碎英雄
+Matthew.DisplayName: 帽咻

@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Timer < 0)
                 Projectile.velocity = Vector2.Zero;
-            else if (TargetExists)
+            else if (Target != null && Target.Alive() && Target.CanBeChasedBy())
             {
                 float completion = Math.Clamp(Timer / 60f, 0, 1);
                 GoalPos = Target!.Center;
@@ -81,10 +81,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            Projectile.position += Projectile.velocity / 2;
+            Projectile.noEnchantmentVisuals = true;
             Projectile.velocity = Vector2.Zero;
             Projectile.timeLeft = 18;
             Projectile.damage = 0;
             Timer = -1;
+            Projectile.netUpdate = true;
         }
 
         private static WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters>? Shader;
@@ -97,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.MutantStreak.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2 + Projectile.velocity, Shader.Shader, 44);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2 + Projectile.velocity / 2, Shader.Shader, 44);
 
             return false;
         }

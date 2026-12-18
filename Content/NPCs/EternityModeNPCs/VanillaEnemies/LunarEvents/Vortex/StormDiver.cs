@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 350;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 350;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1.5f, 1.5f);
                             }
                         }
@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         {
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 600;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 600;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1.5f, 1.5f);
                             }
                         }
@@ -245,7 +245,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         {
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 200 - Vector2.UnitY * 40;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 200 - Vector2.UnitY * 40;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.5f, 0.5f);
                             }
                         }
@@ -388,7 +388,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                 // from vanilla
                 Vector2 vector60 = npc.Bottom - screenPos + new Vector2((float)(-TextureAssets.Npc[npc.type].Width()) * npc.scale / 2f + origin.X * npc.scale, (float)(-TextureAssets.Npc[npc.type].Height()) * npc.scale / (float)Main.npcFrameCount[npc.type] + 4f + origin.Y * npc.scale);
 
-                spriteBatch.Draw(bodytexture, vector60, npc.frame, drawColor, npc.rotation, origin, npc.scale, spriteEffects, 0f);
+                spriteBatch.Draw(bodytexture, vector60, npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, origin, npc.scale, spriteEffects, 0f);
                 spriteBatch.Draw(bodytextureglow, vector60, npc.frame, new Microsoft.Xna.Framework.Color(128 - npc.alpha / 2, 128 - npc.alpha / 2, 128 - npc.alpha / 2, 0), npc.rotation, origin, npc.scale, spriteEffects, 0f);
 
                 float offset = npc.frame.Y > npc.frame.Height * 9 || npc.frame.Y < npc.frame.Height * 2 ? -10 : 0;

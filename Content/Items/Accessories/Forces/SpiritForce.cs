@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class SpiritForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.1f;
+        public override float DrawScaleMultiplier => 1.3f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
         public override void SetStaticDefaults()
@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<SpectreEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 6, 9, 52));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 6, 9, 52));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 

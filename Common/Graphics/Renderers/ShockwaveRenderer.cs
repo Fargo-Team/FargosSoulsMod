@@ -10,13 +10,14 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
     public class ShockwaveRenderer : ModSystem
     {
         #region Shockwave
-        public struct Shockwave(Vector2 position, int time, float scale)
+        public struct Shockwave(Vector2 position, int time, float scale, float opacityMul = 1)
         {
             public Vector2 Position = position;
             public int Timer;
             public int LifeTime = time;
 
             public float Opacity;
+            public float OpacityMul = opacityMul;
             public float Scale;
             public float MaxScale = scale;
 
@@ -27,7 +28,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                 Scale = MaxScale * ratio;
 
                 float progress = float.Sin(Timer * float.Pi / (float)LifeTime);
-                Opacity = 1 - float.Pow(1 - progress, 5);
+                Opacity = (1 - float.Pow(1 - progress, 5)) * OpacityMul;
             }
         }
 

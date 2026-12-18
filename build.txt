@@ -6,6 +6,5 @@ buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, .git\*, lib\refs\*
 hideCode = false
 hideResources = false
 modReferences = Fargowiltas@3.3.6, FargoSeeds@1.0, FargowiltasMusic, Daybreak
-weakReferences = SpiritReforged@0.2.3.3
 dllReferences = StructureHelper
 sortAfter = SOTS

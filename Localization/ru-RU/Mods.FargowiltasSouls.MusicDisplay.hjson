@@ -9,7 +9,7 @@ SpiritedSands: {
 }
 
 SquirrelWorkshop: {
-	// DisplayName: TBA
+	// DisplayName: Acorns 'n Maintenance
 	Author: от ScubaDrivur
 }
 
@@ -35,5 +35,10 @@ PlatinumStar: {
 
 Laevateinn: {
 	// DisplayName: Laevateinn
+	Author: от Yuri O
+}
+
+TitleTheme: {
+	// DisplayName: Eternity
 	Author: от Yuri O
 }

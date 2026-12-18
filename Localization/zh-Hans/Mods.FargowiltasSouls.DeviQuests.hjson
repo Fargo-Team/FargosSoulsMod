@@ -1,17 +1,17 @@
 // Quest Display Text
 // RewardSingle: "{0} [i:{1}]"
-// RewardStack: "{0}x {1} [i:{2}]"
-// HuntTask: "{0} Defeated: {1}/{2}"
-// CraftTask: Craft {0}
-// CollectSingle: Obtain {0}
-// CollectPlural: "{0} Obtained: {1}/{2}"
-// NewQuests: New Quests Available!
-// QuestComplete: Quest Complete!
+RewardStack: "{0}x {1} [i:{2}]"
+HuntTask: "{0}已击败{1}/{2}"
+CraftTask: 制作{0}
+CollectSingle: 获得{0}
+CollectPlural: "{0}已获得：{1}/{2}"
+NewQuests: 新任务开启！
+QuestComplete: 任务完成！
 
 // DO NOT ADD QUESTS ABOVE
 // Fargo Quests
 Dandelion: {
-	// Name: Angry Dandelion
+	Name: 愤怒的蒲公英
 	// Description: TODO
 }
 
@@ -92,16 +92,16 @@ Tutorial3: {
 }
 
 CraftTest: {
-	// Name: Crafting Test
-	// Description: For this quest you must craft an item!
+	Name: 制作考验
+	Description: 此类任务你必须制作物品！
 }
 
 CustomTest: {
-	// Name: Custom Test
-	// Description: With this type of quest, any boolean function can become a quest!
+	Name: 自由考验
+	Description: 对于此类任务，任何判断句都可以是任务！
 }
 
 CollectTest: {
-	// Name: Collect Test
-	// Description: This type of task revolves around collecting items!
+	Name: 收集考验
+	Description: 此类任务围绕收集物品展开！
 }

@@ -25,17 +25,6 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 
         public override void Update(Player player, ref int buffIndex)
         {
-            if (player.HasBuff<NeurotoxinBuff>())
-                player.buffTime[buffIndex] = 0;
-
-            if (player.buffTime[buffIndex] > 1200)
-            {
-                player.AddBuff(ModContent.BuffType<NeurotoxinBuff>(), player.buffTime[buffIndex]);
-                player.buffTime[buffIndex] = 1;
-                SoundEngine.PlaySound(SoundID.Roar, player.Center);
-                if (player.whoAmI == Main.myPlayer)
-                    Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Buffs.IvyVenomBuff.Transform"), 175, 75, 255);
-            }
             player.FargoSouls().IvyVenom = true;
         }
 

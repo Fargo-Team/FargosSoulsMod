@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(4, 6, 10));
             }
             else
-                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
+                Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
@@ -118,6 +118,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.useTime = 20;
             Item.autoReuse = true;
             Item.channel = true;
+            Item.noUseGraphic = true;
             Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
         }
         public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);

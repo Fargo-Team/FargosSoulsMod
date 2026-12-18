@@ -28,8 +28,6 @@ namespace FargowiltasSouls.Content.Items.Misc
         // todo: move to ModifyItemLoot? seems like a better solution here
         public override void RightClick(Player player)
         {
-            player.QuickSpawnItem(null, ItemID.Torch, 50);
-            player.QuickSpawnItem(null, ItemID.LesserHealingPotion, 5);
             player.QuickSpawnItem(null, ItemID.RecallPotion, 5);
             if (Main.netMode != NetmodeID.SinglePlayer)
                 player.QuickSpawnItem(null, ItemID.WormholePotion, 5);
@@ -46,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             player.QuickSpawnItem(null, ModContent.ItemType<EurusSock>());
             player.QuickSpawnItem(null, ModContent.ItemType<PuffInABottle>());
             player.QuickSpawnItem(null, ItemID.BugNet);
-            player.QuickSpawnItem(null, ItemID.Squirrel);
+            player.QuickSpawnItem(null, ItemID.LifeCrystal);
 
             if (Main.remixWorld)
             {

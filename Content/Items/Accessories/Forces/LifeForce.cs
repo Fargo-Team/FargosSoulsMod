@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     [AutoloadEquip(EquipType.Wings)]
     public class LifeForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.1f;
+        public override float DrawScaleMultiplier => 1.3f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             ];
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200, 14.5f);
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 4, 7));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)

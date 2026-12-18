@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 rot += MathHelper.ToRadians(Main.rand.NextFloat(-10, 10) * z);
             }
 
-                spriteBatch.Draw(t.Value, drawPos, npc.frame, drawColor, rot, npc.frame.Size() / 2, 1, SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, drawPos, npc.frame, npc.GetRealDrawColor(drawColor), rot, npc.frame.Size() / 2, 1, SpriteEffects.None, 1);
             if (npc.ai[3] == 0)
             {
                 float x = AttackTimer % 60;

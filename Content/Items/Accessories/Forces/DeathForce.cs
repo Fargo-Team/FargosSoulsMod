@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     [LegacyName("ShadowForce")]
     public class DeathForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.1f;
+        public override float DrawScaleMultiplier => 1.3f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<NecroEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(8, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 

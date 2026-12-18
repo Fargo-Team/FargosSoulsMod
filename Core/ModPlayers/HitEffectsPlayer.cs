@@ -96,7 +96,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 hitInfo.Damage *= 2;
                 target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 240);
-                SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.7f }, target.Center);
                 // Modify this for a different supercrit text color
                 Color SuperCritColor = new(r: 200, g: 100, b: 255, alpha: 255);
                 if (target.active && target.life > 0 && !hitInfo.HideCombatText && !hitInfo.InstantKill && target.lifeMax > 1 && !target.HideStrikeDamage)

@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             if (owner.ai[1] > 90)
                 Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
             else if (owner.HasPlayerTarget)
-                Projectile.spriteDirection = Math.Sign(-Projectile.DirectionTo(owner.Center).X);
+                Projectile.spriteDirection = Math.Sign(-Projectile.DirectionTo(owner.Center).X.NonZeroSign());
 
             Dreadnautilus.BloodNautilus_GetMouthPositionAndRotation(owner, out var mouthpos, out var mouthdir);
             Player target = Main.player[owner.target];

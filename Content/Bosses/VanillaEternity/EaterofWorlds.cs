@@ -558,7 +558,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.DirectionTo(NPC.Center).X * 350;
+                Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.DirectionTo(NPC.Center).X.NonZeroSign() * 350;
                 Movement(desiredPos);
 
                 if (firstEater && AttackTimer > startTime + leanTime + endlag)
@@ -666,7 +666,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (NPC.velocity.Y > -15)
                     NPC.velocity.Y -= 1f;
                 if (Math.Abs(NPC.Center.X - Target.Center.X) < 500)
-                    NPC.velocity.X -= NPC.DirectionTo(Target.Center).X * 1f;
+                    NPC.velocity.X -= NPC.DirectionTo(Target.Center).X.NonZeroSign() * 1f;
             }
             else if (AttackTimer < 0)
             {
@@ -712,7 +712,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
-                    Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.DirectionTo(NPC.Center).X * 350;
+                    Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.DirectionTo(NPC.Center).X.NonZeroSign() * 350;
                     Movement(desiredPos);
                 }
             }
@@ -926,7 +926,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (Timer < prepTime + chargeTime)
             {
-                NPC.velocity.X += NPC.DirectionTo(Target.Center).X * 1f;
+                NPC.velocity.X += NPC.DirectionTo(Target.Center).X.NonZeroSign() * 1f;
                 NPC.velocity.X = Math.Clamp(NPC.velocity.X, -14, 14);
                 NPC.velocity.Y -= 1.3f;
 
@@ -957,7 +957,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.DirectionTo(NPC.Center).X * 350;
+                Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.DirectionTo(NPC.Center).X.NonZeroSign() * 350;
                 Movement(desiredPos);
             }
 
@@ -1154,7 +1154,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             SpriteEffects spriteEffects = NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = new(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
 
-            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, npc.GetRealDrawColor(drawColor), NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
 
             return false;
         }

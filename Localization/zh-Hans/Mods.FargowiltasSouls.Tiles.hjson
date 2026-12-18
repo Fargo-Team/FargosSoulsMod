@@ -2,31 +2,31 @@ FMMBanner.MapEntry: 旗帜
 SquidwardDoorClosed.MapEntry: 章鱼哥的大门
 SquidwardDoorOpen.MapEntry: 章鱼哥的大门
 CrackedSandstoneBricks.MapEntry: 裂纹砂岩砖
-// CursedUrn.MapEntry: Cursed Urn
-// CursedUrnTile.MapEntry: Cursed Urn
-// BigBounshroomTile.MapEntry: Big Bounshroom
-// PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+CursedUrn.MapEntry: 诅咒瓮
+CursedUrnTile.MapEntry: 诅咒瓮
+BigBounshroomTile.MapEntry: 大弹力蘑菇
+PlanksDresserTile.MapEntry: 生命木板梳妆台
 
 PlanksChestTile: {
-	// MapEntry0: Living Wood Planks Chest
-	// MapEntry1: Living Wood Planks Chest
+	MapEntry0: 生命木板箱
+	MapEntry1: 生命木板箱
 }
 
-// MysteriousMonolithTile.MapEntry: Mysterious Monolith
-// MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
-// EternalMonolithTile.MapEntry: Eternal Monolith
-// LifeRevitalizerTile.MapEntry: Life Revitalizer
-// MutantStatueGiftTile.MapEntry: Mutated Statue
-// MutantStatueTile.MapEntry: Mutant Statue
-// TentTile.MapEntry: Tent
-// ChimesTile.MapEntry: Wind Chimes
-// BoxLanternTile.MapEntry: Box Lantern
-// BoxLanternTileDefaults.MapEntry: NOT A TILE
-// BoxLanternTileThree.MapEntry: Box Lantern
-// BoxLanternTileTwo.MapEntry: Box Lantern
-// BaronMonolithTile.MapEntry: Weather Radar
-// AcornSignTile.MapEntry: Acorn Sign
-// BeaconofLightTile.MapEntry: Beacon of Light
-// WorkshopForgeTile.MapEntry: Workshop Forge
-// CoatOfArmsHolderEmptyTile.MapEntry: Squirrel Pedestal (Empty)
-// CoatOfArmsHolderTile.MapEntry: Squirrel Pedestal
+MysteriousMonolithTile.MapEntry: 神秘天塔柱
+MonolithofTheCosmosTile.MapEntry: 宇宙天塔柱
+EternalMonolithTile.MapEntry: 永恒天塔柱
+LifeRevitalizerTile.MapEntry: 生命复苏站
+MutantStatueGiftTile.MapEntry: 突变雕像
+MutantStatueTile.MapEntry: 突变雕像
+TentTile.MapEntry: 帐篷
+ChimesTile.MapEntry: 风铃
+BoxLanternTile.MapEntry: 箱形灯笼
+BoxLanternTileDefaults.MapEntry: 不！是！物！块！
+BoxLanternTileThree.MapEntry: 箱形灯笼
+BoxLanternTileTwo.MapEntry: 箱形灯笼
+BaronMonolithTile.MapEntry: 气象雷达
+AcornSignTile.MapEntry: 橡实标志
+BeaconofLightTile.MapEntry: 圣光道标
+WorkshopForgeTile.MapEntry: 作坊熔炉
+CoatOfArmsHolderEmptyTile.MapEntry: 松鼠基座（空）
+CoatOfArmsHolderTile.MapEntry: 松鼠基座

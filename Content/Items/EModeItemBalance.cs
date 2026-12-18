@@ -151,8 +151,7 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Buff;
 
                 case ItemID.SkyFracture:
-                    balanceTextKeys = ["Damage", "SkyFracture"];
-                    balanceNumber = 1.15f;
+                    balanceTextKeys = ["SkyFracture"];
                     return EModeChange.Buff;
 
                 case ItemID.MedusaHead:

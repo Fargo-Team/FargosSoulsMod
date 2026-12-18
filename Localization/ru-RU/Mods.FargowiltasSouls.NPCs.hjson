@@ -386,8 +386,11 @@ CursedCoffinInactive.DisplayName: Загадочный саркофаг
 UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
-	UnconsciousChatButton: Проверить пульс
-	Introduction: А? В порядке ли я? Полагаю, что мой запланированный трюк с падением с неба всё же выглядел неудачно. Я Девиантт, твой новый (и более крутой, нежели тот) гид! Но сперва возьми это, оно тебе явно пригодится!
+	Button1: Тыкнуть
+	Button2: Продолжить
+	Button3: Хорошо!
+	Hat1: Ай, ай-яй-яй, моя голова! Что не так со здешней гравитацией?
+	Hat2: П-подожди, а где?.. Э-э, эй, ты! Ты, кажется, обладаешь разумом. Помоги мне найти мою шляпу, и я награжу тебя!
 }
 
 ReleasedMutant: {
@@ -465,3 +468,4 @@ BabySnatcher.DisplayName: Малыш-хвататель
 FaceMonsterHead.DisplayName: Лицевой монстр
 ChipmunkAcorn.DisplayName: Жёлудь
 BrokenHero.DisplayName: Сломанный меч
+Matthew.DisplayName: Дуглас

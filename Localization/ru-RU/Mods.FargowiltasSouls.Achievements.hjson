@@ -25,7 +25,7 @@ ForceAchievement: {
 
 SoulAchievement: {
 	FriendlyName: Духовидец
-	Description: Заполучите любую душу — кульминацию мастерства самых искушённых.
+	Description: Заполучите любую душу — кульминацию мастерства для самых искушённых.
 }
 
 EridanusAchievement: {
@@ -89,18 +89,18 @@ EternityCompletionAchievement: {
 }
 
 TrojanSquirrelAchievement: {
-	FriendlyName: Умнее, чем кажется
+	FriendlyName: Они умнее, чем кажутся
 	Description: Победите Троянскую белку — внушительную конструкцию, сделанную из дерева, собранного со всего света.
 }
 
 ReviveAchievement: {
 	FriendlyName: Неважно, сколько раз вы падали
-	Description: Одолейте босса после воскрешения от зачарования ископаемого или похожего аксессуара.
+	Description: Одолейте босса после воскрешения от зачарования окаменелого или похожего аксессуара.
 }
 
 AbominationnAchievement: {
 	FriendlyName: Несезонный овощ
-	Description: Победите Отвратта — среднего, самого страшного из трёх собратьев.
+	Description: Победите Отвратта — ужасающее существо, орудующее продвинутыми технологиями и самой погодой.
 }
 
 DevianttAchievement: {
@@ -110,7 +110,7 @@ DevianttAchievement: {
 
 MutantAchievement: {
 	FriendlyName: Ужас
-	Description: Победите Мутанта — старшего, самого сильного из трёх собратьев.
+	Description: Победите Мутанта — последнее препятствие между вами и Вечностью.
 }
 
 SoulOfEternityAchievement: {

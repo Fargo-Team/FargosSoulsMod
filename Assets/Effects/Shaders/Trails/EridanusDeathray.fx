@@ -1,8 +1,7 @@
-﻿sampler noiseScrollTexture : register(s1);
+﻿sampler baseTexture : register(s0);
+sampler noiseScrollTexture : register(s1);
 
 float globalTime;
-float3 mainColor;
-float2 laserDirection;
 
 matrix uTransformMatrix;
 
@@ -40,32 +39,26 @@ float InverseLerp(float a, float b, float t)
 
 float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
 {
-    input.Position.y += input.Position.x * 2;
-    float2 coords = input.TextureCoordinates;
+    input.Position.x += input.Position.y * 2;
     float4 color = input.Color;
-    
+    float2 coords = input.TextureCoordinates;
     coords.y = (coords.y + 0.5) / 2;
     
-    
+    float time = globalTime / 3;
     float distanceFromCenter = distance(coords.y, 0.5);
-    float distanceFromEdge = distance(distanceFromCenter, 0.4);
+    float edgefade = 1 - smoothstep(0.15, 0.2, distanceFromCenter);
     
-    //float4 outerGlow = float4(0.12, 0.0, 0.25, 0) * 0; //saturate(pow(0.1 / distanceFromEdge, 3));
-    float4 innerGlow = float4(0.1, 0.1, 0.1, 0);
+    float noise = 0;
+    float amount = 3;
+    for (int i = 1; i < amount + 1; i++)
+    {
+        float2 scroll = float2(0.2 * i, sin(i / 2)) * time;
+        noise += 1 - tex2D(noiseScrollTexture, coords.xy + scroll) * 1.05;
+    }
     
-    float4 tex1 = tex2D(noiseScrollTexture, input.Position.xy / 77 + float2(globalTime / 3, 0));
-    float4 tex2 = tex2D(noiseScrollTexture, input.Position.xy / 88 + float2(globalTime / 3, globalTime / 5));
-    float4 tex = (tex1 + tex2) / 2;
-    innerGlow = lerp(innerGlow, float4(0, 0, 0, 1), 0) - tex / 2.8;
-    float4 glow = innerGlow * 3.1;
+    noise *= 1.25;
     
-    float lerper = smoothstep(1, 0, distanceFromCenter) * color.a;
-    
-    float opacity = 1;
-    if (distanceFromCenter > 0.4)
-        opacity *= InverseLerp(0.5, 0.4, distanceFromCenter);
-    
-    return opacity * (lerp(color, glow, lerper) * 2 + float4(0, 0, 0, 1));
+    return noise * color * edgefade;
 }
 
 technique Technique1

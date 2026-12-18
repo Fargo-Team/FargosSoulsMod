@@ -1,9 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.GameInput;
+using Terraria.Localization;
 using Terraria.UI;
 using Terraria.UI.Chat;
 
@@ -11,13 +14,18 @@ namespace FargowiltasSouls.Content.UI.Elements
 {
     public class UITextScroll : UIElement
     {
-        float progress = 0f;
         DynamicSpriteFont font;
-        string text;
-        float timer = 0f;
         float scrollSpeed;
         int scrollDelay;
-        int scrollCD = 0;
+
+        float progress;
+        int scrollCD;
+        private bool scrollDown = true;
+
+        string text;
+        private TextSnippet[]? wrappedText;
+        private float wrappedWidth;
+        private CultureInfo? wrappedCulture;
 
         public UITextScroll(DynamicSpriteFont font, string text, float scrollSpeed = 1, int scrollDelay = 90)
         {
@@ -33,6 +41,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         public void SetText(string text)
         {
             this.text = text;
+            wrappedText = null;
         }
 
         public void ResetScroll(bool top = true)
@@ -43,18 +52,10 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public void SetProgress(float progress)
         {
-            bool top = progress <= 0.5f;
             this.progress = progress;
-            ResetScroll(top);
+            ResetScroll(progress <= 0.5f);
         }
 
-        private readonly RasterizerState rastState = new RasterizerState
-        {
-            CullMode = CullMode.None,
-            ScissorTestEnable = true
-        };
-
-        private bool scrollDown = true;
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
@@ -64,19 +65,12 @@ namespace FargowiltasSouls.Content.UI.Elements
                 PlayerInput.LockVanillaMouseScroll("FargowiltasSouls");
                 if (PlayerInput.ScrollWheelDeltaForUI != 0)
                 {
-
-                    timer = 0;
                     progress -= scrollSpeed * (PlayerInput.ScrollWheelDelta / 8f) / scrollDelay;
                     progress = MathHelper.Clamp(progress, 0, 1);
-
                     scrollCD = scrollDelay / 2;
-
                     scrollDown = PlayerInput.ScrollWheelDeltaForUI < 0;
                 }
-
             }
-
-            timer++;
 
             if (scrollCD > 0)
             {
@@ -84,17 +78,8 @@ namespace FargowiltasSouls.Content.UI.Elements
                 return;
             }
 
-            if (scrollDown)
-            {
-                progress += scrollSpeed / scrollDelay;
-            }
-            else
-            {
-                progress -= scrollSpeed / scrollDelay;
-            }
-
-
-            progress = MathHelper.Clamp(progress, 0, 1);
+            float step = scrollSpeed / scrollDelay;
+            progress = MathHelper.Clamp(progress + (scrollDown ? step : -step), 0, 1);
 
             if (progress == 0 || progress == 1)
             {
@@ -103,47 +88,151 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
         }
 
-        protected override void DrawSelf(SpriteBatch spriteBatch)
+        internal static TextSnippet[] WrapText(DynamicSpriteFont font, string text, float maxWidth, CultureInfo culture)
         {
+            List<TextSnippet> snippets = ChatManager.ParseMessage(text, Color.White);
+            float usedWidth = 0;
 
-            int lineCount = -1;
-            float maxWidth = GetInnerDimensions().Width - 2 * (PaddingLeft + PaddingRight);
-            Vector2 textPos = GetInnerDimensions().Position() + new Vector2(PaddingLeft, PaddingTop);
-            float textHeight = FargoSoulsUtil.GetTextHeight(font, text, out lineCount, maxWidth);
-            float aHeight = GetOuterDimensions().Height;
-
-            if (textHeight > aHeight)
+            for (int i = 0; i < snippets.Count; i++)
             {
-                float heightDiff = textHeight - aHeight;
-                textPos.Y -= progress * heightDiff;
+                TextSnippet snippet = snippets[i];
+
+                // Measure icons as ChatManager does and keep their hover handlers intact.
+                if (snippet.UniqueDraw(true, out Vector2 size, null, scale: snippet.Scale))
+                {
+                    if (usedWidth > 0 && usedWidth + size.X > maxWidth)
+                    {
+                        snippets.Insert(i, new TextSnippet("\n"));
+                        i++;
+                        usedWidth = 0;
+                    }
+
+                    usedWidth += size.X;
+                    continue;
+                }
+
+                float lineWidth = maxWidth / snippet.Scale;
+                string[] paragraphs = snippet.Text.Split('\n');
+                for (int p = 0; p < paragraphs.Length; p++)
+                {
+                    if (p > 0)
+                    {
+                        usedWidth = 0;
+                    }
+
+                    string paragraph = paragraphs[p];
+                    if (paragraph.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    float remaining = (maxWidth - usedWidth) / snippet.Scale;
+                    if (usedWidth > 0 && font.MeasureString(paragraph).X > remaining)
+                    {
+                        string firstLine = GetPartialLine(font, paragraph, remaining, culture);
+                        string rest = paragraph[firstLine.Length..].TrimStart(' ');
+                        paragraphs[p] = firstLine + "\n" + font.CreateWrappedText(rest, lineWidth, culture);
+                    }
+                    else
+                    {
+                        paragraphs[p] = font.CreateWrappedText(paragraph, lineWidth, culture);
+                    }
+                }
+
+                snippet.Text = string.Join('\n', paragraphs);
+                int lastBreak = snippet.Text.LastIndexOf('\n');
+                if (lastBreak >= 0)
+                {
+                    usedWidth = 0;
+                }
+
+                usedWidth += font.MeasureString(snippet.Text[(lastBreak + 1)..]).X * snippet.Scale;
             }
 
-            TextSnippet[] textSnippets = ChatManager.ParseMessage(text, Color.White).ToArray();
-            ChatManager.ConvertNormalSnippets(textSnippets);
-            int hoveredSnippet = -1;
+            TextSnippet[] result = snippets.ToArray();
+            ChatManager.ConvertNormalSnippets(result);
+            return result;
+        }
 
-            RasterizerState rasterizerState = spriteBatch.GraphicsDevice.RasterizerState;
-            Rectangle scissorRectangle = spriteBatch.GraphicsDevice.ScissorRectangle;
-            SamplerState anisotropicClamp = SamplerState.AnisotropicClamp;
+        private static string GetPartialLine(DynamicSpriteFont font, string text, float remaining, CultureInfo culture)
+        {
+            if (remaining <= 0)
+            {
+                return string.Empty;
+            }
+
+            // The leading space lets the font move a whole word to the next line after an icon.
+            float probeWidth = remaining + font.MeasureString(" ").X;
+            string probe = font.CreateWrappedText(" " + text, probeWidth, culture);
+            int lineEnd = probe.IndexOf('\n');
+            if (lineEnd <= 1)
+            {
+                return string.Empty;
+            }
+
+            string firstLine = probe[1..lineEnd];
+            if (!text.StartsWith(firstLine, StringComparison.Ordinal) || font.MeasureString(firstLine).X > remaining)
+            {
+                return string.Empty;
+            }
+
+            return firstLine;
+        }
+
+        private TextSnippet[] GetWrappedText(float maxWidth)
+        {
+            CultureInfo culture = Language.ActiveCulture.CultureInfo;
+            if (wrappedText == null || wrappedWidth != maxWidth || wrappedCulture != culture)
+            {
+                wrappedText = WrapText(font, text, maxWidth, culture);
+                wrappedWidth = maxWidth;
+                wrappedCulture = culture;
+            }
+
+            return wrappedText;
+        }
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            CalculatedStyle inner = GetInnerDimensions();
+            float maxWidth = inner.Width - 2 * (PaddingLeft + PaddingRight);
+            if (maxWidth <= 0 || text.Length == 0)
+            {
+                return;
+            }
+
+            TextSnippet[] textSnippets = GetWrappedText(maxWidth);
+            float textHeight = ChatManager.GetStringSize(font, textSnippets, Vector2.One).Y;
+            float visibleHeight = inner.Height - PaddingTop - PaddingBottom;
+            Vector2 textPos = inner.Position() + new Vector2(PaddingLeft, PaddingTop);
+            if (textHeight > visibleHeight)
+            {
+                textPos.Y -= progress * (textHeight - visibleHeight);
+            }
+
+            GraphicsDevice device = spriteBatch.GraphicsDevice;
+            RasterizerState rasterizerState = device.RasterizerState;
+            Rectangle scissorRectangle = device.ScissorRectangle;
+
             spriteBatch.End();
-            Rectangle clippingRectangle = GetClippingRectangle(spriteBatch);
-            Rectangle adjustedClippingRectangle = Rectangle.Intersect(clippingRectangle, spriteBatch.GraphicsDevice.ScissorRectangle);
-            spriteBatch.GraphicsDevice.ScissorRectangle = adjustedClippingRectangle;
+            device.ScissorRectangle = Rectangle.Intersect(GetClippingRectangle(spriteBatch), device.ScissorRectangle);
+            device.RasterizerState = rasterizerState;
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.AnisotropicClamp,
+                DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
 
-            spriteBatch.GraphicsDevice.RasterizerState = rasterizerState;
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, anisotropicClamp, DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
+            int hoveredSnippet = FargoSoulsUtil.DrawTaggedText(spriteBatch, font, textSnippets, textPos, Color.White, Vector2.One);
 
-            hoveredSnippet = FargoSoulsUtil.DrawTaggedText(spriteBatch, FontAssets.MouseText.Value, textSnippets, textPos, Color.White, Vector2.One, maxWidth);
-
-            rasterizerState = spriteBatch.GraphicsDevice.RasterizerState;
-
+            rasterizerState = device.RasterizerState;
             spriteBatch.End();
-            spriteBatch.GraphicsDevice.ScissorRectangle = scissorRectangle;
-            spriteBatch.GraphicsDevice.RasterizerState = rasterizerState;
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, anisotropicClamp, DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
+            device.ScissorRectangle = scissorRectangle;
+            device.RasterizerState = rasterizerState;
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.AnisotropicClamp,
+                DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
 
             if (hoveredSnippet != -1)
+            {
                 textSnippets[hoveredSnippet].OnHover();
+            }
         }
     }
 }

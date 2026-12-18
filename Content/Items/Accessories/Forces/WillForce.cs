@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class WillForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.2f;
+        public override float DrawScaleMultiplier => 1.4f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<ValhallaKnightEnchant>()
             ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 9));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(8, 9));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)

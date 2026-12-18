@@ -29,7 +29,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
             CooldownSlot = ImmunityCooldownID.Bosses;
-            Projectile.light = 1;
 
             Projectile.timeLeft = 600;
             Projectile.hide = true;
@@ -89,7 +88,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

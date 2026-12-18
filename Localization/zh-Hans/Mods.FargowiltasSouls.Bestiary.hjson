@@ -1,11 +1,11 @@
 TophatSquirrelCritter: 这只松鼠为自己找到了一顶小巧的帽子！它会用得到的全新力量做什么呢？事实上，或许，它能做到的事情不多。
-// CactusMimic: Did that cactus just move? Or was it simply a hallucination from the desert heat...?
+CactusMimic: 那个仙人掌刚刚移动了？还是只是沙漠高温的幻觉……？
 GuttedCreeper: 就算被装到某人的口袋里，它们仍然一直保护着血腥之心。它们过去很讨嫌，但现在表现不错！
-// DD2Shielder: A recent addition to the Etherian forces. Creates a projectile absorbing forcefield.
-// DD2Jammer: This electrifying fiend aims to paralyse your defenses! Keep an eye out for any sentries in need of assistance.
+DD2Shielder: 埃特尼亚大军的新兵。能张开一道力场，吸收迎面飞来的弹幕。
+DD2Jammer: 这家伙浑身带电，打的主意是让你的防线彻底瘫痪！多留个心眼，看看哪座哨兵需要你搭把手。
 RoyalSubject: 如果成长不受阻碍，它们本来也可成长为蜂群之后。蜂后释放信息素，召唤出皇家工蜂来帮助她。
 GelatinSubject: 史莱姆皇后的精英守护者。它们竖起了一道魔法屏障，宁愿为保卫皇后而牺牲。
-AbomSaucer: 驾驶舱里全是机械零件。憎恶用爆能炮中的芯片指挥这些遥控炮塔。
+AbomSaucer: 与火星太空舰队建立联系似乎确实很有好处……
 LesserFairy: 这些小精灵被生命英灵的光辉所吸引，它们只关心如何实现它的命令。
 LesserSquirrel: 这些小动物帮助造出了特洛伊木松鼠，但没注意到自己的身上多出了一些小爆炸物。
 ShadowOrb: 凝聚着黑暗力量的能量球。它们散发的能量使夜幕低垂，它们唯一目的是为主人服务。
@@ -13,10 +13,10 @@ ShadowOrbNPC: 凝聚着黑暗力量的能量球。它们散发的能量使夜幕
 TrojanSquirrel: 由松鼠建造，由松鼠拥有！从广阔土地上搜集的木头构成了它的身体。它比外观看起来更适合松鼠。
 GuardianOfAncientTreasures: 潜伏在地底深处，小心翼翼地守护着成堆的珠宝和贵金属。它的鳞片坚硬如石。
 CursedCoffin: 一百多个邪恶灵魂的无意识的融合体。它以迷路旅行者的尸体为食，并吸收他们的灵魂。
-// Lifelight: The brilliance emitting from its core is soothing but hypnotic. Holds sway over lesser organisms. Its true form cannot be perceived.
+Lifelight: 从它的核心散发出的光辉令人舒心，但具有催眠效果，控制着那些弱小的生物。它的真实形态不可言说，不可名状。
 Silhouette: 一个难以捉摸的存在，总是在黑雾掩护下于黑夜中移动。当真实形态暴露时，它会变得十分敏感。
 FrigidHydrangaea: 这只龙形野兽在冰封的洞穴中冬眠，只有在被激怒时才会醒来。它真的应该生活在这寒冷中吗？
-BanishedBaron: 被驱逐出群落后，它一边隐藏着，一边试图自我修复。效果并不好，这给它的力量和速度拖了后腿。
+BanishedBaron: 被驱逐出群落后，威尔伯隐居独处，制造出一台足以让他复仇的强大机器。
 MagmaConstruct: 行星核心的监督者。在这片地狱的前任主人消失时，它接管了这块土地。它全身都由无机物组成。
 TimberChampion: 森林之力赋予了这个木制装置神奇的力量。但驾驶舱里的那只松鼠是不是很眼熟？
 TerraChampion: 这条巨蛇只剩大脑是有机体。化身为附魔岩石和金属的聚合体，它的身体无法受到攻击。
@@ -29,16 +29,17 @@ EarthChampion: 与大地之力融合，获得了强大的力量。这位英灵�
 CosmosChampion: 这位高贵的战士曾经周游星辰，寻找有价值的对手。遇到某个奇异的三人组合后，它就在他们附近安顿下来了。
 DeviBoss: 使用由邪恶制成的活的斧头，施展光明和爱的咒语。她对死亡之事一定十分怠慢，因为她从不为保护城镇而拼命战斗。
 AbomBoss: 他的剑刃撕裂了灵魂本身。他精于控制一切的超自然现象，但出于对突变体的尊重，他不会使用天界级别的攻击。
-MutantBoss: 永恒的守护者。终极力量的化身。支配一切，主宰着战斗的方方面面。也许它来自那个维度裂缝之外的世界……
-// VagrantSoul: Sometimes the souls residing in the Cursed Coffin escape their confinement and wander off deep into the desert.
-// Harpoyle: A brutish harpy that fiercely defends its territory with forceful bashing attacks.
-// Flonx: An elder of its tribe. It leads the way for the young Flunx through the frigid caves with their immaculous schnozzle, keeping them warm with its lustrous white fur.
-// Tyrantlion: Ruling his nest in a strange change from his species' norm, Tyrantlion orders around the antlions to patrol the tunnels; looting valuable gems and trinkets from throughout the desert to adorn his crusted mane.
-// Escarghost: Stories tell of an apparition of floating nerves and organs drifting through the blinding blizzards, leading lost adventurers deep into the cold night...
-// Chipmunk: TODO
-// SquirrelSquire: TODO
-// SquirrelMage: TODO
-// SquirrelBrute: TODO
-// Bungus: Evolved bounshrooms that utilize their hightened elasticity to gain nutrients in a more... aggresive fashion. The name comes from the combination of bounce and fungus.
-// SnowElemental: Weak water elementals may find themselves sublimating under the harsh cold of the tundra. Their new snowy forms grant them effective camouflage.
-// DragonSnatcher: Fiercely protective of its nest, this exotic sharp-toothed plant has the unusual ability to spit fire like a dragon. How has it not burned down its underground digs?
+MutantBoss: 永恒的守护者。终极力量的化身。支配一切，主宰着战斗的方方面面。
+VagrantSoul: 有时候，关在咒缚灵棺里的灵魂会逃出来，一路游荡到沙漠深处。
+Harpoyle: 性情蛮横的鸟妖，以猛力冲撞保护自己的地盘不受侵犯
+Flonx: 族中长老。凭着它那光洁无暇的大鼻子在前方带路，领着小小雪怪穿行在严寒的冰洞里，再用一身柔软的雪白长毛把它们裹得暖暖的。
+Tyrantlion: 蚁狮群落本不兴称王，它却占着巢穴当起了暴君。同族被它差来遣去，在坑道里警惕地巡视；沙漠各处值钱的宝石和亮闪闪的零碎玩意儿，全被搜刮来缀在那一身结了沙壳的鬃毛上。
+Escarghost: 传说中，有一只由神经与脏器组成的幽影在浑蒙的暴风雪中飘浮游荡，引领迷失的冒险者深入寒冷的夜色之中……
+Chipmunk: 这些小松鼠是工坊里的多面手，平日里负责修修补补。有外人闯进来，它们就把橡实当板砖使。
+SquirrelSquire: 这只松鼠天不怕地不怕。只要逮着机会，哪怕手里只有根削尖的木棍，它也敢冲上去单挑克苏鲁本尊。
+SquirrelMage: 偶尔会有那么一只宝石松鼠对魔法起了兴致，披上长袍，戴上巫师帽，就开始四处显摆。
+SquirrelBrute: 一拳捶在树干上，橡实就会雨点般落下来，捡起来可方便了。平日里的爱好有三样，痛揍、狠揍和往死里揍。
+Bungus: 弹力蘑菇的进化形态。它们凭借更为强劲的弹性，以更……具攻击性的方式摄取养分。其名由「弹跳」与「真菌」拼合而成。
+SnowElemental: 弱小的水元素在苔原的极寒里待太久，可能会不知不觉凝成雪。换上这身雪模样，倒是更方便藏身了。
+DragonSnatcher: 这种异域锐齿植物会极力守护自己的巢穴，还拥有像龙一样喷火的奇异能力。它怎么还没把自己的地下洞穴烧毁呢？
+Matthew: 憎恶捡到了这个小家伙，把他送给了戴薇安，盼着能让她变得更强。起初他还老大不乐意，如今却黏上了戴薇安。两位一搭档，可是要出人命的。

@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Assets.Sounds
 
         public static readonly SoundStyle Sneeze = new(SoundsPath + "Sneeze");
         public static readonly SoundStyle GenericDash = new(SoundsPath + "GenericDash");
+        public static readonly SoundStyle Splat = new(SoundsPath + "Splat");
 
         // revives
         public static readonly SoundStyle FossilRevive = new(AccessoriesPath + "FossilRevive");

@@ -130,31 +130,25 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 width *= MathF.Pow(p / i, 0.25f);
 
             return width;
-
         }
-
         public static Color[] DeviColors => [new(216, 108, 224, 100), new(232, 140, 240, 100), new(224, 16, 216, 100), new(240, 220, 240, 100)];
         public static Color ColorFunction(float trailInterpolant)
         {
-            float time = (float)(0.5 * (1 + Math.Sin(1.5f * Main.GlobalTimeWrappedHourly % 1)));
-            float localInterpolant = (time + (1 - trailInterpolant)) / 2;
-            Color color = Color.Lerp(Color.MediumVioletRed, Color.Purple, localInterpolant) * 2;
+            Color color = Color.MediumVioletRed;
             color.A = 100;
             return color;
         }
 
-        private static Core.WrapperShaderData<ShaderEffect.Projectiles.GenericDeathray.Parameters> Shader;
+        private static Core.WrapperShaderData<ShaderEffect.Trails.DeviBigDeathrayShader.Parameters>? Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            Shader ??= ShaderEffect.Projectiles.GenericDeathray.CreateAutoloadPass();
+            Shader ??= ShaderEffect.Trails.DeviBigDeathrayShader.CreateAutoloadPass();
 
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedThinGlowStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.Textures[2] = FargoTexture.Noise.SandyNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
 
-            Shader.Parameters.mainColor = new Color(240, 220, 240, 0).ToVector3();
-            Shader.Parameters.stretchAmount = 4;
-            Shader.Parameters.scrollSpeed = 3f;
-            Shader.Parameters.uColorFadeScaler = 1f;
-            Shader.Parameters.useFadeIn = false;
+            Shader.Parameters.mainColor = new Vector4(0.941f, 0.863f, 0.941f, 1);
             Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
 
             Shader.Apply();

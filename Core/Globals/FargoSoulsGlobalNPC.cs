@@ -43,6 +43,9 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
+using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Content.Bosses.Escarghost;
+using FargowiltasSouls.Content.Bosses.Matthew;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -1018,6 +1021,13 @@ namespace FargowiltasSouls.Core.Globals
                     }
                 }
             }
+
+            if (WorldSavingSystem.MatthewCanSpawn && spawnInfo.SpawnTileY <= Main.worldSurface && !NPC.AnyNPCs(ModContent.NPCType<Matthew>()))
+            {
+                pool[ModContent.NPCType<Matthew>()] = 2f;
+                
+            }
+                
 
             if (FargowiltasSouls.LoadWIP)
             {

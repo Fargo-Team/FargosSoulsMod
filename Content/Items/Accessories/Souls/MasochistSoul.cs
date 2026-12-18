@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.autoReuse = true;
             Item.channel = true;
             Item.useStyle = ItemUseStyleID.HoldUp;
-            Item.useTurn = true;
+            Item.noUseGraphic = true;
             Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
         }
         public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
@@ -255,7 +255,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient<SinisterIcon>()
+             // .AddIngredient<SinisterIcon>()
             .AddIngredient<SupremeDeathbringerFairy>()
             .AddIngredient<BionomicCluster>()
             .AddIngredient<DubiousCircuitry>()

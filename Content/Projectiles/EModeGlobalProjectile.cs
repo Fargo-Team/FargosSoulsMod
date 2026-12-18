@@ -276,7 +276,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Projectile? sourceProj = null;
 
-            if (projectile.owner.IsWithinBounds(Main.maxPlayers) && (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere || projectile.aiStyle == ProjAIStyleID.SmallProximityExplosion || projectile.aiStyle == ProjAIStyleID.MedusaRay))
+            if (projectile.owner.IsWithinBounds(Main.maxPlayers) && (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle is ProjAIStyleID.MagnetSphere or ProjAIStyleID.SmallProximityExplosion or ProjAIStyleID.MedusaRay or ProjAIStyleID.Heal))
             {
                 if (source is not null)
                 {
@@ -287,7 +287,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     FargoSoulsUtil.GetOrigin(projectile, source, out sourceProj);
                     SourceItemType = projectile.FargoSouls().SourceItemType;
 
-                    if (sourceProj is not null && sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || FargoSoulsGlobalProjectile.DoesNotAffectHuntressType.Contains(sourceProj.type) || sourceProj.aiStyle == ProjAIStyleID.MagnetSphere || projectile.aiStyle == ProjAIStyleID.SmallProximityExplosion || projectile.aiStyle == ProjAIStyleID.MedusaRay))
+                    if (sourceProj is not null && sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || FargoSoulsGlobalProjectile.DoesNotAffectHuntressType.Contains(sourceProj.type) || projectile.aiStyle is ProjAIStyleID.MagnetSphere or ProjAIStyleID.SmallProximityExplosion or ProjAIStyleID.MedusaRay or ProjAIStyleID.Heal))
                     {// reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
                         projectile.FargoSouls().ItemSource = true;
                     }

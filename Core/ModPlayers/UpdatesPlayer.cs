@@ -448,7 +448,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.ConsumeAllExtraJumps();
 
             if (WoodlandCharmEquipped && WoodlandCharmMode == 2)
+            {
                 Player.jump = (int)Math.Round(Player.jump * 0.85f);
+                if (Player.slowFall)
+                    Player.gravity *= 1.5f; // #itiswhatitis
+            }
         }
         public override void UpdateLifeRegen()
         {

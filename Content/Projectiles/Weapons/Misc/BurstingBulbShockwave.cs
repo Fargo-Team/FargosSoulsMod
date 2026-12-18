@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class BurstingBulbShockwave : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.AdditiveTextures.HardEdgeRing.KEY;
         public override void SetDefaults()
         {

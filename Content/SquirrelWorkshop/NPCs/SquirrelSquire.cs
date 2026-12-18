@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 {
     public class SquirrelSquire : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.NPCs.SquirrelSquire.KEY;
         public override void SetStaticDefaults()
         {

@@ -7,7 +7,6 @@ namespace FargowiltasSouls.Content.Items.Vanity.Masks
     [AutoloadEquip(EquipType.Head)]
     public class EscarghostMask : ModItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Vanity.Masks.EscarghostMask.KEY;
         public override void SetStaticDefaults()
         {

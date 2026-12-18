@@ -27,7 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
     [AutoloadBossHead]
     public class Tyrantlion : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.Tyrantlion.Tyrantlion_Bosses.KEY;
 
 

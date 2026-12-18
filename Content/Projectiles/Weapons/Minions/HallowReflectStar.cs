@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
             Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 30);
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 10);
 
             Texture2D glow = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
             Main.EntitySpriteDraw(glow, Projectile.GetDrawPosition(), glow.Bounds, Projectile.GetAlpha(lightColor) * 0.7f, 0, glow.Size() / 2, Projectile.scale / 1.5f, SpriteEffects.None, 0);

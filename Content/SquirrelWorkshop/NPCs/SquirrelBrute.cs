@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 {
     public class SquirrelBrute : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.NPCs.SquirrelBrute.KEY;
         public override void SetStaticDefaults()
         {
@@ -54,7 +53,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
-                new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SquirrelSquire")
+                new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SquirrelBrute")
             });
             base.SetBestiary(database, bestiaryEntry);
         }

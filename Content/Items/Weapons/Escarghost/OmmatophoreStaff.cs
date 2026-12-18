@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
 {
     public class OmmatophoreStaff : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Weapons.Escarghost.OmmatophoreStaff.KEY;
         public override void SetStaticDefaults()
         {

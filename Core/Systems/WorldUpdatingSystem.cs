@@ -241,8 +241,8 @@ namespace FargowiltasSouls.Core.Systems
                 int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
                 int postSpawnCooldown = FargoSoulsUtil.SecondsToFrames(60 * 5);
 
-                int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
-                int blizzardNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Escarghost>() : NPCID.IceGolem;
+                int desertNPC = ModContent.NPCType<Tyrantlion>();
+                int blizzardNPC = ModContent.NPCType<Escarghost>();
 
                 int messageDelay = FargoSoulsUtil.SecondsToFrames(10);
 

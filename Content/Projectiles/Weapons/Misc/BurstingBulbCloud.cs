@@ -7,7 +7,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class BurstingBulbCloud : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.AdditiveTextures.Smoke.KEY;
         public override void SetDefaults()
         {

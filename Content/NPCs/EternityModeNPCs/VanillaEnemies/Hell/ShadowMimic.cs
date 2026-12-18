@@ -26,7 +26,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static Dictionary<Point16, bool> ShadowChests = new(0);
         public bool PostShadowMasterWorld = false;
         internal static bool downedShadowMimic;
@@ -119,7 +118,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     }
     public class ShadowChestSyncPlayer : ModPlayer
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override void OnEnterWorld()
         {
             if (Main.netMode == NetmodeID.MultiplayerClient)
@@ -132,7 +130,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     }
     public class LockedShadowChestTile : GlobalTile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static bool AppliesToTile(int i, int j, out bool hide)
         {
             hide = false;
@@ -344,7 +341,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     }
     public class ShadowMimic : EModeNPCBehaviour
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Mimic);
         public enum LootType : int
         {// Ordered by ID
@@ -1089,7 +1085,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     }
     public class ShadowMimicBallofFire : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static float Gravity => 0.2f;
         public static float TerminalVelocity => 24f;
         public static float BaseTimeForTerminalVelocity => TerminalVelocity / Gravity;

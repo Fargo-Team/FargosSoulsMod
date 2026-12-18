@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
     public class BabySnatcher : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.BabySnatcher.KEY;
         public override void SetDefaults()
         {

@@ -22,7 +22,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 {
     public class SquirrelWorkshopGenSystem : ModSystem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override void SetStaticDefaults()
         {
             AllowedTiles = (bool[])TileID.Sets.GeneralPlacementTiles.Clone();

@@ -25,8 +25,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
     [AutoloadBossHead]
     public class DragonSnatcher : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.DragonSnatcher_Bosses.KEY;
         public List<VerletSegment> VerletChain;
         public int ChainLength = 10;

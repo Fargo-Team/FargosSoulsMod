@@ -7,7 +7,6 @@ namespace FargowiltasSouls.Content.Items.Vanity.Masks
     [AutoloadEquip(EquipType.Head)]
     public class TyrantlionMask : ModItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Vanity.Masks.TyrantlionMask.KEY;
         public override void SetStaticDefaults()
         {

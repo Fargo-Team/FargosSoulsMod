@@ -118,6 +118,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.useTime = 20;
             Item.autoReuse = true;
             Item.channel = true;
+            Item.noUseGraphic = true;
             Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
         }
         public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);

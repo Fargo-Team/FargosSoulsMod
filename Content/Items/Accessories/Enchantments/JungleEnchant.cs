@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void JungleAttack(Player player)
         {
             var modPlayer = player.FargoSouls();
-            if (modPlayer.ChlorophyteEnchantActive || player.ForceEffect<JungleDashEffect>())
+            if ((modPlayer.ChlorophyteEnchantActive || player.ForceEffect<JungleDashEffect>()) && player.HasEffectEnchant<JungleDashEffect>())
             {
                 if (Main.rand.NextBool(4))
                 {

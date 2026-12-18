@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     return false;
                 }
                 Player player = Main.player[NPC.target];
-                var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X * (380 + XOffset) + Vector2.UnitY * YOffset;
+                var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(NPC.Center).X.NonZeroSign() * (380 + XOffset) + Vector2.UnitY * YOffset;
                 QueenBee.Movement(NPC, desiredPos, 1, 15);
 
                 NPC.direction = NPC.spriteDirection = NPC.DirectionTo(player.Center).X.NonZeroSign();

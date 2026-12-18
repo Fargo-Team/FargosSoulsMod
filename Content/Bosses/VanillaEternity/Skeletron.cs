@@ -160,8 +160,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     npc.velocity *= 0.84f;
                     if (Math.Abs(npc.Center.X - Target.Center.X) < 400)
-                        npc.velocity.X -= npc.DirectionTo(Target.Center).X * 0.7f;
-                    npc.rotation += npc.DirectionTo(Target.Center).X * MathF.Pow(Utils.GetLerpValue(800 - telegraphTime, 800, npc.ai[2], true), 1) * MathF.Tau / 20f;
+                        npc.velocity.X -= npc.DirectionTo(Target.Center).X.NonZeroSign() * 0.7f;
+                    npc.rotation += npc.DirectionTo(Target.Center).X.NonZeroSign() * MathF.Pow(Utils.GetLerpValue(800 - telegraphTime, 800, npc.ai[2], true), 1) * MathF.Tau / 20f;
                     npc.ai[2]++;
                     result = false;
                 }
@@ -697,7 +697,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             // no dg mode
             NPC.ai[2] = 0;
 
-            var idealPos = Target.Center + Vector2.Lerp(Vector2.UnitX * Target.DirectionTo(NPC.Center).X - Vector2.UnitY, Target.DirectionTo(NPC.Center), 0.75f).SafeNormalize(Vector2.UnitX) * 350;
+            var idealPos = Target.Center + Vector2.Lerp(Vector2.UnitX * Target.DirectionTo(NPC.Center).X.NonZeroSign() - Vector2.UnitY, Target.DirectionTo(NPC.Center), 0.75f).SafeNormalize(Vector2.UnitX) * 350;
             NPC.velocity = Vector2.Lerp(NPC.velocity, FargoSoulsUtil.SmartAccel(NPC.Center, idealPos, NPC.velocity, 0.5f, 0.5f), 0.5f);
 
             if (Phase == 3 && P1Timer % 240 == 180)
@@ -758,7 +758,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 BigHeartFan(NPC);
             }
 
-            var idealPos = Target.Center + Vector2.UnitX * Target.DirectionTo(NPC.Center).X * 400;
+            var idealPos = Target.Center + Vector2.UnitX * Target.DirectionTo(NPC.Center).X.NonZeroSign() * 400;
             Vector2 newVel = NPC.velocity;
             newVel.X = MathHelper.Lerp(newVel.X, (idealPos.X - NPC.Center.X) * 0.08f, 0.08f);
             float yDiff = idealPos.Y - NPC.Center.Y;
@@ -1302,7 +1302,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Metaballs();
                         float modifier = 1 - (float)(Timer / LungeWindup);
-                        float hDir = npc.DirectionTo(player.Center).X;
+                        float hDir = npc.DirectionTo(player.Center).X.NonZeroSign();
                         storedVel = -Vector2.UnitX * hDir * modifier * 3;
                         lockedRotation = (Vector2.UnitX * hDir).ToRotation();
 
@@ -1320,7 +1320,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     if (Timer == LungeWindup)
                     {
-                        storedVel = Vector2.UnitX * npc.DirectionTo(player.Center).X * 30;
+                        storedVel = Vector2.UnitX * npc.DirectionTo(player.Center).X.NonZeroSign() * 30;
                         head.velocity += storedVel / 2;
                         SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing, npc.Center);
                     }

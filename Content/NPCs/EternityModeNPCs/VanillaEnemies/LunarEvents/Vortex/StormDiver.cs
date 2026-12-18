@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 350;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 350;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1.5f, 1.5f);
                             }
                         }
@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         {
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 600;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 600;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1.5f, 1.5f);
                             }
                         }
@@ -245,7 +245,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         {
                             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
                             {
-                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 200 - Vector2.UnitY * 40;
+                                var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 200 - Vector2.UnitY * 40;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.5f, 0.5f);
                             }
                         }

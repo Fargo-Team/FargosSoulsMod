@@ -353,7 +353,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         if (spreadType != 0 && i == 0)
                                             continue;
                                         float offset = i;
-                                        offset *= (int)npc.DirectionTo(player.Center).X;
+                                        offset *= (int)npc.DirectionTo(player.Center).X.NonZeroSign();
                                         Vector2 vel2 = vel.RotatedBy(MathHelper.PiOver2 * laserSpread * offset);
                                         //shootPos += vel2 * 6f;
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), shootPos.X, shootPos.Y, vel2.X, vel2.Y, num430, projDamage, 0f, Main.myPlayer);

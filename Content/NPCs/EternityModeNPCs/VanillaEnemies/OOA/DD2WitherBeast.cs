@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         };
                         SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                     }
-                    Shield = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - 10 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<OOAForcefield>(), 0, 0f, ai1: npc.DirectionTo(EModeDD2Event.GetEterniaCrystal().Center).X);
+                    Shield = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - 10 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<OOAForcefield>(), 0, 0f, ai1: npc.DirectionTo(EModeDD2Event.GetEterniaCrystal().Center).X.NonZeroSign());
                 }
 
                 if (npc.Center.Distance(EModeDD2Event.GetEterniaCrystal().Center) > 900)

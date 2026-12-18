@@ -203,7 +203,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 380;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 380;
                             Movement(npc, desiredPos, 1, 15);
 
                             npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
@@ -430,7 +430,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 400 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 400;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 400 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 400;
                             Movement(npc, desiredPos, 1, 15);
 
                             npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
@@ -518,7 +518,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.StingerBarrage:
                     {
-                        var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 300 - Vector2.UnitY * 312;
+                        var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 300 - Vector2.UnitY * 312;
                         if (Timer == 0)
                         {
                             Movement(npc, desiredPos, 1, 15);
@@ -597,7 +597,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 int side = Main.rand.NextBool() ? 1 : -1;
                                 for (int i = -1; i <= 1; i += 2)
                                 {
-                                    var dir = npc.DirectionTo(player.Center).X;
+                                    var dir = npc.DirectionTo(player.Center).X.NonZeroSign();
                                     float xOffset = (i == 1 ? 450 : 50) + Main.rand.NextFloat(80);
                                     float yOffset = i * side * Main.rand.NextFloat(150, 250);
 
@@ -605,7 +605,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
 
                             }
-                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 380;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 380;
                             Movement(npc, desiredPos, 1, 15);
 
                             npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
@@ -689,7 +689,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 750;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 750;
                             Movement(npc, desiredPos, 1, 15);
 
                             npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
@@ -769,7 +769,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer == 0)
                         {
-                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 350;
+                            var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 350;
                             Movement(npc, desiredPos, 1, 15);
 
                             npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
@@ -812,7 +812,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.BeeZoneDashVertical:
                     {
-                        var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X * 60 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 700;
+                        var desiredPos = player.Center + Vector2.UnitX * player.DirectionTo(npc.Center).X.NonZeroSign() * 60 + Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y) * 700;
                         if (Timer == 0)
                         {
                             

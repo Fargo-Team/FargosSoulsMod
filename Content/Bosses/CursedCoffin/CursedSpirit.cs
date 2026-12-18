@@ -484,7 +484,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             else if (Timer < 60)
             {
                 if (state != CursedCoffin.BehaviorStates.RandomStuff)
-                    NPC.velocity = Vector2.Lerp(Vector2.Zero, Vector2.UnitX * NPC.DirectionTo(player.Center).X * 3, 0.2f);
+                    NPC.velocity = Vector2.Lerp(Vector2.Zero, Vector2.UnitX * NPC.DirectionTo(player.Center).X.NonZeroSign() * 3, 0.2f);
                 else
                     NPC.velocity = Vector2.Lerp(Vector2.Zero, NPC.DirectionTo(player.Center) * 3, 0.2f);
             }

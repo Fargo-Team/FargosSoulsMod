@@ -367,7 +367,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Projectile.velocity.Y += 0.3f;
             float speedCap = 0.02f * MathF.Abs(targetPos.X - Projectile.Center.X);
-            Projectile.velocity.X += 0.2f * Projectile.DirectionTo(targetPos).X;
+            Projectile.velocity.X += 0.2f * Projectile.DirectionTo(targetPos).X.NonZeroSign();
             Projectile.velocity.X = MathHelper.Clamp(Projectile.velocity.X, -speedCap, speedCap);
             Projectile.rotation += 0.05f * Projectile.velocity.X;
 

@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     else
                     {
                         Timer++;
-                        float dir = queenSlime.DirectionTo(player.Center).X;
+                        float dir = queenSlime.DirectionTo(player.Center).X.NonZeroSign();
                         NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, dir * 13, 0.1f);
                         NPC.velocity.Y += 0.5f;
                         if (Timer > 100)

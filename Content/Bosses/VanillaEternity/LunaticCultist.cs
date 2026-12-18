@@ -498,7 +498,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         npc.direction = npc.spriteDirection = npc.DirectionTo(player.Center).X.NonZeroSign();
 
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X * Vector2.UnitX * 600;
+                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center).X.NonZeroSign() * Vector2.UnitX * 600;
                         if (timer < windup)
                         {
 
@@ -529,7 +529,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     Vector2 pos = npc.Center + new Vector2(npc.direction * 30, 12f);
-                                    float dir = npc.DirectionTo(player.Center).X;
+                                    float dir = npc.DirectionTo(player.Center).X.NonZeroSign();
                                     float speed = 8f + 6f * progress;
                                     Vector2 vel = (dir * Vector2.UnitX * speed).RotatedBy(dir * MathHelper.Lerp(-MathHelper.PiOver2 * 0.9f, MathHelper.PiOver2 * 1.2f, progress));
                                     float ai = (Main.rand.NextFloat() - 0.5f) * 0.3f * ((float)Math.PI * 2f) / 60f;

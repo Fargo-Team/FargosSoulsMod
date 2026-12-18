@@ -838,7 +838,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int i = 2; i < 6; i++)
                         {
-                            float d = npc.DirectionTo(p.Center).X.NonZeroSign();
+                            float d = npc.DirectionTo(AttackPosition).X.NonZeroSign();
                             Vector2 vel = new Vector2(d, -1.7f) * 11;
                             vel.X += Main.rand.NextFloat(-1, 1) * 1.4f;
                             vel.Y -= Main.rand.NextFloat(0, 1) * 2.7f * 4;

@@ -391,6 +391,7 @@ UnconsciousDeviantt: {
 	Button3: Хорошо!
 	Hat1: Ай, ай-яй-яй, моя голова! Что не так со здешней гравитацией?
 	Hat2: П-подожди, а где?.. Э-э, эй, ты! Ты, кажется, обладаешь разумом. Помоги мне найти мою шляпу, и я награжу тебя!
+	// HatReward: Matthew, there you are! Thanks for finding him. I was beginning to worry that nasty Eridanus kidnapped him... you know him, right?
 }
 
 ReleasedMutant: {

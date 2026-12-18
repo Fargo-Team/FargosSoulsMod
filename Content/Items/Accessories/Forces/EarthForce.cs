@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class EarthForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.3f;
+        public override float DrawScaleMultiplier => 1.5f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

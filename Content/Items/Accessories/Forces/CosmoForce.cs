@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class CosmoForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.1f;
+        public override float DrawScaleMultiplier => 1.5f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<CosmosMoonEffect>()]; //doing it like this solely so the tooltip displays the decreased cooldown
 

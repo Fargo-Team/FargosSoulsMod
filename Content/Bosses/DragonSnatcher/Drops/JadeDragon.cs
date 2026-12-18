@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
 {
     public class JadeDragon : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.Drops.JadeDragon.KEY;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Item.ArmorPenetration);
         public override void SetDefaults()
@@ -55,7 +54,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
 
     public class VenomousFlames : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.Flames;
         public override void SetDefaults()
         {

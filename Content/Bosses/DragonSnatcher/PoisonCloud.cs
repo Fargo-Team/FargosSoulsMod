@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
     public class PoisonCloud : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.ToxicCloud;
         public override void SetDefaults()
         {

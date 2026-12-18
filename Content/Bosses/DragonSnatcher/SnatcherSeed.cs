@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
     public class SnatcherSeed : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.SnatcherSeed.KEY;
 
         public override void SetStaticDefaults()

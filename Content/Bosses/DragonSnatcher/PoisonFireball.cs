@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
     public class PoisonFireball : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.NebulaBlaze1;
         public override void SetDefaults()
         {

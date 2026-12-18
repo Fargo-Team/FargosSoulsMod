@@ -7,7 +7,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
     [AutoloadEquip(EquipType.Head)]
     public class DragonSnatcherMask : ModItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.Drops.DragonSnatcherMask.KEY;
         public override void SetDefaults()
         {

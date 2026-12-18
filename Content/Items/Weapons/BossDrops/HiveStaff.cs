@@ -8,7 +8,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class HiveStaff : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.HiveStaff.KEY;
         public override void SetStaticDefaults()
         {

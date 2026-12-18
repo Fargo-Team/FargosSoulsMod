@@ -28,7 +28,6 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
     [AutoloadBossHead]
     public class Escarghost : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.Escarghost.Escarghost_Bosses.KEY;
 
 

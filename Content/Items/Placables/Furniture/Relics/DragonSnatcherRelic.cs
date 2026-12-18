@@ -4,7 +4,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
 {
     public class DragonSnatcherRelic : BaseRelic 
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.Drops.DragonSnatcherRelic.KEY;
         protected override int TileType => ModContent.TileType<DragonSnatcherRelicTile>();
     }

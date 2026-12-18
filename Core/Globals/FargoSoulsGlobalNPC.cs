@@ -1027,14 +1027,11 @@ namespace FargowiltasSouls.Core.Globals
                 pool[ModContent.NPCType<Matthew>()] = 2f;
                 
             }
-                
 
-            if (FargowiltasSouls.LoadWIP)
-            {
-                Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
-                if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
-                    pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
-            }
+
+            Vector2 spawnPosition = new(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1);
+            if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
+                pool.Remove(0); // Remove vanilla spawns in Squirrel Workshop
 
         }
 
@@ -1256,8 +1253,7 @@ namespace FargowiltasSouls.Core.Globals
 
 
                 case NPCID.Nymph:
-                    if (FargowiltasSouls.LoadWIP)
-                        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 20));
+                    //npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 20));
                     break;
 
                 default:

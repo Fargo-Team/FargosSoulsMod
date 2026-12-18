@@ -11,8 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.TheSmallSting.KEY;
         public override void SetStaticDefaults()
         {
-            if (FargowiltasSouls.LoadWIP)
-                ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<HiveStaff>();
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<HiveStaff>();
         }
 
         public override void SetDefaults()

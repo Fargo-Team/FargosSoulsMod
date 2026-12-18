@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             for (int i = 0; i < 12; i++)
                 controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
 
-            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Projectile.Size * 0, Deathray.Shader, 100, BlendState.AlphaBlend);
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Projectile.Size * 0, Deathray.Shader, 10, BlendState.AlphaBlend);
 
             return false;
         }

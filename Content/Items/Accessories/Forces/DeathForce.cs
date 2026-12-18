@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     [LegacyName("ShadowForce")]
     public class DeathForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.1f;
+        public override float DrawScaleMultiplier => 1.3f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

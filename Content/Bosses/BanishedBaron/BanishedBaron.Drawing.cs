@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);
             if (NPC.direction == -1)
                 rot += MathHelper.Pi;
-            Color color = NPC.GetAlpha(drawColor);
+            Color color = Color.Lerp(NPC.GetRealDrawColor(drawColor), NPC.GetAlpha(drawColor), 0.5f);
 
             if (hitByLightning)
                 color = new Color(15, 15, 15);

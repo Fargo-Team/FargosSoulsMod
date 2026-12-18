@@ -507,7 +507,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             BloodDrinker = false;
             FlamesoftheCosmos = false;
             IvyVenom = false;
-            Neurotoxin = false;
             Asocial = false;
             BoneFracture = false;
             Defenseless = false;
@@ -990,37 +989,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (Neurotoxin)
-            {
-                bool mush = FargoSoulsUtil.EModeRespritesActive && NPC.plantBoss != -1;
-                if (drawInfo.shadow == 0f)
-                {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, mush ? DustID.GlowingMushroom : DustID.JungleSpore, Alpha: 100, Scale: 1f);
-                    d.noGravity = true;
-                    d.fadeIn = 1.5f;
-                    d.velocity *= 2;
-                    drawInfo.DustCache.Add(d.dustIndex);
-
-                    if (Main.rand.NextBool(3) && !Main.dedServ)
-                    {
-                        Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, mush ? GoreID.TreeLeaf_Mushroom : GoreID.TreeLeaf_Jungle);
-                        l.timeLeft = 1;
-                        l.alpha = 50;
-                        l.scale = 1.3f;
-                    }
-                }
-                if (mush)
-                {
-                    r *= 0.3f;
-                    g *= 0.25f;
-                }
-                else
-                {
-                    r *= 0.3f;
-                    b *= 0.25f;
-                }
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (!Main.gamePaused && drawInfo.shadow == 0)
@@ -1237,9 +1205,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     damageSource = DeathByLocalization("Rotting");
 
                 if (IvyVenom)
-                    damageSource = PlayerDeathReason.ByOther(9);
-
-                if (Neurotoxin)
                     damageSource = PlayerDeathReason.ByOther(9);
 
                 if (Shadowflame)

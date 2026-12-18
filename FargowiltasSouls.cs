@@ -501,11 +501,8 @@ namespace FargowiltasSouls
             };
             BOBW?.Call(genToggle, this, ui + "ChestLootChanges", ui + "TogglesChestLootChanges", newFeature, chestLootChanges, FargoSoulsUtil.VanillaTextureItem(ItemID.ApprenticeBait), 5f, true);
 
-            if (LoadWIP)
-            {
-                Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
-                BOBW?.Call(genToggle, this, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", newFeature, setWorkshop, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, 10f, true);
-            }
+            Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
+            BOBW?.Call(genToggle, this, ui + "SquirrelWorkshop", ui + "TogglesSquirrelWorkshop", newFeature, setWorkshop, FargoTexture.UI.BestiaryIcons.SquirrelWorkshopBestiaryIcon.KEY, 10f, true);
 
             Action<bool> setSnatcher = (value) => SnatcherWorldGeneration.ShouldGenerate = value;
             BOBW?.Call(genToggle, this, ui + "SnatcherDen", ui + "TogglesSnatcherDen", newFeature, setSnatcher, FargoTexture.Content.Bosses.DragonSnatcher.Drops.DragonSnatcherMask.KEY, 10f, true);

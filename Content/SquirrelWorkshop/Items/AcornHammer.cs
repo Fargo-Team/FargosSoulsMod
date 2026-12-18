@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class AcornHammer : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.AcornHammer.KEY;
 
         public override void SetDefaults()
@@ -40,7 +39,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 
     public class AcornHammerProj : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public bool Swinging = false;
         public bool FirstSwing = true;
         public float SlashOpacity = 0f;

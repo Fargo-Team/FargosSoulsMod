@@ -8,7 +8,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
     public class SquirrelWorkshopUnsafeWalls : ModSystem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static HashSet<int> Types = [ModContent.WallType<PlanksPanelWallUnsafe>(), ModContent.WallType<LivingWoodWallUnsafe>(), ModContent.WallType<PlanksWallTileUnsafe>()];
         public static Dictionary<int, int> WallConversion = [];
 
@@ -21,7 +20,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
     }
     public class PlanksPanelWallUnsafe : ModWall
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelWall.KEY;
         public override void SetStaticDefaults()
         {
@@ -36,7 +34,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
     }
     public class LivingWoodWallUnsafe : ModWall
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.LivingWoodWall.KEY;
         public override void SetStaticDefaults()
         {
@@ -52,7 +49,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 
     public class PlanksWallTileUnsafe : ModWall
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksWallTile.KEY;
         public override void SetStaticDefaults()
         {

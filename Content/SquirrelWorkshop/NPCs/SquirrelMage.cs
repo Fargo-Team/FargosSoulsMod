@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 {
     public class SquirrelMage : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.NPCs.SquirrelMage.KEY;
         public override void SetStaticDefaults()
         {

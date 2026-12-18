@@ -8,7 +8,6 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class PortableAntColony : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Summons.PortableAntColony.KEY;
 
         public override void SetStaticDefaults()

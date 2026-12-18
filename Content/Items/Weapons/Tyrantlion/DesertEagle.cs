@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 {
     public class DesertEagle : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Weapons.Tyrantlion.DesertEagle.KEY;
         public override void SetStaticDefaults()
         {

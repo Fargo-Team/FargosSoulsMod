@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 {
     public class Chipmunk : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.NPCs.Chipmunk.KEY;
         public override void SetStaticDefaults()
         {

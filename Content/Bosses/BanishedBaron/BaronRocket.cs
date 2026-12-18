@@ -47,19 +47,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Lighting.AddLight(Projectile.Center, Color.DeepPink.ToVector3());
             }
             Vector2 backPos = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 54f * Projectile.scale / 2 + Main.rand.NextVector2Circular(10, 10);
-            if (Main.rand.NextBool(6) && Projectile.velocity.LengthSquared() > 9)
+            if (Projectile.velocity.LengthSquared() > 9)
             {
                 if (Rocket && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
                 {
-                    Dust.NewDust(backPos, 2, 2, DustID.Torch, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
+                    Dust.NewDustPerfect(backPos + Main.rand.NextVector2Circular(4, 4), DustID.Torch).noGravity = true;
                 }
                 else
                 {
-                    if (Main.netMode != NetmodeID.Server)
+                    if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(6))
                     {
                         Bubble.Spawn(backPos, -Projectile.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                     }
-                    Dust.NewDust(backPos, 2, 2, DustID.Water, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
+                    Dust.NewDustPerfect(backPos + Main.rand.NextVector2Circular(4, 4), DustID.Water);
                 }
             }
             if (Rocket)

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class EarthForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.3f;
+        public override float DrawScaleMultiplier => 1.5f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 farg.EarthAdamantiteCharge = 0;
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("EarthForceCharge", FargoTexture.Content.Items.Accessories.Forces.EarthForce.Asset.Value, MythrilEnchant.NameColor,
-                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, new(-1, 1), true, activeFunction: () => player.HasEffect<EarthForceEffect>(), itemType: ModContent.ItemType<EarthForce>());
+                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, new(0, 0), true, activeFunction: () => player.HasEffect<EarthForceEffect>(), itemType: ModContent.ItemType<EarthForce>());
 
             float lerper = GetEarthForceLerpValue(player);
             //player.GetDamage(DamageClass.Generic) *= MathHelper.Lerp(1, 0.3f, lerper);

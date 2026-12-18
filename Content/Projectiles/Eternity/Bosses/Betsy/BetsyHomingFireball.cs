@@ -9,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Will
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
     public class BetsyHomingFireball : ModProjectile
     {

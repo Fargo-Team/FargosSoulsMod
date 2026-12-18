@@ -3402,7 +3402,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (NPC.ai[1] < attackDelay - 10)
             {
                 Vector2 targetPos = player.Center - Vector2.UnitY * 50;
-                targetPos.X += 300 * player.DirectionTo(NPC.Center).X;
+                targetPos.X += 300 * player.DirectionTo(NPC.Center).X.NonZeroSign();
                 Movement(targetPos, 1f);
                 NPC.ai[1] -= 0.8f;
             }

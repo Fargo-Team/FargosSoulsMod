@@ -5,6 +5,8 @@ using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
@@ -155,7 +157,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public float shakeStrength = 0;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
             bool hitByLightning = State == (int)StateEnum.DeathAnimation && Timer >= 120;
@@ -177,7 +178,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);
             if (NPC.direction == -1)
                 rot += MathHelper.Pi;
-            Color color = NPC.GetAlpha(drawColor);
+            Color color = Color.Lerp(NPC.GetRealDrawColor(drawColor), NPC.GetAlpha(drawColor), 0.5f);
+
+            if (hitByLightning)
+                color = new Color(15, 15, 15);
 
             if (NPC.aiStyle != -1 && NPC.ai[0] != 7)
             {
@@ -289,12 +293,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             WillburFrame = new(36 * WillburFrameX, 32 * WillburFrameY, 36, 32);
             Vector2 willburOffset = -(new Vector2(7, 0) * NPC.direction) - new Vector2(0, 49);
 
+            Color willburColor = hitByLightning ? NPC.GetAlpha(drawColor) : color;
+
             //Willbur
             spriteBatch.Draw(
                 texture: Willbur.Value,
                 position: bodyPos + willburOffset.RotatedBy(rot),
                 sourceRectangle: WillburFrame,
-                color: color,
+                color: willburColor,
                 rotation: rot,
                 origin: WillburFrame.Size() / 2,
                 scale: NPC.scale,
@@ -971,8 +977,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 case (int)WillburAnimationID.Stare:
                     {
                         WillburFrameX = 7;
-                        if (WillburFrameY == 5 && WillburFrameCounter <= 0)
-                            SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f }, NPC.Center);
                         ++WillburFrameCounter;
                         if (WillburFrameY >= 7 && blinkAmount == 1)
                             WillburFrameY = 6;

@@ -155,7 +155,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 Rectangle rectangle = new(0, frame, t.Width, frameHeight);
                 SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-                spriteBatch.Draw(t, pos, rectangle, drawColor, npc.rotation, rectangle.Size() / 2f, npc.scale, effects, 0f);
+                spriteBatch.Draw(t, pos, rectangle, npc.GetRealDrawColor(drawColor), npc.rotation, rectangle.Size() / 2f, npc.scale, effects, 0f);
                 return false;
             }
 

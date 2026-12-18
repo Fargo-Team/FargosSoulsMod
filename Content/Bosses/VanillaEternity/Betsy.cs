@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             npc.boss = true;
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 4.0 / 3.0);
+            //npc.lifeMax = (int)Math.Round(npc.lifeMax * 4.0 / 3.0);
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
@@ -315,7 +315,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FireballRain(NPC npc)
         {
             Player target = Main.player[npc.target];
-            Vector2 targetPos = target.Center - 1200 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 600 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 1200 * npc.DirectionTo(target.Center).X.NonZeroSign() * Vector2.UnitX - 600 * Vector2.UnitY;
             float distToTarget = npc.Distance(targetPos);
 
             // done after 2 dashes; 1 in p2
@@ -323,7 +323,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (SubState % 4 == 0) // get to position
             {
-                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X;
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
                 Movement(npc, targetPos);
                 Timer = 0;
                 if (distToTarget <= (SubState == 0 ? 40 : 80))
@@ -333,7 +333,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (SubState % 4 == 1) // prepare
             {
-                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X;
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
                 npc.velocity *= 0.9f;
                 if (Timer % 3 == 0)
                 {
@@ -373,7 +373,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 frameY = 0;
                 if (SubState >= substates - 1)
                 {
-                    Movement(npc, target.Center + Vector2.UnitX * target.DirectionTo(npc.Center).X * 600 - Vector2.UnitY * 250);
+                    Movement(npc, target.Center + Vector2.UnitX * target.DirectionTo(npc.Center).X.NonZeroSign() * 600 - Vector2.UnitY * 250);
                     npc.direction = npc.spriteDirection = npc.velocity.X.NonZeroSign();
                 }
                 else
@@ -398,13 +398,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void DirectDashes(NPC npc)
         {
             Player target = Main.player[npc.target];
-            Vector2 targetPos = target.Center - 750 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 70 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 750 * npc.DirectionTo(target.Center).X.NonZeroSign() * Vector2.UnitX - 70 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
 
             if (SubState % 3 == 0) // get into position
             {
                 Movement(npc, targetPos);
-                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X;
+                npc.direction = npc.spriteDirection = (int)npc.DirectionTo(target.Center).X.NonZeroSign();
 
                 if (dist < 100)
                 {
@@ -470,7 +470,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void WindVortex(NPC npc)
         {
             Player target = Main.player[npc.target];
-            Vector2 targetPos = target.Center - 200 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 250 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 200 * npc.DirectionTo(target.Center).X.NonZeroSign() * Vector2.UnitX - 250 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
 
             if (SubState == 0) // move to position
@@ -711,7 +711,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void LightningAura(NPC npc)
         {
             Player player = Main.player[npc.target];
-            Vector2 targetPos = player.Center + new Vector2(-200 * npc.DirectionTo(player.Center).X, -200);
+            Vector2 targetPos = player.Center + new Vector2(-200 * npc.DirectionTo(player.Center).X.NonZeroSign(), -200);
             float dist = npc.Distance(targetPos);
             if (SubState < 2)
                 npc.direction = (int)npc.DirectionTo(player.Center).X.NonZeroSign();
@@ -823,7 +823,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int i = 2; i < 6; i++)
                         {
-                            float d = npc.DirectionTo(p.Center).X;
+                            float d = npc.DirectionTo(p.Center).X.NonZeroSign();
                             Vector2 vel = new Vector2(d, -1.7f) * 11;
                             vel.X += Main.rand.NextFloat(-1, 1) * 1.4f;
                             vel.Y -= Main.rand.NextFloat(0, 1) * 2.7f * 4;
@@ -872,7 +872,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 return;
             }
-            Vector2 targetPos = target.Center - 250 * npc.DirectionTo(target.Center).X * Vector2.UnitX - 100 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 250 * npc.DirectionTo(target.Center).X.NonZeroSign() * Vector2.UnitX - 100 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
             npc.rotation = 0;
 
@@ -1015,7 +1015,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ResetToIdle(npc);
                     return;
                 }
-                targetPos = portal.Center + new Vector2(150 * npc.DirectionTo(crystal.Center).X, -150);
+                targetPos = portal.Center + new Vector2(150 * npc.DirectionTo(crystal.Center).X.NonZeroSign(), -150);
                 dist = npc.Distance(targetPos);
 
                 if (dist > 50)
@@ -1310,8 +1310,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (FargoSoulsUtil.HostCheck)
             {
-
-                //Main.NewText("DEBUG");
                 //State = (int)States.FusedSigils;
 
                 State = (int)Main.rand.NextFromCollection(AvailableStates);

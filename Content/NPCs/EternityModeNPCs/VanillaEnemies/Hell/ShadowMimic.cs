@@ -640,7 +640,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     drawPos.Y += 3f; // Eliminate gap between it and the ground
                     rotation = npc.direction * -0.7f; // Make it tilt
                 }
-                Color color = npc.GetNPCColorTintedByBuffs(drawColor);
+                Color color = npc.GetRealDrawColor(drawColor);
                 SpriteEffects effects = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 spriteBatch.Draw(texture, drawPos, npc.frame, color, rotation, origin, npc.scale, effects, 0);
                 return false;

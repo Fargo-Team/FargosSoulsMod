@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (npc.HasPlayerTarget && Main.player[npc.target] is Player p && p.Alive())
             {
 
-                Projectile.velocity = Vector2.UnitX * npc.DirectionTo(p.Center).X;
+                Projectile.velocity = Vector2.UnitX * npc.DirectionTo(p.Center).X.NonZeroSign();
                 Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
                 int delayTime = ModeHandler.MasochistMode ? 60 : 100;
                 int totalTime = 600;

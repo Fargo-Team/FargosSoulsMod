@@ -1194,10 +1194,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             orig(self, mySpriteBatch, rCurrentNPC, behindTiles, screenPos);
         }
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
-        }
 
         public override void LoadSprites(NPC npc, bool recolor)
         {

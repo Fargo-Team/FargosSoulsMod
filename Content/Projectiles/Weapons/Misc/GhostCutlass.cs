@@ -41,18 +41,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             lightColor = Color.White;
             Vector2 origin = new(t.Width()*0.4f, t.Height()*0.6f);
             if (Projectile.spriteDirection == -1) origin.X = t.Width() -origin.X;
-            Vector2 drawPos = new Vector2(-18 * Projectile.spriteDirection, 22).RotatedBy(Projectile.rotation);
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {
                 Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, null, lightColor * Projectile.Opacity * (1 - (float)i / Projectile.oldPos.Length)*0.2f, Projectile.oldRot[i], origin, Projectile.scale, Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             }
-            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor with { A = 80 } * Projectile.Opacity * 0.4f, Projectile.rotation, origin, Projectile.scale, Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+            Main.EntitySpriteDraw(t.Value, Projectile.GetDrawPosition(), null, lightColor with { A = 80 } * Projectile.Opacity * 0.4f, Projectile.rotation, origin, Projectile.scale, Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
             return false;
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Projectile.ai[0] = Projectile.timeLeft;
-            Projectile.ai[1] = 3;
+            if (Projectile.ai[1] <= 0)
+                Projectile.ai[1] = 5;
             Vector2 pos = target.position + new Vector2(Main.rand.NextFloat(0, target.width), Main.rand.NextFloat(0, target.height));
 
             SparkParticleEmitter.SpawnSpark(new()
@@ -88,11 +88,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             if (Projectile.ai[1] > 0)
             {
                 Projectile.ai[1]--;
-                Projectile.timeLeft = (int)Projectile.ai[0];
             }
-            else
+            if (Projectile.ai[1] <= 2)
             {
                 Projectile.rotation += MathHelper.ToRadians(15 * Projectile.spriteDirection * owner.GetWeaponAttackSpeed(owner.HeldItem));
+                if (Projectile.ai[1] > 0)
+                Projectile.timeLeft = (int)Projectile.ai[0];
             }
 
             Projectile.spriteDirection = Projectile.direction = (int)Projectile.ai[2];

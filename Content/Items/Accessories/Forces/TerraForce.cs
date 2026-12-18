@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     [AutoloadEquip(EquipType.Shield)]
     public class TerraForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.1f;
+        public override float DrawScaleMultiplier => 1.4f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
     [AccessoryEffectLoader.GetEffect<ParryEffect>()];
         public override void SetStaticDefaults()

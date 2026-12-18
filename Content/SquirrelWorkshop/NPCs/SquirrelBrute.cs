@@ -298,7 +298,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         else if (Timer == burrowTime)
                         {
                             NPC.noTileCollide = false;
-                            if (NPC.HasPlayerTarget)
+                            if (NPC.HasPlayerTarget && NPC.Distance(Main.player[NPC.target].Center) < 16 * 1000)
                             {
                                 Vector2 oldPos = NPC.Center;
 

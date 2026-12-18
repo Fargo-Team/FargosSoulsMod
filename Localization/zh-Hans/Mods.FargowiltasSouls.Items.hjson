@@ -3681,7 +3681,7 @@ CactusStaff: {
 		'''
 }
 
-// Ruminate: "[c/FF3399:Hold {0} for more details]"
+Ruminate: "[c/FF3399:按住{0}以显示更多细节]"
 
 ActiveSkillMenuItem: {
 	DisplayName: 主动技能
@@ -4611,7 +4611,6 @@ TailWhip: {
 		{$CommonItemTooltip.Whips}
 		挥舞过程中的每次命中都会提高召唤标记伤害，至多叠加7次
 		此加成会在不命中时快速衰减
-
 		'''
 }
 

@@ -440,7 +440,7 @@ ReleasedMutant: {
 }
 
 ReleasedAbom: {
-	// DisplayName: ???
+	DisplayName: ？？？
 	Chat: 我没事吧？哈？哦，那是计划的一部分啊！你毁了这个计划！唉，算了
 	TalkToHim: 你是谁？
 	Introduction: 我见人就杀。我不管了。我现在就想干掉那个混蛋

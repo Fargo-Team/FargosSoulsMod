@@ -148,7 +148,7 @@ ActiveSkillsUI: {
 	AvailableSkills: 可用技能
 	DisabledUnequipped: 已禁用：未装备
 	DragSkill: 拖放技能
-	UnbindSkill: 未绑定键位
+	UnbindSkill: 解绑技能
 	Unbound: 未绑定
 	SkillUnbound: 技能未绑定
 	SkillBound: 技能已绑定至{0}！

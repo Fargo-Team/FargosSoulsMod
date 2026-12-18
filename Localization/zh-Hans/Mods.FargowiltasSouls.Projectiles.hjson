@@ -273,7 +273,7 @@ CultistArrow.DisplayName: 教徒之箭
 CultistFireball.DisplayName: 火球
 CultistRitual.DisplayName: 教徒仪式
 CultistVortex.DisplayName: 星旋旋涡
-CursedFlamethrower.DisplayName: 魔眼烈火
+CursedFlamethrower.DisplayName: 诅咒烈火
 MechElectricOrb.DisplayName: 闪电球
 MechElectricOrbDestroyer.DisplayName: 闪电球
 MechElectricOrbHoming.DisplayName: 闪电球
@@ -1101,4 +1101,4 @@ BrokenHeroSwordSlash.DisplayName: 英雄斩击
 MilkyWay.DisplayName: 银河
 MatthewHeart.DisplayName: 心咻
 GoblinKnife.DisplayName: 哥布林飞刀
-// BaronLightningStrike.DisplayName: Baron Lightning Strike
+BaronLightningStrike.DisplayName: 遗爵闪电打击

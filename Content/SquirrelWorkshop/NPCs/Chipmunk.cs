@@ -337,7 +337,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                         }
                         else if (Timer == burrowTime)
                         {
-                            if (NPC.HasPlayerTarget)
+                            if (NPC.HasPlayerTarget && NPC.Distance(Main.player[NPC.target].Center) < 16*1000)
                             {
                                 Vector2 oldPos = NPC.Center;
                                 for (int i = 0; i < 120; i++)

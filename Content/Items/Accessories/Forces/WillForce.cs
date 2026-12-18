@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class WillForce : BaseForce
     {
-        public override float DrawScaleMultiplier => 1.2f;
+        public override float DrawScaleMultiplier => 1.4f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

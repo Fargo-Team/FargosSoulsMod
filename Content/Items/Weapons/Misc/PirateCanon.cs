@@ -28,8 +28,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.useTime = 40;
             Item.useAnimation = 40;
             Item.knockBack = 3;
-            Item.damage = 70;
-            Item.shootSpeed = 16;
+            Item.damage = 85;
+            Item.shootSpeed = 22;
             Item.DamageType = DamageClass.Magic;
             Item.shoot = ModContent.ProjectileType<SilverCannonball>();
             Item.autoReuse = true;
@@ -78,12 +78,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             {
                 Dust d = Dust.NewDustPerfect(position + velocity, type == ModContent.ProjectileType<SilverCannonball>() ? DustID.BubbleBurst_White : DustID.Enchanted_Gold, Scale: 1.6f);
                 d.noGravity = true;
-                d.velocity += velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(3f, 8f);
+                d.velocity += velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(1.5f, 5f);
                 d.position += d.velocity * 5f;
             }
             for (int j = 0; j < 5; j++)
             {
-                SmokeCloudParticle.EasySpawn(position, velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1) + player.velocity, type == ModContent.ProjectileType<SilverCannonball>() ? Color.Silver : Color.Gold, 30, 0.1f, 1f);
+                SmokeCloudParticle.EasySpawn(position, velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.25f, 0.5f) + player.velocity, type == ModContent.ProjectileType<SilverCannonball>() ? Color.Silver : Color.Gold, 30, 0.1f, 1f);
             }
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }

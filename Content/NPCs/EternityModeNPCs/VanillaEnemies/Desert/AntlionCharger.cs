@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     {
                         if (npc.HasPlayerTarget)
                         {
-                            npc.velocity.X = npc.DirectionTo(player.Center).X * Math.Abs(player.Center.X - npc.Center.X) * 0.01f;
+                            npc.velocity.X = npc.DirectionTo(player.Center).X.NonZeroSign() * Math.Abs(player.Center.X - npc.Center.X) * 0.01f;
                             npc.velocity.Y = -10f;
                         }
                         TyrantlionTimer = 1;

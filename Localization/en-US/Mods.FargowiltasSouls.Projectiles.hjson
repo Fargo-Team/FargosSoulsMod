@@ -273,7 +273,7 @@ CultistArrow.DisplayName: Cultist Arrow
 CultistFireball.DisplayName: Fireball
 CultistRitual.DisplayName: Cultist Ritual
 CultistVortex.DisplayName: Vortex
-CursedFlamethrower.DisplayName: Eye Fire
+CursedFlamethrower.DisplayName: Cursed Flame Wall
 MechElectricOrb.DisplayName: Electric Orb
 MechElectricOrbDestroyer.DisplayName: Electric Orb
 MechElectricOrbHoming.DisplayName: Electric Orb
@@ -1101,3 +1101,4 @@ BrokenHeroSwordSlash.DisplayName: Hero Slash
 MilkyWay.DisplayName: Milky Way
 MatthewHeart.DisplayName: Heartthew
 GoblinKnife.DisplayName: Goblin Knife
+BaronLightningStrike.DisplayName: Baron Lightning Strike

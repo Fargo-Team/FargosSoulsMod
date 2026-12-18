@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
             if (progress == 0)
             {
                 Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
-                Projectile.direction = Projectile.spriteDirection = Math.Sign(player.DirectionTo(player.FargoSouls().GetLocalMousePosition()).X);
+                Projectile.direction = Projectile.spriteDirection = Math.Sign(player.DirectionTo(player.FargoSouls().GetLocalMousePosition()).X.NonZeroSign());
                 player.ChangeDir(Projectile.direction);
                 if (!startCheck)
                 {

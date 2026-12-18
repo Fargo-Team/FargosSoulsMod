@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 else if (cycleTimer == 0)
                 {
                     var baseAngle = Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign();
-                    float rand = MathHelper.PiOver2 * (0.22f + Main.rand.NextFloat(0.13f)) * Math.Sign(Projectile.Center.Y - p.Center.Y) * p.DirectionTo(npc.Center).X;
+                    float rand = MathHelper.PiOver2 * (0.22f + Main.rand.NextFloat(0.13f)) * Math.Sign(Projectile.Center.Y - p.Center.Y) * p.DirectionTo(npc.Center).X.NonZeroSign();
                     LockAngle = baseAngle.ToRotation() + rand;
                     Projectile.netUpdate = true;
                     npc.netUpdate = true;

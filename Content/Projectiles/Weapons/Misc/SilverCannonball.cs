@@ -24,6 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 20;
             Projectile.friendly = true;
+            Projectile.scale = 1.1f;
             base.SetDefaults();
         }
         public override void SetStaticDefaults()

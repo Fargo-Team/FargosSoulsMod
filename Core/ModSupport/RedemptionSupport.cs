@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModSupport
@@ -304,11 +305,11 @@ namespace FargowiltasSouls.Core.ModSupport
                     continue;
                 if (T2.Contains(type)) // t2, lock behind OS
                 {
-                    recipe.AddCondition(new Condition("Defeat 4th Omega Prototype", () => (bool)downedOmega4.GetValue(null)));
+                    recipe.AddCondition(new Condition(Language.GetTextValue("FargowiltasSouls.Conditions.MoROmega4thDefeat"), () => (bool)downedOmega4.GetValue(null)));
                 }
                 else if (T1.Contains(type) || recipe.createItem?.ModItem is BaseForce) // t1, lock behind nebuleus
                 {
-                    recipe.AddCondition(new Condition("Defeat Nebuleus", () => (bool)downedNebuleus.GetValue(null)));
+                    recipe.AddCondition(new Condition(Language.GetTextValue("FargowiltasSouls.Conditions.MoRNebuleusDefeat"), () => (bool)downedNebuleus.GetValue(null)));
                 }
             }
         }

@@ -1,4 +1,5 @@
 using Fargowiltas.Content.Items.Misc;
+using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Graphics.Layering;
@@ -257,24 +258,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (WorldEvilAttackCycleTimer == 10 && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.UnitY, ModContent.ProjectileType<CursedDeathrayWOFS>(), 0, 0f, Main.myPlayer, Math.Sign(npc.velocity.X), npc.whoAmI);
-                        }
-
-                        if (WorldEvilAttackCycleTimer % 4 == 0)
-                        {
+                            
                             float xDistance = (2500f - 1800f * WorldEvilAttackCycleTimer / 240f) * Math.Sign(npc.velocity.X);
                             Vector2 spawnPos = new(npc.Center.X + xDistance, npc.Center.Y);
-
-                            SoundEngine.PlaySound(SoundID.Item34, spawnPos);
-
-                            const int offsetY = 800;
-                            const int speed = 14;
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * offsetY, Vector2.UnitY * -speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * offsetY / 2, Vector2.UnitY * speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * -offsetY / 2, Vector2.UnitY * -speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY * -offsetY, Vector2.UnitY * speed, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                            }
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<CursedFlamethrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai0: npc.whoAmI);
                         }
                     }
                     else //ichor attack
@@ -507,7 +494,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFlesh].Value;
             Rectangle rect = resprite ? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
+            spriteBatch.Draw(texture, npc.Center - screenPos, rect, npc.GetRealDrawColor(drawColor), npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
             return false;
         }
         private static WrapperShaderData<ShaderEffect.Auras.WoFAuraShader.Parameters> WoFAuraShader;
@@ -861,7 +848,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Rectangle rect = resprite ? new Rectangle(130 * frameX, 106 * frameY, 130, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
+            spriteBatch.Draw(texture, npc.Center - screenPos, rect, npc.GetRealDrawColor(drawColor), npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
             return false;
         }
 
@@ -1054,7 +1041,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     spriteBatch.Draw(tex, npc.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
                 }
                 Main.spriteBatch.ResetToDefault();
-                spriteBatch.Draw(tex, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetAlpha(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                spriteBatch.Draw(tex, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), npc.frame, npc.GetRealDrawColor(drawColor), npc.rotation, npc.frame.Size() / 2, npc.scale, npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

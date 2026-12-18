@@ -273,7 +273,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 Texture2D shleep = FargoTexture.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern.RockGolemSleep.Asset.Value;
                 SpriteEffects dir = npc.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                spriteBatch.Draw(shleep, npc.GetDrawPosition(), null, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, shleep.Size() / 2, npc.scale, dir, 0);
+                spriteBatch.Draw(shleep, npc.GetDrawPosition(), null, npc.GetRealDrawColor(drawColor), npc.rotation, shleep.Size() / 2, npc.scale, dir, 0);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

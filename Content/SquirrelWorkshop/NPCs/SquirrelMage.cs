@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                             Vector2 oldPos = NPC.Center;
                             for (int i = 0; i < 100; i++)
                             {
-                                var pos = NPC.HasPlayerTarget ? Main.player[NPC.target].Center : NPC.Center;
+                                var pos = NPC.HasPlayerTarget && NPC.Distance(Main.player[NPC.target].Center) < 16 * 1000 ? Main.player[NPC.target].Center : NPC.Center;
                                 Vector2 chosenTile = Vector2.Zero;
                                 bool e = NPC.AI_AttemptToFindTeleportSpot(ref chosenTile, (int)(pos.X / 16), (int)(pos.Y / 16));
                                 Vector2 origin = pos;

@@ -234,8 +234,7 @@ HexedBuff: {
 
 IvyVenomBuff: {
 	DisplayName: Яд плюща
-	Description: Вы теряете здоровье, яд плюща станет нейротоксином на 20-й секунде
-	Transform: Ваш яд плюща стал нейротоксином!
+	Description: Вы теряете здоровье
 }
 
 BoneFractureBuff: {

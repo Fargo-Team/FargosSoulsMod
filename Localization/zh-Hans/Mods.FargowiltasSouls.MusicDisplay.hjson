@@ -37,3 +37,8 @@ Laevateinn: {
 	DisplayName: Laevateinn
 	Author: 由Yuri O创作
 }
+
+TitleTheme: {
+	// DisplayName: Eternity
+	// Author: by Yuri O
+}

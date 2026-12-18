@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.rare = ItemRarityID.LightRed;
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.useTime = 7;
-            Item.useAnimation = 7;
+            Item.useTime = 9;
+            Item.useAnimation = 9;
             Item.UseSound = SoundID.Item11;
             Item.knockBack = 3;
             Item.damage = 20;
@@ -71,8 +71,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             return false;
         }
         public override Vector2? HoldoutOffset() => new Vector2(-3, 0);
-        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 5 : 1;
-        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 5 : 1;
+        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 4 : 1;
+        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 4 : 1;
         public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool() && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed;
         public override bool AltFunctionUse(Player player) => player.HasAnyItem(ItemID.Cannonball, ItemID.ExplosiveBunny);
         public float RecoilTime;
@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                     ParticleSpawnSettings p = new() { SpawnPosition = position, Velocity = velocity.RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(0.5f, 1) + player.velocity, DrawColor = new(70, 70, 70), Lifetime = 30, Scale = new(1f) };
                     SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.02f);
                 }
-                player.FargoSouls().CaptainCannonballCounter = 20;
+                player.FargoSouls().CaptainCannonballCounter = 26;
                 if (Main.rand.NextBool())
                     player.ConsumeItem(ammo);
 

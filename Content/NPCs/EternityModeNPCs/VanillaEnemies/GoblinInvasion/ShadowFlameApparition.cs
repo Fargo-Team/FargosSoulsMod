@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 Main.EntitySpriteDraw(portal.Value,
                     new Vector2(npc.localAI[1], npc.localAI[2]) - Main.screenPosition,
                     new Rectangle(0, frameHeight * (int)npc.localAI[3], portal.Width(), frameHeight),
-                    drawColor, npc.ai[1],
+                    npc.GetRealDrawColor(drawColor), npc.ai[1],
                     new Vector2(portal.Width(), frameHeight) / 2,
                     scale, SpriteEffects.None, 0);
             }

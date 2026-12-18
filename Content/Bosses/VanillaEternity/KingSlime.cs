@@ -238,7 +238,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (JumpWindup())
                 return;
-            float xDir = NPC.DirectionTo(Target.Center).X;
+            float xDir = NPC.DirectionTo(Target.Center).X.NonZeroSign();
             if (Timer == 0) // before jump
             {
                 if (NPC.velocity.Y == 0) // grounded
@@ -337,7 +337,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (JumpWindup())
                 return;
-            float xDir = NPC.DirectionTo(Target.Center).X;
+            float xDir = NPC.DirectionTo(Target.Center).X.NonZeroSign();
             if (Timer == 0) // before jump
             {
                 if (NPC.velocity.Y == 0) // grounded
@@ -436,7 +436,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 if (Timer < fadeTime / 6)
                 {
-                    teleX = Target.Bottom.X + NPC.DirectionTo(Target.Center).X * 400;
+                    teleX = Target.Bottom.X + NPC.DirectionTo(Target.Center).X.NonZeroSign() * 400;
                     teleY = Target.Bottom.Y;
                     bool InTerrain(float x, float y) => Collision.SolidCollision(new Vector2(x - NPC.width / 2, y - NPC.height), NPC.width, NPC.height);
                     for (int i = 0; i < 40; i++)
@@ -546,7 +546,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (JumpWindup())
                 return;
 
-            float xDir = NPC.DirectionTo(Target.Center).X;
+            float xDir = NPC.DirectionTo(Target.Center).X.NonZeroSign();
             if (Timer == 0) // before jump
             {
                 if (NPC.velocity.Y == 0) // grounded

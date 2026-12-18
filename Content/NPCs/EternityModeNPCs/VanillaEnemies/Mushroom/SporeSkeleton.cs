@@ -155,10 +155,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
             int frameNumber = npc.frame.Y / npc.frame.Height;
             Rectangle frame = new(0, skele.Height() / Main.npcFrameCount[npc.type] * frameNumber, skele.Width(), skele.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, npc.GetNPCColorTintedByBuffs(drawColor), npc.rotation, frame.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
+            spriteBatch.Draw(skele.Value, npc.Bottom - screenPos - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, npc.GetRealDrawColor(drawColor), npc.rotation, frame.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
 
             float x = ((AttackTimer - TelegraphTime) / (float)AttackTime) * 0.8f;
-            DrawSwordArm(npc, spriteBatch, npc.GetNPCColorTintedByBuffs(drawColor), AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 10 && frameNumber <= 12)), swordColor: drawColor, telegraphColor: Color.Blue * 0.5f);
+            DrawSwordArm(npc, spriteBatch, npc.GetRealDrawColor(drawColor), AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 10 && frameNumber <= 12)), swordColor: drawColor, telegraphColor: Color.Blue * 0.5f);
 
             return false;
         }

@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                             npc.spriteDirection = -npc.DirectionTo(p.Center).X.NonZeroSign();
                             npc.rotation = npc.velocity.X * 0.05f;
 
-                            var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X * 250;
+                            var desiredPos = p.Center + Vector2.UnitX * p.DirectionTo(npc.Center).X.NonZeroSign() * 250;
                             desiredPos += Vector2.UnitY * MathF.Sin(Timer * MathF.Tau * 0.0027f) * 220f;
                             npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.22f, 0.22f);
                             Timer++;

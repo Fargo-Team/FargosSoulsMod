@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (Devi && !Activate)
                 {
                     ItemTime = 0;
-                    Projectile.velocity = -Vector2.UnitY + Vector2.UnitX * npc.DirectionTo(Main.player[npc.target].Center).X * 0.001f;
+                    Projectile.velocity = -Vector2.UnitY + Vector2.UnitX * npc.DirectionTo(Main.player[npc.target].Center).X.NonZeroSign() * 0.001f;
                     shake = true;
                     Projectile? proj = null;
                     foreach (var p in Main.ActiveProjectiles)

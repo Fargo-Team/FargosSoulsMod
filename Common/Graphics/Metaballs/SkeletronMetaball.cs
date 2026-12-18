@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
     {
         public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.LightBluePixel.Asset.Value];
 
-        public override Color EdgeColor(int drawLayer) => Color.MidnightBlue;
+        public override Color EdgeColor(int drawLayer) => Color.Lerp(new(6, 106, 255), Color.MidnightBlue, 0.5f);
     }
 
     public class SkeletronMetaballParticle

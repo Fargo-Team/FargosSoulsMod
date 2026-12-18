@@ -3487,7 +3487,7 @@ UmbraRegalia: {
 }
 
 CoffinPainting: {
-	DisplayName: Ancient Stelae
+	DisplayName: Ancient Stele
 	Tooltip: ""
 }
 

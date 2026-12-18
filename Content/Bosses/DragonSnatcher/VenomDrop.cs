@@ -12,8 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
     public class VenomDrop : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.VenomDrop.KEY;
         public override void SetDefaults()
         {

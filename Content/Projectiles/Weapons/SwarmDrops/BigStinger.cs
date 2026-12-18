@@ -180,7 +180,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 float progress = 1 - Projectile.ai[2] / 20f;
                 int num = (int)Math.Round(Projectile.oldPos.Length * progress);
                 Vector2[] trail = Projectile.oldPos.Take(num).ToArray();
-                FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f + (Projectile.velocity * (Projectile.numUpdates + Projectile.extraUpdates)), Shader.Shader, 25);
+                FargoSoulsUtil.RenderTrail(trail, WidthFunction, ColorFunction, Projectile.Size * 0.5f + (Projectile.velocity * (Projectile.numUpdates + Projectile.extraUpdates)), Shader.Shader, 10);
             }
 
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;

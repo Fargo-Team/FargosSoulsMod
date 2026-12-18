@@ -10,7 +10,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 {
     public class RazorleafStaff : ModItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.RazorleafStaff.KEY;
         public override void SetStaticDefaults()
         {
@@ -81,7 +80,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
 
     public class Razorleaf : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Items.Razorleaf.KEY;
         public static int MaxTime => 50;
         public override void SetDefaults()

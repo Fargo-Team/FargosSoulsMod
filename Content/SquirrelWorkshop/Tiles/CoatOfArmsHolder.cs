@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
     public class CoatOfArmsHolder : ModItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.CoatOfArmsHolder.KEY;
         public override void SetDefaults()
         {
@@ -29,7 +28,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 
     public class CoatOfArmsHolderTile : ModTile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.CoatOfArmsHolderTile.KEY;
         public override void SetStaticDefaults()
         {
@@ -103,7 +101,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 
     public class CoatOfArmsHolderEmpty : ModItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.CoatOfArmsHolderEmpty.KEY;
         public override void SetDefaults()
         {
@@ -113,7 +110,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 
     public class CoatOfArmsHolderEmptyTile : ModTile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.CoatOfArmsHolderEmptyTile.KEY;
 
         public override string HighlightTexture => FargoTexture.Content.SquirrelWorkshop.Tiles.CoatOfArmsHolderTile_Highlight.KEY;

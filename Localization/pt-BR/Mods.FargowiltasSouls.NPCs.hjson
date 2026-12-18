@@ -391,6 +391,7 @@ UnconsciousDeviantt: {
 	// Button3: Okay!
 	// Hat1: Ow, jeez, my head! What's with all the gravity here?
 	// Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
+	// HatReward: Matthew, there you are! Thanks for finding him. I was beginning to worry that nasty Eridanus kidnapped him... you know him, right?
 }
 
 ReleasedMutant: {

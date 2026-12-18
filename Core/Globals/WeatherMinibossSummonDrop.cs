@@ -7,8 +7,6 @@ namespace FargowiltasSouls.Core.Globals
 {
     public class WeatherMinibossSummonDrop : GlobalNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
-
         public override void ModifyGlobalLoot(GlobalLoot globalLoot)
         {
             globalLoot.Add(ItemDropRule.ByCondition(new PortableAntColonyDropCondition(), ModContent.ItemType<PortableAntColony>(), 40));

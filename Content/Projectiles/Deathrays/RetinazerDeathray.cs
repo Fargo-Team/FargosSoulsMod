@@ -182,7 +182,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             for (int i = 0; i < 12; i++)
                 controlPoints.Add(Vector2.Lerp(laserStart, laserEnd, i / (float)(12 - 1f)));
 
-            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 50, BlendState.AlphaBlend);
+            FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), WidthFunction, ColorFunction, Vector2.Zero, Deathray.Shader, 20, BlendState.AlphaBlend);
 
             electricityParticleRenderer.Settings.AnchorPosition = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
             electricityParticleRenderer.Draw(Main.spriteBatch);

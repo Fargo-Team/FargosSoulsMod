@@ -11,7 +11,6 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
 {
     public class PoisonFlamethrower : ModProjectile
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.Flames;
         public override void SetDefaults()
         {

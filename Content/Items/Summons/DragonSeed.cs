@@ -8,7 +8,6 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class DragonSeed : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.Items.Summons.DragonSeed.KEY;
 
         public override void SetStaticDefaults()

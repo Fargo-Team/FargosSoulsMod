@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
 {
     public class AcornSign : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.AcornSign.KEY;
         public override void SetDefaults()
         {

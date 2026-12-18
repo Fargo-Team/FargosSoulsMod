@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
             if (DD2Event.OngoingDifficulty == 3 && EModeDD2Event.IsFinalWave() && !DD2Event.EnemySpawningIsOnHold && !NPC.AnyNPCs(NPCID.DD2Betsy) && !DD2Event.WonThisRun && !DD2Event.LostThisRun)
             {
-                if (BetsyTimer++ > 60)
+                if (BetsyTimer++ > 60 && FargoSoulsUtil.HostCheck)
                 {
                     npc.HideStrikeDamage = true;
                     npc.SimpleStrikeNPC(2 * npc.lifeMax, 1);
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             {
                 BetsyTimer = 0;
             }
-
+            //npc.ai[1] = 2;
         }
 
         public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)

@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.width = 60;
             Projectile.height = 100;
             Projectile.hide = true;
-
+            Projectile.timeLeft = 150;
             Projectile.scale = 0f;
             Projectile.light = 1f;
         }

@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.hostile = true;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-
+            Projectile.timeLeft = 640;
             Projectile.Opacity = 0f;
             Projectile.light = 1f;
         }

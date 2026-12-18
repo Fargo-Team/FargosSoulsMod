@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
- 
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -21,12 +21,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.height = 1;
             Projectile.tileCollide = false;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
+            Projectile.timeLeft = 1000;
         }
 
         public bool hasPlayedLoop;
         public override void AI()
         {
-            Projectile.timeLeft++;
 
             float progress = 0;
 
@@ -68,13 +68,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             }
 
             NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);
-            if (owner == null || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().State != 7)
+            if (owner == null || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().State != 7 || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().SubState < 2)
             {
-                Filters.Scene.Deactivate("CrystalDestructionVortex2");
+                if (!Main.dedServ)
+                    Filters.Scene.Deactivate("CrystalDestructionVortex2");
                 Projectile.Kill();
                 return;
             }
-
+            
             if (!Main.dedServ)
             {
                 if (!Filters.Scene["CrystalDestructionVortex2"].IsActive())
@@ -84,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 Filters.Scene["CrystalDestructionVortex2"].GetShader().UseIntensity(5f).UseProgress(progress)
                     .UseTargetPosition(Projectile.Center).UseOpacity(0.1f);
             }
-
+            owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().heldProj = Projectile.whoAmI;
             if (Projectile.ai[1]++ % 14 == 0)
             {
                 //SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop, Projectile.Center);
@@ -99,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     {
                         float dist = p.Distance(Projectile.Center);
                         if (dist > 1000)
-                            return;
+                            continue;
 
                         float dragSpeed = dist / 80;
                         if (p.velocity.Y != 0 && !Collision.SolidCollision(p.position + Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed, p.width, p.height))

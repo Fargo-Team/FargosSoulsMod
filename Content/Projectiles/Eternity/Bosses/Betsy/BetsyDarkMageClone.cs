@@ -24,6 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.height = 40;
             Projectile.tileCollide = false;
             Projectile.light = 1f;
+            Projectile.timeLeft = 1000;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
 
@@ -61,27 +62,30 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     if (Projectile.frame > 7)
                         Projectile.frame = 5;
                 }
-
-                Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
-                SparkParticleEmitter.SpawnSpark(new()
-                {
-                    SpawnPosition = Projectile.Center + new Vector2(-15 * Projectile.direction, 5) - 3 * sparkDir,
-                    Velocity = -3 * sparkDir,
-                    DrawColor = Color.Pink * 0.6f,
-                    Scale = new(0.2f),
-                    Lifetime = 8
-                });
-
+                if (Main.netMode != NetmodeID.Server) {
+                    Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = Projectile.Center + new Vector2(-15 * Projectile.direction, 5) - 3 * sparkDir,
+                        Velocity = -3 * sparkDir,
+                        DrawColor = Color.Pink * 0.6f,
+                        Scale = new(0.2f),
+                        Lifetime = 8
+                    });
+                }
                 Vector2 chargeCenter = Projectile.Center - 100 * Vector2.UnitY;
                 float scale = MathHelper.Clamp(timer / 240f, 0f, 2f);
                 if (timer % 90 == 1)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge, Projectile.Center);
-                    FargoSoulsUtil.DustRing(chargeCenter, 20, DustID.UltraBrightTorch, 3 * scale, scale: scale);
+                    if (Main.netMode != NetmodeID.Server)
+                    {
+                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge, Projectile.Center);
+                        FargoSoulsUtil.DustRing(chargeCenter, 20, DustID.UltraBrightTorch, 3 * scale, scale: scale);
+                    }
                     Projectile.ai[2] = -30;
                 }
 
-                if (timer % 2 == 0)
+                if (timer % 2 == 0 && Main.netMode != NetmodeID.Server)
                 {
                     float r = Main.rand.NextFloat(0f, MathHelper.TwoPi);
                     ElectricSpark.Spawn(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -5 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.5f * scale, 10);
@@ -92,13 +96,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 5; i++)
-                SoundEngine.PlaySound(SoundID.DD2_DarkMageDeath with { Volume = 2f }, Projectile.Center);
-            for (int i = 0; i < 3; i++)
-            {
-                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, 20 * Vector2.UnitY, Main.rand.Next(1009, 1020));
+            if (Main.netMode != NetmodeID.Server) {
+                for (int i = 0; i < 5; i++)
+                    SoundEngine.PlaySound(SoundID.DD2_DarkMageDeath with { Volume = 2f }, Projectile.Center);
+                for (int i = 0; i < 3; i++)
+                {
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, 20 * Vector2.UnitY, Main.rand.Next(1009, 1020));
+                }
             }
-
             base.OnKill(timeLeft);
         }
 

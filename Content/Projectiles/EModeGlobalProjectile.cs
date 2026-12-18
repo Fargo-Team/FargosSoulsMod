@@ -887,6 +887,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.tileCollide = false;
                     }
                     break;
+                case ProjectileID.DD2BetsyFireball:
+                    if (Main.netMode != NetmodeID.SinglePlayer && NPC.FindFirstNPC(NPCID.DD2Betsy) is int whoami && whoami >= 0 && Main.npc[whoami].GetGlobalNPC<Betsy>() is Betsy betsy && betsy.State == 8)
+                    {
+                        projectile.extraUpdates = 1;
+                    }
+                    break;
                 default:
                     break;
 

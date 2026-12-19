@@ -1,14 +1,20 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell;
+﻿using Daybreak.Common.Rendering;
+using FargowiltasSouls.Common.Graphics;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -18,6 +24,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {
     public class Demons : EModeNPCBehaviour
     {
+        private static Vector4[] FireTrailPalette_Default => [Color.OrangeRed.ToVector4(), Color.Orange.ToVector4(), Color.Orange.ToVector4(), Color.Yellow.ToVector4(), Color.LightYellow.ToVector4()];
+        private static Vector4[] FireTrailPalette_Shadowflame => [new Color(68, 1, 130).ToVector4(), new Color(87, 8, 161).ToVector4(), new Color(87, 8, 161).ToVector4(), new Color(102, 18, 181).ToVector4(), new Color(113, 24, 196).ToVector4()];
+        private static Asset<Texture2D> EyeGlintStarTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.BigSparkle.Asset;
+
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
             NPCID.Demon,
             NPCID.VoodooDemon,
@@ -26,8 +36,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
         public int Counter;
         public float Angle;
+        public float FireballTrailScale;
+        public float FireballTrailOpacity;
+        public float EyeGlintIntensity;
+
         public override void SetDefaults(NPC npc)
         {
+            NPCID.Sets.TrailCacheLength[NPCID.Demon] = 10;
+            NPCID.Sets.TrailCacheLength[NPCID.VoodooDemon] = 10;
+
             if (npc.type == NPCID.RedDevil)
             {
                 if (npc.knockBackResist > 0.2f)
@@ -81,6 +98,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
             if (npc.type == NPCID.Demon || npc.type == NPCID.VoodooDemon)
             {
+                for (int i = npc.oldPos.Length - 1; i > 0; i--)
+                    npc.oldPos[i] = npc.oldPos[i - 1];
+                npc.oldPos[0] = npc.position + npc.netOffset;
 
                 if (npc.HasPlayerTarget && Main.hardMode)
                 {
@@ -108,9 +128,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     int endTime = 10;
                     if (timer < windupTime) // windup
                     {
-                        if (timer == 2 && FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
-                                0, 0, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
+                        UpdateFireballTrail(0.18f, 0.18f);
+                        UpdateEyeGlint(0.18f);
+
+                        int dustAmt = Main.rand.Next(1, 3);
+                        for (int i = 0; i < dustAmt; i++)
+                        {
+                            Vector2 pos = npc.Center + (Main.rand.NextVector2Circular(npc.width, npc.height) * 0.5f);
+                            Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: npc.scale * Main.rand.NextFloat(1.8f, 2.4f));
+                            d.velocity -= npc.velocity * 0.3f;
+                            d.noGravity = true;
+                            if (Main.rand.NextBool(3))
+                            {
+                                d = Dust.NewDustPerfect(pos, DustID.Smoke, newColor: new Color(120, 120, 120), Alpha: 100, Scale: npc.scale * Main.rand.NextFloat(0.8f, 1.8f));
+                                d.velocity -= npc.velocity * 0.52f;
+                                d.noGravity = true;
+                            }
+                        }
 
                         Vector2 angle = Main.player[npc.target].DirectionTo(npc.Center).X.NonZeroSign() * Vector2.UnitX; //.RotatedBy(Angle);
                         npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
@@ -150,6 +184,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 else
                 {
                     npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
+                    UpdateFireballTrail(0.07f, 0.07f, 0f, 0f);
+                    UpdateEyeGlint(0.12f, 0f);
                 }
             }
             else if (npc.type == NPCID.RedDevil)
@@ -281,6 +317,89 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             base.ModifyNPCLoot(npc, npcLoot);
             FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Blindfold, 50));
+        }
+
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (npc.type == NPCID.Demon || npc.type == NPCID.VoodooDemon)
+            {
+                float radius = npc.width * 0.6f * FireballTrailScale;
+                float maxOpacity = npc.Opacity * 0.7f * FireballTrailOpacity;
+                Vector2[] anchorPoints = new Vector2[NPCID.Sets.TrailCacheLength[npc.type]];
+                float[] opacities = new float[NPCID.Sets.TrailCacheLength[npc.type]];
+
+                for (int i = 0; i < NPCID.Sets.TrailCacheLength[npc.type]; i++)
+                {
+                    var oldOpacity = maxOpacity * (NPCID.Sets.TrailCacheLength[npc.type] - (float)i) / NPCID.Sets.TrailCacheLength[npc.type];
+                    Vector2 oldCenter = npc.oldPos[i] + npc.Size * 0.5f;
+                    anchorPoints[i] = oldCenter;
+                    opacities[i] = oldOpacity;
+                }
+
+                Effect shader = ShaderEffect.Projectiles.HellFireballShader.Asset.Value;
+                shader.Parameters["time"].SetValue(Main.GlobalTimeWrappedHourly);
+                shader.Parameters["radius"].SetValue(radius);
+                shader.Parameters["paletteLimit"].SetValue(7);
+                shader.Parameters["paletteLerpStrength"].SetValue(2f);
+                shader.Parameters["screenPosition"].SetValue(screenPos);
+                shader.Parameters["screenSize"].SetValue(Main.ScreenSize.ToVector2());
+                shader.Parameters["anchorPoints"].SetValue(anchorPoints);
+                shader.Parameters["opacities"].SetValue(opacities);
+                shader.Parameters["palette"].SetValue(FireTrailPalette_Default);
+
+                Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
+                Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.PointWrap;
+
+                Texture2D blackTile = TextureAssets.BlackTile.Value;
+                Rectangle rekt = new((int)(Main.screenWidth * 0.5f), (int)(Main.screenHeight * 0.5f), Main.screenWidth, Main.screenHeight);
+
+                spriteBatch.End(out var snapshot);
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, Main.Rasterizer, shader, Main.GameViewMatrix.TransformationMatrix);
+
+                if (FireballTrailScale > 0.05f && FireballTrailOpacity > 0.05f)
+                    spriteBatch.Draw(blackTile, rekt, null, default, 0f, blackTile.Size() * 0.5f, 0, 0f);
+
+                spriteBatch.End();
+                spriteBatch.Begin(snapshot);
+
+                Texture2D baseTexture = TextureAssets.Npc[npc.type].Value;
+                Vector2 drawPosition = npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY;
+                SpriteEffects effects = npc.spriteDirection > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                Color demonColor = Color.Lerp(drawColor, new Color(30, 30, 30), MathHelper.Clamp(FireballTrailOpacity, 0f, 1f));
+                spriteBatch.Draw(baseTexture, drawPosition, npc.frame, npc.GetAlpha(demonColor), npc.rotation, npc.frame.Size() * 0.5f, npc.scale, effects, 0f);
+
+                if (EyeGlintIntensity > 0.06f)
+                {
+                    Color eyeGlintCoreColor = Color.Lerp(Color.Orange, Color.White, 0.8f);
+                    Vector2 eyeGlintDrawPosition = drawPosition + new Vector2(12f * npc.spriteDirection, -11f).RotatedBy(npc.rotation);
+                    float eyeGlintPulse = MathHelper.Lerp(0.8f, 1.12f, MathF.Sin((float)((Main.timeForVisualEffects + npc.whoAmI) / 60f)) * 0.5f + 0.5f);
+
+                    spriteBatch.End();
+                    spriteBatch.Begin(SpriteSortMode.Deferred, CustomBlendStates.Subtractive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                    for (int i = 0; i < 2; i++)
+                        spriteBatch.Draw(EyeGlintStarTexture.Value, eyeGlintDrawPosition, null, npc.GetAlpha(Color.White), npc.rotation, EyeGlintStarTexture.Value.Size() * 0.5f, npc.scale * EyeGlintIntensity * eyeGlintPulse * 1.24f, 0, 0f);
+                    spriteBatch.End();
+                    spriteBatch.Begin(snapshot);
+
+                    spriteBatch.Draw(EyeGlintStarTexture.Value, eyeGlintDrawPosition, null, (npc.GetAlpha(Color.Orange) * 0.84f) with { A = 0 }, npc.rotation, EyeGlintStarTexture.Size() * 0.5f, npc.scale * EyeGlintIntensity * eyeGlintPulse, 0, 0f);
+                    spriteBatch.Draw(EyeGlintStarTexture.Value, eyeGlintDrawPosition, null, (npc.GetAlpha(eyeGlintCoreColor)) with { A = 0 }, npc.rotation, EyeGlintStarTexture.Size() * 0.5f, npc.scale * 0.48f * EyeGlintIntensity * eyeGlintPulse, 0, 0f);
+                }
+
+                return false;
+            }
+
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+        }
+
+        private void UpdateFireballTrail(float scaleRate, float opacityRate, float? maxScale = null, float? maxOpacity = null)
+        {
+            FireballTrailScale = MathHelper.Lerp(FireballTrailScale, maxScale ?? 1f, scaleRate);
+            FireballTrailOpacity = MathHelper.Lerp(FireballTrailOpacity, maxOpacity ?? 1f, opacityRate);
+        }
+
+        private void UpdateEyeGlint(float scaleRate, float? maxScale = null)
+        {
+            EyeGlintIntensity = MathHelper.Lerp(EyeGlintIntensity, maxScale ?? 1f, scaleRate);
         }
     }
 }

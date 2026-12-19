@@ -119,23 +119,31 @@ namespace FargowiltasSouls.Content.Sky
 
     public class EridanusAffectLighting : ModSystem
     {
-        public float FillProgress;
+        public float progress;
+        public bool shouldFillProgress => Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()) && !Main.gameMenu;
+
         public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
         {
-            if (EridanusSky.isActive && !Main.gameMenu)
-                FillProgress += 0.05f;
-            else FillProgress -= 0.05f;
-            FillProgress = MathHelper.Clamp(FillProgress, 0, 1);
+            if (!shouldFillProgress && progress <= 0)
+                return;
 
-            float tileBrightness = 35f;
+            if (shouldFillProgress)
+                progress += 0.05f;
+            else 
+                progress -= 0.05f;
+            progress = MathHelper.Clamp(progress, 0, 1);
 
-            backgroundColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, Color.White.R * 0.035f, FillProgress);
-            backgroundColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, Color.White.G * 0.035f, FillProgress);
-            backgroundColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, Color.White.B * 0.035f, FillProgress);
+            if (progress > 0f)
+            {
+                backgroundColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, Color.White.R * 0.035f, progress);
+                backgroundColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, Color.White.G * 0.035f, progress);
+                backgroundColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, Color.White.B * 0.035f, progress);
 
-            tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, FillProgress);
-            tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, FillProgress);
-            tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, FillProgress);
+                float tileBrightness = 80f;
+                tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, progress);
+                tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, progress);
+                tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, progress);
+            }
         }
     }
 }

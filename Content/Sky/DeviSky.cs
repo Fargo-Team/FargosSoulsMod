@@ -167,4 +167,35 @@ namespace FargowiltasSouls.Content.Sky
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
         }
     }
+
+    public class DeviLightingSystem : ModSystem
+    {
+        public float progress;
+        public bool shouldFillProgress => Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()) && !Main.gameMenu;
+
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (!shouldFillProgress && progress <= 0)
+                return;
+
+            if (shouldFillProgress)
+                progress += 0.05f;
+            else
+                progress -= 0.05f;
+            progress = MathHelper.Clamp(progress, 0, 1);
+
+            if (progress > 0f)
+            {
+                float backgroundLightingMult = 0.75f;
+                backgroundColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, Color.White.R * backgroundLightingMult, progress);
+                backgroundColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, Color.White.G * backgroundLightingMult, progress);
+                backgroundColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, Color.White.B * backgroundLightingMult, progress);
+
+                float tileBrightness = 170f;
+                tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, progress);
+                tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, progress);
+                tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, progress);
+            }
+        }
+    }
 }

@@ -1,7 +1,8 @@
-using System;
+using Daybreak.Common.Rendering;
 using FargowiltasSouls.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -12,15 +13,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
 {
     public class ImpFireOrb : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.Hellwing);
+        private static Vector4[] FirePalette => [Color.OrangeRed.ToVector4(), Color.Orange.ToVector4(), Color.Orange.ToVector4(), Color.Yellow.ToVector4(), Color.LightYellow.ToVector4()];
+
+        public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.DD2BetsyFireball;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = Main.projFrames[ProjectileID.Hellwing];
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = DemonFireball.TrailLength;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
+
         public int baseWidth = 0;
+
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 16;
@@ -70,8 +74,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
                 d.velocity = d.position.SafeDirectionTo(Projectile.Center) * 3;
                 d.fadeIn = Projectile.scale / 2;
                 d.noGravity = true;
-
-                Projectile.Animate(8);
             }
             else if (Timer == chargeTime)
             {
@@ -121,54 +123,46 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
                 d.noGravity = true;
             }
         }
+
         public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
-        //private static Core.WrapperShaderData<ShaderEffect.Projectiles.HellFireballShader.Parameters> Shader;
+
         public override bool PreDraw(ref Color lightColor)
         {
-            /*float radius = Projectile.width / 2;
-            var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
-            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                return false;
-
-            var maxOpacity = Projectile.Opacity * 0.7f;
-
-            Shader ??= ShaderEffect.Projectiles.HellFireballShader.CreateAutoloadPass();
-
-            Shader.Parameters.colorMult = 7.35f;
-            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.radius = radius;
-            Shader.Parameters.screenPosition = Main.screenPosition;
-            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-
-
-            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-
+            float radius = Projectile.width * 0.25f;
+            float maxOpacity = Projectile.Opacity * 0.7f;
             Vector2[] anchorPoints = new Vector2[ProjectileID.Sets.TrailCacheLength[Type]];
             float[] opacities = new float[ProjectileID.Sets.TrailCacheLength[Type]];
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
                 var oldOpacity = maxOpacity * (ProjectileID.Sets.TrailCacheLength[Type] - (float)i) / (float)ProjectileID.Sets.TrailCacheLength[Type];
-                Vector2 oldCenter = Projectile.oldPos[i] + Projectile.Size / 2;
+                Vector2 oldCenter = Projectile.oldPos[i] + Projectile.Size * 0.5f;
                 anchorPoints[i] = oldCenter;
                 opacities[i] = oldOpacity;
             }
 
-            Shader.Parameters.anchorPoints = anchorPoints;
-            Shader.Parameters.opacities = opacities;
+            Effect shader = ShaderEffect.Projectiles.HellFireballShader.Asset.Value;
+            shader.Parameters["time"].SetValue(Main.GlobalTimeWrappedHourly);
+            shader.Parameters["radius"].SetValue(radius);
+            shader.Parameters["paletteLimit"].SetValue(7);
+            shader.Parameters["screenPosition"].SetValue(Main.screenPosition);
+            shader.Parameters["screenSize"].SetValue(Main.ScreenSize.ToVector2());
+            shader.Parameters["anchorPoints"].SetValue(anchorPoints);
+            shader.Parameters["opacities"].SetValue(opacities);
+            shader.Parameters["palette"].SetValue(FirePalette);
 
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
-            Shader.Apply();
-            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);*/
-            Texture2D t = TextureAssets.Projectile[Type].Value;
-            SpriteEffects dir = Projectile.spriteDirection < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), Projectile.GetDefaultFrame(), Projectile.GetAlpha(lightColor), Projectile.rotation, Projectile.GetDefaultFrame().Size() / 2f, Projectile.scale, dir);
-            //FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.PointWrap;
+
+            Texture2D blackTile = TextureAssets.BlackTile.Value;
+            Rectangle rekt = new((int)(Main.screenWidth * 0.5f), (int)(Main.screenHeight * 0.5f), Main.screenWidth, Main.screenHeight);
+
+            using (Main.spriteBatch.Scope())
+            {
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, Main.Rasterizer, shader, Main.GameViewMatrix.TransformationMatrix);
+                Main.spriteBatch.Draw(blackTile, rekt, null, default, 0f, blackTile.Size() * 0.5f, 0, 0f);
+                Main.spriteBatch.End();
+            }
 
             return false;
         }

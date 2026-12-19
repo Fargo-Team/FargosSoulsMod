@@ -116,4 +116,36 @@ namespace FargowiltasSouls.Content.Sky
             //return new Color(Vector4.Lerp(new Vector4(1f, 0.9f, 0.6f, 1f), inColor.ToVector4(), 1f - intensity));
         }
     }
+
+    public class AbomLightingSystem : ModSystem
+    {
+        public float progress;
+        public bool shouldFillProgress => Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && !Main.gameMenu;
+
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (!shouldFillProgress && progress <= 0)
+                return;
+
+            if (shouldFillProgress)
+                progress += 0.05f;
+            else
+                progress -= 0.05f;
+            progress = MathHelper.Clamp(progress, 0, 1);
+
+            if (progress > 0f)
+            {
+                // Should be similar to Vanilla's eclipse BG colors.
+                Vector3 backgroundLightingMult = new(0.075f, 0.4f, 0.1f);
+                backgroundColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, 1f - backgroundLightingMult.X, progress);
+                backgroundColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, 1f - backgroundLightingMult.Y, progress);
+                backgroundColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, 1f - backgroundLightingMult.Z, progress);
+
+                float tileBrightness = 170f;
+                tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, progress);
+                tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, progress);
+                tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, progress);
+            }
+        }
+    }
 }

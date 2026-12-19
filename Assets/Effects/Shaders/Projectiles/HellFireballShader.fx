@@ -1,29 +1,33 @@
 ﻿sampler diagonalNoise : register(s1);
 
-float colorMult;
+float paletteLimit;
+float paletteLerpStrength;
 float time;
-
+float radius;
 float2 screenPosition;
 float2 screenSize;
 
 float2 anchorPoints[10];
 float opacities[10];
-float radius;
+float4 palette[5];
 
-float4 darkRed = float4(0.5, 0.05, 0.0, 1.0);
-float4 orange = float4(1.0, 0.35, 0.0, 1.0);
-float4 yellow = float4(1.2, 1.0, 0.25, 1.0);
-
-float InverseLerp(float a, float b, float t)
+float inverseLerp(float a, float b, float t)
 {
     return saturate((t - a) / (b - a));
 }
 
+float4 paletteLerp(float interpolant)
+{
+    // These 3s should be 2 less than the length of the palette array.
+    int startIndex = clamp(interpolant * 3, 0, 3);
+    int endIndex = startIndex + 1;
+    return lerp(palette[startIndex], palette[endIndex], frac(interpolant * 5));
+}
+
 float4 GetColor(float radius, float baseOpacity, float4 sampleColor, float textureMesh, float worldDistance)
 {
-    
     float noiseRadius = radius * (1.0 + (textureMesh - 0.5) * 0.35);
-    float fogFalloff = InverseLerp(noiseRadius * 2.8, noiseRadius * 0.2, worldDistance);
+    float fogFalloff = inverseLerp(noiseRadius * 2.8, noiseRadius * 0.2, worldDistance);
 
     float opacity = fogFalloff * (0.5 + (textureMesh * 2.2));
     opacity *= baseOpacity;
@@ -33,14 +37,8 @@ float4 GetColor(float radius, float baseOpacity, float4 sampleColor, float textu
 
     float colorLerp = saturate(fogFalloff * 1.1);
     colorLerp *= opacity;
-    float4 color;
-
-    if (colorLerp < 0.5)
-        color = lerp(darkRed, orange, colorLerp * 2);
-    else
-        color = lerp(orange, yellow, (colorLerp - 0.5) * 2);
-
-    color *= 1.0 - pow(abs(textureMesh - 0.4), 2.2);
+    float4 color = paletteLerp(paletteLerpStrength * colorLerp * 1.0 - pow(abs(textureMesh - 0.4), 2.2));
+    //color *= 1.0 - pow(abs(textureMesh - 0.4), 2.2);
     color *= pow(abs(textureMesh), 0.25);
 
     return lerp(sampleColor, color, opacity);
@@ -49,15 +47,13 @@ float4 GetColor(float radius, float baseOpacity, float4 sampleColor, float textu
 float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) : COLOR0
 {
     // pixelate
-    float pixelationLevel = screenSize * 0.5;
+    float2 pixelationLevel = screenSize * 0.5;
     uv = floor(uv * pixelationLevel) / pixelationLevel;
     
-    float2 worldUV = screenPosition + screenSize * uv;
-
     float adjustedTime = time * 0.7;
 
+    float2 worldUV = screenPosition + screenSize * uv;
     float2 pixelatedUV = worldUV / screenSize;
-
     float2 noiseUV = pixelatedUV;
 
     float2 vec1 = float2(0.56, 1.2);
@@ -65,18 +61,19 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     float2 vec3 = float2(0.8, 0.3);
 
     float noise1 = tex2D(diagonalNoise, frac(noiseUV * 2.7 + vec1 * adjustedTime)).g;
-    float noise2 = tex2D(diagonalNoise, frac(noiseUV * 1.83 + vec2 * adjustedTime)).g;
+    float noise2 = tex2D(diagonalNoise, frac(noiseUV * 1.44 + vec2 * adjustedTime)).g;
     float noise3 = tex2D(diagonalNoise, frac(noiseUV * 2.44 + vec3 * adjustedTime)).g;
     float textureMesh = (noise1 + noise2 + noise3) / 3.0;
-    
-    
-    float4 color;
+
+    float4 color = float4(0, 0, 0, 0);
     for (int i = 0; i < 10; i++)
     {
         float worldDistance = distance(worldUV, anchorPoints[i]);
         color += GetColor(radius, opacities[i], sampleColor, textureMesh, worldDistance);
     }
-    return color;
+    
+    float4 quantizedReturnColor = floor(color * paletteLimit) / (paletteLimit - 1);
+    return quantizedReturnColor;
 }
 
 technique Technique1

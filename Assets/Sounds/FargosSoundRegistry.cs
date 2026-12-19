@@ -37,9 +37,10 @@ namespace FargowiltasSouls.Assets.Sounds
         // accessories
         public static readonly SoundStyle ZaWarudo = new(AccessoriesPath + "ZaWarudo");
         public static readonly SoundStyle ChargeSound = new SoundStyle(AccessoriesPath + "ChargeSound") with { Volume = 0.5f };
-        public static readonly SoundStyle SDFPunchHit = new SoundStyle(AccessoriesPath + "SDFPunchHit");
-        public static readonly SoundStyle ShurikenGenerate = new SoundStyle(AccessoriesPath + "shurikengenerate");
-        public static readonly SoundStyle ShurikenThrow = new SoundStyle(AccessoriesPath + "shurikenthrow");
+        public static readonly SoundStyle SDFPunchHit = new(AccessoriesPath + "SDFPunchHit");
+        public static readonly SoundStyle ShurikenGenerate = new(AccessoriesPath + "shurikengenerate");
+        public static readonly SoundStyle ShurikenThrow = new(AccessoriesPath + "shurikenthrow");
+        public static readonly SoundStyle ShellSmash = new(AccessoriesPath + "ShellSmash");
 
         // weapons
         public static readonly SoundStyle DiffractorStart = new(WeaponsPath + "DiffractorStart");
@@ -68,7 +69,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle TrojanSnowballSplat = new SoundStyle(SoundsPath + "Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3] };
         public static readonly SoundStyle TrojanCannon = new(SoundsPath + "Challengers/Trojan/TrojanCannon");
         public static readonly SoundStyle Minigun = new(SoundsPath + "Challengers/Trojan/Minigun");
-        public static readonly SoundStyle TrojanHookLoop = new SoundStyle(SoundsPath + "Challengers/Trojan/TrojanHookLoop");
+        public static readonly SoundStyle TrojanHookLoop = new(SoundsPath + "Challengers/Trojan/TrojanHookLoop");
         public static readonly SoundStyle TrojanHookTelegraph = new(SoundsPath + "Challengers/Trojan/TrojanHookTelegraph");
         public static readonly SoundStyle TrojanSummon = new(SoundsPath + "Challengers/Trojan/TrojanSummon");
         public static readonly SoundStyle TrojanStep = new(SoundsPath + "Challengers/Trojan/TrojanStep");
@@ -177,10 +178,10 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle TyrantUnburrow = new(SoundsPath + "Enemies/Tyrantlion/TyrantUnburrow");
 
         // Enemies
-        public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
-        public static readonly SoundStyle RavenSwoop = new SoundStyle(SoundsPath + "Enemies/RavenSwoop");
-        public static readonly SoundStyle RumbleShort = new SoundStyle(SoundsPath + "Enemies/RumbleShort");
-        public static readonly SoundStyle DragonSnatcherScream = new SoundStyle(SoundsPath + "Enemies/SnatcherScream");
+        public static readonly SoundStyle SnowElementalCharge = new(SoundsPath + "Enemies/SnowElementalCharge");
+        public static readonly SoundStyle RavenSwoop = new(SoundsPath + "Enemies/RavenSwoop");
+        public static readonly SoundStyle RumbleShort = new(SoundsPath + "Enemies/RumbleShort");
+        public static readonly SoundStyle DragonSnatcherScream = new(SoundsPath + "Enemies/SnatcherScream");
 
         // squirrel workshop
 

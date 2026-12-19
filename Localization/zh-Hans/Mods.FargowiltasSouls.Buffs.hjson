@@ -680,13 +680,13 @@ BabyNatureBuff: {
 }
 
 MiniCoffinBuff: {
-	// DisplayName: Pocket Coffin
-	// Description: A Pocket Coffin stalks you
+	DisplayName: 迷你棺材
+	Description: 微型咒缚灵棺正跟着你
 }
 
 MiniTrojanSquirrelBuff: {
-	// DisplayName: Trojan Squirrel
-	// Description: A miniature squirrel mech treads behind you
+	DisplayName: 微型特洛伊松鼠
+	Description: 微型特洛伊松鼠正跟着你
 }
 
 BabyEarthBuff: {

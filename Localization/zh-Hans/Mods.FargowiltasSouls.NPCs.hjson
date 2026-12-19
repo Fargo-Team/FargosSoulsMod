@@ -148,7 +148,7 @@ MutantBoss_April.DisplayName: 弑神者，亚利姆
 
 MutantBoss: {
 	DisplayName: 突变体
-	SurviveText: 复活！
+	SurviveText: 撑住！
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
@@ -460,7 +460,7 @@ Tyrantlion: {
 
 BloodPuddle.DisplayName: 血泊
 SoulVortex.DisplayName: 灵魂漩涡
-CactusMimic.DisplayName: 仙人掌魔法阵
+CactusMimic.DisplayName: 仙人掌模仿者
 BowlingSpit.DisplayName: 滚动唾液
 TavernkeepPortal.DisplayName: 酒馆传送门
 GoblinFlag.DisplayName: 哥布林旗

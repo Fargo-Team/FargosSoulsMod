@@ -9,8 +9,8 @@ AccursedSarcophagusBuff: {
 }
 
 BabyAbomBuff: {
-	DisplayName: Малыш Отвратт
-	Description: Кикфлип на косе
+	DisplayName: Мини Отти
+	Description: Жутко летает с косою в руках
 }
 
 BabySilhouetteBuff: {
@@ -25,7 +25,7 @@ BiteSizeBaronBuff: {
 
 ChibiDeviBuff: {
 	DisplayName: Чиби Деви
-	Description: Она заинтересована в «вас»
+	Description: Болтает при любой возможности
 }
 
 MutantSpawnBuff: {
@@ -679,23 +679,23 @@ EridinisBuff: {
 }
 
 BabyNatureBuff: {
-	DisplayName: Дитя Природы
-	Description: Дитя Природы следует за вами
+	DisplayName: Гидрёныш
+	Description: Гидрёныш следует за вами
 }
 
 MiniCoffinBuff: {
-	DisplayName: Скромный Саркофаг
-	Description: Миниатюрный Скверный Саркофаг следует за вами
+	DisplayName: Карманный Саркофаг
+	Description: Карманный Саркофаг следит за вами
 }
 
 MiniTrojanSquirrelBuff: {
-	DisplayName: Миниатюрная троянская белка
-	Description: Миниатюрная троянская белка следует за вами
+	DisplayName: Троянская белка
+	Description: Миниатюрная робобелка следует за вами
 }
 
 BabyEarthBuff: {
-	DisplayName: Дитя Земли
-	Description: Дитя Земли следует за вами
+	DisplayName: Земля
+	Description: Ребёнка чемпиона Земли зовут... Земля?!
 }
 
 DynamiteSquirrelBuff: {

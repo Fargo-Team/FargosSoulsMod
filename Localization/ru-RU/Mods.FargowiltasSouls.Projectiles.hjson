@@ -483,7 +483,7 @@ MutantTrueEyeS.DisplayName: Истинный глаз Мутанта
 MutantTrueEyeSphere.DisplayName: Призрачная сфера
 MutantTyphoon.DisplayName: Бритвенный тайфун
 AccursedSarcophagus.DisplayName: Проклятый Саркофаг
-BabyAbom.DisplayName: Малыш Отвратикк
+BabyAbom.DisplayName: Мини Отти
 BabySilhouette.DisplayName: Малыш силуэт
 BiteSizeBaron.DisplayName: Барон на зубок
 ChibiDevi.DisplayName: Чиби Деби
@@ -910,10 +910,10 @@ AbomMinionStyxGazer.DisplayName: Душа созерцателя Стикс
 DragonSupportMinion.DisplayName: Тартарийский дракон
 DragonSupportFireball.DisplayName: Тартарийский шар огня
 Eridinis.DisplayName: Минидан
-BabyNature.DisplayName: Дитя Природы
-MiniCoffin.DisplayName: Скромный Саркофаг
-MiniTrojanSquirrel.DisplayName: Миниатюрная троянская белка
-BabyEarth.DisplayName: Дитя Земли
+BabyNature.DisplayName: Гидрёныш
+MiniCoffin.DisplayName: Карманный Саркофаг
+MiniTrojanSquirrel.DisplayName: Троянская белка
+BabyEarth.DisplayName: Земля
 ProbeLaserHostile.DisplayName: Смертельный лазер
 Rambo.DisplayName: Рэмбо
 TreeChainsawProj.DisplayName: Деревянная бензопила
@@ -933,7 +933,7 @@ MeltedSnowPile.DisplayName: Кучка тающего снега
 WriggleFly.DisplayName: Муха
 GelatinMinion.DisplayName: Желатиновый субъект
 GelatinCrystalProj.DisplayName: Желатиновый кристалл
-BabyBaron.DisplayName: Малыш Барон
+BabyBaron.DisplayName: Баронет
 GoblinArrow.DisplayName: Деревянная стрела
 ChaosBall.DisplayName: Шар хаоса
 GoblinSword.DisplayName: Меч

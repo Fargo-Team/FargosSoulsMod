@@ -1,12 +1,17 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -24,7 +29,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
 
         float displayMaxTime;
-
+        public Vector2 offset = Vector2.Zero;
+        public override void OnSpawn(IEntitySource source)
+        {
+            offset.X = Main.rand.Next(-3,3);
+            offset.Y = Main.rand.Next(-3, 3);
+        }
         public override void AI()
         {
             Vector2? vector78 = null;
@@ -121,6 +131,41 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
             if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.MutantPrimeShader.Parameters>? Deathray;
+        public float WidthFunction(float x)
+        {
+            float width = Projectile.width * Projectile.scale * 2f;
+            float s = 0.08f;
+            if (x < s)
+                return MathHelper.SmoothStep(width * 0.1f, width, x / s);
+            return width;
+        }
+        public static Color ColorFunction(float x)
+        {
+            var col = new Color(255, 160, 125, 255);
+            return col;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.Techno1Noise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            Deathray ??= ShaderEffect.Trails.MutantPrimeShader.CreateAutoloadPass();
+            Deathray.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Deathray.Parameters.mainColor = new Vector4(0.929f, 0.337f, 0.337f, 1);
+            Deathray.Parameters.offset = offset;
+            Deathray.Parameters.Photosensitive = ClientConfig.Instance.PhotosensitivityMode;
+
+            Deathray.Apply();
+
+            List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
+
+            FargoSoulsUtil.RenderTrail(laserPositions.ToArray(), WidthFunction, ColorFunction, Projectile.Size * 0, Deathray.Shader, 10, CustomBlendStates.LightenOnly);
+
+            return false;
         }
     }
 }

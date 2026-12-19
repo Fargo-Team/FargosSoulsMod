@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.position -= Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;
         }
-        private static Core.WrapperShaderData<ShaderEffect.Projectiles.MutantDeathrayTelegraph.Parameters> Deathray;
+        private static Core.WrapperShaderData<ShaderEffect.Projectiles.MutantDeathrayTelegraph.Parameters>? Deathray;
         private float startOpacity = 1;
         private float endOpacity = 0;
         private float multOpacity;

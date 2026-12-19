@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (Projectile.alpha < 0)
                     Projectile.alpha = 0;
 
-                SpinAmt += MathHelper.Pi / (Projectile.ai[1] >= 60 ? 20f : 30f);
+                SpinAmt += MathHelper.Pi / (Projectile.ai[1] >= 60 ? 30f : 40f);
                 float spinDist = MathF.Sin(Projectile.ai[1] / 105f) * BaseDistance;
                 Projectile.Center = mutant.Center + Vector2.UnitX.RotatedBy(SpinAmt) * spinDist;
                 Projectile.velocity = Vector2.Zero;
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
             else if (Projectile.ai[1] < spinEndTime)
             {
-                SpinAmt += MathHelper.Pi / 16f;
+                SpinAmt += MathHelper.Pi / 20f;
                 if ((Projectile.ai[1] - 105f) % 30 == 29) SpinAmt += MathHelper.Pi / 45f;
 
                 float spinDist = BaseDistance + MathF.Abs(MathF.Sin(MathHelper.TwoPi * Projectile.ai[1] / 105f)) * 50f;

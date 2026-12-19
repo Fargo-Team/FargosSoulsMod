@@ -26,9 +26,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 7;
-            Projectile.width = 38;
-            Projectile.height = 38;
+            Projectile.width = 32;
+            Projectile.height = 32;
             Projectile.alpha = 0;
             Projectile.hostile = true;
             Projectile.timeLeft = 600;

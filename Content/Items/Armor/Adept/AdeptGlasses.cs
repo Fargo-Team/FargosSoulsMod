@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Adept
     [AutoloadEquip(EquipType.Head)]
     public class AdeptGlasses : SoulsItem
     {
-        public static int CritBonus => 15;
+        public static int CritBonus => 25;
         public static int CritBonusAlly => 10;
         public static int DefenseBonus => 5;
         public static float DamageBonus => 0.10f;

@@ -58,7 +58,7 @@ ClientConfig: {
 		Label: Skill Menu X
 		Tooltip:
 			'''
-			The x-position of the Active Kill Menu UI
+			The x-position of the Active Skill Menu UI
 			Measured from the right side of the screen
 			'''
 	}

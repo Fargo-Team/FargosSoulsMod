@@ -182,6 +182,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }, 0.7f);
                 }
             }
+            else
+            {
+                Color color = Empowered ? Main.hslToRgb(MathHelper.Lerp(0f, 120f, visualTimeOffset) / 360f, 0.9f, 0.5f) : Main.hslToRgb(Main.rand.NextFloat(70f, 140f) / 360f, 0.9f, 0.5f); ;
+
+                // Emit sparks as it flies
+                if (Main.rand.NextFloat() < 0.4f)
+                {
+                    Vector2 pos = Projectile.Center + Vector2.UnitX.RotatedByRandom(MathHelper.Pi) * 30f;
+                    Vector2 vel = Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(0.6f) * Main.rand.NextFloat(3f, 6f);
+
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = pos,
+                        Lifetime = 20,
+                        DrawColor = color,
+                        Scale = new(Main.rand.NextFloat(0.3f, 0.6f)),
+                        Velocity = vel,
+                    });
+                }
+            }
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -1,4 +1,8 @@
-﻿using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Core;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -18,7 +22,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         ref float TargetID => ref Projectile.ai[0];
         ref float Timer => ref Projectile.ai[1];
         NPC? Target;
-        bool TargetExists => Target != null && Target.Alive();
         Vector2 OriginalVelocity;
         float maxSpeed;
         Vector2 GoalPos;
@@ -40,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.scale = 1f;
-            Projectile.timeLeft = 120;
+            Projectile.timeLeft = 360;
             Projectile.penetrate = -1;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.ignoreWater = true;
@@ -81,10 +84,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            for (int i = 0; i < 3; i++)
+            {
+                Color c = Color.Lerp(new Color(255, 100, 100), Color.Red, Main.rand.NextFloat()) * 1.5f;
+                Vector2 s = new(Main.rand.NextFloat(0.4f, 1.2f));
+                ParticleSpawnSettings spawninfo = new()
+                {
+                    SpawnPosition = Projectile.Center,
+                    Velocity = Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(0.4f) * Main.rand.NextFloat(4f, 12f),
+                    DrawColor = c,
+                    Scale = s,
+                    Lifetime = 40
+                };
+                SparkParticleEmitter.SpawnSpark(spawninfo);
+            }
+
             Projectile.position += Projectile.velocity / 2;
             Projectile.noEnchantmentVisuals = true;
             Projectile.velocity = Vector2.Zero;
-            Projectile.timeLeft = 18;
+            Projectile.timeLeft = 10;
             Projectile.damage = 0;
             Timer = -1;
             Projectile.netUpdate = true;
@@ -115,9 +133,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Color c = new Color(255, 50, 50, 255);
             Color c2 = new Color(255, 200, 200) * 0.5f;
-
-            Color color = Main.hslToRgb(0f / 360f, 1f, 0.75f);
-            Color color2 = Main.hslToRgb(25f / 360f, 1f, 0.6f) * 0.5f;
 
             return Color.Lerp(c, c2, completionRatio);
         }

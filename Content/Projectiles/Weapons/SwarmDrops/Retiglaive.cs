@@ -40,8 +40,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         bool drawAfterImg = true;
         float curveDir;
         float curveStr;
-        float glowFactor = 0.5f;
-        float orbFactor = 0.5f;
 
         float orbitAngle;
         float FanGap = 0.6f;
@@ -327,10 +325,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         }
 
                         Projectile.velocity -= (n.Center - Projectile.Center).SafeNormalize(Vector2.One);
-                        AfterShotTimer += (int)(afterShotTime);
+                        AfterShotTimer += (int)(afterShotTime / 2f);
                         AfterShotVelocity += Projectile.SafeDirectionTo(n.Center) * 20;
 
-                        // Visuals here
+                        for (var i = 0; i < 3; i++)
+                        {
+                            ParticleSpawnSettings spawninfo = new()
+                            {
+                                SpawnPosition = Projectile.Center,
+                                Velocity = (n.Center - Projectile.Center) * 0.02f + Main.rand.NextVector2Circular(5, 0),
+                                DrawColor = Color.Red,
+                                Scale = new(0.75f),
+                                Lifetime = 25
+                            };
+                            SparkParticleEmitter.SpawnSpark(spawninfo);
+                            SparkParticleEmitter.SpawnSpark(spawninfo with { DrawColor = Color.White, Scale = new(0.3f) });
+                        }
                     }
                 }
             }

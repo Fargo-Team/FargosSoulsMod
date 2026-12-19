@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.Projectiles.Deathrays;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -61,11 +63,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 return;
             }
 
-            //Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.TheDestroyer, Scale: 1f);
-            //d.noGravity = true;
-            //d.velocity *= 0;
-            //d.scale *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f);
-
             Projectile.Center = projAnchor.Center + (Vector2.UnitX * 20f).RotateTowards(projAnchor.Center.SafeDirectionTo(targetAnchor.Center).ToRotation(), 10);
             Projectile.velocity = (targetAnchor.Center - Projectile.Center).RotateTowards(Projectile.Center.SafeDirectionTo(targetAnchor.Center).ToRotation(), 10);
             Projectile.position -= Projectile.velocity;
@@ -84,15 +81,28 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (Timer == 0) // no draw on first frame
                 return false;
 
-            //laser
+            // Laser
             Texture2D t = TextureAssets.Projectile[Type].Value;
             Vector2 pos = Projectile.Center - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY;
             Vector2 scale = new(2f, Projectile.velocity.Length() / t.Height);
             scale.Y *= 1.1f;
-            scale.X *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f) * 1.5f;
+            scale.X *= Utils.Remap(1f - Projectile.Opacity, 0f, 0.2f, 0f, 1f) * Utils.Remap(1f - Projectile.Opacity, 0.2f, 1f, 1f, 0f) * 1.1f;
             Rectangle rect = t.Frame(2);
             Main.EntitySpriteDraw(t, pos, t.Frame(2), new Color(255, 189, 163, 127), Projectile.rotation, rect.Bottom(), scale, 0);
             Main.EntitySpriteDraw(t, pos, t.Frame(2, 1, 1), new Color(255, 21, 21, 127), Projectile.rotation, rect.Bottom(), scale, 0);
+
+            // Orb to hide the laser tip
+            Texture2D b = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
+            Vector2 bPos = Projectile.Center - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY;
+            float bRot = Main.GlobalTimeWrappedHourly * 2f;
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+
+            Main.EntitySpriteDraw(b, bPos, null, new Color(255, 0, 0), bRot, b.Size() / 2f, new Vector2(scale.X) * 0.02f, SpriteEffects.None);
+            Main.EntitySpriteDraw(b, bPos, null, Color.White, -bRot, b.Size() / 2f, new Vector2(scale.X) * 0.012f, SpriteEffects.None);
+
+            Main.spriteBatch.ResetToDefault();
 
             return false;
         }

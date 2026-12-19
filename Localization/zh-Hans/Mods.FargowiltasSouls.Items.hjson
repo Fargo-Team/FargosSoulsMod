@@ -3789,8 +3789,8 @@ FortissimoHairpin: {
 }
 
 MiniTopHat: {
-	DisplayName: 迷你高帽
-	Tooltip: 召唤厄里达尼斯
+	// DisplayName: Tiny Top Hat
+	// Tooltip: Summons Eridinis
 }
 
 Minibrella: {
@@ -3803,21 +3803,21 @@ Minibrella: {
 }
 
 ToyScepter: {
-	DisplayName: 玩具权杖
-	Tooltip:
+	// DisplayName: Toy Scepter
+	/* Tooltip:
 		'''
-		召唤微型咒缚灵棺
-		“比那个大的还想要更多灵魂”
-		'''
+		Summons Pocket Coffin
+		'Even pocket sized, it hungers for spirits all the same'
+		''' */
 }
 
 TrojanPet: {
-	DisplayName: 木质遥控器
-	Tooltip:
+	// DisplayName: Wooden Controller
+	/* Tooltip:
 		'''
-		召唤微型特洛伊松鼠
-		“看着不大，但居然还能再塞几只松鼠……”
-		'''
+		Summons a miniature squirrel mech
+		'Perfectly fit for one lucky squirrel'
+		''' */
 }
 
 EarthRock: {

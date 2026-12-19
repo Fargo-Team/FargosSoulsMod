@@ -1,4 +1,5 @@
 ﻿
+using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -22,11 +23,14 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         {
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 4;
-
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 4, 5).WithOffset(new(-20, -5)).WithCode(CustomPreviewAnimation);
-            Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
-            Hands = ModContent.Request<Texture2D>(Texture + "_Hands");
-            HandsGlow = ModContent.Request<Texture2D>(Texture + "_Hands_Glow");
+
+            if (!Main.dedServ)
+            {
+                Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
+                Hands = ModContent.Request<Texture2D>(Texture + "_Hands");
+                HandsGlow = ModContent.Request<Texture2D>(Texture + "_Hands_Glow");
+            }
         }
 
         private void CustomPreviewAnimation(Projectile proj, bool walking)
@@ -61,21 +65,31 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override bool PreDraw(ref Color lightColor)
         {
+            var spriteBatch = Main.spriteBatch;
             var texture = TextureAssets.Projectile[Type].Value;
             Rectangle frame = texture.Frame(1, Main.projFrames[Type], frameY: Projectile.frame);
             Vector2 origin = frame.Size() / 2;
 
             Color color = Projectile.GetAlpha(lightColor) * Projectile.Opacity;
             var effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-            float glowOpacity = 0.75f;
+            
+            float glowOpacity = 1.25f;
+            Color glowColor = Projectile.GetAlpha(Color.White) * glowOpacity;
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
-            Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, Color.White with { A = 0 } * Projectile.Opacity * glowOpacity, Projectile.rotation, origin, Projectile.scale, effects, 0);
 
             Vector2 handsOrigin = Hands.Value.Size() / 2;
             Main.EntitySpriteDraw(Hands.Value, HandsPos - Main.screenPosition, null, color, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
-            Main.EntitySpriteDraw(HandsGlow.Value, HandsPos - Main.screenPosition, null, Color.White with { A = 0 } * Projectile.Opacity * glowOpacity, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
+
+            using (spriteBatch.Scope())
+            {
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+                Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, glowColor, Projectile.rotation, origin, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(HandsGlow.Value, HandsPos - Main.screenPosition, null, glowColor, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
+
+                spriteBatch.End();
+            }
             return false;
         }
 

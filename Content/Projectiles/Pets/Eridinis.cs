@@ -1,4 +1,5 @@
 ﻿
+using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -19,16 +20,19 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         public override void SetStaticDefaults()
         {
             Main.projPet[Type] = true;
-            Main.projFrames[Type] = 4;
-
-            Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
+            Main.projFrames[Type] = 5;
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 4, 8).WithOffset(new(-20, -4));
+
+            if (!Main.dedServ)
+            {
+                Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
+            }
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 62;
-            Projectile.height = 52;
+            Projectile.width = 48;
+            Projectile.height = 58;
 
             Projectile.friendly = true;
             Projectile.manualDirectionChange = true; // why, just why
@@ -39,6 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override bool PreDraw(ref Color lightColor)
         {
+            var spriteBatch = Main.spriteBatch;
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle frame = texture.Frame(1, Main.projFrames[Type], frameY: Projectile.frame);
             Vector2 origin = frame.Size() / 2;
@@ -47,7 +52,15 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Color color = Projectile.GetAlpha(lightColor) * Projectile.Opacity;
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
-            Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, Color.White, Projectile.rotation, origin, Projectile.scale, effects, 0);
+
+            using (spriteBatch.Scope())
+            {
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+                Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects, 0);
+
+                spriteBatch.End();
+            }
             return false;
         }
 
@@ -65,7 +78,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Projectile.Center = Vector2.Lerp(Projectile.Center, position, 0.1f);
             Projectile.position.Y += (float)Math.Sin(Main.GlobalTimeWrappedHourly);
 
-            if (++Projectile.frameCounter > 8)
+            if (++Projectile.frameCounter > 6)
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame = ++Projectile.frame % Main.projFrames[Type];

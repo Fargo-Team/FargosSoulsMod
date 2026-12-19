@@ -2265,20 +2265,19 @@ AccursedRags: {
 }
 
 BabyScythe: {
-	DisplayName: Baby Scythe
+	DisplayName: Abominable Scythe
 	Tooltip:
 		'''
-		Summons Baby Abom
-		'Don't worry, it's dull'
+		Summons Abomini
+		'Don't worry, it's lukewarm'
 		'''
 }
 
 ChibiHat: {
-	DisplayName: Chibi Hat
+	DisplayName: Tiny Magic Stick
 	Tooltip:
 		'''
-		Summons Chibi Devi
-		She follows your mouse
+		Summons a Chibi Devi that follows your mouse
 		'Cute! Cute! Cute!'
 		'''
 
@@ -3743,7 +3742,7 @@ FortissimoHairpin: {
 }
 
 MiniTopHat: {
-	DisplayName: Mini Top Hat
+	DisplayName: Tiny Top Hat
 	Tooltip: Summons Eridinis
 }
 
@@ -3751,8 +3750,8 @@ Minibrella: {
 	DisplayName: Minibrella
 	Tooltip:
 		'''
-		Summons Baby Nature
-		'Baby-sized umbrellas for a baby-sized creatures!'
+		Summons a Hydraling
+		'Unlike its parents, it only needs 1 umbrella'
 		'''
 }
 
@@ -3760,17 +3759,17 @@ ToyScepter: {
 	DisplayName: Toy Scepter
 	Tooltip:
 		'''
-		Summons miniature Cursed Coffin
-		'Wants more spirits than the bigger one'
+		Summons Pocket Coffin
+		'Even pocket sized, it hungers for spirits all the same'
 		'''
 }
 
 TrojanPet: {
-	DisplayName: Wooden Remote Controller
+	DisplayName: Wooden Controller
 	Tooltip:
 		'''
-		Summons miniature Trojan Squirrel
-		'Can still fit more squirrels than it appears, somehow...'
+		Summons a miniature squirrel mech
+		'Perfectly fit for one lucky squirrel'
 		'''
 }
 
@@ -3778,8 +3777,8 @@ EarthRock: {
 	DisplayName: Earth Rock
 	Tooltip:
 		'''
-		Summons Baby Earth
-		'A keepsake from the core itself!'
+		Summons Dirt
+		'A great keepsake from a core!'
 		'''
 }
 
@@ -3794,7 +3793,7 @@ SlimeQueenScepter: {
 }
 
 BiteSizeBait: {
-	DisplayName: Bite Size Bait
+	DisplayName: Bite-Size Bait
 	Tooltip:
 		'''
 		Summons Baronet, The Banished One

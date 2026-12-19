@@ -10,6 +10,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
@@ -22,10 +23,11 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         public override string Texture => FargoTexture.Content.Projectiles.Pets.ChibiDevi.KEY;
 
         private Vector2 oldMouse;
+        private int frameX;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 6;
+            Main.projFrames[Projectile.type] = 3;
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.LightPet[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
@@ -34,13 +36,14 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override void SetDefaults()
         {
-            Projectile.width = 22;
-            Projectile.height = 44;
+            Projectile.width = 50;
+            Projectile.height = 50;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
             Projectile.netImportant = true;
             Projectile.friendly = true;
+            frameX = Main.rand.Next(4);
         }
 
         public override void SendExtraAI(BinaryWriter writer)
@@ -48,6 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             writer.Write((int)target.X);
             writer.Write((int)target.Y);
             writer.WritePackedVector2(targetSpeed);
+            writer.Write(frameX);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -55,6 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             target.X = reader.ReadInt32();
             target.Y = reader.ReadInt32();
             targetSpeed = reader.ReadPackedVector2();
+            frameX = reader.ReadInt32();
         }
 
         private static bool haveDoneInitScramble;
@@ -204,10 +209,10 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                     oldMouse = target;
                 }
 
-                if (++Projectile.frameCounter > 6)
+                if (++Projectile.frameCounter > 8)
                 {
                     Projectile.frameCounter = 0;
-                    if (++Projectile.frame >= 4)
+                    if (++Projectile.frame >= Main.projFrames[Type])
                         Projectile.frame = 0;
                 }
             }
@@ -316,34 +321,42 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            var texture = TextureAssets.Projectile[Type].Value;
+            var frame = texture.Frame(4, 3, frameX, Projectile.frame);
+            Vector2 origin = frame.Size() * 0.5f;
 
-            Color color26 = new(255, 51, 153, 50);
-            float speedRatio = Math.Min(Projectile.velocity.Length() / 16f / 2f, 1f);
+            bool flip = Projectile.direction > 0;
+            var effects = SpriteEffects.None;
 
-            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.2f)
+            if (flip)
             {
-                Color color27 = color26 * 0.4f * speedRatio;
-                float fade = (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                color27 *= fade * fade;
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
-                if (max0 < 0)
-                    continue;
-                float num165 = Projectile.oldRot[max0];
-                Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
-                center += Projectile.Size / 2;
-                Main.EntitySpriteDraw(texture2D13, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, spriteEffects, 0);
+                int centerXOffset = frameX switch
+                {
+                    0 => 6,
+                    1 => 6,
+                    2 => 16,
+                    3 => 8,
+                    _ => 0
+                };
+
+                origin.X += centerXOffset;
+                effects = SpriteEffects.FlipHorizontally;
             }
 
-            color26 *= (float)Math.Sqrt(speedRatio);
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale * 1.25f, spriteEffects, 0);
+            Vector2 position = Projectile.Center + Vector2.UnitY * Projectile.gfxOffY;
+            Color color = Projectile.GetAlpha(lightColor);
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
+            int length = ProjectileID.Sets.TrailCacheLength[Type];
+            for (int i = length - 1; i > 0; i--)
+            {
+                Color trailColor = new Color(255, 51, 153, 50) * 0.65f * ((length - i) / (float)length);
+                Vector2 trailPosition = Projectile.oldPos[i] + Projectile.Size * 0.5f;
+
+                Main.EntitySpriteDraw(texture, trailPosition - Main.screenPosition, frame, trailColor, Projectile.rotation, origin, Projectile.scale, effects, 0);
+            }
+
+            Main.EntitySpriteDraw(texture, position - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
+
             return false;
         }
 

@@ -483,7 +483,7 @@ MutantTrueEyeS.DisplayName: True Eye of Mutant
 MutantTrueEyeSphere.DisplayName: Phantasmal Sphere
 MutantTyphoon.DisplayName: Razorblade Typhoon
 AccursedSarcophagus.DisplayName: Accursed Sarcophagus
-BabyAbom.DisplayName: Baby Abom
+BabyAbom.DisplayName: Abomini
 BabySilhouette.DisplayName: Baby Silhouette
 BiteSizeBaron.DisplayName: Bite-size Baron
 ChibiDevi.DisplayName: Chibi Devi
@@ -910,10 +910,10 @@ AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
 DragonSupportMinion.DisplayName: Tartarian Dragon
 DragonSupportFireball.DisplayName: Tartarian Fireball
 Eridinis.DisplayName: Eridinis
-BabyNature.DisplayName: Baby Nature
-MiniCoffin.DisplayName: Mini Coffin
-MiniTrojanSquirrel.DisplayName: Mini Trojan Squirrel
-BabyEarth.DisplayName: Baby Earth
+BabyNature.DisplayName: Hydraling
+MiniCoffin.DisplayName: Pocket Coffin
+MiniTrojanSquirrel.DisplayName: Trojan Squirrel
+BabyEarth.DisplayName: Dirt
 ProbeLaserHostile.DisplayName: Death Laser
 Rambo.DisplayName: Rambo
 TreeChainsawProj.DisplayName: Splintering Chainsaw
@@ -933,7 +933,7 @@ MeltedSnowPile.DisplayName: Melted Snow Pile
 WriggleFly.DisplayName: Wriggle Fly
 GelatinMinion.DisplayName: Gelatin Subject
 GelatinCrystalProj.DisplayName: Gelatin Crystal
-BabyBaron.DisplayName: Baby Baron
+BabyBaron.DisplayName: Baronet
 GoblinArrow.DisplayName: Wooden Arrow
 ChaosBall.DisplayName: Chaos Ball
 GoblinSword.DisplayName: Sword

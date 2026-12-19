@@ -21,8 +21,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         {
             Main.projFrames[Type] = 10;
             Main.projPet[Type] = true;
-
-            Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 5, 4).WithOffset(new(-9, 0)).WithCode(CustomPreviewAnimation);
         }
 
@@ -59,8 +57,9 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             Color color = Projectile.GetAlpha(lightColor) * Projectile.Opacity;
 
+            var glow = FargoTexture.Content.Projectiles.Pets.MiniTrojanSquirrel_Glow.Asset.Value;
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
-            Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, Color.White * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, frame, Color.White * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale, effects, 0);
             return false;
         }
 

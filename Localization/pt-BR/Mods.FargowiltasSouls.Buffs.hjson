@@ -679,23 +679,23 @@ EridinisBuff: {
 }
 
 BabyNatureBuff: {
-	// DisplayName: Baby Nature
-	// Description: Baby Nature follows you
+	// DisplayName: Hydraling
+	// Description: A Hydraling follows you
 }
 
 MiniCoffinBuff: {
-	// DisplayName: Mini Coffin
-	// Description: Miniature Cursed Coffin follows you
+	// DisplayName: Pocket Coffin
+	// Description: A Pocket Coffin stalks you
 }
 
 MiniTrojanSquirrelBuff: {
-	// DisplayName: Mini Trojan Squirrel
-	// Description: Miniature Trojan Squirrel follows you
+	// DisplayName: Trojan Squirrel
+	// Description: A miniature squirrel mech treads behind you
 }
 
 BabyEarthBuff: {
-	// DisplayName: Baby Earth
-	// Description: Baby Earth follows you
+	// DisplayName: Dirt
+	// Description: Dirt follows you
 }
 
 DynamiteSquirrelBuff: {

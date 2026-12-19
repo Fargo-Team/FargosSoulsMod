@@ -28,8 +28,8 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override void SetDefaults()
         {
-            Projectile.width = 46;
-            Projectile.height = 60;
+            Projectile.width = 54;
+            Projectile.height = 64;
 
             Projectile.friendly = true;
             Projectile.tileCollide = false;
@@ -52,12 +52,10 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             Projectile.rotation = Projectile.velocity.X / 25;
 
-            if (Main.rand.NextBool(5))
+            if (Main.rand.NextBool())
             {
-                Vector2 pos = Projectile.position;
-                pos += Main.rand.NextVector2FromRectangle(new(0, 0, Projectile.width, Projectile.height));
-
-                CoffinMetaballParticle.SpawnParticle(pos, Projectile.velocity / 2, 0.2f);
+                Vector2 pos = Projectile.Center;
+                CoffinMetaballParticle.SpawnParticle(pos, Projectile.velocity / 2 + Main.rand.NextVector2Circular(2f, 2f), 0.6f);
             }
 
             if (++Projectile.frameCounter > 8)
@@ -65,6 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 Projectile.frameCounter = 0;
                 Projectile.frame = ++Projectile.frame % Main.projFrames[Type];
             }
+            //Projectile.frame = 0;
         }
 
         private void CheckRoutine(int buffType)
@@ -98,13 +97,16 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             var effects = SpriteEffects.None;
             Color color = Projectile.GetAlpha(CursedCoffin.GlowColor);
 
+            float rotation = 0.2f * float.Sin(Main.GlobalTimeWrappedHourly * 2);
+            rotation += Projectile.rotation;
+
             int amount = 5;
             for (int i = 0; i < amount; i++)
             {
                 Vector2 offset = Vector2.One.RotatedBy(2 * MathHelper.Pi / amount * i) * 4 * MathF.Sin(Main.GlobalTimeWrappedHourly);
-                Vector2 position = Projectile.Center + offset - Vector2.UnitY * 4;
+                Vector2 position = Projectile.Center + offset;
 
-                spriteBatch.Draw(texture, position - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture, position - Main.screenPosition, frame, color, rotation, origin, Projectile.scale, effects, 0);
             }
 
             for (int i = Projectile.oldPos.Length - 1; i > 0; i--)
@@ -113,10 +115,12 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 float trailScale = (Projectile.oldPos.Length - i) / (float)Projectile.oldPos.Length * 1.3f;
                 float trailOpacity = (Projectile.oldPos.Length - i) / (float)Projectile.oldPos.Length * 0.65f;
 
-                spriteBatch.Draw(texture, oldPos - Main.screenPosition, frame, color * trailOpacity, Projectile.rotation, origin, trailScale, effects, 0);
+                Main.EntitySpriteDraw(texture, oldPos - Main.screenPosition, frame, color * trailOpacity, rotation, origin, trailScale, effects, 0);
             }
 
-            return true;
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+
+            return false;
         }
     }
 }

@@ -38,17 +38,16 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         #region Defaults
         public override string Texture => FargoTexture.Content.Projectiles.Pets.BabyBaron.KEY;
 
-        public override void Load()
-        {
-            EmoteTexture = ModContent.Request<Texture2D>(Texture + "_Emotes");
-        }
-
         public override void SetStaticDefaults()
         {
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 6;
-
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 6, 5).WithSpriteDirection(-1).WithOffset(new(-15, -6));
+
+            if (!Main.dedServ)
+            {
+                EmoteTexture = ModContent.Request<Texture2D>(Texture + "_Emotes");
+            }
         }
 
         public override void SetDefaults()
@@ -143,6 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             if (!PlayingEmote)
                 return;
 
+            var spriteBatch = Main.spriteBatch;
             var texture = EmoteTexture.Value;
             var frame = texture.Frame(2, 6, EmoteFrame < 1 ? 0 : 1, EmoteType);
             Vector2 origin = frame.Size() * 0.5f;
@@ -152,10 +152,12 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             var effects = Projectile.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             bool start = Timer < 10;
-            Main.EntitySpriteDraw(texture, position + posOffset, frame with { Y = 0, X = start ? 0 : frame.Width }, Color.White, Projectile.rotation, origin, 1, effects, 0);
+            spriteBatch.Draw(texture, position + posOffset, frame with { Y = 0, X = start ? 0 : frame.Width }, Color.White, Projectile.rotation, origin, 1, effects, 0);
 
             if (!start)
-                Main.EntitySpriteDraw(texture, position + posOffset, frame, Color.White, Projectile.rotation, origin, 1, effects, 0);
+            {
+                spriteBatch.Draw(texture, position + posOffset, frame, Color.White, Projectile.rotation, origin, 1, effects, 0);
+            }
         }
     }
 

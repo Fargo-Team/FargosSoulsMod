@@ -102,18 +102,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (AttackTimer >= 8 * 60 && AttackTimer <= 8 * 60 + 15)
+            if (AttackTimer >= 8 * 60 && AttackTimer <= 8 * 60 + 30)
             {
                 Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;
                 Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
-                float flarescale = Math.Abs((AttackTimer - 485));
-                for (int i = 0; i < 1; i++)
-                {
-                    Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.Lerp(Color.IndianRed, Color.Red, 0.2f) with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, flarescale / 60 + 0.05f, 0, 0f);
-                    Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.AliceBlue with { A = 0 }, Main.GlobalTimeWrappedHourly * -2f, shine.Size() * 0.5f, flarescale / 90 + 0.05f, 0, 0f);
-                }
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                float lerp = Utils.Remap(AttackTimer, 8 * 60 + 30, 8 * 60, 0f, 1f);
+                if (!npc.IsABestiaryIconDummy)
+                    Main.DrawPrettyStarSparkle(lerp, SpriteEffects.None, position - screenPos, new(255, 255, 255, 0), Color.Crimson, lerp, 0.5f, (600f - 30f) / 600f, (600f - 30f) / 600f, 1f, (float)Math.PI * 2f * lerp, new(2f), new(2f));
             }
             base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }

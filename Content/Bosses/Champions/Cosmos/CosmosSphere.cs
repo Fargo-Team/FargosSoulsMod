@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosSphere : ModProjectile
     {
-
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.MeteorEnchantMeatball.KEY;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int i = 0; i < 3; i++)
             {
-                Texture2D glowTexture = ModContent.Request<Texture2D>(Texture + "Glow").Value;
+                Texture2D glowTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Cosmos/CosmosSphereGlow").Value;
                 Vector2 offset = normalizedVel * (i - 1) * 4;
                 float glowScale = 1.12f * Projectile.scale;
                 Rectangle glowRect = new(0, 0, glowTexture.Width, glowTexture.Height);

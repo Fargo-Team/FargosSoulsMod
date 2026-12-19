@@ -94,19 +94,27 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (!Main.dedServ)
             {
-                int gores = Force != 0 ? 10 : 5;
-                for (int j = 0; j < gores; j++)
+                int gores = 3;
+                for (int j = 1; j <= gores; j++)
                 {
-                    int i = j % 5;
                     Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                     Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1) * Main.rand.NextFloat(4, 8);
-                    int type = i + 1;
-                    if (!Main.dedServ)
-                    {
-                        int gore = Gore.NewGore(Projectile.GetSource_FromThis(), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"MeteorGore{type}").Type, Projectile.scale);
-                        if (gore.IsWithinBounds(Main.maxGore))
-                            Main.gore[gore].timeLeft = 180;
-                    }
+
+                    string extension = Force != 0 ? "Wiz" : "";
+                    int gore = Gore.NewGore(Projectile.GetSource_FromThis(), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"{extension}MeteorGore{j}").Type, Projectile.scale);
+                    if (gore.IsWithinBounds(Main.maxGore))
+                        Main.gore[gore].timeLeft = 180;
+                    
+                }
+
+                int oreCount = Force != 0 ? 16 : 8;
+                for (int ore = 0; ore < oreCount; ore++)
+                {
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+                    Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1) * Main.rand.NextFloat(4, 8);
+                    int gore = Gore.NewGore(Projectile.GetSource_FromThis(), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"MeteoriteOre").Type, Projectile.scale);
+                    if (gore.IsWithinBounds(Main.maxGore))
+                        Main.gore[gore].timeLeft = 30;
                 }
             }
         }

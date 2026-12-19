@@ -95,22 +95,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.IncrementCooldown<MeteorEffect>(-player.velocity.Length() / denominator);
             }
         }
-        public static int BaseDamage(Player player) => (int)((player.FargoSouls().ForceEffect<MeteorEnchant>() ? 160 : 45) * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => (int)player.GetTotalDamage(DamageClass.Magic).ApplyTo((player.FargoSouls().ForceEffect<MeteorEnchant>() ? 160 : 45));
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             if (player.whoAmI != Main.myPlayer)
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.MeteorEnchant.Asset.Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f),
+                    () => 1f - player.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>());
+
             if (player.GetCooldown<MeteorEffect>() > 0)
                 return;
 
             bool forceEffect = modPlayer.ForceEffect<MeteorEnchant>();
             player.SetCooldown<MeteorEffect>(Cooldown);
-
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.MeteorEnchant.Asset.Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f),
-                    () => 1f - Main.LocalPlayer.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>());
 
             Vector2 pos = new(player.Center.X + Main.rand.NextFloat(-1000, 1000), player.Center.Y - 1000);
             Vector2 vel = new(Main.rand.NextFloat(-2, 2), Main.rand.NextFloat(8, 12));

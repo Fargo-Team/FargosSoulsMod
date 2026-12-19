@@ -213,50 +213,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-
-            for (int num615 = 0; num615 < 45; num615++)
+            for (int i = 0; i < 15; i++)
             {
-                int num616 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
-                Main.dust[num616].velocity *= 1.4f;
+                int dust = Dust.NewDust(Projectile.position, Projectile.width,
+                    Projectile.height, DustID.t_Lihzahrd, 0f, 0f, 100, default, 1.5f);
+                Main.dust[dust].velocity *= 1.4f;
+                if (!Main.rand.NextBool(3))
+                    Main.dust[dust].noGravity = true;
+                else Main.dust[dust].scale *= 0.7f;
             }
-
-            for (int num617 = 0; num617 < 30; num617++)
+            for (int i = 0; i < 7; i++)
             {
-                int num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[num618].noGravity = true;
-                Main.dust[num618].velocity *= 7f;
-                num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[num618].velocity *= 3f;
-            }
-
-            for (int num619 = 0; num619 < 3; num619++)
-            {
-                float scaleFactor9 = 0.4f;
-                if (num619 == 1) scaleFactor9 = 0.8f;
-                int num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore97 = Main.gore[num620];
-                gore97.velocity.X++;
-                Gore gore98 = Main.gore[num620];
-                gore98.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore99 = Main.gore[num620];
-                gore99.velocity.X--;
-                Gore gore100 = Main.gore[num620];
-                gore100.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore101 = Main.gore[num620];
-                gore101.velocity.X++;
-                Gore gore102 = Main.gore[num620];
-                gore102.velocity.Y--;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore103 = Main.gore[num620];
-                gore103.velocity.X--;
-                Gore gore104 = Main.gore[num620];
-                gore104.velocity.Y--;
+                int dust = Dust.NewDust(Projectile.position, Projectile.width,
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 2f);
+                Main.dust[dust].noGravity = true;
+                Main.dust[dust].velocity *= 7f;
+                dust = Dust.NewDust(Projectile.position, Projectile.width,
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 0.7f);
+                Main.dust[dust].velocity *= 3f;
             }
 
             if (Projectile.owner == Main.myPlayer)
@@ -282,10 +256,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            Color color26 = Color.Orange * (Projectile.Opacity * headsStacked / maxHeadsStacked);
+            Color color26 = Color.Orange * 0.5f;
             color26.A = 20;
             if (Projectile.ai[1] == 0)
-                color26 *= 0.5f;
+                color26 *= 0.3f;
 
             for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.5f)
             {
@@ -305,11 +279,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (Projectile.ai[1] < 0) //flying, lights on
             {
-                Texture2D eyes = TextureAssets.Golem[1].Value;
+                /*Texture2D eyes = TextureAssets.Golem[1].Value;
                 Rectangle eyeRectangle = new(0, eyes.Height / 2, eyes.Width, eyes.Height / 2);
                 Vector2 eyeOrigin = eyeRectangle.Size() / 2f;
                 eyeOrigin.Y -= 4;
-                Main.EntitySpriteDraw(eyes, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(eyeRectangle), Color.White * Projectile.Opacity, Projectile.rotation, eyeOrigin, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(eyes, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(eyeRectangle), Color.White * Projectile.Opacity, Projectile.rotation, eyeOrigin, Projectile.scale, effects, 0);*/
             }
 
             return false;

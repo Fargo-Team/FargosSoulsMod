@@ -41,15 +41,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
                     Projectile.height, DustID.t_Lihzahrd, 0f, 0f, 100, default, 1.5f);
                 Main.dust[dust].velocity *= 1.4f;
+                if (!Main.rand.NextBool(3))
+                    Main.dust[dust].noGravity = true;
+                else Main.dust[dust].scale *= 0.7f;
             }
-            for (int i = 0; i < 15; i++)
+            for (int i = 0; i < 7; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 0.7f);
                 Main.dust[dust].velocity *= 3f;
             }
         }

@@ -163,11 +163,13 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
         {
             if (!HasCompletedDeathAnimation)
             {
-                // Make sure these get set.
-                WorldSavingSystem.matthewCanSpawn = false;
-                NPC.SetEventFlagCleared(ref WorldSavingSystem.downedMatthew, -1);
-                if (Main.netMode == NetmodeID.Server)
-                    NetMessage.SendData(MessageID.WorldData);
+                if (!WorldSavingSystem.downedMatthew)
+                {
+                    WorldSavingSystem.matthewCanSpawn = false;
+                    WorldSavingSystem.downedMatthew = true;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
+                }
 
                 SoundEngine.PlaySound(SoundID.NPCHit47.WithPitchOffset(0.12f).WithVolume(1.2f), NPC.Center);
                 NPC.life = NPC.lifeMax;

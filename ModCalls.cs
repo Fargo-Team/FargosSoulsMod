@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
+using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.UI;
@@ -18,6 +19,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -422,18 +424,24 @@ namespace FargowiltasSouls
             yield return "GiveDevianttGifts";
         }
 
+        public override Type[] GetInputTypes()
+        {
+            return [typeof(int)];
+        }
+
         internal override object SafeProcess(params object[] argsWithoutCommand)
         {
             Main.LocalPlayer.FargoSouls().ReceivedMasoGift = true;
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                DropDevianttsGift(Main.LocalPlayer);
+                Item.NewItem(new EntitySource_WorldEvent(), Main.LocalPlayer.Center, ModContent.ItemType<DevianttStarterBag>());
             }
             else if (Main.netMode == NetmodeID.MultiplayerClient)
             {
+                int playerIndex = (int)argsWithoutCommand[0];
                 var netMessage = Instance.GetPacket(); // Broadcast item request to server
                 netMessage.Write((byte)PacketID.RequestDeviGift);
-                netMessage.Write((byte)Main.LocalPlayer.whoAmI);
+                netMessage.Write((byte)playerIndex);
                 netMessage.Send();
             }
             //Main.npcChatText = Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.Chat.GiveGifts"); // mutant mod entry

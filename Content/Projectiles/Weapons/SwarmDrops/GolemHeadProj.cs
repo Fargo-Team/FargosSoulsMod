@@ -201,22 +201,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            if (timeLeft > 0)
-            {
-                Projectile.timeLeft = 0;
-                Projectile.penetrate = -1;
-                Projectile.position = Projectile.Center;
-                Projectile.width = 300;
-                Projectile.height = 300;
-                Projectile.Center = Projectile.position;
-                Projectile.Damage();
-            }
-
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
             for (int i = 0; i < 15; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.t_Lihzahrd, 0f, 0f, 100, default, 1.5f);
+                    Projectile.height, DustID.t_Lihzahrd, 0f, 0f, 100, default, 2f);
                 Main.dust[dust].velocity *= 1.4f;
                 if (!Main.rand.NextBool(3))
                     Main.dust[dust].noGravity = true;
@@ -225,11 +213,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             for (int i = 0; i < 7; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 2f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 0.7f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 3f;
             }
 
@@ -244,6 +232,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Main.projectile[p].timeLeft = Main.rand.Next(45, 90) * 2;
                 }
             }
+            if (timeLeft > 0)
+            {
+                Projectile.timeLeft = 0;
+                Projectile.penetrate = -1;
+                Projectile.position = Projectile.Center;
+                Projectile.width = 300;
+                Projectile.height = 300;
+                Projectile.Center = Projectile.position;
+                Projectile.Damage();
+            }
+
+            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             {
                 npc.TargetClosest();
 
-                Vector2 velocity = Vector2.Normalize(Main.player[npc.target].Center - npc.Center) * 10;
+                Vector2 velocity = Vector2.Normalize(Main.player[npc.target].Center - npc.Center) * 7;
                 npc.velocity = velocity;
 
                 AttackTimer = Main.rand.Next(-300, 0);
@@ -105,7 +105,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (AttackTimer >= 8 * 60 && AttackTimer <= 8 * 60 + 30)
             {
                 Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;
-                Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
                 float lerp = Utils.Remap(AttackTimer, 8 * 60 + 30, 8 * 60, 0f, 1f);
                 if (!npc.IsABestiaryIconDummy)
                     Main.DrawPrettyStarSparkle(lerp, SpriteEffects.None, position - screenPos, new(255, 255, 255, 0), Color.Crimson, lerp, 0.5f, (600f - 30f) / 600f, (600f - 30f) / 600f, 1f, (float)Math.PI * 2f * lerp, new(2f), new(2f));

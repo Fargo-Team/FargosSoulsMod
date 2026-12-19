@@ -169,6 +169,8 @@ namespace FargowiltasSouls.Core.Reworks
                 return false;
             if (!SoulConfig.Instance.WeaponReworks)
                 return false;
+            if (player != null && item.type != player.HeldItem.type)
+                return false;
             if (player != null && player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed) //right clicks dont count by default
                 return false;
             return CountsAsBroadsword(item);

@@ -9,6 +9,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Misc.TophatSquirrelWeapon.KEY;
 
+        public override bool IsLoadingEnabled(Mod mod) => false;
+
         public override void SetDefaults()
         {
             Item.damage = 77; // 22 * 7/2

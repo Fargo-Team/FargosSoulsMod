@@ -1066,6 +1066,7 @@ BionomicCluster: {
 
 LithosphericLantern: {
 	DisplayName: 地脉提灯
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	Tooltip:
 		'''
 		免疫击退和各种机动受阻和生命损伤减益（按住[c/FF3399:{0}]以浏览全部）
@@ -1099,6 +1100,7 @@ LithosphericLantern: {
 
 LithosphericLanternInactive: {
 	DisplayName: 地脉提灯（未启用）
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	Tooltip:
 		'''
 		免疫击退和各种机动受阻和生命损伤减益（按住[c/FF3399:{0}]以浏览全部）

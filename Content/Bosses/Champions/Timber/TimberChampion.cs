@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.height = 234;
             NPC.damage = 110;
             NPC.defense = 50;
-            NPC.lifeMax = 150000;
+            NPC.lifeMax = 100000;
             NPC.HitSound = SoundID.NPCHit7;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = false;
@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         {
                             NPC.TargetClosest();
 
-                            if (ModeHandler.MasochistMode)
+                            /*if (ModeHandler.MasochistMode)
                             {
                                 if (NPC.localAI[1] == 0 && NPC.life < NPC.lifeMax * .66f) //spawn palm tree supports
                                 {
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                     if (FargoSoulsUtil.HostCheck)
                                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<TimberPalmTree>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
                                 }
-                            }
+                            }*/
 
                             Vector2 distance = player.Top - NPC.Bottom;
                             distance.X += ModeHandler.MasochistMode ? player.velocity.X * time : 420 * Math.Sign(distance.X);
@@ -385,8 +385,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 case 4:
                     goto case 0;
 
-                case 5: //spray squirrels
-                    if (++NPC.ai[2] > 20 && NPC.ai[1] <= 180)
+                case 5: //spray squirrels (REMOVED)
+
+                    NPC.ai[0] += 3;
+                    goto case -1;
+                    /*if (++NPC.ai[2] > 20 && NPC.ai[1] <= 180)
                     {
                         NPC.ai[2] = 0;
                         FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromAI(), NPC.Center, ModContent.NPCType<LesserSquirrel>(),
@@ -401,7 +404,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         NPC.netUpdate = true;
                         NPC.TargetClosest();
                     }
-                    goto case -1;
+                    goto case -1;*/
 
                 case 6:
                     goto case 2;

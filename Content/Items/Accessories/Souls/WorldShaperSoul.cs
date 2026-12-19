@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             player.FargoSouls().WorldShaperSoul = true;
             //mining speed, spelunker, dangersense, light, hunter
-            ProspectorEnchant.AddEffects(player, .100f, item);
+            ProspectorEnchant.AddEffects(player, .75f, item);
             //hand of creation
             player.autoPaint = true;
             player.equippedAnyWallSpeedAcc = true;

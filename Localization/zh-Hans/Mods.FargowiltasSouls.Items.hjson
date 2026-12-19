@@ -1072,7 +1072,7 @@ LithosphericLantern: {
 		免疫击退和各种机动受阻和生命损伤减益（按住[c/FF3399:{0}]以浏览全部）
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
 		[i:FargowiltasSouls/WyvernFeather] 格挡敌怪攻击会掉落羽毛，拾取羽毛可以充满暗影能量和飞行时间
-		[c/00FFFF:以下效果在背包或时装栏中也可生效（在背包中<right>以禁用）：]
+		[c/00FFFF:以下效果在背包或时装栏中也可生效（在背包中右键以禁用）：]
 		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
 		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
 		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
@@ -1090,7 +1090,7 @@ LithosphericLantern: {
 		免疫[i:FargowiltasSouls/WyvernFeather]折翼，[i:FargowiltasSouls/CrystalSkull]眩晕，织网，[i:FargowiltasSouls/DreadShell]击退，凝血失效和[i:FargowiltasSouls/WretchedPouch]暗影焰
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
 		[i:FargowiltasSouls/WyvernFeather] 格挡敌怪攻击会掉落羽毛，拾取羽毛可以充满暗影能量和飞行时间
-		[c/00FFFF:以下效果在背包或时装栏中也可生效（在背包中<right>以禁用）：]
+		[c/00FFFF:以下效果在背包或时装栏中也可生效（在背包中右键以禁用）：]
 		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
 		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
 		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
@@ -1106,7 +1106,7 @@ LithosphericLanternInactive: {
 		免疫击退和各种机动受阻和生命损伤减益（按住[c/FF3399:{0}]以浏览全部）
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
 		[i:FargowiltasSouls/WyvernFeather] 格挡敌怪攻击会掉落羽毛，拾取羽毛可以充满暗影能量和飞行时间
-		[c/00FFFF:以下效果已被禁用（在背包中<right>以启用）：]
+		[c/00FFFF:以下效果已被禁用（在背包中右键以启用）：]
 		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
 		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
 		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
@@ -1117,7 +1117,7 @@ LithosphericLanternInactive: {
 		免疫[i:FargowiltasSouls/WyvernFeather]折翼，[i:FargowiltasSouls/CrystalSkull]眩晕，织网，[i:FargowiltasSouls/DreadShell]击退，凝血失效和[i:FargowiltasSouls/WretchedPouch]暗影焰
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
 		[i:FargowiltasSouls/WyvernFeather] 格挡敌怪攻击会掉落羽毛，拾取羽毛可以充满暗影能量和飞行时间
-		[c/00FFFF:以下效果已被禁用（在背包中<right>以启用）：]
+		[c/00FFFF:以下效果已被禁用（在背包中右键以启用）：]
 		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
 		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
 		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生

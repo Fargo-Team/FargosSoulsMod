@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             if (idle)
             {   
-                if (Main.hasFocus)
+                if (Main.hasFocus && drawInfo.shadow == 0)
                 {
                     if (mp.FrameCounter++ >= 12)
                     {

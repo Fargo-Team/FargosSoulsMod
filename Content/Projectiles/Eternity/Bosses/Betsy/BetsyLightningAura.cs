@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 Projectile.Kill();
                 return;
             }
-
+            betsy.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().heldProj = Projectile.whoAmI;
             int timeToDet = ModeHandler.MasochistMode ? 120 : 180;
             if (Projectile.ai[1] == 1)
             {
@@ -72,6 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost with { Pitch = -0.5f }, pos);
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos, Vector2.Zero, ModContent.ProjectileType<BetsyDD2Shield>(), 0, 0, ai0: Projectile.whoAmI);
+                    Projectile.netUpdate = true;
                 }
                 timer++;
                 if (timer == timeToDet)
@@ -81,13 +82,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         if (proj.type == ModContent.ProjectileType<BetsyDarkMageClone>())
                             proj.Kill();
                     }
+                    Projectile.netUpdate = true;
                 }
 
                 if (timer > timeToDet)
                 {
                     float safeRot = 1.3f * MathHelper.PiOver4;
                     int count = 50;
-                    if (timer % 3 == 1)
+                    if (timer % 3 == 1 && Main.netMode != NetmodeID.Server)
                     {
                         for (int i = 0; i < count; i++)
                         {
@@ -106,7 +108,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         }
                     }
 
-                    if (timer % 2 == 0)
+                    if (timer % 2 == 0 && Main.netMode != NetmodeID.Server)
                     {
                         SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f }, Projectile.Center);
                     }

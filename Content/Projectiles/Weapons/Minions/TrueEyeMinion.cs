@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         // Offset is dif between projectile position and target
         public void HoveringMovement(Player player, Func<Vector2> offset)
         {
-            Projectile.Center = player.Top - Vector2.UnitY * Projectile.height * 0.7f;
+            Projectile.Center = (player.Top - Vector2.UnitY * Projectile.height * 0.7f);
             Projectile.velocity = Vector2.Lerp(Projectile.velocity, offset.Invoke().SafeNormalize(Vector2.Zero) * 5, 0.2f);
             Projectile.Center -= Projectile.velocity;
         }
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             var tex = FargoTexture.Content.Projectiles.Weapons.Minions.TrueEyePupil2.Asset;
 
-            Main.EntitySpriteDraw(tex.Value, EyeCenter + Projectile.velocity - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY, null, Color.White * Projectile.Opacity, 0f, tex.Value.Size() / 2, Projectile.scale, SpriteEffects.None, 0f);
+            Main.EntitySpriteDraw(tex.Value, (EyeCenter + Projectile.velocity - Main.screenPosition + Vector2.UnitY * Projectile.gfxOffY).Floor(), null, Color.White * Projectile.Opacity, 0f, tex.Value.Size() / 2, Projectile.scale, SpriteEffects.None, 0f);
 
             return false;
         }

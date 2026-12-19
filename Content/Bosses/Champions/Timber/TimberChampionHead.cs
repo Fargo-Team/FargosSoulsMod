@@ -320,7 +320,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                 case 7: //chains
                     {
-                        noHurt = true;
+                        // removed attack
+                        NPC.ai[0] += 2;
+                        NPC.ai[1] = 0;
+                        NPC.ai[2] = 0;
+                        NPC.ai[3] = 0;
+                        /*noHurt = true;
 
                         int noMoreChainsTime = 240;
                         int endlag = 60;
@@ -370,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                             NPC.ai[2] = 0;
                             NPC.ai[3] = 0;
                             NPC.netUpdate = true;
-                        }
+                        }*/
                     }
                     break;
 
@@ -407,7 +412,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 case 13:
                     goto case 0;
 
-                case 14: //noah snowballs or SQURRL MASSACRE
+                case 14: //SQURRL MASSACRE
                     {
                         if (++NPC.ai[3] < 180) //ensure correct positioning
                         {
@@ -424,29 +429,49 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         int attackInterval = 6;
 
-                        if (ModeHandler.MasochistMode)
+                        //kamikaze squrrl streams
+                        targetPos = player.Center;
+                        targetPos.X += NPC.Center.X < player.Center.X ? -200 : 200;
+                        targetPos.Y -= 200;
+                        Movement(targetPos, 0.25f, 32f);
+
+                        NPC.velocity *= 0.9f;
+
+                        NPC.ai[1]++;
+
+                        int end = ModeHandler.MasochistMode ? 180 : 240;
+
+                        if (NPC.ai[1] % attackInterval == 0)
                         {
-                            targetPos = player.Center;
-                            targetPos.X += player.velocity.X * 45f;
-                            targetPos.Y -= 200;
-                            Movement(targetPos, 0.5f, 32f);
+                            Vector2 basePos = new(NPC.Center.X, Main.player[NPC.target].Center.Y);
 
-                            if (++NPC.ai[2] > 5 && NPC.ai[1] < 420)
+                            const int max = 3;
+                            for (int i = -max; i <= max; i++)
                             {
-                                NPC.ai[2] = 0;
+                                int timeFactor = Math.Abs(i) + 1; //delayed appearance, outers start faster
+                                if (NPC.ai[1] * timeFactor < 60)
+                                    continue;
 
-                                if (FargoSoulsUtil.HostCheck)
+                                Vector2 target = basePos;
+
+                                if (i != 0)
                                 {
-                                    int damage = NPC.ai[1] > 120 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 4) : 0;
-                                    for (int i = -2; i <= 2; i++)
-                                    {
-                                        Vector2 speed = new(5f * i, -20f);
-                                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<TimberSnowball2>(), damage, 0f, Main.myPlayer, NPC.target, NPC.whoAmI);
-                                    }
-                                }
-                            }
+                                    target.X += 16 * 15 * i; //final spacing at end of attack
 
-                            if (++NPC.ai[1] > 510)
+                                    float ratio = 1f - NPC.ai[1] / end;
+                                    target.X += 1200f * i / 2 * ratio;
+                                }
+
+                                ShootSquirrelAt(target); //streams start aiming far out, then move inwards
+                            }
+                        }
+
+                        if (NPC.ai[1] > end)
+                        {
+                            if (NPC.ai[1] > end + attackInterval)
+                                NPC.ai[1] -= attackInterval;
+
+                            if (++NPC.ai[2] > 60)
                             {
                                 NPC.TargetClosest();
                                 NPC.ai[0]++;
@@ -454,60 +479,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                 NPC.ai[2] = 0;
                                 NPC.ai[3] = 0;
                                 NPC.netUpdate = true;
-                            }
-                        }
-                        else //kamikaze squrrl streams
-                        {
-                            targetPos = player.Center;
-                            targetPos.X += NPC.Center.X < player.Center.X ? -200 : 200;
-                            targetPos.Y -= 200;
-                            Movement(targetPos, 0.25f, 32f);
-
-                            NPC.velocity *= 0.9f;
-
-                            NPC.ai[1]++;
-
-                            int end = ModeHandler.MasochistMode ? 180 : 240;
-
-                            if (NPC.ai[1] % attackInterval == 0)
-                            {
-                                Vector2 basePos = new(NPC.Center.X, Main.player[NPC.target].Center.Y);
-
-                                const int max = 3;
-                                for (int i = -max; i <= max; i++)
-                                {
-                                    int timeFactor = Math.Abs(i) + 1; //delayed appearance, outers start faster
-                                    if (NPC.ai[1] * timeFactor < 60)
-                                        continue;
-
-                                    Vector2 target = basePos;
-
-                                    if (i != 0)
-                                    {
-                                        target.X += 16 * 15 * i; //final spacing at end of attack
-
-                                        float ratio = 1f - NPC.ai[1] / end;
-                                        target.X += 1200f * i / 2 * ratio;
-                                    }
-
-                                    ShootSquirrelAt(target); //streams start aiming far out, then move inwards
-                                }
-                            }
-
-                            if (NPC.ai[1] > end)
-                            {
-                                if (NPC.ai[1] > end + attackInterval)
-                                    NPC.ai[1] -= attackInterval;
-
-                                if (++NPC.ai[2] > 60)
-                                {
-                                    NPC.TargetClosest();
-                                    NPC.ai[0]++;
-                                    NPC.ai[1] = 0;
-                                    NPC.ai[2] = 0;
-                                    NPC.ai[3] = 0;
-                                    NPC.netUpdate = true;
-                                }
                             }
                         }
                     }

@@ -1053,6 +1053,7 @@ BionomicCluster: {
 
 LithosphericLantern: {
 	DisplayName: Литосферный фонарь
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	Tooltip:
 		'''
 		Даёт невосприимчивость к отбрасыванию и иммунитет к ослаблениям, затрудняющим передвижение или портящим здоровье (удерживайте [c/FF3399:{0}] для полного списка)
@@ -1089,6 +1090,7 @@ LithosphericLantern: {
 
 LithosphericLanternInactive: {
 	DisplayName: Литосферный фонарь (Выкл.)
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	Tooltip:
 		'''
 		Даёт невосприимчивость к отбрасыванию и иммунитет к ослаблениям, затрудняющим передвижение или портящим здоровье (удерживайте [c/FF3399:{0}] для полного списка)

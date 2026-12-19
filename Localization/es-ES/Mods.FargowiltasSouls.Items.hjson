@@ -1044,12 +1044,13 @@ BionomicCluster: {
 
 LithosphericLantern: {
 	// DisplayName: Lithospheric Lantern
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	/* Tooltip:
 		'''
 		Grants immunity to knockback and various stunning and life-sapping debuffs (hold [c/FF3399:{0}] to view all)
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
 		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (Right Click to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
@@ -1067,7 +1068,7 @@ LithosphericLantern: {
 		Grants immunity to [i:FargowiltasSouls/WyvernFeather] Clipped Wings, [i:FargowiltasSouls/CrystalSkull] Dazed, Webbed, [i:FargowiltasSouls/DreadShell] knockback, Anticoagulation, and [i:FargowiltasSouls/WretchedPouch] Shadowflame
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
 		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (Right Click to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
@@ -1077,12 +1078,13 @@ LithosphericLantern: {
 
 LithosphericLanternInactive: {
 	// DisplayName: Lithospheric Lantern (Inactive)
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	/* Tooltip:
 		'''
 		Grants immunity to knockback and various stunning and life-sapping debuffs (hold [c/FF3399:{0}] to view all)
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
 		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
-		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
+		[c/00FFFF:Following effects are currently disabled in inventory (Right Click to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
@@ -1093,7 +1095,7 @@ LithosphericLanternInactive: {
 		Grants immunity to [i:FargowiltasSouls/WyvernFeather] Clipped Wings, [i:FargowiltasSouls/CrystalSkull] Dazed, Webbed, [i:FargowiltasSouls/DreadShell] knockback, Anticoagulation, and [i:FargowiltasSouls/WretchedPouch] Shadowflame
 		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] Summons a lantern that charges energy as you attack, firing a beam of shadowflame if fully charged
 		[i:FargowiltasSouls/WyvernFeather] Counterattacked enemies drop feathers that refill shadow energy and flight time
-		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
+		[c/00FFFF:Following effects are currently disabled in inventory (Right Click to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas, [i:FargowiltasSouls/WyvernFeather] stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
 		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration

@@ -43,7 +43,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile owner = Main.projectile[(int)Projectile.ai[0]];
             if (!owner.Alive() || owner.type != ModContent.ProjectileType<BetsyLightningAura>())
             {
-                Projectile.Kill();
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Projectile.Kill();
+                    //Projectile.netUpdate = true;
+                }
                 return;
             }
 
@@ -53,6 +57,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             float rotTime = 300f;
 
             timer++;
+            if (timer == 1)
+            {
+                //Projectile.netUpdate = true;
+            }
 
             Vector2 center = owner.Center;
             Vector2 vel = Vector2.UnitX.RotatedBy(rot + (MathHelper.TwoPi * timer / rotTime));

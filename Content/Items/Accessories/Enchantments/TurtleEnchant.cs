@@ -1,5 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (player.HasEffect<TurtleSmashEffect>())
                 {
                     player.AddBuff(ModContent.BuffType<ShellSmashBuff>(), player.ForceEffect<TurtleSmashEffect>() ? 30 * 60 : 20 * 60);
-                    SoundEngine.PlaySound(SoundID.Item126, player.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.ShellSmash with { Volume = 0.7f}, player.Center);
                 }
                 player.FargoSouls().TurtleShellBroken = true;
                 player.immune = true;

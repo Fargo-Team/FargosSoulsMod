@@ -29,23 +29,22 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.useAmmo = AmmoID.Gel;
-            Item.shoot = ModContent.ProjectileType<SparkthrowerEmber>();
+            Item.shoot = ModContent.ProjectileType<SparkthrowerHoldout>();
             Item.autoReuse = true;
             Item.shootSpeed = 15;
         }
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<SparkthrowerHoldout>()] != 0;
+        public override bool CanConsumeAmmo(Item ammo, Player player) => player.ownedProjectileCounts[Item.shoot] != 0;
         public override bool CanUseItem(Player player)
         {
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<SparkthrowerHoldout>()] >= 1)
+            if (player.ownedProjectileCounts[Item.shoot] >= 1)
                 return false;
             return base.CanUseItem(player);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            int held = ModContent.ProjectileType<SparkthrowerHoldout>();
-            Projectile.NewProjectile(source, position, Vector2.Zero, held, damage, knockback, player.whoAmI, ai2: type);
+            Projectile.NewProjectile(source, position, Vector2.Zero, type, damage, knockback, player.whoAmI, ai2: type);
             return false;
         }
     }

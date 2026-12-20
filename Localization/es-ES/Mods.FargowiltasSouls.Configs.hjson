@@ -79,7 +79,7 @@ ClientConfig: {
 
 	WikiNotification: {
 		// Label: Wiki Notification
-		// Tooltip: A notification for the Wiki is sent on entering the world
+		// Tooltip: When enabled, a chat notification for the wiki is sent on entering the world
 	}
 
 	CooldownBarInformationStyle: {
@@ -113,11 +113,6 @@ ClientConfig: {
 			Whether or not camera effects are allowed to occur, such as camera pans and zooming in
 			[c/FF232C:Note that this will not affect screenshaking]
 			''' */
-	}
-
-	WikiNotification: {
-		// Label: Wiki Notification
-		// Tooltip: When enabled, a chat notification for the wiki is sent on entering the world
 	}
 
 	MusicModNotification: {

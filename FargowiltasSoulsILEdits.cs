@@ -9,6 +9,7 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using MonoMod.Cil;
 using System;
 using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.GameContent.Generation;
 using Terraria.GameInput;
@@ -549,66 +550,77 @@ namespace FargowiltasSouls
     }
     internal sealed class Player_UpdateManaRegen_ILEdit : ModSystem
     {
-        public override void OnModLoad() => IL_Player.UpdateManaRegen += Player_UpdateManaRegen_IL;
+        public static MethodInfo? TerrariaOverhaulCondition;
+        public override void OnModLoad()
+        {
+            if (ModLoader.TryGetMod("TerrariaOverhaul", out Mod overhaul) && overhaul.TryFind("PlayerManaRebalance", out ModPlayer modPlayer))
+            {
+                TerrariaOverhaulCondition = modPlayer.GetType().GetProperty("IsEnabled", FargoSoulsUtil.UniversalBindingFlags)?.GetGetMethod();
+            }
+
+            //IL_Player.UpdateManaRegen += Player_UpdateManaRegen_IL;
+        }
         public static void Player_UpdateManaRegen_IL(ILContext context)
         {
             ILCursor cursor = new(context);
 
             // Find manaRegenCount += manaRegen;
-            if (cursor.TryGotoNext(
+            /*if (cursor.TryGotoNext(
                 MoveType.After,
                 i => i.MatchLdarg0(),
                 i => i.MatchLdarg0(),
-                i => i.MatchLdfld<Player>("manaRegenCount"),
+                i => i.MatchLdfld<Player>(nameof(Player.manaRegenCount)),
                 i => i.MatchLdarg0(),
-                i => i.MatchLdfld<Player>("manaRegen"),
+                i => i.MatchLdfld<Player>(nameof(Player.manaRegen)),
                 i => i.MatchAdd()
-            ))
+            ))*/
+            if (cursor.TryGotoNext(MoveType.Before, i => i.MatchLdfld<Player>(nameof(Player.manaRegenCount))))
             {
-                cursor.Emit(OpCodes.Ldarg_0);
-                cursor.EmitDelegate<Action<Player>>(player =>
-                {
-                    float regenMultiplier = 1;
-
-                    if (ModeHandler.EternityMode) // portion of mana regen potion -> base stats
-                    {
-                        bool manaRegenCondition = player.IsStandingStillForSpecialEffects || player.grappling[0] >= 0 || player.manaRegenBuff;
-                        float regenDelayDeduction = 0;
-
-                        // structured like vanilla code
-                        if (player.manaRegenDelay > 0f)
-                        {
-                            if (!manaRegenCondition)
-                            {
-                                regenDelayDeduction += 0.75f;
-                            }
-                        }
-
-                        if (regenDelayDeduction != 0 && player.manaRegenDelay - regenDelayDeduction > 0)
-                            player.manaRegenDelay -= regenDelayDeduction;
-
-                        if (player.manaRegenDelay <= 0f)
-                        {
-                            if (!manaRegenCondition)
-                            {
-                                float bonus = player.statManaMax2 / 4;
-                                player.manaRegen += (int)bonus; // just for visual display
-                                player.manaRegenCount += (int)bonus;
-                            }
-                        }
-                    }
-
-                    if (player.FargoSouls().BrambleArmor)
-                    {
-                        regenMultiplier *= BrambleBattlemageHat.BrambleManaRegen(player);
-                    }
-                    if (regenMultiplier != 1)
-                    {
-                        // - 1 because vanilla already did a += regen
-                        player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1));
-                    }
-                });
+                cursor.EmitDelegate(EditManaRegen);
             }
+        }
+        public static Player EditManaRegen(Player player)
+        {
+            float regenMultiplier = 1;
+            if (ModeHandler.EternityMode && TerrariaOverhaulCondition?.Invoke(null, []) is not true) // portion of mana regen potion -> base stats
+            {
+                bool manaRegenCondition = player.IsStandingStillForSpecialEffects || player.grappling[0] >= 0 || player.manaRegenBuff;
+                float regenDelayDeduction = 0;
+
+                // structured like vanilla code
+                if (player.manaRegenDelay > 0f)
+                {
+                    if (!manaRegenCondition)
+                    {
+                        regenDelayDeduction += 0.75f;
+                    }
+                }
+
+                if (regenDelayDeduction != 0 && player.manaRegenDelay - regenDelayDeduction > 0)
+                    player.manaRegenDelay -= regenDelayDeduction;
+
+                if (player.manaRegenDelay <= 0f)
+                {
+                    if (!manaRegenCondition)
+                    {
+                        float bonus = player.statManaMax2 / 4;
+                        player.manaRegen += (int)bonus; // just for visual display
+                        player.manaRegenCount += (int)bonus;
+                    }
+                }
+            }
+
+            if (player.FargoSouls().BrambleArmor)
+            {
+                regenMultiplier *= BrambleBattlemageHat.BrambleManaRegen(player);
+            }
+            if (regenMultiplier != 1)
+            {
+                // - 1 because vanilla already did a += regen
+                player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1));
+            }
+            return player;
+
         }
     }
     // Custom name since there's not a realistic default name for this edit

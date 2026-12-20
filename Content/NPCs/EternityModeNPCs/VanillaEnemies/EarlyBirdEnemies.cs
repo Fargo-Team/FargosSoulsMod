@@ -22,7 +22,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             NPCID.PigronCrimson,
             NPCID.PigronHallow,
             NPCID.AnglerFish,
-            NPCID.AngryNimbus,
             NPCID.MushiLadybug,
             NPCID.AnomuraFungus,
             NPCID.ZombieMushroom,
@@ -55,12 +54,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         npc.lifeMax /= 2;
                         npc.defense /= 2;
                         npc.damage /= 2;
-                        break;
-                    case NPCID.AngryNimbus:
-                        npc.lifeMax /= 3;
-                        npc.damage /= 2;
-                        npc.defense /= 4;
-                        npc.knockBackResist *= 2;
                         break;
                     case NPCID.Medusa:
                         npc.lifeMax /= 2;

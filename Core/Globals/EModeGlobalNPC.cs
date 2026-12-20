@@ -377,11 +377,7 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.DoctorBones] = .02f;
                         }
 
-                        if (thunderstorm && normalSpawn)
-                        {
-                            if (NPC.CountNPCS(NPCID.AngryNimbus) < 2) //abide by vanilla limit
-                                pool[NPCID.AngryNimbus] = .1f;
-                        }
+    
 
                         float scoutRate = 0.07f;
                         int xFromSpawn = Math.Abs(x - Main.spawnTileX);

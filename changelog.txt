@@ -1,11 +1,2 @@
 NEW UPDATE - V {ModVersion}
-- Squirrel Squire base hp 42 -> 36, damage 20 -> 15
-- Chipmunk base hp 38 -> 30, damage 17 -> 13
-- Fixed Wendidog and Vagrant Soul bestiary descriptions
-- Fixed Pure Heart being shimmerable
-- Fixed several things calling the lighting engine on server, causing multiplayer issues
-- Improved Bounshrooms netcode
-- Fixed pinky collision check
-- Fixed Goblin Barrel on-death gore issue in multiplayer
-- Fixed Deviantt rewarding every player in a server with a starter bag every time any player claims the starter bag 
-- Fixed Matthew scheduling a Lantern Night when defeated
+- Removed Angry Nimbus early-bird

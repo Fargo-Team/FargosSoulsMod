@@ -74,7 +74,6 @@ namespace FargowiltasSouls.Core.Globals
             NPCID.PigronCorruption,
             NPCID.PigronCrimson,
             NPCID.PigronHallow,
-            NPCID.AngryNimbus,
             NPCID.MushiLadybug,
             NPCID.AnomuraFungus,
             NPCID.ZombieMushroom,

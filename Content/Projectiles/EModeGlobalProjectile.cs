@@ -675,10 +675,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         break;
 
                     //early bird vanilla projectile damage nerfs
-                    case ProjectileID.RainNimbus:
-                        if (!Main.hardMode && sourceNPC is NPC && sourceNPC.type == NPCID.AngryNimbus)
-                            projectile.damage /= 2;
-                        break;
                     case ProjectileID.RockGolemRock:
                         if (!Main.hardMode && sourceNPC is NPC && sourceNPC.type == NPCID.RockGolem)
                             projectile.damage = (int)Math.Round(projectile.damage * 0.35);
